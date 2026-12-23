@@ -393,6 +393,186 @@
      "شاخص ترکیبی از قیمت‌ها و حجم‌های بازار مالی که سخت یا سهل بودن شرایط تأمین مالی را نسبت به میانگین نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Financial Shocks on the Monetary Policy Transmission Channel",
+   "dek": "Understand why a 25 basis point rate hike in December 2026 does not mean the same thing for a high-risk borrower and a low-risk borrower, and learn how to measure the intensity of monetary policy transmission and the role of financial shocks step-by-step using credit spreads, term premiums, and financial conditions indices.",
+   "sections": [
+    {
+     "h": "The Federal Reserve Hike and a Market with Two Voices",
+     "t": [
+      "At its December 2026 meeting, the Federal Reserve raised the federal funds rate target range by 25 basis points to 4.00% to 4.25% by a 12-0 vote. The median projection of members rose from 4.125% in September to 4.625%, and the S&P 500 fell by about 1% on the day of the decision. However, this same index closed at 7,349.16 on December 21 and rose 5.22% over the week; meaning the stock market quickly absorbed the rate shock.",
+      "Nevertheless, during the decision week, the 10-year yield fell 13 basis points to 4.88%, and the 2-year yield dropped 5 basis points to stand at 4.74%. Futures contracts indicated an average rate of 4.64% by June 2027 compared to the current 4.14%.",
+      "In the credit market, the picture is different: the US high-yield bond spread widened by 71 basis points since late October to reach 385, the investment-grade bond spread rose 15 basis points to reach 101, and the distance between the CCC and BB spreads reached 1,150 basis points, the highest level in three years of data. Meanwhile, the Chicago Fed National Financial Conditions Index (NFCI) stood at -0.433 on December 11, meaning overall conditions remain easier than average."
+     ]
+    },
+    {
+     "h": "Transmission Channel, Financial Shock, and Excess Bond Premium",
+     "t": [
+      "The monetary policy transmission channel is the path through which changes in the policy rate reach market rates, corporate financing costs, asset prices, exchange rates, and ultimately economic activity. A financial shock is a change in the risk-bearing capacity of financial intermediaries that occurs independently of the current state of the economy and can strengthen or weaken this path.",
+      "Gilchrist and Zakrajšek decomposed the credit spread into two components: a part that captures firm-specific information about the probability of default, and a residual known as the Excess Bond Premium. According to them, shocks to this premium, which are orthogonal to the current state of the economy, lead to a decline in economic activity and asset prices, and its increase reflects a decrease in the risk-bearing capacity of the financial sector.",
+      "At the long-term level, the nominal yield can be decomposed into the expected short-term rate average and the term premium. The larger the share of the term premium, the larger the fraction of long-term rate movement that comes from risk and investor demand, rather than the monetary policy expectation path."
+     ]
+    },
+    {
+     "h": "What Research Says About Transmission Amplification and Leakage",
+     "t": [
+      "Collin-Dufresne, Goldstein, and Martin showed that variables that theoretically should explain credit spread changes have limited explanatory power, and residuals largely follow a common factor; a factor that reflects local supply and demand shocks. This is the same component that non-linearly magnifies or diminishes the effect of monetary policy.",
+      "Bruno and Shin showed that the adjustment of bank leverage is central to the monetary policy transmission mechanism through the risk-taking channel; a contractionary US monetary policy shock reduces cross-border bank capital flows, and this reduction is accompanied by a stronger dollar.",
+      "Adrian, Boyarchenko, and Giannone, in \"Vulnerable Growth\", showed that as financial conditions tighten, the lower quantiles of the growth distribution shift downward while the upper quantiles remain relatively constant; meaning a financial shock alters the lower tail risk more than the mean.",
+      "Hanson and Stein also found that on monetary policy announcement days, a 100-basis-point increase in the 2-year yield is accompanied by a 42-basis-point increase in the 10-year forward real rate; therefore, the transmission channel to long-term rates does not pass solely through expectations."
+     ]
+    },
+    {
+     "h": "A Four-Step Framework for Measuring Transmission Intensity",
+     "t": [
+      "Pass-through ratio: Divide the change in the market rate by the change in the policy rate or the change in rate expectations; a ratio close to 1 implies complete transmission, and a negative ratio implies leakage or transmission inversion.",
+      "Long-term decomposition: Calculate the share of the term premium in the 10-year yield to determine whether the long-term rate movement stems from policy expectations or risk.",
+      "Credit decomposition: Compare the change in the spread of each credit rating with the change in the policy rate; a large amplification coefficient for low ratings indicates a financial shock and declining risk-bearing capacity.",
+      "Overall picture: Put the financial conditions index, bond implied volatility (MOVE index), and the dollar index side by side to clarify whether the financial shock is systemic or concentrated in high-risk sectors.",
+      "Calculate all four metrics over a specific and identical time horizon; comparing a one-month spread with a one-week rate change distorts the pass-through ratio."
+     ]
+    },
+    {
+     "h": "Measuring the Transmission of the December 2026 Rate Hike",
+     "t": [
+      "Step 1, policy expectations: The difference between the June 2027 implied rate and the current rate is 0.50 percentage points, meaning about 50 basis points of further rate hikes are priced in. Step 2, weekly pass-through ratio: A 13-basis-point drop in the 10-year yield versus a 5-basis-point drop in the 2-year yield yields a ratio of 2.6; meaning the long end of the curve moved more than the short end, and in the opposite direction of the rate hike.",
+      "Step 3, term premium: According to the San Francisco Fed estimate for December 21, the 10-year yield is 5.06%, the expected overnight rate average is 3.74%, and the term premium is 1.32%. The share of the term premium in the 10-year yield is about 26.09%; a component not directly controlled by monetary policy.",
+      "Step 4, credit amplification: The high-yield spread prior to the 71-basis-point widening was around 314 basis points; meaning a relative growth of 22.61%. The investment-grade spread went from about 86 to 101; a relative growth of 17.44%. The ratio of the spread widening to the 25-basis-point policy rate increase is 2.84 for high-yield bonds and 0.6 for investment-grade bonds.",
+      "Step 5, approximate financing cost: By summing the 10-year yield (5.02%) and each group's spread, the approximate cost for high-yield firms is 8.87% and for investment-grade firms is 6.03%; the gap between the two is 2.84 percentage points.",
+      "Summary of the Example: Monetary policy transmission in December 2026 is dual; the overall financial conditions index is -0.433 and easier than average, but in lower credit ratings, a financial shock has multiplied the effect of the rate hike. The MOVE index was also 92.6 in December; higher than the 12-month average of 83.2 but far from panic levels of around 162. Simultaneously, the dollar index has strengthened by 7.85% over a year; the exact direction reported by Bruno and Shin for a US contractionary shock."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "The ratios above do not prove causality. The 71-basis-point widening of the high-yield spread occurred in a period where other factors, such as firm-specific issues and a refinancing cost near 10% compared to 2% previously, also played a role; short event windows and control variables are required to isolate the policy shock share.",
+      "Aggregate indices like the NFCI may mask the concentration of shocks in high-risk sectors; relying solely on averages ignores the lower tail risk highlighted by Adrian and colleagues.",
+      "Term premium estimates are model-dependent and change when the model changes; interpret them as an estimate, rather than a direct observation. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you standardized the time horizons for all metrics?",
+    "Have you extracted rate expectation changes from futures contracts rather than just the announced decision?",
+    "Have you isolated the term premium share in long-term rate movements?",
+    "Have you examined each credit rating's spread separately?",
+    "Have you compared the financial conditions index, MOVE, and the dollar index together?"
+   ],
+   "mistakes": [
+    "Equating a policy rate hike with an increase in the financing cost of all firms.",
+    "Relying on a single aggregate financial conditions index while ignoring the dispersion across credit ratings.",
+    "Attributing the entire spread change to monetary policy without an event window and control variables.",
+    "Interpreting a decline in long-term yields following a rate hike as a policy pivot, without examining the term premium."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread that cannot be explained by default risk and reflects the risk-bearing capacity of the financial sector."
+    ],
+    [
+     "Term Premium",
+     "The extra return demanded by investors for holding long-term bonds instead of repeatedly rolling over short-term bonds."
+    ],
+    [
+     "Pass-through",
+     "The ratio of a market rate change to the change in the policy rate or its expectations; a measure of monetary policy transmission intensity."
+    ],
+    [
+     "Financial Conditions Index",
+     "A composite index of financial market prices and volumes indicating whether financing conditions are tight or loose relative to the average."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی شۆکە دارایییەکان لەسەر کەناڵی گواستنەوەی سیاسەتی پارەوکردن",
+   "dek": "تێبگە لەوەی بۆچی زیادبوونی ٢٥ خاڵی بنەمایی لە ڕێژەی سووددا لە کانوونی یەکەمی ٢٠٢٦ بۆ قەرزوەرگری پرترس و کەمترس مانایەکی نییە، و فێر بە کە بە سپردەی قەرز، بەشی کاتی و پێوەرەی مەرجە دارایییەکان، توندیی گواستنەوەی سیاسەتی پارەوکردن و ڕۆڵی شۆکە دارایییەکان هەنگاو بە هەنگاو بپێویت.",
+   "sections": [
+    {
+     "h": "بەرزبوونەوەی ڕێژەی فیدراڵ ڕێزۆڤ و بازاڕێک کە دوو دەنگی هەیە",
+     "t": [
+      "فیدراڵ ڕێزۆڤ لە کۆبوونەوەی کانوونی یەکەمی ٢٠٢٦ بە دەنگی ١٢-٠ مەودای ڕێژەی پارەی فیدراڵی ٢٥ خاڵی بنەمایی بەرز کردەوە و گەیاندیە ٤.٠٠ تا ٤.٢٥ سەدە. ناوەڕاستی پێشبینی ئەندامان لە ٤.١٢٥ سەدە لە ئەیلوولەوە گەیشتە ٤.٦٢٥ سەدە و S&P 500 لە ڕۆژی بڕیارەکەدا نزیکەی ١ سەد دابەزی. لەگەڵ ئەوەشدا هەمان پێوەر لە ڕۆژی ٢١ی کانوونی یەکەمدا لە ٧٣٤٩.١٦ خاڵدا داخرا و لە ماوەی یەک هەفتەدا ٥.٢٢ سەد بەرز بووەوە؛ واتە بازاڕی پشک شۆکەی ڕێژەکەی بە خێرایی هەڵمژی.",
+      "لەگەڵ ئەوەشدا لە هەفتی بڕیارەکەدا، پاشگەوتەی ١٠ ساڵە ١٣ خاڵی بنەمایی کەمی کرد و گەیشتە ٤.٨٨ سەد و پاشگەوتەی ٢ ساڵە ٥ خاڵی بنەمایی دابەزی و لە ٤.٧٤ سەددا وەستا. گرێبەستە ئایندەییەکان تێکڕای ڕێژەی ٤.٦٤ سەدیان تا حوزەیرانی ٢٠٢٧ لە بەرانبەر ٤.١٤ سەدی ئێستادا نیشان دەدان.",
+      "لە بازاڕی قەرزدا وێنەکە جیاوازە: سپردەی قەرزە پرقازانجەکانی ئەمریکا لە کۆتایی تشرینی یەکەمەوە ٧١ خاڵی بنەمایی کرایەوە و گەیشتە ٣٨٥، سپردەی قەرزە پلە وەبەرهێنانەکان ١٥ خاڵی بنەمایی بەرز بووەوە و گەیشتە ١٠١، و مەودای نێوان سپردەی CCC و BB گەیشتە ١١٥٠ خاڵی بنەمایی، کە زۆرترین بڕە لە ماوەی سێ ساڵی داتاکاندا. لە هەمان کاتدا پێوەری مەرجە دارایییەکانی شیکاگۆ (NFCI) لە ١١ی کانوونی یەکەمدا -٠.٤٣٣ بوو، واتە مەرجە گشتییەکان هێشتا ئاسانترن لە تێکڕا."
+     ]
+    },
+    {
+     "h": "کەناڵی گواستنەوە، شۆکی دارایی و بەشی زیادەی قەرز",
+     "t": [
+      "کەناڵی گواستنەوەی سیاسەتی پارەوکردن ئەو ڕێڕەوەیە کە گۆڕانی ڕێژەی سیاسەتی لە ڕێگەیەوە دەگاتە ڕێژەکانی بازاڕ، تێچووی دابینکەرەوەی دارایی کۆمپانیاکان، نرخی سەروەت و سامان، ڕێژەی ئاڵوگۆڕی دراو و لە کۆتاییدا چالاکی ئابووری. شۆکی دارایی گۆڕانکارییە لە توانای مەترسیپەژیرکردنی نێوەندگیرە دارایییەکاندا کە سەربەخۆ لە دۆخی بەردەوامی ئابووری ڕوودەدات و دەتوانێت ئەم ڕێڕەوە بەهێز یان لاواز بکات.",
+      "Gilchrist و Zakrajšek سپردەی قەرزیان بۆ سەر دوو بەش دابەش کرد: ئەو بەشەی کە زانیاری تایبەتی کۆمپانیا لەسەر ئەگەری پاشگەزبوونەوە دەگرێت و پاشماوەیەک بە ناوی بەشی زیادەی قەرز (Excess Bond Premium). بە وتەی ئەوان شۆکەکانی ئەم بەشە کە لەگەڵ دۆخی بەردەوامی ئابوورییەوە ئەستوونن، دەبنە هۆی کەمبوونەوەی چالاکی ئابووری و نرخی سەروەت و سامان و بەرزبوونەوەی نیشانەی کەمبوونەوەی توانای مەترسیپەژیرکردنی کەرتە دارایییەکەیە.",
+      "لە ئاستی ماوەدرێژدا، پاشگەوتەی اسمی دەکرێت دابەش بکرێت بۆ تێکڕای ڕێژەی کورتمەودای چاوەڕوانکراو و بەشی کاتی (Term Premium). هێندەی پشکەی بەشی کاتی زیاتر بێت، بەشێکی گەورەتری جووڵەی ڕێژەی ماوەدرێژ لە مەترسی و داواکاری وەبەرهێنەرانەوە دێت، نەک لە ڕێڕەوی چاوەڕوانکراوی سیاسەتی پارەوکردن."
+     ]
+    },
+    {
+     "h": "ئەوەی توێژینەوەکان لەسەر بەهێزکردن و دزەکردنی گواستنەوە دەڵێن",
+     "t": [
+      "Collin-Dufresne، Goldstein و Martin دەرخستن کە ئەو گۆڕاوانەی لە ڕووی تیۆرییەوە دەبێت گۆڕانی سپردەی قەرز ڕوون بکەنەوە، هێزی ڕوونکردنەوەی سنوورداریان هەیە و پاشماوەکان زۆرتر لە هۆوبەیەکی هاوبەش پەیڕەو دەکەن؛ هۆوبەیەک کە شۆکە ناوخۆیییەکانی خواست و خستنەڕوو ڕەنگ دەداتەوە. ئەمە هەمان ئەو پێکهاتەیە کە کاریگەری سیاسەتی پارەوکردن بە شێوازێکی ناهێڵی گەورە یان بچووک دەکاتەوە.",
+      "Bruno و Shin دەرخستن کە ڕێکخستنی ئەستۆی بانکییەکان تەوەرەی سازوکاری گواستنەوەی پارەوکردنە لە کەناڵی مەترسیپەژیرکردندا؛ شۆکی گرژکەری سیاسەتی پارەوکردنی ئەمریکا لێشاوی سەرمایەی بانکی سنوربەزێن کەم دەکاتەوە و ئەم کەمبوونەوەیە لەگەڵ بەهێزبوونی دۆلاردا هاوڕێیە.",
+      "Adrian، Boyarchenko و Giannone لە «گەشەی لاواز»دا دەرخستن کە بە سەختتربوونی مەرجە دارایییەکان، چەندکە خوارووەکانی دابەشبوونی گەشە دادەبەزن و چەندکە سەرووەکان بە ڕێژەیی نەگۆڕ دەمێننەوە؛ واتە شۆکی دارایی زیاتر لە تێکڕا، مەترسی پاشکۆی خواروو دەگۆڕێت.",
+      "Hanson و Steinیش دۆزییانەوە کە لە ڕۆژانی ڕاگەیاندنی سیاسەتی پارەوکردن، زیادبوونی ١٠٠ خاڵی بنەمایی پاشگەوتەی ٢ ساڵە لەگەڵ زیادبوونی ٤٢ خاڵی بنەمایی ڕێژەی ڕاستەقینەی ئایندەیی ١٠ ساڵەدا هاوڕێیە؛ بۆیە کەناڵی گواستنەوە بۆ ڕێژە ماوەدرێژەکان تەنها لە ڕێڕەوی چاوەڕوانییەکانەوە تێناپەڕێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی چوار هەنگاوی بۆ پێوانەکردنی توندیی گواستنەوە",
+     "t": [
+      "ڕێژەی تێپەڕبوون (Pass-through): گۆڕانی ڕێژەی بازاڕ دابەش بکە بەسەر گۆڕانی ڕێژەی سیاسەتدا یان گۆڕانی چاوەڕوانییەکانی ڕێژەدا؛ ڕێژەی نزیک لە ١ واتە گواستنەوەی تەواو و ڕێژەی نەرێنی واتە دزەکردن یان پێچەوانەبوونەوەی گواستنەوە.",
+      "جیاکردنەوەی ماوەدرێژ: پشکەی بەشی کاتی لە پاشگەوتەی ١٠ ساڵەدا هەژمار بکە بۆ ئەوەی ڕوون بێت کە جووڵەی ڕێژەی ماوەدرێژ لە چاوەڕوانییە سیاسەتییەکانەوەیە یان لە مەترسییەوە.",
+      "جیاکردنەوەی قەرزی: گۆڕانی سپردەی هەر پلەیەکی قەرز لەگەڵ گۆڕانی ڕێژەی سیاسەتدا بەراورد بکە؛ ضریبی بەهێزبوونی گەورە بۆ پلە خوارووەکان نیشانەی شۆکی دارایی و کەمبوونەوەی توانای مەترسیپەژیرکردنە.",
+      "وێنەی گشتی: پێوەری مەرجە دارایییەکان، لەرزۆکی ضمنی قەرز (پێوەری MOVE) و پێوەری دۆلار لە تەنیشت یەکدی دابنێ بۆ ئەوەی ڕوون بێت کە شۆکی دارایی گشتگیرە یان لە کەرەتە پرترسەکاندا چڕ بووەوە.",
+      "هەردوو چوار پێوەرەکە لەسەر مەودایەکی زمانی دیاریکراو و یەکدا هەژمار بکە؛ بەراوردکردنی سپردەی یەک مانگە لەگەڵ گۆڕانی ڕێژەی یەک هەفتەدا ڕێژەی تێپەڕبوون تێک دەدات."
+     ]
+    },
+    {
+     "h": "پێوانەکردنی گواستنەوەی زیادبوونی ڕێژەی کانوونی یەکەمی ٢٠٢٦",
+     "t": [
+      "هەنگاوی ١، چاوەڕوانییە سیاسەتییەکان: جیاوازی ڕێژەی ضمنی حوزەیرانی ٢٠٢٧ و ڕێژەی ئێستا ٠.٥٠ خاڵی سەددی، واتە نزیکەی ٥٠ خاڵی بنەمایی زیادبوونی زیاتر نرخدانراوە. هەنگاوی ٢، ڕێژەی تێپەڕبوونی هەفتانە: کەمبوونەوەی ١٣ خاڵی بنەمایی پاشگەوتەی ١٠ ساڵە لە بەرانبەر کەمبوونەوەی ٥ خاڵی بنەمایی پاشگەوتەی ٢ ساڵەدا، ڕێژەی ٢.٦ دەداتە دەست؛ واتە بەشی درێژی چەماوەکە زیاتر لە بەشی کورتی، و لە ئاراستەی پێچەوانەی زیادبوونی ڕێژەدا، جووڵاوە.",
+      "هەنگاوی ٣، بەشی کاتی: بەپێی مەزەندەی فیدراڵ ڕێزۆڤی سانفڕانسیسکۆ بۆ ٢١ی کانوونی یەکەم، پاشگەوتەی ١٠ ساڵە ٥.٠٦ سەد، تێکڕای ڕێژەی شەوانەی چاوەڕوانکراو ٣.٧٤ سەد و بەشی کاتی ١.٣٢ سەدە. پشکەی بەشی کاتی لە پاشگەوتەی ١٠ ساڵەدا نزیکەی ٢٦.٠٩ سەدە؛ بەشێک کە بە ڕاستەخۆ لە ژێر دەسەڵاتی سیاسەتی پارەوکردندا نییە.",
+      "هەنگاوی ٤، بەهێزکردنی قەرز: سپردەی پرقازانج پێش کرانەوەی ٧١ خاڵییەکەی نزیکەی ٣١٤ خاڵی بنەمایی بووە؛ واتە گەشەی ڕێژەیی ٢٢.٦١ سەد. سپردەی پلە وەبەرهێنان لە نزیکەی ٨٦وە گەیشتووەتە ١٠١؛ گەشەی ڕێژەیی ١٧.٤٤ سەد. ڕێژەی کرانەوەی سپردە بۆ زیادبوونی ٢٥ خاڵی بنەمایی ڕێژەی سیاسەت بۆ قەرزە پرقازانجەکان ٢.٨٤ و بۆ قەرزە پلە وەبەرهێنانەکان ٠.٦یە.",
+      "هەنگاوی ٥، تێچووی نزیکەیی دابینکەرەوەی دارایی: بە کۆکردنەوەی پاشگەوتەی ١٠ ساڵە (٥.٠٢ سەد) و سپردەی هەر گرووپێک، تێچووی نزیکەیی بۆ کۆمپانیای پرقازانج ٨.٨٧ سەد و بۆ کۆمپانیای پلە وەبەرهێنان ٦.٠٣ سەدە؛ مەودای نێوان ئەم دووانە ٢.٨٤ خاڵی سەددییە.",
+      "کۆتاییهاتنی نموونە: گواستنەوەی سیاسەتی پارەوکردن لە کانوونی یەکەمی ٢٠٢٦ دووانەیە؛ پێوەری گشتی مەرجە دارایییەکان -٠.٤٣٣ و ئاسانترە لە تێکڕا، بەڵام لە پلە خوارووەکانی قەرزدا شۆکی دارایی کاریگەری زیادبوونی ڕێژەی چەند قات کردووە. پێوەری MOVEیش لە کانوونی یەکەمدا ٩٢.٦ بوو؛ بەرزتر لە تێکڕای ١٢ مانگەی ٨٣.٢ بەڵام دوور لە ئاستی ترسناکی نزیکەی ١٦٢. هاوکات پێوەری دۆلار لە ماوەی یەک ساڵدا ٧.٨٥ سەد بەهێز بووەوە؛ هەمان ئەو ئاراستەیەی کە Bruno و Shin بۆ شۆکی گرژکەری ئەمریکا ڕایانگەیاندووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لە خۆیان بەدوور بگریت",
+     "t": [
+      "ڕێژە بەرزەکان هۆکاری سەلمێنەر نین. کرانەوەی ٧١ خاڵیی سپردەی پرقازانج لە مەودایەکدا ڕوویدا کە هۆکاری تریش وەک کێشە تایبەتییەکانی کۆمپانیاکان و تێچووی دابینکەرەوەی دارایی نزیکەی ١٠ سەد لە بەرانبەر ٢ سەدی ڕابردوودا ڕۆڵیان تێدا هەبووە؛ بۆ جیاکردنەوەی پشکەی شۆکی سیاسەتی، پێویستمان بە پەنجەرەی ڕووداوی کورتی و گۆڕاوی کۆنتڕۆڵ هەیە.",
+      "پێوەرە گشتییەکان وەک NFCI لەوانەیە چڕبوونەوەی شۆک لە کەرەتە پرترسەکاندا بشارنەوە؛ پشتبەستنی تەنها بە تێکڕا، مەترسی پاشکۆی خواروو کە Adrian و هاوکارانی جەختیان لەسەر کردووەتەوە فەرامۆش دەکات.",
+      "مەزەندەکانی بەشی کاتی مۆدێلمەوەرن و بە گۆڕانی مۆدێل دەگۆڕێن؛ ئەوان وەک مەزەندەیەک شرۆڤە بکە، نەک بینینی ڕاستەخۆ. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای زمانی هەموو پێوەرەکانت یەک خستووە؟",
+    "گۆڕانی چاوەڕوانییەکانی ڕێژەت لە گرێبەستە ئایندەییەکانەوە دەرهێناوە، نەک تەنها لە بڕیاری ڕاگەیاندراوەوە؟",
+    "پشکەی بەشی کاتی لە جووڵەی ڕێژەی ماوەدرێژدا جیا کردووەتەوە؟",
+    "سپردەی هەر پلەیەکی قەرزت بە جیا لێکۆڵینەوەی بۆ کردووە؟",
+    "پێوەری مەرجە دارایییەکان، MOVE و دۆلارت بەراورد کردووە؟"
+   ],
+   "mistakes": [
+    "یەکزانینی زیادبوونی ڕێژەی سیاسەت لەگەڵ زیادبوونی تێچووی دابینکەرەوەی دارایی هەموو کۆمپانیاکاندا.",
+    "پشتبەستن بە پێوەرێکی گشتی مەرجە دارایییەکان و فەرامۆشکردنی پەرتبوونی نێوان پلەکانی قەرز.",
+    "پێدانی هەموو گۆڕانی سپردە بە سیاسەتی پارەوکردن بێ پەنجەرەی ڕووداو و گۆڕاوی کۆنتڕۆڵ.",
+    "شرۆڤەکردنی کەمبوونەوەی پاشگەوتەی ماوەدرێژ دوای زیادبوونی ڕێژە وەک گۆڕانی ئاراستەی سیاسەت، بێ پشکنیینی بەشی کاتی."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "ئەو بەشەی سپردەی قەرز کە بە مەترسی پاشگەزبوونەوە شیاوی ڕوونکردنەوە نییە و توانای مەترسیپەژیرکردنی کەرتە دارایییەکان ڕەنگ دەداتەوە."
+    ],
+    [
+     "Term Premium",
+     "پاشگەوتەی زیادە کە وەبەرهێنەر بۆ هێشتنەوەی قەرزی ماوەدرێژ لە جیاتی نوێکردنەوەی بەدوای یەکی قەرزی کورتمەودا داوای دەکات."
+    ],
+    [
+     "Pass-through",
+     "ڕێژەی گۆڕانی ڕێژەیەکی بازاڕ بۆ گۆڕانی ڕێژەی سیاسەت یان چاوەڕوانییەکانی؛ پێوەرێک لە توندیی گواستنەوەی سیاسەتی پارەوکردن."
+    ],
+    [
+     "Financial Conditions Index",
+     "پێوەری تێکەڵ لە نرخەکان و قەبارەکانی بازاڕی دارایی کە سەخت یان ئاسان بوونی مەرجەکانی دابینکەرەوەی دارایی بەراورد بە تێکڕا نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2155,5 +2335,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:17+00:00"
+  }
  }
 }

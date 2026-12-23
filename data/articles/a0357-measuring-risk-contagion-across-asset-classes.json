@@ -429,6 +429,178 @@
      "ارزش در معرض ریسک کل سیستم به شرط قرار گرفتن یک جزء در وضعیت تنش."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring risk contagion across different asset classes",
+   "dek": "A tutorial on quantifying risk contagion through channels: learn how a shock in one asset class propagates to others via leverage, liquidity, funding, and portfolio rebalancing, and how to measure contagion before it appears in correlations using a channel stress table and forced liquidation calculations.",
+   "sections": [
+    {
+     "h": "Context: Deleveraging, low liquidity, and strained credit",
+     "t": [
+      "Margin debt fell by $88 billion, or 6.1%, in November to $1.36 trillion; this figure had peaked at $1.50 trillion in June 2026. The decline occurred alongside forced selling of semiconductor stocks.",
+      "A Goldman Sachs note on November 20 estimated the depth of the best level of the S&P 500 E-mini futures order book at $1.5 million, while the long-term average is $13 to $18 million and the stress threshold is set at $7 million.",
+      "Simultaneously, the high-yield spread has widened by 71 bp to 385, and the year-end repo rate is priced at approximately 4.34%, which is 9 bp above the Federal Reserve's target range. However, the S&P 500 has risen 2.42% and gold 2.61% over the month, but Bitcoin has changed by -21.6%. The question is: where is contagion flowing and where has it stopped?"
+     ]
+    },
+    {
+     "h": "Concept: Contagion as a channel, not just correlation",
+     "t": [
+      "Risk contagion means the transmission of a shock from one market to another, beyond what the normal dependency between two markets explains. Forbes and Rigobon showed that the correlation coefficient is dependent on market volatility, and after adjusting for this bias, no increase in correlation was observed in several major crises; they termed the consistently high co-movement as 'interdependence'. Therefore, measuring solely by correlation is misleading.",
+      "The channel-based approach asks through what path a shock is transmitted: (1) portfolio rebalancing across markets, (2) liquidity and forced selling, (3) leverage and collateral, (4) short-term funding. Each channel has its own observable indicator and can provide a warning before correlations change."
+     ]
+    },
+    {
+     "h": "Research evidence: From portfolio rebalancing to distribution tails",
+     "t": [
+      "Kodres and Pritsker (2002) showed that investors transmit idiosyncratic shocks from one market to others by rebalancing their portfolio exposure; this model can create contagion even without news and between markets that do not have a direct common macro risk, and its intensity depends on the degree of information asymmetry in each market.",
+      "Brunnermeier and Pedersen (2005) showed that when a trader is forced to sell, others also sell and then buy back; the price moves excessively, the market becomes illiquid exactly when liquidity is needed most, and the crisis can spill over between traders and markets.",
+      "Longin and Solnik (2001) found that the assumption of multivariate normality is rejected for the negative tail and that correlation increases in bear markets, not in bull markets. The CoVaR measure by Adrian and Brunnermeier also measures the value at risk of the entire system conditional on stress in one component; that is, focusing on tails instead of the mean.",
+      "Diebold and Yilmaz (2012), using forecast error variance decomposition, showed that volatility spillover between US stocks, bonds, currencies, and commodities was limited before the financial crisis and increased as the crisis intensified; particularly from the stock market to other markets after the Lehman bankruptcy."
+     ]
+    },
+    {
+     "h": "Analytical framework: The channel stress table in four steps",
+     "t": [
+      "Step one, leverage channel: Measure the decline in margin debt from the peak and its monthly rate; a rapid decline means forced selling is underway.",
+      "Step two, liquidity channel: Divide the order book depth by the stress threshold; a ratio of less than 1 means ordinary orders move the price.",
+      "Step three, credit and funding channel: Record the relative widening of the high-yield spread and the distance of the repo rate from the ceiling of the target range.",
+      "Step four, consequence: Calculate the returns and tail correlations of classes on days of sharp declines separately from normal days and adjust the correlation for the volatility effect.",
+      "Simulate forced selling resulting from leverage limits for leveraged multi-asset portfolios; this is the same rebalancing mechanism that carries a shock from one class to another."
+     ]
+    },
+    {
+     "h": "Example using today's data: From Bitcoin's decline to stock selling",
+     "t": [
+      "1) Leverage channel: The decline in margin debt from the peak of $1.50 to $1.36 trillion is equal to 9.33%, and its 6.1% decline occurred in just one month, November.",
+      "2) Liquidity channel: The $1.5 million depth is only 11.5% of the long-term average floor, and its ratio to the stress threshold is 0.21; much less than 1.",
+      "3) Credit channel: The high-yield spread has reached 385 from 314, which is a 22.6% widening; the funding channel shows mild stress with a 9 bp repo gap.",
+      "4) Rebalancing simulation: Consider a hypothetical fund with $100,000 capital and leverage of 2, which has $150,000 in stocks and $50,000 in Bitcoin. The monthly decline of -21.6% in Bitcoin creates a loss of $10,800; capital reaches $89,200 and positions reach $189,200.",
+      "5) Forced selling: To return to leverage of 2, the position ceiling is $178,400 and the fund must sell $10,800. If the sale is proportional to weights, the stock share is 0.7928 and the stock sale is about $8,562; meaning the shock that started from Bitcoin executes more than three-quarters of its selling in the stock market, without any new news about stocks.",
+      "6) Table summary: The three channels of leverage, liquidity, and credit are active, but the 2.42% monthly growth of the S&P 500 and 2.61% of gold show that the consequence at the index level has remained limited and the pressure is concentrated in highly leveraged assets."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Comparing the correlation of a high-volatility period with a calm period without adjusting for volatility shows false contagion; always isolate the volatility effect.",
+      "Liquidity and leverage data are published with a lag; the November 20 figure or the monthly report may not show today's situation. Forced selling simulation is also hypothetical and the actual behavior of funds is different.",
+      "The negative tail of the distribution cannot be explained by the normal assumption; for a multi-asset portfolio, perform the stress test with bear-market correlations and set the leverage limit before the crisis. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you defined an observable indicator and a numerical threshold for each contagion channel?",
+    "Have you adjusted the correlations for the volatility effect?",
+    "Have you measured the correlation of days of sharp declines separately from normal days?",
+    "Have you simulated the forced selling resulting from your portfolio's leverage limit?",
+    "Have you recorded the date of each data point next to its number?"
+   ],
+   "mistakes": [
+    "Equating every increase in correlation with contagion.",
+    "Ignoring contagion without news via portfolio rebalancing between unrelated markets.",
+    "Relying on the normal distribution assumption to estimate losses in the negative tail.",
+    "Assuming constant liquidity when it is needed most."
+   ],
+   "terms": [
+    [
+     "Financial Contagion",
+     "The transmission of a shock from one market or asset to another, beyond the normal dependency between them."
+    ],
+    [
+     "Cross-Market Rebalancing",
+     "Rebalancing portfolio exposure after a shock in one market that carries buying or selling pressure to other markets."
+    ],
+    [
+     "CoVaR",
+     "The value at risk of the entire system conditional on one component being in a state of stress."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی مەترسی لەنێوان پۆلە داراییە جیاوازەکاندا",
+   "dek": "فێرکاریی کوانتیتەکردنی بڵاوبوونەوەی مەترسی لە ڕێگەی کەناڵەکانەوە: فێر بە کە چۆن شۆکی پۆلێکی دارایی لە ڕێگەی ڕەفێنس (ئەوێرم)، شلێنەری، دابینکردنی دارایی و ڕێکخستنەوەی سەبەتەوە دەگاتە پۆلەکانی تر، و چۆن بە خشتەیەکی پەستانی کەناڵەکان و هەژمارکردنی فرۆشتنی ناچارەکی، بڵاوبوونەوەکە پێش بینرابوون لە هاوکۆکەکاندا (کورلێیشنەکان) بپێویت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دابەزینی ڕەفێنس، شلێنەریی کەم و متمانەی گرژ",
+     "t": [
+      "قەرزی هەژمارە متمانەییەکان (Margin Debt) لە تشرینی دووەمدا 88 ملیار دۆلار، واتە 6.1% دابەزی و گەیشتە 1.36 تریلیۆن دۆلار؛ ئەم ژمارەیە لە حوزەیرانی 2026دا گەیشتبووە لووتکەی 1.50 تریلیۆن دۆلار. دابەزینەکە هاوکات لەگەڵ فرۆشتنی ناچارەکیی پشکەکانی نیوەگەیەنەر (سەمیکۆنداکتەر) ڕووی دا.",
+      "تێبینییەکەی گۆڵدمەن ساچس لە 20ی تشرینی دووەمدا قووڵایی باشترین ئاستی دفتەری داواکاری گرێبەستە ئایندەیییەکانی E-miniـی پێنەرسەی S&P 500 بە 1.5 ملیۆن دۆلار خەمڵاند، لە کاتێکدا ناونجی ماوەدرێژ 13 بۆ 18 ملیۆن دۆلارە و سنووری گرژی بە 7 ملیۆن دۆلار دیاری کراوە.",
+      "هاوکات سپریدی پڕمەترسی 71 خاڵی بنکە فراوان بووە و گەیشتووەتە 385 و نرخی ریپۆی کۆتایی ساڵ نزیکەی 4.34%، واتە 9 خاڵی بنکە سەرووتر لە مەودای ئامانجی فیدڕال ڕێزەو، نرخ بۆ دانراوە. لەگەڵ ئەوەشدا S&P 500 لە مانگێکدا 2.42% و زێڕ 2.61% بەرز بوونەتەوە، بەڵام بیتکۆین -21.6% گۆڕانی بەسەردا هاتووە. پرسیارەکە ئەوەیە: بڵاوبوونەوەکە لە کوێدا دەجولێت و لە کوێدا ڕادەوەستێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوە وەک کەناڵ، نەک تەنها هاوکۆکی (کورلێیشن)",
+     "t": [
+      "بڵاوبوونەوەی مەترسی واتە گواستنەوەی شۆک لە بازاڕێکەوە بۆ بازاڕێکی تر، زیاتر لەوەی کە وابەستەییی ئاساییی دوو بازاڕ ڕوونی دەکاتەوە. فوربز و ریگۆبۆن پیشانییان دا کە ضریبی هاوکۆکی وابەستەیە بە نوسانی بازاڕەوە و دوای ڕاستکردنەوەی ئەم لارێییە، لە چەند قەیرانێکی گەورەدا بەرزبوونەوەیەک لە هاوکۆکەکاندا نەبینرا؛ ئەوان جووڵەی بەرزی هەمیشەیییان ناونا «وابەستەییی هاوبەش». کەواتە پێوانەکردن تەنها بە هاوکۆکییەوە چەواشەکارانەیە.",
+      "ڕێبازی کەناڵ‌تەوەر دەپرسێت شۆکەکە لە چ ڕێگەیەکەوە دەگوازرێتەوە: (1) ڕێکخستنەوەی سەبەتە لەنێوان بازاڕەکاندا، (2) شلێنەری و فرۆشتنی ناچارەکی، (3) ڕەفێنس (ئەوێرم) و بارمتە، (4) دابینکردنی داراییی کورتماوە. هەر کەناڵێک نیشانەی بینراوی خۆی هەیە و دەتوانێت پێش گۆڕانی هاوکۆکەکان ئاگاداری بدات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە ڕێکخستنەوەی سەبەتەوە تا کۆتایییەکانی دابەشبوون",
+     "t": [
+      "کۆدرێس و پریستکەر (2002) پیشانییان دا کە وەبەرهێنەران بە ڕێکخستنەوەی دووبارەی ڕووبەڕووبوونەوەی سەبەتەکەیان، شۆکە تایبەتەکانی بازاڕێک بۆ بازاڕەکانی تر دەگوازنەوە؛ ئەم مۆدێلە دەتوانێت تەنانەت بێ هەواڵ و لەنێوان ئەو بازاڕانەشدا کە مەترسییە گشتییە ڕاستەوخۆیە هاوبەشەکانیان نییە، بڵاوبوونەوە دروست بکات و توندییەکەی پشت بە ڕێژەی نەگونجانی زانیاریی هەر بازاڕێک دەبەستێت.",
+      "بروونەرمایر و پیدەرسەن (2005) پیشانییان دا کاتێک مامەڵەکارێک ناچار بە فرۆشتن دەبێت، کەسانی تریش دەفرۆشن و پاشان دەکڕنەوە; نرخ زیاتر لە پێویست دەجووڵێت، بازاڕ ڕێک لەو کاتەی کە زۆرترین پێویستی بە شلێنەری هەیە کەمدەبێتەوە و قەیران دەتوانێت لەنێوان مامەڵەکاران و بازاڕەکاندا سەرڕێژ بکات.",
+      "لۆنگین و سۆلنیک (2001) بۆیان دەرکەوت کە گریمانەی ئاسایی‌بوونی فرەگۆڕاو بۆ کۆتاییی نەرێنی ڕەت دەکرێتەوە و هاوکۆکی لە بازاڕە دابەزیوەکاندا زیاد دەکات، نەک لە بەرزبووەوەکاندا. پێوانەی CoVaR لە ئەدریان و بروونەرمایرەوە گۆڕانی بەهای مەترسی‌کەوتوو لە تەواوی سیستەمەکەدا بە مەرجی گرژی لە بەشێکدا دەپێوێت؛ واتە تەرکیز لەسەر کۆتایییەکان لە جیاتی ناونج.",
+      "دایبۆڵد و یڵماز (2012) بە لێکجیابوونەوەی واریانسی هەڵەی پێشبینی پیشانییان دا کە سەرڕێژی نوسان لەنێوان پشک، قەواڵە، دراو و کاڵاکانی ئەمریکادا تا پێش قەیرانی دارایی سنووردار بوو و بە توندبوونەوەی قەیرانەکە زیاد بوو; بەتایبەت لە بازاڕی پشکەوە بۆ بازاڕەکانی تر دوای مایەپوچبوونی لێمان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی پەستانی کەناڵەکان لە چوار هەنگاودا",
+     "t": [
+      "هەنگاوی یەکەم، کەناڵی ڕەفێنس: دابەزینی قەرزی هەژمارە متمانەییەکان لە لووتکە و خێراییی مانگانەکەی بپێون; کەمبوونەوەی خێرا واتە فرۆشتنی ناچارەکی لە ئارادایە.",
+      "هەنگاوی دووەم، کەناڵی شلێنەری: قوڵایی دفتەری داواکاری دابەش بکەن بەسەر ئاستانەی گرژیدا; ڕێژەی کەمتر لە 1 واتە داواکارییە ئاسایییەکان نرخەکە دەجووڵێنن.",
+      "هەنگاوی سێیەم، کەناڵی متمانە و دابینکردنی دارایی: فراوانبوونی ڕێژەییی سپریدی پڕمەترسی و دووریی نرخی ریپۆ لە بنکەی مەودای ئامانج تۆمار بکەن.",
+      "هەنگاوی چوارەم، دەرئەنجام: قازانج و هاوکۆکیی کۆتاییی پۆلەکان لە ڕۆژانی دابەزینی تونددا جیا لە ڕۆژانی ئاسایی هەژمار بکەن و هاوکۆکییەکە بۆ کاریگەریی نوسان ڕاست بکەنەوە.",
+      "فرۆشتنی ناچارەکیی ناشی لە سەقفەی ڕەفێنس بۆ سەبەتە فرەدارایییە ڕەفێنسکراوەکان شۆک بکەن (سیمیولەیشنی بۆ بکەن); ئەمە هەمان میکانیزمی ڕێکخستنەوەیە کە شۆکی پۆلێک دەباتە پۆلێکی تر."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە دابەزینی بیتکۆینەوە تا فرۆشتنی پشک",
+     "t": [
+      "1) کەناڵی ڕەفێنس: دابەزینی قەرزی متمانەیی لە لووتکەی 1.50 بۆ 1.36 تریلیۆن دۆلار یەکسانە بە 9.33% و دابەزینی 6.1 لە سەدیی ئەو لە تەنها یەک مانگدا، واتە تشرینی دووەم، ڕووی داوە.",
+      "2) کەناڵی شلێنەری: قوڵایی 1.5 ملیۆن دۆلاری تەنها 11.5%ی بنی ناونجی ماوەدرێژە و ڕێژەکەی بۆ سنووری گرژی 0.21ە; زۆر کەمتر لە 1.",
+      "3) کەناڵی متمانە: سپریدی پڕمەترسی لە 314ەوە گەیشتووەتە 385 کە 22.6% فراوانبوونە; کەناڵی دابینکردنی دارایی بە دووریی 9 خاڵی بنکەیی ریپۆوە، گرژییەکی نەرم دەردەخات.",
+      "4) شۆککردنی ڕێکخستنەوە: سندوقێکی خەیاڵی بە سرمایەی 100,000 دۆلار و ڕەفێنسی 2 لە بەرچاو بگرن کە 150,000 دۆلار پشک و 50,000 دۆلار بیتکۆینی هەیە. دابەزینی مانگانەی -21.6%ی بیتکۆین زیانێکی یەکسان بە 10800 دۆلار دروست دەکات; سەرمایە دەگاتە 89200 و پێگەکانیش دەگەنە 189200 دۆلار.",
+      "5) فرۆشتنی ناچارەکی: بۆ گەڕانەوە بۆ ڕەفێنسی 2، سەقفی پێگە 178400 دۆلارە و سندوقەکە دەبێت 10800 دۆلار بفرۆشێت. ئەگەر فرۆشتنەکە بە ڕێژەی کێشەکان بێت، پشکی پشکەکان 0.7928 و فرۆشتنی پشک نزیکەی 8562 دۆلارە; واتە ئەو شۆکەی کە لە بیتکۆینەوە دەستی پێکرد، زیاتر لە سێ‌چواری فرۆشتنەکەی لە بازاڕی پشکدا ئەنجام دەدات، بێ هیچ هەواڵێکی تازە دەربارەی پشک.",
+      "6) کۆتاییی خشتەکە: سێ کەناڵی ڕەفێنس، شلێنەری و متمانە چالاکن، بەڵام گەشەی 2.42%ی مانگانەی S&P 500 و 2.61ی زێڕ پیشان دەدات کە دەرئەنجام لە ئاستی پێڕسەکاندا هێشتا سنووردار ماوەتەوە و فشار لە دارایییە پڕرەفێنسەکاندا چڕ بووەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور ببن",
+     "t": [
+      "بەروردکردنی هاوکۆکیی ماوەی پڕنوسان لەگەڵ ماوەی ئارامدا بەبێ ڕاستکردنەوەی نوسان، بڵاوبوونەوەی چەواشە پیشان دەدات; هەمیشە کاریگەریی نوسان جیا بکەنەوە.",
+      "داتاکانی شلێنەری و ڕەفێنس بە دواکەوتنەوە بڵاو دەبنەوە; ژمارەی 20ی تشرینی دووەم یان ڕاپۆرتی مانگانە ڕەنگە دۆخی ئەمڕۆ پیشان نەدەن. شۆککردنی فرۆشتنی ناچارەکی مەزەندەکراوە و ڕەفتاری ڕاستەقینەی سندوقەکان جیاوازە.",
+      "کۆتاییی نەرێنیی دابەشبوون بە گریمانەی ئاسایی‌بوون شایەنی ڕوونکردنەوە نییە; بۆ سەبەتەی فرەدارایی، تاقیکردنەوەی پەستان بە هاوکۆکیی سەردەمی دابەزین ئەنجام بدەن و سەقفی ڕەفێنس پێش قەیران دیاری بکەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر کەناڵێکی بڵاوبوونەوە نیشانەیەکی بینراو و ئاستانەیەکی ژمارەییتان پێناسە کردووە؟",
+    "هاوکۆکەکانتان بۆ کاریگەریی نوسان ڕاست کردووەتەوە؟",
+    "هاوکۆکیی ڕۆژانی دابەزینی توندتان جیا لە ڕۆژانی ئاسایی پشکنیوە؟",
+    "فرۆشتنی ناچارەکیی ناشی لە سەقفی ڕەفێنسی سەبەتەکەی خۆتان شۆک کردووە؟",
+    "مێژووی هەر داتایەک لە تەنیشت ژمارەکەیەوە تۆمار کردووە؟"
+   ],
+   "mistakes": [
+    "یەک زانینی هەر بەرزبوونەوەیەکی هاوکۆکی لەگەڵ بڵاوبوونەوەدا.",
+    "گوێپێنەدانی بڵاوبوونەوەی بێ هەواڵ لە ڕێگەی ڕێکخستنەوەی سەبەتە لەنێوان بازاڕە پەیوەندیدارەکاندا.",
+    "پشتبەستن بە گریمانەی دابەشبوونی ئاسایی بۆ خەمڵاندنی زیان لە کۆتاییی نەرێنیدا.",
+    "گریمانەی شلێنەریی جێگیر لەو کاتەی کە زۆرترین پێویستی پێی دەبێت."
+   ],
+   "terms": [
+    [
+     "Financial Contagion",
+     "گواستنەوەی شۆک لە بازاڕێک یان دارایییەکەوە بۆ یەکێکی تر، زیاتر لە وابەستەییی ئاسایی لەنێوانیاندا."
+    ],
+    [
+     "Cross-Market Rebalancing",
+     "ڕێکخستنەوەی دووبارەی ڕووبەڕووبوونەوەی سەبەتە دوای شۆک لە بازاڕێکدا کە پەستانی کڕین یان فرۆشتن دەباتە بازاڕەکانی تر."
+    ],
+    [
+     "CoVaR",
+     "بەهای مەترسی‌کەوتوو لە تەواوی سیستەمەکەدا بە مەرجی کەوتنە ناو دۆخی گرژیی بەشێکەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2179,5 +2351,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:17+00:00"
+  }
  }
 }

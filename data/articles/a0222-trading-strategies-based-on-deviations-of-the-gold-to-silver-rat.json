@@ -425,6 +425,174 @@
      "معاوضهٔ اونسی؛ جابه‌جایی دارایی فیزیکی میان دو فلز بر اساس آستانه‌های نسبت."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on the historical mean deviation of the gold-to-silver ratio",
+   "dek": "Understand that the \"historical mean\" of the gold-to-silver ratio is itself a modeling choice and that mean-reversion strategies—from ounce switching between the two metals to percentage thresholds—operate on specific assumptions; calculated step-by-step using December 22 prices.",
+   "sections": [
+    {
+     "h": "Context: The ratio near 88 following silver's decline from its January peak",
+     "t": [
+      "Gold closed at $3607.3 and silver at $40.977 on December 22. The one-year change for gold is −17.78% and for silver is −38.7%; silver's nearly double decline has pushed the gold-to-silver ratio to recent highs. FXEmpire reported the spot ratio at 85.85 on December 18, while silver had previously reached a 52-week low of $37.955.",
+      "Silver is approximately 65% below its January 29 historical peak of $121, and Managed Money at COMEX holds the largest net short position since February 2024, whereas they have been net long 90% of the time over the past 20 years. According to the position reports, this group holds 107,629 net long contracts in gold and 4,428 net short contracts in silver.",
+      "The December 10 decline repeated a familiar pattern: spot gold fell 3.9% and spot silver fell 8.0%. In downside shocks, silver moves approximately twice as much as gold, and the ratio rises."
+     ]
+    },
+    {
+     "h": "Concept: Which historical mean?",
+     "t": [
+      "The mean deviation strategy assumes the gold-to-silver ratio oscillates around an equilibrium level and that a large distance from it will close sooner or later. However, there is no single \"mean\": a summary of the modern era places the mean range between 40 and 60, and an econometric estimate reported a long-term equilibrium of 59.65; while the same ratio reached a record of 123 in 2020 and fell to 43 in January of this year.",
+      "The choice of the historical window determines the thresholds and, consequently, the signal. A hundred-year, ten-year, or one-year window each provides a different mean, and if the equilibrium level itself has shifted over time, the distance from the all-period mean is not a sign of being cheap or expensive, but a sign of a regime change.",
+      "The ratio does not indicate price direction: the closing of the gap can occur through the growth of silver or the decline of gold."
+     ]
+    },
+    {
+     "h": "Research evidence: Periodic cointegration and shifting equilibrium",
+     "t": [
+      "Engle and Granger formulated the cointegration framework: two non-stationary series are cointegrated if their linear combination is stationary, and they proposed a two-step method to test it. The ratio mean-deviation strategy is, in fact, an implicit assumption of cointegration with a vector of 1 and -1 in log prices.",
+      "Escribano and Granger, using monthly data from 1971 to 1990, found that the cointegration of gold and silver held only in certain periods and that for the entire sample, dummy variables were needed for the intercept of the long-term relationship; meaning the equilibrium level has shifted. They confirmed a strong contemporaneous relationship between the returns of the two metals, but the out-of-sample dependency was weaker.",
+      "Gatev, Goetzmann, and Rouwenhorst showed that a simple pairs-trading rule on close substitutes yielded annual excess returns of up to 11% and profited from temporary mispricing. Roberts also showed with data from 14 metals that price contraction periods are usually longer than expansion periods; therefore, the expectation of a rapid gap closure following a decline may not materialize."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three strategy families",
+     "t": [
+      "Percentage threshold: Calculate the percentage deviation of the ratio from the selected mean and define entry only at large, pre-determined deviations; update the mean with a rolling window to reflect equilibrium shifts.",
+      "Ounce switching (Ratio Switching): The holder of the physical metal exchanges gold for silver at a high ratio and silver for gold at a low ratio to increase their total number of gold ounces. This strategy is indifferent to the dollar price direction but bears the exchange cost and physical premium.",
+      "Financial pairs trade: Buying one metal and selling the other with equal dollar value in the futures market; in this case, the risk of margin, contract roll, and the volatility differential of the two legs are added.",
+      "In all three, observe the position of large trader groups alongside the signal; the record net short position in silver can lead to a sharp reversal or be a sign of a continuing trend."
+     ]
+    },
+    {
+     "h": "Example using today's data: Deviation, two paths of closure, and ounce switching",
+     "t": [
+      "Step 1, ratio and deviation: The ratio with December 22 prices is 88.03; 2.18 units higher than the spot figure of 85.85 on December 18. Its deviation from the estimated equilibrium of 59.65 is approximately 47.58%.",
+      "Step 2, two paths of closure: If gold remains constant, silver must reach approximately $60.47, meaning a 47.57% growth. If silver remains constant, gold must reach approximately $2444.28, meaning a 32.24% decline. The ratio does not distinguish between these two paths.",
+      "Step 3, ratio one year ago: From the one-year change of the two metals, the ratio change coefficient is 1.3413; meaning the ratio has risen by approximately 34.13% and was about 65.63 a year ago. The one-year mean of the ratio is therefore far from the equilibrium of 59.65, and the window choice changes the signal.",
+      "Step 4, ounce switching: A holder of a hypothetical 10 ounces of gold receives 880.3 ounces of silver at a ratio of 88.03. If the ratio hypothetically returns to 70 and a reverse exchange is performed, 12.58 ounces of gold—meaning 25.8% more ounces—is obtained. But if the ratio reaches 100 as in March 2025, returning to gold yields only 8.803 ounces, meaning 11.97% less; before costs.",
+      "Step 5, weekly sensitivity: With a weekly change of −3.5% for gold and −4.57% for silver, the ratio has risen by approximately 1.12% in one week; in downside shocks, the ratio usually moves to the detriment of someone who assumed silver was cheap."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The all-period mean is misleading if the equilibrium level has shifted; the gold and silver relationship has only been cointegrated in certain periods.",
+      "The ratio can move further from the mean for months; the record of 123 in 2020 showed that a large deviation can become even larger, and metal price contraction periods are longer than expansion periods.",
+      "Futures and spot prices provide different ratios, and part of the gap is the maturity difference, not a signal. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have explicitly selected and recorded the mean calculation window.",
+    "You have tested for the existence of cointegration on the same window.",
+    "You have calculated both paths of gap closure.",
+    "You have deducted the exchange cost, physical premium, or contract roll from the returns.",
+    "You have examined the position of large trader groups alongside the signal."
+   ],
+   "mistakes": [
+    "Using a fixed \"historical mean\" for all periods.",
+    "Interpreting a high ratio as a prediction of silver growth.",
+    "Comparing today's futures ratio with the reported spot ratio.",
+    "Ignoring silver's higher volatility in downside shocks."
+   ],
+   "terms": [
+    [
+     "Gold-Silver Ratio",
+     "Gold-to-silver ratio; the number of silver ounces equal in value to one ounce of gold."
+    ],
+    [
+     "Cointegration",
+     "Cointegration; the stationarity of a linear combination of two non-stationary price series."
+    ],
+    [
+     "Ratio Switching",
+     "Ounce switching; moving physical assets between the two metals based on ratio thresholds."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێبازەکانی مامەڵەکردن کە پشت بە لادان لە تێکڕای مێژوویی ڕێژەی طلا بە نقره دەبەستن",
+   "dek": "تێبگە لەوەی کە «تێکڕای مێژوویی»ی ڕێژەی طلا بە نقره خۆی هەڵبژاردەیەکی مۆدێلسازییە و ستراتیژەکانی لادان لە تێکڕا، لە ئاوقۆڕکێی ئۆنسی نێوان دوو کانزاکە تاوەکو سنوورەکانی ڕێژەیی، بە چ مەرجێک کار دەکەن؛ بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر نرخەکانی ٢٢ی کانونی یەکەم.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕێژەی نزیکەی ٨٨ لە پاش دابەزینی نقره لە لووتکەی کانوونی دووەم",
+     "t": [
+      "طلا لە ٢٢ی کانونی یەکەم لە ٣٦٠٧.٣ دۆلار و نقره لە ٤٠.٩٧٧ دۆلار داخرا. گۆڕانکاریی یەک ساڵەی طلا −١٧.٧٨ درصد و نقره −٣٨.٧ درصدە؛ دابەزینی نزیکەی دوو ئەوەندەی نقره، ڕێژەی طلا بە نقرەی گەیاندووەتە بەرزترین ئاستەکانیمدد. FXEmpire ڕێژەی نەقدی لە ١٨ی کانونی یەکەم بە ٨٥.٨٥ ڕاگەیاند، لە کاتێکدا نقره پێشتر گەیشتبوو بە نزمترین ئاستی ٥٢ هەفتەیی ٣٧.٩٥٥ دۆلار.",
+      "نقره نزیکەی ٦٥ درصد لە خوار لووتکەی مێژوویی ١٢١ دۆلاریی ٢٩ی کانوونی دووەمەوەیە و بەڕێوەبەرانی پارە (Managed Money) لە کامکس گەورەترین پێگەی فرۆشتنی خاوێنیان لە شوباتی ٢٠٢٤ەوە هەیە، لە کاتێکدا لە ٢٠ ساڵی ڕابردوودا ٩٠ درصدی کاتەکان کڕیاری خاوێن بوون. بەپێی ڕاپۆرتی پێگەکان، ئەم گرووپە لە طلا ١٠٧,٦٢٩ گرێبەستی کڕینی خاوێن و لە نقره ٤,٤٢٨ گرێبەستی فرۆشتنی خاوی هەیە.",
+      "دابەزینی ١٠ی کانونی یەکەم هێما ناسراوەکەی دووبارە کردەوە: طلا‌ی نەقدی ٣.٩ درصد و نقرەی نەقدی ٨.٠ درصد دابەزین. لە شۆکە دابەزینەکاندا، نقره نزیکەی دوو ئەوەندەی طلا دەجووڵێت و ڕێژەکە بەرز دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: کام تێکڕای مێژوویی؟",
+     "t": [
+      "ستراتیژی لادانی تێکڕا (Mean Deviation) پێشبینی دەکات کە ڕێژەی طلا بە نقره دەوروبەری ئاستێکی هاوسەنگ دەسوورێتەوە و دوورکەوتنەوەی زۆر لەو ئاستە، زوو یان درەنگ دادەخرێت. بەڵام «تێکڕا»ی یەکگرتوو بوونی نییە: کورتەیەک لە سەردەمی مۆدێرن، مەودای تێکڕا بە ٤٠ تا ٦٠ دەزانێت و خەمڵاندنێکی ئابووریی پێوانەیی هاوسەنگی درێژخایەنی بە ٥٩.٦٥ ڕاگەیاندووە؛ لە کاتێکدا هەمان ڕێژە لە ساڵی ٢٠٢٠دا گەیشتە پێوانەی ١٢٣ و لە کانوونی دووەمی ئەمساڵدا تا ٤٣ دابەزی.",
+      "هەڵبژاردەی پەنجەرەی مێژوویی، سنوورەکان و لە ئەنجامدا نیشانەکە دیاری دەکات. پەنجەرەی سەد ساڵە، دەی ساڵە یان یەک ساڵە هەر یەکەو تێکڕایەکی جیاواز دەدەن و ئەگەر ئاستی هاوسەنگی خۆی لە کاتی گۆڕاندا جێگۆڕکێی پێ کرابێت، دوورکەوتنەوە لە تێکڕای گشتی ماوەکە نیشانەی هەرزانی یان گراننییە بەڵکو نیشانەی گۆڕانی ڕژێمە.",
+      "ڕێژەکە ئاراستەی نرخ ناڵێت: داخستنی مەوداکە دەکرێت بە گەشەی نقره یان بە دابەزینی طلا ڕووبدات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: پێکەوەکۆبوونەوەی خولیی و هاوسەنگی جێگۆڕکێکار",
+     "t": [
+      "Engle و Granger چوارچێوەی پێکەوەکۆبوونەوەیان داکۆکی کرد: دوو زنجیرەی ناڕاوەستاو پێکەوە کۆبوونەتەوە ئەگەر تێکەڵەی هێڵییان ڕاوەستاو بێت، و بۆ تاقیکردنەوەی ڕێگەی دوو قۆناغی پێشنیار کرد. ستراتیژی لادانی تێکڕای ڕێژەکە، لە ڕاستیدا پێشبینی پەنهانی پێکەوەکۆبوونەوەیە بە وێکتۆری ١ و نەرێنی ١ لە لۆگاریتمی نرخەکاندا.",
+      "Escribano و Granger بە داتای مانگانەی ١٩٧١ تا ١٩٩٠ بۆیان دەرکەوت کە پێکەوەکۆبوونەوەی طلا و نقره تەنها لە هەندێک خولدا بەرقەرار بووە و بۆ گشت نموونەکە پێویستی بە گۆڕاوی دەستکرد هەیە بۆ پانایی سەرەتا لە پەیوەندی درێژخایەنددا؛ واتە ئاستی هاوسەنگی جێگۆڕکێی پێ کراوە. ئەوان پەیوەندی هاوکاتی بەهێزی نێوان قازانجی دوو کانزاکەیان پەسەند کرد، بەڵام پشتپێبەستن لە دەرەوەی نموونەکە لاوازتر بوو.",
+      "Gatev، Goetzmann و Rouwenhorst دەرخستن کە یاسای سادەی جووتە مامەڵەکان لەسەر جێگرەوە نزیکەکان قازانجی زیادەی ساڵانەی تا ١١ درصدی هەبووە و لە بەهای هەڵەی کاتی سوودمەند دەبێت. Robertsیش بە داتای ١٤ کانزا دەرخستن کە خولەکانی گرژبوونی نرخ بە گشتی درێژترن لە خولەکانی فراوانبوون؛ بۆیە چاوەڕوانی داخستنی خێرای مەوداکە لە پاش دابەزینێک لەوانەیە نەبێتە دی"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ خێزانی ستراتیژی",
+     "t": [
+      "سنووری ڕێژەیی: لادانی ڕێژەیی ڕێژەکە لە تێکڕای هەڵبژێردراو هەژمار بکە و هاتنەژوورەوە تەنها لە لادانە گەورەکان و لەپیشەوەدیاریکراوەکاندا پێناسە بکە؛ تێکڕاکە بە پەنجەرەی غلتان نوێ بکەرەوە تاکو جێگۆڕکێی هاوسەنگی تیایدا ڕەنگ بداتەوە.",
+      "ئاوقۆڕکێی ئۆنسی (Ratio Switching): خاوەنی کانزا فیزیکییەکە لە ڕێژەی بەرزدا طلا بە نقره و لە ڕێژەی نزمدا نقره بە طلا دەگۆڕێتەوە تاکو ژمارەی ئۆنسەکانی طلا‌ی خۆی زیاد بکات. ئەم ستراتیژە گوێ بە ئاراستەی نرخ بە دۆلار نادات، بەڵام تێچووی ئاوقۆڕکێ و جیاوازی فیزیکی هەڵدەگرێت.",
+      "جووتە مامەڵەی دارایی: کڕینی کانزایەک و فرۆشتنی ئەوی تر بە بەهای دۆلاری یەکسان لە بازاڕی داهاتوودا؛ لەم بارودۆخەدا مەترسی بارمتە، رۆڵی گرێبەست و جیاوازی نوسانی دوو لا زیاد دەبێت.",
+      "لە هەرسێکیاندا، پێگەی گرووپە گەورەکانی مامەڵەکەری لە تەنیشت نیشانەکە ببینە؛ پێگەی فرۆشتنی خاوێنی کەم-پێشینە لە نقرەدا دەکرێت هەم ببێتە هۆی گەڕانەوەیەکی تیژ و هەم نیشانەی ڕەوتی بەردەوام."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لادان، دوو ڕێگای داخستن و ئاوقۆڕکێی ئۆنسی",
+     "t": [
+      "هەنگاوی ١، ڕێژە و لادان: ڕێژەکە بە نرخەکانی ٢٢ی کانونی یەکەم ٨٨.٠٣یە؛ ٢.١٨ یەکە بەرزتر لە ژمارەی نەقدی ٨٥.٨٥ لە ١٨ی کانونی یەکەم. لادانی لە هاوسەنگی خەمڵێنراوی ٥٩.٦٥ نزیکەی ٤٧.٥٨ درصدە.",
+      "هەنگاوی ٢، دوو ڕێگای داخستن: ئەگەر طلا بە جێگیری بمێنێتەوە، نقره دەبێت بگاتە نزیکەی ٦٠.٤٧ دۆلار، واتە ٤٧.٥٧ درصد گەشە. ئەگەر نقره بە جێگیری بمێنێتەوە، طلا دەبێت بگاتە نزیکەی ٢٤٤٤.٢٨ دۆلار، واتە ٣٢.٢٤ درصد دابەزین. ڕێژەی نێوان ئەم دوو ڕێگایە جیاکاری ناکات.",
+      "هەنگاوی ٣، ڕێژەی ساڵێک پێش ئێستا: لە گۆڕانکاریی یەک ساڵەی دوو کانزاکە، ضریبی گۆڕانی ڕێژەکە ١.٣٤١٣یە؛ واتە ڕێژەکە نزیکەی ٣٤.١٣ درصد بەرز بووەتەوە و ساڵێک پێش ئێستا نزیکەی ٦٥.٦٣ بووە. تێکڕای یەک ساڵەی ڕێژەکە لەبەر ئەوە لەگەڵ هاوسەنگی ٥٩.٦٥ دوورییەکی زۆری هەیە و هەڵبژاردەی پەنجەرە نیشانەکە دەگۆڕێت.",
+      "هەنگاوی ٤، ئاوقۆڕکێی ئۆنسی: خاوەنی ١٠ ئۆنسی طلا‌ی خەیاڵی، لە ڕێژەی ٨٨.٠٣ بەرامبەر ٨٨٠.٣ ئۆنس نقره وەردەگرێت. ئەگەر ڕێژەکە بە شێوەیەکی خەیاڵی بگەڕێتەوە بۆ ٧٠ و ئاوقۆڕکێی پێچەوانە ئەنجام بدرێت، ١٢.٥٨ ئۆنس طلا، واتە ٢٥.٨ درصد ئۆنس زیاتر، بەرهەم دێت. بەڵام ئەگەر ڕێژەکە وەکو ئازاری ٢٠٢٥ بگاتە ١٠٠، گەڕانەوە بۆ طلا تەنها ٨.٨٠٣ ئۆنس، واتە ١١.٩٧ درصد کەمتر، دەدات؛ پێش تێچوونەکان.",
+      "هەنگاوی ٥، هەستیاری هەفتانە: بە گۆڕانی هەفتانەی −٣.٥ درصدی طلا و −٤.٥٧ درصدی نقره، ڕێژەکە لە یەک هەفتەدا نزیکەی ١.١٢ درصد بەرز بووەتەوە؛ لە شۆکە دابەزینەکاندا، ڕێژەکە بە گشتی بە زەرەری ئەو کەسە دەجووڵێت کە نقرەی بە هەرزان دانابووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆتیان لێ بپارێزیت",
+     "t": [
+      "تێکڕای گشتی ماوەکە لە کاتی جێگۆڕکێی ئاستی هاوسەنگیدا هەڵخەڵەتێنەرە؛ پەیوەندی طلا و نقره تەنها لە هەندێک خولدا پێکەوەکۆبووەوەیە.",
+      "ڕێژەکە دەکرێت بۆ چەندین مانگ لە تێکڕاکە دوورتر بمێنێتەوە؛ پێوانەی ١٢٣ لە ساڵی ٢٠٢٠دا دەرخست کە لادانی گەورە دەکرێت گەورەتریش بێت، و خولەکانی گرژبوونی نرخ کانزاکان درێژترن لە فراوانبوون.",
+      "نرخی داهاتوو و نەقدی ڕێژەی جیاواز دەدەن و بەشێک لە مەوداکە، جیاوازی کاتی گەیشتنە نەک نیشانە. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەنجەرەی هەژمارکردنی تێکڕات بە ئاشکرا هەڵبژاردووە و تۆمار کردووە.",
+    "بوونی پێکەوەکۆبوونەوەت لەسەر هەمان پەنجەرە تاقی کردووەتەوە.",
+    "هەردوو ڕێگای داخستنی مەوداکەت هەژمار کردووە.",
+    "تێچووی ئاوقۆڕکێ، جیاوازی فیزیکی یان رۆڵی گرێبەستت لە قازانج کەم کردووەتەوە.",
+    "پێگەی گرووپە گەورەکانی مامەڵەکەرت لە تەنیشت نیشانەکە پشکنیوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی «تێکڕای مێژوویی»ی جێگیر بۆ هەموو خولەکان.",
+    "لێکدانەوەی ڕێژەی بەرز وەک پێشبینی گەشەی نقره.",
+    "بەراوردکردنی ڕێژەی داهاتووی ئەمڕۆ لەگەڵ ڕێژەی نەقدی ڕاگەیەندراو.",
+    "پشتگوێخستنی نوسانی زیاتری نقره لە شۆکە دابەزینەکاندا."
+   ],
+   "terms": [
+    [
+     "Gold-Silver Ratio",
+     "ڕێژەی طلا بە نقره؛ ژمارەی ئۆنسەکانی نقرە کە یەکسانە بە نرخی یەک ئۆنس طلا."
+    ],
+    [
+     "Cointegration",
+     "پێکەوەکۆبوونەوە؛ ڕاوەستاوی تێکەڵەی هێڵیی دوو زنجیرەی نرخی ناڕاوەستاو."
+    ],
+    [
+     "Ratio Switching",
+     "ئاوقۆڕکێی ئۆنسی؛ جێگۆڕکێی دارایی فیزیکی نێوان دوو کانزاکە لەسەر بنەمای سنوورەکانی ڕێژە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1624,5 +1792,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:05+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:16+00:00"
+  }
  }
 }

@@ -391,6 +391,95 @@
      "قاعده‌ای که پیش از رویداد نوشته می‌شود تا تصمیم حین تنش به اجرای آن محدود شود، نه به قضاوت لحظه‌ای."
     ]
    ]
+  },
+  "en": {
+   "title": "Trader Behavior Analysis in High-Stress Event Windows",
+   "dek": "Understand how a trader's body and mind react during high-stress event windows, such as interest rate decisions or intense crypto fear waves, what psychophysiological and behavioral research says about it, and how to harness the impact of emotion on trade volume and decisions using pre-committed quantitative rules.",
+   "sections": [
+    {
+     "h": "Context: Fed Day, VIX Spike, and a Fear Index of 5 out of 100",
+     "t": [
+      "The Federal Reserve raised interest rates by 25 basis points at its December 2026 meeting, bringing them to the 4.00 to 4.25 percent range. According to BabyPips, the dollar initially spiked upon the decision announcement but gave it all back, closing the day down about 0.14 percent, while the 10-year yield dropped 5.5 basis points; meaning the initial reaction direction reversed entirely within that same window.",
+      "One day later, on December 10, the VIX spiked 26.5 percent to close around 26, a level sitting at the 93.8th percentile of the past year. In crypto, the Fear and Greed Index was recorded at 5 out of 100 on December 9, whereas it was 12 a week prior and between 29 and 32 a month prior, with Bitcoin hitting an annual low of $40,832 on December 5.",
+      "Today the picture is calmer: the VIX closed at 17.0 on December 21 and Bitcoin at $48,033.77 on December 22. However, the year-end holidays present another window of latent tension; volume dries up, bid-ask spreads widen, and order slippage increases, as Trade Ideas warns."
+     ]
+    },
+    {
+     "h": "Concept: The High-Stress Event Window and Three Behavioral Channels",
+     "t": [
+      "A high-stress event window is an interval during which uncertainty and the speed of price movement rise abruptly: from a few hours before a scheduled announcement until the market reaction subsides, or periods such as sharp crashes and widespread liquidation of leveraged positions.",
+      "Three behavioral channels become active during this window: the physiological channel (the body's automatic response to price shocks), the attention channel (sudden focus on prominent assets and news), and the asymmetry channel (stronger reaction to bad news). All three channels can widen the gap between the trading plan and actual behavior."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Skin Conductance to Attention-Based Buying",
+     "t": [
+      "By measuring physiological traits such as electrodermal skin conductance and blood volume pulse during live trading sessions on a sample of 10 professional traders, Lo and Repin found a significant correlation between electrodermal response and transient market events, as well as between cardiovascular variable changes and market volatility; the intensity of these responses varied with the trader's experience.",
+      "In a sample of 80 day traders tracked via daily emotional state surveys, Lo, Repin, and Steenbarger found that traders who exhibited more intense emotional reactions to gains and losses—whether positive or negative—registered significantly worse trading performance. Coates and Herbert showed in a London trading floor that a trader's cortisol level rises with the variance of their trading results; meaning market stress translates into hormonal stress.",
+      "Barber and Odean showed that retail investors are net buyers of attention-grabbing stocks because searching through thousands of options is difficult, and attention precedes preferences in determining the choice set. Andersen et al. also observed in the FX market that news surprises generate price jumps, with bad news having a larger impact than good news.",
+      "The Other Side of the Story: Savor and Wilson found that the average excess return on macro announcement days from 1958 to 2009 was 11.4 basis points versus 1.1 basis points on other days, with more than 60 percent of the annual risk premium earned on these days. Thus, the high-stress window is both high-risk and high-reward; the goal is not to eliminate it, but to manage behavior within it."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Three-Stage Protocol for Before, During, and After the Window",
+     "t": [
+      "Before the window: Document direction and range scenarios, set the maximum allowable window loss in dollars, and pre-calculate the volume reduction coefficient based on the ratio of current volatility to normal volatility.",
+      "During the window: In the first minutes following the announcement, when price spikes and reversals are probable, execute only orders that were placed in advance; Fed Day demonstrated that the initial direction can completely reverse.",
+      "After the window: Log every decision with the label \"In Plan\" or \"Emotional\" and evaluate the profit and loss of each group separately; this is the very link between emotion and performance measured by Lo, Repin, and Steenbarger.",
+      "During a phase of intense fear, isolate assets that entered your watchlist solely due to making headline news; the attention-based buying mechanism operates right here."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Quantifying Stress and Adjusting Volume",
+     "t": [
+      "Step 1, announcement window weighting: The ratio of announcement-day excess return to normal-day excess return in the data by Savor and Wilson is 10.36; meaning completely bypassing these days carries a severe opportunity cost.",
+      "Step 2, volatility shock magnitude: The VIX reached approximately 26 after a 26.5 percent spike; thus the previous day's level was about 20.55 and its increase was 5.45 units. The ratio of the December 10 level to today's level (17.0) is 1.53.",
+      "Step 3, pre-committed volume rule: A hypothetical $20,000 account with a normal risk of 1 percent per trade, meaning $200. To keep dollar risk constant in a window with 1.53x volatility, the volume coefficient becomes 0.65 and the normal-volatility-equivalent risk budget is about $130.7. This figure must be determined before the window, not in the middle of it.",
+      "Step 4, fear and price: The Fear and Greed Index went from 12 on December 2 to 5 on December 9, a 58.33 percent drop. Bitcoin rose 17.64 percent from its December 5 low of $40,832 to the December 22 close. This observation is not a prediction, but it shows that selling at the peak of fear is the decision subject to the highest emotional pressure and must be assessed against a written rule."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Physiological evidence has been derived from small samples; Lo and Repin's sample consisted of 10 traders. Treat them as directional indicators, not absolute laws.",
+      "Slippage and price gaps in a low-volume holiday market make losses larger than your estimate; stop-losses in a high-stress window may execute at a distance.",
+      "The VIX ratio only measures S&P 500 implied volatility; for crypto or FX, you must substitute the volatility of that specific market.",
+      "A rule that changes during the window is no longer a rule; apply changes only after the window and using recorded data.",
+      "The hypothetical account figures illustrate the methodology, and there are no signals or price predictions in this text. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Do you have the calendar of the week's high-stress events and the exact announcement times?",
+    "Have you written down the maximum allowable window loss and the volume reduction coefficient before the window starts?",
+    "Are in-window orders restricted exclusively to pre-submitted orders?",
+    "Do you log decisions with the label \"In Plan\" or \"Emotional\"?",
+    "Have you factored price gaps and thin-market slippage into your loss estimation?"
+   ],
+   "mistakes": [
+    "Trading based on the initial reaction direction in the opening minutes of an announcement, while this direction has repeatedly reversed.",
+    "Scaling up volume to recover losses within the same window.",
+    "Buying an asset simply because it is making headlines.",
+    "Completely bypassing announcement days without considering that a large portion of the risk premium is earned on these very days."
+   ],
+   "terms": [
+    [
+     "Event Window",
+     "The time interval surrounding a scheduled event or sudden shock during which uncertainty and the speed of price movement rise."
+    ],
+    [
+     "Electrodermal Response",
+     "Changes in skin electrical conductance in response to a stimulus; an index of emotional arousal measured by Lo and Repin in traders."
+    ],
+    [
+     "Attention-Driven Buying",
+     "Buying assets that have captured attention, because attention precedes preferences in narrowing down the choice set."
+    ],
+    [
+     "Pre-commitment Rule",
+     "A rule written prior to the event so that decisions during stress are limited to its execution rather than moment-to-moment judgment."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2155,5 +2244,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:41+00:00"
+  }
  }
 }

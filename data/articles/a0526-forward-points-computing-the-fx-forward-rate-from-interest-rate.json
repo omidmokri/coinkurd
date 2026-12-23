@@ -485,6 +485,188 @@
      "سررسید غیراستاندارد که امتیاز آن با درون‌یابی میان سررسیدهای مظنه‌شده به دست می‌آید."
     ]
    ]
+  },
+  "en": {
+   "title": "Forward Points: Calculating the forward exchange rate from interest rate differentials with a numerical example",
+   "dek": "A tutorial on quantifying EUR/USD and USD/JPY forward points following the December 2026 decisions by the Federal Reserve, the European Central Bank, and the Bank of Japan; from policy rates to pip quotes and implied rates.",
+   "sections": [
+    {
+     "h": "Context: Three interest rate decisions in ten days and the shifting forward points curve",
+     "t": [
+      "The Federal Reserve raised the target range for the federal funds rate to 4 to 4.25 percent on December 9, 2026, with a 12-to-0 vote; the European Central Bank increased the deposit facility rate from 2.50 to 2.75 percent on December 17, and the Bank of Japan raised the policy rate from 1.25 to 1.50 percent on December 18.",
+      "The EUR/USD reference rate was recorded at 1.069 on December 22, with a one-week change of -0.4 percent and a one-year change of -9.14 percent; USD/JPY was 161.684 on the same day.",
+      "The immediate reaction of the spot rate to these decisions was brief: EUR/USD rose from approximately 1.0709 to 1.0723 after the ECB announcement, fell to 1.0684, and returned to around 1.0706 by 11:00 AM New York time. However, what changed durably was the interest rate differential and, consequently, the \"Forward Points,\" which determine the cost of hedging and the price of each currency forward contract."
+     ]
+    },
+    {
+     "h": "Concept: Forward point, the difference between the forward and spot rates in pips",
+     "t": [
+      "The forward exchange rate (Forward Outright) is derived from the Covered Interest Parity (CIP) condition: the forward rate equals the spot rate multiplied by (1 + quote currency interest rate × time) divided by (1 + base currency interest rate × time). In EUR/USD, the euro is the base currency and the dollar is the quote currency; therefore, when the dollar rate is higher than the euro rate, the forward rate is higher than the spot rate, and the euro has a \"Forward Premium.\"",
+      "The forward point is the difference between the forward and spot rates expressed in pips; the pip in EUR/USD is the fourth decimal place and in USD/JPY is the second decimal place. Interbank traders usually quote points rather than the full forward rate and construct the forward rate by algebraically adding the points to the spot rate.",
+      "The key point is that the forward point is the result of an arbitrage calculation, not the market's forecast of the future currency rate; the euro's forward premium merely reflects the cost of holding dollars against the euro."
+     ]
+    },
+    {
+     "h": "Research evidence: CIP is approximately maintained, but not always and not for free",
+     "t": [
+      "Du, Tepper, and Verdelhan (2018) showed that deviations from CIP after the financial crisis are \"large, persistent, and systematic\" and are not explained for major currencies by credit risk or transaction costs; these deviations are more severe in contracts that sit on bank balance sheets at the end of the quarter.",
+      "Avdjiev, Du, Koch, and Shin (2019) documented a triple relationship: a stronger dollar is associated with larger deviations from CIP and a reduction in cross-border dollar lending by banks. With the -9.14 percent change in EUR/USD over one year, this finding is important for reading today's points.",
+      "A Bank for International Settlements (BIS, 2016) review estimated that a 1 percent increase in the Libor-OIS spread, combined with 1 percent higher demand for hedging, widened the three-month yen/dollar basis by about 45 basis points; the hedge ratio of Japanese life insurers on dollar bonds was about 60 to 70 percent.",
+      "Fama (1984) showed that most changes in forward rates stem from changes in the risk premium, and this premium is negatively correlated with the expected component of the future spot rate; thus, the forward rate is not an unbiased estimator of the future spot rate."
+     ]
+    },
+    {
+     "h": "Analytical framework: From policy rate to point quote and back from points to implied rate",
+     "t": [
+      "Step one is selecting the same-maturity interest rate for both currencies (in practice, OIS or interbank deposit rates). In this article, for clarity, the policy rate has replaced the market rate; this simplification shifts the points by a few pips.",
+      "Step two is adhering to the day-count convention: the dollar and euro are calculated on an \"actual day divided by 360\" basis; the yen in the real market has a 365-day basis, which in the example below is taken as the same basis as the dollar for simplicity.",
+      "Step three is calculating the points for standard maturities (1, 3, and 12 months) and linear interpolation for non-standard dates (Broken Dates).",
+      "Step four is reversing the problem: extract the implied euro interest rate from the points quoted in the market and compare it with the direct rate; the distance between these two is the currency basis that Du and colleagues measured."
+     ]
+    },
+    {
+     "h": "Example using today's data: EUR/USD and USD/JPY forward points",
+     "t": [
+      "Step 1: We take the dollar rate as the midpoint of the 4.00 to 4.25 percent range, i.e., 4.125 percent, and the euro rate as 2.75 percent. For three months (90 days, 360 basis), the dollar factor is 1.0103125 and the euro factor is 1.006875.",
+      "Step 2: The three-month forward rate from the spot rate of 1.069 is 1.07265; meaning the forward point is +36.5 pips and the euro trades at a forward premium.",
+      "Step 3: For one month (30 days), the factors are 1.0034375 and 1.0022917 and the forward rate is 1.07022, meaning +12.2 pips. For one year (360 days), the forward rate is 1.08331 and the point is +143.1 pips, which is an annualized premium of about 1.34 percent.",
+      "Step 4: The common approximation \"spot rate × rate differential × time\" gives 36.75 pips for three months; its error in three months is about 0.25 pips, but it becomes larger in longer maturities because the denominator of the fraction is ignored.",
+      "Step 5: The point for the 45-day non-standard date via linear interpolation between 30 and 90 days is about 18.28 pips. On a hypothetical principal of 1,000,000 euros, 36.5 three-month pips is equivalent to 3,650 dollars difference between the forward and spot rates.",
+      "Step 6 (Reverse): If the market hypothetically quotes the three-month point at +40 pips, the forward rate is 1.073 and the implied euro rate is about 2.62 percent; that is, about 0.13 percentage points below the 2.75 percent rate, a sign of a negative basis.",
+      "Step 7: In USD/JPY, the dollar is the base and higher-rate currency, so the point is negative: with a yen rate of 1.50 percent and a one-year duration, the forward rate is about 157.61 and the forward point is -407.4 pips (the pip in this currency pair is the second decimal place)."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The forward point shifts with every policy decision; the 25-basis-point increase in the euro rate on December 17, assuming the dollar rate remains constant, made the euro's forward premium smaller. A forward contract locked in before the decision has locked in the old point.",
+      "Quarter-end and year-end are periods when deviations from CIP become more severe due to bank balance sheet constraints; the point quoted in late December may differ by a few pips from the theoretical calculation.",
+      "Do not interpret the forward point as a price direction signal; Fama's evidence shows the forward rate is not an unbiased predictor of the future spot rate. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the same-maturity interest rate for both currencies and the execution date of the last policy decision.",
+    "Apply the day-count convention for each currency separately.",
+    "Identify the base and quote currency so the point sign is correct.",
+    "Interpolate for non-standard maturities, rather than rounding to the nearest maturity.",
+    "Compare the implied rate derived from market points with the direct rate and record the basis."
+   ],
+   "mistakes": [
+    "Using linear approximation for one-year and longer maturities.",
+    "Confusing the EUR/USD pip (fourth decimal place) with the USD/JPY pip (second decimal place).",
+    "Interpreting the forward premium as a market expectation for currency appreciation.",
+    "Ignoring the effect of quarter-end and year-end on quotes."
+   ],
+   "terms": [
+    [
+     "Forward Points",
+     "The difference between the forward and spot rates in pips, resulting from the interest rate differential of the two currencies."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "The no-arbitrage condition that links the forward rate to the spot rate and the interest rates of the two currencies."
+    ],
+    [
+     "Cross-Currency Basis",
+     "The distance between the implied rate derived from the swap market and the direct rate; the magnitude of the deviation from CIP."
+    ],
+    [
+     "Broken Date",
+     "A non-standard maturity whose point is obtained by interpolating between quoted maturities."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "خاڵەکانی فۆروارد (Forward Points): هەژمارکردنی ڕێژەی داهاتووی دراو لە جیاوازیی ڕێژەکانی سوود بە نموونەیەکی ژمارەیی",
+   "dek": "پەروەردەی خاڵەکانی فۆروارد EUR/USD و USD/JPY دوای بڕیارەکانی کانوونی یەکەمی 2026ی فیدراڵ ڕێزۆڤ، بانکی ناوەندیی ئەورووپا و بانکی ناوەندیی ژاپۆن؛ لە ڕێژەی سیاسەتییەوە تا بەهای پەیپ و ڕێژەی ناچاری.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتەکە: سێ بڕیاری ڕێژەی سوود لە دە رۆژدا و جووڵەی چەماوەی خاڵەکانی فۆروارد",
+     "t": [
+      "فیدراڵ ڕێزۆڤ لە 9ی کانوونی یەکەمی 2026دا مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە دەنگی 12 بەرامبەر 0 گەیاندە 4 بۆ 4.25 درصد؛ بانکی ناوەندیی ئەورووپا لە 17ی کانوونی یەکەمدا ڕێژەی ئاسانکاریی پاشەکەوتی لە 2.50 بۆ 2.75 درصد بەرزکردەوە و بانکی ناوەندیی ژاپۆن لە 18ی کانوونی یەکەمدا ڕێژەی سیاسەتیی لە 1.25 بۆ 1.50 درصد سەرخست.",
+      "ڕێژەی سەرچاوەی EUR/USD لە 22ی کانوونی یەکەمدا 1.069 تۆمار کرا، بە گۆڕانکاریی یەک هەفتەیی -0.4 درصد و گۆڕانکاریی یەک ساڵەی -9.14 درصد؛ USD/JPYیش لە هەمان ڕووداودا 161.684 بوو.",
+      "کاردانەوەی خێرای ڕێژەی نەقد بەم بڕیارانەوە کورت بوو: EUR/USD دوای ڕاگەیاندنی ڕێژەی بانکی ناوەندیی ئەورووپا لە دەورووبەری 1.0709ەوە تا 1.0723 بەرز بووەوە، تا 1.0684 دابەزی و تا کاتژمێر 11ی بەیانی بە کاتی نیویۆرک بۆ دەورووبەری 1.0706 گەڕایەوە. بەڵام ئەوەی بە شێوازێکی بەردەوام گۆڕا، جیاوازیی ڕێژەی سوود و لە ئەنجامدا «خاڵەکانی فۆروارد» (Forward Points) بوو کە تێچووی پۆشینی مەترسی و نرخی هەر گرێبەستێکی داهاتووی دراو دیاری دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: خاڵی فۆروارد، جیاوازیی ڕێژەی داهاتوو و نەقد بە پێپ",
+     "t": [
+      "ڕێژەی داهاتووی دراو (Forward Outright) لە مەرجی یەکسانیی ڕێژەی سوودی پۆشراو (CIP) دەست دەکەوێت: ڕێژەی داهاتوو یەکسانە بە ڕێژەی نەقد لێکتەنیو لە (1 + ڕێژەی سوودی دراوی بەها × ماوە) دابەش کراوە بەسەر (1 + ڕێژەی سوودی دراوی بنەڕەت × ماوە). لە EUR/USDدا، یۆرۆ دراوی بنەڕەت و دۆلار دراوی بەهایە؛ بۆیە کاتێک ڕێژەی دۆلار لە ڕێژەی یۆرۆ بەرزتر دەبێت، ڕێژەی داهاتوو لە ڕێژەی نەقد بەرزترە و یۆرۆ «سودی فۆروارد» (Forward Premium)ی هەیە.",
+      "خاڵی فۆروارد هەمان جیاوازیی ڕێژەی داهاتوو و نەقدە کە بە پێپ دەردەبڕدرێت؛ پێپ لە EUR/USDدا چوارەم ژمارەی دوای پۆینتە و لە USD/JPYدا دووەم ژمارەی دوای پۆینتە. مامەڵەکەری نێوان بانکییەکان زۆرجار لە جیاتی ڕێژەی تەواوی داهاتوو، خاڵەکان دەبەخشن و ڕێژەی داهاتوو بە کۆکردنەوەی جەبریی خاڵەکان و ڕێژەی نەقد دروست دەکەن.",
+      "خاڵی سەرەکی ئەوەیە کە خاڵی فۆروارد ئەنجامی ئەژماری ئاربیترەژە، نەک پێشبینیی بازاڕ بۆ ڕێژەی داهاتووی دراو; سودی فۆرواردی یۆرۆ تەنها تێچووی پاراستنی دۆلار بەرامبەر یۆرۆ نیشان دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: CIP نزیکەی جێبەجێ دەبێت، بەڵام نەک هەمیشە و نەک بەڕێخۆڕایی",
+     "t": [
+      "Du، Tepper و Verdelhan (2018) پیشانیان دا کە لادان لە CIP دوای قەیرانی دارایی «گەورە، بەردەوام و سیستمییە» و بۆ دراوە سەرەکییەکان بەهۆی مەترسیی متمانەیی یان تێچووی مامەڵەوە روونکردنەوەی بۆ ناکرێت; ئەم لادانانە لەو گرێبەستانەی کە لە کۆتایی وەرزدا لەسەر هاوسەنگیی بانکییەکان جێگیر دەبن، توندترن.",
+      "Avdjiev، Du، Koch و Shin (2019) پەیوەندییەکی سێقۆڵییان تۆمار کرد: دۆلاری بەهێزتر لەگەڵ لادانی گەورەتر لە CIP و کەمبوونەوەی قەرزدانی دۆلاریی پەڕینەوەیی بانکییەکاندا هاتووە. بە گۆڕانکاریی -9.14 درصدی EUR/USD لە ماوەی یەک ساڵدا، ئەم دۆزینەوەیە بۆ خوێندنەوەی خاڵەکانی ئەمڕۆ گرنگە.",
+      "لێکۆڵینەوەی بانکی یەکخستنی نێودەوڵەتی (BIS، 2016) مەزەندەی کرد کە بەرزبوونەوەی 1 درصدی ئیسپریدی Libor-OIS لەگەڵ 1 درصد داواکاریی زیاتر بۆ پۆشین، بیس سێ مانگەی یەن/دۆلاری بە نزیکەی 45 خاڵی بنەڕەت فراوانتر کردووە; ڕێژەی پۆشینی بیمەکارانی تەمەنی ژاپۆنی لەسەر قەواڵە دۆلارییەکان نزیکەی 60 تا 70 درصد بوو.",
+      "Fama (1984) پیشانی دا زۆربەی گۆڕانکارییەکانی ڕێژەی داهاتوو بەهۆی گۆڕانی مەترسییەوەیە و ئەم قازانجە لەگەڵ بەشی چاوەڕوانیی ڕێژەی نەقدری داهاتوودا پەیوەندییەکی نەرێنیی هەیە; کەواتە ڕێژەی داهاتوو خەمڵێنەرێکی ناڕاستەقینە نییە بۆ ڕێژەی نەقدری داهاتوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە ڕێژەی سیاسەتییەوە تا بەهای خاڵ و گەڕانەوە لە خاڵەوە بۆ ڕێژەی ناچاری",
+     "t": [
+      "هەنگاوی یەکەم، هەڵبژاردنی ڕێژەی سوودی هاو-ماوەیە بۆ هەردوو دراو (لە کرداردا ڕێژەکانی OIS یان پاشەکەوتی نێوان بانکی). لەم وتارەدا بۆ ڕووناکی، ڕێژەی سیاسەتی شوێنی ڕێژەی بازاڕی گرتووەتەوە; ئەم ئاسانکارییە خاڵەکان چەند پێپێک دەجووڵێنێت.",
+      "هەنگاوی دووەم، ڕەچاوکردنی گرێبەستی ڕۆژژمێرە: دۆلار و یۆرۆ بە بنەمای «رۆژی ڕاستەقینە دابەش کراوە بەسەر سێ سەد و شەست» هەژمار دەکرێن; یەن لە بازاڕی ڕاستەقینەدا بنەمای سێ سەد و شەست و پێنج ڕۆژەی هەیە کە لە نموونەی خوارەوەدا بۆ سادەیی هەمان بنەمای دۆلاری بۆ وەرگیراوە.",
+      "هەنگاوی سێیەم، هەژمارکردنی خاڵەکان بۆ ماوە ستانداردەکان (1، 3 و 12 مانگ) و ناوەوەپێکردنی هێڵی بۆ ڕێککەوتە ناستانداردەکان (Broken Dates)ە.",
+      "هەنگاوی چوارەم، پێچەوانەکردنەوەی کێشەکەیە: لەو خاڵەی کە لە بازاڕدا بەها دراوە، ڕێژەی سوودی ناچاریی یۆرۆ دەربهێنە و بە ڕێژەی ڕاستەقینە بەراوردی بکە; مەودای نێوان ئەم دووانە هەمان بیسی دراوییە کە Du و هاوکارانی پێوانەیان کردووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر دراوەی ئەمڕۆ: خاڵەکانی فۆروارد EUR/USD و USD/JPY",
+     "t": [
+      "هەنگاوی 1: ڕێژەی دۆلار بە ناوەڕاستی مەودای 4.00 بۆ 4.25 درصد، واتە 4.125 درصد، و ڕێژەی یۆرۆ بە 2.75 درصد دەگرین. بۆ سێ مانگ (90 ڕۆژ، بنەمای 360) ضریبی دۆلار 1.0103125 و ضریبی یۆرۆ 1.006875ە.",
+      "هەنگاوی 2: ڕێژەی داهاتووی سێ مانگە لە ڕێژەی نەقدی 1.069ەوە یەکسانە بە 1.07265؛ واتە خاڵی فۆروارد +36.5 پێپە و یۆرۆ بە سودی فۆرواردەوە مامەڵەی پێوە دەکرێت.",
+      "هەنگاوی 3: بۆ یەک مانگ (30 ڕۆژ) ضریبەکان 1.0034375 و 1.0022917 و ڕێژەی داهاتوو 1.07022یە، واتە +12.2 پێپ. بۆ یەک ساڵ (360 ڕۆژ) ڕێژەی داهاتوو دەبێتە 1.08331 و خاڵ دەبێتە +143.1 پێپ کە سودی ساڵانەی نزیکەی 1.34 درصدە.",
+      "هەنگاوی 4: نزیککردنەوەی باو «ڕێژەی نەقد × جیاوازیی ڕێژە × ماوە» بۆ سێ مانگ 36.75 پێپ دەدات؛ هەڵەکەی لە سێ مانگدا نزیکەی 0.25 پێپە، بەڵام لە ماوە درێژترەکاندا گەورەتر دەبێت چون مەخڕەجی کەرتەکە فەرامۆش کراوە.",
+      "هەنگاوی 5: خاڵی ڕێککەوتی ناستانداردی 45 ڕۆژە بە ناوەوەپێکردنی هێڵی لەنێوان 30 و 90 ڕۆژدا نزیکەی 18.28 پێپە. لەسەر بنەمای خەیاڵی 1000000 یۆرۆ، 36.5 پێپی سێ مانگە بەرامبەرە بە 3650 دۆلار جیاوازی لەنێوان ڕێژەی داهاتوو و نەقددا.",
+      "هەنگاوی 6 (پێچەوانە): ئەگەر بازاڕ بە شێوازێکی خەیاڵی خاڵی سێ مانگە بە +40 پێپ دابنێت، ڕێژەی داهاتوو 1.073 و ڕێژەی ناچاریی یۆرۆ دەورووبەری 2.62 درصدە؛ واتە نزیکەی 0.13 خاڵی سەدی لەژێر ڕێژەی 2.75 درصدییەوەیە، نیشانەیەک لە بیسی نەرێنی.",
+      "هەنگاوی 7: لە USD/JPYدا، دۆلار دراوی بنەڕەت و پڕ-ڕێژەترە، بۆیە خاڵەکە نەرێنییە: بە ڕێژەی یەنی 1.50 درصد و ماوەی یەک ساڵ، ڕێژەی داهاتوو نزیکەی 157.61 و خاڵی فۆروارد -407.4 پێپە (پێپ لەم جووتە دراوەدا دووەم ژمارەی دوای پۆینتە)."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "خاڵی فۆروارد لەگەڵ هەر بڕیارێکی سیاسەتیدا دەجووڵێت؛ بەرزبوونەوەی 25 خاڵی بنەڕەتیی ڕێژەی یۆرۆ لە 17ی کانوونی یەکەمدا، بە مەرجی مانەوەی ڕێژەی دۆلار بە جێگیری، سودی فۆرواردی یۆرۆی بچووکتر کردەوە. گرێبەستی داهاتووی داخراو پێش بڕیارەکە، خاڵی کۆنی قفڵ کردووە.",
+      "کۆتایی وەرز و کۆتایی ساڵ، بەهۆی سنورداربوونی هاوسەنگیی بانکییەکانەوە، ئەو ماوەیانەن کە لادان لە CIP توندتر دەبێت; خاڵی ڕاگەیەندراو لە کۆتایی کانوونی یەکەمدا ڕەنگە لەگەڵ ئەژماری تیۆریدا چەند پێپێک دووریی هەبێت.",
+      "خاڵی فۆروارد وەکو ئاماژەی ئاڕاستەی نرخ مەخوێنەوە؛ بەڵگەکانی Fama پیشان دەدەن ڕێژەی داهاتوو پێشبینیکەرێکی ناڕاستەقینە نییە بۆ ڕێژەی نەقدی داهاتوو. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی سوودی هاو-ماوەی هەردوو دراو و ڕێککەوتی جێبەجێکردنی دوایین بڕیاری سیاسەتی نوێ بکەرەوە.",
+    "گرێبەستی ڕۆژژمێری هەر دراوێک بە جیا جێبەجێ بکە.",
+    "دراوی بنەڕەت و بەها دیاری بکە تا نیشانەی خاڵەکە ڕاست بێت.",
+    "بۆ ماوە ناستانداردەکان ناوەوەپێکردن بکە، نەک خرتکردنەوە بۆ نزیکترین ماوە.",
+    "ڕێژەی ناچاریی بەرهەم هاتوو لە خاڵی بازاڕ لەگەڵ ڕێژەی ڕاستەقینە بەراورد بکە و بیس تۆمار بکە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی نزیککردنەوەی هێڵی بۆ ماوەی یەک ساڵە و درێژتر.",
+    "تێکەڵکردنی پێپی EUR/USD (ژمارەی چوارەمی دوای پۆینت) لەگەڵ پێپی USD/JPY (ژمارەی دووەمی دوای پۆینت).",
+    "شیکردنەوەی سودی فۆروارد وەکو چاوەڕوانیی بازاڕ بۆ بەهێزبوونی دراو.",
+    "فەرامۆشکردنی کاریگەریی کۆتایی وەرز و کۆتایی ساڵ لەسەر نرخە ڕاگەیەندراوەکان."
+   ],
+   "terms": [
+    [
+     "Forward Points",
+     "جیاوازیی ڕێژەی داهاتوو و نەقد بە پێپ کە لە جیاوازیی ڕێژەی سوودی هەردوو دراو دەست دەکەوێت."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "مەرجی بێ-ئاربیترەژی کە ڕێژەی داهاتوو بە ڕێژەی نەقد و ڕێژەکانی سوودی هەردوو دراوەوە دەبەستێتەوە."
+    ],
+    [
+     "Cross-Currency Basis",
+     "مەودای ڕێژەی ناچاریی بەرهەم هاتوو لە بازاڕی سوۆپ لەگەڵ ڕێژەی ڕاستەقینە؛ قەبارەی لادان لە CIP."
+    ],
+    [
+     "Broken Date",
+     "ماوەی ناستاندارد کە خاڵەکەی بە ناوەوەپێکردن لەنێوان ماوە ڕاگەیەندراوەکاندا دەست دەکەوێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1690,5 +1872,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:42+00:00"
+  }
  }
 }

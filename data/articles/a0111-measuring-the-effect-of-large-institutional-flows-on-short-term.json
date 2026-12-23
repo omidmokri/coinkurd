@@ -411,6 +411,182 @@
      "فشار قیمتی؛ حرکت موقت ناشی از جریان غیراطلاعاتی که در روزهای بعد برمی‌گردد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Large Institutional Flows on Short-Term Equity Movements",
+   "dek": "Educational guide on quantifying the price impact of large institutional orders; learn how to isolate the price pressure of forced flows, such as index rebalancing, from information-driven movements using the empirical market impact model, volume participation rate, and liquidity metrics.",
+   "sections": [
+    {
+     "h": "Market Context: Nasdaq 100 Rebalancing and Thin Liquidity",
+     "t": [
+      "The annual Nasdaq 100 rebalancing was executed prior to the market open on December 21, with five companies added to the index; the inclusion of Anthropic was processed via the fast-entry mechanism, and the stock now accounts for 4.52 percent of the index weight. Index-tracking funds are compelled to purchase this weight within a specified time frame; this constitutes a forced institutional flow carrying no fresh information regarding corporate value.",
+      "Concurrently, passive flows are larger than ever: approximately 2 trillion USD in inflows to funds and exchange-traded products in 2026, of which roughly 1.3 trillion USD flowed into equity funds. On the liquidity supply side, a Goldman Sachs note reported the depth of the best price level in E-mini futures order books at 1.5 million USD, whereas the long-term average ranges between 13 million and 18 million USD, with 7 million USD considered the stress threshold; moderately sized orders have moved the contract by 0.4 to 0.6 percent.",
+      "The S&P 500 closed last week up 3.33 percent at 7,301.33 and the VIX index reached 17.39; on December 21 as well, the S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92."
+     ]
+    },
+    {
+     "h": "Concept: Temporary Impact, Permanent Impact, and Price Pressure",
+     "t": [
+      "Market impact is the distance between the execution price of a large order and the pre-trade price, consisting of two components: temporary impact, which stems from immediate demand for liquidity and reverses after order completion, and permanent impact, which reflects the informational content inferred by the market from the order direction.",
+      "The empirical model by Almgren et al. treats the temporary cost as a power-law function of the volume participation rate: η × σ × (X ÷ VT) to the power of 3/5, where X is the order size, V is the daily volume, T is the execution duration, and σ is the daily volatility. This implies that doubling the execution speed increases the cost by less than a factor of two but more than the square root of two.",
+      "The price pressure of non-informational flows, such as forced buying by index funds, must reverse in subsequent days; if it fails to reverse, the flow was likely information-bearing."
+     ]
+    },
+    {
+     "h": "Research Evidence: The 3/5 Power Law, Short-Term Reversal, and the Role of the VIX",
+     "t": [
+      "Analyzing 682,562 orders from Citigroup trading desks between December 2001 and June 2003, which yielded 29,509 orders after filtering, Almgren, Thum, Hauptmann, and Li rejected the square-root model with a 1/2 power at the 95 percent confidence level and estimated a power of 0.600; the temporary cost coefficient η was found to be 0.142 and the permanent impact coefficient γ to be 0.314.",
+      "Avramov, Chordia, and Goyal found a strong relationship between short-term reversals and stock illiquidity; the largest reversals occur in heavily traded, illiquid stocks and are attributed to the price pressure of non-informational demand for immediacy, although the profits of contrarian strategies fall short of transaction costs. Nagel demonstrated that liquidity provision returns are predictable using the VIX and spike during turbulent periods; meaning that the same institutional flow exerts a larger price impact in a stressed market.",
+      "Lakonishok, Shleifer, and Vishny, using data on holdings from 769 tax-exempt funds, predominantly pension funds, showed that managers of these funds do not strictly engage in herd behavior and positive feedback trading; thus, institutional flow is not inherently destabilizing, and its impact depends on the magnitude of the flow relative to liquidity."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Stages of Flow Impact Assessment",
+     "t": [
+      "Measure the flow size in terms of volume: tracker fund demand equals tracker assets multiplied by the stock weight, which must be divided by daily trading volume.",
+      "Estimate the temporary cost using the 3/5 power model and the daily volatility of the stock, and compare it across various participation rate scenarios.",
+      "Measure liquidity independently: the Amihud ratio, defined as the average absolute daily return divided by dollar volume, and order book depth; the worse these metrics are, the larger the effective impact coefficient.",
+      "Post-event, measure price reversal over a multi-day horizon to separate price pressure from informational content, keeping the VIX level as a conditioning variable."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Forced Buying of a Newly Added Stock",
+     "t": [
+      "Step 1, Demand Size: Assuming the assets of Nasdaq 100 tracking funds are hypothetically 500 billion USD, a 4.52 percent weight results in a demand of 22.6 billion USD. With a hypothetical daily volume of 20 billion USD, this demand equals 1.13 times a single day's volume.",
+      "Step 2, Gradual Execution: To adhere to a hypothetical participation rate of 1/32, or 3.125 percent of volume, daily purchases of 0.625 billion USD are feasible, and executing the total demand would take approximately 36.16 days; however, index funds typically trade on the rebalancing effective date and lack such flexibility.",
+      "Step 3, Temporary Cost: With η equal to 0.142 and a hypothetical daily volatility of 2 percent, at a participation rate of 1/32 the power term equals 1/8 and the temporary cost becomes 0.0355 percent. At a 100 percent participation rate the power term is 1 and the cost rises to 0.284 percent; 32 times greater speed incurs only 8 times the cost.",
+      "Step 4, Liquidity Conditions: The 1.5 million USD depth of E-mini futures is roughly 9.68 percent of the 15.5 million USD median of the long-term range and about 21.4 percent of the stress threshold. Under such conditions, coefficients estimated during normal periods underestimate the actual impact.",
+      "Step 5, Amihud Ratio: A hypothetical stock that moves 1 percent on a volume of 500 million USD has an Amihud ratio of 0.002 percent per million dollars. Comparing this ratio before and after the event indicates whether the large flow has consumed liquidity."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "Market impact model coefficients were estimated from a single broker's sample of orders between 2001 and 2003; do not apply them to another stock without recalibrating with current data.",
+      "The apparent profit of trading against price pressure may be lower than transaction costs, and during turbulent periods when the VIX is high, liquidity provision risk also increases.",
+      "Not every movement following an institutional flow is price pressure; if prices do not reverse, the flow was likely informational. this is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have expressed the flow size as a proportion of daily volume.",
+    "You have compared the temporary cost for several participation rates.",
+    "You have recorded the Amihud ratio and order book depth prior to the event.",
+    "You have measured price reversal over a multi-day horizon following the event.",
+    "You have maintained the VIX level as a conditioning variable in the analysis."
+   ],
+   "mistakes": [
+    "Assuming a linear relationship between order size and price impact.",
+    "Interpreting every movement on the rebalancing day as a shift in fundamental value.",
+    "Ignoring the degradation of market depth in impact estimation.",
+    "Equating institutional flow with destabilizing herd behavior."
+   ],
+   "terms": [
+    [
+     "Market Impact",
+     "Market impact; the distance between the execution price of a large order and the pre-trade price, comprising temporary and permanent components."
+    ],
+    [
+     "Participation Rate",
+     "Participation rate; the share of an order in total trading volume during the execution interval."
+    ],
+    [
+     "Amihud Illiquidity",
+     "Amihud ratio; the average absolute daily return divided by dollar volume."
+    ],
+    [
+     "Price Pressure",
+     "Price pressure; temporary movement driven by non-informational flow that reverses in subsequent days."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی تەوژمی دامەزراوەیی گەورە لەسەر جووڵەی کورتخایەنی پشکەکان",
+   "dek": "فێرکاریی پێوانەکردنی کاریگەریی نرخی فەرمانە دامەزراوەییە گەورەکان؛ فێربن چۆن بە بەکارهێنانی مۆدێلی ئەزموونیی کاریگەریی بازاڕ، ڕێژەی بەشداریکردن لە قەبارە و پێوەرەکانی شلێتی (نەقدینەیی)، پەستانی نرخی تەوژمە ناچارییەکان وەک ڕێکخستنەوەی پێوەر (شاخص) لە جووڵەی زانیارییەوە جیا بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێکخستنەوەی ناسداک 100 و شلێتیی کەم",
+     "t": [
+      "ڕێکخستنەوەی ساڵانەی ناسداک 100 پێش کردنەوەی بازاڕ لە 21ی کانوونی یەکەم جێبەجێ کرا و پێنج کۆمپانیا بۆ پێوەرەکە زیاد کران؛ هاتنەژوورەوەی Anthropic بە میکانیزمی هاتنەژوورەوەی خێرا ئەنجام درا و ئەم پشکە ئێستا 4.52 لەسەدی کێشی پێوەرەکەی هەیە. سندوقەکانی شوێنکەوتووی پێوەر ناچارن ئەم کێشە لە ماوەیەکی دیاریکراودا بکڕن؛ ئەمە هەمان تەوژمی دامەزراوەیی ناچارییە کە زانیارییەکی تازەی دەربارەی بەهای کۆمپانیاکە پێ نییە.",
+      "لە هەمان کاتدا، تەوژمە ناچالاکەکان گەورەترن لە هەر کاتێکی تر: نزیکەی 2 تریلیۆن دۆلار هاتنەژوورەوە بۆ سندوقەکان و بەرهەمە مامەڵەپێکراوەکان لە 2026، کە نزیکەی 1.3 تریلیۆن دۆلاری بۆ سندوقەکانی پشک چوو. لە لای دابینکردنی شلێتی، یاداشتەکەی گۆڵدمان ساکس قووڵایی باشترین ئاستی دەفتەری فەرمانی داهاتووەکانی (Futures) E-mini بە 1.5 ملیۆن دۆلار ڕاگەیاند، لە کاتێکدا تێکڕای درێژخایەن لە نێوان 13 بۆ 18 ملیۆن دۆلارە و 7 ملیۆن دۆلار سنووری گوشار بە ئەژمار دێت؛ فەرمانە نەک زۆر گەورەکانیش گرێبەستەکەیان 0.4 بۆ 0.6 لەسەد جووڵاندووە.",
+      "S&P 500 هەفتەی ڕابردووی بە 3.33 لەسەد گەشە لە 7,301.33 داخست و پێوەری VIX گەیشتە 17.39؛ لە 21ی کانوونی یەکەمیش S&P 500 لە 7349.16 و ناسداک 100 لە 27897.92 داخران."
+     ]
+    },
+    {
+     "h": "چەمک: کاریگەریی کاتی، کاریگەریی هەمیشەیی و پەستانی نرخ",
+     "t": [
+      "کاریگەریی بازاڕ (Market Impact) مەودای نرخی جێبەجێکردنی فەرمانێکی گەورەیە لە نرخی پێش دەستپێکردنی و دوو بەشی هەیە: کاریگەریی کاتی کە لە داواکاریی خێرا بۆ شلێتی دێت و دوای کۆتاییهاتنی فەرمانەکە دەگەڕێتەوە، و کاریگەریی هەمیشەیی کە ڕەنگدانەوەی ئەو زانیارییەیە کە بازاڕ لە ئاڕاستەی فەرمانەکە وەری دەگرێت.",
+      "مۆدێلی ئەزموونیی Almgren و هاوکارانی، تێچووی کاتی بە فانکشنێکی توانیی ڕێژەی بەشداریکردن لە قەبارە دەزانێت: η × σ × (X ÷ VT) بە توانای 3/5، کە X قەبارەی فەرمان، V قەبارەی ڕۆژانە، T ماوەی جێبەجێکردن و σ گۆڕانکاریی ڕۆژانەیە. واتە دوو هێندەکردنی خێرایی جێبەجێکردن، تێچووەکە لە دوو هێندە کەمتر بەڵام لە ڕەگی دووی دوو هێندە زیاتر دەکات.",
+      "پەستانی نرخ (Price Pressure)ی تەوژمی نا-زانیاری، وەک کڕینی ناچاریی سندوقەکانی پێوەر، دەبێت لە ڕۆژانی دواتردا بگەڕێتەوە؛ ئەگەر نەگەڕایەوە، ئەوا ئەگەری هەیە تەوژمەکە هەڵگری زانیاری بووبێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: توانای 3/5، گەڕانەوەی کورتخایەن و ڕۆڵی VIX",
+     "t": [
+      "Almgren، Thum، Hauptmann و Li بە 682,562 فەرمانی مێزەکانی مامەڵەی سیتی‌گروپ لە کانوونی یەکەمی 2001 تا حوزەیرانی 2003، کە دوای پاڵاوتن 29,509 فەرمان مانەوە، مۆدێلی ڕەگی بە توانای 1/2 لە ئاستی متمانەی 95 لەسەد ڕەتکردەوە و توانای 0.600یان مەزەندە کرد؛ کۆنیشانی تێچووی کاتی η بە 0.142 و کۆنیشانی کاریگەریی هەمیشەیی γ بە 0.314 بەدەست هات.",
+      "Avramov، Chordia و Goyal پەیوەندییەکی بەهێزیان لە نێوان گەڕانەوە کورتخایەنەکان و کەمیی شلێتیی پشک دۆزییەوە؛ گەورەترین گەڕانەوەکان لە پشکە پڕسوڕ و کەم-شلێتییەکان ڕوودەدات و دەدرێتە پاڵ پەستانی نرخی داواکاریی نا-زانیاری بۆ خێرایی، هەرچەندە قازانجی ستراتیژیی دژە-ڕەوت لە تێچووی مامەڵە کەمترە. Nagel نیشانی دا کە قازانجی دابینکردنی شلێتی بە VIX پێشبینیکراوە و لە سەردەمانی ئاڵۆزیدا باز دەدات؛ واتە هەمان تەوژمی دامەزراوەیی لە بازاڕی پڕگوشاردا کاریگەریی نرخی گەورەتری هەیە.",
+      "Lakonishok، Shleifer و Vishny بە داتای دارایی 769 سندوقی بەخشراو لە باج، بەتایبەت خانەنشینی، نیشانیان دا کە بەڕێوەبەرانی ئەم سندوقانە ڕەفتاری گەلەیی و مامەڵەی بنەما لەسەر کاردانەوەی ئەرێنی بە شێوەیەکی جیددی پەیڕەو ناکەن؛ کەواتە تەوژمی دامەزراوەیی بە تەنیا ناسەقامگیرکەر نییە و کاریگەرییەکەی بە ئەندازەی تەوژمەکە بەستراوەتەوە بە شلێتییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار قۆناغی پێوانی کاریگەریی تەوژم",
+     "t": [
+      "قەبارەی تەوژمەکە بەپێی قەبارە بپێون: داواکاریی سندوقەکانی شوێنکەوتوو یەکسانە بە دارایی شوێنکەوتوو لێکدانی کێشی پشک و دەبێت بەسەر قەبارەی مامەڵەی ڕۆژانەدا دابەش بکرێت.",
+      "تێچووی کاتی بە مۆدێلی توانای 3/5 و گۆڕانکاریی ڕۆژانەی پشک مەزەندە بکەن و بۆ سیناریۆ جیاوازەکانی ڕێژەی بەشداریکردن بەراوردی بکەن.",
+      "شلێتی بە جیا بپێون: ڕێژەی ئامیهود، واتە تێکڕای بەهای ڕەهای قازانجی ڕۆژانە دابەش بە قەبارەی دۆلاری، و قووڵایی دەفتەری فەرمان؛ هەرچەند ئەم پێوەرانە خراپتر بن، کۆنیشانی کاریگەریی کردەیی گەورەترە.",
+      "دوای ڕووداوەکە، گەڕانەوەی نرخ لە ئاسۆی چەند ڕۆژەدا بپێون تا بەشی پەستانی نرخ لە بەشی زانیاری جیا بکەنەوە، و ئاستی VIX وەک گۆڕاوێکی مەرجدار بهێڵنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کڕینی ناچاریی پشکێکی تازەهاتوو",
+     "t": [
+      "هەنگاوی 1، قەبارەی داواکاری: ئەگەر دارایی سندوقەکانی شوێنکەوتووی ناسداک 100 بە شێوەی خەیاڵی 500 ملیار دۆلار بێت، کێشی 4.52 لەسەدی دەبێتە هۆی داواکاریی 22.6 ملیار دۆلاری. بە قەبارەی ڕۆژانەی خەیاڵی 20 ملیار دۆلار، ئەم داواکارییە 1.13 هێندەی قەبارەی یەک ڕۆژە.",
+      "هەنگاوی 2، جێبەجێکردنی هێمن: بۆ ئەوەی ڕێژەی بەشداریکردنی خەیاڵی 1/32، واتە 3.125 لەسەدی قەبارە، ڕەچاو بکرێت، ڕۆژانە 0.625 ملیار دۆلار کڕین دەکرێت و جێبەجێکردنی کۆی داواکارییەکە نزیکەی 36.16 ڕۆژ دەخایەنێت؛ بەڵام سندوقەکانی پێوەر بەزۆری لە مێژووی جێبەجێکردنی ڕێکخستنەوە مامەڵە دەکەن و ئەم دەرفەتەیان نییە.",
+      "هەنگاوی 3، تێچووی کاتی: بە η یەکسان بە 0.142 و گۆڕانکاریی ڕۆژانەی خەیاڵی 2 لەسەد، لە ڕێژەی بەشداریکردنی 1/32 دەستەواژەی توانی یەکسانە بە 1/8 و تێچووی کاتی دەبێتە 0.0355 لەسەد. لە ڕێژەی بەشداریکردنی 100 لەسەد دەستەواژەی توانی 1ە و تێچووەکە دەگاتە 0.284 لەسەد؛ 32 هێندە خێرایی زیاتر تەنیا 8 هێندە تێچوو دروست دەکات.",
+      "هەنگاوی 4، بارودۆخی شلێتی: قووڵایی 1.5 ملیۆن دۆلاری داهاتووەکانی E-mini نزیکەی 9.68 لەسەدی ناوەندی 15.5 ملیۆن دۆلاری مەودای درێژخایەن و نزیکەی 21.4 لەسەدی سنووری گوشارە. لەم بارودۆخەدا، کۆنیشانە مەزەندەکراوەکان لە سەردەمانی ئاساییدا کاریگەریی ڕاستەقینە کەمتر لە واقیع نیشان دەدەن.",
+      "هەنگاوی 5، ڕێژەی ئامیهود: پشکێکی خەیاڵی کە بە قەبارەی 500 ملیۆن دۆلار 1 لەسەد بجووڵێت، ڕێژەی ئامیهودی 0.002 لەسەد بەرامبەر بە هەر ملیۆن دۆلارێک هەیە. بەراوردی ئەم ڕێژەیە پێش و دوای ڕووداوەکە نیشان دەدات کە تەوژمی گەورە شلێتییەکەی بەکارهێناوە یان نا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "کۆنیشانەکانی مۆدێلی کاریگەریی بازاڕ لە نموونەی فەرمانەکانی کارگوزارێک لە ساڵانی 2001 تا 2003 مەزەندە کراون؛ ئەوان بەبێ پێوانەکردنەوە بە داتای ئەمڕۆ لەسەر پشکێکی تر بەکاریان مەهێنن.",
+      "قازانجی ڕواڵەتیی مامەڵەی دژە-ڕەوتی پەستانی نرخ لەوانەیە لە تێچووی مامەڵە کەمتر بێت و لە سەردەمانی ئاڵۆزدا، کە VIX بەرزە، مەترسیی دابینکردنی شلێتیش بەرز دەبێتەوە.",
+      "هەر جووڵەیەک دوای تەوژمی دامەزراوەیی پەستانی نرخ نییە؛ ئەگەر نرخ نەگەڕایەوە، تەوژمەکە ئەگەری هەیە زانیاری بووبێت. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە. ئومێد دەباغچی مکری"
+     ]
+    }
+   ],
+   "checklist": [
+    "قەبارەی تەوژمەکەت بە شێوەی ڕێژەیەک لە قەبارەی ڕۆژانە دەربڕیوە.",
+    "تێچووی کاتیت بۆ چەند ڕێژەی بەشداریکردن بەراورد کردووە.",
+    "ڕێژەی ئامیهود و قووڵایی دەفتەری فەرمانت پێش ڕووداوەکە تۆمار کردووە.",
+    "گەڕانەوەی نرخ لە ئاسۆی چەند ڕۆژەدا دوای ڕووداوەکە پێوانە کردووە.",
+    "ئاستی VIXت وەک گۆڕاوێکی مەرجدار لە شیکارییەکەدا هێشتووەتەوە."
+   ],
+   "mistakes": [
+    "گریمانەی پەیوەندیی هێڵیی نێوان قەبارەی فەرمان و کاریگەریی نرخ.",
+    "لێکدانەوەی هەر جووڵەیەکی ڕۆژی ڕێکخستنەوە وەک گۆڕانی بەهای بنەڕەتی.",
+    "پشتگوێخستنی کەمبوونەوەی قووڵایی بازاڕ لە مەزەندەکردنی کاریگەریدا.",
+    "بەرامبەر دانانی تەوژمی دامەزراوەیی لەگەڵ ڕەفتاری گەلەییی ناسەقامگیرکەر."
+   ],
+   "terms": [
+    [
+     "Market Impact",
+     "کاریگەریی بازاڕ؛ مەودای نرخی جێبەجێکردنی فەرمانی گەورە لە نرخی پێش ئەو، بەشی کاتی و هەمیشەیی دەگرێتەوە."
+    ],
+    [
+     "Participation Rate",
+     "ڕێژەی بەشداریکردن؛ پشکی فەرمان لە کۆی قەبارەی مامەڵەکان لە ماوەی جێبەجێکردندا."
+    ],
+    [
+     "Amihud Illiquidity",
+     "ڕێژەی ئامیهود؛ تێکڕای بەهای ڕەهای قازانجی ڕۆژانە دابەش بە قەبارەی دۆلاری."
+    ],
+    [
+     "Price Pressure",
+     "پەستانی نرخ؛ جووڵەی کاتیی بەهۆی تەوژمی نا-زانیاری کە لە ڕۆژانی دواتردا دەگەڕێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1622,5 +1798,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:15+00:00"
+  }
  }
 }

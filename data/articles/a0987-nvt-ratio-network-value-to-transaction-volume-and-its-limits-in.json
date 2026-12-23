@@ -396,6 +396,184 @@
      "بخشی از حجم زنجیره که به صرافی‌ها و میزهای معاملاتی مربوط است."
     ]
    ]
+  },
+  "en": {
+   "title": "NVT Ratio: Network Value to Transaction Volume and its Limitations in Bitcoin Valuation",
+   "dek": "Tutorial on quantifying the NVT ratio using today's Bitcoin data: From a network value of approximately $966.85 billion and a transfer volume of $6.2 billion, to demonstrating how the definition of volume changes the result by several multiples.",
+   "sections": [
+    {
+     "h": "Context: Price decline and the stagnation of on-chain transfer volume",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22, 2026; despite an 8.41% weekly gain, its one-year change is -45.8%. After reaching a peak of $126,199 in October 2025, the asset fell to $40,832 on December 5, distancing itself more than 65% from its peak. Ethereum also closed at $1,546.79 on the same day with a one-year change of -48.6%.",
+      "According to Blockchain.com charts, the dollar value of Bitcoin transferred between parties on December 22 was $6.2 billion, whereas it had reached $31.82 billion on December 3. The number of Bitcoins in circulation was recorded at 20,128,478 units on the same day.",
+      "Simultaneously, Bitcoin holders have been selling at a loss for 45 consecutive days; the record for this streak is 58 days. In such an environment, on-chain metrics like NVT, which measure network value against its economic activity, are referenced more than ever."
+     ]
+    },
+    {
+     "h": "Concept: NVT as the network's \"Price-to-Earnings Ratio\"",
+     "t": [
+      "The Network Value to Transaction (NVT) Ratio, introduced by Willy Woo, divides market capitalization by the daily dollar transfer volume. Its logic is similar to the Price-to-Earnings (P/E) ratio: if the network value grows faster than its economic utility, the ratio rises.",
+      "Based on Glassnode documentation, high NVT values have historically coincided with tops and periods of overvaluation, while low values have coincided with accumulation periods. The modified version, NVT Signal, uses a 90-day moving average of volume instead of daily volume to reduce denominator volatility.",
+      "The key point is that the numerator, market capitalization, multiplies price by circulating supply, and the denominator, dollar transfer volume, is itself dependent on price. Thus, NVT is not an intrinsic value, but a ratio of two price-driven quantities."
+     ]
+    },
+    {
+     "h": "Research Evidence: On-chain volume, network factors, and the fundamental value problem",
+     "t": [
+      "Makarov and Schoar, by analyzing the Bitcoin chain, showed that since 2015, 75% of actual volume is related to exchanges or quasi-exchange entities, and volume related to exchanges and trading desks accounts for about 80% of total volume. This means a large portion of the NVT denominator is intermediary movement, not economic payment.",
+      "Liu and Tsyvinski (2021) in the Review of Financial Studies showed that cryptocurrency returns are exposed to network factors but not production factors, and that time-series momentum and investor attention indices predict future returns. This is consistent with the idea of linking value and network activity, but does not reduce it to a simple ratio.",
+      "Chia and Fry (2015) in Economics Letters found evidence that Bitcoin has speculative bubbles and its fundamental price is zero. Paniuta (2022) showed that feedback between price and network security exacerbates the effect of fundamental shocks on volatility. Easley, O'Hara, and Basu (2019) also modeled the role of mining rewards, transaction fees, price, and wait times in the evolution of fees; factors that affect the volume and composition of transactions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four adjustments before reading NVT",
+     "t": [
+      "Smooth the denominator: Daily volume is highly volatile; use a moving average, such as the 90-day NVT Signal version.",
+      "Separate intermediary volume: If the bulk of the volume is related to exchanges, calculate NVT with adjusted volume as well and observe the sensitivity of the result.",
+      "Consider network structure changes: The shift of activity to other layers, ETFs, and internal exchange settlements shrinks the denominator without necessarily reducing utility.",
+      "Combine NVT with other metrics: Price momentum and attention indices, according to evidence, have independent predictive power and one should not rely on a single ratio."
+     ]
+    },
+    {
+     "h": "Example using today's data: Raw NVT, sensitivity to volume, and adjusted volume",
+     "t": [
+      "Step 1, Network Value: Price of $48,033.77 multiplied by 20,128,478 Bitcoins in circulation gives a market capitalization of approximately $966.85 billion.",
+      "Step 2, Raw NVT: Dividing $966.85 billion by the $6.2 billion transfer volume of December 22 gives a ratio of approximately 155.9.",
+      "Step 3, Sensitivity to the denominator: If we divide the same market capitalization by the $31.82 billion volume of December 3, the ratio becomes 30.38. Daily volume has changed 5.13 times in 19 days; meaning raw NVT reflects denominator volatility more than valuation changes.",
+      "Step 4, Adjusted volume: If, following Makarov and Schoar, we consider about 80% of the volume related to exchanges and trading desks and exclude it, the remaining volume is $1.24 billion and the adjusted NVT is approximately 779.7.",
+      "Step 5, Inconsistent historical comparison: Market capitalization at the $126,199 peak, with the same supply, was about $2,540.2 billion; but because supply was lower in 2025, this number is approximate and shows that comparing NVT over time is sensitive to data consistency.",
+      "Interpretation: The three numbers 30.38, 155.9, and 779.7 are all derived from the same market capitalization. The choice of day and the definition of volume change the result by several multiples; this is the main limitation of NVT in Bitcoin valuation."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Estimated transaction volume is an estimate that combines chain activity with price; different providers have different methods for removing change-address transactions and internal transfers, and their numbers are not equal.",
+      "Historical \"high\" and \"low\" NVT thresholds are not necessarily valid in today's network structure, with the widespread presence of exchanges and off-chain tools.",
+      "NVT is not a price prediction tool and should not be the basis for a single trading decision. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Specify the source and method of transaction volume estimation.",
+    "Calculate NVT with both daily volume and a moving average.",
+    "Include the share of exchange-related volume in sensitivity analysis.",
+    "Take the circulating supply from the same date as the price.",
+    "Read the result alongside momentum and attention metrics."
+   ],
+   "mistakes": [
+    "Reading NVT as Bitcoin's intrinsic value.",
+    "Comparing a high-volume day's NVT with a low-volume day without smoothing.",
+    "Equating on-chain volume with economic payment.",
+    "Relying on historical thresholds in a changed market structure."
+   ],
+   "terms": [
+    [
+     "NVT Ratio",
+     "Market capitalization divided by daily dollar transfer volume."
+    ],
+    [
+     "NVT Signal",
+     "Modified version of NVT with a 90-day moving average of volume in the denominator."
+    ],
+    [
+     "Network Value",
+     "Network market capitalization; the product of price and circulating supply."
+    ],
+    [
+     "Exchange-related Volume",
+     "The portion of on-chain volume related to exchanges and trading desks."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی NVT: بەهای تۆڕ بە قەبارەی مامەڵە و سنووردارێتییەکەی لە بەهاپێدانی بیتکۆیندا",
+   "dek": "فێرکاریی پێوانەکردنی ڕێژەی NVT لەسەر داتای ئەمڕۆی بیتکۆین: لە بەهای تۆڕی نزیکەی 966.85 ملیار دۆلاری و قەبارەی گواستنەوەی 6.2 ملیار دۆلارییەوە تا نیشاندانی ئەوەی کە پێناسەی قەبارە، ئەنجامەکە چەند هێندە دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی نرخ و لاوازبوونی قەبارەی گواستنەوە لەسەر زنجیرە (on-chain)",
+     "t": [
+      "بیتکۆین لە 22ی کانوونی یەکەمی 2026 لەسەر 48033.77 دۆلار داخرا؛ سەرەڕای گەشەی 8.41 لەسەدیی هەفتانە، گۆڕانکاریی ساڵانەکەی -45.8 لەسەدە. ئەم سەروەتە دوای لوتکەی 126199 دۆلاریی ئۆکتۆبەری 2025، لە 5ی کانوونی یەکەمدا تا 40832 دۆلار دابەزی و زیاتر لە 65 لەسەد لە لوتکەکەی دوور کەوتەوە. ئەتێریۆمیش هەمان ڕۆژ لەسەر 1546.79 دۆلار داخرا بە گۆڕانکاریی ساڵانەی -48.6 لەسەد.",
+      "بەپێی نەخشەی بلاکچەین-دات-کۆم، بەهای دۆلاریی بیتکۆینی گواستراوە لەنێوان لایەنەکاندا لە 22ی کانوونی یەکەمدا 6.2 ملیار دۆلار بوو، لە کاتێکدا لە 3ی کانوونی یەکەمدا گەیشتبووە 31.82 ملیار دۆلار. ژمارەی بیتکۆینی لە سووڕدا هەمان ڕۆژ 20,128,478 یەکە تۆمار کرا.",
+      "هاوکات، خاوەنانی بیتکۆین 45 ڕۆژ بەدوای یەکدا بە زیان فرۆشتوویانە؛ ڕیکۆردی ئەم زنجیرەیە 58 ڕۆژە. لە دۆخێکی وادا، پێوەرەکانی سەر زنجیرە وەک NVT کە بەهای تۆڕ بە چالاکییە ئابوورییەکەی دەپێون، زیاتر لە هەر کاتێک جێگەی ئاماژەپێدانن."
+     ]
+    },
+    {
+     "h": "چەمک: NVT وەک «ڕێژەی نرخ بە داهات»ی تۆڕ",
+     "t": [
+      "ڕێژەی بەهای تۆڕ بە مامەڵە (NVT Ratio)، کە ویلی وو ناساندی، بەهای بازاڕ دابەشی قەبارەی ڕۆژانەی گواستنەوە بە دۆلار دەکات. لۆژیکەکەی هاوشێوەی ڕێژەی نرخ بە داهات (P/E)ە: ئەگەر بەهای تۆڕ خێراتر لە بەکارهێنانە ئابوورییەکەی گەشە بکات، ڕێژەکە بەرز دەبێتەوە.",
+      "لەسەر بنەمای بەڵگەنامەکانی گڵاسنۆد، بڕە بەرزەکانی NVT لە ڕوانگەی مێژووییەوە لەگەڵ لوتکەکان و قۆناغەکانی بەهاپێدانی زیاد لە پێویست هاوکات بوون و بڕە نزمەکان لەگەڵ قۆناغەکانی کۆکردنەوە. وەشانی دەستکاریکراو، NVT Signal، لە جیاتی قەبارەی ڕۆژانە لە تێکڕای جووڵاوی 90 ڕۆژەی قەبارە کەڵک وەردەگرێت بۆ ئەوەی نائارامیی مەخرجەکە کەم ببێتەوە.",
+      "خاڵی سەرەکی ئەوەیە کە کەرتی کسرەکە، واتە بەهای بازاڕ، نرخ لە خستنەڕووی لە سووڕدا دەدات و مەخرجەکە، قەبارەی دۆلاریی گواستنەوە، خۆی بەستراوەتەوە بە نرخەوە. کەواتە NVT نەک بەهایەکی زاتی، بەڵکو ڕێژەی دوو بڕی نرخ-تەوەرە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قەبارەی سەر زنجیرە، هۆکارەکانی تۆڕ و کێشەی بەهای بنەڕەتی",
+     "t": [
+      "ماکارۆڤ و شوار بە شیکردنەوەی زنجیرەی بیتکۆین نیشانیان دا لە 2015 بەدواوە 75 لەسەدی قەبارەی ڕاستەقینە پەیوەندی بە ئاڵوگۆڕەکان (صرافی‌ها) یان دامەزراوە نیمچە-ئاڵوگۆڕەکانەوە هەیە و قەبارەی پەیوەندیدار بە ئاڵوگۆڕەکان و مێزەکانی مامەڵەکردن نزیکەی 80 لەسەدی کۆی قەبارەکە پێکدەهێنن. واتە بەشێکی گەورەی مەخرجی NVT گواستنەوەی نێوەندگیەرەکانە، نەک پارەدانی ئابووری.",
+      "لیو و تسیوینسکی (2021) لە Review of Financial Studies نیشانیان دا قازانجی دراوە دیجیتاڵییەکان لەبەرامبەر هۆکارەکانی تۆڕدایە بەڵام نەک هۆکارەکانی بەرهەمهێنان، و مۆمێنتەمی زنجیرەی کاتی و پێوەرەکانی سەرنجی وەبەرهێنەر قازانجی داهاتوو پێشبینی دەکەن. ئەمە لەگەڵ بیرۆکەی بەستنەوەی بەها و چالاکیی تۆڕ گونجاوە، بەڵام دای نانێتە ڕێژەیەکی سادە.",
+      "چیا و فرای (2015) لە Economics Letters بەڵگەیان دۆزییەوە کە بیتکۆین بڵقەی سفتەبازیی هەیە و نرخی بنەڕەتییەکەی سفرە. پانیوتا (2022) نیشانی دا کاردانەوەی نێوان نرخ و ئاسایشی تۆڕ کاریگەریی شۆکە بنەڕەتییەکان لەسەر نائارامی توندتر دەکات. ئیزلی، ئۆهارا و باسو (2019)یش ڕۆڵی پاداشتی دەرهێنان، کرێی مامەڵە، نرخ و کاتی چاوەڕوانییان لە پەرەسەندنی کرێکاندا مۆدێل کرد؛ هۆکارانێک کە کاریگەرییان لەسەر قەبارە و پێکهاتەی مامەڵەکان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار دەستکاری پێش خوێندنەوەی NVT",
+     "t": [
+      "مەخرجەکە ڕێک بخەن: قەبارەی ڕۆژانە بە توندی نائارامە؛ لە تێکڕای جووڵاو، وەک وەشانی 90 ڕۆژەی NVT Signal، کەڵک وەربگرن.",
+      "قەبارەی نێوەندگیەرەکان جیا بکەنەوە: ئەگەر بەشی زۆری قەبارە پەیوەندی بە ئاڵوگۆڕەکانەوە هەیە، NVT بە قەبارەی دەستکاریکراویش حیساب بکەن و هەستیاریی ئەنجامەکە ببینن.",
+      "گۆڕانی پێکهاتەی تۆڕ لەبەرچاو بگرن: گواستنەوەی چالاکی بۆ چینەکانی تر، سندوقە مامەڵەپێکراوەکان و یەکلاکردنەوەی ناوخۆیی ئاڵوگۆڕەکان مەخرجەکە بچووک دەکاتەوە بەبێ ئەوەی بە پێویست بەکارهێنان کەم بووبێت.",
+      "NVT لەگەڵ پێوەرەکانی تر تێکەڵ بکەن: مۆمێنتەمی نرخ و پێوەرەکانی سەرنج، بەپێی بەڵگەکان، توانای پێشبینیکردنی سەربەخۆیان هەیە و نابێت تەنها پشت بە یەک ڕێژە ببەسترێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: NVTی خاو، هەستیاری بە قەبارە و قەبارەی دەستکاریکراو",
+     "t": [
+      "هەنگاوی 1، بەهای تۆڕ: نرخی 48033.77 دۆلار لێکدانی 20,128,478 بیتکۆین لە سووڕدا، بەهای بازاڕی نزیکەی 966.85 ملیار دۆلار دەدات.",
+      "هەنگاوی 2، NVTی خاو: دابەشکردنی 966.85 ملیار دۆلار بەسەر قەبارەی گواستنەوەی 6.2 ملیار دۆلاریی 22ی کانوونی یەکەم، ڕێژەیەکی نزیکەی 155.9 دەدات.",
+      "هەنگاوی 3، هەستیاری بە مەخرج: ئەگەر هەمان بەهای بازاڕ بەسەر قەبارەی 31.82 ملیار دۆلاریی 3ی کانوونی یەکەم دابەش بکەین، ڕێژەکە دەبێتە 30.38. قەبارەی ڕۆژانە لە 19 ڕۆژدا 5.13 هێندە گۆڕاوە؛ واتە NVTی خاو زیاتر نائارامیی مەخرجەکە نیشان دەدات تا گۆڕانی بەهاپێدان.",
+      "هەنگاوی 4، قەبارەی دەستکاریکراو: ئەگەر بە شوێنکەوتنی ماکارۆڤ و شوار نزیکەی 80 لەسەدی قەبارە پەیوەندیدار بە ئاڵوگۆڕەکان و مێزەکانی مامەڵەکردن بزانین و لایان بەین، قەبارەی ماوە 1.24 ملیار دۆلار و NVTی دەستکاریکراو نزیکەی 779.7 دەبێت.",
+      "هەنگاوی 5، بەراوردکردنی مێژوویی ناتەبا: بەهای بازاڕ لە لوتکەی 126199 دۆلاریدا، بە هەمان خستنەڕوو، نزیکەی 2540.2 ملیار دۆلار بوو؛ بەڵام چونکە خستنەڕوو لە 2025 کەمتر بووە، ئەم ژمارەیە نزیکەییە و نیشان دەدات بەراوردکردنی NVT لە درێژەی کاتدا بە تاتەبایی داتا هەستیارە.",
+      "لێکدانەوە: سێ ژمارەی 30.38، 155.9 و 779.7 هەموویان لە یەک بەهای بازاڕەوە بەدەست هاتوون. هەڵبژاردنی ڕۆژ و پێناسەی قەبارە، ئەنجامەکە چەند هێندە دەگۆڕێت؛ ئەمە هەمان سنووردارێتیی سەرەکیی NVTیە لە بەهاپێدانی بیتکۆیندا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بین",
+     "t": [
+      "قەبارەی مەزەندەکراوی مامەڵە خەمڵاندنێکە کە چالاکیی زنجیرە لەگەڵ نرخ تێکەڵ دەکات؛ دابینکەرانی جیاواز ڕێگەی جیاوازیان بۆ سڕینەوەی مامەڵەکانی گۆڕینی ناونیشان و گواستنەوە ناوخۆییەکان هەیە و ژمارەکانیان لەگەڵ یەک یەکسان نییە.",
+      "ئاستەنگە مێژووییەکانی «بەرز» و «نزم»ی NVT لە پێکهاتەی ئەمڕۆی تۆڕدا، بە بوونی بەربڵاوی ئاڵوگۆڕەکان و ئامرازەکانی دەرەوەی زنجیرە، بە پێویست متمانەپێکراو نین.",
+      "NVT ئامرازی پێشبینیکردنی نرخ نییە و نابێت ببێتە بنەمای بڕیاری مامەڵەکردنی تاکەکەسی. ئەم بابەتە فێرکارییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرچاوە و ڕێگەی مەزەندەکردنی قەبارەی مامەڵە دیاری بکەن.",
+    "NVT هەم بە قەبارەی ڕۆژانە و هەم بە تێکڕای جووڵاو حیساب بکەن.",
+    "پشکی قەبارەی پەیوەندیدار بە ئاڵوگۆڕەکان بخەنە ناو هەستیاریناسینەوە.",
+    "خستنەڕووی لە سووڕدا لە هەمان ڕێکەوتی نرخ وەربگرن.",
+    "ئەنجامەکە لە تەنیشت پێوەرەکانی مۆمێنتەم و سەرنجەوە بخوێننەوە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی NVT وەک بەهای زاتیی بیتکۆین.",
+    "بەراوردکردنی NVTی ڕۆژێکی قەبارە بەرز لەگەڵ ڕۆژێکی قەبارە نزم بەبێ ڕێکخستن.",
+    "یەکسان زانینی قەبارەی سەر زنجیرە لەگەڵ پارەدانی ئابووری.",
+    "پشت بەستن بە ئاستەنگە مێژووییەکان لە پێکهاتەی گۆڕاوی بازاڕدا."
+   ],
+   "terms": [
+    [
+     "NVT Ratio",
+     "بەهای بازاڕ دابەشی قەبارەی ڕۆژانەی گواستنەوە بە دۆلار."
+    ],
+    [
+     "NVT Signal",
+     "وەشانی دەستکاریکراوی NVT بە تێکڕای جووڵاوی 90 ڕۆژەی قەبارە لە مەخرجدا."
+    ],
+    [
+     "Network Value",
+     "بەهای بازاڕی تۆڕ؛ ئەنجامی لێکدانی نرخ لە خستنەڕووی لە سووڕدا."
+    ],
+    [
+     "Exchange-related Volume",
+     "بەشێک لە قەبارەی زنجیرە کە پەیوەندی بە ئاڵوگۆڕەکان و مێزەکانی مامەڵەکردنەوە هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1616,5 +1794,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:49+00:00"
+  }
  }
 }

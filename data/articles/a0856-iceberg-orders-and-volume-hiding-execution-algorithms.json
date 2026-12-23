@@ -369,6 +369,170 @@
      "تغییر قیمت ناشی از اجرای یک سفارش، شامل بخش دائمی و بخش موقت."
     ]
    ]
+  },
+  "en": {
+   "title": "Iceberg Order and Volume Hiding Algorithms",
+   "dek": "Understand how an iceberg order hides a large portion of volume from the order book, how research has evaluated the cost and benefit of this concealment, and how to calculate the hidden ratio and the detection cost in the thin order book of the holiday week.",
+   "sections": [
+    {
+     "h": "Market Context: Thin Order Book in the Holiday Week",
+     "t": [
+      "The final week of December is the most challenging period of the year for executing large orders. US stock markets close at 1:00 PM on Christmas Eve, which is three hours earlier than usual, and are closed on Friday, December 25; normal trading resumes on Monday, December 28.",
+      "In such days, with a decline in buyers and sellers, the bid-ask spread widens, and market orders are executed further away from the price seen by the trader. Previously, a note by Goldman Sachs had estimated the top-of-book depth of S&P 500 E-mini futures contracts at 1.5 million USD, while its long-term average is between 13 and 18 million USD, and the stress-status threshold is defined at 7 million USD.",
+      "The S&P 500 closed at 7349.16 on December 21, and Bitcoin on Binance at 48033.77 USDT; in a market with this price level and low depth, fully displaying a large order is practically broadcasting an intention to the entire market."
+     ]
+    },
+    {
+     "h": "Concept: Iceberg Order and Volume Hiding Logic",
+     "t": [
+      "A limit order is an order to buy or sell at a specified price or better and, unlike a market order, does not guarantee its execution. An iceberg order is a type of limit order where only a small fraction of the total volume is displayed in the order book while the rest remains hidden; the trader thus conceals a large part of their order size.",
+      "The economic logic of this tool stems from two types of costs. The Almgren-Chriss model divides market impact into two parts: permanent impact, which is \"the enduring effect of the trade on the equilibrium price\", and temporary impact, which is \"the immediate cost of liquidity\" and does not persist. Volume concealment is primarily designed to reduce the informational and permanent component of the impact.",
+      "Volume-hiding algorithms typically combine the iceberg with timing. Within the framework of Almgren and Chris, execution efficiency is a trade-off between volatility risk and transaction cost; with zero risk aversion, the execution schedule is linear in time (TWAP), and with infinite risk aversion, the entire order is executed immediately."
+     ]
+    },
+    {
+     "h": "Research Evidence: Concealment is Valuable, But Not Free",
+     "t": [
+      "Biais, Hillion, and Spatt (1995) / Bessembinder, Panayides, and Venkataraman (2009) on the Paris Euronext market showed that hidden orders account for 44% of the sample order volume. A hidden order has a lower probability of complete execution and a longer completion time, but displaying volume rather than hiding it increases the average execution cost; therefore, the concealment option is particularly valuable for patient traders.",
+      "Frey and Sandas (2017) showed that when market participants detect an iceberg order, they react strongly by submitting market orders in the same direction. The presence of an iceberg is accompanied by increased trading, which is a sign of a positive liquidity externality, but it creates adverse selection costs for other limit orders.",
+      "Harris and Hasbrouck (1996) also highlighted two risks of limit orders: an adverse informational event can trigger an unwanted execution, and a lack of limit orders exacerbates short-term price volatility. These two risks also apply to the hidden part of the iceberg."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Parameters of Designing an Iceberg",
+     "t": [
+      "The first parameter is the ratio of total volume to top-of-book depth. If an order is several times the top-of-book depth, displaying it in full becomes a signal in itself, and concealment makes sense.",
+      "The second parameter is the size of the displayed portion. A very small displayed portion increases the frequency of replenishment and creates a repetitive pattern that iceberg-detection algorithms look for; the directional reaction of these algorithms is the very cost that research evidence demonstrates.",
+      "The third parameter is patience or the time horizon. Concealment has the highest value for a patient trader, but it increases the probability of incomplete execution; therefore, a time limit and an alternative plan must be determined in advance."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Hidden Ratio and Detection Cost",
+     "t": [
+      "Step 1 (Relative to Depth): A hypothetical 15 million USD order in E-mini contracts with a top-of-book depth of 1.5 million USD is 10 times the observable depth; the same order is also 2.14 times the 7 million USD stress threshold.",
+      "Step 2 (Iceberg Design): With a hypothetical displayed portion of 1 million USD, the order is executed in 15 slices, and 93.33% of the volume is hidden at any given moment; that is more than double the 44% average hidden volume in the study by Bessembinder and colleagues.",
+      "Step 3 (Detection Cost): If the market detects the iceberg and the price moves by the 0.4% to 0.6% range that recent medium-sized orders have generated, the additional cost on the 15 million USD will be between 60,000 and 90,000 USD.",
+      "Step 4 (Bitcoin): A hypothetical order of 50 Bitcoins at a price of 48033.77 is worth approximately 2,401,688.5 USD. With a hypothetical displayed portion of 2 Bitcoins, the order is executed in 25 slices, and 96% of it remains hidden."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Risk of Incomplete Execution: A hidden order has a lower probability of full execution, and a portion of it may remain at the end of a short holiday session; define the time limit and post-session behavior in advance.",
+      "Risk of Detection: Regular replenishments with a fixed size are easily detected and lead to directional reactions from other traders. In a thin market, the price slippage of market orders is also higher.",
+      "Risk of Over-reliance: An iceberg does not eliminate market impact cost; it merely spreads it over time and replaces it with volatility risk. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before execution, compare the order size with the top-of-book depth of the order book.",
+    "Choose the size of the displayed portion so that it is neither excessively small and repetitive nor reveals your intention.",
+    "Write down the time limit for execution and an alternative plan for the unexecuted portion in advance.",
+    "Incorporate short working hours and market holidays into the algorithm's timing.",
+    "Estimate the detection cost using a price-shift scenario."
+   ],
+   "mistakes": [
+    "Assuming that concealment zeroes out the market impact cost.",
+    "Using a fixed size and time interval to replenish the displayed portion.",
+    "Executing a large order with a market order during low-volume holiday sessions.",
+    "Ignoring the probability of incomplete execution of a hidden order."
+   ],
+   "terms": [
+    [
+     "Iceberg Order",
+     "A limit order where only a portion of its volume is visible in the order book and the major part is hidden."
+    ],
+    [
+     "Hidden Liquidity",
+     "The volume of orders present in the order book but not displayed to other market participants."
+    ],
+    [
+     "Market Impact",
+     "The price change resulting from the execution of an order, comprising a permanent component and a temporary component."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فەرمانی کێوی سەهۆڵی (Iceberg) و ئەلگۆریتمەکانی شاردنەوەی قەبارە",
+   "dek": "تێبگە کە چۆن فەرمانی کێوی سەهۆڵی بەشێکی گەورەی قەبارە لە دەفتەری فەرمانەکان دەشارێتەوە، توێژینەوەکان چۆن تێچوو و سوودی ئەم شاردنەوەیەیان پێوانە کردووە، و لە دەفتەری فەرمانی تەنکی هەفتەی پشووەکاندا، چۆن ڕێژەی شاردنەوە و تێچووی ئاشکرابوون حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەفتەری فەرمانی تەنک لە هەفتەی پشووەکاندا",
+     "t": [
+      "هەفتەی کۆتایی دیسەمبەر سەختترین ماوەی ساڵە بۆ جێبەجێکردنی فەرمانە گەورەکان. بازاڕەکانی پشکی ئەمریکا لە شەوی کریسمس کاتژمێر 1ی پاشنیوەڕۆ، واتە سێ کاتژمێر زووتر لە کاتی ئاسایی دادەخرێن و ڕۆژی هەینی 25ی دیسەمبەر پشووە؛ مامەڵەی ئاسایی لە دووشەممە 28ی دیسەمبەرەوە دەست پێدەکاتەوە.",
+      "لەو ڕۆژانەدا بەهۆی کەمی کڕیار و فرۆشیاران، جیاوازی نرخی کڕین و فرۆشتن فراوانتر دەبێت و فەرمانەکانی بازاڕ لە نرخێکدا جێبەجێ دەبن کە لەو نرخەی بازرگان بینیویەتی دوورترە. پێشتریش تێبینییەکی گۆڵدمان ساکس قووڵایی باشترین ئاستی دەفتەری فەرمان (Top-of-Book)ی گرێبەستەکانی داهاتووی E-miniی پێنوێنی S&P 500ی بە 1.5 ملیۆن دۆلار مەزەندە کردبوو، لە کاتێکدا تێکڕای درێژخایەنی لە نێوان 13 بۆ 18 ملیۆن دۆلارە و سنووری دۆخی گرژی 7 ملیۆن دۆلار دیاری کراوە.",
+      "پێنوێنی S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 داخرا و بیتکۆین لە بایننس لەسەر 48033.77 تێدەر؛ لە بازاڕێکدا بەم ئاستەی نرخ و قووڵایی کەمەوە، نیشاندانی تەواوی فەرمانێکی گەورە بە کردەوە ڕاگەیاندنی نیازە بۆ هەموو بازاڕەکە."
+     ]
+    },
+    {
+     "h": "چەمک: فەرمانی کێوی سەهۆڵی و لۆژیکی شاردنەوەی قەبارە",
+     "t": [
+      "فەرمانی سنووردار (Limit Order) فەرمانێکە بۆ کڕین یان فرۆشتن بە نرخێکی دیاریکراو یان باشتر و بە پێچەوانەی فەرمانی بازاڕ، جێبەجێبوونی خۆی مسۆگەر ناکات. فەرمانی کێوی سەهۆڵی (Iceberg Order) جۆرێکە لە فەرمانی سنووردار کە تەنها بەشێکی بچووکی قەبارەی گشتی لە دەفتەری فەرمانەکاندا نیشان دەدرێت و ئەوەی تر دەشاردرێتەوە؛ بازرگان بەم شێوەیە بەشێکی گەورەی قەبارەی فەرمانەکەی دەشارێتەوە.",
+      "لۆژیکی ئابووری ئەم ئامرازە دەگەڕێتەوە بۆ دوو جۆر تێچوو. مۆدێلی ئالمگرێن-کریس کاریگەری بازاڕ دابەش دەکات بۆ دوو بەش: کاریگەری هەمیشەیی کە «کاریگەری بەردەوامی مامەڵەیە لەسەر نرخی هاوسەنگ» و کاریگەری کاتی کە «تێچووی دەستبەجێی نەختینەیی»یە و نامێنێت. شاردنەوەی قەبارە بە پلەی یەکەم بۆ کەمکردنەوەی بەشی زانیاری و هەمیشەیی کاریگەرییەکە دیزاین کراوە.",
+      "ئەلگۆریتمەکانی شاردنەوەی قەبارە بەزۆری کێوی سەهۆڵی لەگەڵ کاتدا تێکەڵ دەکەن. لە چوارچێوەی ئالمگرێن و کریسدا، کارایی جێبەجێکردن هاوسەنگییەکە لە نێوان مەترسی گۆڕانکاری و تێچووی مامەڵە؛ بە مەترسی-نەویستی سفر، بەرنامەی جێبەجێکردن لە کاتی هێڵیدایە (TWAP) و بە مەترسی-نەویستی بێسنوور، تەواوی فەرمانەکە دەستبەجێ جێبەجێ دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: شاردنەوە بەنرخە، بەڵام بێبەرامبەر نییە",
+     "t": [
+      "بیسمبایندەر، پانایدس و ڤەنکاترامان (2009) لە بازاڕی یورۆنێکست پاریس نیشانیاندا فەرمانە شاراوەکان 44%ی قەبارەی فەرمانە نموونەییەکان پێکدەهێنن. فەرمانی شاراوە ئەگەری جێبەجێبوونی تەواوی کەمتر و کاتی تەواوبوونی درێژتری هەیە، بەڵام نیشاندانی قەبارە لە جیاتی شاردنەوەی، تێچووی جێبەجێکردنی تێکڕا زیاد دەکات؛ بۆیە بژاردەی شاردنەوە بەتایبەت بۆ بازرگانانی ئارام بەنرخە.",
+      "فری و سانداس (2017) نیشانیاندا کاتێک چالاکانی بازاڕ فەرمانی کێوی سەهۆڵی دەناسنەوە، بە ناردنی فەرمانی بازاڕی هاوتەریب لەگەڵی بە توندی کاردانەوە نیشان دەدەن. بوونی کێوی سەهۆڵی لەگەڵ زیادبوونی مامەڵەکاندا دێت کە نیشانەی کاریگەری لاوەکی ئەرێنی نەختینەییە، بەڵام بۆ فەرمانە سنووردارەکانی تر تێچووی هەڵبژاردنی نادروست (Adverse Selection) دروست دەکات.",
+      "هێریس و هاسبروک (1996)یش دوو مەترسی فەرمانی سنوورداریان خستە ڕوو: ڕووداوێکی زانیاری نادروست دەتوانێت جێبەجێکردنێکی نەخوازراو دروست بکات و کەمی فەرمانە سنووردارەکان گۆڕانکاری کورتخایەنی نرخ توندتر دەکات. ئەم دوو مەترسییە بۆ بەشی شاراوەی کێوی سەهۆڵیش بەردەوامە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوانەی دیزاینی کێوی سەهۆڵی",
+     "t": [
+      "پێوانەی یەکەم، ڕێژەی قەبارەی گشتی بۆ قووڵایی بینراوە. ئەگەر فەرمانەکە چەند هێندەی قووڵایی باشترین ئاست بێت، نیشاندانی تەواوی ئەو خۆی دەبێتە ئاماژەیەک و شاردنەوە واتای پەیدا دەکات.",
+      "پێوانەی دووەم، قەبارەی بەشی نیشاندراوە. بەشی نیشاندراوی زۆر بچووک ژمارەی جارەکانی نوێکردنەوە زیاد دەکات و شێوازێکی دووبارە دروست دەکات کە ئەلگۆریتمەکانی ناسینەوەی کێوی سەهۆڵی بەدوایدا دەگەڕێن؛ کاردانەوەی هاوتەریبی ئەم ئەلگۆریتمانە هەمان ئەو تێچووەیە کە بەڵگە توێژینەوەییەکان نیشانی دەدەن.",
+      "پێوانەی سێیەم، ئارامی یان ئاسۆی کاتییە. شاردنەوە بۆ بازرگانی ئارام زۆرترین سوودی هەیە، بەڵام ئەگەری جێبەجێبوونی ناتەواو زیاد دەکات؛ کەواتە سەقفی کاتی و بەرنامەی جێگرەوە دەبێت لەپێشەوە دیاری بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی شاراوە و تێچووی ئاشکرابوون",
+     "t": [
+      "هەنگاوی 1 (ڕێژە بۆ قووڵایی): فەرمانی گریمانەیی 15 ملیۆن دۆلاری لە گرێبەستەکانی E-mini بە قووڵایی باشترین ئاستی 1.5 ملیۆن دۆلار، 10 هێندەی قووڵایی بینراوە؛ هەمان فەرمان بەرامبەر بە سنووری گرژی 7 ملیۆن دۆلاریش 2.14 هێندەیە.",
+      "هەنگاوی 2 (دیزاینی کێوی سەهۆڵی): بە بەشی نیشاندراوی گریمانەیی 1 ملیۆن دۆلار، فەرمانەکە لە 15 بڕگەدا جێبەجێ دەبێت و 93.33%ی قەبارە لە هەر ساتێکدا شاراوەیە؛ واتە زیاتر لە دوو هێندەی تێکڕای 44%ی قەبارەی شاراوە لە توێژینەوەکەی بسمبایندەر و هاوکارانیدا.",
+      "هەنگاوی 3 (تێچووی ئاشکرابوون): ئەگەر بازاڕ کێوی سەهۆڵییەکە بناسێتەوە و نرخ بە ئەندازەی مەودای 0.4% بۆ 0.6% کە فەرمانە مامناوەندەکان ئەم دواییە دروستیان کردووە بجووڵێت، تێچووی زیادە لەسەر 15 ملیۆن دۆلار لە نێوان 60000 بۆ 90000 دۆلار دەبێت.",
+      "هەنگاوی 4 (بیتکۆین): فەرمانی گریمانەیی 50 بیتکۆین بە نرخی 48033.77 نزیکەی 2401688.5 دۆلار بەهای هەیە. بە بەشی نیشاندراوی گریمانەیی 2 بیتکۆین، فەرمانەکە لە 25 بڕگەدا جێبەجێ دەبێت و 96%ی دەشاردرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسی جێبەجێبوونی ناتەواو: فەرمانی شاراوە ئەگەری جێبەجێبوونی تەواوی کەمترە و لەوانەیە لە کۆتایی دانیشتنێکی کورتخایەنی پشووەکاندا بەشێکی بمێنێتەوە؛ سەقفی کاتی و ڕەفتاری پاش ئەوە لەپێشەوە دیاری بکە.",
+      "مەترسی ئاشکرابوون: نوێکردنەوەی ڕێکخراو بە قەبارەی جێگیر بە ئاسانی دەناسرێنەوە و دەبنە هۆی کاردانەوەی هاوتەریبی بازرگانانی تر. لە بازاڕی تەنکدا، خلیسکانی نرخی فەرمانەکانی بازاڕیش زیاترە.",
+      "مەترسی پشت بەستنی زۆر: کێوی سەهۆڵی تێچووی کاریگەری بازاڕ ناهێڵێت، تەنها لە کاتدا بڵاوی دەکاتەوە و مەترسی گۆڕانکاری لە جێگەی دادەنێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش جێبەجێکردن، قەبارەی فەرمانەکە لەگەڵ قووڵایی باشترین ئاستی دەفتەری فەرمانەکان بەراورد بکە.",
+    "قەبارەی بەشی نیشاندراو بە جۆرێک هەڵبژێرە کە نە زۆر بچووک و دووبارە بێت و نە نیازەکەت ئاشکرا بکات.",
+    "سەقفی کاتی جێبەجێکردن و بەرنامەی جێگرەوە بۆ بەشی جێبەجێنەکراو لەپێشەوە بنووسە.",
+    "کاتژمێرەکانی کاری کورت و پشووەکانی بازاڕ لە کاتدانانی ئەلگۆریتمەکەدا دابنێ.",
+    "تێچووی ئاشکرابوون بە سیناریۆی جووڵانی نرخ مەزەندە بکە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە شاردنەوە تێچووی کاریگەری بازاڕ سفر دەکات.",
+    "بەکارهێنانی قەبارە و مەودای کاتی جێگیر بۆ نوێکردنەوەی بەشی نیشاندراو.",
+    "جێبەجێکردنی فەرمانی گەورە بە فەرمانی بازاڕ لە دانیشتنە کەم قەبارەکانی پشووەکاندا.",
+    "گوێنەدان بە ئەگەری جێبەجێبوونی ناتەواوی فەرمانی شاراوە."
+   ],
+   "terms": [
+    [
+     "Iceberg Order",
+     "فەرمانێکی سنووردار کە تەنها بەشێکی قەبارەکەی لە دەفتەری فەرمانەکاندا دەبینرێت و بەشە سەرەکییەکەی شاراوەیە."
+    ],
+    [
+     "Hidden Liquidity",
+     "قەبارەی ئەو فەرمانانەی لە دەفتەری فەرمانەکاندان بەڵام بۆ بازرگانانی تر نیشان نادرێن."
+    ],
+    [
+     "Market Impact",
+     "گۆڕانی نرخ بەهۆی جێبەجێکردنی فەرمانێک، بەشی هەمیشەیی و بەشی کاتی دەگرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1573,5 +1737,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:11+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:34+00:00"
+  }
  }
 }

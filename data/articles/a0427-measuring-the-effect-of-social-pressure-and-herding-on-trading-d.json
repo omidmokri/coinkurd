@@ -421,6 +421,178 @@
      "وابستگی تصمیم معاملاتی به تصمیم دیگران، فراتر از اطلاعات شخصی معامله‌گر."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Social and Herding Pressure on Trading Decisions",
+   "dek": "Learn how observing others' decisions, even for a completely rational trader, can neutralize private information; evaluate information cascades with step-by-step Bayesian calculation and read the signs of collective pressure in fund flows and the crypto market fear index this week.",
+   "sections": [
+    {
+     "h": "Context: Record Collective Fear and Sudden Flow Reversals",
+     "t": [
+      "The Crypto Fear and Greed Index hit 5 on December 9, on a scale from 0 to 100, and remained in the \"Extreme Fear\" zone for at least 27 consecutive days. A report on December 17 also showed that despite a nearly 8% jump in Bitcoin in a single day, the index remained at 8 and stayed below 10 for 14 consecutive days; the longest period of extreme fear since the creation of this metric.",
+      "Fund capital flows also exhibited collective behavior: spot Bitcoin ETFs experienced $1.799 billion in net outflows during the five trading days ending December 4, with about 85% of it coming from a single fund; however, the following week broke a six-week outflow streak with $570.9 million in net inflows. Concurrently, Bitcoin holders have sold at a loss for 45 consecutive days, the third-longest period in the network's history.",
+      "According to website data, Bitcoin closed at 48033.77 on December 22 with an 8.41% weekly return and a -45.8% one-year change; Ethereum had an 11.99% weekly return, and the NASDAQ 100 recorded a 7.5% weekly return on December 21. Such rapid rotations serve as a natural laboratory of social pressure."
+     ]
+    },
+    {
+     "h": "Concept: Two Mechanisms of Imitation and Information Cascades",
+     "t": [
+      "Herding behavior means a trader's decision depends on the decisions of others, rather than solely on their own information. Two mechanisms must be distinguished: normative pressure, which is conforming to reduce the discomfort of disagreeing with the crowd or the fear of missing out; and informational pressure, which is the rational inference that others know something I do not.",
+      "The second mechanism was termed an \"information cascade\" by Bikhchandani, Hirshleifer, and Welch (1992): when it is optimal for an individual who has observed the actions of predecessors to follow their behavior. The key point is that in a cascade, subsequent decisions add no new information to the market; for this reason, collective behavior is both uniform and fragile.",
+      "In the market, social pressure also operates through the channel of attention: Barber and Odean (2008) showed that individual investors are net buyers of attention-grabbing stocks because searching among thousands of options is difficult, and attention first determines the choice set and then the choice preferences."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Cascade Experiments to Robinhood Users",
+     "t": [
+      "Barber, Huang, Odean, and Schwarz (2022) showed in the Journal of Finance that herding purchases by Robinhood users are concentrated in high-attention stocks: the average 20-day abnormal return of stocks most heavily bought each day was -4.7%, and Robinhood system outages disproportionately reduced trading in these high-attention stocks; evidence that the crowd display itself generates trading.",
+      "Research on 200,000 retail traders on eToro (NBER, 2024) showed that these same individuals trade against the trend in stocks and gold, but follow a momentum-like strategy in cryptocurrencies; meaning sensitivity to crowd behavior depends on the asset type and is more severe in cryptocurrencies.",
+      "Chiang and Zheng (2010), using daily data from 18 countries from 1988 to 2009, found that return dispersion in the U.S. plays a significant role in explaining herding behavior in other markets, and during crisis periods, evidence of herding behavior formation is observed in the U.S. and Latin America."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing Crowd Pressure Before Every Decision",
+     "t": [
+      "Before viewing social media or fund flows, write down your hypothesis and its evidence; this is your \"private signal\" and must be recorded separately from the crowd's signal.",
+      "Read crowd pressure with measurable metrics: the level and duration of the Fear and Greed Index, weekly and daily net fund flows, and the duration of selling at a loss.",
+      "Ask whether your decision is inferred solely from the actions of others; if your private signal contradicts the crowd and you still conform, you are in a cascade.",
+      "For assets that entered your list due to being \"heavily discussed,\" establish an expectation rule; Robinhood evidence shows that high-attention buying has yielded a negative average abnormal return.",
+      "In cryptocurrencies, retail traders are mostly trend followers; therefore, evaluate entering simultaneously with single-day surges twice."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Calculating Cascades and Reading Flows",
+     "t": [
+      "Step 1 (Likelihood Ratio): Assume each trader has a private signal with an assumed accuracy of 0.6. Each \"bullish\" signal multiplies the odds of an upward move by 1.5, and each \"bearish\" signal divides it by 1.5.",
+      "Step 2 (Cascade Initiation): The third person sees that the previous two have bought, but their own signal is bearish. The odds ratio becomes 1.5 and the posterior probability of an upward move becomes 0.6; thus buying is rational for them, and their private signal is effectively discarded. From here on, every subsequent person makes the same calculation.",
+      "Step 3 (Fragility): If a public announcement with the same bearish accuracy is released, the odds ratio returns to 1 and the probability to 0.5, breaking the cascade; a small piece of news can reverse the behavior of a multitude of traders.",
+      "Step 4 (Fund Flows): The first three days of the week ending December 12 saw $809.1 million in inflows and the last two days saw $238.3 million in outflows; the net sum is 570.8, which equals the reported figure of 570.9 except for rounding. The previous week, the share of a single fund in outflows was 85.6%. Both concentration and the clustered nature of the days are signs of collective decision-making.",
+      "Step 5 (Attention Cost and Pressure Duration): For a hypothetical $10,000 position in a stock bought solely due to being attention-grabbing, the average 20-day abnormal return of -4.7% equals $470. The 45-day period of selling at a loss is also 77.59% of the 58-day record; collective pressure is prolonged but has not yet reached a record."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The 0.6 accuracy in the cascade model is hypothetical, and the actual accuracy of signals is unknown and variable; the purpose of the example is to demonstrate the mechanism, not to estimate the probability of market movement.",
+      "Conforming with the crowd is not always an error; when others genuinely have better information, imitation is rational. The error lies in discarding your own information without recording and evaluating it.",
+      "Metrics such as the Fear and Greed Index are themselves constructed from crowd behavior; relying solely on them can lead to a new cascade in the opposite direction.",
+      "This article is behavioral analysis and contains no prediction or recommendation regarding entering or exiting Bitcoin or any other asset. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written down my hypothesis and evidence before viewing the crowd's opinion.",
+    "I have examined the level and duration of the Fear and Greed Index.",
+    "I have observed fund flows daily, not just the weekly aggregate.",
+    "I have determined whether the asset entered my list solely due to being attention-grabbing.",
+    "I have identified the news that could break the ongoing cascade."
+   ],
+   "mistakes": [
+    "Conflating \"everyone is buying\" with \"there is new information\"; in a cascade, subsequent actions add no information.",
+    "Purchasing attention-grabbing stocks or cryptocurrencies without an expectation rule.",
+    "Generalizing trader behavior in stocks to cryptocurrencies, while their patterns differ across the two markets.",
+    "Judging a shift in crowd behavior based on a single day of fund flows."
+   ],
+   "terms": [
+    [
+     "Informational Cascade",
+     "A situation in which following the actions of others is optimal for an individual, and their private signal no longer has any effect on their decision."
+    ],
+    [
+     "Attention-Induced Trading",
+     "Trades executed due to an asset grabbing attention rather than its fundamental analysis."
+    ],
+    [
+     "Herding",
+     "The dependence of a trading decision on the decisions of others, beyond the personal information of the trader."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی کاریگەریی فشاری کۆمەڵایەتی و مێگەلی لەسەر بڕیارەکانی مامەڵەکردن",
+   "dek": "فێربن چۆن بینینی بڕیاری کەسانی دیکە، تەنانەت بۆ مامەڵەکارێکی تەواو لۆژیکی، دەتوانێت زانیارییە کەسییەکان بێکاریگەر بکات؛ لافاوی زانیاری بە بەکارهێنانی ژمێرکاریی بەیزی بە شێوەی هەنگاو بە هەنگاو هەڵبسەنگێنن و نیشانەکانی فشاری کۆمەڵایەتی لە ڕەوتی سندوقەکان و پێوەرەکانی ترسی بازاڕی دراوە دیجیتاڵییەکان لەم هەفتەیەدا بخوێننەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ترسی بەکۆمەڵ و گۆڕانی لەناکاوی ڕەوتەکان",
+     "t": [
+      "پێوەری ترس و تەمای دراوە دیجیتاڵییەکان لە 9ی دیسەمبەر گەیشتە 5، لە پێوەرێکدا لە 0 بۆ 100، و لانیکەم 27 ڕۆژی لەسەریەک لە ناوچەی «ترسی توند»دا مایەوە. ڕاپۆرتی 17ی دیسەمبەریش نیشانی دا کە سەرەڕای بازدانی نزیکەی 8 لەسەدی بیتکۆین لە یەک ڕۆژدا، پێوەرەکە لەسەر 8 مایەوە و 14 ڕۆژی لەسەریەک لە خوار 10 بوو؛ ئەمە درێژترین ماوەی ترسی توندە لە کاتی دروستبوونی ئەم پێوەرەوە.",
+      "ڕەوتی سەرمایەی سندوقەکانیش ڕەفتارێکی بەکۆمەڵی نیشان دا: سندوقەکانی ETFی نەقدی بیتکۆین لە پێنج ڕۆژی مامەڵەکردنی کۆتایی 4ی دیسەمبەر 1.799 ملیار دۆلار دەرچوونی پوختیان هەبوو کە نزیکەی 85%ی لە یەک سندوقەوە بوو؛ بەڵام هەفتەی دواتر بە 570.9 ملیۆن دۆلار هاتنەژوورەوەی پوخت، ڕەوتی شەش هەفتەیی دەرچوونیان شکاند. هاوکات خاوەنانی بیتکۆین 45 ڕۆژی لەسەریەک بە زیان فرۆشتوویانە، کە سێیەم درێژترین ماوەیە لە مێژووی تۆڕەکەدا.",
+      "بەپێی داتای سایتەکە، بیتکۆین لە 22ی دیسەمبەر لە 48033.77 بە قازانجی هەفتانەی 8.41% و گۆڕانی ساڵانەی -45.8% داخرا؛ ئەتێریەم قازانجی هەفتانەی 11.99%ی هەبوو و ناسداک 100 لە 21ی دیسەمبەر قازانجی هەفتانەی 7.5%ی تۆمار کرد. ئەم جۆرە گۆڕانە خێرایانە تاقیگەیەکی سروشتیی فشاری کۆمەڵایەتین."
+     ]
+    },
+    {
+     "h": "چەمک: دوو میکانیزمی لاساییکردنەوە و لافاوی زانیاری",
+     "t": [
+      "ڕەفتاری مێگەلی (Herding) واتە بڕیاری مامەڵەکار بە بڕیاری کەسانی دیکە ببەسترێتەوە، نەک تەنیا بە زانیارییەکانی خۆی. دەبێت دوو میکانیزم لێک جیا بکرێنەوە: فشاری نەریتی، واتە هاوڕابوون بۆ کەمکردنەوەی ناڕەحەتیی دژایەتیکردنی کۆمەڵ یان ترسی لەدەستدانی دەرفەت؛ و فشاری زانیاری، واتە ئەو دەرەنجامە لۆژیکییەی کە کەسانی دیکە شتێک دەزانن کە من نایزانم.",
+      "میکانیزمی دووەمیان Bikhchandani، Hirshleifer و Welch (1992) بە «لافاوی زانیاری» ناویان برد: کاتێک بۆ کەسێک کە کردەوەی کەسانی پێش خۆی بینیوە، باشترین بژاردە ئەوەیە کە شوێن ڕەفتاری ئەوان بکەوێت. خاڵی گرنگ ئەوەیە کە لە لافاودا، بڕیارەکانی دواتر زانیاریی نوێ بۆ بازاڕ زیاد ناکەن؛ هەر بۆیە ڕەفتاری بەکۆمەڵ هەم هاوڕایە و هەم شکانپێریشە.",
+      "لە بازاڕدا، فشاری کۆمەڵایەتی لە ڕێگەی سەرنجیشەوە کار دەکات: Barber و Odean (2008) نیشانیان دا وەبەرهێنەرانی تاکەکەسی کڕیاری پوختی پشکە سەرنجڕاکێشەکانن، چونکە گەڕان لە نێوان هەزاران بژاردەدا ئەستەمە و سەرنج سەرەتا کۆمەڵەی هەڵبژاردن دیاری دەکات و پاشان پێشینەکانی هەڵبژاردن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە تاقیکردنەوەی لافاوەوە تا بەکارهێنەرانی ڕۆبنھود",
+     "t": [
+      "Barber، Huang، Odean و Schwarz (2022) لە Journal of Finance نیشانیان دا کڕینی مێگەلیی بەکارهێنەرانی ڕۆبنھود لەسەر پشکە پڕسەرنجەکان چڕ بووەتەوە: تێکڕای قازانجی نائاسایی 20 ڕۆژەی ئەو پشکانەی کە هەموو ڕۆژێک زۆرترین کڕینیان هەبوو -4.7% بوو و پچڕانی سیستەمی ڕۆبنھود مامەڵەی هەمان پشکە پڕسەرنجەکانی بە ڕێژەیەکی نایەکسان کەم کردەوە؛ ئەمە بەڵگەیە لەسەر ئەوەی کە خودی نمایشی کۆمەڵ، مامەڵە دروست دەکات.",
+      "توێژینەوەیەک لەسەر 200,000 مامەڵەکاری تاکەکەسی لە eToro (NBER، 2024) نیشانی دا هەمان کەسان لە پشک و زێڕدا پێچەوانەی ڕەوت مامەڵە دەکەن، بەڵام لە دراوە دیجیتاڵییەکاندا شوێن ستراتیژییەکی نزیک لە مۆمێنتەم دەکەون؛ واتە هەستیاری بە ڕەفتاری کۆمەڵ بە جۆری داراییەکە دەبەسترێتەوە و لە دراوە دیجیتاڵییەکاندا توندترە.",
+      "Chiang و Zheng (2010) بە داتای ڕۆژانەی 18 وڵات لە 1988 تا 2009 بۆیان دەرکەوت بڵاوبوونەوەی قازانج لە ئەمریکا ڕۆڵێکی بەرچاوی هەیە لە ڕوونکردنەوەی ڕەفتاری مێگەلیی بازاڕەکانی دیکە و لە سەردەمانی قەیراندا بەڵگەی دروستبوونی ڕەفتاری مێگەلی لە ئەمریکا و ئەمریکای لاتین دەبینرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی فشاری کۆمەڵ پێش هەر بڕیارێک",
+     "t": [
+      "پێش بینینی تۆڕە کۆمەڵایەتییەکان یان ڕەوتی سندوقەکان، گریمانەی خۆت و بەڵگەکانی بنووسە؛ ئەمە «سیگناڵی تایبەتی» تۆیە و دەبێت جیا لە سیگناڵی کۆمەڵ تۆمار بکرێت.",
+      "فشاری کۆمەڵ بە پێوەرە پێوانەکراوەکان بخوێنەرەوە: ئاست و درێژیی ماوەی پێوەری ترس و تەمەع، ڕەوتی پوختی هەفتانە و ڕۆژانەی سندوقەکان و درێژیی ماوەی فرۆشتن بە زیان.",
+      "بپرسە ئایا بڕیارەکەت تەنیا لە کردەوەی کەسانی دیکەوە وەرگیراوە؛ ئەگەر سیگناڵی تایبەتیت پێچەوانەی کۆمەڵە و هێشتا شوێنیان دەکەویت، ئەوا لەناو لافاودایت.",
+      "بۆ ئەو داراییانەی کە بەهۆی «پڕباسبوون»ەوە چوونەتە لیستەکەت، یاسای چاوەڕوانی دابنێ؛ بەڵگەکانی ڕۆبنھود نیشانی دەدەن کڕینی پڕسەرنج بە تێکڕا قازانجی نائاسایی نەرێنیی هەبووە.",
+      "لە دراوە دیجیتاڵییەکاندا، مامەڵەکارانی تاکەکەسی زیاتر شوێنکەوتووی ڕەوتەکەن؛ بۆیە چوونەژوورەوە هاوکات لەگەڵ بازدانە یەک ڕۆژییەکان دوو جار هەڵبسەنگێنە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ژمێرکاریی لافاو و خوێندنەوەی ڕەوتەکان",
+     "t": [
+      "هەنگاوی 1 (ڕێژەی ڕاستیی): گریمانە بکە هەر مامەڵەکارێک سیگناڵێکی تایبەتی بە وردیی گریمانەیی 0.6ی هەیە. هەر سیگناڵێکی «بەرزبوونەوە» شانس بۆ بەرزبوونەوە 1.5 هێندە دەکات و هەر سیگناڵێکی «دابەزین» دابەشی 1.5ی دەکات.",
+      "هەنگاوی 2 (دەستپێکی لافاو): کەسی سێیەم دەبینێت دوو کەسی پێشوو کڕیویانە، بەڵام سیگناڵی خۆی دابەزینە. ڕێژەی شانس 1.5 و ئەگەری دواتری بەرزبوونەوە دەبێتە 0.6؛ بۆیە کڕین بۆ ئەو لۆژیکییە و سیگناڵی تایبەتییەکەی بە کردەوە دەسڕێتەوە. لەمەودوا هەر کەسێکی دیکەش هەمان ژمێرکاریی هەیە.",
+      "هەنگاوی 3 (شکانپێری): ئەگەر ڕاگەیەندراوێکی گشتی بە هەمان وردیی دابەزین بڵاو بکرێتەوە، ڕێژەی شانس دەگەڕێتەوە بۆ 1 و ئەگەرەکە بۆ 0.5 و لافاوەکە دەشکێت؛ هەواڵێکی بچووک دەتوانێت ڕەفتاری ژمارەیەکی زۆر لە مامەڵەکاران بگۆڕێت.",
+      "هەنگاوی 4 (ڕەوتی سندوقەکان): سێ ڕۆژی یەکەمی هەفتەی کۆتایی 12ی دیسەمبەر 809.1 ملیۆن دۆلار هاتنەژوورەوە و دوو ڕۆژی کۆتایی 238.3 ملیۆن دۆلار دەرچوونی هەبوو؛ کۆی پوخت 570.8ە کە لەگەڵ ژمارەی ڕاگەیەندراوی 570.9 تەنیا بەهۆی خڕکردنەوەوە یەکسانە. هەفتەی پێشوو، پشکی یەک سندوق لە دەرچوون 85.6% بوو. هەم چڕبوونەوە و هەم کۆمەڵەبوونی ڕۆژەکان نیشانەی بڕیاری بەکۆمەڵە.",
+      "هەنگاوی 5 (تێچووی سەرنج و درێژیی فشار): بۆ پێگەی گریمانەیی 10000 دۆلاری لە پشکێکدا کە تەنیا بەهۆی پڕسەرنجبوونەوە کڕدراوە، تێکڕای قازانجی نائاسایی 20 ڕۆژەی -4.7% یەکسانە بە 470 دۆلار. ماوەی 45 ڕۆژەی فرۆشتن بە زیانیش 77.59%ی تۆماری 58 ڕۆژەیە؛ فشاری کۆمەڵایەتی درێژخایەنە بەڵام هێشتا نەگەیشتووەتە تۆمارەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "وردیی 0.6 لە مۆدێلی لافاودا گریمانەییە و وردیی ڕاستەقینەی سیگناڵەکان نەزانراو و گۆڕاوە؛ ئامانجی نموونەکە نیشاندانی میکانیزمەکەیە، نەک خەمڵاندنی ئەگەری جووڵەی بازاڕ.",
+      "هاوڕابوون لەگەڵ کۆمەڵ هەمیشە هەڵە نییە؛ کاتێک کەسانی دیکە بەڕاستی زانیاریی باشتر و وردتریان هەیە، لاساییکردنەوە لۆژیکییە. هەڵە ئەوەیە کە زانیارییەکانی خۆت بەبێ تۆمارکردن و هەڵسەنگاندن فەرامۆش بکەیت.",
+      "پێوەرەکانی وەک پێوەری ترس و تەمەع خۆیان لە ڕەفتاری کۆمەڵ دروست دەبن؛ تەنیا پشت بەستن بەوان دەتوانێت ببێتە هۆی لافاوێکی نوێ لە ئاڕاستەی پێچەوانەدا.",
+      "ئەم وتارە شیکارییەکی ڕەفتارییە و هیچ پێشبینی یان پێشنیارێکی لەسەر چوونەژوورەوە یان دەرچوون لە بیتکۆین یان هەر داراییەکی دیکە نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گریمانە و بەڵگەکانی خۆمم پێش بینینی ڕای کۆمەڵ نووسیوە.",
+    "ئاست و درێژیی ماوەی پێوەری ترس و تەمەعم پشکنیوە.",
+    "ڕەوتی سندوقەکانم ڕۆژانە بینیوە، نەک تەنیا کۆی هەفتانە.",
+    "دیاریم کردووە ئایا داراییەکە تەنیا بەهۆی پڕسەرنجبوونەوە چۆتە لیستەکەمەوە.",
+    "ئەو هەواڵەم دەستنیشان کردووە کە دەتوانێت لافاوی ئێستا بشکێنێت."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی «هەمووان دەکڕن» لەگەڵ «زانیاریی نوێ هەیە»؛ لە لافاودا، کردەوەکانی دواتر هیچ زانیارییەک زیاد ناکەن.",
+    "کڕینی پشک یان دراوە دیجیتاڵییە پڕسەرنجەکان بەبێ یاسای چاوەڕوانی.",
+    "گشتاندنی ڕەفتاری مامەڵەکاران لە پشکدا بۆ دراوە دیجیتاڵییەکان، لە کاتێکدا نەخشی ئەوان لە دوو بازاڕەکەدا جیاوازە.",
+    "بڕیاردان لەسەر گۆڕانی ڕەفتاری کۆمەڵ لەسەر بنەمای یەک ڕۆژی ڕەوتی سندوقەکان."
+   ],
+   "terms": [
+    [
+     "Informational Cascade",
+     "دۆخێک کە تێیدا شوێنکەوتنی کردەوەی کەسانی دیکە بۆ تاکەکەسی باشترین بژاردەیە و سیگناڵی تایبەتییەکەی چیتر هیچ کاریگەرییەکی لەسەر بڕیارەکەی نییە."
+    ],
+    [
+     "Attention-Induced Trading",
+     "مامەڵانێک کە بەهۆی سەرنجڕاکێشیی داراییەکەوە، نەک شیکاریی بنەڕەتییەکەی، ئەنجام دەدرێن."
+    ],
+    [
+     "Herding",
+     "بەستنەوەی بڕیاری مامەڵەکردن بە بڕیاری کەسانی دیکە، زیاتر لە زانیارییە کەسییەکانی مامەڵەکار."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2169,5 +2341,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:31+00:00"
+  }
  }
 }

@@ -422,6 +422,90 @@
      "مداخلهٔ ارزی که اثر آن بر پایهٔ پولی خنثی می‌شود و از کانال پرتفوی و علامت عمل می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Physical Bank of Japan Interventions on USD/JPY Market Depth",
+   "dek": "Educational Guide on Quantifying the Impact of Japan's Physical Intervention on USD/JPY Market Depth: From Order Flow Price Impact Coefficients to Estimating the Implicit Depth of the July 2026 Intervention and the Currency Pair's Current Distance from That Intervention Level.",
+   "sections": [
+    {
+     "h": "Context: USD/JPY Nears Intervention Territory Again",
+     "t": [
+      "The USD/JPY currency pair closed at 161.684 on December 22, 2026, with a one-month return of 1.64 percent and a one-year return of 3.41 percent. The US Dollar Index also stood at 106.16 on December 21, rising 2.18 percent over the month; this indicates that pressure on the yen is not solely a Japanese story, but partly stems from general US dollar strength.",
+      "On December 16, the yen fell below 162 against the dollar, near the level where in July, as the yen crossed 163, coordinated buying of over 15 trillion yen (approximately 96 billion USD) took place.",
+      "On December 18, the Bank of Japan raised its policy rate by 25 basis points to 1.5 percent. The yen initially strengthened 0.5 percent but gave back most of those gains, with USD/JPY trading at 161.29; the daily low was around 160.916, and the pair bounced back to approximately 161.40 following the announcement. This is the exact question of this article: What volume of orders does the market absorb without noticeable price movement, and what share of this capacity does physical intervention consume?"
+     ]
+    },
+    {
+     "h": "Concept: Market Depth, Price Impact Coefficient, and Intervention as a Large Order",
+     "t": [
+      "Market depth is the volume of orders the market absorbs before a noticeable price movement occurs. Its inverse is the price impact coefficient: the percentage change in the exchange rate per one billion dollars of net order flow. Evans and Lyons showed that order flow determines the exchange rate because it carries information; their model for daily DM/USD changes had an R-squared of over 60 percent, and 1 billion USD of net dollar buying pushed the dollar price up by 0.5 percent.",
+      "Physical intervention, unlike verbal intervention, is an actual order in the market: the monetary authority sells dollars and buys yen. According to the official report of Japan's Ministry of Finance, the total operations from July to September 2026 amounted to 15,399.3 billion yen: 7,975.6 billion yen on July 30, 5,552.3 billion yen on July 31, and 1,871.4 billion yen on August 3, all involving the sale of dollars and the purchase of yen.",
+      "This order impacts the market through two channels. The portfolio effect alters the relative supply of assets, and the expectations channel delivers the policy message to the market. Dominguez and Frankel estimated that a \"secret\" intervention of 100 million USD has an impact of less than 0.1 percent, but the news of an intervention can generate up to an additional 4 percent impact. Sarno and Taylor also concluded that intervention, especially when public and coordinated, is effective as a signal and can resolve coordination failures among traders."
+     ]
+    },
+    {
+     "h": "Research Evidence: Short-Term Impact, State-Dependent Depth, and Crash Risk",
+     "t": [
+      "Fatum and Hutchison, using daily Japanese intervention data and nonparametric tests, demonstrated that sterilized intervention systematically affects the exchange rate in the short term (less than one month), with the highest success rates belonging to large (over 1 billion USD) and coordinated interventions.",
+      "Nagel showed that liquidity provision returns are predictable using the VIX index and spike during periods of turbulence; meaning that financially constrained intermediaries withdraw liquidity supply during crises, causing market depth to \"evaporate.\" Therefore, the price impact coefficient is not constant and depends on market conditions.",
+      "Brunnermeier and Pedersen showed that market liquidity and funding liquidity reinforce each other, and margin requirements can be destabilizing. Brunnermeier, Nagel, and Pedersen also demonstrated that the performance of high-yielding currencies against low-yielding currencies exhibits negative skewness, driven by the sudden unwinding of carry trades during drops in funding liquidity; the yen is the classic funding currency for these trades.",
+      "Complementary note from LSEG: Following the breach of 163 by USD/JPY in July 2026, the immediate impact of the intervention was significant, pulling the pair down toward 155; however, a policy rate differential of roughly 250 to 275 basis points continues to support demand for dollar assets. This means the intervention is fighting a structural flow, not merely a price level."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Measure Intervention Against Market Depth",
+     "t": [
+      "Step one, relative size: Compare the intervention volume with the daily turnover of the yen. According to the BIS Triennial Survey, foreign exchange OTC market turnover in April 2025 averaged 9.6 trillion USD per day, with the yen participating in 16.8 percent of trades; thus, yen-related daily turnover is approximately 1,612.8 billion USD (1,000 being the conversion factor from trillions to billions).",
+      "Step two, implicit impact coefficient: Divide the percentage rate change during the intervention window by its dollar volume and evaluate it against the benchmark of Evans and Lyons at 0.5 percent per 1 billion USD. The smaller the coefficient, the deeper the market or the stronger the opposing flow.",
+      "Step three, separating signal from flow: Measure the intraday reversal. On December 18, the yen strengthened by 0.5 percent and ended the day only 0.1 percent stronger; meaning 80 percent of the initial reaction was given back. A reaction that fades this quickly is more of a news effect than a sustained change in order balance.",
+      "Step four, state variables: Before any interpretation, examine stress indicators (such as VIX) and the interest rate differential; according to evidence from Nagel and LSEG, market depth decreases during turmoil, and rate differentials keep baseline flows working against the yen."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Implicit Depth of the July Intervention and Today's Distance from the 163 Level",
+     "t": [
+      "Implicit conversion rate: 15 trillion yen is reported as equivalent to approximately 96 billion USD; thus, each dollar is valued at roughly 156.25 yen. At this rate, the July 30 operation was about 51.04 billion USD and the total quarterly operation was approximately 98.56 billion USD.",
+      "Share of daily turnover: The 51.04 billion USD on July 30 represents about 3.16 percent of yen-related daily turnover (1,612.8 billion USD). Assuming the Evans and Lyons coefficient is linear and unchanged, this single day alone should have moved the rate by 25.52 percent; an obviously unrealistic figure indicating that impact coefficients cannot be linearly transferred from another market or period.",
+      "Realized impact coefficient: The move from 163 to 155 equals 4.91 percent. Dividing this by 98.56 billion USD yields a coefficient of 0.0498 percent per billion dollars; meaning an implicit depth of about 20.07 billion USD for every 1 percent move. This coefficient is about 10.04 times smaller than the 0.5 percent benchmark of Evans and Lyons. Note that this entire move is attributed to the intervention, and part of it may have stemmed from interest rate expectations; therefore, the resulting figure represents a ceiling for the impact coefficient.",
+      "Today's distance: With the close at 161.684, the distance of USD/JPY to the 163 level is 1.316 yen or 0.81 percent. To understand sensitivity (not for prediction), a hypothetical intervention of 5,000 billion yen at today's rate amounts to approximately 30.92 billion USD and, using the July coefficient, would have had about a 1.54 percent impact; less than twice the current distance to 163."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "The July impact coefficient is estimated from a single event and includes the simultaneous effect of interest rate expectations; LSEG emphasizes that the 250 to 275 basis point differential remains the dominant driver. This coefficient should not be treated as a fixed number or a forecasting tool.",
+      "Market depth is state-dependent: During turmoil, liquidity providers pull back, and the sudden unwinding of carry trades can accelerate movement in the direction of yen appreciation. High leverage in USD/JPY in days approaching the intervention zone multiplies the risk of price gaps and slippage.",
+      "According to Japanese evidence, the impact of intervention is short-term (less than one month), and its news effect can fade as fast as it arrives. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert the intervention volume into USD and compare it with yen-related daily turnover.",
+    "Compare the realized impact coefficient with the order flow benchmark, not with market intuition.",
+    "Measure the intraday reversal following the news to isolate the signal effect from the flow effect.",
+    "Examine market stress indices and interest rate differentials before interpreting.",
+    "Express the distance between the current rate and previous intervention levels as a percentage."
+   ],
+   "mistakes": [
+    "Linearly transferring an impact coefficient from one market or decade to another.",
+    "Attributing the entire post-intervention price move solely to the intervention while ignoring the interest rate differential.",
+    "Equating verbal and physical interventions; only the latter constitutes an actual order in the market.",
+    "Assuming market depth remains constant during periods of turbulence."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "The volume of orders that the market absorbs before a noticeable price movement occurs."
+    ],
+    [
+     "Price Impact",
+     "The percentage change in price per unit of net order flow; the inverse of market depth."
+    ],
+    [
+     "Sterilized Intervention",
+     "Foreign exchange intervention whose impact on the monetary base is sterilized, operating through the portfolio and signaling channels."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1688,5 +1772,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:43+00:00"
+  }
  }
 }

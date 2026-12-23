@@ -398,6 +398,172 @@
      "معاملات ساختگی که خریدار و فروشنده عملاً یکی‌اند و حجم گزارش‌شده را بزرگ‌تر از واقعیت نشان می‌دهند."
     ]
    ]
+  },
+  "en": {
+   "title": "Perpetual Futures Volume to Spot Market Ratio: A Crypto Market Speculation Metric",
+   "dek": "Learn how the ratio of derivatives volume to spot market volume is constructed as a speculation metric, what its limitations are, and use November statistics to calculate whether an increase in this ratio resulted from derivatives growth or a shrinking spot market.",
+   "sections": [
+    {
+     "h": "Context: A 7.06x ratio in a month where volumes declined",
+     "t": [
+      "A report published on December 16 shows that crypto derivatives volume across 12 major exchanges fell by 4.3% in November, dropping from 3.93 to 3.76 trillion USD. However, the futures-to-spot volume ratio rose from 6.30 to 7.06x; meaning derivatives volume was approximately seven times that of the spot market.",
+      "Concentration is also high: Binance held 49.9% of the volume with 1.88 trillion USD, and Hyperliquid recorded the highest growth at 19.7%.",
+      "According to the site's data, Bitcoin closed at 48033.77 on December 22 with a one-month change of -21.6%, and Ethereum at 1546.79 with a one-month change of -10.3%. In Q4, 9.97 billion USD in Bitcoin long positions were liquidated, but open interest increased by 9% after the latest drop."
+     ]
+    },
+    {
+     "h": "Concept: Why the derivatives-to-spot ratio is a speculation metric",
+     "t": [
+      "Perpetual Futures are the most popular crypto derivatives. Unlike dated futures, their convergence with the spot price is not guaranteed and they are anchored to the spot price through periodic Funding Rate payments between buyers and sellers.",
+      "The logic of the metric is simple: in the spot market, the asset is actually transferred, but in perpetual contracts, most trades are executed with leverage and for short-term price exposure. The higher the share of derivatives, the larger the share of short-term and leveraged trades in price discovery.",
+      "In futures market literature, ratios constructed from volume and open interest have been used to separate speculation from hedging; Lucia and Pardo have criticized this line of research and proposed a new combination of volume and open interest."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price discovery in derivatives and spot volume contamination",
+     "t": [
+      "Research on minute-by-minute BitMEX data showed that this exchange's derivatives lead the prices of major spot exchanges and have a net positive spillover effect. Another study using Hasbrouck's information share also concluded that the Bitcoin futures market dominates the price discovery process.",
+      "The paper \"Fundamentals of Perpetual Futures\" shows that the price deviation of crypto perpetual contracts from the theoretical price is larger than in traditional currency markets; meaning speculative pressure is visible in the contract price itself.",
+      "The denominator is also not flawless. Cong and colleagues, in a sample of 29 centralized exchanges, showed that wash trading on unregulated exchanges has on average accounted for more than 70% of reported volume. Thus, reported spot volume may be larger than reality, making the ratio appear smaller."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing the ratio change into numerator and denominator",
+     "t": [
+      "Always break the ratio into two components: derivatives volume and spot volume. An increase in the ratio can stem from derivatives growth or a shrinking spot market, and these two have different meanings.",
+      "Read the ratio alongside open interest; high volume with constant open interest implies intraday trading, but simultaneous growth in both implies leverage accumulation.",
+      "Use the estimated leverage ratio (open interest to exchange reserves) and the funding rate as complements to the metric.",
+      "Check the data coverage: how many exchanges are counted and whether decentralized exchanges are included."
+     ]
+    },
+    {
+     "h": "Example using today's data: Which component drove the ratio up?",
+     "t": [
+      "Step 1, implied spot volume: By dividing derivatives volume by the futures-to-spot ratio, the implied spot volume for November is approximately 0.5326 trillion USD and for October approximately 0.6238 trillion USD (assuming the ratio was calculated on the same set of exchanges).",
+      "Step 2, comparing the two components: Derivatives volume decreased by 4.3%, but implied spot volume changed by approximately -14.62%. Thus, the rise in the ratio mainly came from the shrinking of the spot market, not from the growth of leveraged trades.",
+      "Step 3, derivatives share of the total: The share of derivatives in the total of both markets was 87.59% in November and 86.30% in October. Simultaneously, the estimated leverage ratio reached 0.259 from 0.281, meaning a 0.022 unit or approximately 7.83% decrease from the peak.",
+      "Step 4, holding cost for a hypothetical trader: With a hypothetical margin of 1000 USD and a hypothetical leverage of 10, the notional value is 10000 USD. A base rate of 0.01% every 8 hours means 0.03% per day or 10.95% per year, and 3 USD in daily costs. A move equal to Bitcoin's recent one-month drop creates a 2160 USD loss, which is more than the total margin."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The derivatives-to-spot ratio is a metric of trade composition, not a price direction forecast. Its increase in a month where the spot market shrank has a different meaning than an increase resulting from leverage accumulation.",
+      "Reported spot volume can be contaminated by wash trading, and exchange coverage is not identical across different reports; check the methodology before comparing two months or two sources.",
+      "In perpetual contracts, the funding rate and liquidations can wipe out capital during normal market movements; the 9.97 billion USD liquidation figure in Q4 is a reminder of this. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose the ratio change into changes in the numerator (derivatives) and denominator (spot).",
+    "Read the ratio alongside open interest and the estimated leverage ratio.",
+    "Check the number and type of exchanges covered in each report.",
+    "Consider the probability of wash trading on unregulated exchanges.",
+    "Calculate the funding rate cost for your holding horizon."
+   ],
+   "mistakes": [
+    "Interpreting every ratio increase as speculative growth without looking at the denominator.",
+    "Comparing ratios constructed from different sets of exchanges.",
+    "Ignoring open interest and using only volume.",
+    "Inferring price direction from a structural metric."
+   ],
+   "terms": [
+    [
+     "Perpetual Futures",
+     "A futures contract without an expiration date that is anchored to the spot price through periodic funding rate payments."
+    ],
+    [
+     "Futures-to-Spot Ratio",
+     "The ratio of derivatives trading volume to spot market volume in a period, used to measure the share of leveraged trades."
+    ],
+    [
+     "Wash Trading",
+     "Wash trading where the buyer and seller are effectively the same, making the reported volume appear larger than reality."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پشکی قەبارەی گرێبەستە بەردەوامەکان بۆ بازاڕی نەقد: پێوەرێکی سفتەبازی بازاڕی کریپتۆ",
+   "dek": "فێربن کە چۆن ڕێژەی قەبارەی مشتەقەکان بۆ قەبارەی بازاڕی نەقد وەک پێوەرێکی سفتەبازی دروست دەکرێت، چی سنووردارکردنێکی هەیە، و بە ئاماری مانگی نۆڤەمبەر حیسابی بکەن کە بەرزبوونەوەی ئەم ڕێژەیە لە گەشەی مشتەقەکانەوە هاتووە یان لە بچووکبوونەوەی بازاڕی نەقد.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: ڕێژەی 7.06 هێندە لەو مانگەی کە قەبارەکان دابەزی",
+     "t": [
+      "ڕاپۆرتێکی بڵاوکراوە لە 16ی دیسەمبەر دەریدەخات کە قەبارەی مشتەقەکانی کریپتۆ لە 12 بۆرسەی گەورەدا لە مانگی نۆڤەمبەردا 4.3 لەسەد دابەزیوە و لە 3.93 بۆ 3.76 ترلیۆن دۆلار دابەزیوە. لەگەڵ ئەوەشدا، ڕێژەی قەبارەی مامەڵەکانی ئاتی بۆ نەقد لە 6.30 بۆ 7.06 هێندە بەرز بووەتەوە؛ واتە قەبارەی مشتەقەکان نزیکەی حەوت هێندەی بازاڕی نەقد بووە.",
+      "تەرکیزیش بەرزە: بایننس بە 1.88 ترلیۆن دۆلار، 49.9 لەسەدی قەبارەکەی لە دەستدا بوو و قەبارەی Hyperliquid بە 19.7 لەسەد زۆرترین گەشەی تۆمار کرد.",
+      "بەپێی داتای سایتەکە، بیتکۆین لە 22ی دیسەمبەر لەسەر 48033.77 داخرا بە گۆڕانکارییەکی مانگانەی -21.6 لەسەد، و ئەتێریۆم لەسەر 1546.79 بە گۆڕانکارییەکی مانگانەی -10.3 لەسەد. لە چارەکی چوارەمدا 9.97 ملیار دۆلار پۆزیشنی کڕینی بیتکۆین لیکوید بوو، بەڵام پۆزیشنە کراوەکان دوای کۆتا دابەزین 9 لەسەد زیادی کرد."
+     ]
+    },
+    {
+     "h": "چەمک: بۆچی ڕێژەی مشتەقەکان بۆ نەقد پێوەری سفتەبازییە",
+     "t": [
+      "گرێبەستە بەردەوامەکان (Perpetual Futures) بەناوبانگترین مشتەقەکانی کریپتۆن. بە پێچەوانەی ئاتیی خاوەن وادە، یەکگرتنیان لەگەڵ نرخی نەقد مسۆگەر نەکراوە و بە پێدانی خولیی نرخی دابینکردنی دارایی (Funding Rate) لە نێوان کڕیاران و فرۆشیاران بە نرخی نەقد دەبەسترێنەوە.",
+      "لۆژیکی پێوەرەکە سادەیە: لە بازاڕی نەقددا دارایی بە کردەوە دەگوازرێتەوە، بەڵام لە گرێبەستی بەردەوامدا زۆربەی مامەڵەکان بە ئەستۆ (Leverage) و بۆ ڕووبەڕووبوونەوەی کورتخایەنی نرخ ئەنجام دەدرێن. هەرچەند پشکی مشتەقەکان زیاتر بێت، پشکی مامەڵە کورتخایەنەکان و ئەستۆییەکان لە دۆزینەوەی نرخدا گەورەترە.",
+      "لە ئەدەبیاتی بازاڕەکانی ئاتی، ئەو ڕێژانەی لە قەبارە و پۆزیشنە کراوەکان دروست کراون بۆ جیاکردنەوەی سفتەبازی لە دڵنیایی (Hedging) بەکار هاتوون؛ Lucia و Pardo ئەم هێڵەی توێژینەوەیان ڕەخنە کردووە و تێکەڵەیەکی نوێی قەبارە و پۆزیشنی کراوەیان پێشنیار کردووە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: دۆزینەوەی نرخ لە مشتەقەکان و پیسبوونی قەبارەی نەقد",
+     "t": [
+      "توێژینەوە لەسەر داتاکانی خولەکیی BitMEX دەریخست کە مشتەقەکانی ئەم بۆرسەیە لەسەر نرخی بۆرسە نەقدییە سەرەکییەکان پێش دەکەون و کاریگەریی لێشاوی پاکی ئەرێنییان هەیە. توێژینەوەیەکی دیکە بە پشکی زانیاریی Hasbrouck ئەنجامی گرت کە بازاڕی ئاتیی بیتکۆین بەسەر پرۆسەی دۆزینەوەی نرخدا زاڵە.",
+      "وتاری «Fundamentals of Perpetual Futures» دەریدەخات کە لادانی نرخی گرێبەستە بەردەوامەکانی کریپتۆ لە نرخی تیۆری گەورەترە لە بازاڕە نەریتییەکانی دراو؛ واتە فشاری سفتەبازی لە نرخی خودی گرێبەستەکەدا دەبینرێت.",
+      "مەخرەجی کەرتەکەش بێ کەموکوڕی نییە. Cong و هاوکارانی لە نموونەی 29 بۆرسەی ناوەندیدا دەریانخست کە مامەڵە ساختەکان لە بۆرسە بێ ڕێساکاندا بە تێکڕا زیاتر لە 70 لەسەدی قەبارەی ڕاگەیەندراو بووە. کەواتە قەبارەی نەقدی ڕاگەیەندراو ڕەنگە گەورەتر لە ڕاستی بێت و ڕێژەکە بچووکتر نیشان بدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی گۆڕانی ڕێژە بۆ سۆرەت و مەخرەج",
+     "t": [
+      "ڕێژەکە هەمیشە بۆ دوو بەش دابەش بکەن: قەبارەی مشتەقەکان و قەبارەی نەقد. بەرزبوونەوەی ڕێژە دەکرێت لە گەشەی مشتەقەکان یان لە بچووکبوونەوەی بازاڕی نەقد بێت و ئەم دووانە مانای جیاوازیان هەیە.",
+      "ڕێژەکە لە تەنیشت پۆزیشنە کراوەکان بخوێننەوە؛ قەبارەی بەرز لەگەڵ پۆزیشنی کراوەی جێگیر واتە مامەڵەی ڕۆژانە، بەڵام گەشەی هاوکاتی هەردووکیان واتە کۆکردنەوەی ئەستۆ.",
+      "ڕێژەی ئەستۆی خەمڵێنراو (پۆزیشنی کراوە بۆ یەدەگی بۆرسە) و نرخی دابینکردنی دارایی وەک تەواوکەری پێوەرەکە دابنێن.",
+      "پۆششی داتاکە بپشکنن: چەند بۆرسە ئەژمار کراوە و ئایا بۆرسە دی-سێنتراڵەکان (DEX) لە ناویاندان یان نا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کام بەش ڕێژەکەی بەرز کردەوە؟",
+     "t": [
+      "هەنگاوی 1، قەبارەی نەقدی زیمنی: بە دابەشکردنی قەبارەی مشتەقەکان بەسەر ڕێژەی ئاتی بۆ نەقد، قەبارەی نەقدی زیمنیی نۆڤەمبەر نزیکەی 0.5326 ترلیۆن دۆلار و ئۆکتۆبەر نزیکەی 0.6238 ترلیۆن دۆلارە (بەو گریمانەیەی کە ڕێژەکە لەسەر هەمان کۆمەڵە بۆرسە حیساب کرابێت).",
+      "هەنگاوی 2، بەراوردکردنی دوو بەش: قەبارەی مشتەقەکان 4.3 لەسەد کەم بووەوە، بەڵام قەبارەی نەقدی زیمنی نزیکەی -14.62 لەسەد گۆڕا. کەواتە بەرزبوونەوەی ڕێژەکە بە پلەی یەکەم لە بچووکبوونەوەی بازاڕی نەقدەوە هاتووە، نەک لە گەشەی مامەڵە ئەستۆییەکان.",
+      "هەنگاوی 3، پشکی مشتەقەکان لە کۆی گشتی: پشکی مشتەقەکان لە کۆی دوو بازاڕەکە لە نۆڤەمبەردا 87.59 لەسەد و لە ئۆکتۆبەردا 86.30 لەسەد بووە. هاوکات ڕێژەی ئەستۆی خەمڵێنراو لە 0.281 بۆ 0.259 گەیشت، واتە 0.022 یەکە یان نزیکەی 7.83 لەسەد دابەزین لە لووتکەوە.",
+      "هەنگاوی 4، تێچووی ڕاگرتن بۆ مامەڵەکارێکی گریمانەیی: بە پارەی زەمانەتی گریمانەیی 1000 دۆلار و ئەستۆی گریمانەیی 10، بەهای ئەسمیی 10000 دۆلارە. نرخی بنەڕەتیی 0.01 لەسەد لە هەر 8 کاتژمێردا واتە 0.03 لەسەد لە ڕۆژێکدا یان 10.95 لەسەد لە ساڵێکدا، و ڕۆژانە 3 دۆلار تێچوو. جووڵەیەک بەرامبەر دابەزینی مانگی ڕابردووی بیتکۆین 2160 دۆلار زیان دروست دەکات کە لە کۆی پارەی زەمانەت زیاترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێژەی مشتەقەکان بۆ نەقد پێوەری تێکەڵەی مامەڵەکانە، نەک پێشبینیکردنی ئاراستەی نرخ. بەرزبوونەوەی لەو مانگەی کە بازاڕی نەقد بچووک بووەوە، مانایەکی جیاوازی هەیە لە بەرزبوونەوەیەک کە لە کۆکردنەوەی ئەستۆوە هاتبێت.",
+      "قەبارەی نەقدی ڕاگەیەندراو دەکرێت بە مامەڵەی ساختە پیس بووبێت و پۆششی بۆرسەکان لە ڕاپۆرتە جیاوازەکاندا یەک نییە؛ پێش بەراوردکردنی دوو مانگ یان دوو سەرچاوە، میتۆدۆلۆژییەکە بپشکنن.",
+      "لە گرێبەستە بەردەوامەکاندا، ڕێژەی دابینکردنی دارایی و لیکوییدبوون دەتوانن سەرمایە لە جووڵە ئاساییەکانی بازاڕدا لەناو ببەن؛ ژمارەی 9.97 ملیار دۆلار لیکوییدبوون لە چارەکی چوارەمدا بیرهێنەرەوەی هەر ئەمەیە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی ڕێژەکە بۆ گۆڕانی سۆرەت (مشتەقەکان) و مەخرەج (نەقد) شیکار بکەن.",
+    "ڕێژەکە لەگەڵ پۆزیشنە کراوەکان و ڕێژەی ئەستۆی خەمڵێنراو پێکەوە بخوێننەوە.",
+    "ژمارە و جۆری ئەو بۆرسانەی پۆشراون لە هەر ڕاپۆرتێکدا بپشکنن.",
+    "ئەگەری قەبارەی ساختە لە بۆرسە بێ ڕێساکاندا لەبەرچاو بگرن.",
+    "تێچووی نرخی دابینکردنی دارایی بۆ ئاسۆی ڕاگرتنی خۆتان حیساب بکەن."
+   ],
+   "mistakes": [
+    "تەفسیرکردنی هەر بەرزبوونەوەیەکی ڕێژە وەک گەشەی سفتەبازی، بەبێ سەیرکردنی مەخرەج.",
+    "بەراوردکردنی ئەو ڕێژانەی کە لە کۆمەڵە بۆرسەی جیاواز دروست کراون.",
+    "پشتگوێخستنی پۆزیشنە کراوەکان و بەکارهێنانی تەنها قەبارە.",
+    "وەرگرتنی ئاراستەی نرخ لە پێوەرێکی پێکهاتەیی."
+   ],
+   "terms": [
+    [
+     "Perpetual Futures",
+     "گرێبەستی ئاتیی بێ وادە کە بە پێدانی خولیی نرخی دابینکردنی دارایی بە نرخی نەقد دەبەسترێتەوە."
+    ],
+    [
+     "Futures-to-Spot Ratio",
+     "ڕێژەی قەبارەی مامەڵەکانی مشتەقەکان بۆ قەبارەی بازاڕی نەقد لە ماوەیەکدا کە بۆ پێوانی پشکی مامەڵە ئەستۆییەکان بەکار دێت."
+    ],
+    [
+     "Wash Trading",
+     "مامەڵە ساختەکان کە کڕیار و فرۆشیار بە کردەوە یەک کەسن و قەبارەی ڕاگەیەندراو گەورەتر لە ڕاستی نیشان دەدەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1597,5 +1763,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:03+00:00"
+  }
  }
 }

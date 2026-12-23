@@ -535,6 +535,184 @@
      "میانگین زیان در روزهایی که زیان از VaR فراتر می‌رود؛ معیار منسجم ریسک دم."
     ]
    ]
+  },
+  "en": {
+   "title": "Extreme Value Theory (EVT): Estimating the Tail of the Return Distribution Using the Peaks-over-Threshold Method",
+   "dek": "Educational Guide to Quantifying Return Distribution Tails via Extreme Value Theory: How to estimate Value at Risk and Expected Shortfall at extremely high confidence levels using the Peaks-over-Threshold (POT) method and the Generalized Pareto Distribution, and why the normal assumption in the distribution tail is misleading.",
+   "sections": [
+    {
+     "h": "Context: The Weeks Bitcoin's Tail Showed Itself",
+     "t": [
+      "Bitcoin dropped from around $60,000 in early December to near $40,800 on December 5, establishing a second bottom around $42,450 the following week. It then surged nearly 8 percent in a single day, while the Crypto Fear and Greed Index stood at 8 and remained below 10 for 14 consecutive days—the longest period of extreme fear since the index was created.",
+      "The drop from $60,000 to $40,800 translates to (60,000 − 40,800) ÷ 60,000, roughly 32 percent over several weeks; a movement that appears nearly impossible under a normal model with standard volatility.",
+      "According to site data, Bitcoin closed at 48,033.77 on December 22; the one-day change was 6.63 percent and the one-month change was -21.6 percent. In the equity market, the S&P 500 rose 5.22 percent in a week, and the VIX reached 17.0 with a weekly change of -30.92 percent. Such shifts in either direction are the primary subject of Extreme Value Theory."
+     ]
+    },
+    {
+     "h": "Concept: Threshold, Excess, and the Generalized Pareto Distribution",
+     "t": [
+      "Instead of modeling the entire distribution, the Peaks-over-Threshold (POT) method looks only at observations that exceed a high threshold u. According to the Pickands–Balkema–de Haan theorem, the excess distribution of these observations over the threshold (i.e., loss minus u) converges, as the threshold increases, to the Generalized Pareto Distribution (GPD) with a shape parameter ξ and scale parameter β. McNeil and Frey applied this exact assumption to standardized residuals.",
+      "The shape parameter ξ determines tail heaviness: a positive ξ indicates a Pareto and heavy tail, while a zero ξ indicates an exponentially decaying tail like the normal family. By estimating ξ and β, very distant quantiles (VaR) and the average loss beyond them (Expected Shortfall) are calculated in closed form: VaR equals u + (β/ξ)·[((n/N_u)·(1 − p))^(−ξ) − 1] and ES equals (VaR + β − ξ·u) ÷ (1 − ξ).",
+      "The advantage of POT over the Block Maxima method is that it utilizes tail data more efficiently; for this reason, Gilli and Këllezi described it as the method of choice for modern applications.",
+      "“Risk is not the line you draw on the chart; it is the gap between what you think you know and what the market has not yet said.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Why the Normal Model Fails in the Tail",
+     "t": [
+      "In the Journal of Empirical Finance (2000), McNeil and Frey first filtered conditional volatility using GARCH and then fitted the GPD to the excesses of residuals over the threshold; in backtesting tests, they set the number of tail observations to k = 100. Their key finding: models assuming normally distributed conditional returns yield very poor estimates of expected shortfall.",
+      "Gilli and Këllezi in Computational Economics (2006) applied Extreme Value Theory to calculate tail risk measures and their confidence intervals across several major stock indices, emphasizing that the theory provides a robust statistical foundation for modeling rare and extreme events.",
+      "Using Extreme Value Theory, Longin and Solnik in the Journal of Finance (2001) showed that multivariate normality is rejected for the negative tail but not for the positive tail; market correlation increases during bear markets. Therefore, left and right tails should not be assessed with a symmetric model.",
+      "Acerbi and Tasche showed that Expected Shortfall, unlike VaR, can be effectively estimated even in cases where conventional VaR estimators fail, and with a precise definition, it is a coherent risk measure."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps for Implementing POT on Daily Returns",
+     "t": [
+      "Separate the two tails: for loss risk, model negative returns with a positive sign (losses) and the upward tail separately; the findings of Longin and Solnik demonstrate the asymmetry of the two tails.",
+      "Filter volatility prior to fitting: construct standardized residuals using a GARCH model so that the threshold has the same meaning across calm and turbulent regimes; the conditional approach of McNeil and Frey.",
+      "Determine the threshold using the number of tail observations (e.g., k = 100) and test the stability of ξ across several adjacent thresholds; a low threshold increases bias, while a high threshold increases estimation variance.",
+      "Estimate ξ and β using maximum likelihood and report their confidence intervals; at extremely high levels, these intervals are wide.",
+      "Always report ES alongside VaR; VaR is merely the boundary of the tail and conveys nothing about the magnitude of losses within the tail."
+     ]
+    },
+    {
+     "h": "Example Based on Today's Data: Left-Tail VaR and ES with Hypothetical Parameters",
+     "t": [
+      "Step 1, Data and Threshold: Assume that out of 1,000 filtered daily returns, 100 losses have exceeded a hypothetical 4 percent threshold; thus, the ratio of tail days 100 ÷ 1,000 equals 0.1. Hypothetical fitted GPD parameters: ξ = 0.25 and β = 2.",
+      "Step 2, VaR at the 99 Percent Level: 1 − 0.99 equals 0.01, and (n/N_u)·(1 − p) = 10 × 0.01 = 0.1. The power of 0.1 to −0.25 is approximately 1.7783; hence VaR = 4 + (2 ÷ 0.25) × (1.7783 − 1) ≈ 10.23 percent daily loss.",
+      "Step 3, ES at the 99 Percent Level: (10.23 + 2 − 0.25 × 4) ÷ (1 − 0.25) ≈ 14.97 percent; meaning on days when losses exceed VaR, the average loss is approximately 14.97 percent.",
+      "Step 4, The 99.9 Percent Level: 1 − 0.999 equals 0.001, 10 × 0.001 = 0.01, and the power of 0.01 to −0.25 is approximately 3.1623; VaR = 4 + 8 × (3.1623 − 1) ≈ 21.30 percent and ES = (21.30 + 2 − 1) ÷ 0.75 ≈ 29.73 percent. Increasing confidence from 99 to 99.9 percent more than doubles VaR; a hallmark of a heavy tail.",
+      "Step 5, Comparison with the Normal Assumption: Assuming a hypothetical daily standard deviation of 3 percent, the normal VaR at the 99 percent level equals 2.3263 × 3 ≈ 6.98 percent, and at the 99.9 percent level equals 3.0902 × 3 ≈ 9.27 percent. The ratio of the EVT model VaR to the normal model at the 99.9 percent level is 21.30 ÷ 9.27 ≈ 2.30; the gap widens at the most extreme quantiles.",
+      "Step 6, Translation to Monetary Terms and Today's Data: For a hypothetical $10,000 position, the daily ES at the 99 percent level is approximately $1,497. Bitcoin's 6.63 percent single-day surge on December 22, assuming a hypothetical standard deviation of 3 percent, represents approximately 2.21 standard deviations and exceeds the 4 percent right-tail threshold; a reminder that the right tail also requires a separate model."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The estimation of ξ is sensitive to threshold selection and becomes unstable with a small number of tail observations; at extremely high confidence levels, you are effectively extrapolating and the confidence interval is wide. The parameters in this example are hypothetical and do not substitute for fitting on actual data.",
+      "Unconditional fitting on the entire history ignores the volatility regime: following a -30.92 percent weekly drop in the VIX, an unconditional VaR may overestimate risk and underestimate it at the onset of the next storm; the conditional approach of McNeil and Frey targets this exact issue.",
+      "POT on daily returns does not directly model multi-week drawdowns such as Bitcoin's approximate 32 percent crash; moreover, in a multi-asset portfolio, rising correlation during a bear market means simply aggregating single-asset VaRs is insufficient.",
+      "The output of a tail model is a probability, not a promise; past data does not guarantee the intensity of future tails, and no part of this article constitutes a signal or price prediction. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define and model the loss tail and profit tail separately.",
+    "Filter conditional volatility with GARCH prior to fitting the GPD.",
+    "Examine the stability of ξ across several adjacent thresholds.",
+    "Report the confidence intervals of VaR and ES alongside point estimates.",
+    "Place ES alongside VaR and translate both into the monetary value of the position."
+   ],
+   "mistakes": [
+    "Using normal quantiles for extremely high confidence levels.",
+    "Selecting a threshold without sensitivity testing and reporting a definitive ξ.",
+    "Assuming symmetry between the two tails and modeling both with a single distribution.",
+    "Relying solely on VaR while ignoring the magnitude of losses within the tail."
+   ],
+   "terms": [
+    [
+     "Peaks-over-Threshold (POT)",
+     "A method in Extreme Value Theory that models only the observations exceeding a high threshold."
+    ],
+    [
+     "Generalized Pareto Distribution (GPD)",
+     "The limiting distribution of excesses over a threshold with shape parameter ξ and scale parameter β; a positive ξ indicates a heavy tail."
+    ],
+    [
+     "Expected Shortfall (ES)",
+     "The average loss on days when losses exceed VaR; a coherent tail risk measure."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تیۆریی بەهای پەڕەڕۆ (EVT): خەمڵاندنی دمەی دابەشبوونی بازڕگانیکردن بە ڕێگەی Peaks-over-Threshold",
+   "dek": "فێربوونی چۆنییەتی پێوانەکردنی دمەی دابەشبوونی بازڕگانیکردن بە تیۆریی بەهای پەڕەڕۆ: چۆن بە ڕێگەی لوتکەکانی سەرووی ئاست (POT) و دابەشبوونی پارتۆی بەرفراوانکراو، بەهای لە مەترسیدا و پاشکەوتەی چاوەڕوانکراو لە ئاستی متمانەی زۆر بەرزدا بخەمڵێنین و بۆچی گریمانەی نۆرمال لە دمەی دابەشبوندا هەڵخەڵەتێنەرە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ئەو هەفتانەی کە دمەی دابەشبوونی بیتکۆین خۆی نیشان دا",
+     "t": [
+      "بیتکۆین لە سەرەتای مانگی کانوونی یەکەمەوە لە نزیکەی 60,000 دۆلارەوە دابەزی بۆ نزیکەی 40,800 دۆلار لە 5ی کانوونی یەکەمدا و لە هەفتەی دواتردا دووەم بنی لە نزیکەی 42,450 دۆلار دروست کرد. پاشان لە یەک ڕۆژدا نزیکەی 8 لەسەد بەرز بووەوە، لە کاتێکدا پێوەری ترس و تەمای کریپتۆ لەسەر 8 وەستابوو و بۆ 14 ڕۆژی بەدوای یەک لە ژێر 10دا مایەوە؛ درێژترین ماوەی ترسی توند لە کاتی دروستبوونی ئەم پێوەرەوە.",
+      "دابەزین لە 60,000 بۆ 40,800 دۆلار واتە (60000 − 40800) ÷ 60000، نزیکەی 32 لەسەد لە چەند هەفتەیەکدا؛ جووڵەیەک کە لە مۆدێلی نۆرمالدا بە گۆڕانکاریی ئاساییەوە بە نزیکەیی مەحاڵ دەردەکەوێت.",
+      "بە پێی داتای ماڵپەڕەکە، بیتکۆین لە 22ی کانوونی یەکەمدا لەسەر 48033.77 داخرا؛ گۆڕانکاریی یەک ڕۆژە 6.63 لەسەد و گۆڕانکاریی یەک مانگە -21.6 لەسەد بوو. لە بازاڕی پشکی کۆمپانیاکانیشدا S&P 500 لە یەک هەفتەدا 5.22 لەسەد بەرز بووەوە و VIX بە گۆڕانکاریی هەفتانەی -30.92 لەسەد گەیشتە 17.0. ئەم جۆرە گواستنەوە و گۆڕانکارییانە لە هەر دوو لادا، بابەتی سەرەکیی تیۆریی بەهای پەڕەڕۆ (Extreme Value Theory) ن."
+     ]
+    },
+    {
+     "h": "چەمک: ئاست، زیادە و دابەشبوونی پارتۆی بەرفراوانکراو",
+     "t": [
+      "ڕێگەی Peaks-over-Threshold (POT) لە جیاتی مۆدێلکردنی تەواوی دابەشبوونەکە، تەنها سەیرێکی ئەو چاودێریانە دەکات کە تێپەڕیون بە سەر ئاستێکی سەرەوەی u دا. بە پێی تیۆرمی Pickands–Balkema–de Haan، دابەشبوونی زیادەی ئەم چاودێریانە لەسەر ئاستەکە (واتە زیانەکە کەمکردنەوەی u) لەگەڵ بەرزبوونەوەی ئاستەکەدا نزیک دەبێتەوە لە دابەشبوونی پارتۆی بەرفراوانکراو (GPD) بە پارامەتری شێوەی ξ و پێوەرەی β. مکنیل و فرەی هەمان گریمانەیان لەسەر پاشماوە ستانداردکراوەکان بە کار هێنا.",
+      "پارامەتری شێوەی ξ قورسیی دمەکە دیاری دەکات: ξی ئەرێنی واتە دمەیەکی پارتۆیی و قورس، و ξی سفر واتە دمەیەک بە دابەزینی نموویی وەک خێزانی نۆرمال. بە خەمڵاندنی ξ و β، چەندکە دوورەکان (VaR) و تێکڕای زیانی زیاتر لەوە (Expected Shortfall) بە شێوەیەکی بەستراو دەژمێردرێن: VaR یەکسانە بە u + (β/ξ)·[((n/N_u)·(1 − p))^(−ξ) − 1] و ES یەکسانە بە (VaR + β − ξ·u) ÷ (1 − ξ).",
+      "سوودی POT بەسەر ڕێگەی \"گەورەترینە بە کۆمەڵەکان\" (Block Maxima) ئەوەیە کە بە شێوەیەکی کاریگەرتر لە داتاکانی دمە کەڵک وەردەگرێت؛ هەر لەبەر ئەم هۆکارەیە کە جلی و کێلیزی ئەویان بە ڕێگەی هەڵبژاردەی بەکارهێنانە نوێیەکانی دابەشبوون وەسف کردووە.",
+      "«ڕیسک ئەو هێڵە نییە کە لەسەر چارت دەیکێشیت؛ ئەو بۆشاییەیە کە لە نێوان ئەوەی پێتوایە دەیزانیت و ئەوەی بازاڕ هێشتا نەیگوتووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بۆچی مۆدێلی نۆرمال لە دمەکاندا شکست دەهێنێت",
+     "t": [
+      "مکنیل و فرەی لە Journal of Empirical Finance (2000) سەرەتا گۆڕانکاریی مەرجیان بە GARCH پاڵاوت و پاشان GPDیان لەسەر زیادەی پاشماوەکان لەسەر ئاستەکە گونجاند؛ لە تاقیکردنەوەکانی دوای تاقیکردنەوەدا ژمارەی چاودێرییەکانی دمەیان کردە k = 100. ئەنجامی سەرەکییان: ئەو مۆدێلانەی کە بازڕگانیکردنی مەرجی بە نۆرمال دادەنێن، خەمڵاندنێکی زۆر لاواز بۆ پاشکەوتەی چاوەڕوانکراو دەستەبەر دەکەن.",
+      "جلی و کێلیزی لە Computational Economics (2006) تیۆریی بەهای پەڕەڕۆیان بۆ هەژمارکردنی پێوەرەکانی مەترسیی دمەکان و مەودای متمانەی ئەوان لەسەر چەند پێوەرێکی گەورەی پشکەکان بە کار هێنا و جەختیان لەوە کردەوە کە ئەم تیۆرییە پاڵپشتییەکی ئاماریی پتەو بۆ مۆدێلکردنی رووداوە دەگمەن و پەڕەڕۆکان دابین دەکات.",
+      "لۆنگین و سۆڵنیک لە Journal of Finance (2001) بە تیۆریی بەهای پەڕەڕۆ نیشانیان دا کە نۆرمال بوونی فرەگۆڕەکی بۆ دمەی نەرێنی ڕەت دەکرێتەوە بەڵام بۆ دمەی ئەرێنی نە؛ هاوکێشەی بازاڕەکان لە بازاڕی دابەزیدا زیاد دەکات. کەواتە دمەی چەپ و ڕاست نابێت بە یەک مۆدێلی هاوسەنگ هەڵسەنگێندرێن.",
+      "ئەچەربی و تاسشە نیشانیان دا کە پاشکەوتەی چاوەڕوانکراو، پێچەوانەی VaR، دەتوانێت تەنانەت لەو حاڵەتانەشدا کە خەمڵێنەرە ئاساییەکانی VaR شکست دەهێنن بە شێوەیەکی کاریگەر بخەمڵێندرێت و بە پێناسەی ورد، پێوەرێکی مەترسیی پێکبەستراوە (Coherent)."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی جێبەجێکردنی POT لەسەر بازڕگانیکردنی ڕۆژانە",
+     "t": [
+      "دوو دمەکە جیا بکەنەوە: بۆ مەترسیی زیان، بازڕگانیکردنە نەرێنییەکان بە نیشانەی ئەرێنی (زیان) مۆدێل بکەن و دمەی بەرزبوونەوە بە جیا؛ بەڵگەکانی لۆنگین و سۆڵنیک نایەکسانیی هەردوو دمەکە دەردەخەن.",
+      "گۆڕانکاری پێش گونجاندن بپاڵێون: بە مۆدێلی GARCH پاشماوە ستانداردکراوەکان دروست بکەن بۆ ئەوەی ئاست لە ڕژێمە هێمن و توندوتیژەکاندا هەمان مانگی هەبێت؛ ڕێبازی مەرجیی مکنیل و فرەی.",
+      "ئاستەکە بە ژمارەی چاودێرییەکانی دمە دیاری بکەن (بۆ نموونە k = 100) و سەقامگیریی ξ لە چەند ئاستێکی نزیکدا تاقی بکەنەوە; ئاستی نزم لایەنگری و ئاستی بەرز گۆڕاوەی خەمڵاندن بەرز دەکاتەوە.",
+      "ξ و β بە زۆرترین ڕادەی دەرکەوتن بخەمڵێنن و مەودای متمانەی ئەوان ڕاگەیەنن; لە ئاستە زۆر بەرزەکاندا ئەم مەودایانە پانیان هەیە.",
+      "هەمیشە ES لە پاڵ VaR دا ڕاگەیەنن؛ VaR تەنها سنووری دمەیە و لە قەبارەی زیان لە ناو دمەکەدا هیچ نایڵێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: VaR و ES ی دمەی چەپ بە پارامەتری گریمانەیی",
+     "t": [
+      "هەنگاوی 1، داتا و ئاست: گریمان لە 1000 بازڕگانیکردنی ڕۆژانەی پڵاوتراو، 100 زیان لە ئاستی گریمانەیی 4 لەسەد تێپەڕیون; کەواتە ڕێژەی ڕۆژانی دمە 100 ÷ 1000 واتە 0.1ە. پارامەتری گریمانەیی GPDی گونجێنراو: ξ = 0.25 و β = 2.",
+      "هەنگاوی 2، VaR لە ئاستی 99 لەسەد: 1 − 0.99 یەکسانە بە 0.01 و (n/N_u)·(1 − p) = 10 × 0.01 = 0.1. توانەکەی 0.1 بۆ سەر −0.25 نزیکەی 1.7783ە؛ کەواتە VaR = 4 + (2 ÷ 0.25) × (1.7783 − 1) ≈ 10.23 لەسەد زیانی ڕۆژانە.",
+      "هەنگاوی 3، ES لە ئاستی 99 لەسەد: (10.23 + 2 − 0.25 × 4) ÷ (1 − 0.25) ≈ 14.97 لەسەد؛ واتە لەو ڕۆژانەی کە زیان لە VaR تێپەڕێت، تێکڕای زیان نزیکەی 14.97 لەسەدە.",
+      "هەنگاوی 4، ئاستی 99.9 لەسەد: 1 − 0.999 یەکسانە بە 0.001 و 10 × 0.001 = 0.01 و توانا 0.01 بۆ −0.25 نزیکەی 3.1623ە؛ VaR = 4 + 8 × (3.1623 − 1) ≈ 21.30 لەسەد و ES = (21.30 + 2 − 1) ÷ 0.75 ≈ 29.73 لەسەد. بەرزبوونەوەی متمانە لە 99 بۆ 99.9 لەسەد، VaR زیاتر لە دوو هێندە دەکات؛ نیشانەی دمەی قورس.",
+      "هەنگاوی 5، بەراورد لەگەڵ گریمانەی نۆرمال: بە لادانی پێوەری ڕۆژانەی گریمانەیی 3 لەسەد، VaRی نۆرمال لە ئاستی 99 لەسەد یەکسانە بە 2.3263 × 3 ≈ 6.98 و لە ئاستی 99.9 لەسەد یەکسانە بە 3.0902 × 3 ≈ 9.27 لەسەد. ڕێژەی VaR ی مۆدێلی EVT بە مۆدێلی نۆرمال لە ئاستی 99.9 لەسەد، 21.30 ÷ 9.27 ≈ 2.30ە; مەوداکە لە دوورترین چەندکەکاندا گەورەتر دەبێت.",
+      "هەنگاوی 6، وەرگێڕان بۆ پارە و بۆ داتای ئەمڕۆ: بۆ پۆزیشنی گریمانەیی 10,000 دۆلاری، ESی ڕۆژانە لە ئاستی 99 لەسەد نزیکەی 1497 دۆلارە. بازدانی یەک ڕۆژەی 6.63 لەسەدی بیتکۆین لە 22ی کانوونی یەکەمدا، بە لادانی پێوەری گریمانەیی 3 لەسەد، نزیکەی 2.21 لادانی پێوەرییە و لە ئاستی 4 لەسەدی دمەی ڕاست تێپەڕیوە؛ یادخستنەوەی ئەوەی کە دمەی ڕاستیش مۆدێلی جیای دەوێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "خەمڵاندنی ξ هەستیارە بەرامبەر بە هەڵبژاردنی ئاست و بە کەمبوونی ژمارەی چاودێرییەکانی دمە ناسەقامگیر دەبێت؛ لە ئاستە زۆر بەرزەکانی متمانەدا بە کردار لە حاڵی دەرچوونی پێشبینیدان و مەودای متمانە فراوانە. پارامەتری نموونەکان ئەم بابەتە گریمانەیین و شوێنی گونجاندن لەسەر داتای ڕاستەقینە ناگرنەوە.",
+      "گونجاندنی بێمەرج لەسەر تەواوی مێژووەکە، ڕژێمی گۆڕانکاری پشتگوێ دەخات: پاش دابەزینی -30.92 لەسەدی هەفتانەی VIX، VaRێکی بێمەرج لەوانەیە مەترسییەکە زیاتر بخەمڵێنێت و لە سەرەتای باهۆزی داهاتوودا کەمتر؛ ڕێبازی مەرجی مکنیل و فرەی هەمان کێشەی کردووەتە ئامانج.",
+      "POT لەسەر بازڕگانیکردنی ڕۆژانە، دابەزینی چەند هەفتەیی وەک داڕمانی نزیکەی 32 لەسەدی بیتکۆین بە ڕاستەوخۆ مۆدێل ناکات؛ هەروەها لە سەبەتەی چەند سامانیدا، بەرزبوونەوەی هاوکێشە لە بازاڕی دابەزیدا واتە کۆکردنەوەی VaRی سامانی تاکی بەس نییە.",
+      "ئەنجامی مۆدێلی دمە، ئەگەرییە نەک بەڵێن؛ داتای ڕابردوو گەرەنتییەک بۆ توندیی دمەی داهاتوو نییە و هیچ بەشێکی ئەم بابەتە نیشانە یان پێشبینی نرخ نییە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دمەی زیان و دمەی سود بە جیا پێناسە و مۆدێل بکەن.",
+    "پێش گونجاندنی GPD، گۆڕانکاریی مەرجی بە GARCH بپاڵێون.",
+    "سەقامگیریی ξ لە چەند ئاستێکی نزیکدا لێک بدەنەوە.",
+    "مەودای متمانەی VaR و ES لەگەڵ خەمڵاندنی خاڵەیی ڕاگەیەنن.",
+    "ES لە پاڵ VaR دابنێن و هەردووکیان بۆ بڕی پارەی پۆزیشنەکە وەرگێڕن."
+   ],
+   "mistakes": [
+    "بەکارهێنانی چەندکی نۆرمال بۆ ئاستی متمانەی زۆر بەرز.",
+    "هەڵبژاردنی ئاست بێ تاقیکردنەوەی هەستیاری و ڕاگەیاندنی ξێکی یەکجاری.",
+    "گریمانەی هاوسەنگیی دوو دمە و مۆدێلکردنی هەردووکیان بە یەک دابەشبوون.",
+    "پشتبەستنی پەتی بە VaR و پشتگوێخستنی قەبارەی زیان لە ناو دمەکەدا."
+   ],
+   "terms": [
+    [
+     "Peaks-over-Threshold (POT)",
+     "ڕێبازێک لە تیۆریی بەهای پەڕەڕۆدا کە تەنها زیادەی چاودێرییەکان لەسەر ئاستێکی بەرز مۆدێل دەکات."
+    ],
+    [
+     "Generalized Pareto Distribution (GPD)",
+     "دابەشبوونی سنوربەزێن بەسەر ئاستدا بە پارامەتری شێوەی ξ و پێوەرەی β; ξی ئەرێنی واتە دمەی قورس."
+    ],
+    [
+     "Expected Shortfall (ES)",
+     "تێکڕای زیان لەو ڕۆژانەی کە زیان لە VaR تێپەڕ دەکات؛ پێوەری پێکبەستراوی مەترسیی دمە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2207,5 +2385,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:01+00:00"
+  }
  }
 }

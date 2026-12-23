@@ -400,6 +400,172 @@
      "تفاوت واریانس ضمنی و تحقق‌یافته؛ صرفی که خریدار بیمه به فروشنده می‌پردازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Protective Put and Collar: The Cost of Equity Portfolio Insurance Across Different Implied Volatility Levels",
+   "dek": "An educational guide on quantifying the cost of a three-month protective put and collar on the S&P 500 using the Brenner and Subrahmanyam approximation across VIX levels from 17 to 36, and comparing this cost with the equity risk premium based on research evidence.",
+   "sections": [
+    {
+     "h": "Market Context: VIX from 36 to 17 in One Month",
+     "t": [
+      "The VIX index approached 36 on November 20 and closed at approximately 26 on December 10 amid concerns over AI financing—a level at the 93.8th percentile of the past year and above the 12-month average of around 18.5. According to FRED, the VIX was 25.40 on December 15 and 17.00 on December 21.",
+      "According to site data, the S&P 500 closed at 7349.16 on December 21 with a weekly gain of 5.22 percent, and the Nasdaq 100 closed at 27897.92, while the one-month VIX changed by -52.63 percent. This means the price of portfolio insurance dropped to less than half within a month.",
+      "At the same time, options usage is expanding: according to Traders Magazine, exchange-traded derivatives volume in the first 10 months of 2026 reached 126.21 billion contracts, 30.1 percent higher than the previous year, and zero-day options contracts accounted for approximately 64 percent of SPX option trades."
+     ]
+    },
+    {
+     "h": "Concept: Protective Put and Collar as Two Forms of Insurance",
+     "t": [
+      "A protective put means holding an equity portfolio combined with the purchase of a put option; losses below the strike price are limited, and its cost is the premium paid. A collar involves buying a put and simultaneously selling a call option; the call premium covers part or all of the put cost, but upside gains above the call strike price are surrendered.",
+      "To measure the cost across various implied volatility levels, the Brenner and Subrahmanyam approximation is useful: the at-the-money (ATM) option price is approximately equal to 0.4 multiplied by the underlying asset price, multiplied by the implied volatility, multiplied by the square root of time. This approximation is valid only for a strike price equal to the current price. For three months, time is one-quarter of a year and its square root is 0.5; thus, the cost has an approximately linear relationship with implied volatility.",
+      "“Loss cannot be removed; you can only choose its size in advance. The art of trading is that choice.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Expensive Insurance and the Seemingly Free Collar",
+     "t": [
+      "Israelov showed in The Journal of Alternative Investments that puts are completely inefficient at reducing drawdowns compared to the simple alternative of a static reduction in equity weight; their protection in market crashes is weakened by path dependency and the volatility risk premium, and they may even increase the drawdown.",
+      "Israelov and Klein (2016) argued regarding the stock index collar that the prevailing \"costless\" view only looks at the initial cash outlay and ignores the negative drag on returns: the collar is expected to yield less than the underlying index, mainly because it earns a lower equity risk premium, and collars with a net-long volatility position reduce returns even further.",
+      "Bollerslev, Tauchen, and Zhou (2009) demonstrated that the variance risk premium—the difference between implied and realized variance—explains a significant portion of market return variations over a quarterly horizon. Johnson (2017) also found that the shape of the VIX term structure reflects the variance risk premium rather than future VIX changes. A Callan study for Cboe showed that the BXM index, which sells covered calls, had an annualized compound return of 11.77 percent versus 11.67 percent for the S&P 500, with a standard deviation of 9.29 versus 13.89 percent."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Insurance Cost in Four Steps",
+     "t": [
+      "Calculate the ATM put cost using the 0.4 approximation at the current implied volatility level and express it as a percentage and in index units.",
+      "Repeat the same calculation at recent historical volatility levels (annual average, peaks) to clarify the cost range.",
+      "Compare the annualized renewal cost with the equity risk premium; if the annual premium is a multiple of the risk premium, continuous insurance is costly on an expected basis.",
+      "For a collar, instead of assuming zero cash cost, calculate the lost return of the equity risk premium as the true cost and compare the collar with a simple reduction in equity weight."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Three-Month Put and Collar on the S&P 500",
+     "t": [
+      "Step 1, ATM put with VIX at 17.0: The approximate cost is 0.4 multiplied by 17 divided by 2, which is 3.4 percent of the index value. At a level of 7349.16, this premium amounts to about 249.87 index points.",
+      "Step 2, other volatility levels: With the annual average of 18.5, the cost is 3.7 percent; with the level of 26 on December 10, it is 5.2 percent; and with the peak of 36 on November 20, it is 7.2 percent, which equals 529.14 index points. Insurance purchased at the peak of fear cost 2.12 times today's insurance.",
+      "Step 3, annual renewal: Quarterly renewal of the ATM put with a constant VIX of 17 yields an annualized gross premium of 13.6 percent. The implied U.S. equity risk premium on December 1 was estimated at 4.62 percent; the gross premium is 2.94 times that amount. Of course, part of the premium is reimbursed during market drops, but the gap explains why continuous ATM insurance is typically costly.",
+      "Step 4, ATM collar: Under the 0.4 approximation, ATM calls and puts have equal prices at the same implied volatility, so buying a put and selling an ATM call has an almost zero cash cost. However, this collar eliminates total index exposure for three months, and the lost risk premium is approximately 4.62 divided by 4, or 1.155 percent per quarter—the exact return drag described by Israelov and Klein. Out-of-the-money collars reduce this cost as well as the protection."
+     ]
+    },
+    {
+     "h": "Execution and Pitfalls to Avoid",
+     "t": [
+      "The 0.4 approximation is valid only for ATM options; for out-of-the-money puts and asymmetric collars, actual market prices or a full model must be used.",
+      "The VIX is the market's expectation of short-term index volatility, not the exact volatility of a three-month option; the shape of the term structure can alter the cost for longer maturities.",
+      "Put protection depends on purchase timing and maturity and may yield a worse outcome compared to a simple reduction in equity weight. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the ATM put cost at the current and historical implied volatility levels.",
+    "Compare the annualized renewal premium with the equity risk premium.",
+    "For a collar, consider the lost risk premium as the primary cost.",
+    "Compare the insurance with the alternative of reducing equity weight.",
+    "Examine the volatility term structure before selecting a maturity."
+   ],
+   "mistakes": [
+    "Assuming the cost of a collar is zero simply due to a net-zero cash premium.",
+    "Purchasing insurance only after an implied volatility spike and at the most expensive time.",
+    "Using the ATM approximation for out-of-the-money puts.",
+    "Assuming that a put always reduces drawdowns."
+   ],
+   "terms": [
+    [
+     "Protective Put",
+     "Holding an asset combined with purchasing a put option to limit losses below the strike price."
+    ],
+    [
+     "Collar",
+     "Buying a put and selling a call on the same asset; reducing the cash cost of insurance in exchange for giving up upside gains above the call strike price."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between implied and realized variance; the premium that an insurance buyer pays to the seller."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "Protective Put و Collar: تێچووی بیمەی پۆرتفۆلیۆی پشک لە ئاستە جیاوازەکانی ناسەقامگیریی شاراوەدا",
+   "dek": "فێربوونی پێوانەکردنی تێچووی پوت پارێزەر و کۆلاری سێ مانگە لەسەر S&P 500 بە نزیککراوەیی Brenner و Subrahmanyam لە ئاستەکانی VIX لە 17 تا 36، و بەراوردکردنی ئەم تێچووە لەگەڵ لێواری مەترسیی پشک لەسەر بنەمای بەڵگەی توێژینەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: VIX لە 36 تا 17 لە ماوەی یەک مانگدا",
+     "t": [
+      "پێوەرەکانی VIX لە 20ی تشرینی دووەمدا گەیشتە نزیکەی 36 و لە 10ی کانوونی یەکەمدا، لە دوای نیگەرانییەکان سەبارەت دابینکردنی دارایی بۆ هۆشی دەستکرد، لە دەوروبەری 26 داخرا؛ ئاستێک کە لە سەدکی 93.8ی ساڵی ڕابردوودا بوو و لە سەرووی تێکڕای 12 مانگەی نزیکەی 18.5 بوو. بە پێی FRED، VIX لە 15ی کانوونی یەکەمدا 25.40 و لە 21ی کانوونی یەکەمدا 17.00 بوو.",
+      "بە پێی داتاکانی ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەمدا لەسەر 7349.16 بە گەشەی هەفتانەی 5.22 سەدۆک و Nasdaq 100 لەسەر 27897.92 داخرا و VIXی یەک مانگە -52.63 سەدۆک گۆڕانکاری بەسەردا هاتبوو. واتە نرخی بیمەی پۆرتفۆلیۆ لە ماوەی یەک مانگدا بۆ کەمتر لە نیوە دابەزی.",
+      "لە هەمان کاتدا بەکارهێنانی بژاردەی مامەڵەکردن لە فراوانبووندایە: بەپێی ڕاپۆرتی Traders Magazine، قەبارەی مشتومڕە بۆرسەییەکان لە 10 مانگی یەکەمی 2026 گەیشتە 126.21 ملیار گرێبەست، کە 30.1 سەدۆک لە ساڵی پێش خۆی زیاتر بوو، و گرێبەستەکانی سفڕ ڕۆژ نزیکەی 64 سەدۆکی مامەڵەکانی بژاردەی SPXیان پێکهێناوە."
+     ]
+    },
+    {
+     "h": "چەمک: پوتی پارێزەر و کۆلار، دوو شێوازی بیمە",
+     "t": [
+      "پوتی پارێزەر (Protective Put) واتە ڕاگرتنی پۆرتفۆلیۆی پشک لەگەڵ کڕینی بژاردەی فرۆشتن؛ زیانی ژێر نرخی جێبەجێکردن سنوردار دەبێت و تێچووەکەی ئەو پریمۆمەیە کە دەدرێت. کۆلار (Collar) کڕینی پوت و لە هەمان کاتدا فرۆشتنی بژاردەی کڕینە؛ پریمۆمی کۆلار بەشێک یان هەموو تێچووی پوت دابین دەکات، بەڵام قازانجی سەرووی نرخی جێبەجێکردنی کۆلار دەبەخشرێت.",
+      "بۆ پێوانەکردنی تێچوو لە ئاستە جیاوازەکانی ناسەقامگیریی شاراوەدا، نزیککراوەی Brenner و Subrahmanyam بەسوودە: نرخی بژاردەی مامەڵەکردن لەناو پارەدا (ATM) نزیکەی یەکسانە بە 0.4 لێدانی نرخی دارایی بنەڕەتی، لێدانی ناسەقامگیریی شاراوە، لێدانی ڕەگی دووجای کات. ئەم نزیککراوەیە تەنها بۆ نرخی جێبەجێکردنی یەکسان بە نرخی ئێستا بەکار دەبێت. بۆ سێ مانگ، کات چارەکێکی ساڵە و ڕەگی دووجاکەی نیوەیە؛ کەواتە تێچوو لەگەڵ ناسەقامگیریی شاراوە پەیوەندییەکی نزیکەی هێڵی هەیە.",
+      "«زیان ناسڕدرێتەوە؛ تەنها دەتوانیت پێشوەختە قەبارەکەی هەڵبژێریت. هونەری مامەڵە هەر ئەم هەڵبژاردنەیە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بیمەی گران و کۆلاری بە ظاهر بێبەرامبەر",
+     "t": [
+      "Israelov لە The Journal of Alternative Investments دەرخست کە پوتەکان لە کەمکردنەوەی دابەزینی سەرمایە (Drawdown) بە تەواوی بێکاریگەرن، بەراورد بە جێگرەوە سادەکەی کەمکردنەوەی جێگیری کێشی پشک; پاراستنیان لە داڕماندا بە پشتبەستن بە ڕێڕەو و لێواری مەترسیی ناسەقامگیری لاواز دەبێت و لەوانەیە دابەزینەکە زیاتریش بکات.",
+      "Israelov و Klein (2016) سەبارەت بە کۆلاری پێوەرەکانی پشک لێکدانەوەیان کرد کە تێڕوانینی باوی \"نزیکەی بێ تێچوو\" تەنها تێچووی نەخدی سەرەتایی دەبینێت و کاریگەری نەرێنی لەسەر قازانج پشتگوێ دەخات: کۆلار چاوەڕوان دەقوچێت قازانجێکی کەمتر لە پێوەری بنەڕەتی هەبێت، بە پلەی یەکەم لەبەر ئەوەی لێواری مەترسیی پشک کەمتر دەستکەوت دەکات، و کۆلارەکان بە پێگەی خاوەن کڕینی پەتیی ناسەقامگیری قازانج زیاتر کەم دەکەنەوە.",
+      "Bollerslev، Tauchen و Zhou (2009) دەرخست کە لێواری مەترسیی گۆڕاوەیی، واتە جیاوازی گۆڕاوەیی شاراوە و بەدیهاتوو، بەشێکی بەرچاو لە گۆڕانکارییەکانی قازانجی بازاڕ لە ئاسۆی وەرزیدا ڕوون دەکاتەوە. Johnson (2017)یش بۆی دەرکەوت شێوازی پێکهاتەی کاتیی VIX زیاتر لە گۆڕانکارییە داهاتووەکانی VIX، نرخی مەترسیی گۆڕاوەیی ڕەنگ دەکاتەوە. لێکۆڵینەوەی Callan بۆ Cboe دەرخست کە پێوەرەکانی BXM بە فرۆشتنی کۆلاری داپۆشراو قازانجی تێکەڵەی ساڵانەی 11.77 سەدۆک بەرامبەر بە 11.67 سەدۆکی S&P 500 و لادانی پێوەری 9.29 بەرامبەر بە 13.89 سەدۆکی هەبووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی تێچووی بیمە لە چوار هەنگاودا",
+     "t": [
+      "تێچووی پوت ATM بە نزیککراوەی 0.4 لە ئاستی ئێستای ناسەقامگیریی شاراوە ژمێرە بکە و بە سەدۆک و یەکەی پێوەر دەرببڕە.",
+      "هەمان حیسابات لە ئاستەکانی ناسەقامگیری مێژوویی ڕابردوودا (تێکڕای ساڵانە، لووتکەکان) دووبارە بکەرەوە بۆ ئەوەی مەودای تێچوو ڕوون بێتەوە.",
+      "تێچووی نوێکردنەوەی ساڵانە لەگەڵ لێواری مەترسیی پشک بەراورد بکە؛ ئەگەر پریمۆمی ساڵانە چەند هێندەی لێواری مەترسی بێت، بیمەی بەردەوام لە ڕوانگەی چاوەڕوانکراوەوە تێچووی زۆرە.",
+      "بۆ کۆلار، لە جیاتی تێچووی نەخدی سفڕ، قازانجی لەدەستچووی لێواری مەترسیی پشک وەک تێچووی ڕاستەقینە ژمێرە بکە و کۆلار لەگەڵ کەمکردنەوەی سادەی کێشی پشک بەراورد بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پوت و کۆلاری سێ مانگە لەسەر S&P 500",
+     "t": [
+      "هەنگاوی 1، پوتی ATM لەگەڵ VIX یەکسان بە 17.0: تێچووی نزیککراوەی 0.4 لێدانی 17 دابەشکراوی 2، واتە 3.4 سەدۆکی بەهای پێوەرەکەیە. لەسەر ئاستی 7349.16، ئەم پریمۆمە نزیکەی 249.87 یەکەی پێوەر دەبێت.",
+      "هەنگاوی 2، ئاستەکانی تری ناسەقامگیری: لەگەڵ تێکڕای ساڵانەی 18.5 تێچووی 3.7 سەدۆک، لەگەڵ ئاستی 26 لە 10ی کانوونی یەکەمدا 5.2 سەدۆک و لەگەڵ لووتکەی 36 لە 20ی تشرینی دووەمدا 7.2 سەدۆک، واتە 529.14 یەکەی پێوەرە. ئەو بیمەیەی لە لووتکەی ترسدا کڕدراوە 2.12 هێندەی بیمەی ئەمڕۆ تێچووی بوو.",
+      "هەنگاوی 3، نوێکردنەوەی ساڵانە: نوێکردنەوەی وەرزیی پوتی ATM بە VIXی جێگیری 17 پریمۆمی خاوی ساڵانەی یەکسان بە 13.6 سەدۆکی هەیە. لێواری مەترسیی شاراوەی پشکی ئەمریکا لە 1ی کانوونی یەکەمدا بە 4.62 سەدۆک خەمڵێنراوە؛ پریمۆمی خام 2.94 هێندەی ئەوەیە. بێگومان بەشێک لە پریمۆم لە دابەزینەکاندا دەدرێتەوە، بەڵام جیاوازییەکە دەردەخات بۆچی بیمەی بەردەوامی ATM بە شێوازێکی گشتی تێچووی زۆری هەیە.",
+      "هەنگاوی 4، کۆلاری ATM: لە نزیککراوەی 0.4دا، کۆل و پوتی ATM لەگەڵ یەک ناسەقامگیریی شاراوەی نرخی یەکسانیان هەیە، کەواتە کڕینی پوت و فرۆشتنی کۆلاری ATM تێچووی نەخدی نزیکەی سفڕی هەیە. بەڵام ئەم کۆلارە هەموو ڕووبەڕووبوونەوەی پێوەرەکە بۆ ماوەی سێ مانگ دەسڕێتەوە و لێواری مەترسیی لەدەستچوو نزیکەی 4.62 دابەشکراوی 4، واتە 1.155 سەدۆک لە وەرزێکدا؛ هەمان کاریگەری قازانج کە Israelov و Klein باسیان کردووە. کۆلارەکانی دەرەوەی پارە ئەم تێچووە کەمتر دەکەنەوە و پاراستنیش کەمتر دەکەن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "نزیککراوەی 0.4 تەنها بۆ بژاردەی ATM دروستە؛ بۆ پوتەکانی دەرەوەی پارە و کۆلارە نایەکسانەکان دەبێت نرخی ڕاستەقینەی بازاڕ یان مۆدێلی تەواو بەکار بهێنرێت.",
+      "VIX چاوەڕوانی بازاڕە بۆ ناسەقامگیری کورتخایەنی پێوەرەکە، نەک ناسەقامگیری وردی بژاردەی سێ مانگە؛ شێوازی پێکهاتەی کاتی دەتوانێت تێچووی کاتی پێگەیشتنی درێژتر جیاواز بکات.",
+      "پاراستنی پوت بە کاتدابەشکردنی کڕین و کاتی پێگەیشتنەوە بەستراوەتەوە و بەراورد بە کەمکردنەوەی سادەی کێشی پشک لەوانەیە ئەنجامێکی خراپتری هەبێت. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تێچووی پوتی ATM لە ئاستی ئێستا و ئاستە مێژووییەکانی ناسەقامگیریی شاراوەدا ژمێرە بکە.",
+    "پریمۆمی ساڵانەی نوێکردنەوە لەگەڵ لێواری مەترسیی پشک بەراورد بکە.",
+    "بۆ کۆلار، لێواری مەترسیی لەدەستچوو بە تێچووی سەرەکی بزانە.",
+    "بیمە لەگەڵ جێگرەوەی کەمکردنەوەی کێشی پشک بەراورد بکە.",
+    "پێکهاتەی کاتیی ناسەقامگیری پێش هەڵبژاردنی کاتی پێگەیشتن پشکنیوە بکە."
+   ],
+   "mistakes": [
+    "سفڕ دانانی تێچووی کۆلار بەهۆی پریمۆمی پەتیی سفڕەوە.",
+    "کڕینی بیمە تەنها دوای بازدانی ناسەقامگیریی شاراوە و لە گرانترین کاتدا.",
+    "بەکارهێنانی نزیککراوەی ATM بۆ پوتەکانی دەرەوەی پارە.",
+    "گریمانەی ئەوەی کە پوت هەمیشە دابەزینی سەرمایە کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Protective Put",
+     "ڕاگرتنی دارایی لەگەڵ کڕینی بژاردەی فرۆشتن بۆ سنوردارکردنی زیان لە ژێر نرخی جێبەجێکردندا."
+    ],
+    [
+     "Collar",
+     "کڕینی پوت و فرۆشتنی کۆلار لەسەر یەک دارایی؛ کەمکردنەوەی تێچووی نەخدی بیمە لە بەرامبەر بەخشینی قازانجی سەرووی نرخی جێبەجێکردنی کۆلاردا."
+    ],
+    [
+     "Variance Risk Premium",
+     "جیاوازی گۆڕاوەیی شاراوە و بەدیهاتوو؛ ئەو لێوارەی کە کڕیاری بیمە بە فرۆشیاری دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2141,5 +2307,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:31+00:00"
+  }
  }
 }

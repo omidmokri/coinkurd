@@ -405,6 +405,180 @@
      "قرارداد آتی بدون سررسید که با پرداخت نرخ تأمین مالی به قیمت نقد لنگر می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of derivatives and leverage on realized volatility",
+   "dek": "Educational guide on quantifying the impact of leverage on volatility: Learn how to measure the share of leveraged derivatives in spot market movements using Q4 2026 liquidations, Bitcoin open interest, and implied volatility.",
+   "sections": [
+    {
+     "h": "December crash, forced liquidation, and the return of leverage",
+     "t": [
+      "Bitcoin lost nearly a quarter of its value in two days during the early days of December 2026: The Binance BTC/USDT perpetual contract fell from $58,900 on December 2 to $45,474 on December 4 (a 22.8% drop) and touched a low of $40,797 on December 5.",
+      "The volume of forced long liquidations reached $9.97 billion from the beginning of Q4, more than triple the $3.09 billion in Q3 and the second-largest figure in Bitcoin's history. However, open interest increased by 9% after the latest crash. Based on other data, open interest in Bitcoin terms has risen 5% since October 21 to reach 337,788 BTC, while its dollar value has dropped 41%; the estimated leverage ratio reached 0.281 on December 3, the highest figure since November 2022, and decreased to 0.259 by December 8.",
+      "According to site data, Bitcoin closed at 48,033.77 on December 22 with a one-day growth of 6.63% (-21.6% monthly change), and Ethereum reached 1,546.79 with a weekly growth of 11.99%. Bitcoin's 7-day implied volatility on December 23 was 61.12%, and the 30-day Block Scholes index was approximately 74.84."
+     ]
+    },
+    {
+     "h": "How leverage amplifies realized volatility",
+     "t": [
+      "Realized volatility is the standard deviation of actually occurring returns, and implied volatility is the options market's expectation of future volatility. High-leverage derivative products add a feedback mechanism to this relationship: price movement pushes highly leveraged positions toward liquidation thresholds, liquidation creates market orders in the same direction, and these orders further amplify the movement.",
+      "The liquidation distance is approximately the inverse of leverage: a position with leverage L is liquidated by a move of nearly 1/L in the opposite direction (minus the maintenance margin). When a large portion of open interest has high leverage, liquidation thresholds cluster within a narrow price range, and daily volatility can exceed what options have priced in.",
+      "A perpetual contract has no expiration and is anchored to the spot price through periodic funding rate payments from buyers to sellers; however, its convergence is not guaranteed, and its price deviation in crypto is larger than in traditional currency markets."
+     ]
+    },
+    {
+     "h": "Have derivatives increased spot market volatility?",
+     "t": [
+      "Corbet, Lucey, Peat, and Vigne showed that Bitcoin spot market volatility increased after the emergence of futures contracts and concluded that Bitcoin is more of a speculative asset than money.",
+      "In contrast, a study on the end-of-2017 crash found that Bitcoin futures trading did not have a significant relationship with future returns and spot, and futures were not the cause of that crash. The sum of these two findings: the existence of derivatives does not necessarily create crashes, but it changes the structure of volatility.",
+      "A study of BitMEX perpetual contracts showed that daily forced liquidation relative to open interest is 3.51% for long positions and 1.89% for short positions; those who were liquidated were trading with an average leverage of 60x, and to bring the daily probability of a margin call to 1%, the margin must reach 33% (3x leverage) for longs and 20% (5x leverage) for shorts; assuming normal returns underestimates the optimal margin.",
+      "Alexander et al., using minute-by-minute data, showed that BitMEX derivatives lead the prices of major spot exchanges and have a positive net spillover effect; meaning the transmission channel from the leveraged market to the spot market is active."
+     ]
+    },
+    {
+     "h": "Framework for quantifying the impact of leverage on volatility",
+     "t": [
+      "Liquidation intensity: Construct the ratio of liquidation volume to open interest on a daily and quarterly basis and plot it alongside absolute daily returns.",
+      "Leverage compression: Track the estimated leverage ratio and the change in open interest in coin terms (not dollars); a drop in the dollar value of open interest may only be the effect of a price drop, not a reduction in leverage.",
+      "Realized vs. implied gap: Compare the square of daily returns with daily implied variance (the square of annual volatility divided by the number of days in the year, as the crypto market is open every day). A ratio greater than 1 on high-liquidation days is a sign of volatility amplification by leverage.",
+      "Open interest and liquidation data are collected from different exchanges using different methods; before combining, check the definition and coverage of each source."
+     ]
+    },
+    {
+     "h": "December figures: Liquidation, open interest, and the December 22 movement",
+     "t": [
+      "Step 1, depth of the crash: From 58,900 to the low of 40,797 dollars, the intra-period drop is 30.74%; meaning the actual range of movement was about 8 percentage points higher than the 22.8% daily closing drop. The ratio of Q4 liquidations to Q3 is 3.23 times.",
+      "Step 2, dollar size of open interest: 337,788 BTC multiplied by the price of 48,033.77 dollars is approximately 16.23 billion dollars. The 9.97 billion dollar liquidations of Q4 are equivalent to 0.614 of this figure, or about 61.4% of current open interest. (Open interest relates to December 9 and the price relates to December 22, so the number is approximate.) The leverage ratio also decreased from 0.281 to 0.259, a 7.83% decrease.",
+      "Step 3, realized vs. implied: The square of the 6.63% movement on December 22 is 43.96. The daily implied variance from the 7-day volatility of 61.12% is 61.12 × 61.12 / 365, which is 10.23. A ratio of 4.30 means that day's movement was more than 2 implied standard deviations (since 2 squared equals 4).",
+      "Step 4, liquidation distance: With the 60x leverage reported by the BitMEX study for those liquidated, a move of about 1.67% is sufficient for liquidation; the 6.63% movement on December 22 was 3.97 times this distance. For a hypothetical account with 10x leverage and a hypothetical maintenance margin of 0.5%, the liquidation distance is about 9.5%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlation between liquidation and volatility does not prove causation: Large price movement both creates liquidations and feeds off them. Also, the assumption of normal distribution, according to the BitMEX study, underestimates the necessary margin, and the fat tails of crypto returns trigger liquidation thresholds sooner than expected.",
+      "Mark price, funding fees, and slippage at the moment of liquidation make the actual liquidation distance smaller than the simple 1/L calculation; after a crash with a 22.8% drop in two days, high leverage can wipe out the entire account in one move. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record open interest in both coin and dollar terms.",
+    "Calculate the ratio of liquidations to open interest daily.",
+    "Compare the square of daily returns with daily implied variance.",
+    "Assess each position's liquidation distance using the exchange's actual leverage and maintenance margin.",
+    "Monitor the perpetual contract funding rate alongside its deviation from the spot price."
+   ],
+   "mistakes": [
+    "Interpreting the drop in the dollar value of open interest as a reduction in leverage.",
+    "Assuming a normal distribution for determining margin and leverage.",
+    "Drawing causal conclusions from the coincidence of liquidation and volatility.",
+    "Comparing daily volatility with annual implied volatility without scaling."
+   ],
+   "terms": [
+    [
+     "Realized Volatility",
+     "Realized volatility: The standard deviation of returns that have actually occurred, versus the options market's expectation."
+    ],
+    [
+     "Open Interest",
+     "Open interest: The number or value of derivative contracts that have not yet been closed."
+    ],
+    [
+     "Forced Liquidation",
+     "Liquidation: The forced closing of a leveraged position by the exchange when collateral reaches the maintenance margin."
+    ],
+    [
+     "Perpetual Futures",
+     "Perpetual contract: A futures contract without an expiration date that is anchored to the spot price by paying a funding rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی بەرهەمە دێریڤاتیوەکان و لێڤەرەیج لەسەر نوسانی بەدیهاتوو",
+   "dek": "فێرکاریی کەمکردنەوەی کاریگەریی لێڤەرەیج لەسەر نوسان: فێربە چۆن بە بەکارهێنانی یەکلاکردنەوەکانی چارەکی چوارەمی 2026، گرێبەستە کراوەکانی بیتکۆین و نوسانی چاوەڕوانکراو، پشکی دێریڤاتیوە لێڤەرەیجکراوەکان لە جوڵەکانی بەدیهاتووی بازاڕی نەقددا بپێویت.",
+   "sections": [
+    {
+     "h": "داڕمانی کانوونی یەکەم، یەکلاکردنەوەی ناچاری و گەڕانەوەی لێڤەرەیج",
+     "t": [
+      "بیتکۆین لە ڕۆژانی سەرەتای کانوونی یەکەمی 2026 نزیکەی چارەکێکی بەهاکەی خۆی لە ماوەی دوو ڕۆژدا لەدەست دا: گرێبەستی بەردەوامی BTC/USDT لە بایننس لە 58900 دۆلار لە 2ی کانوونی یەکەمەوە گەیشتە 45474 دۆلار لە 4ی کانوونی یەکەم (داکشان بە ڕێژەی 22.8 لەسەد) و لە 5ی کانوونی یەکەمدا نزمترین ئاستی 40797 دۆلاری تاقیکردەوە.",
+      "قەبارەی یەکلاکردنەوەی ناچاریی پۆزیسیۆنەکانی کڕین لە سەرەتای چارەکی چوارەمەوە گەیشتە 9.97 ملیار دۆلار، کە زیاترە لە سێ هێندەی 3.09 ملیار دۆلارەکەی چارەکی سێیەم و دووەم گەورەترین ژمارەیە لە مێژووی بیتکۆیندا. لەگەڵ ئەوەشدا، گرێبەستە کراوەکان (Open Interest) دوای دواین داڕمان 9 لەسەد بەرز بوونەوە. بەپێی داتایەکی دیکە، گرێبەستە کراوەکان بەپێی بیتکۆین لە 21ی تشرینی یەکەمەوە 5 لەسەد بەرز بوونەتەوە و گەیشتوونەتە 337788 BTC، لە کاتێکدا بەها دۆلارییەکەی 41 لەسەد داکشاوە؛ ڕێژەی لێڤەرەیجی خەمڵێنراو لە 3ی کانوونی یەکەم گەیشتە 0.281، کە بەرزترین ژمارەیە لە تشرینی دووەمی 2022ەوە، و تا 8ی کانوونی یەکەم بۆ 0.259 دابەزی.",
+      "لە داتای ماڵپەڕەکەدا، بیتکۆین لە 22ی کانوونی یەکەم بە گەشەی ڕۆژانەی 6.63 لەسەد لە 48033.77 داخرا (گۆڕانی مانگانە -21.6 لەسەد) و ئەتێریەم بە گەشەی هەفتانەی 11.99 لەسەد گەیشتە 1546.79. نوسانی چاوەڕوانکراوی حەوت ڕۆژەی بیتکۆین لە 23ی کانوونی یەکەم 61.12 لەسەد و پێوەرەی سی ڕۆژەی Block Scholes نزیکەی 74.84 بوو."
+     ]
+    },
+    {
+     "h": "لێڤەرەیج چۆن نوسانی بەدیهاتوو بەهێز دەکات",
+     "t": [
+      "نوسانی بەدیهاتوو (Realized Volatility) بریتییە لە لادانی پێوانەیی گەڕانەوە ڕاستەقینەکان و نوسانی چاوەڕوانکراو (Implied Volatility) چاوەڕوانیی بازاڕی ئۆپشنە بۆ نوسانی داهاتوو. بەرهەمە دێریڤاتیوەکان بە لێڤەرەیجی بەرزەوە میکانیزمێکی کاردانەوە بۆ ئەم پەیوەندییە زیاد دەکەن: جوڵەی نرخ، پۆزیسیۆنە لێڤەرەیج بەرزەکان دەگەیەنێتە ئاستی یەکلاکردنەوە، یەکلاکردنەوە فەرمانی بازاڕ لە هەمان ئاڕاستەدا دروست دەکات و هەمان فەرمان جوڵەکە گەورەتر دەکات.",
+      "مەودای یەکلاکردنەوە نزیکەی پێچەوانەی لێڤەرەیجە: پۆزیسیۆنێک بە لێڤەرەیجی L بە جوڵەی نزیکەی 1/L لە ئاڕاستەی پێچەوانەدا (بەدەر لە حاشییەی پاراستن) یەکلا دەبێتەوە. کاتێک بەشێکی گەورەی گرێبەستە کراوەکان لێڤەرەیجی بەرزیان هەیە، ئاستەکانی یەکلاکردنەوە لە مەودایەکی تەنگی نرخدا کۆ دەبنەوە و نوسانی ڕۆژانە دەتوانێت لەوەی ئۆپشنەکان نرخاندوویانە تێپەڕ بکات.",
+      "گرێبەستی بەردەوام (Perpetual) کاتی کۆتاییهاتنی نییە و بە پێدانی خولیی ڕێژەی دابینکردنی دارایی (Funding Rate) لە کڕیارانەوە بۆ فرۆشیاران بە نرخی نەقد دەبەسترێتەوە؛ بەڵام یەکگرتنی مسۆگەر نییە و لادانی نرخەکەی لە کریپتۆدا لە بازاڕەکانی دراوی نەریتی گەورەترە."
+     ]
+    },
+    {
+     "h": "ئایا دێریڤاتیوەکان نوسانی بازاڕی نەقدیان بەرز کردووەتەوە؟",
+     "t": [
+      "کۆربێت، لوسی، پیت و وینه نیشانیان دا کە نوسانی بازاڕی نەقدی بیتکۆین دوای دەرکەوتنی گرێبەستەکانی داهاتوو بەرز بووەتەوە و گەیشتنە ئەو ئەنجامەی کە بیتکۆین زیاتر داراییەکی سپیکوڵاتیڤە وەک لە پارە.",
+      "لە بەرامبەردا، توێژینەوەیەک لەسەر داڕمانی کۆتایی 2017 دەریکەوت مامەڵەکانی داهاتووی بیتکۆین پەیوەندییەکی واتادار لەگەڵ گەڕانەوەی داهاتوو و نەقددا نەبوو و داهاتووەکان هۆکاری ئەو داڕمانە نەبوون. کۆی ئەم دوو دۆزینەوەیە: بوونی دێریڤاتیوەکان بە زۆرەملێ داڕمان دروست ناکات، بەڵام پێکهاتەی نوسان دەگۆڕێت.",
+      "توێژینەوەی گرێبەستە بەردەوامەکانی BitMEX نیشانی دا یەکلاکردنەوەی ناچاریی ڕۆژانە بەراورد بە گرێبەستە کراوەکان بۆ پۆزیسیۆنەکانی کڕین 3.51 لەسەد و فرۆشتن 1.89 لەسەد بوو، ئەوانەی یەکلا کرانەوە بە لێڤەرەیجی ناوەندی 60 هێندە مامەڵەیان دەکرد، و بۆ گەیاندنی ئەگەری ڕۆژانەی کال مارجین بۆ 1 لەسەد، حاشییە دەبێت بگاتە 33 لەسەد (لێڤەرەیجی 3 هێندە) بۆ کڕین و 20 لەسەد (لێڤەرەیجی 5 هێندە) بۆ فرۆشتن؛ گریمانەی ئاساییبوونی گەڕانەوە، حاشییەی گونجاو کەمتر دەخەمڵێنێت.",
+      "ئەلێکساندەر و هاوکارانی بە داتای خولەکی نیشانیان دا دێریڤاتیوەکانی BitMEX لەسەر نرخی ئاڵوگۆڕە نەقدە گەورەکان پێشەنگن و کاریگەریی لێشاوی پاکی ئەرێنییان هەیە؛ واتە کەناڵی گواستنەوە لە بازاڕی لێڤەرەیجەوە بۆ بازاڕی نەقد چالاکە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کەمکردنەوەی کاریگەریی لێڤەرەیج لەسەر نوسان",
+     "t": [
+      "چڕیی یەکلاکردنەوە: ڕێژەی قەبارەی یەکلاکردنەوە بە گرێبەستە کراوەکان بە شێوەی ڕۆژانە و چارەکی دروست بکە و لە تەنیشت گەڕانەوەی بەهای ڕەهای ڕۆژانەدا کێش بکە.",
+      "پەستانی لێڤەرەیج: ڕێژەی لێڤەرەیجی خەمڵێنراو و گۆڕانی گرێبەستە کراوەکان بەپێی کۆین (نەک دۆلار) بەدواداچوون بکە؛ داکشانی بەها دۆلارییەکەی گرێبەستە کراوەکان لەوانەیە تەنها کاریگەریی داکشانی نرخ بێت، نەک کەمبوونەوەی لێڤەرەیج.",
+      "جیاوازیی بەدیهاتوو و چاوەڕوانکراو: چوارگۆشەی گەڕانەوەی ڕۆژانە لەگەڵ ڤاریانسی ڕۆژانەی چاوەڕوانکراو (چوارگۆشەی نوسانی ساڵانە دابەش بە ژمارەی ڕۆژانی ساڵ، چونکە بازاڕی کریپتۆ هەموو ڕۆژێک کراوەیە) بەراورد بکە. ڕێژەی گەورەتر لە 1 لە ڕۆژانی پڕ یەکلاکردنەوەدا نیشانەی بەهێزکردنی نوسانە لەلایەن لێڤەرەیجەوە.",
+      "داتای گرێبەستە کراوەکان و یەکلاکردنەوە لە ئاڵوگۆڕە جیاوازەکان بە ڕێگەی جیاواز کۆ دەکرێتەوە؛ پێش تێکەڵکردن، پێناسە و داپۆشینی هەر سەرچاوەیەک بپشکنە."
+     ]
+    },
+    {
+     "h": "ژمارەکانی کانوونی یەکەم: یەکلاکردنەوە، گرێبەستی کراوە و جوڵەی 22ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی 1، قوڵایی داڕمان: لە 58900 تا نزمترین ئاستی 40797 دۆلار، داکشانی ناوخولیی 30.74 لەسەد بوو؛ واتە مەودای ڕاستەقینەی جوڵە نزیکەی 8 یەکەی سەدی زیاتر بوو لە داکشانی 22.8 لەسەدی داخستنی ڕۆژانە. ڕێژەی یەکلاکردنەوەی چارەکی چوارەم بە چارەکی سێیەم 3.23 هێندەیە.",
+      "هەنگاوی 2، قەبارەی دۆلاریی گرێبەستە کراوەکان: 337788 BTC لێکدانی نرخی 48033.77 دۆلار نزیکەی 16.23 ملیار دۆلارە. یەکلاکردنەوەکانی 9.97 ملیار دۆلاری چارەکی چوارەم بەرامبەرە بە 0.614ی ئەم ژمارەیە، واتە نزیکەی 61.4 لەسەدی گرێبەستە کراوەکانی ئێستا. (گرێبەستی کراوە پەیوەستە بە 9ی کانوونی یەکەم و نرخ پەیوەستە بە 22ی کانوونی یەکەم، بۆیە ژمارەکە خەمڵێنراوە.) ڕێژەی لێڤەرەیجیش لە 0.281 بۆ 0.259، واتە 7.83 لەسەد، کەم بووەوە.",
+      "هەنگاوی 3، بەدیهاتوو بەرامبەر چاوەڕوانکراو: چوارگۆشەی جوڵەی 6.63 لەسەدی 22ی کانوونی یەکەم بەرامبەرە بە 43.96. ڤاریانسی ڕۆژانەی چاوەڕوانکراو لە نوسانی حەوت ڕۆژەی 61.12 لەسەد بەرامبەرە بە 61.12 × 61.12 / 365، واتە 10.23. ڕێژەی 4.30 واتە جوڵەی ئەو ڕۆژە زیاتر لە 2 لادانی پێوانەیی چاوەڕوانکراو بوو (چونکە 2 بە توانای 2 بەرامبەرە بە 4).",
+      "هەنگاوی 4، مەودای یەکلاکردنەوە: بە لێڤەرەیجی 60 هێندە کە توێژینەوەی BitMEX بۆ یەکلاکراوەکان ڕاپۆرتی کردووە، جوڵەی نزیکەی 1.67 لەسەد بۆ یەکلاکردنەوە بەسە؛ جوڵەی 6.63 لەسەدی 22ی کانوونی یەکەم 3.97 هێندەی ئەم مەودایە بوو. بۆ هەژماری خەیاڵی بە لێڤەرەیجی 10 هێندە و حاشییەی پاراستنی خەیاڵی 0.5 لەسەد، مەودای یەکلاکردنەوە نزیکەی 9.5 لەسەد بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەیوەندیی نێوان یەکلاکردنەوە و نوسان، هۆکارێتی (عیللەت) نەسەلمێنێت: جوڵەی گەورەی نرخ هەم یەکلاکردنەوە دروست دەکات و هەم لێیەوە خۆراک وەردەگرێت. هەروەها گریمانەی دابەشبوونی ئاسایی، بە وتەی توێژینەوەی BitMEX، حاشییەی پێویست کەمتر دەخەمڵێنێت و کۆتایی پان و بەرینی گەڕانەوەی کریپتۆ ئاستەکانی یەکلاکردنەوە زووتر لە چاوەڕوانی چالاک دەکات.",
+      "نرخی نیشانکردن (Mark Price)، کرێی دابینکردنی دارایی و خلیسکان لە ساتی یەکلاکردنەوەدا، مەودای ڕاستەقینەی یەکلاکردنەوە لە ژماردنی سادەی 1/L کەمتر دەکات؛ دوای داڕمانێک بە داکشانی 22.8 لەسەد لە دوو ڕۆژدا، لێڤەرەیجی بەرز دەتوانێت تەواوی هەژمارەکە لە یەک جوڵەدا لەناو ببات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە. ئومێد دەباغچی مکری"
+     ]
+    }
+   ],
+   "checklist": [
+    "گرێبەستە کراوەکان هەم بەپێی کۆین و هەم بەپێی دۆلار تۆمار بکە.",
+    "ڕێژەی یەکلاکردنەوە بە گرێبەستە کراوەکان بە شێوەی ڕۆژانە بژمێرە.",
+    "چوارگۆشەی گەڕانەوەی ڕۆژانە لەگەڵ ڤاریانسی ڕۆژانەی چاوەڕوانکراو بەراورد بکە.",
+    "مەودای یەکلاکردنەوەی هەر پۆزیسیۆنێک بە لێڤەرەیج و حاشییەی پاراستنی ڕاستەقینەی ئاڵوگۆڕەکە بپێوە.",
+    "ڕێژەی دابینکردنی دارایی گرێبەستی بەردەوام لە تەنیشت لادانەکەی لە نرخی نەقد چاودێری بکە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی داکشانی بەها دۆلارییەکەی گرێبەستە کراوەکان وەک کەمبوونەوەی لێڤەرەیج.",
+    "گریمانەی دابەشبوونی ئاسایی بۆ دیاریکردنی حاشییە و لێڤەرەیج.",
+    "ئەنجامگیریی هۆکارانە لە هاوکاتیی یەکلاکردنەوە و نوسان.",
+    "بەراوردکردنی نوسانی ڕۆژانە لەگەڵ نوسانی ساڵانەی چاوەڕوانکراو بەبێ گۆڕینی پێوانە."
+   ],
+   "terms": [
+    [
+     "Realized Volatility",
+     "لادانی پێوانەیی گەڕانەوەکان کە لە کرداردا ڕوویان داوە، بەرامبەر بە چاوەڕوانیی بازاڕی ئۆپشن."
+    ],
+    [
+     "Open Interest",
+     "ژمارە یان بەهای گرێبەستە دێریڤاتیوەکان کە هێشتا دانەخراون."
+    ],
+    [
+     "Forced Liquidation",
+     "داخستنی ناچاریی پۆزیسیۆنی لێڤەرەیجکراو لەلایەن ئاڵوگۆڕەوە کاتێک بارمتە دەگاتە حاشییەی پاراستن."
+    ],
+    [
+     "Perpetual Futures",
+     "گرێبەستی داهاتوو بەبێ کاتی کۆتاییهاتن کە بە پێدانی ڕێژەی دابینکردنی دارایی بە نرخی نەقد دەبەسترێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1608,5 +1782,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:21+00:00"
+  }
  }
 }

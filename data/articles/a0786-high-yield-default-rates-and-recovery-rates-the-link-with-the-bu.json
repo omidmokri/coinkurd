@@ -379,6 +379,88 @@
      "هم‌جهت شدن ریسک اعتباری با چرخهٔ اقتصادی؛ نکول بیشتر و بازیافت کمتر در رکود."
     ]
    ]
+  },
+  "en": {
+   "title": "High-Yield Bond Default Rate and Recovery Rate: Relationship with the Economic Cycle",
+   "dek": "Understand why the default rate and recovery rate of high-yield bonds do not move in the same direction, and how the simultaneity of \"high defaults and low recoveries\" multiplies expected losses during recessions, with step-by-step calculations on today's spreads and default rates.",
+   "sections": [
+    {
+     "h": "Context: CCC Spread at a Three-Year High",
+     "t": [
+      "According to Kitco on December 16, 2026, the risk premium investors demand for holding CCC-rated bonds compared to BB-rated bonds reached 1,150 basis points; the highest level in three years of data. Meanwhile, BB-rated bonds trade at a spread of around 230 basis points, and the overall U.S. high-yield market spread has widened by 71 basis points since late October to 385.",
+      "The interest rate background exacerbates this pressure: according to site data, the yield on the 10-year U.S. Treasury note was 5.02 percent on December 21. Kitco reminds us that a company that looked healthy with a 2 percent financing cost appears significantly more leveraged with refinancing near 10 percent. Ankura also estimates that global speculative-grade non-financial debt maturities will more than double from 2027 to 2028, reaching 588 billion USD.",
+      "On the other hand, Moody's reported the global 12-month trailing speculative-grade default rate at the end of October 2026 at 4.3 percent and the U.S. rate at 5.2 percent; the historical global average is 4.2 percent. Moody's baseline scenario is a decline in the U.S. rate to 4.8 percent by December 2026. However, the market prices things differently via the CCC spread."
+     ]
+    },
+    {
+     "h": "Concept: Default Rate, Recovery Rate, and Loss Given Default",
+     "t": [
+      "The Default Rate is the share of issuers that have breached payment obligations within a specific period, usually 12 months. The Recovery Rate is the percentage of par value that bondholders recover after a default, and Loss Given Default (LGD) equals one minus the recovery rate.",
+      "Expected credit loss is the simplest link between the two: default rate multiplied by (one minus recovery rate). If the two were independent, modeling would be straightforward; however, Altman, Brady, Resti, and Sironi (2005) demonstrated that the recovery rate is a function of the supply and demand for defaulted bonds, and the default rate itself plays a pivotal role in determining it. This means that in recessionary years, higher defaults and lower recoveries occur simultaneously.",
+      "This simultaneity creates the property of \"procyclicality\": credit risk magnifies precisely when the economy is weaker, and models that assume a constant recovery rate underestimate recessionary losses."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Recoveries to Excess Bond Premiums",
+     "t": [
+      "Altman and colleagues, examining defaulted corporate bond recoveries from 1982 to 2002, concluded that the default rate is the key variable explaining recovery, and this finding is vital for credit risk models and procyclicality concerns in the Basel capital accord.",
+      "Gilchrist and Zakrajšek (2012) decomposed the credit spread into two parts: a component reflecting expected firm default information and a residual known as the Excess Bond Premium. An increase in this premium signals a decline in the risk-bearing capacity of the financial sector, leading to a contraction in credit supply and a drop in economic activity.",
+      "Collin-Dufresne, Goldstein, and Martin (2001) showed that theoretical credit risk variables have limited explanatory power for spread changes, and residuals are primarily driven by a common factor. Practical takeaway: the spread is not merely a default forecast, and a large portion of it prices risk and liquidity."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing the Spread into Expected Loss and Risk Premium",
+     "t": [
+      "Take the current or projected default rate from the rating agency source and construct multiple scenarios for recovery rather than a single fixed number, because recovery changes with the cycle.",
+      "Subtract the expected loss from the spread; the remainder is an approximation of the risk and liquidity premium, and the smaller it is, the less safety margin the market has priced in for a bad scenario.",
+      "Evaluate intra-market dispersion: the gap between CCC and BB spreads usually reacts ahead of official default rates, because the 12-month default rate is lagging.",
+      "Consider the maturity wall: refinancing at a rate roughly 100 basis points higher than previous debt increases the interest burden and raises the probability of future default."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A 385 Spread Versus Two Recovery Scenarios",
+     "t": [
+      "Step 1, Normal Scenario: With a U.S. default rate of 5.2 percent and an assumed recovery rate of 40 percent, the annual expected loss is 3.12 percent or 312 basis points. With a spread of 385, about 73 basis points remain for the risk and liquidity premium.",
+      "Step 2, Recessionary Scenario: If, per the findings of Altman et al., recoveries drop sharply in a default year and reach an assumed 25 percent, the expected loss with the same default rate reaches 3.9 percent or 390 basis points; meaning it exceeds the total spread of 385 and the risk premium effectively becomes negative.",
+      "Step 3, Moody's Baseline Scenario: If the default rate drops to 4.8 percent and recovery remains at 40 percent, the expected loss is 2.88 percent. The gap between the optimistic and recessionary scenarios, i.e., 2.88 to 3.9 percent, demonstrates that the recovery assumption is just as important as the default assumption.",
+      "Step 4, Total Return: The approximate yield of the high-yield index equals the 10-year Treasury yield plus the 385 basis point spread (3.85 percent): 8.87 percent. For a hypothetical 1,000,000 USD portfolio, a 5.2 percent default rate means 52,000 USD in defaulted bonds; with a 40 percent recovery, the loss is 31,200 USD, and with a 25 percent recovery, the loss is 39,000 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The biggest error is combining a constant historical recovery rate with a recessionary default rate—the very assumption that Altman and colleagues showed is violated in practice. The second error is comparing a lagging 12-month default rate with a leading spread without accounting for rating dispersion.",
+      "Stock market and volatility signals should not be dismissed either: according to site data, the VIX closed at 17.0 on December 21, and the S&P 500 rose 5.22 percent in a week, while the CCC spread sits at a three-year peak. Such divergence must be interpreted with caution, not hasty conclusions. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have extracted the default rate from a rating agency source with a specified date and horizon.",
+    "I have constructed at least two scenarios (normal and recessionary) for the recovery rate.",
+    "I have subtracted the expected loss from the spread and evaluated the remaining premium.",
+    "I have examined the gap between CCC and BB spreads separately.",
+    "I have taken upcoming maturities and refinancing rates into account."
+   ],
+   "mistakes": [
+    "Assuming a constant recovery rate across all phases of the economic cycle.",
+    "Reading credit spreads solely as a default forecast while ignoring the risk and liquidity premium.",
+    "Relying on the broad high-yield market average while neglecting the plight of lower ratings.",
+    "Comparing lagging default rates with forward-looking market pricing without time adjustment."
+   ],
+   "terms": [
+    [
+     "Loss Given Default (LGD)",
+     "The portion of par value lost following a default; equal to one minus the recovery rate."
+    ],
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread not explained by expected default risk, reflecting the risk-bearing capacity of the financial sector."
+    ],
+    [
+     "Procyclicality",
+     "The alignment of credit risk with the economic cycle; higher defaults and lower recoveries during a recession."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2067,5 +2149,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:35:45+00:00"
+  }
  }
 }

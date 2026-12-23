@@ -397,6 +397,170 @@
      "کاهش موقعیت خرید خالص معامله‌گران مالی در آتی کالاها هنگام تنش نهادهای مالی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from VIX to Commodity Markets",
+   "dek": "Learn how to quantify the contribution of VIX fear index shocks to the volatility of oil, copper, and gold using the forecast error variance decomposition table, and why the calming of the VIX in December does not mean this transmission channel has closed.",
+   "sections": [
+    {
+     "h": "Context: The subsiding of equity fear in December and the question regarding commodities",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, which was 26.5% higher than the previous session; it was driven by concerns over the financing of artificial intelligence projects and pressure on technology stocks. The recent peak of this index was recorded near 36 on November 20, and its 12-month average is approximately 18.5.",
+      "According to data recorded on the site, the VIX closed at 17.0 on December 21; this represents a one-week change of -30.92% and a one-month change of -52.63%. In the same interval, WTI oil reached $77.73 on December 15 with a one-month change of -15.47%, copper stood at $5.3885 per pound with a one-month change of -1.62%, and gold grew by 2.61% in one month at $3607.3. The question of this article is precisely this: what portion of commodity volatility actually comes through the stock market fear channel?",
+      "“The more connected markets become, the faster fire leaps from one continent to the next; globalized profit brought globalized fear along with it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover in the language of variance decomposition",
+     "t": [
+      "Diebold and Yilmaz (2012), within their generalized vector autoregression framework—where forecast error variance decomposition is not dependent on the ordering of variables—proposed two measures: total spillover and directional spillover. In the decomposition table, each row shows what share of a market's forecast error variance comes from shocks in other markets. The sum of the off-diagonal cells divided by the number of markets is the total spillover index, and the difference between \"transmitted to others\" and \"received from others\" for each market gives its net spillover.",
+      "The economic channel of this spillover is explained by Cheng, Kirilenko, and Xiong (2015): financial traders in a crisis, in response to market tension, reduced their net long positions in commodity futures contracts, and this \"convective risk flow\" resulted from increased stress on financial institutions. Therefore, the VIX is not just a thermometer for stocks; it represents the risk-taking capacity of the same capital that is also present in the commodity futures market."
+     ]
+    },
+    {
+     "h": "Research evidence: Spillover is limited in calm periods, but jumps in crises",
+     "t": [
+      "Diebold and Yilmaz, using daily data on US stocks, bonds, currencies, and commodities from January 1999 to January 2010, showed that volatility spillover between these markets was limited before the 2007 financial crisis and rose as the crisis intensified; the most significant wave was the spillover from the stock market to other markets after the collapse of Lehman Brothers in September 2008. Practical conclusion: the level of spillover in calm periods is not a good guide for a crisis day.",
+      "Evidence from the energy market also shows that the role of shock transmitter and receiver is not fixed. Research on 17 price series of electricity, natural gas, coal, oil, and carbon tracked the linkages of these markets over time and concluded that natural gas might replace crude oil as the global energy reference price.",
+      "Longin and Solnik, regarding international stock markets, showed that the assumption of multivariate normality is rejected in the negative tail but not in the positive tail, and correlation depends more on market trends than on volatility: it increases in a bear market and not in a bull market. This same asymmetry must also be tested in the spillover from stocks to commodities."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to measure VIX spillover to commodities",
+     "t": [
+      "Step one: Align the series. The closing times of the VIX, oil, copper, and gold are not identical; without alignment, time lags are incorrectly labeled as \"spillover.\"",
+      "Step two: Estimate the vector autoregression model on volatility measures and calculate the generalized variance decomposition for a specific horizon, for example, 10 days, to obtain the share table.",
+      "Step three: Repeat the same calculation in a rolling window. Jumps in the total spillover index are more important than its level, as evidence shows that spillover rises explosively in crises.",
+      "Step four: Place the net spillover of the VIX to each commodity alongside the change in net positions of financial traders in the Commitments of Traders reports to directly test the convective risk flow channel."
+     ]
+    },
+    {
+     "h": "Example using today's data: From change ratios to a hypothetical spillover table",
+     "t": [
+      "Step 1, VIX position: The ratio of the 17.0 close to the 12-month average of 18.5 is 0.92, and its distance from the peak near 36 shows a decrease of approximately 52.78%. This means stock fear is currently slightly below the annual average.",
+      "Step 2, simple ratio of one-month changes: For oil, the -15.47% change divided by the -52.63% change of the VIX is 0.29; for copper, this ratio is 0.03, and for gold, it is negative 0.05, because gold moved in the opposite direction to the VIX. These ratios only show co-movement and do not replace variance decomposition.",
+      "Step 3, hypothetical spillover table for a 10-day horizon: Assume that in the VIX row, 85% of variance comes from its own shock, 10% from oil, and 5% from copper; in the oil row, 20% from VIX, 70% from itself, and 10% from copper; and in the copper row, 15% from VIX, 12% from oil, and 73% from itself. The sum of the off-diagonal cells is 72, and the total spillover index, by dividing by 3 markets, becomes 24.0%.",
+      "Step 4, net spillover in the same hypothetical table: The VIX transmits a total of 35 units to oil and copper and receives 15 units from them, so it is a net transmitter with 20 units. Oil transmits 22 units and receives 30 units and is a net receiver with negative 8 units. In practice, one must track these same numbers in a rolling window and see whether, as the VIX calms down, its 20% share in oil variance also shrinks or not."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Estimating spillover from a calm window underestimates the risk of a crisis day; because correlation rises in bear markets and not in bull markets.",
+      "The decomposition table is sensitive to the forecast horizon, window length, and number of lags. The coincidence of the VIX drop and the oil drop in the past month should not be interpreted as causality; oil supply factors and the dollar are also simultaneously active.",
+      "Volatility spillover is about the magnitude of shocks, not price direction. Do not use this measure to predict the price path of commodities; its application is for measuring risk and adjusting hedges. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have aligned the closing times and trading calendars of all series.",
+    "I have used generalized variance decomposition so that the result is not dependent on the ordering of variables.",
+    "I have plotted the spillover index in a rolling window, not just as a single total number.",
+    "I have compared the current level of the VIX with its 12-month average.",
+    "I have reconciled the result with the change in the positions of financial traders in commodity futures."
+   ],
+   "mistakes": [
+    "Reading simple correlation instead of directional spillover and drawing causal conclusions from it.",
+    "Generalizing calm-period spillover to crisis periods, while spillover jumps during crises.",
+    "Assuming the role of transmitter and receiver is fixed; in energy, even the reference price may change.",
+    "Ignoring asymmetry: correlation rises in a downward trend, not in an upward trend."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of a market's forecast error variance that comes from shocks in other markets."
+    ],
+    [
+     "Generalized FEVD",
+     "Forecast error variance decomposition that is not dependent on the ordering of variables in the model."
+    ],
+    [
+     "Convective Risk Flow",
+     "Reduction of net long positions of financial traders in commodity futures during financial institution stress."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی گوێزانەوەی ناسەقامگیری لە VIX بۆ بازاڕەکانی کالا",
+   "dek": "فێرببن کە چۆن بە خشتەی شیکردنەوەی ڤاریانسی هەڵەی پێشبینی، پشکی شوکەکانی پێوەرەکانی ترس VIX لە ناسەقامگیری نەوت، مس و زێڕ بۆ ژمارە بگۆڕن و بۆچی هێمنبوونەوەی VIX لە کانوونی یەکەمدا بە مانای داخستنی ئەم کەناڵی گواستنەوەیە نییە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی ترسی پشکەکان لە کانوونی یەکەم و پرسیار لەبارەی کالاکانەوە",
+     "t": [
+      "پێوەری VIX لە 10ی کانوونی یەکەمدا لە دەوروبەری 26 داخرا کە 26.5 سەدی لە دانیشتنەکەی پێش خۆی بەرزتر بوو؛ هاندەرەکەی نیگەرانی بوو لە دابینکردنی دارایی پڕۆژەکانی عەقڵی دەستکرد و فشار لەسەر پشکەکانی تەکنۆلۆجیا. لوتکەی ئەم دواییەی ئەم پێوەرە لە نزیکەی 36 لە 20ی تشرینی دووەم تۆمار کراوە و تێکڕای 12 مانگەی لە دەوروبەری 18.5ە.",
+      "بەپێی ئەو داتایانەی لە ماڵپەڕەکەدا تۆمار کراون، VIX لە 21ی کانوونی یەکەمدا لەسەر 17.0 داخرا؛ واتە گۆڕانی هەفتەیەک -30.92 سەد و گۆڕانی مانگێک -52.63 سەد. لە هەمان مەودادا نەوتی WTI لە 15ی کانوونی یەکەمدا گەیشتە 77.73 دۆلار لەگەڵ گۆڕانی مانگێکەی -15.47 سەد، مس لەسەر 5.3885 دۆلار بۆ هەر پاوەندێک بە گۆڕانی مانگێکەی -1.62 سەد وەستا و زێڕ بە 3607.3 دۆلار لە مانگێکدا 2.61 سەدی گەشەی بەخۆیەوە بینی. پرسیاری ئەم وتارە هەر ئەمەیە: چ بەشێک لە ناسەقامگیری کالاکان بەڕاستی لە کەناڵی ترسی بازاڕی پشکەکانەوە دەێت؟",
+      "«تا بازاڕەکان زیاتر بە یەکەوە گرێ بدرێن، ئاگر خێراتر لە کیشوەرێکەوە دەگاتە کیشوەرێکی تر؛ جیهانیبوونی قازانج، جیهانیبوونی ترسیشی لەگەڵ خۆی هێنا.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: گوێزانەوەی ناسەقامگیری بە زمانی شیکردنەوەی ڤاریانس",
+     "t": [
+      "دیبۆڵد و ییلماز (2012) لە چوارچێوەی خۆئاراستەکردنی ڤکتۆری بەرفراواندا، کە تێیدا شیکردنەوەی ڤاریانسی هەڵەی پێشبینی بەپێی ڕیزبەندی هاتنی گۆڕاوەکان وابەستە نییە، دوو پێوەریان پێشنیار کرد: گوێزانەوەی گشتی (total spillover) و گوێزانەوەی ئاراستەکراو (directional spillover). لە خشتەی شیکردنەوەدا، هەر ڕیزێک نیشان دەدات چ پشکێک لە ڤاریانسی هەڵەی پێشبینی بازاڕێک لە شوکەکانی بازاڕەکانی ترەوە دێت. کۆی خانه دەرکییەکانی سەرەکی دابەش کراوە بە ژمارەی بازاڕەکان پێوەری گوێزانەوەی گشتییە و جیاوازی «ناردن بۆ ئەوانی تر» و «وەرگرتن لە ئەوانی تر» بۆ هەر بازاڕێک، گوێزانەوەی پووتی ئەو دەدات.",
+      "کەناڵی ئابوریی ئەم گوێزانەوەیە چانگ، کیریلێنکۆ و شیۆنگ (2015) ڕوونی دەکەنەوە: مامەڵەکارانی مالی لە قەیراندا، لە کاردانەوە بە گرژی بازاڕ، پێگەکانی کڕینی پووتی خۆیان لە گرێبەستە داهاتووەکانی کالادا کەم کردەوە و ئەم «ڕەوتی مەترسی هاوڕێژە» (convective risk flow) لە گرژی زیاتری دامەزراوە مالییەکانەوە سەرچاوەی گرت. کەواتە VIX تەنها گەرمۆکەی پشکەکان نییە؛ نوێنەری توانای مەترسیپەژراندنی هەمان ئەو سەرمایەیەیە کە لە بازاڕی داهاتووی کالاکانشدا ئامادەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: گوێزانەوە لە ماوە هێمنەکاندا سنووردار، لە قەیراندا بازدەر",
+     "t": [
+      "دیبۆڵد و ییلماز بە داتا ڕۆژانەکانی پشک، قەرزەکان، دراو و کالاکانی ئەمەریکا لە کانوونی دووەمی 1999 تا کانوونی دووەمی 2010 نیشانیان دا گوێزانەوەی ناسەقامگیری لە نێوان ئەم بازاڕانەدا تا پێش قەیرانی مالیی 2007 سنووردار بوو و بە توندبوونەوەی قەیران بەرز بووەوە؛ گرنگترین شەپۆل، گوێزانەوە بوو لە بازاڕی پشکەکانەوە بۆ بازاڕەکانی تر دوای ڕووخانی لێمان برادەرز لە ئەیلوولی 2008. ئەنجامی کرداری: ئاستی گوێزانەوە لە ماوە هێمنەکاندا، ڕێنمایکارێکی باش نییە بۆ ڕۆژی قەیران.",
+      "بەڵگەکانی بازاڕی وزەش نیشان دەدەن رۆڵی نێرەر و وەرگری شوک جێگیر نییە. توێژینەوەیەک لەسەر 17 زنجیرە نرخی کارەبا، غازی سروشتی، خەڵوزی بەردین، نەوت و کاربۆن بەدواداچوونی بۆ پەیوەندییەکانی ئەم بازاڕانە کرد لە درێژەی کاتدا و ئەنجامگیری کرد کە غازی سروشتی لەوانەیە جێگەی نەوتی خاو بگرێت وەک نرخی سەرچاوەی جیهانی وزە.",
+      "لۆنگن و سۆلنیک لەبارەی بازاڕەکانی پشکە نێودەوڵەتییەکانەوە نیشانیان دا گریمانەی ئاساییبوونی فرەگۆڕاو لە پاشکۆی نەرێتیدا ڕەت دەکرێتەوە بەڵام لە پاشکۆی ئەرێنیدا نەخێر، و هاوکۆکی زیاتر لەوەی پەیوەندی بە ناسەقامگیرییەوە هەبێت بە ڕەوتی بازاڕەوە بەستراوەتەوە: لە بازاڕی دابەزیندا زیاد دەکات و لە بازاڕی بەرزبوونەوەدا نەخێر. هەر ئەم ناهاوسەنگییە لە گوێزانەوە لە پشکەکانەوە بۆ کالاکان دەبێت تاقی بکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردنی گوێزانەوەی VIX بۆ کالاکان",
+     "t": [
+      "هەنگاوی یەکەم: زنجیرەکان هاوتەریب بکەن. کاتی داخستنی VIX، نەوت، مس و زێڕ یەک نین؛ بێ هاوتەریبی، دواکەوتنی کاتی بە هەڵە بە «گوێزانەوە» نا دەبرێت.",
+      "هەنگاوی دووەم: مۆدێلی خۆئاراستەکردنی ڤکتۆری لەسەر پێوەرەکانی ناسەقامگیری مەخەمڵێنن و شیکردنەوەی ڤاریانسی بەرفراوان بۆ ئاسۆیەکی دیاریکراو، بۆ نموونە 10 ڕۆژی، هەژمار بکەن بۆ ئەوەی خشتەی پشکەکان بەدەست بێت.",
+      "هەنگاوی سێیەم: هەمان هەژمارکردن لە پەنجەرەی خولانەوەدا دووبارە بکەنەوە. بازدانەکانی پێوەری گوێزانەوەی گشتی لە ئاستەکەی گرنگترن، چونکە بەڵگەکان نیشان دەدەن گوێزانەوە لە قەیرانەکاندا تەقینەوەیی بەرز دەبێتەوە.",
+      "هەنگاوی چوارەم: گوێزانەوەی پووتی VIX بۆ هەر کالا‌یەک لە تەنیشت گۆڕانی پێگەی پووتی مامەڵەکارانی مالی لە ڕاپۆرتەکانی پابەندبوونەکانی مامەڵەکاراندا دابنێن بۆ ئەوەی کەناڵی ڕەوتی مەترسی هاوڕێژە ڕاستەوخۆ تاقی بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ڕێژەی گۆڕانکارییەکانەوە تا خشتەی گوێزانەوەی خەیاڵی",
+     "t": [
+      "هەنگاوی 1، پێگەی VIX: ڕێژەی داخستنی 17.0 بۆ تێکڕای 12 مانگەی 18.5 بەرامبەر 0.92یە و دوورییەکەی لە لوتکەی نزیکەی 36، دەوروبەری 52.78 سەد دابەزین نیشان دەدات. واتە ترسی پشکەکان ئێستا کەمێک لەژێر تێکڕای ساڵانەدایە.",
+      "هەنگاوی 2، ڕێژەی سادەی گۆڕانکارییە مانگانەکان: بۆ نەوت، گۆڕانی -15.47 سەد دابەش کراوە بەسەر گۆڕانی -52.63 سەدی VIX بەرامبەر 0.29یە؛ بۆ مس ئەم ڕێژەیە 0.03ە و بۆ زێڕ نەرێنی 0.05ە، چونکە زێڕ پێچەوانەی ئاراستەی VIX جووڵاوە. ئەم ڕێژانە تەنها هاوئاراستەیی نیشان دەدەن و جێگەی شیکردنەوەی ڤاریانس ناگرنەوە.",
+      "هەنگاوی 3، خشتەی گوێزانەوەی خەیاڵی بۆ ئاسۆی 10 ڕۆژی: گریمان لە ڕیزی VIXدا، 85 سەدی ڤاریانس لە شوکی خۆیەوە، 10 سەد لە نەوتەوە و 5 سەد لە مسەوە بێت؛ لە ڕیزی نەوتدا 20 سەد لە VIXەوە، 70 سەد لە خۆیەوە و 10 سەد لە مسەوە؛ و لە ڕیزی مسدا 15 سەد لە VIXەوە، 12 سەد لە نەوتەوە و 73 سەد لە خۆیەوە. کۆی خانه دەرکییەکانی سەرەکی 72یە و پێوەری گوێزانەوەی گشتی بە دابەشکردن بەسەر 3 بازاڕدا دەبێتە 24.0 سەد.",
+      "هەنگاوی 4، گوێزانەوەی پووت لە هەمان خشتەی خەیاڵیدا: VIX بە کۆی گشتی 35 یەکە دەنێرێت بۆ نەوت و مس و 15 یەکە لەوان وەردەگرێت، کەواتە نێرەری پووتە بە 20 یەکە. نەوت 22 یەکە دەنێرێت و 30 یەکە وەردەگرێت و وەرگری پووتە بە نەرێنی 8 یەکە. لە کرداردا دەبێت ئەم ژمارەیانە لە پەنجەرەی خولانەوەدا بەدواداچوون بۆ بکرێت و ببینرێت ئایا بە هێمنبوونەوەی VIX، پشکی 20 سەدیی لە ڤاریانسی نەوتدا بچووک دەبێتەوە یان نا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بپارێزرێت",
+     "t": [
+      "خەمڵاندنی گوێزانەوە لە پەنجەرەیەکی هێمنەوە، مەترسی ڕۆژی قەیران کەمتر لە ڕاستی نیشان دەدات؛ چونکە هاوکۆکی لە بازاڕەکانی دابەزیندا بەرز دەبێتەوە و لە بازاڕی بەرزبوونەوەدا نەخێر.",
+      "خشتەی شیکردنەوە بۆ ئاسۆی پێشبینی، درێژی پەنجەرە و ژمارەی پچڕانەکان هەستیارە. هاوکاتی دابەزینی VIX و دابەزینی نەوت لە مانگی ڕابردوودا نابێت وەک هۆکاریی لێک بدرێتەوە؛ هۆکارەکانی خستنەڕووی نەوت و دۆلاریش هاوکات چالاکن.",
+      "گوێزانەوەی ناسەقامگیری لەبارەی قەبارەی تەکانەکانەوەیە، نەک ئاراستەی نرخ. لە ئەم پێوەرە بۆ پێشبینی ڕێڕەوی نرخی کالاکان کەڵک وەرمەگرن؛ بەکارهێنانی پێوانەکردنی مەترسی و ڕێکخستنی پۆشیدەنە. ئەم بابەتە پەروەردەییە، ڕێنمای مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی داخستن و خشتەی مامەڵەکردنی هەموو زنجیرەکانم هاوتەریب کردووە.",
+    "شیکردنەوەی ڤاریانسی بەرفراوانم بەکار هێناوە بۆ ئەوەی ئەنجام بە ڕیزبەندی گۆڕاوەکان وابەستە نەبێت.",
+    "پێوەری گوێزانەوەم لە پەنجەرەی خولانەوەدا وێنە کێشاوە، نەک تەنها ژمارەیەکی گشتی.",
+    "ئاستی ئێستای VIXم لەگەڵ تێکڕای 12 مانگەی بەراورد کردووە.",
+    "ئەنجامەکەم لەگەڵ گۆڕانی پێگەی مامەڵەکارانی مالی لە داهاتووی کالاکاندا گونجاندووە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی هاوکۆکی سادە لە جیاتی گوێزانەوەی ئاراستەکراو و ئەنجامگیری هۆکاریی لێی.",
+    "پەرەپێدانی گوێزانەوەی ماوەی هێمن بۆ ماوەی قەیران، لە کاتێکدا گوێزانەوە لە قەیراندا دەردەپەڕێت.",
+    "گریمانەی جێگیربوونی ڕۆڵی نێرەر و وەرگر؛ لە وزەدا تەنانەت نرخی سەرچاوەش لەوانەیە بگۆڕێت.",
+    "گوێنەدان بە ناهاوسەنگی: هاوکۆکی لە ڕەوتی نەرێتیدا بەرز دەبێتەوە، نەک لە ڕەوتی ئەرێنیدا."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "پشکێک لە ڤاریانسی هەڵەی پێشبینی بازاڕێک کە لە شوکەکانی بازاڕەکانی ترەوە دێت."
+    ],
+    [
+     "Generalized FEVD",
+     "شیکردنەوەی ڤاریانسی هەڵەی پێشبینی کە بەڕیزبەندی گۆڕاوەکان لە مۆدێلدا وابەستە نییە."
+    ],
+    [
+     "Convective Risk Flow",
+     "کەمکردنەوەی پێگەی کڕینی پووتی مامەڵەکارانی مالی لە داهاتووی کالاکاندا لە کاتی گرژی دامەزراوە مالییەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2081,5 +2245,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:48+00:00"
+  }
  }
 }

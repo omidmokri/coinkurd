@@ -412,6 +412,91 @@
      "میانگین نسبت قدر مطلق بازده روزانه به حجم دلاری معاملات؛ سنجهٔ اثر قیمتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on the post-earnings announcement anomaly in small-cap stocks",
+   "dek": "A theoretical and practical guide to Post-Earnings-Announcement Drift (PEAD) strategies in small-cap stocks: why this anomaly is stronger in illiquid stocks, how we measure standardized earnings surprise, and what share of theoretical returns is consumed by transaction costs.",
+   "sections": [
+    {
+     "h": "Context: The December earnings season and small-cap underperformance",
+     "t": [
+      "The Russell 2000 index, the benchmark for U.S. small-cap stocks, closed at 2695.66 on December 21, 2026; its weekly return was 2.87% and its one-year return was 7.49%. In the same period, the S&P 500 had a one-year return of 8.48%; meaning small-cap stocks lagged by 0.99 percentage points.",
+      "The reaction to earnings announcements this week was instructive. Micron forecasted next quarter's revenue at approximately $68 billion, which was higher than analysts' estimates, yet shares of Micron, SanDisk, and SK hynix fell more than 5% before the market open. The options market had priced in an implied move of ±7.8% for Micron prior to the announcement, compared to the ten-year average of ±8.8%.",
+      "Nike also fell 2.7% in pre-market trading with revenue of $11.02 billion, about $100 million below consensus, and earnings per share of $0.37, which was $0.01 below expectations. These are large-cap stocks; the question this article addresses is what portion of this reaction carries over to subsequent days in small-cap stocks, which have less analyst coverage and lower liquidity."
+     ]
+    },
+    {
+     "h": "Concept: Post-Earnings-Announcement Drift and standardized surprise",
+     "t": [
+      "Post-Earnings-Announcement Drift (PEAD) is the tendency of a stock's cumulative abnormal return to move in the direction of the earnings surprise. This phenomenon was first documented in the 1968 study by Ball and Brown, and stocks with positive surprises continue their upward movement for at least 60 days after the announcement.",
+      "The common metric is Standardized Unexpected Earnings (SUE): the difference between actual earnings and expected earnings, divided by the standard deviation of surprises. Livnat and Mendenhall showed that when the surprise is defined based on analyst forecasts, the drift is significantly larger than when defined based on time-series models.",
+      "There are two competing explanations: delayed price reaction (investor underreaction) or uncompensated risk in the models; this is the same question posed by the classic Bernard and Thomas paper. In small-cap stocks, both explanations are amplified: information diffuses more slowly and liquidity risk is higher."
+     ]
+    },
+    {
+     "h": "Research evidence: Effect size, the role of revenue, and liquidity costs",
+     "t": [
+      "According to the literature summary, SUE-based strategies have yielded abnormal returns of about 8% to 9% in a quarter; their returns were positive in 41 out of 48 quarters in the 1974–1985 period, and about 25% to 30% of the drift occurs in the three-day windows of subsequent announcements.",
+      "Jegadeesh and Livnat showed that when revenue surprise is in the same direction as earnings surprise, the drift is stronger: the average quarterly hedge return for the earnings-based portfolio was about 1.94%, and for the earnings and sales portfolio it was 2.21%; in the analyst forecast sample, these figures were 2.20% and 3.62%.",
+      "DellaVigna and Pollet showed that when more companies announce earnings on the same day, the immediate price and volume reaction is weaker and the subsequent drift is stronger; overlooked small-cap stocks are more likely to be ignored on busy days.",
+      "Amihud showed that illiquidity, measured by the ratio of absolute daily return to dollar volume, has a stronger effect on small-cap stocks, and part of the expected return is a premium for illiquidity.",
+      "Chordia et al. showed that the drift occurs primarily in highly illiquid stocks: a strategy of buying stocks with high surprise and selling stocks with low surprise had a monthly weighted return of 0.04% in the most liquid stocks and 2.43% in the most illiquid stocks, a factor of about 60.75; however, transaction costs consumed 70% to 100% of the paper profits of this strategy."
+     ]
+    },
+    {
+     "h": "Analytical framework: Designing a PEAD strategy for small-cap stocks",
+     "t": [
+      "Measuring surprise: Calculate SUE based on analyst forecasts and, if possible, measure revenue surprise as well; the alignment of these two, according to evidence from Jegadeesh and Livnat, increases the hedge return.",
+      "Timing: Enter after the initial reaction and hold for about 60 days or until the next earnings announcement; part of the drift occurs in the next announcement window.",
+      "Attention filter: Days when earnings announcements are crowded are better candidates for underreaction.",
+      "Liquidity filter: Measure the Amihud ratio and the spread for each stock and only hold stocks where the expected return remains positive after deducting round-trip costs."
+     ]
+    },
+    {
+     "h": "Example using today's data: SUE, transaction costs, and net return",
+     "t": [
+      "Step 1, surprise: A hypothetical small-cap stock reports earnings per share of $0.42, against a forecast of $0.35; the standard deviation of its past surprises is $0.05. The SUE is 1.4.",
+      "Step 2, price impact cost: The hypothetical absolute daily return is 3% and daily volume is $2 million; the Amihud ratio is 1.5% per million dollars. A hypothetical $0.2 million order has a price impact of about 0.3% on each side using a linear approximation. With a hypothetical round-trip spread of 0.8%, the total round-trip cost is 1.4%.",
+      "Step 3, net return: If we take the quarterly hedge return of the earnings and sales portfolio as 2.21%, after deducting the 1.4% cost, 0.81% remains per quarter; meaning costs consume 63.3% of the theoretical return; a figure even lower than the lower bound of the 70% to 100% estimate by Chordia et al., indicating that the cost assumptions in this example are optimistic. With four holding periods per year, the simple net return is about 3.24%. With the 3.62% figure from the analyst sample, the quarterly net return becomes 2.22%.",
+      "Interpretation: Research averages come from multi-decade samples, and transaction costs are the primary determinant of profit or loss in small-cap stocks. Comparing the Russell 2000 with the S&P 500 in the last year (0.99 percentage point lag) shows that a long-short portfolio must also neutralize the size factor risk."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Delisting bias: Shumway and Warther showed that the missing returns of stocks delisted from the Nasdaq are large and negative, and by adjusting for this (-55% return), evidence of a size effect on the Nasdaq disappears. Backtesting a strategy on small-cap stocks without this adjustment overstates returns.",
+      "Liquidity risk: Stock returns have a negative relationship with unexpected illiquidity; during periods of stress, exiting small-cap stocks is more expensive than normal estimates.",
+      "The short leg of the strategy in illiquid small-cap stocks faces the same price impact and spread costs and can make the net return negative. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate SUE based on analyst forecasts and the standard deviation of past surprises.",
+    "Check for the alignment of revenue and earnings surprises.",
+    "Measure the Amihud ratio and the spread before entering.",
+    "Report the net return after round-trip costs.",
+    "Adjust backtest data for delisted stocks."
+   ],
+   "mistakes": [
+    "Comparing the theoretical returns of research papers with achievable returns without deducting costs.",
+    "Using a time-series model instead of analyst forecasts and underestimating the drift.",
+    "Ignoring delisting bias in small-cap testing.",
+    "Entering at the moment of announcement instead of waiting for the initial reaction to end."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "The tendency of a stock's cumulative abnormal return to continue moving in the direction of the earnings surprise after the announcement."
+    ],
+    [
+     "SUE",
+     "Standardized Unexpected Earnings: The difference between actual and expected earnings divided by the standard deviation of surprises."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The average ratio of absolute daily return to dollar trading volume; a measure of price impact."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1651,5 +1736,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:45+00:00"
+  }
  }
 }

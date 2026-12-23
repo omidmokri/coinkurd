@@ -427,6 +427,93 @@
      "عامل اندازه در بازده مقطعی رمزارزها که همراه عامل بازار و مومنتوم بازده‌ها را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Bitcoin Dominance and Altseason: Measuring Capital Rotation Within the Crypto Market",
+   "dek": "Understand what Bitcoin dominance measures and what it does not, and how to separate actual capital rotation from the mechanical shifting of dominance by using the ETH/BTC ratio and stablecoin shares step-by-step.",
+   "sections": [
+    {
+     "h": "Context: Dominance below 60%, but Altseason has not yet arrived",
+     "t": [
+      "Bitcoin's share of the total crypto market capitalization reached the 57.3% to 58.5% range by November 25, following a peak of approximately 60.61% on November 12; the Altseason Index fluctuated between 45 and 56 during those same days, and the Tether (USDT) share fluctuated between 8% and 14%. According to the report, non-stablecoin altcoins have experienced a sharp decline in this space.",
+      "In December, the Fear and Greed Index remained below 10 for 14 consecutive days, and Bitcoin funds recorded $570.9 million in net inflows in the week ending December 12, following six weeks of outflows. The total supply of stablecoins reached $282.86 billion by December 14.",
+      "On December 22, Bitcoin closed at 48033.77, Ethereum at 1546.79, and Solana at 60.41 USD; in the past week, Ethereum grew by 11.99% and Solana by 10.06%, compared to 8.41% for Bitcoin. Is this the beginning of capital rotation?"
+     ]
+    },
+    {
+     "h": "Concept: Dominance is a ratio, not a price",
+     "t": [
+      "Bitcoin Dominance (BTC Dominance) is equal to the market capitalization of Bitcoin divided by the total crypto market capitalization. Since the denominator includes stablecoins, dominance changes due to three forces: Bitcoin returns, altcoin returns, and the volume of stablecoins, which have a fixed price.",
+      "An \"Altseason\" is a period where a large portion of altcoins outperform Bitcoin over a specific timeframe; the Altseason Index measures this exact share. The Ethereum to Bitcoin ratio (ETH/BTC) is the simplest direct measure of this rotation.",
+      "Key point: A drop in dominance does not necessarily mean capital is entering altcoins; growth in stablecoin supply can also lower dominance. Therefore, always read dominance alongside stablecoin shares and the ETH/BTC ratio."
+     ]
+    },
+    {
+     "h": "Research Evidence: Market, Size, and Momentum Factors in Crypto",
+     "t": [
+      "Liu and Tsyvinski (Review of Financial Studies, 2021) showed that the risk-return relationship of Bitcoin, Ripple, and Ethereum is distinct from stocks, currencies, and precious metals, and their returns are predictable using factors specific to the crypto market, including a strong time-series momentum effect and investor attention indices.",
+      "Liu, Tsyvinski, and Wu (Journal of Finance, 2022) found that three crypto market factors—market, size, and momentum—explain the cross-sectional expected returns of cryptocurrencies, and 10 long-short strategies based on various factors are all explained by this same three-factor model. For analyzing rotation, this means a large portion of altcoin returns moves with the common market and size factors, rather than the specific narrative of each project.",
+      "Kogan, Makarov, Niessner, and Schoar, using data from 200,000 retail traders on eToro, showed that the same individuals who trade contrarian in stocks and gold exhibit momentum-like behavior in crypto; such herd behavior can explain why capital rotations within the crypto market are rapid once they begin."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Rotation with Three Ratios",
+     "t": [
+      "Decompose dominance into two components: the share of stablecoins and the share of non-stablecoin altcoins; only the second component is a sign of actual rotation.",
+      "Calculate the ETH/BTC and SOL/BTC ratios over three horizons: week, month, and year; sustainable rotation means all three horizons are aligned.",
+      "Measure altcoin returns by their beta relative to Bitcoin; higher growth in a bull market may simply be higher beta, not relative strength.",
+      "Follow institutional capital flows (Bitcoin funds) and stablecoin supply as fuel for rotation."
+     ]
+    },
+    {
+     "h": "Example using today's data: The ETH/BTC ratio and dominance mechanics",
+     "t": [
+      "Step 1: The ETH/BTC ratio on December 22 is 0.0322. Its one-year change from combined returns is -5.17%, the one-month change is 14.41%, and the weekly change is 3.3%; meaning Ethereum has been stronger in the short term, but the annual trend is still in favor of Bitcoin.",
+      "Step 2: We take the base dominance as the midpoint of the reported range, 57.9%, and the stablecoin share as 10% (hypothetical, within the 8% to 14% Tether range); the share of non-stablecoin altcoins becomes 32.1%.",
+      "Step 3: With the past week's returns (Bitcoin 8.41% and Ethereum as a proxy for altcoins 11.99%), the weights reach 62.77, 35.95, and 10, with a total of 108.72; the new dominance is 57.74%. Bitcoin has grown 8.41%, but dominance has only dropped by 0.16 units.",
+      "Step 4: Hypothetical reverse scenario: Bitcoin drops 20% and altcoins drop 30%. The weights become 46.32, 22.47, and 10, with a total of 78.79; dominance rises to 58.79% and the stablecoin share rises to 12.69%. Part of the \"dominance increase\" during sell-offs is purely mechanical."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not consider dominance an independent signal: the share of stablecoins and the high beta of altcoins can move it without any actual capital rotation, and dominance figures vary depending on the data provider.",
+      "Altcoins usually experience deeper declines in a bear market; the one-year return of -52.03% for Solana versus -45.8% for Bitcoin is an example of this. Adjust position sizing for their higher volatility.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have read dominance alongside the share of stablecoins.",
+    "I have calculated the ETH/BTC ratio over three horizons: week, month, and year.",
+    "I have specified the source and calculation method for dominance.",
+    "I have included the beta of altcoins relative to Bitcoin in interpreting returns.",
+    "I have examined fund flows and stablecoin supply."
+   ],
+   "mistakes": [
+    "Equating a drop in dominance with the start of Altseason.",
+    "Ignoring the role of stablecoins in the dominance denominator.",
+    "Drawing conclusions from one week of returns without confirming longer horizons.",
+    "Comparing dominance figures from different sources without standardizing the method."
+   ],
+   "terms": [
+    [
+     "Bitcoin Dominance",
+     "The ratio of Bitcoin's market capitalization to the total crypto market capitalization."
+    ],
+    [
+     "Altseason",
+     "A period where a large portion of altcoins outperform Bitcoin."
+    ],
+    [
+     "ETH/BTC Ratio",
+     "The price of Ethereum in terms of Bitcoin; a direct measure of relative strength."
+    ],
+    [
+     "Crypto Size Factor",
+     "The size factor in the cross-sectional returns of cryptocurrencies, which, along with the market and momentum factors, explains returns."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2129,5 +2216,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:16+00:00"
+  }
  }
 }

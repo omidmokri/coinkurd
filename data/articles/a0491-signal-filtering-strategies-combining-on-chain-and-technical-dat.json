@@ -425,6 +425,90 @@
      "سوگیری ناشی از آزمودن قواعد بسیار روی یک داده و گزارش بهترین آن‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Signal filtering strategies by combining on-chain and technical data",
+   "dek": "A tutorial on quantifying the combination of a technical signal with on-chain indicators using the Bayesian update method; how much each filter increases the probability of success, how many signals it eliminates, and why the correlation between filters diminishes their value.",
+   "sections": [
+    {
+     "h": "Context: Conflicting on-chain signals following the December decline",
+     "t": [
+      "Bitcoin closed at $48033.77 on December 22; the one-week return is positive 8.41%, but the one-month return is -21.6% and the one-year return is -45.8%. Ethereum also rose 11.99% in one week to $1546.79, but is -10.3% over one month. This means technical time horizons are showing opposing directions.",
+      "On-chain data are not unanimous either. Long-term holders sent nearly 99,000 BTC to exchanges between December 3 and 5, but after the December 5 bottom, exchanges have seen net outflows of about 28,000 BTC. The seven-day moving average of Coinbase net flows was -5,251 BTC per day as of December 8, while the average for all exchanges was +2,990.",
+      "Simultaneously, selling at a loss has continued for 45 consecutive days, which is the third-longest streak in the network's history; the record is 58 days. Short-term holders recorded $14.48 billion in net realized losses over three days. In such a situation, the main question is: which combination of these indicators truly increases the probability of a signal's success?"
+     ]
+    },
+    {
+     "h": "Concept: The filter as a likelihood ratio, not a yes/no gate",
+     "t": [
+      "Signal filtering means accepting the primary signal only when another condition is met. The common method is the logical \"AND\": technical signal plus on-chain confirmation. A more precise method is the Bayesian update: the base rate of signal success is written as odds, and each filter multiplies it by its likelihood ratio.",
+      "The likelihood ratio is the probability of the filter being active in successful cases divided by the probability of it being active in unsuccessful cases. A ratio of 1 means the filter is uninformative. Simple multiplication of ratios is only correct if the filters are independent conditional on the outcome; if both filters measure one phenomenon (e.g., selling pressure from short-term holders) from two angles, multiplying them creates false confidence.",
+      "A common on-chain indicator is the Market Value to Realized Value (MVRV) ratio for short-term holders: if it is less than one, this group is on average below their cost basis. According to CryptoQuant, the realized value of this group is $339.1 billion and its market value is $259.5 billion."
+     ]
+    },
+    {
+     "h": "Research evidence: Both sources contain information, but multiple testing is dangerous",
+     "t": [
+      "Detzel et al. (2021) showed that the price-to-moving-average ratio predicts Bitcoin's daily returns both in-sample and out-of-sample, and that strategies based on it have significant alpha and improved Sharpe ratios compared to buy-and-hold; they consider technical analysis to be the result of rational learning in assets with difficult-to-value fundamentals. Liu and Tsyvinski (2021) also documented strong time-series momentum and the predictive power of attention indices in cryptocurrencies.",
+      "On the on-chain side, Ante and Fiedler examined 2,132 transactions of at least 500 BTC. The result for all transactions was not conclusive, but by segmenting size and the likely motive of the transfer based on known exchange addresses, a significant price effect was observed; meaning the market recognizes the nature of the transfer. Thus, raw flow contains less information than classified flow.",
+      "Brock, Lakonishok, and LeBaron (1992) showed that moving average buy signals have higher and less volatile returns than sell signals. However, Sullivan, Timmermann, and White (1999) used the Reality Check bootstrap method to show that one must adjust for the search effect across the entire universe of rules. Bailey et al. warn that the probability of a false positive increases with the number of tests on a single dataset, and the 5% level is only valid for a single test."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to build a combined filter",
+     "t": [
+      "Take the base rate of the primary signal from past independent events and convert it to odds; always report the number of events alongside the rate.",
+      "For each filter, estimate the likelihood ratio in the training sample and test it on a separate sample.",
+      "Measure the correlation of the filters; if two filters measure the same phenomenon, keep only the stronger one or shrink the second ratio toward 1.",
+      "Count the cost of the filter: every additional condition reduces the number of signals and increases the estimation error.",
+      "Record the total number of combinations tested and adjust the result for multiple testing."
+     ]
+    },
+    {
+     "h": "Example on today's data: Coinbase exit signal with two filters",
+     "t": [
+      "Base rate: According to CryptoQuant, in the 9 previous periods with similar outflows from Coinbase, Bitcoin was higher 30 days later in 5 cases. The base rate is 55.6% and the base odds are 1.25.",
+      "On-chain filter: The MVRV ratio for short-term holders is 0.765, meaning the unrealized loss of this group is 23.5% of the cost basis, which aligns with the reported figure.",
+      "Bayesian update with hypothetical likelihood ratios: The technical filter (price above moving average) with a ratio of 1.4 brings the odds to 1.75 and the probability to 63.6%. If the on-chain filter with a ratio of 1.3 is independent, the odds become 2.275 and the probability 69.5%; but if, due to overlap with the technical filter, its effective ratio is only 1.1, the probability is 65.8%. The 3.7 percentage point difference is the value that correlation destroys.",
+      "Statistical cost: The variance of the base rate with 9 observations is 0.02743 and its standard error is about 0.1656, meaning 16.56 percentage points; much larger than the 8 to 13.9 percentage point improvement of the filters. If in a hypothetical 365-day year the technical signal is active on 30% of days and the on-chain filter on 20% of days, the \"AND\" condition, assuming independence, leaves only about 21.9 days."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "A 9-event sample is not sufficient to estimate the likelihood ratio; the 16.56 percentage point standard error calculated in the example means the apparent improvement of the filters may just be noise. Every time you change a filter's threshold to improve past results, you have performed a new test.",
+      "Exchange flows depend on address classification and may misrepresent internal exchange movements or fund custody as selling pressure; as Ante and Fiedler showed, the motive for the transfer is decisive.",
+      "In a long bear market, moving average buy signals may fail repeatedly; a combined filter does not eliminate risk, it only shifts the probability distribution. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the base rate and the number of events for the primary signal.",
+    "Estimate the likelihood ratio for each filter on a separate test dataset.",
+    "Measure the correlation between technical and on-chain filters.",
+    "Count the number of remaining signals after each filter.",
+    "Keep the total number of rules tested to adjust for multiple testing."
+   ],
+   "mistakes": [
+    "Multiplying the likelihood ratios of two filters that measure the same phenomenon.",
+    "Reporting the success rate without the number of observations.",
+    "Using raw exchange flow without classifying the transfer motive.",
+    "Optimizing thresholds on the same data used to evaluate the result."
+   ],
+   "terms": [
+    [
+     "Likelihood Ratio",
+     "The ratio of the probability of a filter being active in successful cases to unsuccessful cases; the odds update coefficient."
+    ],
+    [
+     "STH MVRV",
+     "The Market Value to Realized Value (MVRV) ratio for Bitcoin short-term holders."
+    ],
+    [
+     "Data Snooping",
+     "Bias resulting from testing many rules on one dataset and reporting the best one."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1647,5 +1731,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:01+00:00"
+  }
  }
 }

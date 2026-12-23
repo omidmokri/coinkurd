@@ -402,6 +402,182 @@
      "سهم هر جزء از واریانس کل سبد، با لحاظ نوسان و همبستگی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Sector and Geographic Concentration Risk in a Portfolio",
+   "dek": "A guide to quantifying sector and geographic concentration using the Herfindahl index, effective number of assets, and risk contribution; in a market environment where three stocks account for more than one-fifth of the S&P 500 index and technology has outperformed the market several times over in a single week.",
+   "sections": [
+    {
+     "h": "Context: Unprecedented concentration in an index labeled as \"diversified\"",
+     "t": [
+      "Three companies—Nvidia, Apple, and Microsoft—now account for 21 percent of the S&P 500 index; nearly double the previous three-stock record of 13 percent in the 1980s, which reached 13.4 percent with IBM, AT&T, and ExxonMobil. In the SPY fund holdings, Nvidia's weight is 8.63 percent, Apple's is 7.25 percent, and Microsoft's is 5.82 percent, totaling 21.70 percent, with the ten largest stocks accounting for 39.27 percent.",
+      "Concentration is not only at the stock level but also at the sector level: in the week ending December 18, the technology sector (XLK) grew by 7.32 percent and outperformed the market by 5.1 percentage points, while the S&P 500 rose only 2.22 percent and consumer staples (XLP) fell by 2.10 percent. Data from the December 21 closing shows the S&P 500 at 7349.16 and the Nasdaq 100 at 27897.92, with a weekly growth of 7.5 percent.",
+      "“Crises rarely come from where everyone is looking; they usually come from the corner everyone assumed was safe.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: Weight concentration, risk concentration, and effective number of assets",
+     "t": [
+      "The base metric is the Herfindahl-Hirschman Index (HHI): the sum of the squares of the weights. If weights are fractional, the HHI ranges between zero and one, and its inverse provides the \"effective number\" of sectors or countries; that is, how many equally-weighted components your portfolio effectively behaves like. This calculation can be performed separately for sectors and for countries.",
+      "However, weight is not equivalent to risk. The risk contribution of each sector is equal to its weight multiplied by the covariance of the sector with the total portfolio, divided by the portfolio variance. A sector with higher volatility and greater correlation with the rest of the portfolio takes a share of risk that is larger than its weight; risk concentration is usually more severe than weight concentration."
+     ]
+    },
+    {
+     "h": "Research evidence: Home bias, conscious concentration, and optimization constraints",
+     "t": [
+      "French and Poterba (1991) showed that at the end of 1989, Japanese investors held only 1.9 percent of their stocks in foreign equities, American investors 6.2 percent, and British investors 18 percent abroad. They argued that this home bias is only justified if investors in each country expect their domestic market returns to be several hundred basis points higher than other markets.",
+      "In contrast, Kacperczyk, Sialm, and Zheng (2005), by examining active US funds from 1984 to 1999, found that funds concentrated in industries where they have an informational advantage performed better after controlling for risk and style. Thus, conscious concentration with an informational advantage differs from unintended concentration resulting from market capitalization weighting.",
+      "DeMiguel et al. showed that out of 14 optimization models across seven datasets, none consistently outperformed the 1/N equal-weight rule, because estimation error destroys the gains from optimal diversification. Ang and Bekaert also showed that international market correlations rise in volatile bear markets, but international diversification remains valuable even with these regime changes."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps for measuring concentration",
+     "t": [
+      "Step 1: Decompose assets, including index funds, down to the stock level; someone who holds an S&P 500 fund and Nvidia stock separately has effectively counted Nvidia's weight twice.",
+      "Step 2: Aggregate weights based on industrial classification and country of revenue, not just the stock exchange location.",
+      "Step 3: Calculate the HHI and effective number for sectors and countries separately and compare them with the benchmark index.",
+      "Step 4: Estimate the risk contribution of each sector using a covariance matrix and construct a separate matrix for the bear market period.",
+      "Step 5: Define a sector and geographic stress test and compare the portfolio loss with an equal-weight portfolio."
+     ]
+    },
+    {
+     "h": "Example using current data: Hypothetical portfolio and three concentration metrics",
+     "t": [
+      "Step 1, index concentration: The share of the ten largest stocks in SPY is 39.27 percent, leaving 60.73 percent for the other 490 companies. The HHI of those three largest stocks alone is 160.91 units (in terms of squared percentage).",
+      "Step 2, hypothetical sector portfolio: Technology 45, Financials 15, Healthcare 15, Energy 10, and others 15 percent. The HHI is 0.28 and the effective number of sectors is 3.57; meaning this five-sector portfolio behaves like approximately three-and-a-half equally-weighted sectors.",
+      "Step 3, hypothetical geographic portfolio: US 70, Europe 20, and Japan 10 percent; the HHI is 0.54 and the effective number is only 1.85 countries. This is while in the last year, the Euro Stoxx 50 has returned about 8.42 percent and the Nikkei 225 about 21.68 percent, and the difference in regional returns is not insignificant.",
+      "Step 4, risk contribution: Technology with a weight of 0.45 and hypothetical volatility of 30 percent, the rest of the portfolio with a weight of 0.55 and volatility of 15 percent, and a hypothetical correlation of 0.5. The portfolio variance is 0.036169 and the technology risk contribution becomes 65.78 percent; meaning 45 percent of the weight creates about two-thirds of the risk.",
+      "Step 5, stress test: A hypothetical 20 percent drop in technology brings the concentrated portfolio down by 9 percent, while the five-sector equal-weight portfolio with a 0.20 weight for technology suffers only a 4 percent loss."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlations rise in volatile bear markets; a risk contribution estimated with a calm-period matrix underestimates the true concentration on a day of crisis.",
+      "Reducing concentration through complex optimization may perform worse than a simple weight-cap or equal-weight rule due to estimation error.",
+      "Concentration is not always an error; but it must be conscious, based on an informational advantage, and have a defined loss limit, rather than being an unintended consequence of market-cap weighting. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have decomposed all funds down to the stock level and removed overlaps.",
+    "I have calculated the HHI and effective number for sectors and countries separately.",
+    "I have placed the risk contribution alongside the weight contribution.",
+    "I have tested the bear-market covariance matrix separately.",
+    "I have compared the stress test result with an equal-weight portfolio."
+   ],
+   "mistakes": [
+    "Assuming an index fund is diversified when its ten stocks account for nearly two-fifths of the weight.",
+    "Measuring geographic diversification by stock exchange location instead of the companies' revenue location.",
+    "Ignoring home bias and the expectation of higher returns from one's own market.",
+    "Equating weight concentration with risk concentration."
+   ],
+   "terms": [
+    [
+     "HHI",
+     "The sum of the squares of the weights; the larger the value, the more concentrated the portfolio."
+    ],
+    [
+     "Effective Number",
+     "The inverse of the HHI; the number of equally-weighted components that create the same concentration."
+    ],
+    [
+     "Home Bias",
+     "Holding a disproportionately large share of the portfolio in the domestic market."
+    ],
+    [
+     "Risk Contribution",
+     "Each component's share of the total portfolio variance, accounting for volatility and correlation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی چڕبوونەوەی کەرت و جوگرافی لە پۆرتفۆلیۆدا",
+   "dek": "فێرکاریی چەندێتی‌کردنی چڕبوونەوەی کەرت و جوگرافی بە بەکارهێنانی پێوەرەکانی هێرفیندال، ژمارەی کاریگەری داراییەکان و پشکی مەترسی؛ لەو دۆخەی کە سێ پشک زیاتر لە یەک لەسەر پێنجی پێوەرەی S&P 500 پێکدەهێنن و کەرتی تەکنەلۆژیا لە یەک هەفتەدا چەند هێندەی بازاڕ گەشەی کردووە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: چڕبوونەوەیەکی بێوێنە لە پێوەرەیەکدا کە بە «فرەچەشن» ناودەبرێت",
+     "t": [
+      "سێ کۆمپانیای ئێنڤیدیا، ئەپڵ و مایکرۆسۆفت ئێستا 21 لەسەدی پێوەرەی S&P 500 پێکدەهێنن؛ ئەمە نزیکەی دوو هێندەی پێوانەی پێشووی سێ پشکەکەیە کە 13 لەسەد بوو لە دەیەی 1980دا، کاتێک بە کۆمپانیاکانی IBM، AT&T و ExxonMobil گەیشتبووە 13.4 لەسەد. لە داراییەکانی سندووقی SPY کێشی ئێنڤیدیا 8.63، ئەپڵ 7.25 و مایکرۆسۆفت 5.82 لەسەدە، بە کۆی گشتی 21.70 لەسەد، و دە پشکە گەورەکە 39.27 لەسەدی پێکدەهێنن.",
+      "چڕبوونەوە تەنیا لە ئاستی پشکدا نییە، بەڵکو لە ئاستی کەرتەکانیشدا هەیە: لە هەفتەی کۆتاییهاتوو بە 18ی دیسەمبەر، کەرتی تەکنەلۆژیا (XLK) 7.32 لەسەد گەشەی کرد و بە 5.1 خاڵی سەدی لە بازاڕ پێشکەوت، لە کاتێکدا S&P 500 تەنیا 2.22 لەسەد بەرز بووەوە و کەلوپەلە سەرەکییەکان (XLP) 2.10 لەسەد دابەزی. داتاکانی ماڵپەڕی هەمبەستەی 21ی دیسەمبەر، S&P 500 بە 7349.16 و ناسداک 100 بە 27897.92 بە گەشەی هەفتانەی 7.5 لەسەد نیشان دەدات.",
+      "«قەیران کەم لەو شوێنەوە دێت کە هەمووان چاویان لێیەتی؛ زۆرجار لەو گۆشەیەوە دێت کە هەمووان بە سەلامەتیان داناوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: چڕبوونەوەی کێشی، چڕبوونەوەی مەترسی و ژمارەی کاریگەری داراییەکان",
+     "t": [
+      "پێوەری بنەڕەتی، پێوەرەی هێرفیندال‌ـ‌هیرشمان (HHI)ە: کۆی دووجای کێشەکان. ئەگەر کێشەکان کەرت بن، HHI لە نێوان سفر و یەکدایە و پێچەوانەکەی «ژمارەی کاریگەر»ی کەرتەکان یان وڵاتەکان دەدات؛ واتە پۆرتفۆلیۆکەت لە کردەدا هاوتای چەند بەشێکی هاوکێش ڕەفتار دەکات. هەمان ژمێرکاری دەکرێت بە جیا بۆ کەرتەکان و بۆ وڵاتەکان ئەنجام بدرێت.",
+      "بەڵام کێش لەگەڵ مەترسی یەک نییە. پشکی مەترسی هەر کەرتێک یەکسانە بە کێشەکەی لێکدانی کۆڤاریانسی کەرتەکە لەگەڵ کۆی پۆرتفۆلیۆ، دابەشکردنی بەسەر ڤاریانسی پۆرتفۆلیۆدا. ئەو کەرتەی کە نوسانی زیاتر و پەیوەندییەکی بەهێزتری لەگەڵ ئەوانی تر هەیە، پشکێک لە مەترسی وەردەگرێت کە لە کێشەکەی گەورەترە؛ چڕبوونەوەی مەترسی بەزۆری توندترە لە چڕبوونەوەی کێشی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لایەنگری ناوخۆیی، چڕبوونەوەی ئاگایانە و سنووردارکردنی باشترکردن",
+     "t": [
+      "فرێنچ و پۆتێربا (1991) نیشانیان دا کە لە کۆتایی 1989دا وەبەرهێنەرانی ژاپۆنی تەنیا 1.9 لەسەدی پشکەکانیان لە پشکی بیانی، وەبەرهێنەرانی ئەمریکی 6.2 لەسەد و بەریتانییەکان 18 لەسەدیان لە دەرەوە هەڵگرتبوو. بە بۆچوونی ئەوان، ئەم لایەنگرییە ناوخۆییە (home bias) تەنیا کاتێک پاساو دەهێنرێتەوە کە وەبەرهێنەرانی هەر وڵاتێک چاوەڕوانی ئەوە بن بازدانی بازاڕی ناوخۆییان چەند سەد خاڵێکی سەدی لە بازاڕەکانی تر بەرزتر بێت.",
+      "لە بەرامبەردا، کاچپێرچیک، سیالم و ژێنگ (2005) بە لێکۆڵینەوە لە سندووقە چالاکەکانی ئەمریکا لە 1984 تا 1999 بۆیان دەرکەوت ئەو سندووقانەی لەو پیشەسازییانەدا چڕ بوونەتەوە کە خاوەن سوودی زانیارین، دوای کۆنتڕۆڵکردنی مەترسی و شێواز، ئەنجامی باشتر بەدەست دەهێنن. کەواتە چڕبوونەوەی ئاگایانە بە سوودی زانیاری، جیاوازە لە چڕبوونەوەی نەخوازراو کە بەهۆی کێشی بازاڕەوە دروست دەبێت.",
+      "دێمیگێل و هاوکارانی نیشانیان دا لە 14 مۆدێلی باشترکردن لە حەوت کۆمەڵە داتادا، هیچ کامیان بە شێوەیەکی جێگیر باشتر نەبوون لە بنەمای کێشی یەکسانی 1/N، چونکە هەڵەی خەمڵاندن سوودی فرەچەشنیی ئۆپتیمال لەناو دەبات. ئینگ و بێکارتیش نیشانیان دا پەیوەندیی بازاڕە نێودەوڵەتییەکان لە بازاڕە دابەزیوە پڕنوسانەکاندا بەرز دەبێتەوە، بەڵام فرەچەشنیی نێودەوڵەتی تەنانەت لەگەڵ ئەم گۆڕانکارییە ڕژێمیانەشدا هێشتا بەنرخە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی پێوانەکردنی چڕبوونەوە",
+     "t": [
+      "هەنگاوی یەکەم: داراییەکان، لەوانەش سندووقە پێوەرەییەکان، تا ئاستی پشک بکەرەوە؛ کەسێک کە سندووقی S&P 500 و پشکی ئێنڤیدیای بە جیا هەیە، لە کردەدا کێشی ئێنڤیدیای دوو جار ژماردووە.",
+      "هەنگاوی دووەم: کێشەکان لەسەر بنەمای پۆلێنکردنی پیشەسازی و وڵاتی سەرچاوەی داهات، نەک تەنیا شوێنی بۆرسە، کۆ بکەرەوە.",
+      "هەنگاوی سێیەم: HHI و ژمارەی کاریگەر بۆ کەرت و وڵات بە جیا ژمێر بکە و لەگەڵ پێوەرەی سەرچاوە بەراوردی بکە.",
+      "هەنگاوی چوارەم: پشکی مەترسی هەر کەرتێک بە ماتریکسی کۆڤاریانس خەمڵاندن بکە و بۆ ماوەی دابەزین ماتریکسی جیاواز دروست بکە.",
+      "هەنگاوی پێنجەم: تاقیکردنەوەی گوشاری کەرت و جوگرافی دیاری بکە و زیانی پۆرتفۆلیۆ لەگەڵ پۆرتفۆلیۆی کێشی یەکسان بەراورد بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆرتفۆلیۆی گریمانەیی و سێ پێوەری چڕبوونەوە",
+     "t": [
+      "هەنگاوی 1، چڕبوونەوەی پێوەرە: پشکی دە پشکە گەورەکە لە SPY یەکسانە بە 39.27 لەسەد، کەواتە 60.73 لەسەد بۆ 490 کۆمپانیاکەی تر دەمێنێتەوە. HHIی هەمان سێ پشکە گەورەکە بە تەنیا 160.91 یەکەیە (بەپێی دووجای لەسەد).",
+      "هەنگاوی 2، پۆرتفۆلیۆی گریمانەیی کەرت: تەکنەلۆژیا 45، دارایی 15، تەندروستی 15، وزە 10 و ئەوانی تر 15 لەسەد. HHI یەکسانە بە 0.28 و ژمارەی کاریگەری کەرتەکان 3.57ە؛ واتە ئەم پۆرتفۆلیۆ پێنج کەرتەییە وەک نزیکەی سێ و نیو کەرتێکی هاوکێش ڕەفتار دەکات.",
+      "هەنگاوی 3، پۆرتفۆلیۆی گریمانەیی جوگرافی: ئەمریکا 70، ئەوروپا 20 و ژاپۆن 10 لەسەد؛ HHI یەکسانە بە 0.54 و ژمارەی کاریگەر تەنیا 1.85 وڵاتە. ئەمە لە کاتێکدایە کە لە ساڵی ڕابردوودا یۆرۆ ستۆکس 50 نزیکەی 8.42 لەسەد و نیکی 225 نزیکەی 21.68 لەسەد بازدانیان هەبووە و جیاوازی بازدانی ناوچەکان کەم نییە.",
+      "هەنگاوی 4، پشکی مەترسی: تەکنەلۆژیا بە کێشی 0.45 و نوسانی گریمانەیی 30 لەسەد، ئەوانی تری پۆرتفۆلیۆ بە کێشی 0.55 و نوسانی 15 لەسەد و پەیوەندیی گریمانەیی 0.5. ڤاریانسی پۆرتفۆلیۆ 0.036169ە و پشکی مەترسی تەکنەلۆژیا دەبێتە 65.78 لەسەد؛ واتە 45 لەسەدی کێش، نزیکەی دوو لەسەر سێی مەترسییەکە پێکدەهێنێت.",
+      "هەنگاوی 5، تاقیکردنەوەی گوشار: دابەزینی گریمانەیی 20 لەسەدی تەکنەلۆژیا، پۆرتفۆلیۆی چڕبووەوە 9 لەسەد دادەبەزێنێت، لە کاتێکدا پۆرتفۆلیۆی کێشی یەکسانی پێنج کەرتەیی بە کێشی 0.20 بۆ تەکنەلۆژیا تەنیا 4 لەسەد زیان دەبینێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەیوەندییەکان لە بازاڕی دابەزیوی پڕنوساندا بەرز دەبنەوە؛ ئەو پشکی مەترسییەی کە بە ماتریکسی ماوەی ئارام خەمڵاندن بکرێت، چڕبوونەوەی ڕاستەقینەی ڕۆژی قەیران کەمتر نیشان دەدات.",
+      "کەمکردنەوەی چڕبوونەوە بە باشترکردنی ئاڵۆز، بەهۆی هەڵەی خەمڵاندنەوە، لەوانەیە لە بنەمای سادەی سەقفی کێش یان کێشی یەکسان خراپتر کار بکات.",
+      "چڕبوونەوە هەمیشە هەڵە نییە؛ بەڵام دەبێت ئاگایانە بێت، بە سوودی زانیاری و سەقفی زیانی دیاریکراو، نەک دەرەنجامی نەخوازراوی کێشی بازاڕ. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو سندووقەکانم تا ئاستی پشک کردووەتەوە و هاوپۆشییەکانم سڕیوەتەوە.",
+    "HHI و ژمارەی کاریگەرم بۆ کەرت و وڵات بە جیا ژمێر کردووە.",
+    "پشکی مەترسیم لە تەنیشت پشکی کێشی داناوە.",
+    "ماتریکسی کۆڤاریانسی ماوەی دابەزینم بە جیا تاقی کردووەتەوە.",
+    "ئەنجامی تاقیکردنەوەی گوشارم لەگەڵ پۆرتفۆلیۆی کێشی یەکسان بەراورد کردووە."
+   ],
+   "mistakes": [
+    "فرەچەشن زانینی سندووقی پێوەرەیی کە دە پشکی نزیکەی دوو لەسەر پێنجی کێشەکەیان هەیە.",
+    "پێوانەکردنی فرەچەشنیی جوگرافی بە شوێنی بۆرسە لە جیاتی شوێنی داهاتی کۆمپانیاکان.",
+    "پشتگوێخستنی لایەنگری ناوخۆیی و چاوەڕوانی بازدانی بەرزتر لە بازاڕی خۆیی.",
+    "یەک زانینی چڕبوونەوەی کێشی لەگەڵ چڕبوونەوەی مەترسی."
+   ],
+   "terms": [
+    [
+     "HHI",
+     "کۆی دووجای کێشەکان؛ هەرچی گەورەتر بێت، پۆرتفۆلیۆکە چڕترە."
+    ],
+    [
+     "Effective Number",
+     "پێچەوانەی HHI؛ ژمارەی ئەو بەشە هاوکێشانەی کە هەمان چڕبوونەوە دروست دەکەن."
+    ],
+    [
+     "Home Bias",
+     "هەڵگرتنی پشکێکی ناڕێژەیی گەورەی پۆرتفۆلیۆ لە بازاڕی ناوخۆیی."
+    ],
+    [
+     "Risk Contribution",
+     "پشکی هەر بەشێک لە ڤاریانسی کۆی پۆرتفۆلیۆ، بە لەبەرچاوگرتنی نوسان و پەیوەندی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2102,5 +2278,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:52+00:00"
+  }
  }
 }

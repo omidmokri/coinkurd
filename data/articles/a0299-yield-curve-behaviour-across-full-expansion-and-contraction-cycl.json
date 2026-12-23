@@ -396,6 +396,176 @@
      "عامل نخست حرکت منحنی که بیشترین سهم تغییرات بازده‌ها را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Yield Curve Behavior Across Full Expansion and Contraction Cycles",
+   "dek": "Understand that the yield curve passes through four consecutive phases in a complete economic cycle, and how the current phase can be quantitatively identified using the weekly change in 2-year and 10-year yields and the path of the Federal Reserve's interest rate.",
+   "sections": [
+    {
+     "h": "Context: The December Rate Hike and a Yield Curve That Remains Positive",
+     "t": [
+      "At its December 9 meeting, the Federal Reserve raised the policy rate by a quarter of a percentage point to a range of 4.00 to 4.25 percent. Following this decision, the federal funds futures market priced in a mean rate of 4.64 percent by June 2027, compared to 4.14 percent currently; this indicates the market is still in a contractionary phase rather than on the verge of a pivot.",
+      "At the close on December 18, the 10-year Treasury yield was 4.98 percent and the 2-year yield was 4.81 percent. The 2-year and 10-year spread last inverted on September 5, 2024, and has remained in positive territory since the end of that year. The 10-year yield closed at 5.02 percent on December 21.",
+      "Simultaneously, the 2-year and 10-year spread narrowed to approximately 10 basis points in mid-December, while the 3-month and 10-year spread remained positive at 45 basis points. The New York Fed's model estimates the probability of a recession over the next twelve months at 16 percent, down significantly from over 70 percent in 2023. Furthermore, the S&P 500 closed at 7349.16 points on December 21, registering an 8.48 percent gain over the past year."
+     ]
+    },
+    {
+     "h": "Concept: The Four Phases of the Curve in a Complete Cycle",
+     "t": [
+      "The yield curve typically follows a repeating sequence across a complete expansion and contraction cycle. At the onset of monetary tightening, short-term yields rise faster than long-term yields (Bear Flattening). Late in the cycle, short-term rates exceed long-term rates, and the curve inverts. With the onset of easing or as a recession approaches, short-term yields fall faster (Bull Steepening). During the recovery phase, inflation expectations and term premia rise, and the curve steepens as long-term yields increase (Bear Steepening).",
+      "To read these phases, the movement of the curve must be broken down into its components. Reviewing the work of Litterman and Scheinkman, Bliss demonstrates that three factors explain most rate movements, with the first factor—level—accounting for an average of 89.5 percent of the variations. The second factor is slope, and the third is curvature or the \"hump\". Therefore, one must ask each week: Was the dominant movement in the level or the slope?",
+      "The key takeaway is that the name of a phase depends on two things: the sign of the level change (an increase in yields signifies a \"bearish\" move for bond prices) and the sign of the slope change. The combination of these two yields four quadrants, each of which is more consistent with a specific stage of the cycle."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Slope Predicts, But Not Always in the Same Way",
+     "t": [
+      "Estrella and Hardouvelis (1991) showed that a positive yield curve slope is associated with future increases in real economic activity. Estrella and Mishkin (1998), using out-of-sample testing for horizons of one to eight quarters, concluded that stock prices are useful at a one- to three-quarter horizon, but beyond one quarter, the curve slope is the best single variable and performs better alone than when combined with other variables.",
+      "Ang, Piazzesi, and Wei (2006), using a model that accounts for the endogeneity of regressors, reported—contrary to previous findings—that the short-term rate possesses greater forecasting power for GDP growth than any term spread. This finding is significant for the current cycle: the level of the policy rate carries cyclical information of its own, separate from the slope.",
+      "Dai, Singleton, and Yang (2007) showed that priced-in regime-shift risk plays a vital role in the time-varying dynamics of excess bond returns, and that yield curve behavior differs across high- and low-volatility regimes; the famous \"hump\" of the curve is predominantly a low-volatility regime phenomenon. Thus, a single fixed rule is insufficient for all phases.",
+      "The New York Fed's probit model uses the 10-year spread minus 3-month bills, with parameters estimated using data from January 1959 to December 2009; the probability estimate for September 2027 in the October update was 12.7587 percent. However, from 2022 to 2024, the 2-year and 10-year curve remained inverted for two years without a recession occurring."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps for Determining the Cycle Phase",
+     "t": [
+      "Step One: Calculate the weekly change in the 2-year and 10-year yields separately, not just the spread, because a constant spread can be accompanied by two completely different level movements.",
+      "Step Two: Determine the quadrant: the sign of the average change of the two yields (level) and the sign of the change in the spread (slope).",
+      "Step Three: Compare the 2-year yield with the midpoint of the policy rate range. A positive distance means the market expects further rate hikes; per the findings of Ang et al., the level of the short rate is itself a cyclical indicator.",
+      "Step Four: Place the median path of Federal Reserve member projections alongside the curve to determine whether the next phase is easing or continued tightening.",
+      "Step Five: Cross-reference the result with the 3-month and 10-year spread and the New York model's probability, accepting a phase shift only when multiple indicators align."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Week of December 11 to 18",
+     "t": [
+      "The 2-year and 10-year spread was 14 basis points on December 11 and 17 basis points on December 18, meaning the slope widened by 3 basis points.",
+      "During the same week, the 10-year yield rose by 0.10 percentage points and the 2-year yield rose by 0.07 percentage points; the average level change is 0.085 percentage points. The level has risen and the slope has steepened; hence, the week's movement falls into the \"Bear Steepening\" quadrant. Because the level change (8.5 basis points) is approximately three times the slope change, the dominant movement was in the level, as Bliss expects.",
+      "The midpoint of the policy rate range is 4.125 percent, and the 2-year yield on December 18 stood 68.5 basis points above it. This distance is consistent with futures market pricing, which expects a 50 basis point increase in the average rate by June 2027.",
+      "The median federal funds rate projection moves from 4.1 in 2026 to 4.6 in 2027, before declining to 3.4 in the long run, representing a 1.2 percentage point drop from the peak. This path describes a complete cycle: continued tightening in 2027 followed by easing, which in the classical pattern is accompanied by bull steepening."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "The 2022-2024 inversion lasted two years and was not followed by a recession; therefore, curve signals indicate probability rather than a calendar. Relying on a single spread without short-term rates and actual data is the exact error against which Ang et al. warn.",
+      "Single-week classifications are noisy: on December 11, the 10-year yield had dropped 13 basis points in a week, only to reverse direction a week later. Confirm the cycle phase using a multi-week average and by accounting for the volatility regime, following Dai et al.",
+      "Probit model parameters are estimated using data through 2009, and structural changes in the term premium can shift the relationship between the spread and recessions. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the changes in the 2-year and 10-year yields separately and on a weekly basis.",
+    "Identify the level and slope quadrant.",
+    "Compare the 2-year yield with the midpoint of the policy rate range.",
+    "Plot the Federal Reserve's projected rate path alongside the curve.",
+    "Examine the 3-month and 10-year spread and the New York model probability."
+   ],
+   "mistakes": [
+    "Equating an inversion with an immediate and certain recession.",
+    "Looking at the spread without considering whether the level has risen or fallen.",
+    "Ignoring the forecasting power of the short-term rate level.",
+    "Drawing conclusions about the cycle phase from a single week of movement."
+   ],
+   "terms": [
+    [
+     "Bear Steepening",
+     "An increase in yields accompanied by an increase in curve slope, typically driven by a larger rise in long-term yields."
+    ],
+    [
+     "Bull Steepening",
+     "A decrease in yields accompanied by an increase in slope, typically driven by a faster decline in short-term yields at the onset of easing."
+    ],
+    [
+     "Level Factor",
+     "The primary factor of curve movement that explains the largest share of yield variations."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری چەماوەی قازانج لە سووڕە تەواوەکانی فراوانبوون و گرژبووندا",
+   "dek": "تێبگە کە چەماوەی قازانج لە سووڕێکی تەواوی ئابووریدا بە چوار قۆناغی بەدوای یەکدا تێپەڕ دەبێت و چۆن دەکرێت قۆناغی ئێستا بە گۆڕانی هەفتانەی قازانجی ٢ و ١٠ ساڵە و ڕێڕەوی ڕێژەی سووی فیدراڵ ڕیزێڤ بە شێوەیەکی چەندێتی دەستنیشان بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سوو لە دیسەمبەر و ئەو چەماوەیەی کە هێشتا ئەرێنی ماوەتەوە",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە کۆبوونەوەی ٩ی دیسەمبەردا ڕێژەی سیاسەتی دراویی بە چارەکێکی یەکەی سەدی بەرز کردەوە و گەیاندیە مەودای ٤.٠٠ بۆ ٤.٢٥ لەسەد. بازاڕی داهاتووی فەندز فیدراڵ دوای ئەم بڕیارە تێکڕای ڕێژەی ٤.٦٤ لەسەدی بۆ تا ژوئەنی ٢٠٢٧ نرخاند، بەرامبەر بە ٤.١٤ لەسەدی ئێستا؛ واتە بازاڕ هێشتا لە قۆناغی گرژبووندایە، نەک لە ئاستانەی گۆڕان.",
+      "لە کۆتایی ١٨ی دیسەمبەردا قازانجی قەواڵەی ١٠ ساڵە ٤.٩٨ لەسەد و قازانجی ٢ ساڵە ٤.٨١ لەسەد بوو. دواجار سپریدی ٢ و ١٠ ساڵە لە ٥ی سێپتەمبەری ٢٠٢٤ نەرێنی بوو و لە کۆتایی ئەو ساڵەوە لە مەودای ئەرێنیدا ماوەتەوە. قازانجی ١٠ ساڵە لە ٢١ی دیسەمبەردا لەسەر ٥.٠٢ لەسەد داخرا.",
+      "هاوکات سپریدی ٢ و ١٠ ساڵە لە ناوەڕاستی دیسەمبەردا بۆ نزیکەی ١٠ خاڵی بنەڕەتی تەسک بووەوە و سپریدی ٣ مانگە و ١٠ ساڵە ٤٥ خاڵی بنەڕەتی ئەرێنی مایەوە. مۆدێلی فیدراڵ ڕیزێڤی نیویۆرک ئەگەری پاشەکشەی ئابووری لە دوازدە مانگی داهاتوودا بە ١٦ لەسەد دەخەمڵێنێت، کە زۆر کەمترە لە زیاتر لە ٧٠ لەسەد لە ٢٠٢٣. پێنوێنی S&P 500یش لە ٢١ی دیسەمبەردا لەسەر ٧٣٤٩.١٦ یەکە داخرا و لە ماوەی یەک ساڵدا ٨.٤٨ لەسەد بەرز بووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: چوار قۆناغی چەماوە لە سووڕێکی تەواودا",
+     "t": [
+      "چەماوەی قازانج (Yield Curve) لە سووڕێکی تەواوی فراوانبوون و گرژبووندا بەزۆری ڕیزبەندییەکی دووبارەبووەوەی هەیە. لە سەرەتای توندکردنەوەی دراویدا، قازانجی کورتخایەن خێراتر لە درێژخایەن بەرز دەبێتەوە (تەختبوونی دابەزێن یان Bear Flattening). لە کۆتایی سووڕەکەدا، ڕێژەی کورت لە ڕێژەی درێژ تێپەڕ دەکات و چەماوەکە پێچەوانە دەبێتەوە. بە دەستپێکردنی ئاسانکاری یان نزیکبوونەوەی پاشەکشەی ئابووری، قازانجی کورت خێراتر دادەبەزێت (لێژبوونی بەرزکەرەوە یان Bull Steepening). لە قۆناغی بووژانەوەدا، چاوەڕوانی هەڵاوسان و قەرەبووی کات بەرز دەبنەوە و چەماوەکە بە بەرزبوونەوەی قازانجی درێژ لێژ دەبێت (Bear Steepening).",
+      "بۆ خوێندنەوەی ئەم قۆناغانە دەبێت جووڵەی چەماوەکە بۆ پێکهاتەکانی دابەش بکرێت. بلیس بە پێداچوونەوە بە کاری لیتەرمان و شاینکمان نیشانی دەدات سێ هۆکار زۆربەی جووڵەی ڕێژەکان ڕوون دەکەنەوە و هۆکاری یەکەم، واتە ئاست، بە تێکڕا ٨٩.٥ لەسەدی گۆڕانکارییەکان ڕوون دەکاتەوە. هۆکاری دووەم لێژی و هۆکاری سێیەم چەماوەیی یان «کۆهان»ە. کەواتە هەموو هەفتەیەک دەبێت بپرسین: جووڵەی زاڵ ئاست بوو یان لێژی؟",
+      "خاڵی سەرەکی ئەوەیە کە ناوی قۆناغەکە بەندە بە دوو شتەوە: نیشانەی گۆڕانی ئاست (بەرزبوونەوەی قازانج واتە «دابەزێن» بۆ نرخی قەواڵەکان) و نیشانەی گۆڕانی لێژی. تێکەڵەی ئەم دووانە، چوار خانە دروست دەکات کە هەر کامیان لەگەڵ قۆناغێکی تایبەتی سووڕەکەدا گونجاوترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لێژی پێشبینی دەکات، بەڵام نەک هەمیشە بە یەک شێوە",
+     "t": [
+      "ئێستێلا و هارداوڵیس (١٩٩١) نیشانیان دا لێژی ئەرێنی چەماوەکە لەگەڵ بەرزبوونەوەی داهاتووی چالاکیی ڕاستەقینەی ئابووریدا هاوتەریبە. ئێستێلا و میشکین (١٩٩٨) بە تاقیکردنەوەی دەرەکی بۆ ئاسۆی یەک بۆ هەشت وەرزی گەیشتنە ئەو ئەنجامەی کە نرخی پشکەکان لە ئاسۆی یەک بۆ سێ وەرزدا بەسوودە، بەڵام لەوە زیاتر لێژی چەماوەکە باشترین گۆڕاوی تاکە و بە تەنیا باشتر لە تێکەڵکردن لەگەڵ گۆڕاوەکانی تر کار دەکات.",
+      "ئێنگ، پیاتزی و وەی (٢٠٠٦) بە مۆدێلێک کە ناوخۆییبوونی ڕێگرەکان لەبەرچاو دەگرێت، پێچەوانەی دۆزینەوەکانی پێشوو ڕایانگەیاند ڕێژەی کورتخایەن هێزی پێشبینیکردنی زیاتری لە هەر سپریدێکی کاتی بۆ گەشەی GDP هەیە. ئەم دۆزینەوەیە بۆ سووڕی ئێستا گرنگە: ئاستی ڕێژەی سیاسەتی دراوی خۆی زانیاری سووڕی هەڵدەگرێت، جیا لە لێژی.",
+      "دای، سینگڵتۆن و یانگ (٢٠٠٧) نیشانیان دا مەترسی گۆڕانی ڕژێم کە نرخاندنی بۆ دەکرێت، ڕۆڵێکی گرنگ لە گۆڕانکارییە کاتییەکانی قازانجی زیادەی قەواڵەکاندا دەگێڕێت و ڕەفتاری چەماوەکە لە ڕژێمە پڕنۆس و کەم‌نۆسەکاندا جیاوازە؛ «کۆهان»ی بەناوبانگی چەماوەکە بە پلەی یەکەم دیاردەی ڕژێمی کەم‌نۆسە. کەواتە بنەمایەکی جێگیر بۆ هەموو قۆناغەکان بەس نییە.",
+      "مۆدێلی پرۆبیتی فیدراڵ ڕیزێڤی نیویۆرک لە سپریدی ١٠ ساڵە کەمکردنەوەی قەواڵەی ٣ مانگە کەڵک وەردەگرێت و پارامەترەکانی بە داتاکانی کانوونی دووەمی ١٩٥٩ تا دیسەمبەری ٢٠٠٩ خەمڵێنراون؛ خەمڵاندنی ئەگەر بۆ سێپتەمبەری ٢٠٢٧ لە نوێکردنەوەی ئۆکتۆبەردا ١٢.٧٥٨٧ لەسەد بوو. بەڵام لە ٢٠٢٢ تا ٢٠٢٤ چەماوەی ٢ و ١٠ ساڵە دوو ساڵ پێچەوانە مایەوە و پاشەکشەی ئابووری ڕووی نەدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ دیاریکردنی قۆناغی سووڕەکە",
+     "t": [
+      "هەنگاوی یەکەم: گۆڕانی هەفتانەی قازانجی ٢ ساڵە و ١٠ ساڵە بە جیا حیساب بکە، نەک تەنیا سپریدەکە؛ چونکە سپریدێکی جێگیر دەکرێت لەگەڵ دوو جووڵەی تەواو جیاوازی ئاستدا بێت.",
+      "هەنگاوی دووەم: خانەی چوارینە دیاری بکە: نیشانەی گۆڕانی تێکڕای دوو قازانجەکە (ئاست) و نیشانەی گۆڕانی سپرید (لێژی).",
+      "هەنگاوی سێیەم: قازانجی ٢ ساڵە لەگەڵ ناوەڕاستی مەودای ڕێژەی سیاسەتی دراوی بەراورد بکە. مەودای ئەرێنی واتە بازاڕ چاوەڕوانی بەرزبوونەوەی زیاتری ڕێژەی سوو دەکات؛ بەپێی دۆزینەوەی ئێنگ و هاوکارانی، ئاستی ڕێژەی کورت خۆی نیشاندەری سووڕەکەیە.",
+      "هەنگاوی چوارەم: ڕێڕەوی ناوەڕاستی پێشبینییەکانی ئەندامانی فیدراڵ ڕیزێڤ بخەرە تەنیشت چەماوەکە تا دەربکەوێت قۆناغی داهاتوو ئاسانکارییە یان بەردەوامبوونی توندکردنەوە.",
+      "هەنگاوی پێنجەم: ئەنجامەکە لەگەڵ سپریدی ٣ مانگە و ١٠ ساڵە و ئەگەری مۆدێلی نیویۆرک هاوتا بکە و تەنیا کاتێک چەند نیشانەیەک هاوئاڕاستەن، گۆڕانی قۆناغەکە قبووڵ بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەفتەی ١١ تا ١٨ی دیسەمبەر",
+     "t": [
+      "سپریدی ٢ و ١٠ ساڵە لە ١١ی دیسەمبەر ١٤ خاڵی بنەڕەتی و لە ١٨ی دیسەمبەر ١٧ خاڵی بنەڕەتی بوو؛ واتە لێژی ٣ خاڵی بنەڕەتی زیاتر بوو.",
+      "لە هەمان هەفتەدا قازانجی ١٠ ساڵە ٠.١٠ یەکەی سەدی و قازانجی ٢ ساڵە ٠.٠٧ یەکەی سەدی بەرز بووەوە؛ گۆڕانی تێکڕای ئاست ٠.٠٨٥ یەکەی سەدییە. ئاست بەرز بووەتەوە و لێژی زیاتر بووە؛ کەواتە جووڵەی هەفتەکە لە خانەی «لێژبوونی دابەزێن»دا جێگیر دەبێت. چونکە گۆڕانی ئاست (٨.٥ خاڵی بنەڕەتی) نزیکەی سێ هێندەی گۆڕانی لێژییە، جووڵەی زاڵ ئاست بووە، هەر وەک چۆن بلیس چاوەڕوانی دەکات.",
+      "ناوەڕاستی مەودای ڕێژەی سیاسەتی دراوی ٤.١٢٥ لەسەدە و قازانجی ٢ ساڵە لە ١٨ی دیسەمبەر ٦٨.٥ خاڵی بنەڕەتی لە سەرووی ئەوەوە جێگیرە. ئەم مەودایە لەگەڵ نرخاندنی بازاڕی داهاتوودا گونجاوە کە چاوەڕوانی ٥٠ خاڵی بنەڕەتی بەرزبوونەوەی تێکڕای ڕێژە تا ژوئەنی ٢٠٢٧ دەکات.",
+      "ناوەڕاستی پێشبینی ڕێژەی فەندز فیدراڵ لە ٤.١ لە ٢٠٢٦ەوە بۆ ٤.٦ لە ٢٠٢٧ دەگات و پاشان تا ٣.٤ لە درێژخایەندا دادەبەزێت؛ واتە ١.٢ یەکەی سەدی دابەزین لە لووتکە. ئەم ڕێڕەوە سووڕێکی تەواو وەسف دەکات: بەردەوامبوونی توندکردنەوە لە ٢٠٢٧ و پاشان ئاسانکاری، کە لە ئەڵگۆی کلاسیکدا لەگەڵ لێژبوونی بەرزکەرەوەدا هاوتەریبە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێچەوانەبوونی ٢٠٢٢ تا ٢٠٢٤ دوو ساڵی خایاند و پاشەکشەی ئابووری لێ نەکەوتەوە؛ کەواتە نیشانەی چەماوەکە ئەگەرە، نەک ڕۆژمێر. پشت بەستن بە سپریدێکی تاکەبێ ڕێژەی کورت و داتای ڕاستەقینە، هەمان ئەو هەڵەیەیە کە ئێنگ و هاوکارانی هۆشداری لەسەر دەدەن.",
+      "پۆلێنکردنی یەک هەفتەیی پڕ لە نۆیزە: لە ١١ی دیسەمبەردا قازانجی ١٠ ساڵە لە یەک هەفتەدا ١٣ خاڵی بنەڕەتی دابەزیبوو و هەفتەیەک دواتر ئاڕاستەکە گۆڕا. قۆناغی سووڕەکە بە تێکڕای چەند هەفتەیەک و بە ڕەچاوکردنی ڕژێمی نۆیز، بە شوێنکەوتنی دای و هاوکارانی، پشتڕاست بکەرەوە.",
+      "پارامەترەکانی مۆدێلی پرۆبیت بە داتاکانی تا ٢٠٠٩ خەمڵێنراون و گۆڕانی پێکهاتەیی قەرەبووی کات دەکرێت پەیوەندی سپرید و پاشەکشەی ئابووری بگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی قازانجی ٢ و ١٠ ساڵە بە جیا و هەفتانە تۆمار بکە.",
+    "خانەی چوارینەی ئاست و لێژی دیاری بکە.",
+    "قازانجی ٢ ساڵە لەگەڵ ناوەڕاستی مەودای ڕێژەی سیاسەتی دراوی بەراورد بکە.",
+    "ڕێڕەوی پێشبینی ڕێژەی فیدراڵ ڕیزێڤ بخەرە تەنیشت چەماوەکە.",
+    "سپریدی ٣ مانگە و ١٠ ساڵە و ئەگەری مۆدێلی نیویۆرک بپشکنە."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی پێچەوانەبوون لەگەڵ پاشەکشەی ئابووری یەکلاکەرەوە و دەستبەجێ.",
+    "سەیرکردنی سپرید بەبێ سەرنجدان بەوەی ئاست بەرز بووەتەوە یان دابەزیوە.",
+    "پشتگوێخستنی هێزی پێشبینیکردنی ئاستی ڕێژەی کورتخایەن.",
+    "ئەنجامگیری دەربارەی قۆناغی سووڕەکە لە جووڵەی یەک هەفتە."
+   ],
+   "terms": [
+    [
+     "Bear Steepening",
+     "بەرزبوونەوەی قازانجەکان لەگەڵ بەرزبوونەوەی لێژی چەماوەکە، بەزۆری بەهۆی گەشەی زیاتری قازانجی درێژخایەن."
+    ],
+    [
+     "Bull Steepening",
+     "دابەزینی قازانجەکان لەگەڵ بەرزبوونەوەی لێژی، بەزۆری بەهۆی دابەزینی خێراتری قازانجی کورتخایەن لە سەرەتای ئاسانکاریدا."
+    ],
+    [
+     "Level Factor",
+     "هۆکاری یەکەمی جووڵەی چەماوەکە کە زۆرترین بەشی گۆڕانکاری قازانجەکان ڕوون دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1614,5 +1784,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:54+00:00"
+  }
  }
 }

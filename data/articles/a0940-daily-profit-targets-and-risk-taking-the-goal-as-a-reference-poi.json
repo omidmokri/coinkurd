@@ -397,6 +397,176 @@
      "ترکیب زیان‌گریزی با ارزیابی مکرر نتایج که ریسک‌گریزی دوره‌ای و تصمیم‌های کوتاه‌نگر می‌سازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Daily Profit Targets and Risk Appetite: The Effect of the Target Reference Point on End-of-Day Behavior",
+   "dek": "Understand how a daily profit target becomes a mental reference point, why a trader who has not reached the target by the evening takes more risk, and why a trader who has exceeded the target becomes conservative, and quantify this bias using the Prospect Theory value function and today's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: High daily volatility in a market still in fear",
+     "t": [
+      "Based on data recorded by the site, Bitcoin closed at $48033.77 on December 22; a 6.63% gain in one day, but with a one-month change of -21.6%. The Crypto Fear & Greed Index had reached 5 on December 9 and had remained in the extreme fear zone for at least 27 consecutive days.",
+      "In the stock market, the VIX, which closed at about 26 on December 10, reached 17.0 on December 21 according to the site's data, and its weekly change was -30.92%; meanwhile, the S&P 500 stood at 7349.16 points with a weekly gain of 5.22%.",
+      "Such sharp reversals are the best conditions for a classic bias to manifest: a trader who has defined a daily profit ceiling or floor for themselves shows different behavior in the final hours of the day, depending on whether they are above or below the target."
+     ]
+    },
+    {
+     "h": "Concept: The daily target as a reference point",
+     "t": [
+      "Kahneman and Tversky showed in Prospect Theory that value is assigned to gains and losses relative to a reference point, not to final wealth; the value function is typically concave for gains and convex for losses, and risk-seeking is observed in the face of certain losses.",
+      "The daily profit target shifts exactly this reference point: if the target is 1%, a day that closes with less profit is recorded in the mind as a \"loss relative to the target,\" even if the account is positive. The result is that the trader below the target is placed in the convex region of the value function, and the trader above the target in the concave region.",
+      "Thaler and Johnson demonstrated two complementary effects in experiments with real money: the House Money effect, meaning higher risk appetite after a previous gain, and the Break-even effect, meaning the special attractiveness of options that offer a chance to recover after a previous loss."
+     ]
+    },
+    {
+     "h": "Research Evidence: Afternoon risk to recover morning losses",
+     "t": [
+      "Coval and Shumway, in an examination of trader records, found that these traders are highly loss-averse and regularly take higher-than-average risks in the afternoon to recover morning losses; meaning the break-even effect is also seen on a single trading day horizon.",
+      "Tversky and Kahneman, in the cumulative version of the theory, reported the median power of the value function as 0.88 for gains and losses and the median loss-aversion coefficient λ as 2.25, confirming the fourfold pattern of risk: risk aversion in gains and risk-seeking in losses with high probability.",
+      "Benartzi and Thaler showed that the combination of loss aversion with frequent portfolio evaluation, or Myopic Loss Aversion, shapes investor behavior; and Haigh and List found that professional traders exhibit this behavior even more than students. A daily target means the shortest possible evaluation period.",
+      "Odean, in records of 10,000 brokerage accounts, showed that investors have a strong tendency to realize gains rather than losses, and this behavior is not justified by subsequent returns; the daily target repeats this Disposition Effect on an intraday scale."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three tests to identify the target effect in a trading journal",
+     "t": [
+      "Size Test: Compare the average position size in the final hour of days when you were below the target with days when you were above the target; a significant difference is a sign of the break-even effect.",
+      "Stop Test: Count the percentage of days you stopped trading exactly after reaching the target; a concentration of stops on the target number means the target has become a reference point.",
+      "Volatility Fit Test: Compare the daily target with the normal movement of the asset for one day; if a normal movement is larger than the entire target, the target is effectively tied to noise.",
+      "Structural Alternative: Instead of a profit target, define a daily risk ceiling and a fixed position size rule so that the size is not a function of the morning's result."
+     ]
+    },
+    {
+     "h": "Example on today's data: 1% target versus Bitcoin's 6.63% movement",
+     "t": [
+      "Step 1, Target: In a hypothetical $10,000 account, a 1% target means $100 daily profit.",
+      "Step 2, Volatility Fit: A hypothetical position of 0.05 Bitcoin at a price of $48033.77 has a value of $2401.69, and a one-day movement of 6.63% on it is $159.23; meaning 1.59 times the entire daily target. The target is small against one day's noise.",
+      "Step 3, Below Target: In the final hour of the day, the account has a hypothetical $60 loss, meaning $160 below the target. The stop option has a value of negative 195.8 (λ of 2.25 times 160 to the power of 0.88, which is 87.02 by calculator). The option of doubling the position with an equal chance of either reaching the target or being $320 below the target has a value of negative 180.17 (320 to the power of 0.88 is 160.15). The less negative value of the gamble means the value function prefers risk-seeking.",
+      "Step 4, Above Target: If the account is $160 above the target, the stop has a value of 87.02 and the same gamble has a value of 80.075; therefore, the same person above the target becomes conservative. End-of-day behavior is a function of the position relative to the target, not a function of market opportunity.",
+      "Step 5, The Real Cost of Doubling: By doubling the size, the standard deviation of the result becomes 2 times and the variance 4 times, while if there is no edge, the mathematical expectation remains zero; the same \"higher-than-average afternoon risk\" that Coval and Shumway reported."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Value function numbers are laboratory medians and differ for each individual; the example above shows the direction of the bias, not its exact size for you.",
+      "In a market where extreme fear has continued for several weeks, one-day jumps are large and the temptation for quick recovery is greater; doubling the size in the final hour in exactly these conditions causes the most damage.",
+      "Set the daily loss ceiling before the market opens as a fixed number and do not tie it to the morning's result. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have compared the daily target with the normal movement of the asset for one day.",
+    "I record the final-hour position size separately on days below and above the target.",
+    "I have set the daily risk ceiling before starting to trade and independent of the morning's result.",
+    "I have a fixed position size rule and have prohibited increasing size for recovery.",
+    "I have extended my performance evaluation period from one day to one week or more."
+   ],
+   "mistakes": [
+    "Doubling the size in the final hour to reach the daily target.",
+    "Closing profitable trades early just because the daily target has been met.",
+    "Assuming that professional experience immunizes humans against myopic loss aversion.",
+    "Defining a target smaller than the normal volatility of one day and recording every day below the target as a failure."
+   ],
+   "terms": [
+    [
+     "Reference Point",
+     "The point against which gains and losses are measured; here, the daily profit target."
+    ],
+    [
+     "Break-even Effect",
+     "The special attractiveness of high-risk options that, after a loss, offer a chance to return to the break-even point."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "The combination of loss aversion with frequent evaluation of results, which creates periodic risk aversion and short-sighted decisions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئامانجەکانی سوودی ڕۆانە و بەرگەگرتنی مەترسی: کاریگەریی خاڵی سەرچاوەی ئامانج لەسەر ڕفتاری کۆتایی ڕۆژ",
+   "dek": "تێبگەن کە ئامانجی سوودی ڕۆژانە چۆن دەبێتە خاڵێکی سەرچاوەی دەروونی، بۆچی ئەو مامەڵەکارەی هەتا ئێوارە نەگەیشتووەتە ئامانجەکەی مەترسیی زیاتر دەگرێتە ئەستۆ و ئەو مامەڵەکارەی لە ئامانج تێپەڕیوە پارێزکار دەبێت، و ئەم لایەنگرییە بە فانکشنی بەهای تئۆریی دیدگا و داتای ئەمڕۆی بیتکۆین بەراورد بکەن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ناسەقامگیریی بەرزی ڕۆژانە لە بازاڕێکدا کە هێشتا لە ترسدایە",
+     "t": [
+      "لەسەر بنەمای ئەو داتایەی کە ماڵپەڕەکە تۆماری کردووە، بیتکۆین لە ٢٢ی کانوونی یەکەمدا لە ٤٨٠٣٣.٧٧ دۆلاردا داخرا؛ ٦.٦٣ کۆتا لە سەد گەشە لە ڕۆژێکدا، بەڵام لەگەڵ گۆڕانکاریی مانگانەی -٢١.٦ کۆتا لە سەد. پێوەری ترس و تراوی مژاری کریپتۆکان لە ٩ی کانوونی یەکەمدا گەیشتبووە ٥ و لانیکەم ٢٧ ڕۆژی بەدوای یەک لە مەودای ترسی تونددا مابووەوە.",
+      "لە بازاڕی پشکدا، VIX کە لە ١٠ی کانوونی یەکەمدا دەوروبەری ٢٦ داخرا بوو، بەپێی داتای ماڵپەڕەکە لە ٢١ی کانوونی یەکەمدا گەیشتە ١٧.٠ و گۆڕانکاریی هەفتانەکەی -٣٠.٩٢ کۆتا لە سەد بوو؛ هاوکات S&P 500 لە ٧٣٤٩.١٦ یەکەدا بە گەشەی هەفتانەی ٥.٢٢ کۆتا لە سەد وەستا.",
+      "ئەم چەرخانە توندانە باشترین هەلومەرجن بۆ دەرکەوتنی لایەنگرییەکی کۆن: ئەو مامەڵەکارەی بۆ خۆی سەقف یان بنکەی سوودی ڕۆژانەی دیاری کردووە، لە کاتژمێرە کۆتاییەکانی ڕۆژدا ڕفتارێکی جیاواز پیشان دەدات، بەپێی ئەوەی لە سەرووی ئامانجەکە بێت یان لە ژێری."
+     ]
+    },
+    {
+     "h": "چەمک: ئامانجی ڕۆژانە وەکو خاڵی سەرچاوە",
+     "t": [
+      "کانمان و تۆڤێرسکی لە تئۆریی دیدگادا (Prospect Theory) نیشانیان دا بەها بە سوود و زیان بەراورد بە خاڵی سەرچاوەیەک دەدرێت، نەک بە سامان کۆتایی؛ فانکشنی بەها بۆ سوود بە گشتی قەوس و بۆ زیان کەوانەییە و لە بەرامبەر زیانی دڵنیادا، بەرگەگرتنی مەترسی دەبینرێت.",
+      "ئامانجی سوودی ڕۆژانە بە وردی ئەم خاڵی سەرچاوەیە دەگوازێتەوە: ئەگەر ئامانجەکە ١ کۆتا لە سەد بێت، ئەو ڕۆژەی بە سوودی کەمترەوە دادەخرێت لە مێشکدا وەک «زیان بەراورد بە ئامانج» تۆمار دەبێت، تەنانەت ئەگەر هەژمارەکەش ئەرێنی بێت. ئەنجامەکە ئەوەیە کە مامەڵەکاری ژێر ئامانج دەکەوێتە ناوچەی کەوانەیی فانکشنی بەها و مامەڵەکاری سەروو ئامانج لە ناوچەی قەوسدا.",
+      "تاڵەر و جۆنسن دوو کاریگەریی تەواوکەریان لە تاقیکردنەوەیەکدا بە پارەی ڕاستەقینە نیشان دا: کاریگەریی پارەی ماڵ (House Money)، واتە بەرگەگرتنی مەترسیی زیاتر دوای سوودی پێشوو، و کاریگەریی خاڵی سێربەسەر (Break-even)، واتە سەرنجڕاکێشیی تایبەتی ئەو هەڵبژاردنانەی کە دوای زیانی پێشوو هەلی قەرەبووکردنەوە دەدەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: مەترسیی پاشنیوەڕۆ بۆ قەرەبووکردنەوەی زیانی بەیانی",
+     "t": [
+      "کۆڤال و شامۆی لە لێکۆڵینەوەی تۆمارەکانی مامەڵەکاراندا بۆیان دەرکەوت کە ئەم مامەڵەکارانە زۆر زیانترسن و بە شێوازێکی ڕێکوپێک لە پاشنیوەڕۆدا مەترسییەکی بەرزتر لە تێکڕا دەگرنە ئەستۆ بۆ ئەوەی زیانی بەیانی قەرەبوو بکەنەوە؛ واتە کاریگەریی سێربەسەر لە ئاسۆی یەک ڕۆژی مامەڵەکردنیشدا دەبینرێت.",
+      "تۆڤێرسکی و کانمان لە وەشانی کۆکراوەی تئۆرییەکەدا، ناوەڕاستی توانی فانکشنی بەهایان بە ٠.٨٨ بۆ سوود و زیان و ناوەڕاستی ضریبی زیانترسی λ یان بە ٢.٢٥ ڕاگەیاند و شێوازی چوارقۆڵیی مەترسییان پەسەند کرد: مەترسیترسی لە سوود و بەرگەگرتنی مەترسی لە زیاندا بە ئەگەری بەرز.",
+      "بەنارتزی و تاڵەر نیشانیان دا تێکەڵکردنی زیانترسی لەگەڵ هەڵسەنگاندنەوەی دووبارەی سەبەتە، یان زیانترسیی کورت بینانە (Myopic Loss Aversion)، ڕفتاری وەبەرهێنەر شکل دەدات؛ و هیگ و لیست بۆیان دەرکەوت مامەڵەکارە پیشەگەرەکان ئەم ڕفتارە تەنانەت زیاتر لە قوتابییەکان پیشان دەدەن. ئامانجی ڕۆژانە واتە کورتترین ماوەی هەڵسەنگاندنی مومکین.",
+      "ئۆدین لە تۆمارەکانی ١٠,٠٠٠ هەژماری کارگوزاریدا نیشانی دا وەبەرهێنەران ئارەزوویەکی توندیان هەیە بۆ بەدیهێنانی سوود لە جێگەی زیان و ئەم ڕفتارە بە قازانجی دواتر پاساو ناکرێت؛ ئامانجی ڕۆژانە ئەم کاریگەریی ئارەزووە (Disposition Effect) لە پێوەری ناوڕۆژیدا دووبارە دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ تاقیکردنەوە بۆ دەستنیشانکردنی کاریگەریی ئامانج لە ژۆرناڵی مامەڵەکردندا",
+     "t": [
+      "تاقیکردنەوەی قەبارە: تێکڕای قەبارەی پۆزیشن لە کاتژمێری کۆتایی ئەو ڕۆژانەی کە لە ژێر ئامانجدا بوون لەگەڵ ئەو ڕۆژانەی کە لە سەرووی ئامانجدا بوون بەراورد بکە؛ جیاوازیی مانادار نیشانەی کاریگەریی سێربەسەرە.",
+      "تاقیکردنەوەی ڕاوەستان: سەدی ئەو ڕۆژانە بژمێرە کە بە وردی دوای گەیشتن بە ئامانج مامەڵەکردنت وەستاندووە؛ چروبڕی ڕاوەستانەکان لەسەر ژمارەی ئامانج واتە ئامانج بووەتە خاڵی سەرچاوە.",
+      "تاقیکردنەوەی گونجان لەگەڵ ناسەقامگیری: ئامانجی ڕۆژانە لەگەڵ جووڵەی ئاسایی یەک ڕۆژی دارایی بەراورد بکە؛ ئەگەر جووڵەیەکی ئاسایی گەورەتر لە کۆی ئامانج بێت، ئامانج بە کردەوە بە نۆیز گرێ دراوە.",
+      "جێگرەوەی پێکهاتەیی: لە جێگەی ئامانجی سوود، سەقفی مەترسیی ڕۆژانە و یاسای قەبارەی جێگیری پۆزیشن دیاری بکە تا قەبارە تابع نەبێت بە ئەنجامی بەیانی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئامانجی ١ کۆتا لە سەدی لە بەرامبەر جووڵەی ٦.٦٣ کۆتا لە سەدی بیتکۆیندا",
+     "t": [
+      "هەنگاوی ١، ئامانج: لە هەژماری مەفرضاتی ١٠٠٠٠ دۆلاریدا، ئامانجی ١ کۆتا لە سەد واتە ١٠٠ دۆلار سوودی ڕۆژانە.",
+      "هەنگاوی ٢، گونجان لەگەڵ ناسەقامگیری: پۆزیشنی مەفرضاتی ٠.٠٥ بیتکۆین بە نرخی 48033.77 دۆلار، بەهایەکی یەکسان بە 2401.69 دۆلاری هەیە و جووڵەی یەک ڕۆژەی ٦.٦٣ کۆتا لە سەد لەسەر ئەوە 159.23 دۆلارە؛ واتە ١.٥٩ بەرامبەری کۆی ئامانجی ڕۆژانە. ئامانج لە بەرامبەر نۆیزەی یەک ڕۆژ بچووکە.",
+      "هەنگاوی ٣، ژێر ئامانج: کاتژمێری کۆتایی ڕۆژ، هەژمارەکە ٦٠ دۆلار زیانی مەفرضاتی هەیە، واتە ١٦٠ دۆلار لە ژێر ئامانجدایە. هەڵبژاردەی ڕاوەستان بەهایەکی یەکسان بە نێگەتیڤ 195.8 هەیە (λ یەکسان بە ٢.٢٥ لێکتردراو لە ١٦٠ بە توانی ٠.٨٨ کە بە ماشین حیساب 87.02 یە). هەڵبژاردەی دوو قاتکردنی پۆزیشن بە هەلی یەکسان یان گەیشتن بە ئامانج یان ٣٢٠ دۆلار لە ژێر ئامانجدا، بەهای نێگەتیڤ 180.17 هەیە (٣٢٠ بە توانی ٠.٨٨ یەکسان بە 160.15). بەهای کەمتر نێگەتیڤی قمار، واتە فانکشنی بەها بەرگەگرتنی مەترسی هەڵدەبژێرێت.",
+      "هەنگاوی ٤، سەروو ئامانج: ئەگەر هەژمارەکە ١٦٠ دۆلار لە سەرووی ئامانجدا بێت، ڕاوەستان بەهای 87.02 هەیە و هەمان قمار بەهای 80.075؛ کەواتە هەمان کەس لە سەرووی ئامانجەوە پارێزکار دەبێت. ڕفتاری کۆتایی ڕۆژ تابعە بە پێگەی بەراورد بە ئامانج، نەک تابع بە هەلی بازاڕ.",
+      "هەنگاوی ٥، تێچووی ڕاستەقینەی دوو قاتکردن: بە دوو قاتبوونەوەی قەبارە، لادانی پێوانەیی ئەنجام ٢ قات و ڤاریانس ٤ قات دەبێت، لە کاتێکدا ئەگەر قازانجێک بوونی نەبێت هیوا ڕیازییەکە سفر دەمێنێتەوە؛ هەمان «مەترسیی بەرزتر لە تێکڕای پاشنیوەڕۆ» کە کۆڤال و شامۆی ڕایانگەیاند."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بە دوور بگیرێت",
+     "t": [
+      "ژمارەکانی فانکشنی بەها ناوەڕاستی تاقیکارین و بۆ هەر کەسێک جیاوازن؛ نموونەی سەرەوە ئاراستەی لایەنگری نیشان دەدات، نەک قەبارەی وردی ئەو بۆ تۆ.",
+      "لە بازاڕێکدا کە ترسی توند چەند هەفتەیەک بەردەوام بووە، بازدانەکانی یەک ڕۆژە گەورەن و ئارەزووی قەرەبووکردنەوەی خێرا زیاترە؛ دوو قاتکردنی قەبارە لە کاتژمێری کۆتاییدا بە وردی لەم هەلومەرجەدا زەرەری زیاتر دەگەیەنێت.",
+      "سەقفی زیانی ڕۆژانە پێش کردنەوەی بازاڕ و بە شێوازێکی ژمارەیی جێگیر دیاری بکە و ئەو بە ئەنجامی بەیانی گرێ مەدە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئامانجی ڕۆژانەم لەگەڵ جووڵەی ئاسایی یەک ڕۆژی دارایی بەراورد کردووە.",
+    "قەبارەی پۆزیشنی کاتژمێری کۆتایی لە ڕۆژانی ژێر و سەروو ئامانجدا بە جیا تۆمار دەکەم.",
+    "سەقفی مەترسیی ڕۆژانەم پێش دەستپێکردنی مامەڵە و سەربخۆ لە ئەنجامی بەیانی دیاری کردووە.",
+    "یاسای قەبارەی جێگیری پۆزیشنم هەیە و زیادکردنی قەبارە بۆ قەرەبووکردنەوەم قەدەغە کردووە.",
+    "ماوەی هەڵسەنگاندنی کارکردنم لە یەک ڕۆژەوە بۆ یەک هەفتە یان زیاتر فراوان کردووە."
+   ],
+   "mistakes": [
+    "دوو قاتکردنی قەبارە لە کاتژمێری کۆتاییدا بۆ گەیشتن بە ئامانجی ڕۆژ.",
+    "داخستنی زووەوەختی مامەڵە قازانجبەخشەکان تەنها لەبەر ئەوەی ئامانجی ڕۆژانە پڕ بووە.",
+    "خستنەڕووی ئەوەی کە ئەزموونی پیشەگەر مرۆڤ لە زیانترسیی کورت بینانە دەپارێزێت.",
+    "پێناسەکردنی ئامانجێک کە بچووکترە لە ناسەقامگیریی ئاسایی یەک ڕۆژ و تۆمارکردنی هەموو ڕۆژێک لە ژێر ئامانجدا وەکو شکست."
+   ],
+   "terms": [
+    [
+     "Reference Point",
+     "ئەو خاڵەی کە سوود و زیان بەراورد بەو دەپێورێت؛ لێرەدا ئامانجی سوودی ڕۆژانە."
+    ],
+    [
+     "Break-even Effect",
+     "سەرنجڕاکێشیی تایبەتی ئەو هەڵبژاردنە مەترسیدارانەی کە دوای زیان، هەلی گەڕانەوە بۆ خاڵی سێربەسەر دەدەن."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵکردنی زیانترسی لەگەڵ هەڵسەنگاندنەوەی دووبارەی ئەنجامەکان کە مەترسیترسیی خولیی و بڕیارە کورت مەوداکان دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2123,5 +2293,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:39+00:00"
+  }
  }
 }

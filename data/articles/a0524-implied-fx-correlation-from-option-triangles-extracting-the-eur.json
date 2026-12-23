@@ -391,6 +391,168 @@
      "نوسان اختیار خرید 25 دلتا منهای نوسان اختیار فروش 25 دلتا؛ مقدار مثبت یعنی نوسان اختیار خرید بیشتر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Implied correlation of currencies from the triple options: Extracting EUR/USD and USD/JPY correlation from EUR/JPY",
+   "dek": "A theoretical and practical guide to extracting implied correlation from the three implied volatilities of a currency triangle: Learn how to calculate step-by-step the correlation that the options market has priced for two major pairs using EUR/USD, USD/JPY, and EUR/JPY volatilities, and use it in assessing currency portfolio risk.",
+   "sections": [
+    {
+     "h": "Context: ECB and BoJ rate hikes and the Yen in the intervention zone",
+     "t": [
+      "The European Central Bank raised its three key rates by 25 basis points on December 17, with the deposit rate rising from 2.50 to 2.75 percent; EUR/USD climbed to around 1.0723 in the hours following the decision, fell to around 1.0684, and returned near 1.0706. A day later, the Bank of Japan raised the policy rate by 25 basis points to 1.5 percent, but USD/JPY remained near 161.30.",
+      "Japanese officials have intensified their warnings with USD/JPY near 161; a level that led to intervention in 2024 after crossing 160. According to ECB reference data, EUR/USD closed at 1.069 and USD/JPY at 161.684 on December 22, and the dollar index at 106.16 units is 7.85 percent stronger than a year ago. Previously, on December 10, the euro futures contract fell to 1.0750, the lowest level since March 2025, and its implied volatility rose simultaneously.",
+      "When two central banks raise rates simultaneously and the dollar is the common factor for all pairs, the key risk management question is: What number has the options market priced for the correlation of EUR/USD and USD/JPY in the coming weeks and months?"
+     ]
+    },
+    {
+     "h": "Concept: The currency triangle and the law of cosines for volatility",
+     "t": [
+      "The cross rate EUR/JPY is the product of EUR/USD and USD/JPY; therefore, the log return of EUR/JPY is equal to the sum of the returns of the other two pairs. Consequently, its variance is: σ²(EURJPY) = σ²(EURUSD) + σ²(USDJPY) + 2ρ σ(EURUSD) σ(USDJPY). By substituting the three implied volatilities of the same maturity, the implied correlation is obtained: ρ = [σ²(EURJPY) − σ²(EURUSD) − σ²(USDJPY)] ÷ [2 σ(EURUSD) σ(USDJPY)]. Numerical example based on Saxo prices: 1.0679 multiplied by 161.58 equals 172.55, which is consistent with the 172.56 EUR/JPY rate in the same table.",
+      "The interpretation of the sign is important: a negative ρ between EUR/USD and USD/JPY means that when the dollar weakens against the euro (EUR/USD rises), it usually also weakens against the yen (USD/JPY falls). In other words, the correlation of the euro and yen against the dollar is positive and indicates the common \"dollar\" factor. The smaller the EUR/JPY volatility relative to the other two pairs, the more strongly this common factor is priced."
+     ]
+    },
+    {
+     "h": "Research evidence: The predictive power of implied correlation",
+     "t": [
+      "Campa and Chang (1998) in the Journal of International Money and Finance tested the correlation extracted from the implied volatility of dollar–mark, dollar–yen, and mark–yen options from January 1989 to May 1995 and compared it with historical correlation, the RiskMetrics exponential moving average, and the bivariate GARCH (1,1) model. At one-month and three-month horizons, implied correlation was often significantly better and always provided additional information in combined forecasts, but the reverse was not true.",
+      "Lopez and Walter (2000) in a Federal Reserve Bank of San Francisco research paper examined two currency triangles with different characteristics: in the dollar–mark–yen triangle, implied correlation was useful for predicting realized correlation, but it was much less useful in the dollar–mark–Swiss franc triangle; their conclusion is that implied correlation may not be worth calculating in all cases.",
+      "Summary of evidence: The EUR–USD–JPY triangle is close in structure to the dollar–mark–yen triangle, which had more positive results in both studies; however, the quality of the estimate depends on the liquidity of the options for all three pairs."
+     ]
+    },
+    {
+     "h": "Analytical framework: From three volatilities to one usable correlation",
+     "t": [
+      "Same maturity: All three implied volatilities must be from the same source, the same time, and the same maturity; combining one-month volatility with three-month volatility yields a meaningless correlation.",
+      "Term structure: Calculate the correlation for several maturities; the difference in maturities shows how the market views the change in the relationship between two currencies across different horizons.",
+      "Comparison with historical: Place the implied correlation alongside the realized correlation; a large gap between the two is either a sign of an expected regime change or a correlation risk premium.",
+      "Application in a portfolio: The variance of a portfolio of several currencies depends on the correlation; using implied correlation instead of an assumption of zero or one makes the dollar risk estimate of the portfolio more realistic."
+     ]
+    },
+    {
+     "h": "Example using today's data: One-month, three-month, and one-year implied correlation",
+     "t": [
+      "Step 1, one-month maturity: Implied volatilities are 6.05 for EUR/USD, 5.89 for USD/JPY, and 6.38 for EUR/JPY. The squares are 36.6025, 34.6921, and 40.7044; the numerator is -30.5902 and the denominator is 71.269, and an implied correlation of -0.4292 is obtained.",
+      "Step 2, three-month maturity: With 6.35, 7.06, and 7.31, the implied correlation is -0.4096. Step 3, one-year maturity: With 6.58, 7.93, and 7.95, the implied correlation is -0.4118. The term structure is almost flat, and the market has priced the dollar-centric relationship similarly across all horizons.",
+      "Step 4, risk significance: A long EUR/JPY position is equivalent to simultaneously buying EUR/USD and USD/JPY. If correlation is assumed to be zero, the annualized variance of the one-month maturity (in squared percentage terms) becomes 71.2946, while the market has priced it at 40.7044; this means the priced variance is 0.571 times the independence assumption, and the simple sum of volatilities, 11.94, magnifies the risk approximately 1.87 times the 6.38 volatility.",
+      "Step 5, anti-dollar portfolio: Buying the euro and yen against the dollar with equal nominals means buying EUR/USD and selling USD/JPY. Its variance is equal to 36.6025 + 34.6921 + 30.5902, which is 101.8848, 2.5 times the variance of EUR/JPY; the same correlation that calms EUR/JPY makes the anti-dollar portfolio more volatile."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Implied correlation is derived from \"at-the-money\" volatilities and does not see skew. The 25-delta risk reversal is the difference between the 25-delta call and put volatility, and for one-month it is -0.87 in EUR/USD, -1.59 in USD/JPY, and -1.62 in EUR/JPY; this means the correlation in the tail of the distribution can differ from the mean number, especially if Japanese currency intervention occurs.",
+      "Implied volatilities from different sources and times or with low liquidity distort the correlation and may even yield a number outside the -1 to 1 range. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Take the three implied volatilities from one source, one time, and one maturity.",
+    "Check the consistency of the triangle by multiplying two rates and comparing it with the cross rate.",
+    "Calculate the correlation for several maturities and record its term structure.",
+    "Compare the implied correlation with the recent realized correlation.",
+    "Look at risk reversals alongside the correlation number to assess tail behavior."
+   ],
+   "mistakes": [
+    "Combining volatilities of different maturities in one formula.",
+    "Confusing the sign: A negative correlation of EUR/USD and USD/JPY means a positive co-movement of the euro and yen against the dollar.",
+    "Assuming correlation remains constant during a crisis or currency intervention.",
+    "Generalizing the result of one currency triangle to all triangles."
+   ],
+   "terms": [
+    [
+     "Implied Correlation",
+     "The correlation between the returns of two currency pairs extracted from the implied volatilities of the three pairs of a currency triangle."
+    ],
+    [
+     "Currency Triangle",
+     "Three currency pairs where the rate of one is the product of the other two rates, such as EUR/USD, USD/JPY, and EUR/JPY."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "25-delta call volatility minus 25-delta put volatility; a positive value means call volatility is higher."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەیوەندیی ناڕاستەوخۆی دراوەکان لە بژاردە سێقۆڵییەکانەوە: دەرهێنانی پەیوەندیی EUR/USD و USD/JPY لە EUR/JPY",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ دەرهێنانی پەیوەندیی ناڕاستەوخۆ لە سێ گۆڕانی ناڕاستەوخۆی سێگۆشەیەکی دراویی: فێربە چۆن بە بەکارهێنانی گۆڕانی EUR/USD، USD/JPY و EUR/JPY، ئەو پەیوەندییەی بازاڕی بژاردەی مامەڵە بۆ دوو جووتە دراوی سەرەکی دیاری کردووە، هەنگاو بە هەنگاو هەژمار بکەیت و لە پێوانەکردنی مەترسیی سەبەتەی دراویدا بەکاری بهێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سووی ECB و BoJ و یەن لە سنووری دەستێوەرداندا",
+     "t": [
+      "بانکی ناوەندیی ئەوروپا لە ١٧ی کانوونی یەکەمدا سێ ڕێژەی سەرەکیی خۆی بە ٢٥ خاڵی بنەڕەتی بەرز کردەوە و ڕێژەی سووی سپاردە لە ٢.٥٠ بۆ ٢.٧٥٪ بەرز بووەوە؛ EUR/USD لە کاتژمێرەکانی دوای بڕیارەکە بۆ نزیکەی ١.٠٧٢٣ بەرز بووەوە، بۆ نزیکەی ١.٠٦٨٤ دابەزی و دووبارە نزیکەی ١.٠٧٠٦ جێگیر بووەوە. ڕۆژێک دواتر، بانکی ژاپۆن ڕێژەی سیاسەتی دراویی بە ٢٥ خاڵی بنەڕەتی بۆ ١.٥٪ بەرز کردەوە، بەڵام USD/JPY لە نزیک ١٦١.٣٠ مایەوە.",
+      "بەرپرسانی ژاپۆنی لەگەڵ USD/JPY لە نزیک ١٦١ هۆشدارییەکانیان توندتر کردووە؛ ئاستێک کە لە ٢٠٢٤ بە تێپەڕبوون لە ١٦٠ بووە هۆی دەستێوەردان. بەپێی داتای فەرمیی بانکی ناوەندیی ئەوروپا، EUR/USD لە ٢٢ی کانوونی یەکەم لە ١.٠٦٩ و USD/JPY لە ١٦١.٦٨٤ داخرا و پێنوێنی دۆلار بە ١٠٦.١٦ خاڵ بەراورد بە ساڵێک پێشتر ٧.٨٥٪ بەهێزترە. پێشتر، لە ١٠ی کانوونی یەکەم، گرێبەستی داهاتووی یۆرۆ بۆ ١.٠٧٥٠ دابەزی کە نزمترین ئاست بوو لە ئازاری ٢٠٢٥، و گۆڕانی ناڕاستەوخۆشی لە هەمان کاتدا بەرز بووەوە.",
+      "کاتێک دوو بانکی ناوەندی بە یەکەوە ڕێژەی سوو بەرز دەکەنەوە و دۆلار فاکتەری هاوبەشی هەموو جووتە دراوەکانە، پرسیاری سەرەکیی بەڕێوەبردنی مەترسی ئەوەیە: بازاڕی بژاردەی مامەڵە بۆ پەیوەندیی EUR/USD و USD/JPY لە هەفتە و مانگەکانی داهاتوودا چ ژمارەیەکی دیاری کردووە؟"
+     ]
+    },
+    {
+     "h": "چەمک: سێگۆشەی دراوی و یاسای کۆسینیوسی گۆڕان",
+     "t": [
+      "ڕێژەی تێپەڕی EUR/JPY ئەنجامی لێکدانی EUR/USD لە USD/JPY-یە؛ کەواتە قازانجی لۆگاریتمیی EUR/JPY یەکسانە بە کۆی قازانجی دوو جووتە دراوەکەی تر. لە ئەنجامدا، گۆڕانکارییەکەی بەم شێوەیەیە: σ²(EURJPY) = σ²(EURUSD) + σ²(USDJPY) + 2ρ σ(EURUSD) σ(USDJPY). بە دانانی سێ گۆڕانی ناڕاستەوخۆی هەمان وادە، پەیوەندیی ناڕاستەوخۆ بەدەست دێت: ρ = [σ²(EURJPY) − σ²(EURUSD) − σ²(USDJPY)] ÷ [2 σ(EURUSD) σ(USDJPY)]. نموونەی ژمارەیی لەسەر بنەمای نرخەکانی Saxo: ١.٠٦٧٩ لێکدانی ١٦١.٥٨ یەکسانە بە ١٧٢.٥٥ کە لەگەڵ ڕێژەی ١٧٢.٥٦ی EUR/JPY لە هەمان خشتەدا گونجاوە.",
+      "لێکدانەوەی نیشانەکە گرنگە: ρ-ی نەرێنی لەنێوان EUR/USD و USD/JPY واتە کاتێک دۆلار بەرامبەر یۆرۆ لاواز دەبێت (EUR/USD بەرز دەبێتەوە)، بەزۆری بەرامبەر یەنیش لاواز دەبێت (USD/JPY دادەبەزێت). بە دەربڕینێکی تر، پەیوەندیی یۆرۆ و یەن بەرامبەر دۆلار ئەرێنییە و فاکتەری هاوبەشی «دۆلار» نیشان دەدات. هەرچەند گۆڕانی EUR/JPY بەراورد بە دوو جووتە دراوەکەی تر بچووکتر بێت، ئەم فاکتەرە هاوبەشە بەهێزتر دیاری کراوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: توانای پێشبینیکردنی پەیوەندیی ناڕاستەوخۆ",
+     "t": [
+      "Campa و Chang (١٩٩٨) لە Journal of International Money and Finance پەیوەندیی دەرهێنراو لە گۆڕانی ناڕاستەوخۆی بژاردەکانی دۆلار–مارک، دۆلار–یەن و مارک–یەن-یان لە کانوونی دووەمی ١٩٨٩ تا ئایاری ١٩٩٥ تاقیکردەوە و بەراوردیان کرد لەگەڵ پەیوەندیی مێژوویی، تێکڕای جووڵاوی ئەکسپۆنێنشیالی RiskMetrics و مۆدێلی GARCH (١,١)ی دوو گۆڕەکی. لە ئاسۆکانی یەک مانگە و سێ مانگەدا، پەیوەندیی ناڕاستەوخۆ زۆرجار بە شێوەیەکی بەرچاو باشتر بوو و لە تێکەڵکردنی پێشبینییەکاندا هەمیشە زانیاریی زیادەی هەبوو، بەڵام پێچەوانەکەی ڕاست نەبوو.",
+      "Lopez و Walter (٢٠٠٠) لە کارنامەی توێژینەوەیی فیدراڵ ڕیزەرڤی سانفرانسیسکۆ دوو سێگۆشەی دراوییان بە تایبەتمەندیی جیاوازەوە لێکۆڵینەوە لێ کرد: لە سێگۆشەی دۆلار–مارک–یەن پەیوەندیی ناڕاستەوخۆ بۆ پێشبینیکردنی پەیوەندیی بەدیهاتوو بەسوود بوو، بەڵام لە سێگۆشەی دۆلار–مارک–فرەنکی سویسری زۆر کەمبەسوودتر بوو؛ ئەنجامەکەیان ئەوەیە کە پەیوەندیی ناڕاستەوخۆ ڕەنگە لە هەموو حاڵەتەکاندا بەهای هەژمارکردنی نەبێت.",
+      "کۆتاییهێنان بە بەڵگەکان: سێگۆشەی EUR–USD–JPY لە ڕووی پێکهاتەوە نزیکە لە سێگۆشەی دۆلار–مارک–یەن کە لە هەردوو توێژینەوەکەدا ئەنجامی ئەرێنی تری هەبوو؛ لەگەڵ ئەوەشدا، کوالێتیی خەمڵاندنەکە بە شلێتیی (نەقدینەیی) بژاردەکانی هەر سێ جووتە دراوەکە دەبەسترێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە سێ گۆڕانەوە بۆ پەیوەندییەکی بەکارهێنراو",
+     "t": [
+      "وادەی یەکسان: پێویستە هەر سێ گۆڕانی ناڕاستەوخۆ لە یەک سەرچاوە، یەک کات و یەک وادە بن؛ تێکەڵکردنی گۆڕانی یەک مانگە لەگەڵ سێ مانگە، پەیوەندییەکی بێمانا دەدات.",
+      "پێکهاتەی کاتی: پەیوەندییەکە بۆ چەند وادەیەک هەژمار بکە؛ جیاوازیی وادەکان نیشان دەدات بازاڕ چۆن گۆڕانی پەیوەندیی دوو دراو لە ئاسۆ جیاوازەکاندا دەبینێت.",
+      "بەراورد لەگەڵ مێژوویی: پەیوەندیی ناڕاستەوخۆ لە تەنیشت پەیوەندیی بەدیهاتوو دابنێ؛ کەلێنی گەورەی نێوانیان یان نیشانەی چاوەڕوانیی گۆڕانی ڕژێمە یان قازانجی مەترسیی پەیوەندییە.",
+      "بەکارهێنان لە سەبەتەدا: گۆڕانکاریی سەبەتەیەک لە چەند دراوێک بە پەیوەندییەوە بەستراوەتەوە؛ بەکارهێنانی پەیوەندیی ناڕاستەوخۆ لە جیاتی گریمانەی سفر یان یەک، خەمڵاندنی مەترسیی دۆلاریی سەبەتەکە واقیعیتر دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پەیوەندیی ناڕاستەوخۆی یەک مانگە، سێ مانگە و یەک ساڵە",
+     "t": [
+      "هەنگاوی ١، وادەی یەک مانگە: گۆڕانی ناڕاستەوخۆی ٦.٠٥ بۆ EUR/USD، ٥.٨٩ بۆ USD/JPY و ٦.٣٨ بۆ EUR/JPY-یە. دووجاکانیان ٣٦.٦٠٢٥، ٣٤.٦٩٢١ و ٤٠.٧٠٤٤-ن؛ ڕووی کەرتەکە -٣٠.٥٩٠٢ و ژێرەکەی ٧١.٢٦٩-یە و پەیوەندیی ناڕاستەوخۆی -٠.٤٢٩٢ بەدەست دێت.",
+      "هەنگاوی ٢، وادەی سێ مانگە: بە ٦.٣٥، ٧.٠٦ و ٧.٣١، پەیوەندیی ناڕاستەوخۆ -٠.٤٠٩٦-یە. هەنگاوی ٣، وادەی یەک ساڵە: بە ٦.٥٨، ٧.٩٣ و ٧.٩٥، پەیوەندیی ناڕاستەوخۆ -٠.٤١١٨-یە. پێکهاتەی کاتی نزیکەی تەختە و بازاڕ پەیوەندیی دۆلار-تەوەرەیی لە هەموو ئاسۆکاندا بە شێوەیەکی هاوشێوە دیاری کردووە.",
+      "هەنگاوی ٤، واتای مەترسی: پۆزیسیۆنی کڕینی EUR/JPY هاوتایە لەگەڵ کڕینی هاوکاتی EUR/USD و USD/JPY. ئەگەر پەیوەندییەکە سفر گریمانە بکرێت، گۆڕانکاریی ساڵانەکراوی وادەی یەک مانگە (بەپێی دووجای سەدی) ٧١.٢٩٤٦ دەبێت، لە کاتێکدا بازاڕ ٤٠.٧٠٤٤-ی دیاری کردووە؛ واتە گۆڕانکاریی دیاریکراو ٠.٥٧١ هێندەی گریمانەی سەربەخۆییە و کۆی سادەی گۆڕانەکان، ١١.٩٤، مەترسییەکە نزیکەی ١.٨٧ هێندەی گۆڕانی ٦.٣٨ گەورە دەکات.",
+      "هەنگاوی ٥، سەبەتەی دژە دۆلار: کڕینی یۆرۆ و یەن بەرامبەر دۆلار بە ناوێکی یەکسان واتە کڕینی EUR/USD و فرۆشتنی USD/JPY. گۆڕانکارییەکەی یەکسانە بە ٣٦.٦٠٢٥ + ٣٤.٦٩٢١ + ٣٠.٥٩٠٢ واتە ١٠١.٨٨٤٨، ٢.٥ هێندەی گۆڕانکاریی EUR/JPY؛ هەمان پەیوەندی کە EUR/JPY هێمن دەکاتەوە، سەبەتەی دژە دۆلاری پرگۆڕانتر دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەیوەندیی ناڕاستەوخۆ لە گۆڕانی «لە پارەدا» (in-the-money) بەدەست دێت و چەمانەوە (skew) نابینێت. مەترسیی ڕیڤێرسالی ٢٥ دێڵتا جیاوازیی گۆڕانی بژاردەی کڕین و فرۆشتنی ٢٥ دێڵتایە و بۆ یەک مانگە لە EUR/USD یەکسانە بە -٠.٨٧، لە USD/JPY یەکسانە بە -١.٥٩ و لە EUR/JPY یەکسانە بە -١.٦٢؛ واتە پەیوەندییەکە لە کۆتایی دابەشبوونەکەدا دەکرێت لەگەڵ ژمارەی تێکڕادا جیاواز بێت، بەتایبەت ئەگەر دەستێوەردانی دراویی ژاپۆن ڕوو بدات.",
+      "گۆڕانی ناڕاستەوخۆ لە سەرچاوە و کاتژمێری جیاواز یان بە شلێتیی کەم، پەیوەندییەکە تێک دەدەن و ڕەنگە تەنانەت ژمارەیەک لە دەرەوەی بازنەی -١ تا ١ بدەن. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سێ گۆڕانی ناڕاستەوخۆ لە یەک سەرچاوە، یەک کات و یەک وادە وەربگرە.",
+    "گونجاویی سێگۆشەکە بە لێکدانی دوو ڕێژە و بەراوردکردن لەگەڵ ڕێژەی تێپەڕدا بپشکنە.",
+    "پەیوەندییەکە بۆ چەند وادەیەک هەژمار بکە و پێکهاتەی کاتییەکەی تۆمار بکە.",
+    "پەیوەندیی ناڕاستەوخۆ لەگەڵ پەیوەندیی بەدیهاتووی ئەم دواییەدا بەراورد بکە.",
+    "مەترسیی ڕیڤێرسالەکان بۆ پێوانەکردنی ڕەفتاری کۆتایی (tail) لە تەنیشت ژمارەی پەیوەندییەکەدا ببینە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی گۆڕانەکانی وادە جیاوازەکان لە یەک هاوکێشەدا.",
+    "تێکەڵکردنی نیشانە: پەیوەندیی نەرێنیی EUR/USD و USD/JPY واتە جووڵەی ئەرێنیی هاوکاتی یۆرۆ و یەن بەرامبەر دۆلار.",
+    "گریمانەی جێگیرمانیی پەیوەندییەکە لە قەیران یان دەستێوەردانی دراویدا.",
+    "گشتاندنی ئەنجامی سێگۆشەیەکی دراوی بۆ هەموو سێگۆشەکان."
+   ],
+   "terms": [
+    [
+     "Implied Correlation",
+     "پەیوەندیی نێوان قازانجی دوو جووتە دراو کە لە گۆڕانی ناڕاستەوخۆی سێ جووتە دراوی سێگۆشەیەکی دراوی دەرهێنراوە."
+    ],
+    [
+     "Currency Triangle",
+     "سێ جووتە دراو کە ڕێژەی یەکێکیان ئەنجامی لێکدانی دوو ڕێژەکەی ترە، وەک EUR/USD، USD/JPY و EUR/JPY."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "گۆڕانی بژاردەی کڕینی ٢٥ دێڵتا کەمکردنی گۆڕانی بژاردەی فرۆشتنی ٢٥ دێڵتا؛ بڕی ئەرێنی واتە گۆڕانی بژاردەی کڕین زیاترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2105,5 +2267,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:34+00:00"
+  }
  }
 }

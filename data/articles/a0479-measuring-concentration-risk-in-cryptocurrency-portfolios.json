@@ -477,6 +477,92 @@
      "سهم ارزش بازار بیت‌کوین از ارزش کل بازار رمزارز؛ سنجهٔ تمرکز خود بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Concentration Risk in Cryptocurrency Portfolios",
+   "dek": "Educational Guide on Quantifying Concentration Risk: Learn why a multi-crypto basket, despite a diversified appearance, in practice depends on a single risk factor; measure weight concentration with the Herfindahl Index and the effective number of assets, and risk concentration step by step using each asset's share of portfolio variance.",
+   "sections": [
+    {
+     "h": "Context: Coordinated Drawdown and Bitcoin's 59% Dominance",
+     "t": [
+      "According to site data, on Dec 22 Bitcoin closed at 48033.77, Ethereum at 1546.79, and Solana at 60.41 USD. The one-year changes for these three were -45.8%, -48.6%, and -52.03% respectively, and their weekly returns were 8.41%, 11.99%, and 10.06%; both in annual drawdowns and weekly rebounds, the direction of movement is the same.",
+      "Bitcoin's share of total cryptocurrency market capitalization on Nov 24 was about 59%, following a peak of around 60.61% on Nov 12, and throughout 2026 it has fluctuated between 57.3% and 60.6%. Over the past year, non-stablecoin altcoins have dropped by about 40% and Bitcoin by about 30%.",
+      "Concentration is not just about price: in the week ending Dec 4, about 85% of the 1.799 billion USD outflow from Bitcoin ETFs came from a single fund; on Dec 12, an attacker drained about 5.19 million USD from the Hylo protocol on Solana in 12 seconds; and in the liquidations on Dec 4 and 5, 91% of Aave V3 liquidation volume occurred on a single market."
+     ]
+    },
+    {
+     "h": "Concept: Three Layers of Concentration in a Crypto Portfolio",
+     "t": [
+      "The first layer is weight concentration: the Herfindahl-Hirschman Index (HHI) is the sum of squared weights, and its inverse yields the \"effective number of assets\". A portfolio with three assets and unequal weights may in practice behave like two assets.",
+      "The second layer is risk concentration: each asset's share of the portfolio variance equals its weight multiplied by its covariance with the total portfolio (Euler decomposition). When correlations are high, a volatile asset with a low weight can have a larger share of risk than its weight, and a large portion of the variance traces back to a common factor.",
+      "The third layer is non-price concentration: dependence on a single exchange, fund, chain, or protocol. These risks do not appear in the covariance matrix, but as the Hylo attack demonstrated, they can occur in a matter of seconds."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Crypto Common Factor and Fat-Tailed Size",
+     "t": [
+      "Liu and Tsyvinski (2021) in the Review of Financial Studies showed that the risk-return profile of Bitcoin, Ripple, and Ethereum is distinct from stocks, currencies, and precious metals and is insensitive to common stock market and macroeconomic factors, but predictable using crypto-specific market factors, especially strong time-series momentum and investor attention metrics. This means that diversification within cryptocurrencies is largely executed on a single common factor.",
+      "Research by Corbet et al. (2018) in Economics Letters found that cryptocurrencies are relatively isolated from other financial and economic assets and offer diversification benefits for short horizons; complementary to this finding is that true crypto portfolio diversification comes from outside this asset class, not from adding more cryptocurrencies.",
+      "Gabaix (2011) showed that if the size distribution is fat-tailed, idiosyncratic shocks of the largest units do not cancel out in aggregate; idiosyncratic movements of the top 100 US firms explain about one-third of output growth volatility. The crypto market, with the dominance of a single asset at around 59%, is a clear example of such a structure.",
+      "DeMiguel, Garlappi, and Uppal (2009), evaluating 14 models across seven datasets, found that none consistently outperformed the naive 1/N (equal-weight) rule out-of-sample, because estimation error destroys optimization gains. Therefore, equal weighting is an appropriate benchmark for measuring concentration."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Concentration in Four Steps",
+     "t": [
+      "Calculate the HHI of weights and the effective number of assets, and compare them with an equal-weight portfolio.",
+      "Using estimated volatility and correlation, derive each asset's share of portfolio variance via Euler decomposition and place it alongside the nominal weight.",
+      "Assess the ratio of portfolio variance to the variance under perfect correlation; the closer it is to 1, the more the portfolio is effectively single-factor.",
+      "List the non-price concentrations: the share of total assets held in each exchange, wallet, chain, and protocol, and set caps for each.",
+      "When an asset's market share is around 59%, the market HHI is at least 0.3481; the market-cap-weighted index itself is a concentrated portfolio."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Hypothetical Three-Asset Portfolio",
+     "t": [
+      "Step 1 (Weight Concentration): A hypothetical portfolio with 50% Bitcoin, 30% Ethereum, and 20% Solana weights. The HHI is 0.38 and the effective number of assets is 2.63; the three assets in practice behave like 2.63 equally-weighted assets. For the overall market, with a dominance of about 59%, the maximum effective number is 2.87.",
+      "Step 2 (Weighted Volatility): Assuming hypothetical daily volatilities of 3% for Bitcoin, 4% for Ethereum, and 5% for Solana, the products of weight and volatility are 1.5, 1.2, and 1.0. A hypothetical correlation of 0.8 is assumed for all pairs; the coordinated one-year drawdowns of -45.8%, -48.6%, and -52.03% make this assumption plausible.",
+      "Step 3 (Portfolio Variance): The diagonal portion is 4.69 and the correlation portion is 7.2, yielding a daily portfolio variance of 11.89. Had the correlation been perfect, the variance would be 13.69; a ratio of 0.8685 means diversification has reduced variance by only 13.15%.",
+      "Step 4 (Euler Risk Share): Bitcoin's share is 4.89, Ethereum's is 3.84, and Solana's is 3.16, summing to 11.89. In percentage terms, Bitcoin accounts for 41.13%, Ethereum for 32.30%, and Solana for 26.58% of the risk; Solana, with a 20% weight, carries over a quarter of the risk, while Bitcoin, with a 50% weight, carries less than half."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Volatilities and correlations are hypothetical examples; during crises, crypto correlations typically rise and the diversification benefit shrinks even below this meager amount. Repeat the calculation separately for calm and turbulent windows.",
+      "A low HHI does not imply low risk; a portfolio with ten equally-weighted yet highly correlated cryptocurrencies is still concentrated on a single common factor.",
+      "Operational risks, ranging from protocol exploits to concentration in a single exchange or fund, do not appear in any covariance matrix and must be managed with separate caps.",
+      "This article expresses no opinion on the appropriate weight of any cryptocurrency and solely teaches the measurement methodology. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the HHI and the effective number of assets for the portfolio.",
+    "I have compared each asset's share of portfolio variance with its nominal weight.",
+    "I have assessed the ratio of portfolio variance to the perfect correlation state.",
+    "I have recorded the share of total assets held in each exchange, chain, and protocol.",
+    "I have repeated the calculation during a turbulent window as well."
+   ],
+   "mistakes": [
+    "Confusing the number of cryptocurrencies in a portfolio with its degree of diversification.",
+    "Looking only at weights while ignoring the risk share of volatile assets.",
+    "Assuming that calm-period correlations remain constant during a crisis.",
+    "Holding a large portion of the portfolio in a single exchange or a single protocol."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index (HHI)",
+     "The sum of squared portfolio weights; its inverse indicates the effective number of equally-weighted assets."
+    ],
+    [
+     "Euler Risk Contribution",
+     "Each asset's share of portfolio variance, equal to its weight multiplied by its covariance with the total portfolio; the sum of the shares equals the portfolio variance."
+    ],
+    [
+     "Bitcoin Dominance",
+     "Bitcoin's market capitalization share of the total cryptocurrency market cap; a measure of market-wide concentration."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2195,5 +2281,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:49+00:00"
+  }
  }
 }

@@ -422,6 +422,176 @@
      "احتمال بودن در هر رژیم با توجه به داده‌های تا امروز، بدون استفاده از اطلاعات آینده."
     ]
    ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانکاری لە ڕژێمەکانی هەڵبەز و دابەزی کریپتۆ",
+   "dek": "فێرکاریی پێوانەکردنی ڕژێمەکانی هەڵبەز و دابەزی کریپتۆ بە مۆدێلی مارکۆڤ-سویچینگ: فێربن چۆن ماتریسی گواستنەوە، تەمەنی چاوەڕوانکراوی ڕژێم و ئەگەری پاڵێوراو لە داتاکانی بیتکۆین و ئیثریۆم لە کانوونی یەکەمی 2026 دەبنە پێوەر بۆ قەبارەی پۆزیسیۆن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی 22.8 لەسەدی لە ماوەی دوو ڕۆژدا و بەرزبوونەوەی 6.63 لەسەدی لە ماوەی یەک ڕۆژدا بۆ بیتکۆین",
+     "t": [
+      "بیتکۆین لە سەرەتای کانوونی یەکەمی 2026 لە گرێبەستی بەردەوامی BTC/USDT لە بایننس لە ماوەی دوو ڕۆژدا لە 58,900 دۆلار (2ی کانوونی یەکەم) گەیشتە 45,474 دۆلار (4ی کانوونی یەکەم)؛ واتە دابەزینێکی 22.8 لەسەدی کە لە 5ی کانوونی یەکەم بە گەیشتن بە 40,797 دۆلار تەواو بوو. ئەم جوڵەیە لە دوو دانیشتندا، زیاتر لەوەی «ڕۆژێکی خراپ» بێت، نیشانەی گۆڕانی تەواوی میکانیزمی هەڵبەز و دابەزە.",
+      "داتای ئەمڕۆ هەمان وێنەی دوولایەنە نیشان دەدات: بیتکۆین لە 22ی کانوونی یەکەم بە نرخی 48033.77 دۆلار داخرا؛ قازانجی یەک ڕۆژە 6.63 لەسەد، قازانجی هەفتانە 8.41 لەسەد و قازانجی مانگانە -21.6 لەسەد بوو. ئیثریۆمیش بە 1546.79 دۆلار، قازانجی یەک ڕۆژەی 3.99 لەسەد و هەفتانەی 11.99 لەسەدی تۆمار کرد. هەڵبەز و دابەز لە هەردوو بازاڕەکەدا نە جێگیرە و نە بە هێمنی دەگۆڕێت؛ بەڵکو لە نێوان دوو دۆخدا باز دەدات.",
+      "بازاڕی مشتەقەکان (Derivatives) ئەم گۆڕانکارییەی بە نرخ کرد: هەڵبەز و دابەزی چاوەڕوانکراوی سێ ڕۆژەی بیتکۆین بەپێی ڕاپۆرتی Coinbase Markets لە یەک هەفتەدا 11.7 یەکە دابەزی، کە توندترین بەنرخکردنەوە بوو لە تەواوی پێکهاتەی کاتیی هەڵبەز و دابەزدا. هاوکات پێوەرەکانی ترس و تەمەع 14 ڕۆژ بە بەردەوامی لە خوار 10 مانەوە، لە کاتێکدا نرخ لە یەک ڕۆژدا نزیکەی 8 لەسەد بەرز بووەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی شاراوە، ماتریسی گواستنەوە و ئەگەری پاڵێوراو",
+     "t": [
+      "مۆدێلی گۆڕینی ڕژێمی مارکۆڤ (Markov-Switching) وادادەنێت کە قازانج لە هەر ڕۆژێکدا لە یەکێک لە چەند «ڕژێمێکی» شاراوە بەرهەم دێت؛ بۆ نموونە ڕژێمی ئارام بە لادانی پێوانەیی کەم و ڕژێمی پڕتەلاطم بە لادانی پێوانەیی زۆر. ڕژێمەکە بە ڕاستەوخۆیی نابینرێت و تەنها لەسەر بنەمای قازانجەکان لێکدەدرێتەوە. لە وەشانی MSGARCH دا، هەر ڕژێمێک هاوکێشەی GARCH-ی تایبەت بە خۆی هەیە؛ واتە هەم ئاستی هەڵبەز و دابەز و هەم خێرایی کەمبوونەوەی شۆکەکان لە نێوان ڕژێمەکاندا جیاوازە.",
+      "دڵی مۆدێلەکە ماتریسی گواستنەوەیە: ئەگەری مانەوە لە ڕژێمی ئارام (p11) و ئەگەری مانەوە لە ڕژێمی پڕتەلاطم (p22). لەم دووانە، «تەمەنی چاوەڕوانکراوی» هەر ڕژێمێک یەکسانە بە 1 دابەش بەسەر (1 کەمکردنەوەی ئەگەری مانەوە) و «پشکی درێژخایەنی» هەر ڕژێمێک لە ڕێژەی ئەگەرەکانی دەرچوون بەدەست دێت. کەواتە مۆدێلەکە جگە لە ئاستی هەڵبەز و دابەز، جێگیرییەکەشی پێوانە دەکات.",
+      "دەرەنجامی ڕۆژانەی مۆدێلەکە «ئەگەری پاڵێوراوە»: ئەگەری ئەوەی ئەمڕۆ لە ڕژێمی پڕتەلاطمدا بین، بە لەبەرچاوگرتنی داتاکانی تا ئەمڕۆ. ئەم ئەگەرە بە یاسای بەیێز نوێ دەکرێتەوە: ئەگەری پێشین (لە ماتریسی گواستنەوە) لە ئەگەری ڕوودانی قازانجی ئەمڕۆ لە هەر ڕژێمێکدا لێک دەدرێت و پاشان ئاسایی دەکرێتەوە. ئەمە هەمان ئەو میکانیزمەیە کە پێشبینی بەهای بەرکەوتوو بە مەترسی (VaR) یەک ڕۆژە لە مۆدێلە فرەڕژێمییەکاندا دروست دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بۆچی یەک ڕژێم بۆ کریپتۆ بەس نییە",
+     "t": [
+      "ئاردیا، بلوتۆ و ڕۆدە (Finance Research Letters، 2019) بوونی گۆڕانی ڕژێم لە دینامیکی GARCH-ی قازانجی لۆگاریتمی بیتکۆین بە مۆدێلەکانی MSGARCH و خەمڵاندنی بەیێزی تاقیکردەوە و «بەڵگەی بەهێزیان» لە گۆڕانی ڕژێم دۆزییەوە. گرنگتر لەوە، MSGARCH لە پێشبینی VaR-ی یەک ڕۆژەدا لە مۆدێلەکانی GARCH-ی تاک ڕژێمی باشتر کاری کرد؛ واتە جیاوازییەکە تەنها ئاماری نییە و دەگاتە بەڕێوەبردنی مەترسی ڕۆژانە.",
+      "ئانگ و بەکارت (Review of Financial Studies، 2002) لە بازاڕەکانی پشکی نێودەوڵەتیدا نیشانیان دا کە پەیوەندییەکان لە بازاڕە دابەزیوە پڕ هەڵبەز و دابەزەکاندا زیاد دەکات و پرۆسەی گۆڕینی ڕژێم دەتوانێت پەیوەندی و هەڵبەز و دابەزێک وەسف بکات کە «لە سەردەمی خراپدا» بەرز دەبێتەوە. هەمان تایبەتمەندی لە کریپتۆدا دیارە: لە دابەزینی سەرەتای کانوونی یەکەمدا، بیتکۆین و ئیثریۆم بە یەک ئاڕاستە دابەزین و هەمەجۆرکردن لە ناو داراییە کریپتۆییەکاندا کاریگەرییەکەی کەم بووەوە.",
+      "هەمان نووسەران (Journal of Business & Economic Statistics، 2002) لە داتاکانی ڕێژەی سووددا نیشانیان دا کە مۆدێلەکانی گۆڕینی ڕژێم لە پێشبینی دەرەوەی نموونەدا لە مۆدێلە تاک ڕژێمییەکان باشترن، هەرچەندە هەمیشە گۆشەگێڕەکانی نموونە بە باشی دووبارە دروست ناکەنەوە. ئەمە هۆشدارییەکی گرنگە: باشیی پێشبینی گەرەنتی ناکات کە مۆدێلەکە هەموو تایبەتمەندییەکانی دابەشبوون، لەوانە دمە پانەکان، بە دروستی دروست بکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە خەمڵاندنی ڕژێمەوە بۆ قەبارەی پۆزیسیۆن",
+     "t": [
+      "پێناسەی ڕژێمەکان: بۆ کریپتۆ بەزۆری دوو ڕژێم (ئارام و پڕتەلاطم) بەسە؛ زیادکردنی ڕژێمی سێیەم پارامەترەکان زۆر دەکات و خەمڵاندنەکە ناجێگیر دەکات.",
+      "خەمڵاندن: پارامەترەکانی GARCH-ی هەر ڕژێمێک و ئەگەرەکانی گواستنەوە بە بەرزکردنەوەی ئەگەری ڕوودان یان ڕێگەی بەیێزی خەمڵاندن بکەن؛ ڕێگەی بەیێزی نادڵنیایی پارامەترەکانیش لە پێشبینی VaR-دا بەکاردەهێنێت.",
+      "پاڵاوتنی ڕۆژانە: هەر ڕۆژێک ئەگەری ڕژێمی پڕتەلاطم نوێ بکەنەوە و بە نیشانە دەرەکییەکان، وەک دابەزین یان بەرزبوونەوەی هەڵبەز و دابەزی چاوەڕوانکراوی کورتخایەن، بەراوردی بکەن.",
+      "نەخشەکێشان بۆ مەترسی: لە جیاتی یەک ژمارەی هەڵبەز و دابەز، تێکڕای کێشراوی مەترسی دوو ڕژێمەکە بە کێشی ئەگەری پاڵێوراو بکەنە بنەمای قەبارەی پۆزیسیۆن و سنووری زیان.",
+      "ئەگەری «پاڵێوراو» تەنها لە داتای ڕابردوو کەڵک وەردەگرێت؛ ئەگەری «تەختکراو» لە تەواوی نموونەکە، لەوانە داهاتوو، سوود وەردەگرێت و بۆ بک-تێستی مامەڵەکردن ڕێگەپێدراو نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاڵاوتنی دوو ڕژێمی بۆ بیتکۆین و ئیثریۆم",
+     "t": [
+      "پارامەترە گریمانەییەکان: لادانی پێوانەیی ڕۆژانەی ڕژێمی ئارام 2 لەسەد و ڕژێمی پڕتەلاطم 5 لەسەد؛ ئەگەری مانەوە لە ڕژێمی ئارام 0.98 و لە ڕژێمی پڕتەلاطم 0.90. تەمەنی چاوەڕوانکراوی ڕژێمی ئارام 50 ڕۆژ و ڕژێمی پڕتەلاطم 10 ڕۆژە و پشکی درێژخایەنی ڕژێمی پڕتەلاطم 16.7 لەسەد دەبێت. واتە لەم مۆدێلە گریمانەییەدا، ئەگەری پێشینی ڕژێمی پڕتەلاطم لە ڕۆژێکی هەڕەمەکیدا 0.167-ە.",
+      "دابەزینی 22.8 لەسەدی دوو ڕۆژە بە تێکڕا 11.4 لەسەد لە ڕۆژێکدایە. ئەم جوڵەیە لە ڕژێمی ئارامی گریمانەییدا 5.7 هێندەی لادانی پێوانەییە کە لە دابەشبوونی ئاساییدا بە نزیکەیی مەحاڵ دەژمێردرێت، بەڵام لە ڕژێمی پڕتەلاطمدا 2.28 هێندەی لادانی پێوانەییە؛ جوڵەیەکی توند بەڵام مومکین. مۆدێلی تاک ڕژێمی ناچارە ئەم جۆرە ڕۆژانە بە بەرزکردنەوەی هەڵبەز و دابەزی هەموو ڕۆژەکان ڕوون بکاتەوە.",
+      "نوێکردنەوەی بەیێزی بۆ بیتکۆین: ئەگەری پێشینی ڕژێمی پڕتەلاطم هەر هەمان پشکی درێژخایەنی 0.167 دابنێن (ئەگەری ڕژێمی ئارام 0.833). گریمانە بکەن ئەگەری جوڵەی زیاتر لە 5 لەسەد لە ڕژێمی ئارام 0.03 و لە ڕژێمی پڕتەلاطم 0.30-ە. قازانجی 6.63 لەسەدی 22ی کانوونی یەکەم لەم ئاستە بەرزترە، کەواتە ئەگەری پاڵێوراوی ڕژێمی پڕتەلاطم دەگاتە 66.7 لەسەد و ئەگەری پێشبینیکراوی ڕژێمی پڕتەلاطم بۆ ڕۆژی دواتر دەبێتە 60.7 لەسەد.",
+      "بۆ ئیثریۆم، قازانجی یەک ڕۆژەی 3.99 لەسەد لە خوار ئاستی 5 لەسەدییە؛ بە هەمان ئەگەری پێشین، ئەگەری ڕژێمی پڕتەلاطم بۆ 12.6 لەسەد کەم دەبێتەوە. دوو دارایی لە یەک ڕۆژدا، دوو تێگەیشتنی جیاواز لە ڕژێم دەدەن و هەمان جیاوازی دەبێت لە بودجەی مەترسی هەر کامیاندا ببینرێت.",
+      "قەبارەی پۆزیسیۆن بە هەژماری گریمانەیی 10000 دۆلاری و بودجەی مەترسی یەک لادانی پێوانەیی ڕۆژانەی 200 دۆلار: لە ڕژێمی ئارامدا پۆزیسیۆنی ڕێگەپێدراو 10000 دۆلار و لە ڕژێمی پڕتەلاطمدا 4000 دۆلارە. بە ئەگەری 0.667 بۆ ڕژێمی پڕتەلاطمی بیتکۆین، پۆزیسیۆنی کێشراو نزیکەی 5998 دۆلار دەبێت؛ واتە نزیکەی 40 لەسەد کەمتر لەو قەبارەیەی کە مۆدێلی «هەمیشە ئارام» پێشنیاری دەکرد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵەی مۆدێل: باشیی پێشبینی مۆدێلە ڕژێمییەکان لە نموونە توێژینەوەییەکاندا بە مانای دووبارە دروستکردنەوەی تەواوی دابەشبوونەکە نییە؛ تەنانەت لە داتاکانی ڕێژەی سوودیشدا، ئەم مۆدێلانە هەمیشە گۆشەگێڕەکانی نموونەیان بە باشی ڕێک نەدەخست.",
+      "دواکەوتنی دەستنیشانکردن: ئەگەری پاڵێوراو دوای شۆکەکە بەرز دەبێتەوە، نەک پێش ئەوە. لە دابەزینی 22.8 لەسەدی دوو ڕۆژەدا، بەشێکی زۆری زیانەکە پێش ئەوەی مۆدێلەکە ڕژێمەکە بە پڕتەلاطم ڕابگەیەنێت ڕووی دابوو.",
+      "ناجێگیریی پارامەتر: ئەگەرەکانی گواستنەوە لە ماوە جیاوازەکاندا دەگۆڕێن؛ پارامەترە گریمانەییەکانی ئەم نموونەیە تەنها بۆ فێرکارین و دەبێت بە داتای خۆتان و پەنجەرەی خولاوە دووبارە خەمڵێندرێن. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە. ئومێد دەباغچی مکری"
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی ڕژێمەکان پێش خەمڵاندن دیاری بکەن و بە پێوەری زانیاری یان تاقیکردنەوەی دەرەوەی نموونە پاساوی بۆ بهێننەوە.",
+    "لە بک-تێستدا تەنها لە ئەگەری پاڵێوراو کەڵک وەربگرن، نەک تەختکراو.",
+    "تەمەنی چاوەڕوانکراوی هەر ڕژێمێک لە ئەگەری مانەوە هەژمار بکەن و بە ئەزموونی مێژوویی بازاڕ بەراوردی بکەن.",
+    "پێشبینی VaR-ی مۆدێلی فرەڕژێمی لەگەڵ مۆدێلی تاک ڕژێمی لەسەر هەمان داتا بەراورد بکەن.",
+    "ئەگەری ڕژێم لەگەڵ نیشانە دەرەکییەکان وەک هەڵبەز و دابەزی چاوەڕوانکراوی کورتخایەن ڕێک بخەن."
+   ],
+   "mistakes": [
+    "لێکدانەوەی ئەگەری ڕژێم وەک ئاماژەی ئاڕاستەی نرخ؛ مۆدێلەکە سەبارەت بە قەبارەی هەڵبەز و دابەزە، نەک ئاڕاستەکەی.",
+    "بەکارهێنانی ئەگەری تەختکراو لە بک-تێستدا کە زانیاری داهاتوو دەخاتە ناو دەرەنجامەکەوە.",
+    "گریمانەی ئەوەی کە هەمەجۆرکردن لە نێوان کۆینەکاندا لە ڕژێمی پڕتەلاطمدا هەمان کاریگەری سەردەمی ئارامی هەیە.",
+    "خەمڵاندنی یەکجارەکی پارامەترەکان و بەکارهێنانی درێژخایەنیان بەبێ خەمڵاندنەوە."
+   ],
+   "terms": [
+    [
+     "Markov-Switching GARCH (MSGARCH)",
+     "مۆدێلی GARCH کە پارامەترەکانی بەپێی ڕژێمی شاراوەی مارکۆڤی دەگۆڕێت."
+    ],
+    [
+     "Transition Probability",
+     "ئەگەری مانەوە لە ڕژێمێک یان چوون بۆ ڕژێمێکی تر لە هەنگاوی داهاتوودا؛ جێگیریی ڕژێم دیاری دەکات."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە هەر ڕژێمێک بە لەبەرچاوگرتنی داتاکانی تا ئەمڕۆ، بەبێ بەکارهێنانی زانیاری داهاتوو."
+    ]
+   ]
+  },
+  "en": {
+   "title": "Regime-Switching Models for Detecting Changes in Crypto Volatility Regimes",
+   "dek": "A Tutorial on Quantifying Crypto Volatility Regimes Using Markov-Switching Models: Learn how the transition matrix, regime duration, and filtered probability convert Bitcoin and Ethereum data from December 2026 into position sizing.",
+   "sections": [
+    {
+     "h": "Contextual Background: Bitcoin's 22.8% Two-Day Drop and 6.63% One-Day Rebound",
+     "t": [
+      "In early December 2026, Bitcoin on the Binance BTC/USDT perpetual contract dropped from $58,900 on December 2 to $45,474 on December 4 within two days—a 22.8% decline that culminated on December 5 by touching $40,797. Such a move over two sessions is less of a \"bad day\" and more indicative of a shift in the entire volatility mechanism.",
+      "Today's data illustrates this dual picture: Bitcoin closed on December 22 at $48,033.77, with a 1-day return of 6.63%, a 7-day return of 8.41%, and a 30-day return of -21.6%. Ethereum stood at $1,546.79, recording a 1-day return of 3.99% and a 7-day return of 11.99%. Volatility in both markets is neither constant nor smoothly varying; it jumps between states.",
+      "The derivatives market also priced in this shift: Bitcoin's 3-day implied volatility, according to Coinbase Markets, dropped by 11.7 units in a week, representing the sharpest repricing across the entire volatility term structure. Concurrently, the Fear and Greed Index remained below 10 for 14 consecutive days, while prices rallied by nearly 8% in a single day."
+     ]
+    },
+    {
+     "h": "Concept: The Hidden Regime, Transition Matrix, and Filtered Probability",
+     "t": [
+      "The Markov-Switching regime model assumes that daily returns are generated from one of several hidden \"regimes\"; for example, a calm regime with low standard deviation and a turbulent regime with high standard deviation. The regime is not directly observable and is inferred solely from returns. In the MSGARCH formulation, each regime has its own GARCH equation, meaning that both the volatility level and the shock persistence rate differ across regimes.",
+      "The heart of the model is the transition matrix: the probability of remaining in the calm regime ($p_{11}$) and the probability of remaining in the turbulent regime ($p_{22}$). From these two, the \"expected duration\" of each regime is calculated as 1 divided by (1 minus the persistence probability), and the \"long-term share\" of each regime is derived from the ratio of transition probabilities. Thus, the model quantifies not only the level of volatility but also its persistence.",
+      "The daily output of the model is the \"filtered probability\": the probability that we are in the turbulent regime today, given data up to the present. This probability is updated via Bayes' rule—the prior probability (from the transition matrix) is multiplied by the likelihood of today's return in each regime and then normalized. This is the exact mechanism that generates 1-day Value at Risk (VaR) forecasts in multi-regime models."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why a Single Regime Is Insufficient for Crypto",
+     "t": [
+      "Ardia, Bluteau, and Rüde (Finance Research Letters, 2019) tested for regime changes in the GARCH dynamics of Bitcoin log-returns using MSGARCH models and Bayesian estimation, finding \"strong evidence\" of regime switching. More importantly, MSGARCH outperformed single-regime GARCH models in forecasting 1-day VaR, implying that the difference is not merely statistical but extends directly to daily risk management.",
+      "Ang and Bekaert (Review of Financial Studies, 2002) demonstrated in international equity markets that correlations increase during high-volatility bear markets, and that a regime-switching framework can capture correlation and volatility that spike \"in bad times.\" This same characteristic is evident in crypto: during the early December crash, Bitcoin and Ethereum fell in tandem, reducing diversification benefits within crypto assets.",
+      "The same authors (Journal of Business & Economic Statistics, 2002) showed using interest rate data that regime-switching models outperform single-regime models in out-of-sample forecasting, although they do not always successfully reproduce sample moments. This is an important caveat: outperformance in forecasting does not guarantee that the model correctly captures all distributional features, including fat tails."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Regime Estimation to Position Sizing",
+     "t": [
+      "Regime Definition: For crypto, two regimes (calm and turbulent) are generally sufficient; adding a third regime introduces excessive parameters and unstable estimation.",
+      "Estimation: Estimate each regime's GARCH parameters and transition probabilities using maximum likelihood or Bayesian methods; the Bayesian approach incorporates parameter uncertainty directly into VaR forecasts.",
+      "Daily Filtering: Update the probability of the turbulent regime daily and compare it against external indicators, such as drawdowns or spikes in short-term implied volatility.",
+      "Risk Mapping: Rather than relying on a single volatility figure, use the probability-weighted average risk of the two regimes based on the filtered probability as the foundation for position sizing and stop-loss levels.",
+      "The \"filtered\" probability uses only past data; the \"smoothed\" probability utilizes the entire sample, including the future, and is impermissible for trading backtests."
+     ]
+    },
+    {
+     "h": "Application to Today's Data: Two-Regime Filtering for Bitcoin and Ethereum",
+     "t": [
+      "Hypothetical Parameters: Daily standard deviation is 2% for the calm regime and 5% for the turbulent regime; the probability of staying in the calm regime is 0.98, and in the turbulent regime, 0.90. The expected duration is 50 days for the calm regime and 10 days for the turbulent regime, yielding a long-term share of 16.7% for the turbulent regime. Thus, in this hypothetical model, the prior probability of the turbulent regime on a random day is 0.167.",
+      "The 22.8% two-day drawdown averages 11.4% per day. In the hypothetical calm regime, this move represents 5.7 standard deviations—an event considered virtually impossible in a normal distribution—whereas in the turbulent regime, it represents 2.28 standard deviations, a severe yet plausible move. A single-regime model is forced to account for such days by inflating volatility across all days.",
+      "Bayesian Update for Bitcoin: Set the prior probability of the turbulent regime equal to its long-term share of 0.167 (leaving a calm regime probability of 0.833). Assume that the probability of a move exceeding 5% is 0.03 in the calm regime and 0.30 in the turbulent regime. The 6.63% return on December 22 exceeds this threshold; therefore, the filtered probability of the turbulent regime rises to 66.7%, and the forecasted probability of the turbulent regime for the following day becomes 60.7%.",
+      "For Ethereum, the 1-day return of 3.99% is below the 5% threshold; using the same prior probability, the probability of the turbulent regime declines to 12.6%. The two assets yield divergent regime interpretations on the same day, and this difference must be reflected in their respective risk budgets.",
+      "Position Sizing Assuming a Hypothetical $10,000 Account and a Risk Budget of a 1-Standard-Deviation Daily Risk of $200: The allowable position is $10,000 in the calm regime and $4,000 in the turbulent regime. Given a 0.667 probability for Bitcoin's turbulent regime, the weighted position becomes approximately $5,998—roughly 40% smaller than the size suggested by an \"always-calm\" model."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Model Error: The predictive outperformance of regime models in research samples does not imply a perfect reproduction of the distribution; even with interest rate data, these models did not always align well with sample moments.",
+      "Detection Lag: Filtered probabilities rise following a shock, not ahead of it. During the 22.8% two-day drawdown, a substantial portion of the loss occurred before the model flagged the regime as turbulent.",
+      "Parameter Instability: Transition probabilities vary across different periods; the hypothetical parameters in this example are for educational purposes only and must be re-estimated using your own data and a rolling window. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Determine the number of regimes prior to estimation and justify them using information criteria or out-of-sample testing.",
+    "In backtesting, use strictly filtered probabilities, never smoothed ones.",
+    "Calculate the expected duration of each regime from the persistence probability and compare it against historical market experience.",
+    "Compare the multi-regime VaR forecast against a single-regime model using the same dataset.",
+    "Align regime probabilities with external indicators such as short-term implied volatility."
+   ],
+   "mistakes": [
+    "Interpreting regime probability as a price direction signal; the model relates to volatility magnitude, not directional trends.",
+    "Using smoothed probabilities in backtests, which incorporates future information into the results.",
+    "Assuming that diversification among coins maintains the same efficacy during turbulent regimes as it does during calm periods.",
+    "Estimating parameters once and utilizing them over the long term without re-estimation."
+   ],
+   "terms": [
+    [
+     "Markov-Switching GARCH (MSGARCH)",
+     "A GARCH model whose parameters vary depending on a latent Markov regime."
+    ],
+    [
+     "Transition Probability",
+     "The probability of remaining in a current regime or transitioning to another regime at the next step; determines regime persistence."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in any given regime based on data up to the present, without incorporating future information."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1583,5 +1753,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:22+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:37+00:00"
+  }
  }
 }

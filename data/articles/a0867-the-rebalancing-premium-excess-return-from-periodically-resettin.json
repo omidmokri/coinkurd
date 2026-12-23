@@ -411,6 +411,172 @@
      "برداشت بازده از نوسان دارایی‌ها از راه بازتوازن منظم سبد."
     ]
    ]
+  },
+  "en": {
+   "title": "Rebalancing Premium: Excess Return from Periodic Asset Weight Adjustment",
+   "dek": "An educational guide on quantifying the return on diversification derived from periodic portfolio rebalancing; featuring evidence from Booth, Fama, and Willenbrock, the estimation of year-end rebalancing flows, and a step-by-step calculation on a hypothetical stock and gold portfolio using current data.",
+   "sections": [
+    {
+     "h": "Context: Year-End Rebalancing and the Divergence of Equities and Gold",
+     "t": [
+      "According to Reuters on December 17, 2026, JPMorgan strategists estimated that the prospective wave of year-end rebalancing would generate approximately 140 billion USD in equity purchases and bond sales; a sharp jump from the 100 billion USD estimate a week prior. Part of this estimate relates to the seasonal rebalancing of US defined benefit pension funds.",
+      "Market data reveals a severe divergence in assets: the S&P 500 closed on December 21 at 7,349.16 with a one-year return of 8.48 percent, while gold stood at 3,607.3 USD on December 22 with a one-year return of -17.78 percent. The nominal yield on the US 10-year Treasury is 5.02 percent. Such a divergence pushes actual portfolio weights away from their target weights and raises the core question of this article: does the periodic readjustment of weights itself generate excess return?"
+     ]
+    },
+    {
+     "h": "Concept: Diversification Return and Its Origin",
+     "t": [
+      "Rebalancing refers to the periodic restoration of asset weights to their target weights; selling a portion of an asset whose share has risen and adding to one whose share has declined. The rebalancing premium, or diversification return, is the difference between the compound return of a fixed-weight portfolio and the weighted average of the compound returns of its individual assets.",
+      "The mathematical logic is straightforward: the compound return of any asset is approximately equal to its arithmetic mean minus half of its variance. A portfolio with fixed weights has a variance lower than the weighted average of the component variances, thus paying a lower \"variance penalty.\" The approximate magnitude of the premium is equal to half the difference between the weighted average of variances and the portfolio variance; the higher the volatility of the assets and the lower their correlation, the larger this difference.",
+      "“Diversification is a humble confession that we do not know, and \"we do not know\" is the wisest sentence in investing.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Booth and Fama to the Commodity Return Puzzle",
+     "t": [
+      "Booth and Fama (1992, Financial Analysts Journal) demonstrated that for a portfolio with constant percentage holdings in each asset, the compound return of the portfolio exceeds the weighted average of the compound returns of the individual assets, and this added return stems from diversification; furthermore, each asset's contribution to the portfolio return exceeds its own compound return by the amount of its contribution to the portfolio.",
+      "Willenbrock (2011) emphasized that diversification return is often mistakenly attributed to variance reduction, whereas its underlying source is rebalancing itself; using this framework, he explained Gorton and Rouwenhorst's two commodity index puzzles, showing that this return can be a significant source for any rebalanced portfolio of volatile assets.",
+      "DeMiguel, Garlappi, and Uppal (2009, Review of Financial Studies) tested 14 optimization models across seven datasets and found that none consistently outperformed the simple, rebalanced 1/N rule; the estimation window required for mean-variance superiority was estimated at approximately 3,000 months for a 25-asset portfolio and roughly 6,000 months for a 50-asset portfolio.",
+      "A CFA Digest summary of the research on \"Harvesting Volatility\" notes that this return depends on the presence of volatility, threshold-based rebalancing incurs lower transaction costs than frequent rebalancing, and an equal-weighted portfolio assumes higher relative return risk against the market weight."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Designing the Rebalancing Rule",
+     "t": [
+      "Establish the target weight prior to market sessions and define the rebalancing rule as calendar-based (monthly, quarterly) or threshold-based (deviation of weight from target); CFA Digest evidence considers the threshold approach more cost-effective.",
+      "Gauge the expected premium using estimated volatility and correlation; if the correlation is high or volatility is low, the premium is negligible and transaction costs will consume it.",
+      "Calculate the total cost: commissions, spreads, taxes on realized gains, and price slippage during busy season-end days when institutional flows are directionally aligned.",
+      "Assess rebalancing against trends as well: in a sustained trend of a single asset, selling winners and adding to losers can lag performance for an extended period."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Hypothetical 50/50 Stock and Gold Portfolio",
+     "t": [
+      "Step 1, Component Values After One Year: A hypothetical 100,000 USD portfolio split evenly between the S&P 500 and gold one year ago now has 54,240 USD in the equity component and 41,110 USD in the gold component; total value is 95,350 USD.",
+      "Step 2, Weight Deviation: The equity weight has reached 56.89 percent and the gold weight 43.11 percent; representing a 6.89 percentage point deviation from the target.",
+      "Step 3, Rebalancing Trade: The target weight for each component is 47,675 USD; thus, 6,565 USD is transferred from the equity component to the gold component. Assuming a hypothetical transaction cost of 0.1 percent on each side of the trade, the total cost is 13.13 USD.",
+      "Step 4, Theoretical Premium: Assuming a hypothetical annual volatility of 16 percent for equities, 15 percent for gold, and a hypothetical correlation of 0.1, the weighted average of variances is 0.02405 and the portfolio variance is 0.013225.",
+      "Step 5, Premium Magnitude: Half of the difference between the two equals 0.0054, or approximately 0.54 percent per year; on a 95,350 USD portfolio, this amounts to roughly 515 USD annually, which is meaningful relative to the 13.13 USD rebalancing cost."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The premium in Step 5 is theoretical and long-term, not a year-over-year guarantee; if the relative trend of stocks and gold persists next year, the rebalanced portfolio will lag the unmanaged portfolio. During prolonged bubbles, diversification and rebalancing may underperform for extended periods.",
+      "In the final weeks of the quarter, institutional rebalancing flows align to the scale of 140 billion USD, and executing trades simultaneously with them can elevate price slippage. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Are the target weight and rebalancing rule (calendar or threshold) documented in advance?",
+    "Have estimated volatility and correlation been updated to measure the magnitude of the premium?",
+    "Have total transaction costs and taxes been compared against the expected premium?",
+    "Is the execution timing well-spaced from the peak of season-end institutional flows?",
+    "Has the tolerance for prolonged underperformance in sustained trends been evaluated?"
+   ],
+   "mistakes": [
+    "Attributing the entire diversification return to variance reduction rather than to rebalancing itself.",
+    "Frequent rebalancing without cost calculation, which erodes the premium.",
+    "Expecting a premium from low-volatility or highly correlated assets.",
+    "Replacing a simple rule with complex optimization dominated by estimation error."
+   ],
+   "terms": [
+    [
+     "Diversification Return",
+     "The added return of a fixed-weight portfolio relative to the weighted average of the compound returns of its components."
+    ],
+    [
+     "Rebalancing",
+     "Restoring portfolio asset weights periodically or via thresholds to their target weights."
+    ],
+    [
+     "Volatility Harvesting",
+     "Harvesting returns from asset volatility through disciplined portfolio rebalancing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پریمیمی بازتوازن: قازانجی زیادە لە ڕێکخستنی خولیی کێشی دارایییەکان",
+   "dek": "فێرکاریی پێوانەکردنی قازانجی هەمەجۆرکردن (Diversification Return) کە لە بازتوازنی خولیی سەبەتەی دارایی بەدەست دێت؛ بە بەڵگەی Booth و Fama و Willenbrock، خەمڵاندنی شەپۆلی بازتوازنی کۆتایی ساڵ و ژماردنی هەنگاو بە هەنگاو لەسەر سەبەتەیەکی گریمانەیی پشک و زێڕ بە داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازتوازنی کۆتایی ساڵ و جیاوازیی پشک و زێڕ",
+     "t": [
+      "بەپێی ڕاپۆرتی Reuters لە ١٧ی کانوونی یەکەمی ٢٠٢٦، ستراتیژیستەکانی JPMorgan خەمڵاندیان کە شەپۆلی ئەگەریی بازتوازنی کۆتایی ساڵ نزیکەی ١٤٠ ملیار دۆلار کڕینی پشک و فرۆشتنی قەرز (Bond) دروست بکات؛ ئەمەش بازدانێکی گەورەیە بە بەراورد بە خەمڵاندنی ١٠٠ ملیار دۆلاریی هەفتەیەک پێشتر. بەشێکی ئەم خەمڵاندنە پەیوەندیی بە بازتوازنی وەرزیی سندوقەکانی خانەنشینیی سوودە دیاریکراوەکانی ئەمریکا (Defined Benefit) هەیە.",
+      "داتای سایتەکە جیاوازییەکی توندی دارایییەکان نیشان دەدات: پێنوێنی S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ بە قازانجی ساڵانەی ٨.٤٨٪ داخرا، لە کاتێکدا زێڕ لە ٢٢ی کانوونی یەکەم لەسەر ٣٦٠٧.٣ دۆلار بە قازانجی ساڵانەی -١٧.٧٨٪ وەستا. قازانجی ناوی (Nominal) قەرزی ١٠ ساڵەی ئەمریکا ٥.٠٢٪یە. ئەم جۆرە جیاوازییە کێشی ڕاستەقینەی سەبەتەکان لە کێشی ئامانج دوور دەخاتەوە و پرسیاری سەرەکیی ئەم وتارە دەورووژێنێت: ئایا ڕێکخستنی خولیی کێشەکان خۆی قازانجی زیادە دروست دەکات؟"
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی هەمەجۆرکردن و سەرچاوەکەی",
+     "t": [
+      "بازتوازن (Rebalancing) واتە گەڕاندنەوەی خولیی کێشی دارایییەکان بۆ کێشی ئامانج؛ فرۆشتنی بەشێک لەو دارایییەی پشکەکەی بەرز بووەتەوە و زیادکردنی بۆ ئەو دارایییەی پشکەکەی کەم بووەتەوە. پریمیمی بازتوازن یان قازانجی هەمەجۆرکردن (Diversification Return) بریتییە لە جیاوازیی نێوان قازانجی تێکڕای سەبەتە بە کێشی جێگیر و تێکڕای کێشراوی قازانجی تێکڕای هەر دارایییەک بە جیا.",
+      "لۆژیکی بیرکارییەکەی سادەیە: قازانجی تێکڕای هەر دارایییەک نزیکەی یەکسانە بە تێکڕای ژمێریاریی کەمکردنی نیوەی ڤاریانسی ئەو دارایییە. سەبەتەیەک کە کێشی جێگیری هەیە، ڤاریانسێکی کەمتر لە تێکڕای کێشراوی ڤاریانسەکانی پێکهاتەکانی هەیە، بۆیە «سزای ڤاریانس» کەمتر دەدات. قەبارەی نزیکەیی پریمیمەکە یەکسانە بە نیوەی جیاوازیی نێوان تێکڕای کێشراوی ڤاریانسەکان و ڤاریانسی سەبەتەکە؛ هەرچەند دارایییەکان پڕنوسانتر بن و پەیوەندیی نێوانیان کەمتر بێت، ئەم جیاوازییە گەورەتر دەبێت.",
+      "«فرەچەشنکردن دانپێدانانێکی خاکەڕایانەیە بەوەی نازانین؛ و هەر ئەم «نازانین»ە ژیرانەترین ڕستەی وەبەرهێنانە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە Booth و Fama تا مەتەڵی قازانجی کاڵاکان",
+     "t": [
+      "Booth و Fama (١٩٩٢، Financial Analysts Journal) نیشانیان دا بۆ سەبەتەیەک بە ڕێژەی جێگیر لە هەر دارایییەکدا، قازانجی تێکڕای سەبەتەکە لە تێکڕای کێشراوی قازانجە تێکڕاکان زیاترە و ئەم قازانجە زیادەیە لە هەمەجۆرکردنەوە دێت؛ پشکی هەر دارایییەک لە قازانجی سەبەتەکەش بە ئەندازەی ئەو یارمەتییەی بە سەبەتەکە دەدات، لە قازانجی تێکڕای خۆی زیاترە.",
+      "Willenbrock (٢٠١١) جەختی کردەوە کە قازانجی هەمەجۆرکردن زۆرجار بە هەڵە دەدرێتە پاڵ کەمکردنەوەی ڤاریانس، لە کاتێکدا سەرچاوەی بنەڕەتییەکەی خودی بازتوازنە؛ ئەو بە هەمان چوارچێوە دوو مەتەڵەکەی پێنوێنی کاڵایی Gorton و Rouwenhorstی ڕوونکردەوە و نیشانی دا ئەم قازانجە بۆ هەر سەبەتەیەکی بازتوازنکراو لە دارایییە پڕنوسانەکان دەتوانێت سەرچاوەیەکی بەرچاو بێت.",
+      "DeMiguel، Garlappi و Uppal (٢٠٠٩، Review of Financial Studies) ١٤ مۆدێلی باشترکردن (Optimization)یان لەسەر حەوت کۆمەڵە داتای جیاواز تاقی کردەوە و هیچ کامیان بە شێوەیەکی جێگیر لە یاسای سادە و بازتوازنکەری 1/N باشتر نەبوون؛ پەنجەرەی خەمڵاندنی پێویست بۆ باڵادەستیی میانگین-ڤاریانس نزیکەی ٣٠٠٠ مانگ بۆ سەبەتەی ٢٥ دارایی و نزیکەی ٦٠٠٠ مانگ بۆ ٥٠ دارایی خەمڵێنرا.",
+      "پوختەی CFA Digest لە توێژینەوەی «بەرهەمهێنانی نوسان» بیر دەخاتەوە کە ئەم قازانجە بەستراوەتەوە بە بوونی نوسان، بازتوازنی پشت بەستوو بە ئاستی دیاریکراو (Threshold) تێچووی مامەڵەی کەمتری هەیە لە بازتوازنی زۆر دووبارە، و سەبەتەی کێشی یەکسان مەترسیی قازانجی ڕێژەییی بەرزتر لە بەرامبەر کێشی بازاڕ قبوڵ دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داڕشتنی یاسای بازتوازن",
+     "t": [
+      "کێشی ئامانج پێش بازاڕ بنووسە و یاسای بازتوازن بە خشتەی کاتی (مانگانە، وەرزی) یان بە ئاستی دیاریکراو (لادانی کێش لە ئامانج) پێناسە بکە؛ بەڵگەی CFA Digest ئاستی دیاریکراو لە ڕووی تێچووەوە بە کاراتر دەزانێت.",
+      "پریمیمی چاوەڕوانکراو بە نوسان و پەیوەندیی خەمڵێنراو بپێوە؛ ئەگەر پەیوەندییەکە بەرزە یان نوسان کەمە، پریمیمەکە کەمە و تێچووی مامەڵە دەیخوات.",
+      "تێچووی تەواو بژمێرە: کرێی مامەڵە، جیاوازیی نرخ (Spread)، باجی قازانجی بەدیهاتوو و خلیسکانی نرخ (Slippage) لە ڕۆژە قەرەباڵغەکانی کۆتایی وەرز کە شەپۆلە دامەزراوەیییەکان هاوئاڕاستەن.",
+      "بازتوازن لەگەڵ ڕەوتەکانیشدا بپێوە: لە ڕەوتێکی جێگیری دارایییەکدا، فرۆشتنی براوەکان و زیادکردن بۆ دۆڕاوەکان دەکرێت بۆ ماوەیەکی درێژ دوا بکەوێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەبەتەی گریمانەیی ٥٠/٥٠ی پشک و زێڕ",
+     "t": [
+      "هەنگاوی ١، بەهای پێکهاتەکان دوای ساڵێک: سەبەتەیەکی گریمانەیی ١٠٠,٠٠٠ دۆلاری کە ساڵێک پێش ئێستا نیوە بە نیوە لە نێوان S&P 500 و زێڕ دابەش کراوە، ئێستا بەشی پشک ٥٤,٢٤٠ دۆلار و بەشی زێڕ ٤١,١١٠ دۆلارە؛ بەهای کۆی گشتی ٩٥,٣٥٠ دۆلار.",
+      "هەنگاوی ٢، لادانی کێش: کێشی پشک گەیشتووەتە ٥٦.٨٩٪ و کێشی زێڕ بۆ ٤٣.١١٪؛ واتە ٦.٨٩ یەکەی سەدی لادان لە ئامانج.",
+      "هەنگاوی ٣، مامەڵەی بازتوازن: کێشی ئامانجی هەر پێکهاتەیەک ٤٧,٦٧٥ دۆلارە؛ کەواتە ٦,٥٦٥ دۆلار لە بەشی پشک دەگوازرێتەوە بۆ بەشی زێڕ. بە تێچووی گریمانەیی ٠.١٪ لە هەر لایەکی مامەڵەکە، تێچووی کۆی گشتی ١٣.١٣ دۆلارە.",
+      "هەنگاوی ٤، پریمیمی تیۆری: بە نوسانی ساڵانەی گریمانەیی ١٦٪ بۆ پشک، ١٥٪ بۆ زێڕ و پەیوەندیی گریمانەیی ٠.١، تێکڕای کێشراوی ڤاریانسەکان ٠.٠٢٤٠٥ و ڤاریانسی سەبەتەکە ٠.٠١٣٢٢٥ە.",
+      "هەنگاوی ٥، قەبارەی پریمیم: نیوەی جیاوازیی ئەم دووانە یەکسانە بە ٠.٠٠٥٤ واتە نزیکەی ٠.٥٤٪ لە ساڵێکدا؛ لەسەر سەبەتەی ٩٥,٣٥٠ دۆلاری نزیکەی ٥١٥ دۆلار لە ساڵێکدا کە لە بەرامبەر تێچووی ١٣.١٣ دۆلاریی بازتوازنێکدا، بەمانایە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پریمیمی هەنگاوی ٥ گریمانەیی و درێژخایەنە و گەرەنتیی ساڵ بە ساڵ نییە؛ ئەگەر ڕەوتی ڕێژەییی پشک و زێڕ ساڵی داهاتوو بەردەوام بێت، سەبەتەی بازتوازنکراو لە سەبەتەی بەجێماو دوا دەکەوێت. لە بڵقە درێژخایەنەکاندا، هەمەجۆرکردن و بازتوازن لەوانەیە بۆ ماوەیەکی زۆر لاوازتر کار بکەن.",
+      "لە هەفتەکانی کۆتایی وەرزدا، شەپۆلەکانی بازتوازنی دامەزراوەیی بە ئەندازەی ١٤٠ ملیار دۆلار هاوئاڕاستە دەجووڵێن و جێبەجێکردنی هاوکات لەگەڵ ئەوان دەتوانێت خلیسکانی نرخ بەرز بکاتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کێشی ئامانج و یاسای بازتوازن (خشتەی کاتی یان ئاستی دیاریکراو) لە پێشەوە نووسراوە؟",
+    "نوسان و پەیوەندیی خەمڵێنراو بۆ پێوانی قەبارەی پریمیم نوێ کراوەتەوە؟",
+    "تێچووی تەواوی مامەڵە و باج لەگەڵ پریمیمی چاوەڕوانکراو بەراورد کراوە؟",
+    "کاتی جێبەجێکردن لە لوتکەی شەپۆلە دامەزراوەیییەکانی کۆتایی وەرز دوورە؟",
+    "توانای بەرگەگرتنی دواکەوتنی درێژخایەن لە ڕەوتە جێگیرەکاندا پێوانە کراوە؟"
+   ],
+   "mistakes": [
+    "دانانی هەموو قازانجی هەمەجۆرکردن بۆ کەمکردنەوەی ڤاریانس لە جیاتی خودی بازتوازن.",
+    "بازتوازنی زۆر دووبارە بەبێ ژماردنی تێچوو کە پریمیمەکە لەناو دەبات.",
+    "چاوەڕوانیی پریمیم لە دارایییە کەم‌نوسانەکان یان زۆر پەیوەندیدارەکان.",
+    "جێگۆڕکێی یاسای سادە بە باشترکردنی ئاڵۆز کە هەڵەی خەمڵاندن بەسەریدا زاڵە."
+   ],
+   "terms": [
+    [
+     "Diversification Return",
+     "قازانجی زیادەی سەبەتە بە کێشی جێگیر بە بەراورد بە تێکڕای کێشراوی قازانجی تێکڕای پێکهاتەکانی."
+    ],
+    [
+     "Rebalancing",
+     "گەڕاندنەوەی خولی یان بە ئاستی دیاریکراوی کێشی دارایییەکانی سەبەتە بۆ کێشی ئامانج."
+    ],
+    [
+     "Volatility Harvesting",
+     "بەرهەمهێنانی قازانج لە نوسانی دارایییەکان لە ڕێگەی بازتوازنی ڕێکخراوی سەبەتە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2085,5 +2251,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:18+00:00"
+  }
  }
 }

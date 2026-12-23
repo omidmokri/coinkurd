@@ -375,6 +375,168 @@
      "بخشی از بازده بلندمدت که از میانگین نرخ کوتاه‌مدت انتظاری فراتر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of changes in market expectations for the interest rate path",
+   "dek": "A tutorial on quantifying what path for interest rates the market has priced in, what portion of a decision was a surprise, and what share of yield movements is attributable to path changes, using Fed Funds futures and post-December 9 meeting data.",
+   "sections": [
+    {
+     "h": "Context: The expected rate hike, the path that changed",
+     "t": [
+      "On December 9, the Federal Reserve unanimously voted to raise rates by 25 basis points to a range of 4.00% to 4.25%. The decision itself was not a surprise; what changed was the future path: the median projection of members for the federal funds rate at the end of 2027 reached 4.6%, implying two quarter-point hikes next year, whereas no hikes were projected in the September meeting, and 8 out of 18 members also raised the possibility of a third hike.",
+      "The market reaction was counterintuitive: the S&P 500 remained at 7,257.45 with a 0.01% change on the day of the decision, the dollar closed about 0.14% lower after an initial jump, and the 10-year yield fell 5.5 basis points. By the end of that week, the 10-year yield was 13 basis points lower at 4.88% and the 2-year yield was 5 basis points lower at 4.74%.",
+      "The market now prices in about an 80% probability of a 25 basis point hike for the January 27 meeting and slightly over a 50% probability of another hike for March. The 2-year yield is 4.86% as of December 21, and the 10-year yield is 5.02% in the latest site record; in the same record, the dollar index is at 106.16 with a monthly growth of 2.18%, and the S&P 500 is at 7349.16."
+     ]
+    },
+    {
+     "h": "Concept: The anticipated component, the surprise component, and the path factor",
+     "t": [
+      "Every monetary policy decision has two components: the part the market has already incorporated into prices (anticipated) and the part that is a surprise. Fed Funds Futures contracts make this distinction possible because their price represents the average expected rate for the expiration month.",
+      "But one number is not enough. Gürkaynak, Sack, and Swanson showed that the effect of monetary policy on asset prices is explained by two factors: the 'target factor,' meaning the surprise in the current rate, and the 'path factor,' meaning the change in expectations for future rates, which depends more on the committee's statement and forward guidance.",
+      "On meeting days, consider the change in the 2-year yield as a simple proxy for the path factor and the change in the current month's futures contract as a proxy for the target factor."
+     ]
+    },
+    {
+     "h": "Research evidence: The market reacts to the surprise, not the decision itself",
+     "t": [
+      "Kuttner (2001, Journal of Monetary Economics), using Fed Funds futures data, showed that the reaction of bond rates to anticipated changes is effectively zero, while the reaction to unexpected changes is large and highly significant. This finding explains why the fully anticipated December 9 hike did not push yields higher.",
+      "Gürkaynak, Sack, and Swanson (2005, International Journal of Central Banking), using intraday data from 1990, showed that one factor is not enough to explain the effect of monetary policy and that statements have a much larger effect on long-term yields. The same authors in 2007 (Journal of Business and Economic Statistics) showed that Fed Funds futures outperform other instruments in predicting monetary policy up to a six-month horizon."
+     ]
+    },
+    {
+     "h": "Analytical framework: Quantifying path changes in three metrics",
+     "t": [
+      "First metric, implied path: The implied futures rate at the target horizon minus the current rate, divided by the size of a 25 basis point step, gives the number of priced-in steps.",
+      "Second metric, meeting surprise: The one-day change in the implied rate of the meeting month contract, multiplied by the ratio of total days in the month to days remaining after the meeting (Kuttner method scaling).",
+      "Third metric, long-term yield decomposition: Decompose the 10-year yield into the average expected short-term rate and the term premium to determine what share of the yield movement is due to changes in path expectations.",
+      "Implied futures rates and market probabilities are not unbiased forecasts and contain risk premiums; call them 'market pricing,' not 'certain expectation.'"
+     ]
+    },
+    {
+     "h": "Example using today's data: The 2027 path in numbers",
+     "t": [
+      "Post-meeting futures contracts priced in an average rate of 4.64% by June 2027 against the current 4.14%; the 0.50 percentage point difference implies 2 hikes of 25 basis points, which is consistent with the 4.6% median of members' projections for 2027 and its 0.5 percentage point difference with the 4.1% of 2026.",
+      "The Kalshi prediction market on December 15 showed a 78% probability of a 25 basis point hike in January; the expected change from this scenario alone is 19.5 basis points. With the 80% reported on December 21, this number becomes 20 basis points; meaning most of the January step is already baked into prices.",
+      "Scaling the surprise: The meeting is on the 27th of a 31-day month, so the scaling factor is 7.75. If the implied rate of the January contract hypothetically rises by 2 basis points on the day of the meeting, the meeting surprise is estimated at 15.5 basis points. The large coefficient shows why one should use the following month's contract for end-of-month meetings.",
+      "10-year decomposition: According to the San Francisco Fed's estimate, the 5.06% yield on December 21 consists of 3.74% average expected short-term rate and 1.32% term premium; the share of the expected component is about 73.91%. Simultaneously, the 2-year yield has risen from 4.74% to 4.86%, i.e., 12 basis points."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Prediction market probabilities and futures prices have risk premiums and liquidity constraints and may be noisy around year-end. Term premium decomposition is also the output of a model and gives a different number with another model; report the discrepancy as uncertainty.",
+      "Do not consider the market's non-directional reaction to the decision as an error; if the path was already priced in, its confirmation can lead to a drop in yields. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before the meeting, calculate the number of priced-in steps from the implied futures rate.",
+    "Measure the meeting surprise by scaling the remaining days of the month.",
+    "Read the change in the 2-year yield alongside members' projections.",
+    "Decompose the 10-year yield into the expected component and the term premium.",
+    "Record the source and time of every market probability."
+   ],
+   "mistakes": [
+    "Equating the decision itself with the monetary policy surprise.",
+    "Reading market probabilities as forecasts without a risk premium.",
+    "Using the meeting month contract for end-of-month meetings without regard for the increase in the scaling factor.",
+    "Ignoring the path factor and focusing only on the current rate."
+   ],
+   "terms": [
+    [
+     "Fed Funds Futures",
+     "A futures contract that settles on the average effective federal funds rate in the expiration month."
+    ],
+    [
+     "Path Factor",
+     "The surprise component related to future rate expectations, separate from the current rate surprise."
+    ],
+    [
+     "Term Premium",
+     "The portion of the long-term yield that exceeds the average expected short-term rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی گۆڕانکارییەکانی چاوەڕوانییەکانی بازار لە ڕێگەی ڕێژەی سوودەوە",
+   "dek": "فێربوونی کەمکردنەوەی ئەوەی کە بازار چ ڕێگەیەک بۆ ڕێژەی سوود بەهای بۆ دانوستان داناوە، چ بەشێکی بڕیارێک شۆک بووە، و گۆڕانی ڕێگە چ پشکێکی لە جووڵەی قازانجەکاندا هەیە، بە بەکارهێنانی داهاتووی سندوقەکانی فیدراڵی و داتاکانی دوای کۆبوونەوەی ٩ی کانونی یەکەم.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی ڕێژەی سوود کە چاوەڕوان دەکرا، ئەو ڕێگەیەی کە گۆڕا",
+     "t": [
+      "فیدراڵ ڕێزۆڤ لە ٩ی کانونی یەکەم بە دەنگدانی یەکدەنگ ڕێژەی سوودی ٢٥ خاڵی بنەڕەتی بەرزکردەوە و گەیاندە مەودای ٤.٠٠ تا ٤.٢٥ درصد. خۆی بڕیارەکە شۆک نەبوو؛ ئەوەی گۆڕا ڕێگەی داهاتوو بوو: ناوەندی پێشبینی ئەندامان بۆ ڕێژەی سوودی فیدراڵی لە کۆتایی ٢٠٢٧ گەیشتە ٤.٦ درصد، واتە دوو بەرزکردنەوەی چارەکە سەدی لە ساڵی داهاتوودا، لە کاتێکدا لە کۆبوونەوەی ئەیلوولدا هیچ بەرزکردنەوەیەک پێشبینی نەکرابوو، و ٨ کەس لە ١٨ ئەندام ئەگەری بەرزکردنەوەی سێیەمیان باس کرد.",
+      "کاردانەوەی بازار پێچەوانەی تێگەیشتنی سروشتی بوو: S&P 500 لە ڕۆژی بڕیارەکەدا بە ٠.٠١ درصد گۆڕانکاری لەسەر ٧,٢٥٧.٤٥ مایەوە، دۆلار لە دوای بەرزبوونەوەی سەرەتایی نزیکەی ٠.١٤ درصد نزمتر داخرا و قازانجی دەی ساڵە ٥.٥ خاڵی بنەڕەتی دابەزی. لە کۆتایی هەمان هەفتەدا قازانجی دەی ساڵە ١٣ خاڵی بنەڕەتی نزمتر لەسەر ٤.٨٨ درصد و دوو ساڵە ٥ خاڵی بنەڕەتی نزمتر لەسەر ٤.٧٤ درصد بوو.",
+      "ئێستا بازار بۆ کۆبوونەوەی ٢٧ی کانوونی دووەم نزیکەی ٨٠ درصد ئەگەری بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی و بۆ ئادار کەمێک زیاتر لە ٥٠ درصد ئەگەری بەرزکردنەوەیەکی تری نرخدان داناوە. قازانجی دوو ساڵە لە ٢١ی کانونی یەکەم ٤.٨٦ درصد و قازانجی دەی ساڵە لە دوایین تۆماری ماڵپەڕەکەدا ٥.٠٢ درصدە؛ لە هەمان تۆماردا، پێوەرەی دۆلار لەسەر ١٠٦.١٦ بە گەشەی مانگانەی ٢.١٨ درصد و S&P 500 لەسەر ٧٣٤٩.١٦ دایە."
+     ]
+    },
+    {
+     "h": "چەمک: بەشی پێشبینیکراو، بەشی شۆک و هۆکاری ڕێگە",
+     "t": [
+      "هەر بڕیارێکی سیاسەتی دراو دوو بەشی هەیە: ئەو بەشەی کە بازار پێشتر لە نرخەکاندا جێگیر کردووە (پێشبینیکراو) و ئەو بەشەی کە شۆکە. گرێبەستەکانی داهاتووی سندوقەکانی فیدراڵی (Fed Funds Futures) ئەم جیاکردنەوەیە دەکرەوێنن، چون چونکە نرخەکەیان تێکڕای ڕێژەی چاوەڕوانکراوی مانگی پێگەیشتن نیشان دەدات.",
+      "بەڵام یەک ژمارە بەس نییە. گورکاینک، ساک و سوانسون دەرخستن کە کاریگەریی سیاسەتی دراو لەسەر نرخی سامانەکان بە دوو هۆکار ڕوون دەکرێتەوە: «هۆکاری ئامانج» واتە شۆک لە ڕێژەی ئێستادا، و «هۆکاری ڕێگە» واتە گۆڕانی چاوەڕوانییەکان لە ڕێژەکانی داهاتوو کە زیاتر بە ڕاگەیەندراو و ڕێنمایی داهاتووی لیژنەکەوە بەستراوە.",
+      "لە ڕۆژانی کۆبوونەوەدا، گۆڕانی قازانجی دوو ساڵە بە پێوەری ئاسانی هۆکاری ڕێگە و گۆڕانی گرێبەستی داهاتووی مانگی ئێستا بە پێوەری هۆکاری ئامانج لەبەر چاو بگرن."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بازار کاردانەوەی بۆ شۆک دەبێت، نه بۆ خودی بڕیارەکە",
+     "t": [
+      "کاتنێر (٢٠٠١، Journal of Monetary Economics) بە داتای داهاتووی سندوقەکانی فیدراڵی نیشانی دا کە کاردانەوەی ڕێژەی قەرزەکان بۆ گۆڕانکارییە پێشبینیکراوەکان بە پراکتیکی سفرە، لە کاتێکدا کاردانەوەی بۆ گۆڕانکارییە چاوەڕواننەکراوەکان گەورە و زۆر واتادارە. هەمان دۆزینەوە ڕوون دەکاتەوە کە بۆچی بەرزکردنەوەی بە تەواوی پێشبینیکراوی ٩ی کانونی یەکەم قازانجی بەرز نەکردەوە.",
+      "گورکاینک، ساک و سوانسون (٢٠٠٥، International Journal of Central Banking) بە داتای ناو ڕۆژ لە ساڵی ١٩٩٠ نیشانیان دا کە یەک هۆکار بۆ ڕوونکردنەوەی کاریگەریی سیاسەتی دراو بەس نییە و ڕاگەیەندراوەکان کاریگەرییەکی زۆر گەورەتریان لەسەر قازانجی درێژخایەن هەیە. هەمان نووسەران لە ٢٠٠٧ (Journal of Business and Economic Statistics) نیشانیان دا کە داهاتووی سندوقەکانی فیدراڵی لە پێشبینیکردنی سیاسەتی دراو تا ئاسۆی شەش مانگ لەسەر ئامرازەکانی تر سەرکەوتترن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کەمکردنەوەی گۆڕانی ڕێگە لە سێ پێوەردا",
+     "t": [
+      "پێوەری یەکەم، ڕێگەی شاراوە: ڕێژەی شاراوەی داهاتوو لە ئاسۆی مەبەستدا کەمکردنەوەی ڕێژەی ئێستا، دابەشکردنی بە قەبارەی هەنگاوێکی ٢٥ خاڵی بنەڕەتی، ژمارەی هەنگاوە بەهاپێدراوەکان دەدات.",
+      "پێوەری دووەم، شۆکی کۆبوونەوە: گۆڕانی یەک ڕۆژی ڕێژەی شاراوەی گرێبەستی مانگی کۆبوونەوە، لێکتان لە ڕێژەی گشت ڕۆژەکانی مانگ بۆ ڕۆژە ماوەکان دوای کۆبوونەوە (پێوەرکردنی ڕێبازی کاتنێر).",
+      "پێوەری سێیەم، جیاکردنەوەی قازانجی درێژخایەن: قازانجی دەی ساڵە دابەش بکە بۆ تێکڕای ڕێژەی کورتخایەنی چاوەڕوانکراو و قازانجی کات تا دیار بێت گۆڕانی چاوەڕوانییەکانی ڕێگە چ پشکێکی لە جووڵەی قازانجەکەدا هەیە.",
+      "ڕێژەی شاراوەی داهاتوو و ئەگەرەکانی بازار پێشبینی بێ لارین و قازانجی مەترسییان هەیە; ئەوانە بە «بەهای بازاڕ» ناوبنەن، نه «چاوەڕوانی یەکجاری»."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێگەی ٢٠٢٧ بۆ ژمارە",
+     "t": [
+      "گرێبەستەکانی داهاتوو دوای کۆبوونەوە، تێکڕای ڕێژەی ٤.٦٤ درصدی تا حوزەیرانی ٢٠٢٧ بەرامبەر ٤.١٤ درصدی ئێستا نرخیان بۆ دانا؛ جیاوازی ٠.٥٠ خاڵی درصد واتە ٢ بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی، کە لەگەڵ ناوەندی ٤.٦ درصدی پێشبینی ئەندامان بۆ ٢٠٢٧ و جیاوازی ٠.٥ خاڵیی لەگەڵ ٤.١ درصدی ساڵی ٢٠٢٦ هاوئاهەنگە.",
+      "بازاری پێشبینی کالشی لە ١٥ی کانونی یەکەم ئەگەری بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی لە کانوونی دووەمدا بە ٧٨ درصد نیشان دەدا; گۆڕانی چاوەڕوانکراو تەنها لەم سیناریۆوە ١٩.٥ خاڵی بنەڕەتییە. بە ٨٠ درصدی ڕاگەیەندراو لە ٢١ی کانونی یەکەمدا، هەمان ژمارە دەبێتە ٢٠ خاڵی بنەڕەتی; واتە زۆربەی هەنگاوی کانوونی دووەم لە ئێستاوە لە نرخەکاندا جێگیر بووە.",
+      "پێوەرکردنی شۆک: کۆبوونەوە لە ڕۆژی ٢٧ی مانگێکی ٣١ ڕۆژیدایە، بۆیە ضریبی پێوەرەکە ٧.٧٥ە. ئەگەر ڕێژەی شاراوەی گرێبەستی کانوونی دووەم لە ڕۆژی کۆبوونەوەدا بە شێوەی خەیاڵی ٢ خاڵی بنەڕەتی بەرز ببێتەوە، شۆکی کۆبوونەوە ١٥.٥ خاڵی بنەڕەتی مەزن دەکرێت. ضریبی گەورە نیشان دەدات کە بۆچی بۆ کۆبوونەوەکانی کۆتایی مانگ دەبێت لە گرێبەستی مانگی دواتر کەڵک وەربگیرێت.",
+      "جیاکردنەوەی دەی ساڵە: بەپێی مەزەندەی فیدراڵ ڕێزۆڤی سانفرانسیسکۆ، قازانجی ٥.٠٦ درصدی لە ٢١ی کانونی یەکەم لە ٣.٧٤ درصدی تێکڕای ڕێژەی کورتخایەنی چاوەڕوانکراو و ١.٣٢ درصدی قازانجی کات پێکهاتووە; پشکی بەشی چاوەڕوانکراو نزیکەی ٧٣.٩١ درصدە. هاوکات قازانجی دوو ساڵە لە ٤.٧٤ بۆ ٤.٨٦ درصد، واتە ١٢ خاڵی بنەڕەتی بەرز بووەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دور بکەوینەوە",
+     "t": [
+      "ئەگەرەکانی بازاری پێشبینی و نرخی داهاتوو قازانجی مەترسی و سنوورداریی نەختینەییان هەیە و لە دەورووبەری کۆتایی ساڵدا ڕەنگە بشێوێن. جیاکردنەوەی قازانجی کاتیش دەرئەنجامی مۆدێلێکە و لەگەڵ مۆدێلێکی تردا ژمارەیەکی جیاواز دەدات; جیاوازییەکە وەک نەبوونی دڵنیایی ڕابگەیەنن.",
+      "کاردانەوەی هاوڕێ نەبوونی بازارەکان لەگەڵ بڕیارەکەدا بە هەڵە مەتۆرە؛ ئەگەر ڕێگەکە پێشتر بەهای بۆ دابنرابێت، پەسەندکردنەکەی دەتوانێت ببێتە هۆی دابەزینی قازانج. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش کۆبوونەوە، ژمارەی هەنگاوە بەهاپێدراوەکان لە ڕێژەی شاراوەی داهاتووەکانەوە هەژمار بکەن.",
+    "شۆکی کۆبوونەوە بە پێوەرکردنی ڕۆژە ماوەکانی مانگ هەڵسەنگێنن.",
+    "گۆڕانی قازانجی دوو ساڵە لە تەنیشت پێشبینی ئەندامانەوە بخوێننەوە.",
+    "قازانجی دەی ساڵە بۆ بەشی چاوەڕوانکراو و قازانجی کات جیا بکەنەوە.",
+    "سەرچاوە و کاتی هەر ئەگەرێکی بازار تۆمار بکەن."
+   ],
+   "mistakes": [
+    "بەرامبەر دانانی خودی بڕیارەکە لەگەڵ شۆکی سیاسەتی دراودا.",
+    "خوێندنەوەی ئەگەرەکانی بازار وەک پێشبینییەکی بێ قازانجی مەترسی.",
+    "کەڵک وەرگرتن لە گرێبەستی مانگی کۆبوونەوە بۆ کۆبوونەوەکانی کۆتایی مانگ بەبێ گرنگیدان بە گەورەبوونی ضریبی پێوەرەکە.",
+    "پشتگوێ خستنی هۆکاری ڕێگە و تەرکیز تەنها لەسەر ڕێژەی ئێستا."
+   ],
+   "terms": [
+    [
+     "Fed Funds Futures",
+     "گرێبەستی داهاتوو کە لەسەر تێکڕای ڕێژەی کاریگەری سندوقەکانی فیدراڵی لە مانگی پێگەیشتندا یەکلایی دەبێتەوە."
+    ],
+    [
+     "Path Factor",
+     "بەشی شۆک پەیوەندیدار بە چاوەڕوانییەکانی ڕێژەکانی داهاتوو، جیا لە شۆکی ڕێژەی ئێستا."
+    ],
+    [
+     "Term Premium",
+     "بەشێک لە قازانجی درێژخایەن کە لە تێکڕای ڕێژەی کورتخایەنی چاوەڕوانکراو تێپەڕ دەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2155,5 +2317,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:38+00:00"
+  }
  }
 }

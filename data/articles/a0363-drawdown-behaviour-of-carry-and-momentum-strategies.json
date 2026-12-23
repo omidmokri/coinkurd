@@ -403,6 +403,178 @@
      "رشتهٔ نادر و پایدار زیان مومنتوم که هم‌زمان با بازگشت بازار پس از افت رخ می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Drawdown Behavior in Carry and Momentum Strategies",
+   "dek": "Understand the origins of drawdowns in carry trades and momentum, and quantify the depth, duration, and recovery time of drawdowns by accounting for the Federal Reserve and Bank of Japan interest rate differential, USD/JPY implied volatility, and the decline in quantitative factors in 2026.",
+   "sections": [
+    {
+     "h": "Two Hawkish Central Banks and a Fragile Carry Trade",
+     "t": [
+      "On December 9, 2026, the Federal Reserve set the interest rate range to 4.00% to 4.25%, and USD/JPY moved from 161.25 to 161.58 at the moment of the announcement. Nine days later, the Bank of Japan raised the reference rate by 25 bp to 1.5%. According to site data, USD/JPY closed at 161.684 on December 22, with a weekly change of -0.22% and an annual change of 3.41%.",
+      "In emerging markets, BNY flow data indicates that these currencies are in their worst holding position since the first half of 2020; the primary factor pressuring the Euro-centric carry basket, including BRL, COP, and ZAR, has been realized volatility exceeding implied volatility, with these currencies moving more in the last six weeks than the options market had priced in.",
+      "In equities, the S&P 500 rose 5.22% in the week ending December 21, standing at 7349.16 points; sharp reversals following a decline are precisely the conditions where momentum strategies are vulnerable. In July 2026, systematic long-short managers also posted losses of 3.1% and 2.1% in two consecutive weeks, the weakest period since December 2023."
+     ]
+    },
+    {
+     "h": "Drawdown: Depth, Duration, and Recovery Time",
+     "t": [
+      "Drawdown is the distance of the current portfolio value from its previous peak, and Maximum Drawdown (MDD) is the largest loss from a peak to the subsequent trough; this metric indicates how persistent losses can be. Magdon-Ismail and Atiya demonstrated the analytical relationship between MDD, average return, and the Sharpe ratio, proposing scaling laws to compare track records of different lengths.",
+      "The Calmar ratio divides the average annual return of the last 36 months by the maximum drawdown of the same period. Beyond depth, two other dimensions are important: duration of the drawdown (from peak to trough) and recovery time (from trough to a new peak). Carry and momentum exhibit different behaviors across these three dimensions.",
+      "Carry is the expected return assuming prices remain constant, and Koijen, Moskowitz, Pedersen, and Vrugt have shown that it predicts returns in stocks, bonds, commodities, credit, and options, but is exposed to risks of global recession, liquidity, and volatility. Momentum bets on the continuation of past trends. Carry drawdowns are usually sudden and caused by position unwinding, while momentum drawdowns occur during sharp market reversals following a crash."
+     ]
+    },
+    {
+     "h": "Research Evidence on Carry and Momentum Crashes",
+     "t": [
+      "Brunnermeier, Nagel, and Pedersen showed that exchange rate movements between high-interest and low-interest currencies exhibit negative skewness because carry trades are suddenly closed during periods of reduced risk appetite and funding liquidity. Carry losses reduce future crash risk but increase the price of this risk.",
+      "Menkhoff et al. found that the returns of high-interest currencies are negatively correlated with global currency volatility innovations, and this factor explains more than 90% of the cross-sectional excess returns of five carry portfolios; carry has poor returns during times of unexpectedly high volatility and market turmoil.",
+      "Daniel and Moskowitz showed that despite positive average returns across various asset classes, momentum has rare and persistent strings of negative returns; these crashes are somewhat predictable and occur in panic states, following market declines and high volatility, coinciding with market reversals. The dynamic version based on mean-variance momentum prediction nearly doubles the alpha and Sharpe ratio of the static version."
+     ]
+    },
+    {
+     "h": "A Framework for Monitoring Drawdowns in Two Strategies",
+     "t": [
+      "For carry, construct the carry-to-volatility ratio: the interest rate differential divided by one-year implied volatility. The smaller this ratio, the more a typical exchange rate move consumes the entire annual carry.",
+      "Read implied skewness from the 25-delta risk reversal. A negative USD/JPY risk reversal means the market is paying a higher premium to hedge against Yen strengthening (a carry crash); the same negative skewness described by Brunnermeier et al.",
+      "For momentum, monitor the strategy's realized volatility and market state following a decline, and adjust position size using the inverse of predicted variance.",
+      "Combining carry and momentum does not provide perfect diversification: both suffer during turmoil accompanied by high volatility, although at different timings."
+     ]
+    },
+    {
+     "h": "USD/JPY Carry and Momentum Drawdown with Real Numbers",
+     "t": [
+      "Step 1, Annual Carry: The midpoint of the Fed range (4.00 + 4.25) / 2 is 4.125%; with the Bank of Japan's 1.5% rate, the rate differential is approximately 2.625% per year. This is a simplification, as the actual funding rate depends on maturity and the counterparty.",
+      "Step 2, Carry-to-Volatility: The one-year implied volatility of USD/JPY on December 22 is 7.93%; the ratio of 2.625 to 7.93 is approximately 0.331. This means a one-standard-deviation annual move wipes out more than 3 times the carry. The one-month risk reversal is -1.59, indicating that hedging a carry crash is more expensive than hedging its continuation.",
+      "Step 3, Drawdown in Dollars: For a hypothetical $100,000 position, one year of carry is approximately $2,625. A hypothetical 5% USD/JPY decline creates a $5,000 loss, which is 1.90 years of carry; if monthly returns are assumed constant, recovering this drawdown takes about 23 months.",
+      "Step 4, Momentum: Two consecutive losses of 3.1% and 2.1% in July compound to a 5.13% drawdown. If a strategy with a hypothetical 8% annual return has this as its largest drawdown, its Calmar ratio is about 1.56; it only takes a second 3.1% loss for the depth to reach about 8.1% and the Calmar to fall below 1."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Historical MDD is a sample, not a ceiling: With a longer track record, the maximum observed drawdown naturally becomes larger, and comparing two strategies with different track records without scaling is misleading. In carry, realized volatility higher than implied, as BNY reported regarding the emerging basket, is a sign that the option-based stop-loss is underestimated.",
+      "On central bank decision days, price gaps can cause stop-losses to execute with slippage, making the actual drawdown larger than the model's drawdown; leverage multiplies this effect. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the carry-to-implied-volatility ratio before entering.",
+    "Monitor the 25-delta risk reversal to gauge implied skewness.",
+    "Record the depth, duration, and recovery time of drawdowns separately.",
+    "Adjust momentum position size with predicted volatility.",
+    "Keep the central bank calendar for both sides of the currency pair alongside the carry position."
+   ],
+   "mistakes": [
+    "Judging carry solely based on rate differentials without considering volatility.",
+    "Assuming perfect diversification between carry and momentum during a crisis.",
+    "Comparing MDD of track records with different lengths without scaling.",
+    "Ignoring sharp market reversals as the primary risk for momentum."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "The largest loss from a peak to the subsequent trough in portfolio value."
+    ],
+    [
+     "Calmar Ratio",
+     "Average annual return divided by the maximum drawdown in the same period."
+    ],
+    [
+     "Crash Risk",
+     "Negative skewness of carry returns caused by sudden position unwinding during liquidity crunches."
+    ],
+    [
+     "Momentum Crash",
+     "The rare and persistent string of momentum losses that occurs simultaneously with market reversals following a decline."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری Drawdown لە ستراتیژەکانی carry و مومنتۆمدا",
+   "dek": "تێبگەن کە داڕمانی سەرمایە لە کری ترید و مومنتۆمدا لە کوێوە سەرچاوە دەگرێت و چۆن بەهۆی جیاوازیی ڕێژەی سووی فیدراڵ ڕەزێڤ و بانکی ژاپۆن، هەوسانی ناڕوونی USD/JPY و داڕمانی هۆکارە چەندایەتییەکان لە ساڵی 2026، قووڵی، درێژی و کاتی گەڕانەوەی داڕمانەکە بپێوَن.",
+   "sections": [
+    {
+     "h": "دوو بانکی ناوەندیی انقباضی و کری تریدێکی ناسک",
+     "t": [
+      "فیدراڵ ڕەزێڤ لە 9ی کانوونی یەکەمی 2026 مەودای ڕێژەی سووی گەیاندە 4.00 بۆ 4.25 کۆمەیس و USD/JPY لە کاتی ڕاگەیاندنەکەدا لە 161.25ـەوە بۆ 161.58 بەرز بووەوە. نۆ ڕۆژ دواتر بانکی ژاپۆن ڕێژەی بنەڕەتی 25 خاڵی بنەمای بەرز کردەوە و گەیاندە 1.5 کۆمەیس. لە داتای ماڵپەڕەکەدا، USD/JPY لە 22ی کانوونی یەکەمدا لە 161.684 داخرا، بە گۆڕانکاریی هەفتانەی -0.22 کۆمەیس و ساڵانەی 3.41 کۆمەیس.",
+      "لە بازاڕە تازەپێگەیشتووەکاندا، داتای ڕێڕەوی BNY دەردەخات کە دراوەکانی ئەم بازاڕانە لە خراپترین دۆخی پاراستندان لە نیوەی یەکەمی ساڵی 2020ەوە؛ هۆکاری سەرەکیی فشار لەسەر سەبەتەی کری یوورۆمەحوور کە بریتییە لە BRL، COP و ZAR، بەرزتر بوونی هەوسانی تحقق‌یافته لە هەوسانی ناڕوون بووە و ئەم دراوانە لە شەفتە هەفتەی ڕابردوودا زیاتر لەوەی بازاڕی ئۆپشن نرخبۆداناوە جووڵاون.",
+      "لە پشکەکاندا، S&P 500 لە هەفتەی کۆتاییهاتوو لە 21ی کانوونی یەکەمدا 5.22 کۆمەیس بەرز بووەوە و لە 7349.16 خاڵدا وەستا؛ گەڕانەوە توندەکان دوای داڕمان بەدیقەت هەمان ئەو دۆخەن کە تێیدا ستراتیژەکانی مومنتۆم لاوازن. لە تەمموزی 2026ـیشدا بەڕێوەبەرە سیستماتیکە بەرزـکۆتەکان لە دوو هەفتەی بەدوای یەکدا 3.1 و 2.1 کۆمەیس زیانیان کرد کە لاوازترین ماوە بوو لە کانوونی یەکەمی 2023ەوە."
+     ]
+    },
+    {
+     "h": "داڕمانی سەرمایە، قووڵی، درێژی و کاتی گەڕانەوە",
+     "t": [
+      "داڕمانی سەرمایە (Drawdown) مەودای نێوان بەهای ئێستای سەبەتە و بەرزترین لووتکەی پێشووە و زۆرترین داڕمانی سەرمایە (MDD) گەورەترین زیانە لە لووتکەیەکەوە بۆ بنکەی داهاتوو؛ ئەم پێوەرە دەردەخات کە زیانەکان تا چەند دەتوانن بەردەوام بن. مەگدۆن-ئیسماعیل و عەتیە پەیوەندیی شیکاریی MDDـیان لەگەڵ تێکڕای قازانج و ڕێژەی شارپ پیشان دا و یاساکانی پێوەرکردنیان بۆ بەراوردکردنی مێژووەکان بە درێژیی جیاواز پێشنیار کرد.",
+      "ڕێژەی کالمار (Calmar) تێکڕای قازانجی ساڵانەی 36 مانگی ڕابردوو دابەشی سەر زۆرترین داڕمانی سەرمایەی هەمان ماوە دەکات. سەرەڕای قووڵی، دوو ڕەهەندی تریش گرنگن: درێژیی داڕمان (لە لووتکەوە بۆ بنکە) و کاتی گەڕانەوە (لە بنکەوە بۆ لووتکەی نوێ). کری و مومنتۆم لەم سێ ڕەهەندەدا ڕەفتاری جیاوازیان هەیە.",
+      "کری (Carry) قازانجی چاوەڕوانکراو بە مەرجی نەگۆڕانەوەی نرخە و کۆین، مۆسکۆویتز، پیدرسن و ڤێرۆ دەریانخستووە لە پشکەکاندا، قەواڵەکان، کاڵاکان، متمانە و ئۆپشنەکاندا قازانج پێشبینی دەکات، بەڵام لە مەترسیی پاشەکشەی جیهانی، شلەمەنی و هەوسان دەترسێت. مومنتۆم لەسەر بەردەوامیی ڕەوتی ڕابردوو قیسمار دەکات. داڕمانی کری بە معمول لەسەرخۆ نییە و لە ئەنجامی کردنەوەی پۆزیشنەکانەوە ڕوودەدات و داڕمانی مومنتۆم لە گەڕانەوە توندی بازاڕدا دوای ڕووخان ڕوودەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی تووێژینەوە لەبارەی ڕووخانی کری و مومنتۆمەوە",
+     "t": [
+      "بڕۆنەرمایر، ناگل و پیدرسن دەریانخست کە جووڵەی ڕێژەی دراو لە نێوان دراوە قازانج-بەرزەکان و قازانج-نزمەکاندا چەماوەیی نەرێنیی هەیە، چونکە کری تریدەکان لە سەردەمەکانی کەمبوونەوەی خواستی مەترسی و شلەمەنیی دابینکردن بە شێوازێکی لەسەرخۆ نییە داخراون. زیانەکانی کری مەترسیی ڕووخانی داهاتوو کەم دەکاتەوە بەڵام نرخی ئەم مەترسییە بەرز دەکاتەوە.",
+      "مێنخۆف و هاوکارانی بۆیان دەرکەوت کە قازانجی دراوە قازانج-بەرزەکان لەگەڵ داهێنانی هەوسانی جیهانیی دراودا پەیوەندیی نەرێنیی هەیە و ئەم هۆکارە زیاتر لە 90 کۆمەیسی قازانجی زیادەی مەودایی پێنج سەبەتەی کری روونکە دەکاتەوە؛ کری لە کاتەکانی هەوسانی چاوەڕواننەکراوی بەرز و پشێویی بازاڕدا قازانجی لاوازە.",
+      "دانیێل و مۆسکۆویتز دەریانخست کە مومنتۆم سەرەڕای قازانجی تێکڕای ئەرێنی لە چینە جیاوازەکانی داراییدا، زنجیرەی دەگمەن و بەردەوامی لە قازانجی نەرێنی هەیە؛ ئەم ڕووخانانە تا ڕادەیەک پێشبینیکراون و لە دۆخی تۆقیندا، دوای داڕمانی بازاڕ و بە هەوسانی بەرزەوە، هاوکات لەگەڵ گەڕانەوەی بازاڕدا ڕوودەدەن. وەشانی پوویا بنەمادار لەسەر پێشبینیکردنی تێکڕا و ڤاریانس مومنتۆم، ئەلفا و ڕێژەی شارپی وەشانی جێگیر بە نزیکەیی دوو هێندە دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی بەدواداچوونی داڕمان لە دوو ستراتیژدا",
+     "t": [
+      "بۆ کری، ڕێژەی کری بۆ هەوسان دروست بکەن: جیاوازیی ڕێژەی سوو دابەشی هەوسانی ناڕوونی ساڵانە. هێندەی ئەم ڕێژەیە بچووکتر بێت، جووڵەیەکی ئاسایی ڕێژەی دراو زیاتر لە کۆی کری ساڵانە دەبلێ.",
+      "چەماوەیی ناڕوون لە مەترسیی ڕیۆرسالی 25 دێڵتا بخوێننەوە. مەترسیی ڕیۆرسالی نەرێنیی USD/JPY واتە بازاڕ بۆ داپۆشینی بەهێزبوونی یەن (ڕووخانی کری) تێچووی زیاتر دەدات؛ هەمان چەماوەیی نەرێنی کە بڕۆنەرمایر و هاوکارانی باسیان کردووە.",
+      "بۆ مومنتۆم، هەوسانی تحقق‌یافتەی ستراتیژ و دۆخی بازاڕ دوای داڕمان بەدواداچوون بۆ بکەن و قەبارەی پۆزیشن بە پێچەوانەی ڤاریانسی پێشبینیکراو ڕێک بخەن.",
+      "تێکەڵکردنی کری و مومنتۆم جۆراوجۆریی تەواو نادات: هەردووکیان لە پشێویی هاوڕێ لەگەڵ هەوسانی بەرزدا زیانیان پێ دەگات، هەرچەندە لە کاتداندا جیاوازن."
+     ]
+    },
+    {
+     "h": "کریمایەتیی USD/JPY و داڕمانی مومنتۆم بە ژمارەی ڕاستەقینە",
+     "t": [
+      "هەنگاوی 1، کری ساڵانە: ناوەڕاستی مەودای فیدراڵ ڕەزێڤ (4.00 + 4.25) / 2 یەکسانە بە 4.125 کۆمەیس؛ بە ڕێژەی 1.5 کۆمەیسی بانکی ژاپۆن، جیاوازیی ڕێژە نزیکەی 2.625 کۆمەیسە لە ساڵێکدا. ئەمە ئاسانکارییە، چونکە ڕێژەی راستەقینەی دابینکردن بەسەر بەرواری کۆتایی و لایەنی مامەڵە بەستراوە.",
+      "هەنگاوی 2، کری بۆ هەوسان: هەوسانی ناڕوونی ساڵانەی USD/JPY لە 22ی کانوونی یەکەمدا 7.93 کۆمەیسە؛ ڕێژەی 2.625 بۆ 7.93 نزیکەی 0.331ـە. واتە جووڵەیەکی یەک لادانی پێوەرەی ساڵانە زیاتر لە 3 هێندەی کری لەناودەبات. مەترسیی ڕیۆرسالی یەک مانگی -1.59ـە و دەردەخات کە داپۆشینی ڕووخانی کری گرانترە لە داپۆشینی بەردەوامبوونی.",
+      "هەنگاوی 3، داڕمان لە دۆلاردا: بۆ پۆزیشنی خەیاڵی 100000 دۆلاری، کری ساڵێک نزیکەی 2625 دۆلارە. داڕمانی خەیاڵی 5 کۆمەیسی USD/JPY زیانێکی 5000 دۆلاری دروست دەکات، واتە 1.90 ساڵی کری؛ ئەگەر قازانجی مانگانە بە جێگیر دانەنرێت، گەڕانەوەی ئەم داڕمانە نزیکەی 23 مانگ دەخایەنێت.",
+      "هەنگاوی 4، مومنتۆم: دوو زیانی بەدوای یەکی 3.1 و 2.1 کۆمەیسی لە تەمموزدا بە شێوەی لێکدراو داڕمانێکی 5.13 کۆمەیسی دروست دەکات. ئەگەر ستراتیژێک بە قازانجی ساڵانەی خەیاڵی 8 کۆمەیس گەورەترین داڕمانی هەر ئەمە بێت، ڕێژەی کالماری نزیکەی 1.56ـە؛ بەسە کە داڕمانی دووەمی 3.1 کۆمەیسی دووبارە بێتەوە بۆ ئەوەی قووڵی بگاتە نزیکەی 8.1 کۆمەیس و کالمار بێتە ژێر 1."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "MDD مێژوویی نموونەیەکە، نەک بنکە: بە مێژووی درێژترەوە، زۆرترین داڕمانی بینراو بە شێوازێکی سروشتی گەورەتر دەبێت و بەراوردکردنی دوو ستراتیژ بە مێژووی جیاوازەوە بێ پێوەرکردن هەڵخەڵەتێنەرە. لە کریدا، هەوسانی تحقق‌یافتەی بەرزتر لە ناڕوون، هەروەک BNY لەبارەی سەبەتەی تازەپێگەیشتووەوە ڕاپۆرتی کردووە، نیشانەی ئەوەیە کە سنووری زەرەری بنەمادار لەسەر ئۆپشن کەمتر خەمڵێنراوە.",
+      "لە ڕۆژانی بڕیاری بانکی ناوەندیدا، کەلێنی نرخ دەتوانێت سنووری زەرەر بە خلیسکانی جێبەجێکردنەوە بشکێنێت و داڕمانی ڕاستەقینەی سەرمایە لە داڕمانی مۆدێل زیاتر بکات؛ ئەڤرێج ئەم کاریگەرییە چەند قات دەکات. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی کری بۆ هەوسانی ناڕوون پێش چوونەژوورەوە هەژمار بکەن.",
+    "مەترسیی ڕیۆرسالی 25 دێڵتا بۆ پێوانەکردنی چەماوەیی ناڕوون بەدواداچوون بۆ بکەن.",
+    "قووڵی، درێژی و کاتی گەڕانەوەی داڕمان بە جیایی تۆمار بکەن.",
+    "قەبارەی پۆزیشنی مومنتۆم بە هەوسانی پێشبینیکراو ڕێک بخەن.",
+    "تقویمی بانکی ناوەندیی دوو لای جفت دراوەکە لە تەنیشت پۆزیشنی کریەوە هەبێت."
+   ],
+   "mistakes": [
+    "دادگاییکردن لەبارەی کری تەنها لەسەر بنەمای جیاوازیی ڕێژە بە بێ سەیرکردنی هەوسان.",
+    "دانانی مەرجی جۆراوجۆریی تەواو لە نێوان کری و مومنتۆمدا لە قەیراندا.",
+    "بەراوردکردنی MDD مێژووەکان بە درێژیی جیاوازەوە بێ پێوەرکردن.",
+    "گوێنەدان بە گەڕانەوەی توندی بازاڕ وەک مەترسیی سەرەکیی مومنتۆم."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "گەورەترین زیان لە لووتکەیەکەوە بۆ بنکەی داهاتوو لە بەهای سەبەتەدا."
+    ],
+    [
+     "Calmar Ratio",
+     "تێکڕای قازانجی ساڵانە دابەشی سەر زۆرترین داڕمانی سەرمایە لە هەمان ماوەدا."
+    ],
+    [
+     "Crash Risk",
+     "چەماوەیی نەرێنیی قازانجی کری کە لە ئەنجامی داخستنی لەسەرخۆ نەبوونی پۆزیشنەکان لە کاتی کەمبوونەوەی شلەمەنییدا ڕوودەدات."
+    ],
+    [
+     "Momentum Crash",
+     "زنجیرەی دەگمەن و بەردەوامی زیانی مومنتۆم کە هاوکات لەگەڵ گەڕانەوەی بازاڕدا دوای داڕمان ڕوودەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1637,5 +1809,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:15+00:00"
+  }
  }
 }

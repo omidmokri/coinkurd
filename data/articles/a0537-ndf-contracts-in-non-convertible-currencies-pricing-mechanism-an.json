@@ -406,6 +406,170 @@
      "نرخ مرجع؛ نرخ رسمی یا توافقی که در تاریخ تعیین، مبنای محاسبهٔ تسویهٔ NDF قرار می‌گیرد."
     ]
    ]
+  },
+  "en": {
+   "title": "NDF contracts in non-convertible currencies: pricing mechanism and difference from the domestic rate",
+   "dek": "A theoretical and practical guide to Non-Deliverable Forward (NDF) contracts in currencies such as the won, rupee, and yuan; from USD cash settlement and implied interest rates to the reason for the gap between the offshore price and the domestic rate, with step-by-step calculations based on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Won at a two-year low and the NDF market at peak volume",
+     "t": [
+      "According to Kyunghyang on December 8, the USD/KRW rate reached the 1,310 won range in intraday trading and closed the week at 1,320.2 won; the lowest weekly close was 1,314.4 won, which is the lowest level since September 30, 2024. The won is one of the currencies for which a large portion of foreign hedging is conducted in the NDF market.",
+      "According to the Korea Herald, the won-dollar pair accounted for 20.4% of the global average daily NDF volume in 2025, compared to 18.7% in 2022, and the total daily volume of the NDF market grew by 28.6% over three years, rising from 259.1 to 333.2 billion USD.",
+      "In the yuan, two prices are also seen simultaneously: the offshore yuan (CNH) fell to 6.6996 against the dollar on December 14, while the central bank of China's reference rate was set at 6.7057 on the same day. According to the site's data, the dollar index closed at 106.16 on December 21 with a one-year change of 7.85%; on the same day, Korea's KOSPI closed at 5290.34 with a one-year change of 27.68%, and India's Nifty 50 closed at 25562.55 with a one-year change of -0.76%; assets whose currency risk for foreign investors can be hedged with won and rupee NDFs."
+     ]
+    },
+    {
+     "h": "Concept: A forward contract where no currency is exchanged",
+     "t": [
+      "An NDF is a short-term cash-settled currency forward contract: at maturity, the parties only settle the difference between the contract rate and the prevailing reference rate, and the notional amount is never exchanged. Most NDFs are settled in USD, and the cash flow is equal to the difference between the NDF rate and the spot rate multiplied by the notional amount.",
+      "In a freely convertible currency, the forward rate is constructed from the spot rate and the interest rate differential of the two currencies via Covered Interest Parity. In a non-convertible currency, the foreign investor does not have full access to the domestic money market; therefore, the NDF rate is determined by foreign supply and demand, from which an \"implied foreign interest rate\" can be extracted. The BIS has shown that these implied rates differ significantly from domestic rates.",
+      "“Inflation and restrictions taught people that an asset is not just a number; the ability to hold it and move it is part of its value too.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Deviation from interest rate parity and spillover to the domestic market",
+     "t": [
+      "Cerutti and Zhou in the IMF Economic Review showed that deviations from covered interest rate parity in emerging market currencies are wider and more volatile than in most G10 currencies, and offshore deviations are sensitive to the risk-bearing capacity of currency traders, while evidence of the effect of sovereign default risk and currency intervention is weak.",
+      "Schmittmann in an IMF working paper showed that NDFs price in significant depreciation during periods of stress, including COVID-19; the influence between the NDF and the domestic market is bidirectional, and during the pandemic, there was evidence of NDF leadership for several currencies; the policy approach of Asian countries also varies significantly.",
+      "Historical example: According to the BIS, on January 6, 2016, the gap between the domestic and offshore yuan reached 14 fen, and the CNH and NDF markets priced in 2.5% and 3% three-month depreciation, respectively; simultaneously, capital outflows of 80 billion USD were reported."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three figures that must be viewed simultaneously",
+     "t": [
+      "Domestic spot rate or reference rate: It is the basis for settlement and may be fixed during domestic trading hours or by the central bank's determination.",
+      "NDF rate: Contains the foreign market's expectation along with the cost of USD funding and traders' capital constraints; convert it to an implied rate using the USD interest rate.",
+      "Domestic interest rate: The difference between it and the implied NDF rate is the domestic-offshore gap; a sudden widening of this gap is usually a sign of capital outflow pressure or expectation of depreciation."
+     ]
+    },
+    {
+     "h": "Example using today's data: Implied won rate and USD settlement",
+     "t": [
+      "Step 1, USD discounting: The SOFR rate on November 30 was 4.03%. For a 3-month horizon (0.25 years), the USD growth factor is 1.010075.",
+      "Step 2, Implied won rate: With a spot rate of 1,320.2 and a hypothetical 3-month NDF rate of 1,310.0, the forward-to-spot ratio is 0.992274; multiplying this by the USD factor of 1.002271 results in an implied annual won interest rate of approximately 0.91%.",
+      "Step 3, Gap with the domestic rate: If we assume the 3-month domestic won interest rate is 2.5%, the implied NDF rate is about 1.59 percentage points lower; this is the deviation from interest rate parity which, according to research, is wider and more volatile in emerging market currencies.",
+      "Step 4, Cash settlement: A USD buyer in an NDF with a hypothetical notional amount of 10,000,000 USD and a rate of 1,310, if the maturity reference rate is, for example, 1,330, earns 200,000,000 won, which is settled in USD at approximately 150,375.94 USD; without a single won being moved.",
+      "Step 5, Yuan domestic-offshore gap: The reference rate of 6.7057 minus the offshore yuan of 6.6996 equals 0.0061 yuan, which is about 0.091%; much less than the 14 fen gap of January 2016, which was about 22.95 times this figure."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Basis risk: Settlement is based on the reference rate, not the rate at which you actually buy and sell the currency; during periods of stress, the NDF may price in severe depreciation and the gap with the domestic market may suddenly widen.",
+      "The implied NDF rate is not a forecast of the future rate; part of it is the cost of USD funding and traders' balance sheet constraints. Capital regulations and central bank interventions also differ in each country. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify the settlement reference rate and its source before analysis.",
+    "Convert the NDF rate to an implied rate using the USD interest rate with the same horizon.",
+    "Compare the implied rate with the domestic interest rate of the same maturity.",
+    "Track the gap between the domestic and offshore rates as a time series, not as a single day.",
+    "Examine the NDF market share and volume of each currency to assess liquidity."
+   ],
+   "mistakes": [
+    "Interpreting the NDF rate as a definitive forecast of the future rate.",
+    "Equating the implied NDF rate with the domestic interest rate.",
+    "Ignoring the basis risk between the reference rate and the tradable rate.",
+    "Assuming that the direction of influence is always from the domestic market to the NDF."
+   ],
+   "terms": [
+    [
+     "Non-Deliverable Forward (NDF)",
+     "A cash-settled currency forward contract that only pays the difference between the contract rate and the reference rate, usually in USD."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "Covered Interest Parity; a relationship that constructs the forward rate from the spot rate and the interest rate differential."
+    ],
+    [
+     "Fixing Rate",
+     "Reference rate; the official or agreed-upon rate that, on the determination date, becomes the basis for calculating the NDF settlement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "گرێبەستەکانی NDF لە دراوە جێگۆڕکێنەکراوەکاندا: میکانیزمی نرخدانان و جیاوازی لەگەڵ نرخی ناوخۆدا",
+   "dek": "ڕێنمایی تیۆری و کرداریی گرێبەستی داهاتووی بێ ڕادەستکردن (Non-Deliverable Forward) لە دراوەکاندا وەک وۆن، ڕوپیە و یوان؛ لە پاککردنەوەی نەخدیی دۆلاری و سووی ڕێژەیی شاراوە تا هۆکاری دووریی نرخی دەرەکی لە نرخی ناوخۆ، بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر داتای کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: وۆن لە نزمترین ئاستی دوو ساڵی ڕابردوودا و بازاڕی NDF لە لووتکەی قەبارەدا",
+     "t": [
+      "وەک ڕاپۆرتی Kyunghyang لە 8ی کانوونی یەکەمدا بڵاوی کردووەتەوە، نرخی دۆلار بەرانبەر بە وۆن لە مامەڵەکانی ناو ڕۆژدا گەیشتە مەودای 1,310 وۆن و هەفتەکەی لەسەر 1,320.2 وۆن داخست؛ نزمترین داخستنی هەفتانە 1,314.4 وۆن بوو کە کەمترین ئاستە لە 30ی ئەیلوولی 2024ـەوە. وۆن لەو دراوانەیە کە بەشێکی گەورەی دابینکردنی سەلامەتیی دەرەکییەکەی لە بازاڕی NDFدا ئەنجام دەدرێت.",
+      "وەک ڕاپۆرتی Korea Herald، جووتەی وۆن-دۆلار لە 2025دا پشکی 20.4 سەدی لە تێکڕای قەبارەی ڕۆژانەی جیهانیی NDF هەبوو، لە بەرانبەر 18.7 سەد لە 2022دا، و قەبارەی ڕۆژانەی کۆی بازاڕی NDF لە ماوەی سێ ساڵدا 28.6 سەد گەشەی کرد و لە 259.1 بۆ 333.2 ملیار دۆلار بەرز بووەوە.",
+      "لە یواندا دوو نرخ بە یەککات بینراون: یوانی دەرەوەی کەنار (CNH) لە 14ی کانوونی یەکەمدا تا 6.6996 بەرانبەر دۆلار دابەزی، لە کاتێکدا نرخی بنەمای بانکی ناوەندیی چین لە هەمان ڕۆژدا بە 6.7057 دیاری کرا. بەپێی داتای ماڵپەڕەکە، پێوەرەی دۆلار لە 21ی کانوونی یەکەمدا لەسەر 106.16 بە گۆڕانکاریی ساڵانەی 7.85 سەد داخرا؛ لە هەمان ڕۆژدا KOSPIی کۆریا لەسەر 5290.34 بە گۆڕانکاریی ساڵانەی 27.68 سەد و Nifty 50ی هیندستان لەسەر 25562.55 بە گۆڕانکاریی ساڵانەی -0.76 سەد داخران؛ ئەو سامانانەی کە مەترسیی دراویان بۆ وبەرهێنەری دەرەکی دەکرێت بە NDFی وۆن و ڕوپیە دابین بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: گرێبەستی داهاتووی کە هیچ دراوێک تێیدا ناگۆڕدرێتەوە",
+     "t": [
+      "NDF گرێبەستی داهاتووی کورتخایەنی دراوییە بە پاککردنەوەی نەخدی: لە کاتی بەسەرچووندا، لایەنەکان تەنیا جیاوازیی نرخی گرێبەستەکە لەگەڵ نرخی بنەمای باو پاک دەکەنەوە و بڕی سەرەکی هەرگیز ئاڵوگۆڕ ناکرێت. زۆرینەی NDFکان بە دۆلار پاک دەکرێنەوە و بڕی نەخدیی یەکسانە بە جیاوازیی نرخی NDF و نرخی نەخد لێکدراو لە بڕی سەرەکی.",
+      "لە دراوی ئازاددا، نرخی داهاتوو بە یەکسانیی سووی دابینکراو (Covered Interest Parity) لە نرخی نەخد و جیاوازیی سووی دوو دراو دروست دەبێت. لە دراوی جێگۆڕکێنەکراودا، وبەرهێنەری دەرەکی دەستڕگەیشتنی تەواوی بە بازاڕی پۆڵی ناوخۆ نییە؛ کەواتە نرخی NDF بە خواست و خستنەڕووی دەرەکی دیاری دەبێت و لەوێوە دەکرێت «سووی شاراوەی دەرەکی» دەربهێنرێت. BIS نیشانی داوە کە ئەم نرخە شاراوەبەشێوەیەکی بەرچاو لە نرخە ناوخۆییەکان جیاوازن.",
+      "«هەڵئاوسان و سنووردارکردن فێری خەڵکی کرد کە دارایی تەنها ژمارە نییە؛ توانای هەڵگرتن و گواستنەوەشی بەشێکە لە بەهاکەی.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لادان لە یەکسانیی سوو و لێشاوی بۆ بازاڕی ناوخۆ",
+     "t": [
+      "Cerutti و Zhou لە IMF Economic Review نیشانیان دا کە لادان لە یەکسانیی سووی دابینکراو لە دراوە تازەپێگەیشتووەکاندا بەرفراوانتر و پرۆسە ناسەقامگیرترە لە زۆرینەی دراوەکانی G10 و لادانەکانی دەرەوەی کەنار هەستیارن بە توانای قبووڵکردنی مەترسیی بازرگانانی دراو، لە کاتێکدا بەڵگەی کاریگەریی مەترسیی نەدانی قەرزی وڵات و دەستتێوەردانی دراوی لاوازە.",
+      "Schmittmann لە وتاری کاریی سندوقی نێودەوڵەتیی پۆڵدا نیشانی دا کە NDFکان لە ماوەکانی قەیراندا، لەوانە کۆڤید-19، دابەزینی بەهای بەرچاو نرخ بۆ دانێن، کاریگەری لە نێوان NDF و بازاڕی ناوخۆدا دوولایەنەیە و لە پەتاکەدا بۆ چەند دراوێک بەڵگە لەسەر پێشڕەویی NDF هەبووە; ڕووکەشی سیاسەتی وڵاتانی ئاسیاییش زۆر جیاوازە.",
+      "نموونەی مێژوویی: بەپێی ڕاپۆرتی BIS، لە 6ی کانوونی دووەمی 2016دا دووریی یوانی ناوخۆیی و دەرەکی گەیشتە 14 فێن و بازاڕەکانی CNH و NDF بە ترتیب دابەزینی بەهای سێ مانگەی 2.5 و 3 سەدیان نرخ بۆ دانا؛ هاوکات دەرچوونی سەرمایە 80 ملیار دۆلار ڕاگەیەندرا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە کە دەبێت بەیەککات ببینرێن",
+     "t": [
+      "نرخی نەخدی ناوخۆیی یان نرخی بنەما: بنەمای پاککردنەوەیە و لەوانەیە لە کاتژمێرەکانی مامەڵەی ناوخۆدا یان بە دیاریکردنی بانکی ناوەندی جێگیر ببێت.",
+      "نرخی NDF: چاوەڕوانیی بازاڕی دەرەکی لەگەڵ تێچووی دابینکردنی دۆلار و سنوورداربوونی سەرمایەی بازرگانان لەخۆ دەگرێت; ئەو بە سووی دۆلاری بگۆڕە بۆ نرخی شاراوە.",
+      "سووی ناوخۆیی: جیاوازیی ئەو لەگەڵ سووی شاراوەی NDFدا، کەلێنی ناوخۆیی-دەرەکییە; فراوانبوونی لەمسەندووەی ئەم کەلێنە زۆربەی کات نیشانەی پەستانی دەرچوونی سەرمایە یان چاوەڕوانیی دابەزینی بەهایە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نرخی شاراوەی وۆن و پاککردنەوەی دۆلاری",
+     "t": [
+      "هەنگاوی 1، کەمکردنەوەی دۆلاری: نرخی SOFR لە 30ی تشرینی دووەمدا 4.03 سەد بوو. بۆ ئۆفقی 3 مانگە (0.25 ساڵ)، ئەگۆری گەشەی دۆلار 1.010075ە.",
+      "هەنگاوی 2، نرخی شاراوەی وۆن: بە نرخی نەخدی 1,320.2 و نرخی خەیاڵی NDFی سێ مانگەی 1,310.0، رێژەی داهاتوو بۆ نەخد 0.992274ە; ئەنجامی لێکدانی لە ئەگۆری دۆلاری 1.002271 و سووی شاراوەی ساڵانەی وۆن نزیکەی 0.91 سەد دەبێت.",
+      "هەنگاوی 3، کەلێن لەگەڵ نرخی ناوخۆدا: ئەگەر سووی سێ مانگەی ناوخۆیی وۆن بە خەیاڵی 2.5 سەد وەربگرین، نرخی شاراوەی NDF نزیکەی 1.59 خاڵی سەدی نزمترە; ئەمە هەمان لادان لە یەکسانیی سووە کە بەپێی توێژینەوەکان لە دراوە تازەپێگەیشتووەکاندا فراوانتر و پرۆسە ناسەقامگیرترە.",
+      "هەنگاوی 4، پاککردنەوەی نەخدی: کڕیاری دۆلار لە NDFدا بە بڕی سەرەکیی خەیاڵی 10,000,000 دۆلار و نرخی 1,310، ئەگەر نرخی بنەمای بەسەرچوون بە خەیاڵی 1,330 بێت، 200,000,000 وۆن قازانج دەکات کە بە دۆلار نزیکەی 150375.94 دۆلار پاک دەکرێتەوە; بێ ئەوەی تەنانەت وۆنێک بگۆڕدرێتەوە.",
+      "هەنگاوی 5، دووریی ناوخۆیی و دەرەکیی یوان: نرخی بنەما 6.7057 کەمکردنەوەی یوانی دەرەکی 6.6996 یەکسانە بە 0.0061 یوان واتە نزیکەی 0.091 سەد؛ زۆر کەمتر لە دووریی 14 فێنی کانوونی دووەمی 2016 کە نزیکەی 22.95 بەرانبەری ئەم ژمارەیە بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "مەترسیی بنەما: پاککردنەوە لەسەر بنەمای نرخی بنەما ئەنجام دەدرێت، نەک ئەو نرخەی کە تۆ بەڕاستی دراوی پێ دەکڕیت و دەیفرۆشیت؛ لە ماوەکانی قەیراندا، NDF لەوانەیە دابەزینی بەهای توند نرخ بۆ دانێت و دووری لە بازاڕی ناوخۆدا لەپڕ بکرێتەوە.",
+      "نرخی شاراوەی NDF پێشبینیی نرخی داهاتوو نییە؛ بەشێکی تێچووی دابینکردنی دۆلار و سنوورداربوونی هاوسەنگیی بازرگانانە. یاساکانی سەرمایه و دەستتێوەردانی بانکی ناوەندییش لە هەر وڵاتێکدا جیاوازن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی بنەمای پاککردنەوە و سەرچاوەی دیاریکردنی پێش شیکاری دیاری بکە.",
+    "نرخی NDF لەگەڵ سووی دۆلاری هاوئۆفقدا بگۆڕە بۆ نرخی شاراوە.",
+    "نرخی شاراوە لەگەڵ سووی ناوخۆیی هاوبەسەرچووندا بەراورد بکە.",
+    "دووریی نرخی ناوخۆیی و دەرەکی بەشێوەی زنجیرەی کاتی بەدواداچوون بکە، نەک یەک ڕۆژ.",
+    "پشک و قەبارەی بازاڕی NDFی هەر دراوێک بۆ هەڵسەنگاندنی شلی بپشکنە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی نرخی NDF وەک پێشبینیی یەکجاریی نرخی داهاتوو.",
+    "یەک زانینی نرخی شاراوەی NDF لەگەڵ سووی ناوخۆیی.",
+    "گوێپێنەدانی مەترسیی بنەما لە نێوان نرخی بنەما و نرخی مامەڵەپێکراو.",
+    "دانانی ئەوەی کە ئاراستەی کاریگەری هەمیشە لە بازاڕی ناوخۆوە بۆ NDFیە."
+   ],
+   "terms": [
+    [
+     "Non-Deliverable Forward (NDF)",
+     "گرێبەستی داهاتووی دراوی بە پاککردنەوەی نەخدی کە تەنیا جیاوازیی نرخی گرێبەست و نرخی بنەما، زۆربەی کات بە دۆلار، دەدات."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "یەکسانیی سووی دابینکراو؛ ئەو پەیوەندییەی کە نرخی داهاتوو لە نرخی نەخد و جیاوازیی سوو دروست دەکات."
+    ],
+    [
+     "Fixing Rate",
+     "نرخی بنەما؛ نرخی فەرمی یاخود ڕێککەوتوو کە لە ڕێکەوتی دیاریکراودا دەبێتە بنەمای هەژمارکردنی پاککردنەوەی NDF."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2147,5 +2311,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:50+00:00"
+  }
  }
 }

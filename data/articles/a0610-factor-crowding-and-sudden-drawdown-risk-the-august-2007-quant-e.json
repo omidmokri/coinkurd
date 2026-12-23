@@ -356,6 +356,170 @@
      "کاهش اهرم با فروش موقعیت‌ها، که اگر همزمان رخ دهد قیمت‌ها را بیشتر فشار می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Factor Crowding and the Risk of Sudden Devaluation in August 2007",
+   "dek": "Understand how factor crowding, combined with leverage and forced unwinding, generated sudden losses for quantitative funds in August 2007, and which metrics can be used today to gauge its early warning signs.",
+   "sections": [
+    {
+     "h": "Context: Deleveraging on Wall Street and the Reminder of August 2007",
+     "t": [
+      "U.S. margin debt, which had reached a record 1.50 trillion USD earlier this year, shrank by 119.3 billion USD over two months—dropping by 87.6 billion USD in November alone to 1.36 trillion USD, marking the largest one-month dollar decline in FINRA data. Over the same period, the PHLX Semiconductor Sector Index fell by approximately 17.1 percent, and hedge funds exited artificial intelligence equities.",
+      "This was not the first warning of the year. In July, Goldman Sachs prime brokerage data showed that systematic long-short managers lost 2.1 percent in a single week and 3.1 percent in the five trading days preceding it—the weakest period since December 2023, following an almost three-year rally in the S&P Momentum Index.",
+      "Market conditions are currently calmer: the VIX index closed at 17.0 on December 21, with a one-month change of -52.63 percent; the Nasdaq 100 rose by 7.5 percent over a week, and the S&P 500 gained 5.22 percent over the same period. This article examines what this surface-level tranquility conceals regarding position crowding."
+     ]
+    },
+    {
+     "h": "Concept: Factor Crowding, Simultaneous Exit Risk, and the Liquidity Spiral",
+     "t": [
+      "Factor crowding is a condition where numerous investors, using similar models and data, take identical positions on a factor such as momentum or value. In this state, the stocks within this factor's portfolio move together more than usual.",
+      "Pedersen (2009) illustrates this phenomenon using the crowded theater analogy: while everyone understands the danger of shouting \"fire\" in a crowded theater, the risk of a simultaneous rush toward the exit in financial markets is more complex, because each market participant's selling depresses prices for others, compelling them to sell as well.",
+      "The mechanical core of this phenomenon is leverage: a fund targeting a constant gross leverage must sell multiple times the amount of any loss following that loss. If similar funds engage in this behavior simultaneously, the initial loss cascades into secondary and tertiary losses."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: From the Week of August 6, 2007 to the Comomentum Metric",
+     "t": [
+      "Khandani and Lo (Journal of Financial Markets), using factor and transaction data, demonstrated that quantitative strategies suffered significant losses during the week of August 6, 2007, despite being profitable both before and after that period. The catalyst was market-wide deleveraging and a sudden withdrawal of market-making capital starting on August 8, which originated in financial sector stocks, high book-to-market stocks, and short positions in momentum profits.",
+      "Lou and Polk (Review of Financial Studies, 2022) introduced the comomentum metric: abnormal high-frequency return correlation among stocks traded by a momentum strategy. When this metric is low, momentum exerts a stabilizing effect; when it is high, momentum stock returns sharply reverse, signaling overreaction driven by crowded trades.",
+      "Daniel and Moskowitz (Journal of Financial Economics, 2016) showed that momentum crashes are rare and consecutive, somewhat predictable, and occur during panic states, following market downturns, amidst high volatility, and concurrently with market reversals."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Crowding Assessment",
+     "t": [
+      "Price Layer: Track abnormal correlations between the top and bottom stocks of a factor; a surge in this correlation, per the findings of Lou and Polk, serves as a reversal warning.",
+      "Position and Leverage Layer: Monitor prime brokerage data, gross leverage, and margin debt. A UBS note—which indicated that positioning remained elevated relative to the past two years—serves as an example of this data type.",
+      "Market Regime Layer: Severe market declines and high volatility are conditions under which momentum crashes are more probable; evaluate the VIX and the index's previous month's return alongside the crowding metric.",
+      "None of these layers individually signals the precise exit timing; their utility lies in the convergence of warnings."
+     ]
+    },
+    {
+     "h": "Application to Today's Data: The Forced Deleveraging Account",
+     "t": [
+      "The compound loss of the two July weeks for systematic long-short managers is approximately 5.135 percent: the capital survival coefficient after two weeks is 0.948651.",
+      "A hypothetical fund with 100 million USD in capital and a gross leverage of 4x holds 400 million USD in positions. With this same loss, capital declines to approximately 94.865 million USD, and to maintain a 4x leverage, positions must be reduced to 379.46 million USD—representing 20.54 million USD in forced selling, which is about 4.0 times the 5.135 million USD loss.",
+      "This same logic is observable at the macro market level: margin debt has declined from a peak of 1.50 trillion USD in June to 1.36 trillion USD in November, representing a drop of approximately 9.33 percent, with November's share alone accounting for 6.1 percent.",
+      "Regime indicator: The VIX at 17.0 units with a one-month change of -52.63 percent implies a level of approximately 35.89 units one month prior. Today's tranquility following a volatile period is precisely the \"market rebound\" during which Daniel and Moskowitz found momentum crashes to occur concurrently."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Losses stemming from crowding are independent of idea quality; in August 2007, strategies that were profitable before and after that week incurred losses during that exact week.",
+      "The rule of maintaining constant leverage following a loss exacerbates selling; boundaries for leverage and stop-loss limits must be established prior to a crisis. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I systematically measure abnormal correlations among the stocks within the utilized factor.",
+    "I understand the exact amount of forced selling my leverage rule generates following each one percent loss.",
+    "I track market leverage data, such as margin debt, alongside asset prices.",
+    "I have tested the scenario of a sharp market rebound following a drawdown on my momentum positions.",
+    "I have estimated the degree of overlap between my portfolio and the prevalent positions held by quantitative funds."
+   ],
+   "mistakes": [
+    "Equating VIX tranquility with the absence of crowding risk.",
+    "Employing high leverage on a factor that has generated uninterrupted profits for years.",
+    "Assuming market liquidity during an exit will mirror normal conditions.",
+    "Relies on past factor returns without regard to the number of market participants trading it."
+   ],
+   "terms": [
+    [
+     "Factor Crowding",
+     "Concentrating substantial capital in similar positions within a single factor, which elevates the risk of a simultaneous exit."
+    ],
+    [
+     "Comomentum",
+     "Abnormal return correlation among momentum stocks as a metric for arbitrage activity and crowding."
+    ],
+    [
+     "Deleveraging",
+     "Deleveraging via position liquidations, which, if executed simultaneously, exerts further downward pressure on prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قەرەباڵغیی فاکتەرەکان (Factor Crowding) و مەترسیی دابەزینی لەناکاوی بەها لە ئابی 2007",
+   "dek": "تێبگە لەوەی چۆن قەرەباڵغبوونی فاکتەرێک، لەگەڵ بەکارهێنانی قەرز (Leverage) و کەمکردنەوەی ناچاریی پۆزیشنەکان، لە ئابی 2007 زیانێکی لەناکاوی بۆ سندوقە چەندێتییەکان (Quantitative funds) دروست کرد و ئەمڕۆ بە چ پێوەرێک دەکرێت نیشانەکانی هەڵسەنگێنرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کەمکردنەوەی قەرز لە وۆڵ ستریت و بیرهێنانەوەی ئابی 2007",
+     "t": [
+      "قەرزی هەژمارەکانی مارجین لە ئەمریکا کە ئەمساڵ گەیشتبووە ڕیکۆردی 1.50 تریلیۆن دۆلار، لە ماوەی دوو مانگدا 119.3 ملیار دۆلار بچووک بووەوە؛ تەنیا لە مانگی تشرینی دووەمدا 87.6 ملیار دۆلار کەمی کرد و گەیشتە 1.36 تریلیۆن دۆلار، کە گەورەترین دابەزینی مانگانەی دۆلارییە لە داتاکانی FINRA. لە هەمان ماوەدا پێوەرەی نیمچەگەیەنەرەکانی PHLX نزیکەی 17.1٪ دابەزی و سندوقەکانی پاراستنی مەترسی (Hedge funds) لە پشکەکانی زیرەکیی دەستکرد کشانەوە.",
+      "ئەمە یەکەم هۆشداریی ئەمساڵ نەبوو. لە مانگی تەمموزدا، داتاکانی برۆکەری سەرەتایی گۆڵدمان ساکس نیشانی دا کە بەڕێوەبەرانی سیستەماتیکی کڕین-فرۆشتن (Long-Short) لە یەک هەفتەدا 2.1٪ و لە پێنج ڕۆژی مامەڵەکردنی پێش ئەوەدا 3.1٪ زیانیان کردووە؛ لاوازترین ماوە بوو لە کانوونی یەکەمی 2023، دوای ئەوەی پێوەرەی مۆمێنتەمی S&P نزیکەی سێ ساڵ بەرز ببووەوە.",
+      "ئێستا بازاڕ هێمنترە: پێوەرەی VIX لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا و گۆڕانی مانگانەکەی -52.63٪ە؛ ناسدەک 100 لە یەک هەفتەدا 7.5٪ و S&P 500 لە هەمان ماوەدا 5.22٪ بەرز بوونەتەوە. پرسیاری ئەم وتارە ئەوەیە کە هێمنی ڕووکەشی چی لەبارەی قەرەباڵغیی پۆزیشنەکانەوە دەشارێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: قەرەباڵغیی فاکتەر، مەترسیی کشانەوەی هاوکات و گێژەلووکەی شلێتی (Liquidity spiral)",
+     "t": [
+      "قەرەباڵغیی فاکتەر (Factor Crowding) دۆخێکە کە وەبەرهێنەرێکی زۆر بە مۆدێل و داتای هاوشێوە، پۆزیشنی یەکسان لەسەر فاکتەرێک وەک مۆمێنتەم یان بەها وەردەگرن. لەم دۆخەدا ئەو پشکانەی لە سەبەتەی ئەم فاکتەرەدان زیاتر لە ئاسایی پێکەوە دەجووڵێن.",
+      "پێدەرسن (2009) ئەم دۆخە بە نموونەی هۆڵێکی قەرەباڵغ ڕوون دەکاتەوە: مەترسیی هاوارکردنی «ئاگر» لە هۆڵێکی قەرەباڵغدا هەموو کەس دەیزانێت، بەڵام مەترسیی پەلاماردانی هاوکات بۆ لای دەرگای دەرچوون لە بازاڕە داراییەکاندا ئاڵۆزترە، چونکە فرۆشتنی هەر یاریزانێک نرخ بۆ ئەوانی دیکە دادەبەزێنێت و ئەوانیش ناچار بە فرۆشتن دەکات.",
+      "ناوەڕۆکی میکانیکیی ئەم دیاردەیە قەرزە (Leverage): سندوقێک کە ئامانجی قەرزێکی گشتیی جێگیرە، دوای هەر زیانێک دەبێت چەند بەرامبەری ئەو زیانە پۆزیشن بفرۆشێت. ئەگەر سندوقە هاوشێوەکان هاوکات ئەم کارە بکەن، زیانی سەرەتایی دەبێتە زیانی دووەم و سێیەم."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە هەفتەی 6ی ئابی 2007 تا پێوەری کۆمۆمێنتەم",
+     "t": [
+      "خاندانی و لۆ (Journal of Financial Markets) بە داتای فاکتەری و مامەڵەکردن نیشانیان دا کە ستراتیژە چەندێتییەکان لە هەفتەی 6ی ئابی 2007 زیانی بەرچاویان کرد، لە کاتێکدا پێش و پاش ئەو ماوەیە قازانجکەر بوون. هاندەرەکە، کەمکردنەوەی قەرز لە ئاستی بازاڕ و کشانەوەی لەناکاوی سەرمایەی بازاڕسازی لە 8ی ئابەوە بوو کە لە پشکەکانی کەرتی دارایی، پشکەکانی خاوەن ڕێژەی دفتەری بە بازاڕی بەرز و پۆزیشنەکانی فرۆشتن لە قازانجی مۆمێنتەم دەستی پێ کرد.",
+      "لۆ و پۆڵک (Review of Financial Studies، 2022) پێوەری کۆمۆمێنتەم (Comomentum)-یان ناساند: پەیوەندیی نائاسایی گەڕانەوە (Return) بە فرێکوێنسیی بەرز لەنێوان ئەو پشکانەی ستراتیژی مۆمێنتەم مامەڵەیان پێوە دەکات. کاتێک ئەم پێوەرە نزمە، مۆمێنتەم کاریگەریی جێگیرکەری هەیە؛ کاتێک بەرزە، گەڕانەوەی پشکەکانی مۆمێنتەم بە توندی دەگەڕێتەوە کە نیشانەی کاردانەوەی زیاد لە پێویستە بەهۆی مامەڵە قەرەباڵغەکانەوە.",
+      "دانیێل و مۆسکۆویتز (Journal of Financial Economics، 2016) نیشانیان دا کە داڕمانی مۆمێنتەم دەگمەن و بەدوای یەکە، تا ڕادەیەک پێشبینیکراون و لە دۆخی ترسدا، دوای دابەزینی بازاڕ و کاتی نوسانی بەرز و هاوکات لەگەڵ گەڕانەوەی بازاڕ ڕوو دەدەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی پێوانی قەرەباڵغی",
+     "t": [
+      "چینی نرخ: پەیوەندیی نائاسایی لەنێوان پشکە بەرز و نزمەکانی فاکتەرێکدا بەدواداچوون بکە؛ بازدانی ئەو بەپێی دۆزینەوەی لۆ و پۆڵک هۆشداریی گەڕانەوەیە.",
+      "چینی پۆزیشن و قەرز: داتاکانی برۆکەری سەرەتایی، قەرزی گشتی و قەرزی مارجین چاودێری بکە. تێبینیی UBS کە پۆزیشنەکانی بەراورد بە دوو ساڵی ڕابردوو هێشتا بەرز دەزانی، نموونەیەکە لەم جۆرە داتایە.",
+      "چینی ڕژێمی بازاڕ: دابەزینی توندی بازاڕ و نوسانی بەرز ئەو دۆخانەن کە داڕمانی مۆمێنتەم تێیدا ئەگەرێکی زیاتری هەیە؛ VIX و گەڕانەوەی مانگی پێشووی پێوەرەکە لەپاڵ پێوەری قەرەباڵغیدا دابنێ.",
+      "هیچ کام لەم چینانە بە تەنیا کاتی کشانەوە نیشان نادەن؛ بەهای ئەوان لە هاوکاتبوونی هۆشدارییەکانە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژماری کەمکردنەوەی ناچاریی قەرز",
+     "t": [
+      "زیانی تێکەڵاوی دوو هەفتەی تەمموز بۆ بەڕێوەبەرانی سیستەماتیکی کڕین-فرۆشتن نزیکەی 5.135٪ە: ڕێژەی مانەوەی سەرمایە دوای دوو هەفتە 0.948651ە.",
+      "سندوقێکی گریمانەیی بە 100 ملیۆن دۆلار سەرمایە و قەرزی گشتیی 4 بەرامبەر، 400 ملیۆن دۆلار پۆزیشنی هەیە. بە هەمان زیان، سەرمایە دەگاتە نزیکەی 94.865 ملیۆن دۆلار و بۆ پاراستنی قەرزی 4 بەرامبەر، پۆزیشنەکە دەبێت بۆ 379.46 ملیۆن دۆلار کەم بکرێتەوە؛ واتە 20.54 ملیۆن دۆلار فرۆشتنی ناچاری کە نزیکەی 4.0 بەرامبەری زیانی 5.135 ملیۆن دۆلارییەکەیە.",
+      "هەمان لۆژیک لە ئاستی کۆی بازاڕدا دەبینرێت: قەرزی مارجین لە لووتکەی 1.50 تریلیۆن دۆلاریی حوزەیرانەوە بۆ 1.36 تریلیۆن دۆلار لە تشرینی دووەمدا دابەزیوە کە دابەزینێکی نزیکەی 9.33٪ە؛ پشکی تشرینی دووەم بە تەنیا 6.1٪ بووە.",
+      "و نیشانەی ڕژێم: VIX بە 17.0 یەکە و گۆڕانی مانگانەی -52.63٪، واتە ئاستێک نزیکەی 35.89 یەکە لە مانگێک پێشتر. هێمنی ئەمڕۆ دوای ماوەی پڕکێشە، هەمان «گەڕانەوەی بازاڕ»ە کە دانیێل و مۆسکۆویتز داڕمانی مۆمێنتەمیان هاوکات لەگەڵیدا دۆزییەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "زیانی بەهۆی قەرەباڵغی، پەیوەندی بە کوالێتیی بیرۆکەکەوە نییە؛ لە ئابی 2007 ئەو ستراتیژانەی پێش و پاش ئەو هەفتەیە قازانجکەر بوون، لە هەمان هەفتەدا زیانیان کرد.",
+      "بنەمای جێگیر ڕاگرتنی قەرز دوای زیان، فرۆشتن توندتر دەکات؛ سنووری قەرز و سنووری زیان دەبێت پێش قەیران دیاری بکرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەیوەندیی نائاسایی لەنێوان پشکەکانی فاکتەری بەکارهاتوو بە شێوەیەکی ڕێکخراو دەپێوم.",
+    "دەزانم دوای هەر یەک لەسەد زیان، بنەمای قەرزی من چەند بڕ فرۆشتنی ناچاری دروست دەکات.",
+    "داتاکانی قەرزی بازاڕ وەک قەرزی مارجین لەپاڵ نرخدا بەدواداچوون دەکەم.",
+    "سیناریۆی گەڕانەوەی توندی بازاڕ دوای دابەزینم لەسەر پۆزیشنەکانی مۆمێنتەم تاقی کردووەتەوە.",
+    "ڕێژەی یەکتربڕینی سەبەتەکەم لەگەڵ پۆزیشنە باوەکانی سندوقە چەندێتییەکان خەمڵاندووە."
+   ],
+   "mistakes": [
+    "یەکگرتنی هێمنی VIX لەگەڵ نەبوونی مەترسیی قەرەباڵغی.",
+    "بەکارهێنانی قەرزی بەرز لەسەر فاکتەرێک کە ساڵانێک بەبێ وەستان قازانجی داوە.",
+    "گریمانەی ئەوەی کە شلێتیی بازاڕ لە کاتی کشانەوەدا وەک ڕۆژە ئاساییەکانە.",
+    "پشت بەستن بە گەڕانەوەی ڕابردووی فاکتەرەکە بەبێ سەرنجدان بە ژمارەی ئەو یاریزانانەی مامەڵەی پێوە دەکەن."
+   ],
+   "terms": [
+    [
+     "Factor Crowding",
+     "تەرکیزکردنی سەرمایەی زۆر لەسەر پۆزیشنە هاوشێوەکان لە فاکتەرێکدا، کە مەترسیی کشانەوەی هاوکات بەرز دەکاتەوە."
+    ],
+    [
+     "Comomentum",
+     "پەیوەندیی نائاسایی گەڕانەوە لەنێوان پشکەکانی مۆمێنتەم، پێوەرێکە بۆ چالاکیی ئاربیترەژ و قەرەباڵغی."
+    ],
+    [
+     "Deleveraging",
+     "کەمکردنەوەی قەرز بە فرۆشتنی پۆزیشنەکان، کە ئەگەر هاوکات ڕوو بدات نرخەکان زیاتر دەگوشێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2060,5 +2224,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:52+00:00"
+  }
  }
 }

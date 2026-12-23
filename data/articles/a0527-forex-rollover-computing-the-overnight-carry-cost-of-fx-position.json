@@ -457,6 +457,172 @@
      "رابطه‌ای که نرخ فوروارد را از اسپات و تفاوت نرخ بهره به دست می‌دهد و پس از بحران مالی به‌طور نظام‌مند نقض شده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Rollover: Calculating the cost of maintaining a Forex position based on current rate differentials",
+   "dek": "Learn how the rollover is constructed from policy rate differentials, broker margins, and the number of settlement days, and why it must be recalculated following the December decisions of the Federal Reserve, the European Central Bank, and the Bank of Japan.",
+   "sections": [
+    {
+     "h": "Context: Three central banks, three different directions for overnight costs",
+     "t": [
+      "In the past two weeks, the interest rate map for major currencies has shifted again. On December 9, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4.25 percent; a decision made by a 12 to 0 vote.",
+      "On December 17, the European Central Bank raised its deposit rate from 2.50 to 2.75 percent, and one day later, the Bank of Japan increased its policy rate from 1.25 to 1.50 percent, effective December 21. Conversely, the Bank of England kept the rate unchanged at 4 percent with a five-to-four vote.",
+      "Each of these decisions directly changes the rollover figure that the broker adds to or subtracts from a trader's account each night. On December 22, the USD/JPY rate closed at 161.684, EUR/USD at 1.069, and GBP/USD at 1.2786."
+     ]
+    },
+    {
+     "h": "Concept: Rollover, interest rate differential, and the logic of interest rate parity",
+     "t": [
+      "In the spot Forex market, rollover is an operation performed at the end of the day on all open positions with a spot value date; the position is moved to the next business day, and the interest calculated based on the interest rate differential of the two currencies is settled.",
+      "The general rule is simple: if the currency you have bought has a higher interest rate than the currency sold, you receive a positive swap, and otherwise, you pay. For weekends and holidays, the rollover is multiplied by the number of settlement days, and in the reference formula, the rate differential is divided by 365 (brokers may use a different day-count convention).",
+      "Theoretically, the overnight swap is the one-day version of 'Forward Points'. Based on Covered Interest Parity (CIP), the one-year forward rate is equal to the spot rate multiplied by (1 + quote currency rate) divided by (1 + base currency rate). With a spot of 161.684, a JPY rate of 1.5 percent, and the midpoint of the Fed range, the theoretical one-year forward comes to about 157.61; meaning the JPY holder 'recovers' the rate differential through the forward price."
+     ]
+    },
+    {
+     "h": "Research evidence: Positive swap is not free",
+     "t": [
+      "Engel (2016) shows that the Uncovered Interest Parity (UIP) puzzle is a persistent empirical regularity: countries with high interest rates usually have higher expected returns on short-term deposits. This means that a positive swap is not neutralized on average by an equivalent currency depreciation; however, this return is a risk premium, not a risk-free profit.",
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that currency movement between high-interest and low-interest currencies has negative skewness, caused by the sudden unwinding of carry trades during periods of reduced risk appetite and funding liquidity. Menkhoff et al. (2012) also explained more than 90% of the cross-sectional excess returns of five carry portfolios using a global Forex volatility factor and showed that carry performs very poorly during periods of turbulence.",
+      "Jurek (2014), using out-of-the-money option data, showed that crash risk premium explains at most one-third of carry excess returns. The BIS Quarterly Review (2016) also reminds us that covered parity has been systematically violated since the financial crisis; for example, a 1% increase in the Libor-OIS spread, accompanied by 1% more hedging demand, has been associated with a widening of about 45 basis points in the three-month JPY/USD basis. Thus, the rate the broker applies is not necessarily the same as the policy rate differential."
+     ]
+    },
+    {
+     "h": "Analytical framework: Daily swap formula and three control variables",
+     "t": [
+      "The practical daily swap formula in terms of the quote currency: Notional volume × (rate of purchased currency − rate of sold currency ± broker margin) ÷ 100 ÷ 365. For weekends or holidays, this same figure is multiplied by the number of settlement days.",
+      "The first variable is the policy rate differential, which changes after each central bank meeting; for example, the new ECB rates are effective from December 23. The second variable is the broker margin, which is deducted from both sides. The third variable is the ratio of swap income or cost to the price risk of the same holding period.",
+      "Analytical decision rule: If the interest rate differential between two currencies is smaller than the broker margin, both sides of the trade pay a negative swap, and the swap no longer has any directional advantage."
+     ]
+    },
+    {
+     "h": "Example using today's data: One standard lot in three currency pairs",
+     "t": [
+      "Step 1 (USD/JPY, Buy): The notional volume is 100,000 USD. The gross rate differential is 4.125 minus 1.5, which is 2.625 percentage points, and the gross annual income is 2,625 USD and daily income is 7.19 USD.",
+      "Step 2 (Effect of broker margin): With a hypothetical margin of 0.5 percentage points, buying USD/JPY receives 5.82 USD daily, and selling it pays 8.56 USD daily. On the triple-swap night (weekend coverage), the buyer's receipt is 17.46 USD.",
+      "Step 3 (Comparison with price risk): The one-month change in USD/JPY has been 1.64%. This same movement on 100,000 USD is equivalent to 1,640 USD, while the net swap for a hypothetical 30-day holding horizon is about 174.6 USD; meaning the one-month price risk was about 9.39 times the swap income for that same month.",
+      "Step 4 (EUR/USD, Sell): Selling 100,000 EUR at a rate of 1.069 means 106,900 USD. The gross differential is 4.125 minus 2.75, which is 1.375 percentage points, and the gross annual income is 1,469.88 USD and daily income is 4.03 USD.",
+      "Step 5 (GBP/USD): The rate differential is only 4.125 minus 4, which is 0.125 percentage points. With a hypothetical margin of 0.5, the GBP buyer pays a net of 0.625 and the seller pays a net of 0.375 percentage points; on 127,860 USD notional, the daily cost for the buyer is 2.19 USD. This is the case where both sides have a negative swap."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Intervention risk: USD/JPY is trading near 161, and Japan intervened in 2024 when the pair rose above 160. A one-day intervention can wipe out months of swap income in a few hours.",
+      "Rate change risk: The swap is not a fixed number; it is reset with every central bank meeting and every change in the interbank market currency basis. Calculating the annual return with today's swap implicitly assumes that rates remain constant.",
+      "Skewness risk: Evidence shows that carry losses occur suddenly and concurrently with a decrease in liquidity; high leverage multiplies this loss. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before opening a position, compare the broker's buy and sell swap table with the policy rate differential to identify the hidden margin.",
+    "Know your broker's triple-swap day and include it in your weekly cost calculation.",
+    "After every central bank meeting, re-examine the swap on open positions.",
+    "Always evaluate swap income or cost alongside the price risk of the same holding horizon, not in isolation.",
+    "In currency pairs with small rate differentials, assume both sides pay a cost unless proven otherwise."
+   ],
+   "mistakes": [
+    "Equating the broker's swap with the central banks' policy rate differential and ignoring the margin.",
+    "Annualizing today's positive swap and calling it 'guaranteed profit'.",
+    "Forgetting to multiply the rollover by the number of holidays and weekends.",
+    "Ignoring intervention risk and the collective unwinding of carry trades in low-interest currencies like the JPY."
+   ],
+   "terms": [
+    [
+     "Rollover",
+     "Overnight transfer of a spot position to the next business day along with the settlement of interest resulting from the two currencies' rate differential."
+    ],
+    [
+     "Carry Trade",
+     "Buying a high-interest currency against a low-interest currency to earn the rate differential, which is exposed to the risk of a sudden crash."
+    ],
+    [
+     "Covered Interest Parity",
+     "The relationship that derives the forward rate from the spot and interest rate differential, which has been systematically violated since the financial crisis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سواپی شەوانە (Rollover): ژمێردنی تێچووی ڕاگرتنی پۆزیشنی فۆرێکس لە جیاوازیی ڕێژە هەنووکەییەکاندا",
+   "dek": "فێر دەبن کە سواپی شەوانە چۆن لە جیاوازیی ڕێژە سیاسییەکان، پانتایی (حاشیە)ی کارگزار و ژمارەی ڕۆژەکانی گواستنەوە دروست دەبێت و بۆچی دوای بڕیارەکانی مانگی کانونی یەکەمی فیدڕال ڕێزڤ، بانکی ناوەندیی ئەورووپا و بانکی ژاپۆن دەبێت جارێکی تر هەڵسەنگاندنی بۆ بکرێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سێ بانکی ناوەندی، سێ ئاراستەی جیاواز بۆ تێچووی شەوماڵی",
+     "t": [
+      "لە دوو هەفتەی ڕابردوودا نەخشەی ڕێژەکانی سوود لە دراوە سەرەکییەکاندا دیسان گۆڕا. فیدڕال ڕێزڤ لە 9ی کانونی یەکەمدا مەودای ئامانجی ڕێژەی فیدڕالی 1/4 یەکەی لە سەدی بەرز کردەوە و گەیاندە 4 بۆ 4.25 درصد؛ بڕیارێک کە بە دەنگی 12 بەرامبەر بە 0 درا.",
+      "بانکی ناوەندیی ئەورووپا لە 17ی کانونی یەکەمدا ڕێژەی پاشەکەوتی خۆی لە 2.50 بۆ 2.75 درصد بەرز کردەوە و بانکی ژاپۆن ڕۆژێک دواتر ڕێژەی سیاسی لە 1.25 بۆ 1.50 درصد زیاد کرد کە لە 21ی کانونی یەکەمەوە جێبەجێ دەکرێت. لە بەرامبەردا، بانکی ئینگلتەرا ڕێژەکەی بە دەنگی پێنج بەرامبەر بە چوار لە 4 درصددا جێگیر ڕاگرت.",
+      "هەر یەکێک لەم بڕیارانە ڕاستەوخۆ ژمارەی سواپی شەوانە دەگۆڕێت کە کارگزار هەموو شەوێک بۆ هەژماری مامەڵەکار زیادی دەکات یان لێی کەم دەکاتەوە. ڕێژەی دۆلار/یەن لە 22ی کانونی یەکەمدا لەسەر 161.684 داخرا، یۆرۆ/دۆلار لەسەر 1.069 و پاوەند/دۆلار لەسەر 1.2786."
+     ]
+    },
+    {
+     "h": "چەمک: ڕۆلۆڤەر، جیاوازیی ڕێژەی سوود و لۆژیکی یەکسانیی ڕێژەی سوود",
+     "t": [
+      "لە بازاڕی نەقدی فۆرێکسدا، ڕۆلۆڤەر (Rollover) ئۆپەراسیۆنێکە کە لە کۆتایی ڕۆژدا لەسەر هەموو پۆزیشنە کراوەکان بە مێژووی بەهای سپات ئەنجام درێت؛ پۆزیشنەکە دەگوازرێتەوە بۆ ڕۆژی کاریی داهاتوو و ئەو سوودەی کە لەسەر بنەمای جیاوازیی ڕێژەی سوودی دوو دراو ژمێرراوە، یەکلایی دەکرێتەوە.",
+      "یاسا گشتییەکە سادەیە: ئەگەر ئەو دراوەی کڕیوتە دەستت ڕێژەی سوودی بەرزتری لە دراوی فرۆشراو هەبێت، سواپی ئەرێنی وەردەگریت و ئەگەر نا دەیدەیت. بۆ پشووەکانی کۆتایی هەفتە و ڕۆژانی پشوودان، ڕۆلۆڤەر لە ژمارەی ڕۆژەکانی گواستنەوە لێکتێکهەڵدەدرێت و لە هاوکێشەی سەرچاوەدا، جیاوازیی ڕێژەکان لەسەر 365 دابەش دەکرێت (کارگزارەکان ڕەنگە گرێبەستی ژماردنی ڕۆژی جیاواز بەکار بهێنن).",
+      "لە روانگەی تێۆرییەوە، سواپی شەوانە هەمان وەشانی یەک ڕۆژی «خاڵەکانی فۆرۆرد» (Forward Points)ە. لەسەر بنەمای یەکسانیی داپۆشراوی ڕێژەی سوود (CIP)، ڕێژەی فۆرۆردی یەک ساڵە یەکسانە بە ڕێژەی سپات لێکدراوی (1 + ڕێژەی دراوی مۆزەنە) دابەشکراو لەسەر (1 + ڕێژەی دراوی بنەڕەت). بە سپاتی 161.684، ڕێژەی یەنی 1.5 درصد و ناوەڕاستی مەودای فیدڕال، فۆرۆردی تێۆریی یەک ساڵە بە نزیکەیی 157.61 بە دەست دێت؛ واتە خاوەنی یەن جیاوازیی ڕێژەکە لە ڕێڕەوی نرخی فۆرۆرددا «پاشدەستخاتەوە»."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سواپی ئەرێنی بێبەرامبەر نییە",
+     "t": [
+      "ئەنگڵ (2016) دەردەخات کە مەتەڵی یەکسانیی بێداپۆشراوی ڕێژەی سوود (UIP) ڕێسایەکی ئەزموونیی پایەدارە: وڵاتانی خاوەن ڕێژەی سوودی بەرز بە شێوەیەکی گشتی بەرهەمی چاوەڕوانکراوی بەرزتریان لەسەر پاشەکەوتە کورتخایەنەکان هەیە. واتە سواپی ئەرێنی بە تێکڕایی بە داڕمانی قەبارەهاوتای دراوەکە ناگەڕێتەوە بۆ دۆخی هاوسەنگی؛ بەڵام ئەم بەرهەمە پاداستی مەترسییە، نەک سوودی بێترس.",
+      "برونرمایر، ناگڵ و پیدرسەن (2008) دەرخست کە جووڵەی دراو لە نێوان دراوە پرسوود و کەم‌سوودەکاندا چەماوەیی نەرێنیی هەیە و هۆکارەکەی داخستنی لەنشینی مامەڵەکانی کری لە سەردەمەکانی دابەزینی ئارەزووی مەترسی و نقدینەی دابینکردنە. منخۆف و هاوکارانیش (2012) بە هۆکارێکی ناسەقامگیریی جیهانیی فۆرێکسەوە زیاتر لە 90%ی بەرهەمی زیادەی کاتیی پێنج پۆرتفۆلیۆی کری ڕوون کردەوە و دەرخست کە کری لە سەردەمەکانی شلەژاودا بە توندی لاواز کار دەکات.",
+      "یۆڕک (2014) بە داتاکانی بژاردەی دەرەوەی پارە نیشانی دا کە قەرەبووی مەترسیی داڕمان لە هەر زۆرتر لە یەک لەسەر سێی بەرهەمی زیادەی کری ڕوون دەکاتەوە. ڕاپۆرتی وەرزەیی BIS (2016)یش بیرهێنەرەوەیە کە یەکسانیی داپۆشراو لە قەیلی داراییەوە تا ئێستا بە شێوەیەکی رێکوپێک پێشێل کراوە؛ بۆ نموونە زیادبوونی 1% لە سپریدی لایبۆر-OIS لەگەڵ 1% داواکاریی داپۆشینی مەترسیی زیاتردا، هاوڕێ بووە لەگەڵ فراوانبوونی نزیکەی 45 خاڵی بنەڕەتیی بنەمای سێ مانگەی یەن/دۆلار. کەواتە ئەو ڕێژەیەی کارگزار دەیخاتە ڕوو مەرج نییە هەمان جیاوازیی ڕێژەی سیاسی بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هاوکێشەی سواپی ڕۆژانە و سێ گۆڕاوی کۆنتڕۆڵ",
+     "t": [
+      "هاوکێشەی کرداریی سواپی ڕۆژانە بە پێی دراوی مۆزەنە: قەبارەی ئەسمی × (ڕێژەی دراوی کڕدراو − ڕێژەی دراوی فرۆشراو ± پانتایی کارگزار) ÷ 100 ÷ 365. بۆ کۆتایی هەفتە یان پشوو، هەمان ژمارە لە ژمارەی ڕۆژەکانی گواستنەوە لێکتێکهەڵدەدرێت.",
+      "گۆڕاوی یەکەم، جیاوازیی ڕێژەی سیاسییە کە دوای هەر کۆبوونەوەی بانکی ناوەندی دەگۆڕدرێت؛ بۆ نموونە ڕێژە نوێیەکانی ECB لە 23ی کانونی یەکەمەوە جێبەجێ دەکرێن. گۆڕاوی دووەم، پانتایی کارگزارە کە لە هەردوو لایەن کەم دەکرێتەوە. گۆڕاوی سێیەم، ڕێژەی تێچوو یاخود داهاتی سواپ بۆ مەترسیی بەهای هەمان ماوەی ڕاگرتن.",
+      "یاسای بڕیاردانی شیکاری: ئەگەر جیاوازیی ڕێژەی دوو دراو لە پانتایی کارگزار بچووکتر بێت، هەردوو لاینی مامەڵە سواپی نەرێنی دەدەن و سواپ ئیتر هیچ سوودێکی ئاراستەیی نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک لەتی ستاندارد لە سێ جوتدراودا",
+     "t": [
+      "گامی 1 (دۆلار/یەن، کڕین): قەبارەی خەیاڵی 100000 دۆلارە. جیاوازیی ناخالیسی ڕێژە یەکسانە بە 4.125 کەمکردنەوەی 1.5 واتە 2.625 یەکەی لە سەد و داهاتی ناخالیسی ساڵانە 2625 دۆلار و ڕۆژانە 7.19 دۆلار دەبێت.",
+      "گامی 2 (کاریگەریی پانتایی کارگزار): بە پانتایی خەیاڵی 0.5 یەکەی لە سەد، کڕینی دۆلار/یەن ڕۆژانە 5.82 دۆلار وەردەگرێت و فرۆشتنی ڕۆژانە 8.56 دۆلار دەدات. لە شەوی سێ‌قاتدا (داپۆشینی کۆتایی هەفتە) وەرگیراوی لاینی کڕین 17.46 دۆلارە.",
+      "گامی 3 (بەراورد لەگەڵ مەترسیی بەها): گۆڕانی یەک مانگەی دۆلار/یەن 1.64% بووە. هەمان جووڵە لەسەر 100000 دۆلار هاوتاوە لەگەڵ 1640 دۆلار، لە کاتێکدا سواپی خالیسی ئۆفوقێکی ڕاگرتنی خەیاڵی 30 ڕۆژە دەبێتە نزیکەی 174.6 دۆلار؛ واتە مەترسیی بەهای یەک مانگ نزیکەی 9.39 بەرامبەری داهاتی سواپی هەمان مانگ بووە.",
+      "گامی 4 (یۆرۆ/دۆلار، فرۆشتن): فرۆشتنی 100000 یۆرۆ لە ڕێژەی 1.069 واتە 106900 دۆلار. جیاوازیی ناخالیس 4.125 کەمکردنەوەی 2.75 یەکسانە بە 1.375 یەکەی لە سەد و داهاتی ناخالیسی ساڵانە 1469.88 دۆلار و ڕۆژانە 4.03 دۆلار دەبێت.",
+      "گامی 5 (پاوەند/دۆلار): جیاوازیی ڕێژە تەنها 4.125 کەمکردنەوەی 4 واتە 0.125 یەکەی لە سەد دەبێت. بە پانتایی خەیاڵی 0.5، لاینی کڕینی پاوەند خالیسی 0.625 و لاینی فرۆشتنی خالیسی 0.375 یەکەی لە سەد دەدەن؛ لەسەر 127860 دۆلاری ئەسمی، تێچووی ڕۆژانەی لاینی کڕین 2.19 دۆلارە. ئەمە هەمان دۆخە کە هەردوو لایەن سواپی نەرێنییان هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "مەترسیی دەوەردان: دۆلار/یەن نزیکەی 161 مامەڵەی پێ دەکرێت و ژاپۆن لە 2024دا کاتێک جوتدراوەکە لە 160 تێپەڕی دەوەردانی کرد. دەوەردانێکی یەک ڕۆژە دەتوانێت داهاتی سواپی مانگەکان لە چەند کاتژمێرێکدا بسڕێتەوە.",
+      "مەترسیی گۆڕانی ڕێژە: سواپ ژمارەیەکی جێگیر نییە؛ بە هەر کۆبوونەوەیەکی بانکی ناوەندی و هەر گۆڕانێک لە بنەمای دراوی بازاڕی نێوان بانکییەکاندا سەرلەنوێ ڕێک دەخرێتەوە. ژمێردنی بەرهەمی ساڵانە بە سواپی ئەمڕۆوە، خەیاڵی جێگیرمەندنی ڕێژەکان لەخۆیدا حەشار دەدات.",
+      "مەترسیی چەماوەیی: بەڵگەکان دەردەخەن کە زیانەکانی کری لەنشین و هاوکات لەگەڵ دابەزینی نقدینە ڕوو دەدەن؛ ئەستۆی (هێڵی) بەرز ئەم زیانە چەند قات دەکاتەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش کردنەوەی پۆزیشن، خشتەی سواپی کڕین و فرۆشتنی کارگزار لەگەڵ جیاوازیی ڕێژەی سیاسیدا بەراورد بکەن تاوەکو پانتایی شاراوە دەردەکەوێت.",
+    "ڕۆژی گواستنەوەی سێ‌قاتی کارگزارەکەتان بزانن و بیخەنە ناو ژمێردنی تێچووی هەفتانەوە.",
+    "دوای هەر کۆبوونەوەیەکی بانکی ناوەندی، سواپی پۆزیشنە کراوەکان دیسان لێک بدەنەوە.",
+    "داهات یان تێچووی سواپ هەمیشە تەنیشت مەترسیی بەهای هەمان ئۆفوقی ڕاگرتن هەڵسەنگێنن، نەک بە تەنهایی.",
+    "لەو جوتدراوانەی کە جیاوازیی ڕێژەی کەمیان هەیە، وابدانەن کە هەردوو لایەن تێچوو دەدەن مەگەر پێچەوانەکەی بسەلمێت."
+   ],
+   "mistakes": [
+    "بەکەسەدانەوەی سواپی کارگزار لەگەڵ جیاوازیی ڕێژەی سیاسیی بانکی ناوەندی و فەرامۆشکردنی پانتایی.",
+    "ساڵانەکردنی سواپی ئەرێنیی ئەمڕۆ و ناونانی بە «سوودی مسۆگەرکراو».",
+    "لەبیرکردنی لێکدانی ڕۆلۆڤەر لە ژمارەی ڕۆژانی پشوو و کۆتایی هەفتە.",
+    "فەرامۆشکردنی مەترسیی دەوەردان و داخستنی بەکۆمەڵی مامەڵەکانی کری لە دراوە کەم‌سوودەکان وەک یەن."
+   ],
+   "terms": [
+    [
+     "Rollover",
+     "گواستنەوەی شەوانەی پۆزیشنی سپات بۆ ڕۆژی کاریی داهاتوو هاوڕێ لەگەڵ یەکلاییکردنەوەی سوودی بەرهەماتوو لە جیاوازیی ڕێژەی دوو دراو."
+    ],
+    [
+     "Carry Trade",
+     "کڕینی دراوی پرسوود بەرامبەر بە دراوی کەم‌سوود بۆ بەدەستهێنانی جیاوازیی ڕێژە، کە ڕووبەڕووی مەترسیی داڕمانی لەنشین دەبێتەوە."
+    ],
+    [
+     "Covered Interest Parity",
+     "پەیوەندییەک کە نرخی فۆرۆرد لە سپات و جیاوازیی ڕێژەی سوود بە دەست دێنێت و دوای قەیرانی دارایی بە شێوەیەکی ڕێکوپێک پێشێل کراوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2233,5 +2399,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:01+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:10+00:00"
+  }
  }
 }

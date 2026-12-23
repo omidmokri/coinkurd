@@ -440,6 +440,98 @@
      "زیان‌های شدید و پیاپی مومنتوم که پس از افت بازار و در نوسان بالا، هم‌زمان با بازگشت بازار رخ می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of different strategies in high and low volatility regimes",
+   "dek": "Learn how trend-following, cross-sectional momentum, low-volatility, and volatility-targeting strategies behave differently in high and low volatility regimes, and how the current regime can be quantitatively identified using this week's VIX data.",
+   "sections": [
+    {
+     "h": "Context: VIX drop from the fear zone to below the annual average in two weeks",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10; a 26.5% jump compared to the previous session, which brought it into the 25 to 30 range, a zone historically considered 'high fear.' This figure was at the 93.8th percentile of the past year, while the 12-month average of the index was about 18.5, and its recent peak was recorded near 36 on November 20.",
+      "However, the picture reversed in less than two weeks. According to FRED data, the VIX went from 25.40 on December 15 to 23.77, then 20.38 and 17.39, and finally 17.00 on December 21. The data recorded on the site also shows a change of −30.92% in one week and −52.63% in one month for the VIX, while the S&P 500 index rose 5.22% in the same week.",
+      "Such a rapid rotation from a high-volatility regime to a low-volatility regime is a good natural laboratory to see how each strategy family behaves in each regime and why a fixed rule is not sufficient for all regimes."
+     ]
+    },
+    {
+     "h": "Concept: Volatility regime and four strategy families",
+     "t": [
+      "A volatility regime is a period in which the conditional market volatility remains stably higher or lower than its usual level for some time. The VIX extracts the market's expectation of short-term volatility from stock index option prices and is therefore a forward-looking measure for identifying the regime; comparing it with the 12-month average and historical percentile moves it from a descriptive state to a quantitative one.",
+      "Time-Series Momentum or Trend-Following: The position of each asset is determined based on the sign of the past return of that same asset over a 1 to 12-month horizon.",
+      "Cross-Sectional Momentum: Buying relative winners and selling relative losers; a strategy with positive average returns but exposed to sudden and consecutive crashes.",
+      "Low Volatility Strategy: Focusing on stocks with lower realized volatility, assuming their risk-adjusted returns are higher.",
+      "Volatility Targeting: Position size is adjusted inversely to current volatility so that portfolio risk remains approximately constant."
+     ]
+    },
+    {
+     "h": "Empirical research: Where each strategy slips",
+     "t": [
+      "Moskowitz, Ooi, and Pedersen (2012) found significant time-series momentum in all 58 liquid futures instruments of stock indices, currencies, commodities, and bonds: returns persist over a 1 to 12-month horizon and partially reverse over longer horizons. The key point for the regime discussion is that this strategy's diversified portfolio 'performs best in extreme markets.'",
+      "Hurst, Ooi, and Pedersen (2017) reported the persistent profitability of trend-following over 137 years, but showed that from late 2008 to mid-2014, correlations within and between asset classes increased significantly; when correlation is high, there are fewer truly different trends to bet on.",
+      "Daniel and Moskowitz (2016) showed that cross-sectional momentum crashes are somewhat predictable: they occur in 'panic states,' after market declines and during high volatility, and coincide with market reversals. A dynamic version that relies on predicting momentum mean and variance nearly doubles the alpha and Sharpe ratio of the static version.",
+      "Moreira and Muir (2017) found that portfolios that take less risk during high volatility produce higher alpha and Sharpe ratios because volatility changes are not compensated by a proportional change in expected returns.",
+      "Blitz and van Vliet (2007) reported a 12% difference in the annualized alpha of global low-volatility and high-volatility deciles in the 1986–2006 period. A practical example is the SPLV fund, which selects the 100 least volatile S&P 500 stocks, 27% of which are allocated to the utilities sector, and which suffered much less loss than the total index in the 2022 downturn."
+     ]
+    },
+    {
+     "h": "Analytical framework: Volatility level and direction matrix",
+     "t": [
+      "A simple and clear framework measures the regime with two axes: volatility level (ratio of VIX to 12-month average) and its direction (weekly change). From the combination of these two, four states are obtained, in which each strategy family behaves differently.",
+      "High and increasing volatility: Time-series momentum usually benefits from extreme markets, but cross-sectional momentum is in the danger zone for crashes, and volatility targeting automatically reduces leverage.",
+      "High but decreasing volatility, coinciding with market reversal: The most dangerous situation for cross-sectional momentum, because its crashes coincide exactly with market reversals after a decline.",
+      "Low and stable volatility: The risk-adjusted advantage of low-volatility stocks persists, but if asset correlation is high, the diversity of trends and consequently the diversification return of the trend-following strategy decreases.",
+      "The position sizing rule in volatility targeting is also simple: the exposure coefficient equals the target volatility divided by current volatility; here, the VIX is used as an approximation of the stock market's expected volatility."
+     ]
+    },
+    {
+     "h": "Example on today's data: From VIX of 26 to 17 and its effect on position size",
+     "t": [
+      "Step 1, intensity of regime change: VIX went from 25.40 on December 15 to 17.00 on December 21; its relative change is (17.00 − 25.40) ÷ 25.40 × 100 = −33.07%.",
+      "Step 2, relative level: The ratio of today's VIX to the 12-month average is 17.0 ÷ 18.5 = 0.92, meaning slightly below the average (normal downward-trending regime). This same ratio on December 10 was 26 ÷ 18.5 = 1.41, which indicated a high-volatility regime.",
+      "Step 3, implied daily movement: By dividing the annual VIX by the square root of 252 trading days (approximately 15.87), the expected daily movement today is 17.0 ÷ 15.87 = 1.07% and on December 10 was 26 ÷ 15.87 = 1.64%.",
+      "Step 4, exposure coefficient with a hypothetical target volatility of 12%: Today 12 ÷ 17.0 = 0.71, on December 10 12 ÷ 26 = 0.46, and at the November 20 peak 12 ÷ 36 = 0.33 times capital.",
+      "Step 5, dollar effect on a hypothetical $100,000 account: Exposure goes from 100,000 × 0.46 = $46,000 on December 10 to 100,000 × 0.71 = $71,000 today; meaning a $25,000 shift. With a hypothetical transaction cost of 0.05%, the cost of this adjustment is 25,000 × 0.05 ÷ 100 = $12.5.",
+      "Step 6, trend status: The one-year return of the S&P 500 is 8.48% and the one-month return is 2.42%; both are positive, so a time-series momentum rule with a 12-month horizon gives a positive signal at this moment. This is just a description of the rule's mechanism, not a market prediction."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "VIX is implied volatility, not realized volatility; using it instead of actual volatility in the targeting formula shows the order of magnitude of risk correctly but may systematically under- or over-adjust exposure.",
+      "Today's situation (rapid drop in volatility after a fear period, coinciding with a 5.22% weekly jump in the S&P 500) is similar to the conditions in which Daniel and Moskowitz found momentum crashes; therefore, for cross-sectional strategies, a decrease in volatility does not necessarily mean a decrease in risk.",
+      "Frequent position size adjustments create transaction costs and price slippage; the advantage of volatility targeting must be measured after deducting these costs.",
+      "Classifying the regime with data that was not available at the time of the decision (look-ahead bias) makes backtest results appear artificially better.",
+      "None of these rules are a guarantee of profit, and research evidence describes long-term averages, not the outcome of a specific period. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the VIX level with the 12-month average and one-year percentile, not with a fixed number.",
+    "Record the direction of volatility change (weekly) separately from its level.",
+    "For each strategy, identify in which cell of the volatility level and direction matrix it is vulnerable.",
+    "Calculate and record the exposure coefficient using the formula: target volatility divided by current volatility.",
+    "Estimate the transaction cost of each adjustment before execution."
+   ],
+   "mistakes": [
+    "Equating a decrease in volatility with a decrease in risk for cross-sectional momentum, while its crashes coincide with market reversals.",
+    "Using a fixed position sizing rule in all regimes.",
+    "Ignoring the increase in correlation between assets, which reduces the diversity of trends.",
+    "Relying on one day of VIX data to declare a regime change."
+   ],
+   "terms": [
+    [
+     "Volatility Regime",
+     "A period in which the conditional market volatility remains stably higher or lower than its usual level."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting position size inversely to current volatility to keep portfolio risk constant."
+    ],
+    [
+     "Momentum Crash",
+     "Severe and consecutive momentum losses that occur after market declines and during high volatility, coinciding with market reversals."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1633,5 +1725,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:16+00:00"
+  }
  }
 }

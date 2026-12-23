@@ -397,6 +397,178 @@
      "مدت زمانی که طول می‌کشد نیمی از انحراف نرخ ارز از تعادل از بین برود."
     ]
    ]
+  },
+  "en": {
+   "title": "BEER and FEER Fair Value Models: Estimating Equilibrium Exchange Rates from Theory to Data",
+   "dek": "A theoretical and practical guide to estimating equilibrium exchange rates: understand the differences between BEER and FEER, and how to calculate deviations from fair value, convergence speed, and carry cost step by step using EUR/USD, the US Dollar Index, and the December 2026 interest rate differential.",
+   "sections": [
+    {
+     "h": "Market Context: The Eighth Week of Dollar Gains and the Euro at its Lowest Since March 2025",
+     "t": [
+      "The US Dollar headed toward its eighth consecutive week of gains in December 2026, with the US Dollar Index surpassing 106.6. EUR/USD traded below 1.0800, declining in 13 of the past 14 weeks; CME euro futures fell to 1.0750, the lowest level since March 2025, down roughly 4.5 percent since early November.",
+      "Today's Data: EUR/USD closed at 1.069 on December 22; the 1-month change was -2.28 percent and the 1-year change was -9.14 percent. The US Dollar Index stood at 106.16 points on December 21, with a 1-year growth rate of 7.85 percent. The central question for the currency analyst is: is this movement a divergence from the equilibrium rate, or has the equilibrium rate itself shifted?",
+      "Monetary policy divergence is part of the answer: the Federal Reserve brought its target range to 4.0 to 4.25 percent, while the European Central Bank raised its deposit rate from 2.50 to 2.75 percent. Fair value models are specifically designed to disentangle such cyclical factors from long-term fundamental drivers."
+     ]
+    },
+    {
+     "h": "Concept: Normative FEER versus Behavioral BEER",
+     "t": [
+      "The Fundamental Equilibrium Exchange Rate (FEER) is the real exchange rate that equates the current account to a sustainable capital flow under conditions of full employment. This approach is normative: the analyst must determine the current account target and then ask what exchange rate closes the gap between the actual current account and this target.",
+      "The Behavioral Equilibrium Exchange Rate (BEER) estimates, using econometric methods, the behavioral relationship between the real exchange rate and relevant economic variables, such as real interest rate differentials, terms of trade, relative productivity, and net foreign assets. The output of BEER is the fitted value of this relationship, and the distance of the actual rate from it is termed the \"total deviation\".",
+      "The key difference lies in the horizon: FEER is a medium-term and policy-oriented question (the rate that stabilizes external balance), whereas BEER incorporates cyclical variables such as interest rate differentials and consequently shifts with the monetary cycle. For this reason, the two methods can yield different answers for the same currency on the same day."
+     ]
+    },
+    {
+     "h": "Research Evidence: Slow Convergence to Equilibrium and an Equilibrium That Is Not Fixed",
+     "t": [
+      "Clark and MacDonald (IMF, WP/98/67) methodologically compared these two approaches and estimated an exchange rate model for G-3 currencies to empirically compare BEER and FEER. The main message of the paper is that the choice of methodology is itself part of the result.",
+      "Rogoff (Journal of Economic Literature, 1996), in his review of the \"purchasing power parity puzzle\", showed that deviations from purchasing power parity decay at an approximate rate of 15 percent per year, with a half-life of 3 to 5 years. This means that even if the fair value estimate is correct, the return to it is typically multi-year, not a matter of a few weeks.",
+      "Cashin, Céspedes, and Sahay (Journal of Development Economics, 2004), using monthly commodity export price indices for 58 commodity-exporting countries over the 1980 to 2002 period, found a long-run relationship between the real exchange rate and real commodity prices for about one-third of these countries, concluding that the long-run real exchange rate is \"not fixed\". This is the exact logic of BEER: equilibrium moves with fundamentals.",
+      "On the FEER side, Williamson and Cline updated FEER estimates semi-annually and criticized, among other things, the IMF's methodology for accepting high current account surplus targets for certain countries; an example of how the current account norm is itself a subject of dispute."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From the BEER Equation to the Current Account Gap",
+     "t": [
+      "BEER: Regress the real exchange rate on fundamental and cyclical variables, take the fitted value as equilibrium, and decompose the total deviation into the cyclical component and the fundamental component.",
+      "FEER: Compare the underlying current account (adjusted for the cycle) with the sustainable norm, and divide the gap by the elasticity of the current account with respect to the real exchange rate.",
+      "Time Horizon: To convert deviation into expected return, use the empirical decay rate rather than assuming instant convergence.",
+      "Holding Cost: Compare the expected convergence with the interest rate differential (carry); slow convergence may not cover the holding cost.",
+      "For commodity currencies, include the terms of trade or the commodity export price index in the BEER equation; the equilibrium of these currencies moves with the commodity cycle."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: EUR/USD Through the Lens of BEER and FEER",
+     "t": [
+      "Step one, cyclical variable: The difference between the upper bound of the Fed's target range (4.25 percent) and the ECB's deposit rate (2.75 percent) is 1.5 percentage points in favor of the dollar.",
+      "Step two, hypothetical BEER: Assume the equilibrium rate at zero rate differential is 1.15 and that every 1 percentage point of rate differential in favor of the US lowers equilibrium by 2 percent. The BEER becomes 1.1155, and EUR/USD at 1.069 is about 4.17 percent below this equilibrium; meaning the euro is undervalued relative to fair value in this hypothetical model.",
+      "Step three, convergence speed: With a decay rate of 15 percent per year, 3.54 percent of the deviation remains after one year. After 4 years, the remaining coefficient is 0.52; meaning the half-life under this assumption is about 4 years, which falls within the 3 to 5 year range cited in the literature.",
+      "Step four, hypothetical FEER: If the US underlying current account is -4 percent of GDP and the sustainable norm is -2 percent, the gap is 2 percentage points. With a hypothetical elasticity of 0.2 percentage points of current account improvement for every 1 percent decline in the real value, FEER points to a 10 percent real depreciation of the dollar; this is 2.4 times the BEER deviation. However, the US Dollar Index has risen by 7.85 percent over a year; meaning recent movements, from a FEER perspective, have been in the opposite direction of adjustment.",
+      "Step five, comparison with carry: For a hypothetical 100,000 USD position, the 1-year expected convergence return is 0.63 percent or 630 USD, whereas the 1.5 percent rate differential generates a cost of approximately 1,500 USD for holding the euro against the dollar. The net expectation is -0.87 percent: the deviation from fair value alone, given these parameters, does not compensate for the time cost."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Sensitivity to coefficients and norms: The BEER coefficient and the current account norm in FEER stem from the analyst's estimation or judgment; a small change in either alters the magnitude and even the sign of the deviation. The numbers in the example are hypothetical.",
+      "Moving equilibrium: If the long-term real exchange rate is not fixed, distance from the historical mean does not indicate a deviation; the equilibrium itself may have shifted.",
+      "Mismatched horizon: With a half-life of 3 to 5 years, fair value tools are not suited for short-term horizons, and their output should not be conflated with entry and exit timing. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before any estimation, determine whether your question is medium-term and normative (FEER) or behavioral and cyclical (BEER).",
+    "Select BEER variables using economic logic and test the stability of coefficients across sub-samples.",
+    "Adjust the current account for the business cycle before calculating FEER.",
+    "Convert deviations into annual expectations using the empirical decay rate.",
+    "Compare expected convergence with the carry cost."
+   ],
+   "mistakes": [
+    "Conflating fair value with a short-term price target.",
+    "Using the historical average exchange rate instead of equilibrium while fundamentals have shifted.",
+    "Ignoring the fact that BEER shifts itself when interest rates change.",
+    "Reporting a single deviation figure without a confidence interval and without stating the chosen norm."
+   ],
+   "terms": [
+    [
+     "FEER (Fundamental Equilibrium Exchange Rate)",
+     "The real exchange rate that equates the current account to a sustainable capital flow under full employment."
+    ],
+    [
+     "BEER (Behavioural Equilibrium Exchange Rate)",
+     "The fitted real exchange rate from an econometric relationship with fundamental and cyclical variables."
+    ],
+    [
+     "Half-life",
+     "The duration of time it takes for half of the exchange rate's deviation from equilibrium to dissipate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی بەهای دادپەروەرانەی BEER و FEER: خەمڵاندنی ڕێژەی ئاڵوگۆڕی هاوسەنگ لە تیۆرییەوە تا داتا",
+   "dek": "ڕێبەری تیۆری و کردارکیی خەمڵاندنی ڕێژەی ئاڵوگۆڕی هاوسەنگ: تێبگە کە BEER و FEER چ جیاوازییەکیان هەیە و چۆن لەگەڵ EUR/USD، پشینەی دۆلار و جیاوازیی ڕێژەی سوودی مانگی کانوونی یەکەمی 2026، لادان لە بەهای دادپەروەرانە، خێرایی گەڕانەوە و تێچووی کڕی (carry) هەنگاو بە هەنگاو هەژمار بکە.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: هەفتەی هەشتەمی بەرزبوونەوەی دۆلار و یۆرۆ لە نزمترین ئاستدا لە ئازاری 2025",
+     "t": [
+      "دۆلاری ئەمەریکی لە کانوونی یەکەمی 2026 بەرەو هەفتەی هەشتەمی بەدوای یەکی بەرزبوونەوە هەنگاوی نا و پشینەی دۆلار لە 106.6 تێپەڕی. EUR/USD لە ژێر 1.0800 مامەڵەی پێوە کرلا و لە 13 هەفتەدا لە 14 هەفتەی ڕابردوو دابەزینی تۆمار کرد؛ گرێبەستی داهاتووی یۆرۆ لە CME تا 1.0750 دابەزی، کە نزمترین ئاستە لە ئازاری 2025ەوە، و لە سەرەتای تشرینی دووەمەوە نزیکەی 4.5 درصد دابەزیبوو.",
+      "داتای ئەمڕۆ: EUR/USD لە 22ی کانوونی یەکەمدا لە 1.069 داخرا؛ گۆڕانکاریی مانگانە -2.28 درصد و ساڵانە -9.14 درصد. پشینەی دۆلار لە 21ی کانوونی یەکەمدا 106.16 یەکە بوو، لەگەڵ گەشەی ساڵانەی 7.85 درصد. پرسیاری سەرەکیی شیکارکاری ئاڵوگۆڕ ئەوەیە: ئایا ئەم جووڵەیە دوورکەوتنەوەیە لە ڕێژەی هاوسەنگ، یان خودی ڕێژەی هاوسەنگ جووڵاوە؟",
+      "جیاوازیی سیاسەتی دراوی بەشێکە لە وەڵامەکە: فیدڕاڵ ڕەزڤ مەودای ئامانجی گەیاندە 4.0 بۆ 4.25 درصد و بانکی ناوەندیی ئەورووپا ڕێژەی سوودی سپاردنی لە 2.50 بۆ 2.75 درصد بەرز کردەوە. مۆدێلەکانی بەهای دادپەروەرانە بە وردی بۆ جیاکردنەوەی ئەم جۆرە هۆکارە خولییانە لە هۆکارە بنەماییە درێژخایەنەکان دروست کراون."
+     ]
+    },
+    {
+     "h": "مۆفاهیم: FEERی نەریتی بەرانبەر BEERی ڕەفتاری",
+     "t": [
+      "ڕێژەی ئاڵوگۆڕی هاوسەنگی بنەمایی (FEER) ئەو ڕێژەیەکی ڕاستەقینەی ئاڵوگۆڕە کە هەژماری جاری لە بارودۆخی کارکردنی تەواودا لەگەڵ لێشاوی «بەردەوام»ی سەرمایەدا یەکسان دەکاتەوە. ئەم ڕێبازە نەریتییە: شیکارکار دەبێت ئامانجی هەژماری جاری دیاری بکات و پاشان بپرسێت کام ڕێژەی ئاڵوگۆڕ درزەکەی نێوان هەژماری جاریی ڕاستەقینە و ئەم ئامانجە دەبەستێت.",
+      "ڕێژەی ئاڵوگۆڕی هاوسەنگی ڕەفتاری (BEER) بە ڕێبازە ئابووریپێوانەیییەکان پەیوەندییەکی ڕەفتاری لە نێوان ڕێژەی ڕاستەقینەی ئاڵوگۆڕ و گۆڕاوە ئابوورییە پەیوەندیدارەکاندا دەخەمڵێنێت؛ بۆ نموونە جیاوازیی ڕێژەی سوودی ڕاستەقینە، پەیوەندیی ئاڵوگۆڕ، بەرهەمداریی ڕێژەیی و داراییەکانی دەرەکیی پوخت. دەرچەی BEER بریتییە لە بڕی ڕێکخراوی هەمان پەیوەندی و دووریی ڕێژەی ڕاستەقینە لەو بڕە پێی دەوترێت «لادانی گشتی».",
+      "جیاوازییە سەرەکییەکە لە ئاسۆدایە: FEER پرسیارێکی میانماوە و سیاسەتییە (ئەو ڕێژەیەی کە هاوسەنگیی دەرەکی بەردەوام دەکات)، لە کاتێکدا BEER گۆڕاوە خولییەکانی وەکو جیاوازیی ڕێژەی سوودیش لەخۆ دەگرێت و لە ئەنجامدا لەگەڵ خولی دراودا دەجووڵێت. هەر لەبەر ئەم هۆکارەیە کە دوو ڕێباز بۆ یەک دراو لە یەک ڕۆژدا دەتوانن وەڵامی جیاواز بدەنەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: گەڕانەوەی خاو بۆ هاوسەنگی و هاوسەنگییەک کە جێگیر نییە",
+     "t": [
+      "کڵارک و مکدۆناڵد (IMF، WP/98/67) ئەم دوو ڕێبازەیان بە شێوازناسی بەراورد کرد و بۆ بەراوردی تاقیکاریی BEER و FEER، مۆدێلێکی ڕێژەی ئاڵوگۆڕیان بۆ دراوەکانی G-3 خەمڵاند. پەیامی سەرەکیی وتارەکە ئەوەیە کە هەڵبژاردنی ڕێبازەکە، خۆی بەشێکە لە ئەنجامەکە.",
+      "راگۆڤ (Journal of Economic Literature، 1996) لە پێداچوونەوەی «مەتەڵی یەکسانیی هێزی کڕین» نیشانی دا کە لادانەکان لە یەکسانیی هێزی کڕین بە ڕێژەی نزیکەی 15 درصد لە ساڵێکدا لەناودەچن و نیوەتەمەنیان 3 بۆ 5 ساڵە. واتە تەنانەت ئەگەر خەمڵاندنی بەهای دادپەروەرانەش ڕاست بێت، گەڕانەوە بۆ لای بەزۆری چەند ساڵەیەکە، نه چەند هەفتەیی.",
+      "کەشین، سەسپیەدس و ساهای (Journal of Development Economics، 2004) بە پشینە مانگانەکانی نرخی هەناردەی کاڵا بۆ 58 وڵاتی هەناردەکەری کاڵا لە ماوەی 1980 تا 2002، بۆ نزیکەی یەک لە سێی ئەم وڵاتانە پەیوەندییەکی درێژخایەنیان لە نێوان ڕێژەی ڕاستەقینەی ئاڵوگۆڕ و نرخی ڕاستەقینەی کاڵاکاندا دۆزییەوە و گەیشتنە ئەو ئەنجامەی کە ڕێژەی ڕاستەقینەی درێژخایەنی ئاڵوگۆڕ «جێگیر نییە». ئەمە هەمان لۆژیکی BEERە: هاوسەنگی لەگەڵ بنەماکاندا دەجووڵێت.",
+      "لە لایەنی FEERەوە، ویلیامسون و کلاین خەمڵاندنەکانی FEERـیان بە شێوەی شەش مانگانە نوێ دەکردەوە و لەوانەش ڕێبازی سندوقی نێودەوڵەتیی دراویان لەبەر قبووڵکردنی ئامانجە بەرزەکانی قازانجی هەژماری جاری بۆ هەندێک وڵات ڕەخنە لێ گرت؛ نموونەیەک لەوەی کە نەریتی هەژماری جاری، خودی جێگەی ناکۆکییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە هاوکێشەی BEERەوە تا درزی هەژماری جاری",
+     "t": [
+      "BEER: ڕێژەی ڕاستەقینەی ئاڵوگۆڕ لەسەر گۆڕاوە بنەمایی و خولییەکان ڕێگرەس بکە، بڕە ڕێکخراوەکە بکەرە هاوسەنگی و لادانی گشتی دابەش بکە بەسەر بەشی خولی و بەشی بنەمایی.",
+      "FEER: هەژماری جاریی ژێرخانی (ڕێکخراو بۆ خول) لەگەڵ نەریتی بەردەوامدا بەراورد بکە و درزەکە دابەش بکە بەسەر کشانی هەژماری جاری بەرانبەر ڕێژەی ڕاستەقینەی ئاڵوگۆڕدا.",
+      "ئاسۆی کاتی: بۆ گۆڕینی لادان بۆ چاوەڕوانیی قازانج، ڕێژەی پووکانەوەی تاقیکاری بەکار بهێنە، نه نەریتی گەڕانەوەی دەستبەجێ.",
+      "تێچووی ڕاگرتن: چاوەڕوانیی گەڕانەوە لەگەڵ جیاوازیی ڕێژەی سوود (کڕی) بەراورد بکە؛ گەڕانەوەی خاو ڕەنگە تێچووی ڕاگرتن دابین نەکات.",
+      "بۆ دراوە کاڵاییەکان، پەیوەندیی ئاڵوگۆڕ یان پشینەی نرخی هەناردەی کاڵا بخە ناو هاوکێشەی BEERەوە؛ هاوسەنگیی ئەم دراوانە لەگەڵ خولی کاڵادا دەجووڵێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: EUR/USD لە ئاوێنەی BEER و FEER",
+     "t": [
+      "هەنگاوی یەکەم، گۆڕاوی خولی: جیاوازیی بنمیچی مەودای فیدڕاڵ ڕەزڤ (4.25 درصد) و ڕێژەی سوودی سپاردنی بانکی ناوەندیی ئەورووپا (2.75 درصد) یەکسانە بە 1.5 یەکی سەدەیی بە بەرژەوەندیی دۆلار.",
+      "هەنگاوی دووەم، BEERی خەیاڵی: وای دابنێ کە ڕێژەی هاوسەنگ لە جیاوازیی سوودی سفردا 1.15ە و هەر 1 یەکی سەدەیی جیاوازیی سوود بە بەرژەوەندیی ئەمریکا، هاوسەنگییەکە 2 درصد نزم دەکاتەوە. BEER دەبێتە 1.1155 و EUR/USD بە 1.069ەوە نزیکەی 4.17 درصد لە ژێر ئەم هاوسەنگییەوە دەبێت؛ واتە یۆرۆ لەم مۆدێلە خەیاڵییەدا لە خوار بەهای دادپەروەرانەی خۆیەوە نرخێنراوە.",
+      "هەنگاوی سێیەم، خێرایی گەڕانەوە: بە ڕێژەی پووکانەوەی 15 درصد لە ساڵێکدا، دوای ساڵێک 3.54 درصد لە لادانەکە دەمێنێتەوە. دوای 4 ساڵ ضریبی ماوەتەوە 0.52ە؛ واتە نیوەتەمەن لەم گریمانەیەدا نزیکەی 4 ساڵە کە دەکەوێتە ناو مەودای 3 بۆ 5 ساڵەی ئەدەبیاتەکەوە.",
+      "هەنگاوی چوارەم، FEERی خەیاڵی: ئەگەر هەژماری جاریی ژێرخانیی ئەمریکا -4 درصدی بەرهەمی ناوخۆیی و نەریتی بەردەوام -2 درصد بێت، درزەکە 2 یەکی سەدەیییە. بە کشانی خەیاڵی 0.2 یەکی سەدەیی باشبوونی هەژماری جاری لە بەرانبەر هەر 1 درصد دابەزینی بەهای ڕاستەقینەدا، FEER ئاماژە بە دابەزینی 10 درصدی بەهای ڕاستەقینەی دۆلار دەکات؛ ئەمە 2.4 ئەوێنەی لادانی BEERە. بەڵام پشینەی دۆلار لە ساڵێکدا 7.85 درصد بەرز بووەتەوە؛ واتە جووڵەی ڕابردوو لە دیدی FEERەوە لە ئاراستەی پێچەوانەی ڕاستکەرەوەدا بووە.",
+      "هەنگاوی پێنجەم، بەراورد لەگەڵ کڕی: بۆ پێگەی خەیاڵی 100000 دۆلاری، گەڕانەوەی چاوەڕوانکراوی ساڵانە 0.63 درصد یان 630 دۆلاره، لە کاتێکدا جیاوازیی ڕێژەی 1.5 درصدی تێچوویەک بە نزیکەی 1500 دۆلار بۆ ڕاگرتنی یۆرۆ لە بەرانبەر دۆلاردا دروست دەکات. چاوەڕوانیی پوخت -0.87 درصدە: لادان لە بەهای دادپەروەرانە بە تەنیا، بەم پارامێتەرانە، تێچووی کات قەرەبوو ناکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "هەستیاری بەرانبەر ضریبەکان و نەریتەکان: ضریبی BEER و نەریتی هەژماری جاری لە FEERدا لە خەمڵاندن یان دادوەریی شیکارکارەوە دەردەچن؛ گۆڕانکاریی بچووک لە هەر یەکێکیاندا، قەبارە و تەنانەت نیشانەی لادانەکەش دەگۆڕێت. ژمارەکان خەیاڵین.",
+      "هاوسەنگیی جووڵاو: ئەگەر ڕێژەی ڕاستەقینەی درێژخایەنی ئاڵوگۆڕ جێگیر نەبێت، دووری لە تێکڕای مێژووییەوە نیشانەی لادان نییە؛ ڕەنگە خودی هاوسەنگییەکە جووڵابێت.",
+      "ئاسۆی ناتەبا: بە نیوەتەمەنی 3 بۆ 5 ساڵە، ئامرازی بەهای دادپەروەرانە بۆ ئاسۆ کورتخایەنەکان گونجاو نییە و دەبێت ئەنجامەکەی لەگەڵ کاتدانانی چوونەژوورەوە و هاتنەدەروەردا بە یەک نەزانرێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەر خەمڵاندنێک، دیاری بکە کە پرسیارەکەت میانمایە و نەریتییە (FEER) یان ڕەفتاری و خولییە (BEER).",
+    "گۆراوەکانی BEER بە لۆژیکی ئابووری هەڵبژێرە و بەردەوامیی ضریبەکان لە ژێرنموونەکاندا تاقی بکەرەوە.",
+    "هەژماری جاری پێش هەژمارکردنی FEER بۆ خولی ئابووری ڕێک بخە.",
+    "لادانەکە بە ڕێژەی پووکانەوەی تاقیکاری بگۆڕە بۆ چاوەڕوانیی ساڵانە.",
+    "چاوەڕوانیی گەڕانەوە لەگەڵ تێچووی کڕیدا بەراورد بکە."
+   ],
+   "mistakes": [
+    "بە یەکزانینی بەهای دادپەروەرانە لەگەڵ ئامانجی نرخی کورتخایەن.",
+    "بەکارهێنانی تێکڕای مێژوویی ڕێژەی ئاڵوگۆڕ لە جێگەی هاوسەنگی، لە کاتێکدا بنەماکان گۆڕاون.",
+    "گوێپێنەدان بەوەی کە BEER بە گۆڕانی ڕێژەی سوود خۆی دەجووڵێت.",
+    "ڕپۆرتکردنی یەک ژمارەی لادان بێ مەودای نادڵنیایی و بێ ئاماژەدان بە نەریتی هەڵبژێردراو."
+   ],
+   "terms": [
+    [
+     "FEER (Fundamental Equilibrium Exchange Rate)",
+     "ئەو ڕێژەیەی ڕاستەقینەی ئاڵوگۆڕ کە هەژماری جاری لە کارکردنی تەواودا لەگەڵ لێشاوی بەردەوامی سەرمایەدا یەکسان دەکاتەوە."
+    ],
+    [
+     "BEER (Behavioural Equilibrium Exchange Rate)",
+     "ڕێژەی ڕاستەقینەی ئاڵوگۆڕی ڕێکخراو لە پەیوەندیی ئابووریپێوانەیی لەگەڵ گۆڕاوە بنەمایی و خولییەکاندا."
+    ],
+    [
+     "Half-life",
+     "ئەو ماوە کاتییەی کە دەخایەنێت نیوەی لادانی ڕێژەی ئاڵوگۆڕ لە هاوسەنگی لەناو بچێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1602,5 +1774,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:26+00:00"
+  }
  }
 }

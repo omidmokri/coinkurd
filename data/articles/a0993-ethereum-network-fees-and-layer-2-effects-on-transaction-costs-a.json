@@ -387,6 +387,182 @@
      "گردانندهٔ رول‌آپ که ترتیب معاملات را تعیین و حاشیهٔ میان کارمزد کاربر و هزینهٔ لایهٔ اصلی را دریافت می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Ethereum Network and Layer 2 Fees: Impact on Transaction Cost and Network Revenue",
+   "dek": "Understand how shifting activity from Ethereum's main layer to Layer 2 rollups has lowered the cost per transaction while simultaneously compressing fee revenue and ETH burning, with a step-by-step calculation using today's data.",
+   "sections": [
+    {
+     "h": "Context: ETH Near $1547 and the Glamsterdam Upgrade on the Horizon for Mainnet",
+     "t": [
+      "ETH closed on December 22, 2026, at $1546.79; although up 11.99% over the past week, its one-year return stands at −48.6%. Bitcoin's one-year return is −45.8% and Solana's is −52.03%.",
+      "The \"Glamsterdam\" upgrade was activated on the Hoodi testnet on December 15, pushing its gas limit to approximately 200 million, roughly three times the previous level; mainnet activation is targeted for January 2027. Concurrently, the staking exit queue stands at roughly 1.45 million ETH, over four times the entry queue.",
+      "The economic question behind these developments is straightforward: when capacity expands and transactions migrate to Layer 2, how do the user's transaction cost and the main network's fee revenue change?"
+     ]
+    },
+    {
+     "h": "Concept: Base Fee, Burning, and Data Publication Cost",
+     "t": [
+      "On Ethereum, every transaction consumes gas, and its fee consists of two parts: the \"Base Fee\" determined and burned via the EIP-1559 mechanism, and the priority tip that goes to the validator. Empirical research on EIP-1559 showed that this mechanism has had a minor effect on the fee level and consensus security; meaning fee levels are driven more by demand and capacity than by mechanism design.",
+      "Rollups execute transactions off the main layer and publish only data and proofs to it. With the EIP-4844 upgrade on March 13, 2024, a dedicated data space called a \"Blob\" with its own fee market was created, reducing data publication costs for rollups.",
+      "The result is that network revenue is split into two streams: transaction execution fees on the main layer and blob fees paid by rollups. The margin between the fee paid by the user to the rollup and the cost paid by the rollup to the main layer constitutes the revenue of the rollup operator (Sequencer).",
+      "“There is no such thing as zero fees; if you are not paying for something, you are probably paying with your orders or your data.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Fees, Priority, and the New Blob Market",
+     "t": [
+      "Huberman, Leshno, and Moallemi (Review of Economic Studies, 2021) showed that in the Bitcoin payment system, the transaction processing market determines the fees that users pay to obtain priority, and no entity can manipulate the fee level to its own advantage; decentralized design protects users from monopolistic pricing. A similar logic applies to Ethereum: when capacity is abundant, fees drop to the floor.",
+      "Easley, O'Hara, and Basu (Journal of Financial Economics, 2019) used a game-theoretic model to show that mining rewards, fees, price, and waiting time jointly explain the emergence of fees. This framework serves as a reminder for Ethereum that network security in the long run depends on the combination of issuance and fees.",
+      "Park et al. (CCS 2024) confirmed that EIP-4844 has lowered data publication costs for rollups, but also documented concerns regarding post-upgrade consensus security. Heimbach and Milionis (2025), examining two periods of peak blob demand, measured inefficiencies in blob packaging resulting in relative fee losses of up to 70 percent; meaning the blob market is still maturing."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Ratios for Assessing Fee Economics",
+     "t": [
+      "The first ratio is \"Issuance Coverage\": burned ETH divided by gross issuance. As of October 9, 2026, gross issuance was 796,623.377 ETH and burning was 16,524.553 ETH, with burning offsetting only 2.07 percent of issuance; supply increased by approximately 0.64 percent.",
+      "The second ratio is \"Main Layer Share of Rollup Revenue\": fees paid by rollups to Ethereum divided by their total revenue. This ratio indicates what portion of Layer 2 activity value flows back to the main layer.",
+      "The third ratio is \"Required Base Fee Gap\": the base fee required to fully offset issuance divided by the actual base fee. The benchmark model estimates this threshold at approximately 13.85 Gwei with a 60 million gas limit, equivalent to burning 2,992 ETH daily, whereas the recorded base fee has been around 0.335 Gwei."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Cost of a Transaction and Network Revenue Gap",
+     "t": [
+      "Step 1, cost of a hypothetical 100,000-gas transaction on the main layer: 100000 × 0.335 ÷ 1000000000 = 0.0000335 ETH; at a price of $1546.79, 0.0000335 × 1546.79 = $0.0518, meaning about 5 cents.",
+      "Step 2, issuance coverage: 16524.553 ÷ 796623.377 × 100 = 2.07 percent. Step 3, base fee gap: 13.85 ÷ 0.335 = 41.34; meaning to fully offset issuance, the base fee must be 41.34 times its current level.",
+      "Step 4, dollar value of required burn: 2992 × 1546.79 ÷ 1000000 = $4.63 million per day, compared to peak months in 2023 when Ethereum's fee revenue exceeded $300 million in a single month.",
+      "Step 5, main layer share of rollup revenue: in 2024, 113 ÷ 277 × 100 = 40.79 percent; in 2025, with about $10 million paid out of $129.17 million in revenue, 10 ÷ 129.17 × 100 = 7.74 percent. Total sector revenue also changed by (129.17 − 277) ÷ 277 × 100 = −53.37 percent.",
+      "Step 6, revenue concentration: Base's share of Layer 2 revenue in 2025 was 75 ÷ 129.17 × 100 = 58.06 percent. Numerical summary: the end user pays up to 95 percent lower fees, but a large share of the value remains with rollup operators, and blob fee revenue for the main layer is sometimes only a few ETH per day."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Rollup revenue figures come from on-chain data providers and their methodologies are not identical; compare a 2025 figure to a 2024 figure only when the source and definition are the same.",
+      "Low fees are not a sign of low utilization. Activity can be high while fees remain low due to increased capacity; the gas limit increase in Glamsterdam will also push fees lower if demand does not keep pace.",
+      "The issuance coverage model is sensitive to gas limit assumptions and staking level, and any change in these two shifts the required fee threshold. None of these ratios are ETH price predictions. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the actual base fee with the fee required to offset issuance.",
+    "Track the share of payments made by rollups to the main layer separately from their total revenue.",
+    "View blob fee revenue and execution fees as two separate streams.",
+    "Assess the impact of capacity upgrades like Glamsterdam on both user cost and network revenue.",
+    "For every revenue figure, record its source and time period."
+   ],
+   "mistakes": [
+    "Equating \"low fees\" with a \"low-utilization network.\"",
+    "Summing rollup revenue with main layer revenue, while most of it remains in the hands of the rollup operator.",
+    "Ignoring gross issuance when judging the impact of burning on supply.",
+    "Using the spot price of ETH to convert figures from past periods without stating the date."
+   ],
+   "terms": [
+    [
+     "Base Fee",
+     "The portion of Ethereum fees determined and burned via the EIP-1559 mechanism."
+    ],
+    [
+     "Blob",
+     "The cheaper data space created via EIP-4844 for publishing rollup data, which features a separate fee market."
+    ],
+    [
+     "Rollup",
+     "The Layer 2 network that executes transactions off the main layer and publishes their data or proofs to the main layer."
+    ],
+    [
+     "Sequencer",
+     "The rollup operator that determines transaction ordering and captures the margin between the user fee and the main layer cost."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کرێی تۆڕ و چینی دووەمی ئێتیریۆم: کاریگەری لەسەر تێچووی مامەڵە و داهاتی تۆڕ",
+   "dek": "تێبگە لەوەی کە چۆن گواستنەوەی چالاکی لە چینی سەرەکیی ئێتیریۆمەوە بۆ ڕۆڵ‌ئەپەکانی چینی دووەم، تێچووی هەر مامەڵەیەکی دابەزاندووە و هاوکات داهاتی کرێ و سووتاندنی ئێتهەری بچووک کردووەتەوە، لەگەڵ ژمێرکاریی هەنگاوبەنگاو لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەتەکە: ئێتهەر نزیکەی 1547 دۆلار و بەرزکردنەوەی گڵامستەردام لە لێواری چینی سەرەکیدا",
+     "t": [
+      "ئێتهەر لە 22ی کانوونی یەکەمی 2026 لەسەر 1546.79 دۆلار داخرا؛ هەرچەندە لە ماوەی یەک هەفتەدا 11.99 درصد بەرز بووەتەوە، بەڵام قازانجی یەک ساڵی −48.6 درصدە. قازانجی یەک ساڵی بیتکۆین −45.8 درصد و سۆلانا −52.03 درصدە.",
+      "بەرزکردنەوەی «گڵامستەردام» (Glamsterdam) لە 15ی کانوونی یەکەم لەسەر تۆڕی تاقیکاریی هۆدی چالاک بوو و بنمیچی گەسی ئەوێ نزیکەی دەگاتە 200 ملیۆن، واتە نزیکەی سێ قات ئاستی پێشوو؛ چالاککردن لەسەر تۆڕی سەرەکی بۆ کانوونی دووەمی 2027 ئامانج گرتووە. هاوکات ڕێزی دەرچوون لە ستەیکینگ نزیکەی 1.45 ملیۆن ئێتهەرە و زیاتر لە چوار قاتی ڕێزی هاتنەژوورەوەیە.",
+      "پرسیاری ئابووریی پشت ئەم هەواڵانە سادەیە: کاتێک قەبارە بەرز دەبێتەوە و مامەڵەکان دەگوازرێنەوە بۆ چینی دووەم (Layer 2)، تێچووی هەر مامەڵەیەک بۆ بەکارهێنەر و داهاتی کرێی تۆڕی سەرەکی چ گۆڕانکارییەک بەسەردا دێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: کرێی بنەڕەتی، سووتاندن و تێچووی بڵاوکردنەوەی داتا",
+     "t": [
+      "لە ئێتیریۆمدا هەر مامەڵەیەک گەس بەکاردەهێنێت و کرێیەکەی لە دوو بەش پێک دێت: «کرێی بنەڕەتی» (Base Fee) کە بە سیستەمی EIP-1559 دیاری دەکرێت و دەسووتێنرێت، و پاداشتی لەپێشینە کە دەگاتە سەلمێنەر. لێکۆڵینەوەی تاقیکاری دەربارەی EIP-1559 دەرخەری ئەوە بوو کە ئەم سیستەمە کاریگەرییەکی بچووکی لەسەر ئاستی کرێ و ئاسایشی کۆدەنگی هەبووە؛ واتە ئاستی کرێ زیاتر خواست و قەبارە دیاریی دەکەن نەک دیزاینی سیستەمەکە.",
+      "ڕۆڵ‌ئەپەکان (Rollups) مامەڵەکان لە دەرەوەی چینی سەرەکی جێبەجێ دەکەن و تەنها داتا و سەلماندن لەسەری بڵاو دەکەنەوە. بە بەرزکردنەوەی EIP-4844 لە 13ی ئازاری 2024 بۆشاییەکی داتایی جیاواز بە ناوی «بڵۆب» (Blob) لەگەڵ بازاڕی کرێی تایبەت بە خۆیدا دروست بوو کە تێچووی بڵاوکردنەوەی داتای بۆ ڕۆڵ‌ئەپەکان کەم کردەوە.",
+      "ئەنجام ئەوەیە کە داهاتی تۆڕ دەبێت بە دوو لقی جیاوازەوە: کرێی جێبەجێکردنی مامەڵەکان لەسەر چینی سەرەکی و کرێی بڵۆب کە ڕۆڵ‌ئەپەکان دەیدەن. جیاوازیی نێوان ئەو کرێیەی بەکارهێنەر دەیداتە ڕۆڵ‌ئەپ و ئەو تێچوویەی ڕۆڵ‌ئەپ دەیداتە چینی سەرەکی، داهاتی بەڕێوەبەری ڕۆڵ‌ئەپە (Sequencer).",
+      "«کرێی سفر بوونی نییە؛ ئەگەر پارە بۆ شتێک نادەیت، بە ئەگەری زۆر بە ئۆردەر یان داتاکانت پارەکەی دەدەیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەکانی لێکۆڵینەوە: کرێ، لەپێشینە و بازاڕی تازەی بڵۆب",
+     "t": [
+      "هۆبەرمن، لەشنۆ و مۆعەلیمی (Review of Economic Studies، 2021) نیشانیان دا لە سیستەمی پارەدانی بیتکۆیندا، بازاڕی پرۆسێسکردنی مامەڵەکان ئەو کرێیە دیاری دەکات کە بەکارهێنەران بۆ بەدەستهێنانی لەپێشینە دەیدەن و هیچ لایەنێک ناتوانێت ئاستی کرێ بە بەرژەوەندیی خۆی بگۆڕێت؛ دیزاینی لامەرکەزی پارێزگاری لە بەکارهێنەران دەکات لە بەرامبەر نرخدانانی قۆرخکاریدا. لۆژیکێکی هاوشێوە سەبارەت بە ئێتیریۆم جێبەجێ دەبێت: کاتێک قەبارە فراوانە، کرێ دەگەڕێتەوە بۆ نزمترین ئاست.",
+      "ایزڵی، ئۆهارا و باسو (Journal of Financial Economics، 2019) بە مۆدێلێکی تیۆریی یاری نیشانیان دا پاداشتی کانگاکردن، کرێ، نرخ و کاتی چاوەڕوانی پێکەوە دروستبوونی کرێ ڕوون دەکەنەوە. ئەم چوارچێوەیە بۆ ئێتیریۆم وەبیرمان دێنێتەوە کە ئاسایشی تۆڕ لە ماوەی درێژخایەنیدا بەستراوە بە تێکەڵەی دەرکردن و کرێ.",
+      "پارک و هاوکاران (CCS 2024) جەختیان لەوە کردەوە کە EIP-4844 تێچووی بڵاوکردنەوەی داتای بۆ ڕۆڵ‌ئەپەکان کەم کردووەتەوە، بەڵام نیگەرانییەکانیش سەبارەت بە ئاسایشی کۆدەنگی دوای بەرزکردنەوە تۆمار کران. هایمباخ و میلیۆنیس (2025) لە لێکۆڵینەوەی دوو سەردەمی لووتکەی خواستی بڵۆب، بێتوانایی لە پاکێجکردنی بڵۆبەکاندا بە زەرەری کرێی ڕێژەیی تاوەکو 70 درصد پێوانە کرد؛ واتە بازاڕی بڵۆب هێشتا لە قۆناغی پێگەیشتندایە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ڕێژە بۆ پێوانەکردنی ئابووریی کرێ",
+     "t": [
+      "ڕێژەی یەکەم، «پۆششی دەرکردن»: ئێتهەری سووتێنراو دابەش کراوە بەسەر دەرکردنی گشتیدا. تاوەکو 9ی تشرینی یەکەمی 2026 دەرکردنی گشتی 796,623.377 ئێتهەر بوو و سووتاندن 16,524.553 ئێتهەر بوو و سووتاندن تەنها 2.07 درصدی دەرکردنەکەی قەرەبوو کردەوە؛ خستنەڕوو نزیکەی 0.64 درصد بەرزتر بووەوە.",
+      "ڕێژەی دووەم، «پشکی چینی سەرەکی لە داهاتی ڕۆڵ‌ئەپەکان»: ئەو کرێیەی کە ڕۆڵ‌ئەپەکان دەیدەنە ئێتیریۆم دابەش کراوە بەسەر کۆی داهاتیان. ئەم ڕێژەیە نیشان دەدات کە چ بەشێک لە بەهای چالاکیی چینی دووەم دەگەڕێتەوە بۆ چینی سەرەکی.",
+      "ڕێژەی سێیەم، «دووریی کرێی بنەڕەتیی پێویست»: ئەو کرێیە بنەڕەتییەی کە بۆ قەرەبووکردنەوەی تەواوی دەرکردن پێویستە دابەش کراوە بەسەر کرێی بنەڕەتیی ڕاستەقینەدا. مۆدێلی سەرچاوە ئەم ئاستەنگەی بە بنمیچی گەسی 60 ملیۆنەوە بە نزیکەیی 13.85 گوی (Gwei) و هاوتای سووتاندنی ڕۆژانەی 2,992 ئێتهەر خەمڵاندووە، لە کاتێکدا کرێی بنەڕەتیی تۆمارکراو نزیکەی 0.335 گوی بووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی هەر مامەڵەیەک و دووریی داهاتی تۆڕ",
+     "t": [
+      "هەنگاوی 1، تێچووی مامەڵەیەکی خەیاڵی کە 100,000 گەسی هەیە لەسەر چینی سەرەکی: 100000 × 0.335 ÷ 1000000000 = 0.0000335 ئێتهەر؛ بە نرخی 1546.79 دۆلار، 0.0000335 × 1546.79 = 0.0518 دۆلار، واتە نزیکەی 5 سەنت.",
+      "هەنگاوی 2، پۆششی دەرکردن: 16524.553 ÷ 796623.377 × 100 = 2.07 درصد. هەنگاوی 3، دووریی کرێی بنەڕەتی: 13.85 ÷ 0.335 = 41.34؛ واتە بۆ قەرەبووکردنەوەی تەواوی دەرکردن، کرێی بنەڕەتی دەبێت 41.34 قاتی ئاستی ئێستا بێت.",
+      "هەنگاوی 4، بەهای دۆلاریی سووتاندنی پێویست: 2992 × 1546.79 ÷ 1000000 = 4.63 ملیۆن دۆلار لە ڕۆژێکدا، لە بەرامبەر مانگە لووتکەکانی 2023 کە داهاتی کرێی ئێتیریۆم لە 300 ملیۆن دۆلار لە مانگێکدا تێپەڕی.",
+      "هەنگاوی 5، پشکی چینی سەرەکی لە داهاتی ڕۆڵ‌ئەپەکان: لە 2024دا، 113 ÷ 277 × 100 = 40.79 درصد؛ لە 2025دا بە پێدانی نزیکەی 10 ملیۆن دۆلار لە داهاتی 129.17 ملیۆن دۆلاری، 10 ÷ 129.17 × 100 = 7.74 درصد. داهاتی کۆی بەشەکەش (129.17 − 277) ÷ 277 × 100 = −53.37 درصد گۆڕا.",
+      "هەنگاوی 6، چڕبوونەوەی داهات: پشکی بیس لە داهاتی چینی دووەم لە 2025دا بریتی بوو لە 75 ÷ 129.17 × 100 = 58.06 درصد. کۆکردنەوەی ژمارەیی: بەکارهێنەری کۆتایی تاوەکو 95 درصد کرێی کەمتر دەدات، بەڵام بەشێکی گەورەی بەهاکە لە بەڕێوەبەرانی ڕۆڵ‌ئەپدا دەمێنێتەوە و داهاتی کرێی بڵۆب بۆ چینی سەرەکی هەندێک جار تەنها چەند ئێتهەرێکە لە ڕۆژێکدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ژمارەکانی داهاتی ڕۆڵ‌ئەپەکان لە دابینکەرانی داتای زنجیرەییەوە دێن و ڕێبازەکەیان یەکنین؛ ژمارەیەکی ساڵی 2025 تەنها کاتێک لەگەڵ ژمارەی ساڵی 2024 بەراورد بکە کە سەرچاوە و پێناسە یەک بن.",
+      "کرێی نزم نیشانەی بەکارهێنانی کەم نییە. چالاکی دەکرێت بەرز بێت و کرێ بەهۆی قەبارەی زیاترەوە بە نزمی بمێنێتەوە؛ بەرزکردنەوەی بنمیچی گەس لە گڵامستەردامیشدا ئەگەر خواست هاوشانی نەڕوات، کرێەکە زیاتر دادەبەزێنێت.",
+      "مۆدێلی قەرەبووکردنەوەی دەرکردن هەستیارە بە خەملاندنەکانی بنمیچی گەس و ئاستی ستەیکینگ و هەر گۆڕانکارییەک لەم دووانەدا، ئاستەنگی کرێی پێویست دەگوازێتەوە. هیچ کام لەم ڕێژانە پێشبینیی نرخی ئێتهەر نیین. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کرێی بنەڕەتیی ڕاستەقینە لەگەڵ کرێی پێویست بۆ قەرەبووکردنەوەی دەرکردن بەراورد بکە.",
+    "پشکی دراوی ڕۆڵ‌ئەپەکان بۆ چینی سەرەکی جیا لە کۆی داهاتیان بەدواداچوونی بۆ بکە.",
+    "داهاتی کرێی بڵۆب و کرێی جێبەجێکردن وەک دوو لقی جیا ببینە.",
+    "کاریگەریی بەرزکردنەوەکانی قەبارە وەک گڵامستەردام هەم لەسەر تێچووی بەکارهێنەر و هەم لەسەر داهاتی تۆڕ هەڵسەنگێنە.",
+    "بۆ هەر ژمارەیەکی داهات، سەرچاوە و ماوەی کاتییەکەی تۆمار بکە."
+   ],
+   "mistakes": [
+    "یەکخستنی «کرێی نزم» لەگەڵ «تۆڕی کەمبەکارهێنراو».",
+    "کۆکردنەوەی داهاتی ڕۆڵ‌ئەپەکان لەگەڵ داهاتی چینی سەرەکی، لە کاتێکدا زۆربەی لە دەستی بەڕێوەبەری ڕۆڵ‌ئەپدا دەمێنێتەوە.",
+    "پشتگوێخستنی دەرکردنی گشتی لە کاتی بڕاردان لەسەر کاریگەریی سووتاندن لەسەر خستنەڕوو.",
+    "بەکارهێنانی نرخی لەخۆڕایی ئێتهەر بۆ گۆڕینی ژمارەکانی ماوەکانی ڕابردوو بێ ئاماژەدان بە ڕێکەوت."
+   ],
+   "terms": [
+    [
+     "Base Fee",
+     "بەشی کرێی ئێتیریۆم کە بە سیستەمی EIP-1559 دیاری دەکرێت و دەسووتێنرێت."
+    ],
+    [
+     "Blob",
+     "بۆشاییە داتاییە هەرزانترەکەی کە بە EIP-4844 بۆ بڵاوکردنەوەی داتای ڕۆڵ‌ئەپەکان دروست بوو و بازاڕی کرێی جیای هەیە."
+    ],
+    [
+     "Rollup",
+     "تۆڕی چینی دووەم کە مامەڵەکان لە دەرەوەی چینی سەرەکی جێبەجێ دەکات و داتا یان سەلماندنەکەی لەسەر چینی سەرەکی بڵاو دەکاتەوە."
+    ],
+    [
+     "Sequencer",
+     "بەڕێوەبەری ڕۆڵ‌ئەپ کە ڕیزبەندیی مامەڵەکان دیاری دەکات و جیاوازیی نێوان کرێی بەکارهێنەر و تێچووی چینی سەرەکی وەردەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2130,5 +2306,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:24+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:31+00:00"
+  }
  }
 }

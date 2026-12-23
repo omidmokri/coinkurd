@@ -449,6 +449,180 @@
      "تفاضل سرایتی که بازار A به B می‌دهد و سرایتی که از B می‌گیرد؛ علامت مثبت یعنی A فرستندهٔ خالص است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from the Bond Market to the Gold and Silver Markets",
+   "dek": "Educational guide on quantifying volatility spillover: Learn how Treasury market uncertainty transmits to gold and silver volatility through the real yield and forced liquidation channels, and measure the directional share of this spillover using the Diebold–Yilmaz framework and this week's data.",
+   "sections": [
+    {
+     "h": "Context of the Topic: Yields Above 5 Percent and Silver's Double-Size Drop",
+     "t": [
+      "According to The Oregon Group, on December 10, after the Federal Reserve raised the policy rate by 25 basis points to a range of 4.00 to 4.25 percent and the median projection indicated a terminal rate of 4.6% for 2027, spot gold dropped 3.9% to approximately USD 3682, while silver crashed 8.0% to approximately USD 43.14.",
+      "The trend the following week followed the same pattern: according to Khaleej Times, on December 21, the US 10-year Treasury yield returned above 5 percent, gold fell 0.9%, and silver fell 1.8%, with the market pricing in an 85 percent probability of a rate hike in January. The MOVE index, representing Treasury implied volatility, stood at 92.6 in December, higher than the 12-month average of 83.2.",
+      "According to the website's data, on December 22, gold closed at USD 3607.3 with a weekly change of -3.5% and silver closed at USD 40.977 with a weekly change of -4.57%; the 10-year yield was 5.02% on December 21. The one-year change is -38.7% for silver and -17.78% for gold. The question addressed in this article is what proportion of this volatility has \"spilled over\" from the bond market."
+     ]
+    },
+    {
+     "h": "Concept: Three Transmission Channels and Directional Spillover",
+     "t": [
+      "Volatility spillover means that a portion of a market's future uncertainty stems from shocks originating in another market. There are three primary channels from bonds to precious metals: the real yield channel, because gold and silver pay no yield and rising real yields increase their opportunity cost of holding; the dollar channel, because rate shocks typically strengthen the dollar; and the liquidity channel, because during volatile bond market sessions, leveraged traders sell liquid assets such as gold to meet margin requirements.",
+      "The direct gauge of bond market volatility is the MOVE index, referred to as the \"bond VIX\": the implied volatility of a basket of one-month over-the-counter options on 2-, 5-, 10-, and 30-year Treasuries, updated at the end of every trading day.",
+      "The measurement tool is the Diebold and Yilmaz framework: a generalized vector autoregression (VAR) is fitted to the volatility series, and forecast error variance decomposition, invariant to variable ordering, indicates what share of the future volatility of gold or silver originates from bond shocks. Its output provides total spillover and directional spillover \"to\" and \"from\" each market."
+     ]
+    },
+    {
+     "h": "Research Evidence: Jump Spillover and Metal Heterogeneity",
+     "t": [
+      "Diebold and Yilmaz (2009) in the Economic Journal, utilizing data from 19 global equity markets, demonstrated that return spillover exhibits a smooth, upward trend without jumps, whereas volatility spillover shows no trend and displays pronounced jumps. The practical implication is that volatility spillover is an event-driven phenomenon and must be tracked within a rolling window.",
+      "The same authors (2012) in the International Journal of Forecasting introduced the generalized framework to measure total and directional spillover, applying it to daily volatility in US equity, bond, foreign exchange, and commodity markets from January 1999 to January 2010—matching precisely the asset mix of bonds and commodities examined in this article.",
+      "Research on the macroeconomic drivers of gold, silver, platinum, and palladium volatility (2010) found limited evidence that identical macroeconomic factors simultaneously determine the volatility of all these metals; nevertheless, volatility feedback among precious metals was observed, leading to the conclusion that these commodities differ sufficiently to preclude treating them as a single asset class. Consequently, the spillover from bonds to gold and to silver must be measured separately.",
+      "The real yield channel is currently active: according to Tipswatch, the real yield on 10-year Treasury Inflation-Protected Securities has risen 28 basis points since November 1 to reach 2.90%, while the nominal yield is 5.01% and the breakeven inflation rate is 2.11%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing Bond Spillover to Metals in Five Steps",
+     "t": [
+      "Construct the daily volatility of the three series using a consistent methodology: the daily change in the 10-year yield for bonds (or the MOVE index itself as the implied volatility) and the daily range or GARCH conditional volatility for gold and silver.",
+      "Fit a VAR model to the logarithms of these volatilities and obtain the generalized variance decomposition for a 10-day horizon; normalize each row so that its sum equals 100.",
+      "Read the directional spillover from bonds to gold and from bonds to silver separately, and calculate net pairwise spillover from the difference between \"given\" and \"received\" values.",
+      "Repeat the calculation across a multi-month rolling window to capture spillover spikes during Federal Reserve meeting days and inflation data releases.",
+      "Apply a regime filter for when the MOVE index exceeds its 12-month average: under this regime, higher spillover is expected, and the risk range of metal positions must be reassessed."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Silver Amplification Factor and Hypothetical Spillover Table",
+     "t": [
+      "Step 1 (Fed Day Amplification Factor): On December 10, the drop in silver was 8.0% and the drop in gold was 3.9%; their ratio is 2.05, meaning silver reacted more than twice as much as gold to the identical rate shock.",
+      "Step 2 (Replication Test): On December 21, the drop in silver was 1.8% and the drop in gold was 0.9%, yielding an exact ratio of 2.0; on a weekly basis using website data, the ratio of silver's change to gold's change is 1.31. The amplification factor on major news days exceeds the weekly average.",
+      "Step 3 (Bond Volatility Regime): The MOVE index at 92.6 compared to its 12-month average of 83.2 is approximately 11.3% above average. The gold-to-silver ratio in the website data stands at 88.03, whereas it was reported at 85.85 on December 18; a 2.18-unit increase indicates intensified pressure on silver.",
+      "Step 4 (Hypothetical Spillover Table): Assume the 10-day variance decomposition is as follows (hypothetical figures, in percent): bond volatility 85 from itself, 9 from gold, and 6 from silver; gold volatility 22 from bonds, 70 from itself, and 8 from silver; silver volatility 26 from bonds, 30 from gold, and 44 from itself. The sum of each row is 100.",
+      "Step 5 (Total and Net Spillover): The sum of off-diagonal elements is 101 and the total spillover index is 33.67%. Bonds transmit 48 units to the two metals while receiving only 15 units, making them a net transmitter with +33. The net pairwise spillover from bonds to gold is 13 and to silver is 20, consistent in direction with the Step 1 amplification factor."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The spillover figure is sensitive to the window length, forecast horizon, and the number of VAR lags; always report these three alongside the result and test the findings under multiple alternative specifications.",
+      "Variance decomposition reflects a forecasting relationship, not economic causality. A common factor such as the US dollar or global risk aversion can generate the appearance of spillover from bonds to metals; incorporating the US dollar index into the VAR mitigates this risk.",
+      "Because volatility spillover is characterized by jumps, its long-term average underestimates the risk associated with news days; evaluate meeting-day amplification factors separately.",
+      "Market expectations for the January decision are priced in with an 85 percent probability, and any inflation or employment release can alter this; this article does not constitute a gold or silver price prediction. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed the volatility of bonds, gold, and silver using a consistent methodology and time frame.",
+    "I have applied generalized variance decomposition to ensure that the results are independent of variable ordering.",
+    "I have calculated the spillover to gold and to silver separately.",
+    "I have examined the status of the MOVE index relative to its 12-month average.",
+    "I have documented the window size, horizon, and lag count alongside the spillover figure."
+   ],
+   "mistakes": [
+    "Treating the reactions of gold and silver to rate shocks as identical, whereas silver moved roughly twice as much on news days.",
+    "Interpreting forecasting-based spillover as a causal relationship.",
+    "Relying on the long-term average of spillover while ignoring event-driven jumps.",
+    "Omitting the dollar from the model and attributing its effect entirely to the bond market."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of a market's future volatility that originates from shocks in another market, measured via forecast error variance decomposition."
+    ],
+    [
+     "MOVE Index",
+     "The US Treasury implied volatility index based on one-month options across multiple maturities; the VIX equivalent for bonds."
+    ],
+    [
+     "Net Pairwise Spillover",
+     "The difference between the spillover transmitted by market A to B and the spillover received by A from B; a positive sign indicates that A is a net transmitter."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی ناسەقامگیری لە بازاری قەرزەوە بۆ بازاری طلا و نقرە",
+   "dek": "فێرکاریی پێوانەکردنی بڵاوبوونەوەی ناسەقامگیری: فێربە کە چۆن دڵەڕاوکێی بازاری قەرزەکانی گەنجینە، لە ڕێگەی کەناڵی سوودی ڕاستەقینە و فرۆشتنی ناچارکییەوە، دەگوازرێتەوە بۆ ناسەقامگیریی طلا و نقرە و پشکەی ئاڕاستەکراوی ئەم بڵاوبوونەوەیە بە چارچێوەی دیبولد–ییلماز و داتای هەفتەی ئێستا بپێوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی بەرزتر لە 5 سەدەی و دابەزینی دوو قاتی نقرە",
+     "t": [
+      "بەپێی ڕاپۆرتی The Oregon Group، لە 10ی کانوونی یەکەمدا و لەدوای ئەوەی فیدراڵ ڕەزڤ ڕێژەی سوودی سیاستی 25 خاڵی بنەڕەتی بەرزکردەوە بۆ بازنەی 4.00 بۆ 4.25 سەدەی و ناوەڕاستی پێشبینییەکان ڕێژەی کۆتایی 2027ی بە 4.6% پیشان دا، طلاسی نەقد 3.9% دابەزی و گەیشتە نزیکەی 3682 دۆلار، بەڵام نقرە 8.0% داڕما و گەیشتە نزیکەی 43.14 دۆلار.",
+      "ڕەوتی هەفتەی داهاتووش هەمان شێوازی هەبوو: بەپێی ڕاپۆرتی Khaleej Times، لە 21ی کانوونی یەکەمدا سوودی قەرزەکانی 10 ساڵەی ئەمریکا گەڕایەوە سەروی 5 سەدەی، طلا 0.9% و نقرە 1.8% دابەزین و بازار ئەگەری 85 سەدەیی بەرزکردنەوەی سوودی لە کانوونی دووەمدا نرخ بۆ دانا. پێوەرەکەی MOVE، واتە ناسەقامگیریی تێڕوانراوی قەرزەکانی گەنجینە، لە کانوونی یەکەمدا 92.6 بوو؛ سەرووی تێکڕای 12 مانگەی 83.2.",
+      "بەپێی داتای ماڵپەڕەکە، طلا لە 22ی کانوونی یەکەمدا لەسەر 3607.3 دۆلار بە گۆڕانی هەفتانەی -3.5% و نقرە لەسەر 40.977 دۆلار بە گۆڕانی هەفتانەی -4.57% داخرا؛ سوودی 10 ساڵە لە 21ی کانوونی یەکەمدا 5.02% بوو. گۆڕانی یەک ساڵەی نقرە -38.7% و طلا -17.78%ە. پرسیاری ئەم وتارە ئەوەیە کە چ بەشێک لەم ناسەقامگیرییە لە بازاری قەرزەوە «بڵاو بووەوە»ەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ کەناڵی گواستنەوە و بڵاوبوونەوەی ئاڕاستەکراو",
+     "t": [
+      "بڵاوبوونەوەی ناسەقامگیری (Volatility Spillover) واتە بەشێک لە دڵەڕاوکێی داهاتووی بازارێک لە شۆکەکانی بازارێکی ترەوە دێت. لە قەرزەوە بۆ فلزاتە گرانبەهاکان سێ کەناڵی سەرەکی هەن: کەناڵی سوودی ڕاستەقینە، لەبەر ئەوەی طلا و نقرە سوود نادەن و بەرزبوونەوەی سوودی ڕاستەقینە تێچووی دەرفەتی هەڵگرتنیان زیاد دەکات؛ کەناڵی دۆلار، لەبەر ئەوەی شۆکی سوود بە شێوەیەکی گشتی دۆلار بەهێز دەکات؛ و کەناڵی نەقدینەیی، لەبەر ئەوەی لە رۆژە پڕ ناسەقامگیرییەکانی قەرزدا، بازرگانە قەرزەکان بۆ دابینکردنی پارەی مسۆگەریی داراییە نەقدینەکانی وەکو طلا دەفرۆشن.",
+      "پێوەری ڕاستەقخۆی ناسەقامگیری بازاری قەرز پێوەری MOVE کە پێی دەڵێن «VIXی قەرز»: ناسەقامگیریی تێڕوانراوی سەبەتەیەک لە بژاردە یەک مانگییەکانی دەرەوەی ئاڵۆگۆڕ لەسەر قەرزەکانی 2، 5، 10 و 30 ساڵە کە لە کۆتایی هەر رۆژێکی مامەڵەدا نوێ دەبێتەوە.",
+      "ئامرازی پێوانەکردن، چارچێوەی Diebold و Yilmazە: خۆئاڕاستەکەرێکی لۆژیکیی فرەیی (VAR)ی فراوانکراو لەسەر زنجیرەکانی ناسەقامگیری دەبەسترێت و شیکاریی ڤاریانسی هەڵەی پێشبینی، سەربەخۆ لە ڕیزبەندی گۆڕاوەکان، پیشان دەدات کە چ پشکێک لە ناسەقامگیریی داهاتووی طلا یان نقرە لە شۆکەکانی قەرزەوە دێت. دەرچەکەی، بڵاوبوونەوەی گشتی و بڵاوبوونەوەی ئاڕاستەکراو «بۆ» و «لە» هەر بازارێکەوەیە."
+     ]
+    },
+    {
+     "h": "بەڵگە لێکۆڵینەوەییەکان: بڵاوبوونەوەی بازدانەیی و ناهاوسەنگیی فلزات",
+     "t": [
+      "Diebold و Yilmaz (2009) لە Economic Journal بە داتای 19 بازاری پشکی جیهانی پیشانیان دا کە بڵاوبوونەوەی سوود ڕەوتێکی نەرم و بەرزبووەوەی بێ بازدانی هەیە، بەڵام بڵاوبوونەوەی ناسەقامگیری ڕەوتی نییە و بازدانە ئاشکراکان پیشان دەدات. پەیامی پراکتیکی ئەوەیە کە بڵاوبوونەوەی ناسەقامگیری دیاردەیەکی ڕووداومحوەرە و دەبێت لە پەنجەرەی خولاوەدا بەدواداچوونی بۆ بکرێت.",
+      "هەمان نووسەران (2012) لە International Journal of Forecasting چارچوبە فراوانکراوەکەیان بۆ پێوانەکردنی بڵاوبوونەوەی گشتی و ئاڕاستەکراو ناساند و لەسەر ناسەقامگیریی ڕۆژانەی بازاری پشک، قەرز، دراو و کاڵا لە ئەمریکا لە کانوونی دووەمی 1999 تا کانوونی دووەمی 2010 بەکاریان هێنا؛ واتە بە هەمان شێوە تێکەڵەی قەرز و کاڵا کە باسی ئەم وتارەیە.",
+      "لێکۆڵینەوەیەک لەبارەی هۆکارە کلانەکانی ناسەقامگیریی طلا، نقرە، پلاتین و پالادیۆم (2010) بەڵگەی سنوورداری دۆزییەوە کە هۆکارە کلانە هاوبەشەکان ناسەقامگیریی هەموو ئەم فلزاتە بەیەکەوە دیاری بکەن؛ هەرچەندە کاردانەوەی ناسەقامگیری لەنێوان فلزاتە گرانبەهاکاندا بینرا و گەیشتە ئەو ئەنجامەی کە ئەم کاڵایانە ئەوەندە جیاوازن کە ناتوانرێت وەک یەک چینی دارایی یەکگرتوو دابنرێن. لەبەر ئەوە بڵاوبوونەوە لە قەرزەوە بۆ طلا و بۆ نقرە دەبێت بە جیا بپێوەرێت.",
+      "کەناڵی سوودی ڕاستەقینە لە ئێستادا چالاکە: بەپێی ڕاپۆرتی Tipswatch، سوودی ڕاستەقینەی قەرزە هەڵاوسانییەکانی 10 ساڵە لە یەکەمی تشرینی دووەمەوە 28 خاڵی بنەڕەتی بەرز بووەتەوە و گەیشتووەتە 2.90%، لە کاتێکدا سوودی ناوەکی 5.01% و ڕێژەی هەڵاوسانی سەرەبەسر 2.11%ە."
+     ]
+    },
+    {
+     "h": "چارچێوەی شیکاری: پێوانەکردنی بڵاوبوونەوەی قەرز بۆ فلزات لە پێنج هەنگاودا",
+     "t": [
+      "ناسەقامگیریی ڕۆژانەی سێ زنجیرەکە بە یەک ڕێباز و یەک شێواز دروست بکە: گۆڕانی ڕۆژانەی سوودی 10 ساڵە بۆ قەرز (یان خود پێوەری MOVE وەک ناسەقامگیریی تێڕوانراو) و مەودای ڕۆژانە یان ناسەقامگیری مەرجیی GARCH بۆ طلا و نقرە.",
+      "لەسەر لۆگاریتمی ئەم ناسەقامگیرییانە VAR ببەستە و شیکاریی ڤاریانسی فراوانکراو بۆ ئۆفقی 10 ڕۆژە وەربگرە؛ هەر ڕیزێک بە جۆرێک نەرم بکە کە کۆبکەرەوەی ببێتە 100.",
+      "بڵاوبوونەوەی ئاڕاستەکراو لە قەرزەوە بۆ طلا و لە قەرزەوە بۆ نقرە بە جیا بخوێنەوە و بڵاوبوونەوەی خاوێنی دوولایەنە لە جیاوازیی «دراو» و «سەندن» حیساب بکە.",
+      "ژماردنەکە لە پەنجەرەی خولاوەی چەند مانگەی دووبارە بکەرەوە تاوەکو بازدانەکانی بڵاوبوونەوە لە ڕۆژەکانی کۆبوونەوەی فیدراڵ ڕەزڤ و بڵاوکردنەوەی هەڵاوسان دەربکەون.",
+      "بەرزتربوونی MOVE لە تێکڕای 12 مانگەکەی فلتەری رژێم وەربگرە: لەم رژێمەدا چاوەڕوانی بڵاوبوونەوەی زیاتر دەکەیت و دەبێت مەودای مەترسیی پێگەکانی فلزی پێداچوونەوەی بۆ بکەیت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ضریبی توندکردنەوەی نقرە و خشتەی بڵاوبوونەوەی خەیاڵی",
+     "t": [
+      "هەنگاوی 1 (ضریبی توندکردنەوەی ڕۆژی فیدراڵ ڕەزڤ): لە 10ی کانوونی یەکەمدا دابەزینی نقرە 8.0% و دابەزینی طلا 3.9% بوو؛ ڕێژەی ئەم دووانە 2.05ە، واتە نقرە بەرامبەر بە هەمان شۆکی سوود، زیاتر لە دوو قات بەرامبەر طلا کاردانەوەی هەبوو.",
+      "هەنگاوی 2 (تاقیکردنەوەی دووبارەکردنەوە): لە 21ی کانوونی یەکەمدا دابەزینی نقرە 1.8% و دابەزینی طلا 0.9% بوو و ڕێژەکە بە وردی 2.0 بوو؛ لە پێوەری هەفتانەی داتای ماڵپەڕەکەدا، ڕێژەی گۆڕانی نقرە بۆ طلا 1.31ە. ضریبی توندکردنەوە لە ڕۆژە هەواڵییەکاندا گەورەترە لە تێکڕای هەفتەکە.",
+      "هەنگاوی 3 (رژێمی ناسەقامگیریی قەرز): MOVE بە 92.6 بەرامبەر تێکڕای 12 مانگەی 83.2، نزیکەی 11.3% سەرووی تێکڕاکەیە. ڕێژەی طلا بۆ نقرەش لە داتای ماڵپەڕەکەدا 88.03ە، لە کاتێکدا لە 18ی کانوونی یەکەمدا 85.85 ڕاگەیەندرا؛ بەرزبوونەوەی 2.18 خاڵ واتە پەستانی زیاتر لەسەر نقرە.",
+      "هەنگاوی 4 (خشتەی بڵاوبوونەوەی خەیاڵی): وا دابنێ شیکاریی ڤاریانسی 10 ڕۆژە بەم شێوەیە بێت (ژمارەکانی خەیاڵی، سەدی): ناسەقامگیریی قەرز 85 لە خۆی، 9 لە طلا و 6 لە نقرە؛ ناسەقامگیریی طلا 22 لە قەرز، 70 لە خۆی و 8 لە نقرە؛ ناسەقامگیریی نقرە 26 لە قەرز، 30 لە طلا و 44 لە خۆی. کۆی هەر ڕیزێک 100ە.",
+      "هەنگاوی 5 (بڵاوبوونەوەی گشتی و خاوێن): کۆی توخمە غەیری پاریزگاییەکان 101 و پێوەری بڵاوبوونەوەی گشتی 33.67%ە. قەرز 48 خاڵ بە هەردوو فلزەکە دەدات و تەنیا 15 خاڵ دەسێنێت، کەواتە نێردەری خاوێنە بە +33. بڵاوبوونەوەی خاوێنی دوولایەنە لە قەرزەوە بۆ طلا 13 و بۆ نقرە 20ە؛ هاوئاڕاستە لەگەڵ ضریبی توندکردنەوەی هەنگاوی 1."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "ژمارەی بڵاوبوونەوە هەستیارە بە درێژیی پەنجەرە، ئۆفقی پێشبینی و ژمارەی پچڕانەکانی VAR؛ ئەم سێیانە هەمیشە لە تەنیشت دەرچەکەوە ڕابگەیەنە و دەرچەکە بە چەند ڕێکخستنێکی جیاواز تاقی بکەرەوە.",
+      "شیکاریی ڤاریانس پەیوەندیی پێشبینییە، نەک هۆکارێتیی ئابووری. هۆکارێکی هاوبەش وەکو دۆلار یان دوورکەوتنەوە لە مەترسیی جیهانی دەتوانێت دەرکەوتەی بڵاوبوونەوە لە قەرزەوە بۆ فلزات دروست بکات؛ زیادکردنی پێوەری دۆلار بۆ VAR ئەم مەترسییە کەم دەکاتەوە.",
+      "لەبەر ئەوەی بڵاوبوونەوەی ناسەقامگیری بازدانەییە، تێکڕای ماوەدرێژی مەترسیی ڕۆژە هەواڵییەکان کەمتر لە واقیع پیشان دەدات؛ ضریبی توندکردنەوەی ڕۆژەکانی کۆبوونەوە بە جیا بپێوەرە.",
+      "چاوەڕوانیی بازار بۆ بڕیاری کانوونی دووەم بە ئەگەری 85 سەدەیی نرخ بۆ داندراوە و هەر داتایەکی هەڵاوسان یان کار دیارە دەتوانێت بیگۆڕێت؛ ئەم وتارە پێشبینیی نرخی طلا یان نقرە نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ناسەقامگیریی قەرز، طلا و نقرەم بە یەک ڕێباز و یەک بازنەی کاتی دروست کردووە.",
+    "شیکاریی ڤاریانسی فراوانکراوم بە کار هێناوە تاوەکو دەرچەکە وابەستەی ڕیزبەندیی گۆڕاوەکان نەبێت.",
+    "بڵاوبوونەوە بۆ طلا و بۆ نقرەم بە جیاژماردووە.",
+    "دۆخی MOVE بەرامبەر تێکڕای 12 مانگە لێکۆڵینەوەم بۆ کردووە.",
+    "پەنجەرە، ئۆفف و ژمارەی پچڕانم لە تەنیشت ژمارەی بڵاوبوونەوەوە تۆمار کردووە."
+   ],
+   "mistakes": [
+    "یەک دانانی کاردانەوەی طلا و نقرە بۆ شۆکی سوود، لە کاتێکدا نقرە لە ڕۆژە هەواڵییەکاندا نزیکەی دوو قات جووڵا.",
+    "خوێندنەوەی بڵاوبوونەوەی پێشبینی-تەوەر وەک پەیوەندیی هۆکارێتی.",
+    "پشت بەستن بە تێکڕای ماوەدرێژی بڵاوبوونەوە و فەرامۆشکردنی بازدانە ڕووداومحوەرەکان.",
+    "سڕینەوەی دۆلار لە مۆدێلەکەدا و پاڵدانەوەی کاریگەرییەکەی بە بازاری قەرز."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "پشکی ناسەقامگیریی داهاتووی بازارێک کە لە شۆکەکانی بازارێکی ترەوە دێت و بە شیکاریی ڤاریانسی هەڵەی پێشبینی دەپێورێت."
+    ],
+    [
+     "MOVE Index",
+     "پێوەری ناسەقامگیریی تێڕوانراوی قەرزەکانی گەنجینەی ئەمریکا لەسەر بنەمای بژاردە یەک مانگییەکان لەسەر چەند خشتەیەکی ماوەکۆتایی؛ هاوتای VIX بۆ قەرز."
+    ],
+    [
+     "Net Pairwise Spillover",
+     "جیاوازیی بڵاوبوونەوەیەک کە بازار A بۆ Bی دەدات و ئەو بڵاوبوونەوەیەی کە لە B دەییسێنێت؛ نیشانەی ئەرێنی واتە A نێردەری خاوێنە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2179,5 +2353,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:26+00:00"
+  }
  }
 }

@@ -421,6 +421,174 @@
      "محدودیت ظرفیت پردازش اطلاعات که واکنش به خبر مهم را در حضور خبرهای هم‌زمان کند می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of fatigue and time pressure on decision-making errors",
+   "dek": "An educational guide on quantifying two distinct yet synergistic mechanisms: the erosion of decision quality with the number of decisions, and the shift in risk attitude under time pressure, while constructing a simple expected-error model for the shortened Christmas Eve session and the major Bitcoin options expiration. Omid Dabbaghchi Mokri.",
+   "sections": [
+    {
+     "h": "Context: Shortened session, major expiration, and thin market",
+     "t": [
+      "The NYSE and Nasdaq close at 1:00 PM ET on Christmas Eve 2026, three hours earlier than usual; they are closed on December 25, and regular trading resumes on Monday, December 28. Simultaneously, according to Coinbase Markets, 41% of the exchange's Bitcoin options open interest is concentrated in contracts expiring on December 25.",
+      "Holiday markets are low-volume: bid-ask spreads widen, market orders are filled further from the observed price, and the same number of units carries more risk. Bitcoin rose 6.63% in one day on December 22 and closed at 48,033.77 USD, after the Fear & Greed Index had been below 10 every day from December 4 to 17.",
+      "This combination—less time for decisions, a higher number of compressed decisions, and a higher cost per error—is exactly the condition that decision-making research identifies as error-prone. The VIX closed at 17.0 on December 21, but the calmness of the index level does not reduce the time pressure of the session."
+     ]
+    },
+    {
+     "h": "Concept: Two different mechanisms; erosion and compression",
+     "t": [
+      "Decision Fatigue refers to the decline in decision quality after a long decision-making session: the higher the number of previous decisions, the more an individual resorts to mental shortcuts, such as following the consensus, repeating the previous decision, or rounding numbers. This mechanism is a function of \"count.\"",
+      "Time Pressure is a different mechanism and is a function of \"time available per decision.\" Its effect is not uniform: risk attitude does not change in the domain of gains, but risk aversion increases in the domain of losses, and in mixed options, the individual becomes simultaneously more loss-averse and more gain-seeking.",
+      "For quantification, model these two separately: the probability of error in the k-th decision equals the base rate plus an increment for each previous decision (fatigue effect), and the time for each decision equals the session length divided by the number of decisions (time pressure index). A break resets the fatigue counter to zero."
+     ]
+    },
+    {
+     "h": "Research evidence: From courtrooms to Wall Street analysts",
+     "t": [
+      "Danziger, Levav, and Avnaim-Pesso (2011), by examining 1,112 judicial rulings by eight judges over 50 days during a 10-month period, showed that the percentage of favorable rulings in each session gradually drops from about 65% to near zero and suddenly returns to about 65% after a break.",
+      "Hirshleifer, Levi, Lourie, and Teoh (2019) in the Journal of Financial Economics showed that the accuracy of analysts' forecasts decreases throughout the day as the number of issued forecasts increases, and the analyst leans more toward the consensus, repeats their previous forecast, and announces a round number; the market also recognizes and discounts this effect.",
+      "Kocher, Pahlke, and Trautmann (2013) found in two experiments that time pressure has no effect on risk attitude in gains, but increases risk aversion in losses. Venkatraman et al. (2011), with twenty-nine young adults, also showed that one night of sleep deprivation shifts the decision strategy from defending against losses to seeking more gains, without being correlated with a decline in motor alertness.",
+      "At the market level, Hirshleifer, Lim, and Teoh (2009) showed that when more companies announce earnings on a single day, the immediate price reaction is weaker and the post-announcement drift is stronger; meaning limited attention also affects prices. Kamstra, Kramer, and Levi also found the weekend effect to be more severe during the two weekends of daylight saving time changes."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four metrics for a high-pressure session",
+     "t": [
+      "Calculate the time available per decision before the session; if the session is shortened, reduce the number of decisions, not the time per decision.",
+      "Count the number of consecutive decisions and implement a mandatory break; court evidence shows the effect of a rest is sudden.",
+      "Assess signs of mental shortcuts in the trading log: repeating the exact previous decision, rounding position sizes, and following the consensus.",
+      "Reduce position size in a thin market, because the cost of each execution error becomes larger with wider spreads and price slippage."
+     ]
+    },
+    {
+     "h": "Example on today's data: Expected-error model for the Christmas Eve session",
+     "t": [
+      "Time Pressure: A hypothetical trader makes 12 decisions in a normal 390-minute session, meaning 32.5 minutes per decision. With the three-hour early close, the session is 210 minutes; if the number of decisions remains constant, the time per decision becomes 17.5 minutes, a 46.2% decrease.",
+      "Fatigue: Assume the probability of error for the first decision is 5% and increases by 0.5 percentage points for each previous decision. The sum of probabilities for 12 consecutive decisions is 93 percentage points, meaning 0.93 expected errors. With a break after the sixth decision, which resets the counter, the sum is 75 percentage points and the expected error is 0.75; 19.4% lower.",
+      "Cost per error: On a hypothetical 10,000 USD Bitcoin position, a 6.63% one-day move is equivalent to 663 USD. If a rush-induced error doubles the position size, the same move has a 1,326 USD impact. With 0.93 expected errors, the expected cost is about 616.6 USD, and with a break, about 497.3 USD.",
+      "Conclusion: Reducing the number of decisions from 12 to 6 in the shortened session brings the time per decision to 35 minutes, which is even more than in a normal session, and reduces the total probability of error to 37.5 percentage points."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The error model coefficients are hypothetical; research shows the direction of the effect, not the exact number for each individual. Estimate your own coefficients from your personal trading log with a sufficient number of observations.",
+      "Time pressure increases risk aversion in losses; meaning a trader under pressure may close a small loss earlier than planned or exhibit contradictory behavior in mixed options. Fix the stop-loss rule before the session.",
+      "The 41% expiration concentration on a holiday and a thin market increases price slippage and makes a small execution error expensive. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the session length and the number of planned decisions before starting.",
+    "Calculate the time per decision and if it decreases, reduce the number of decisions.",
+    "Take a real break after every few decisions.",
+    "Mark the repetition of the previous decision and round numbers in the trading log.",
+    "Reduce position size on low-volume days."
+   ],
+   "mistakes": [
+    "Compensating for a shortened session with faster decisions instead of fewer decisions.",
+    "Continuing to trade after a long string of decisions without a break.",
+    "Equating fatigue with sleep deprivation; sleep deprivation changes the direction of risk-taking.",
+    "Ignoring price slippage in a holiday market."
+   ],
+   "terms": [
+    [
+     "Decision Fatigue",
+     "Decline in decision quality and resorting to mental shortcuts after a long decision-making session."
+    ],
+    [
+     "Time Pressure",
+     "Lack of time available per decision, which changes risk attitude, especially in losses."
+    ],
+    [
+     "Limited Attention",
+     "Limited information processing capacity that slows down the reaction to important news in the presence of simultaneous news."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی کاریگەریی ماندوێتی و پەستانی کات لەسەر هەڵەکانی بڕیاردان",
+   "dek": "فێرکاریی کەمیکردنی دوو میکانیزمی جیاواز بەڵام هاوکار، واتە داخورانی کوالێتیی بڕیار لەگەڵ ژمارەی بڕیارەکان و گۆڕانی تێڕوانین بۆ مەترسی لەژێر پەستانی کاتدا، و دروستکردنی مۆدێلێکی سادەی هەڵەی چاوەڕوانکراو بۆ دانیشتنی کورتی شەوی کریسمس و وادەی کۆتایی گەورەی بژاردەکانی بیتکۆین.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دانیشتنی کورت، وادەی کۆتایی گەورە و بازاڕی کەمقووڵ",
+     "t": [
+      "بۆرسەی نیویۆرک و ناسدەک لە شەوی کریسمسی ٢٠٢٦ کاتژمێر ١ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵاتی ئەمریکا، واتە سێ کاتژمێر زووتر لە کاتی ئاسایی دادەخرێن؛ ٢٥ی دیسەمبەر پشووە و مامەڵەی ئاسایی لە دووشەممە ٢٨ی دیسەمبەر دەست پێدەکاتەوە. هاوکات، بەپێی Coinbase Markets، ٤١ لەسەدی سوودی کراوەی بژاردەکانی بیتکۆین لەم بۆرسەیە لە گرێبەستەکانی وادەی کۆتایی ٢٥ی دیسەمبەر چڕ بووەتەوە.",
+      "بازاڕەکانی پشووی کریسمس قەبارەیان کەمە: جیاوازی نرخی کڕین و فرۆشتن فراوانتر دەبێت، فەرمانەکانی بازاڕ دوورتر لەو نرخەی بینراوە جێبەجێ دەبن و هەمان ژمارەی یەکە مەترسیی زیاتر هەڵدەگرێت. بیتکۆین لە ٢٢ی دیسەمبەر لە ڕۆژێکدا ٦.٦٣ لەسەد بەرز بووەوە و لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا، دوای ئەوەی پێوەرەی ترس و تەمەع لە ٤ تا ١٧ی دیسەمبەر هەموو ڕۆژێک لە خوار ١٠ بوو.",
+      "ئەم تێکەڵەیە، واتە کاتی کەمتر بۆ بڕیاردان، ژمارەیەکی زیاتری بڕیاری چڕ و تێچووی زیاتری هەر هەڵەیەک، هەمان ئەو بارودۆخەیە کە توێژینەوەکانی بڕیاردان بە پڕهەڵە ناوی دەبەن. VIX لە ٢١ی دیسەمبەر لەسەر ١٧.٠ داخرا، بەڵام ئارامیی ئاستی پێوەرەکە، پەستانی کاتی دانیشتنەکە کەم ناکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو میکانیزمی جیاواز؛ داخوران و چڕبوونەوە",
+     "t": [
+      "ماندوێتیی بڕیاردان (Decision Fatigue) ئاماژەیە بۆ دابەزینی کوالێتیی بڕیار دوای دانیشتنێکی درێژخایەنی بڕیاردان: هەرچەند ژمارەی بڕیارەکانی پێشوو زیاتر بێت، تاک زیاتر پەنا بۆ ڕێگە کورتە هزرییەکان دەبات، وەک شوێنکەوتنی کۆدەنگی، دووبارەکردنەوەی بڕیاری پێشوو یان خڕکردنەوەی ژمارەکان. ئەم میکانیزمە سەر بە «ژمارە»یە.",
+      "پەستانی کات (Time Pressure) میکانیزمێکی دیکەیە و سەر بە «کاتی بەردەست بۆ هەر بڕیارێک»ە. کاریگەرییەکەی یەکسان نییە: تێڕوانین بۆ مەترسی لە قەڵەمڕەوی قازانجدا ناگۆڕێت، بەڵام لە قەڵەمڕەوی زیاندا مەترسی-گریزی بەرز دەبێتەوە و لە بژاردە تێکەڵەکاندا تاک هاوکات زیان-گریزتر و قازانجخوازتر دەبێت.",
+      "بۆ کەمیکردن، ئەم دووانە بە جیا مۆدێل بکەن: ئەگەری هەڵە لە بڕیاری k-هەمین یەکسانە بە ڕێژەی بنەڕەتی لەگەڵ زیادەیەک بۆ هەر بڕیارێکی پێشوو (کاریگەریی ماندوێتی)، و کاتی هەر بڕیارێک یەکسانە بە درێژیی دانیشتنەکە دابەش بە ژمارەی بڕیارەکان (پێوەری پەستانی کات). پشوویەک، ژمێرەری ماندوێتی سفر دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە دادگاوە تا شیکارانی وۆڵ ستریت",
+     "t": [
+      "دانزیگەر، لواو و ئونائیم-پەسۆ (٢٠١١) بە لێکۆڵینەوەی ١١١٢ بڕیاری دادوەریی هەشت دادوەر لە ٥٠ ڕۆژدا لە ماوەی ١٠ مانگدا نیشانیان دا ڕێژەی دەنگی ئەرێنی لە هەر دانیشتنێکدا بە وردە وردە لە نزیکەی ٦٥ لەسەدەوە بۆ نزیک بە سفر دادەبەزێت و دوای پشوودان لەناکاو بۆ نزیکەی ٦٥ لەسەد دەگەڕێتەوە.",
+      "هیرشڵایفەر، لۆوی، لۆری و تێۆ (٢٠١٩) لە Journal of Financial Economics نیشانیان دا وردیی پێشبینیی شیکاران لە درێژایی ڕۆژدا بە زیادبوونی ژمارەی پێشبینییە دەرکراوەکان کەمدەبێتەوە و شیکار زیاتر بە کۆدەنگی نزیک دەبێتەوە، پێشبینیی پێشووی خۆی دووبارە دەکاتەوە و ژمارەی خڕ ڕادەگەیەنێت؛ بازاڕیش ئەم کاریگەرییە دەناسێتەوە و کەمیک دەکات.",
+      "کۆخەر، پاڵکە و تراوتمان (٢٠١٣) لە دوو تاقیکردنەوەدا بۆیان دەرکەوت پەستانی کات هیچ کاریگەرییەکی لەسەر تێڕوانین بۆ مەترسی لە قازانجەکاندا نییە، بەڵام مەترسی-گریزی لە زیانەکاندا زیاد دەکات. ڤێنکاترامان و هاوکارانیش (٢٠١١) بە بیست و نۆ گەنجی پێگەیشتوو نیشانیان دا یەک شەو بێخەوی ستراتیژیی بڕیاردان لە بەرگری لە بەرامبەر زیان بۆ گەڕان بەدوای قازانجی زیاتر دەگۆڕێت، بەبێ ئەوەی لەگەڵ دابەزینی هۆشیاریی جووڵەییدا پەیوەست بێت.",
+      "لە ئاستی بازاڕدا، هیرشڵایفەر، لیم و تێۆ (٢٠٠٩) نیشانیان دا کاتێک کۆمپانیای زیاتر لە ڕۆژێکدا قازانج ڕادەگەیەنن، کاردانەوەی دەستبەجێی نرخ لاوازتر و ڕەوتی پاش ڕاگەیاندن بەهێزترە؛ واتە سەرنجی سنووردار، نرخەکانیش دەخاتە ژێر کاریگەرییەوە. کامسترا، کرامەر و لۆویش کاریگەریی کۆتایی هەفتەیان لە دوو کۆتایی هەفتەی گۆڕانی کاتی هاوینەدا توندتر دۆزییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ دانیشتنێکی پڕپەستان",
+     "t": [
+      "کاتی بەردەست بۆ هەر بڕیارێک پێش دانیشتنەکە حیساب بکەن؛ ئەگەر دانیشتنەکە کورت کراوەتەوە، ژمارەی بڕیارەکان کەم بکەنەوە، نەک کاتی هەر بڕیارێک.",
+      "ژمارەی بڕیارە بەدوایەکەکان بژمێرن و پشووی ناچاری دابنێن؛ بەڵگەی دادگا نیشانی دەدات کاریگەریی پشوودان لەناکاوە.",
+      "نیشانەکانی ڕێگە کورتەی هزری لە دەفتەری مامەڵەکاندا بپێون: دووبارەکردنەوەی هەمان بڕیاری پێشوو، خڕکردنەوەی قەبارەی پۆزیسیۆن و شوێنکەوتنی کۆدەنگی.",
+      "لە بازاڕی کەمقووڵدا قەبارەی پۆزیسیۆن بچووک بکەنەوە، چونکە تێچووی هەر هەڵەیەکی جێبەجێکردن بە فراوانبوونی سپرێد و خلیسکانی نرخ گەورەتر دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مۆدێلی هەڵەی چاوەڕوانکراو بۆ دانیشتنی شەوی کریسمس",
+     "t": [
+      "پەستانی کات: مامەڵەکارێکی گریمانەیی لە دانیشتنی ئاسایی ٣٩٠ خولەکیدا ١٢ بڕیار دەدات، واتە ٣٢.٥ خولەک بۆ هەر بڕیارێک. بە داخستنی سێ کاتژمێر زووتر، دانیشتنەکە ٢١٠ خولەکە؛ ئەگەر ژمارەی بڕیارەکان نەگۆڕێت، کاتی هەر بڕیارێک ١٧.٥ خولەک و ٤٦.٢ لەسەد کەمتر دەبێت.",
+      "ماندوێتی: گریمانە بکەن ئەگەری هەڵەی بڕیاری یەکەم ٥ لەسەدە و بە هەر بڕیارێکی پێشوو ٠.٥ یەکەی سەدی بەرز دەبێتەوە. کۆی ئەگەرەکان بۆ ١٢ بڕیاری بەدوایەک ٩٣ یەکەی سەدییە، واتە ٠.٩٣ هەڵەی چاوەڕوانکراو. بە پشوویەک دوای بڕیاری شەشەم، کە ژمێرەرەکە سفر دەکاتەوە، کۆی گشتی ٧٥ یەکەی سەدی و هەڵەی چاوەڕوانکراو ٠.٧٥ە؛ ١٩.٤ لەسەد کەمتر.",
+      "تێچووی هەر هەڵەیەک: لەسەر پۆزیسیۆنی گریمانەیی ١٠٠٠٠ دۆلاریی بیتکۆین، جووڵەی ڕۆژانەی ٦.٦٣ لەسەدی یەکسانە بە ٦٦٣ دۆلار. ئەگەر هەڵەی ناشی لە پەلەکردن قەبارەی پۆزیسیۆن دوو هێندە بکات، هەمان جووڵە ١٣٢٦ دۆلار کاریگەریی هەیە. بە ٠.٩٣ هەڵەی چاوەڕوانکراو، تێچووی چاوەڕوانکراو نزیکەی ٦١٦.٦ دۆلار و بە پشوودان نزیکەی ٤٩٧.٣ دۆلارە.",
+      "ئەنجام: کەمکردنەوەی ژمارەی بڕیارەکان لە ١٢ بۆ ٦ لە دانیشتنی کورتدا، کاتی هەر بڕیارێک دەگەیەنێتە ٣٥ خولەک کە تەنانەت لە دانیشتنی ئاساییش زیاترە، و کۆی ئەگەری هەڵە بۆ ٣٧.٥ یەکەی سەدی کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "کۆئێفیسیێنتەکانی مۆدێلی هەڵە گریمانەیین؛ توێژینەوەکان ئاراستەی کاریگەرییەکە نیشان دەدەن، نەک ژمارەی وردی بۆ هەر تاکێک. کۆئێفیسیێنتەکانی خۆتان لە دەفتەری مامەڵەی کەسی و بە ژمارەیەکی پێویست لە بینینەکان مەزەندە بکەن.",
+      "پەستانی کات مەترسی-گریزی لە زیاندا بەرز دەکاتەوە؛ واتە مامەڵەکار لەژێر پەستاندا ڕەنگە زیانی بچووک زووتر لە بەرنامە دابخات یان لە بژاردە تێکەڵەکاندا هاوکات ڕەفتاری دژبەیەک نیشان بدات. بنەمای سنووری زیان پێش دانیشتنەکە جێگیر بکەن.",
+      "چڕیی ٤١ لەسەدی وادەی کۆتایی لە ڕۆژێکی پشوودا و بازاڕی کەمقووڵ، خلیسکانی نرخ گەورەتر دەکات و هەڵەیەکی بچووکی جێبەجێکردن گران دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "درێژیی دانیشتن و ژمارەی بڕیارە پلاندانراوەکان پێش دەستپێکردن تۆمار بکەن.",
+    "کاتی هەر بڕیارێک حیساب بکەن و ئەگەر کەم بووەوە ژمارەی بڕیارەکان کەم بکەنەوە.",
+    "دوای هەر چەند بڕیارێک پشوویەکی ڕاستەقینە بدەن.",
+    "دووبارەکردنەوەی بڕیاری پێشوو و ژمارە خڕەکان لە دەفتەری مامەڵەکاندا نیشانە بکەن.",
+    "لە ڕۆژانی کەمقەبارەدا قەبارەی پۆزیسیۆن بچووک بکەنەوە."
+   ],
+   "mistakes": [
+    "قەرەبووکردنەوەی کورتیی دانیشتن بە بڕیاری خێراتر لە جیاتی بڕیاری کەمتر.",
+    "درێژەدان بە مامەڵە دوای زنجیرەیەکی درێژی بڕیاردان بەبێ پشوودان.",
+    "یەک زانینی ماندوێتی لەگەڵ بێخەوی؛ بێخەوی ئاراستەی مەترسی-خوازی دەگۆڕێت.",
+    "گوێنەدان بە خلیسکانی نرخ لە بازاڕی پشووەکاندا."
+   ],
+   "terms": [
+    [
+     "Decision Fatigue",
+     "دابەزینی کوالێتیی بڕیار و پەنابردن بۆ ڕێگە کورتە هزرییەکان دوای دانیشتنێکی درێژخایەنی بڕیاردان."
+    ],
+    [
+     "Time Pressure",
+     "کەمیی کاتی بەردەست بۆ هەر بڕیارێک کە تێڕوانین بۆ مەترسی، بەتایبەت لە زیانەکاندا، دەگۆڕێت."
+    ],
+    [
+     "Limited Attention",
+     "سنوورداربوونی توانای پرۆسێسکردنی زانیاری کە کاردانەوە بۆ هەواڵی گرنگ لە بوونی هەواڵی هاوکاتدا خاو دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1644,5 +1812,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:03+00:00"
+  }
  }
 }

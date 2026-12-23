@@ -397,6 +397,90 @@
      "گرایش سرمایه‌گذار به فروش زودهنگام دارایی‌های سودده و نگه‌داشتن دارایی‌های زیان‌ده."
     ]
    ]
+  },
+  "en": {
+   "title": "Trailing Stop vs. Fixed Stop: An Empirical Comparison on Trends",
+   "dek": "Understand the quantitative differences between trailing stops and fixed stops in trending markets regarding maximum drawdown, locked-in profit, and the probability of noise-induced exit, and why the value of both depends on trend memory and volatility regime.",
+   "sections": [
+    {
+     "h": "Market Context: Bitcoin Over 65% Below Peak and Gold at a Three-Week Low",
+     "t": [
+      "According to FXStreet, Bitcoin dropped from its all-time high of 126199 USD in October 2025 to an annual low of 40832 USD on December 5, and traded around 44700 USD on December 18; this represents a drawdown of over 65% from the peak. Site data shows the daily close of December 22 at 48033.77 USD: a 6.63% gain in one day and an 8.41% gain in one week, while the one-month change remains -21.6%.",
+      "In the gold market, according to Khaleej Times, the spot price fell 0.9% on December 21 to 3625.57 USD per ounce, and the US 10-year Treasury yield rose above 5%. Site data records the gold futures close at 3607.3 USD and its weekly change at -3.5%. On the other hand, the S&P 500 rebounded with a weekly gain of 5.22% to 7349.16 points; meaning three markets are simultaneously experiencing three different paths.",
+      "Simultaneously, the Crypto Fear and Greed Index hit 5 on December 9 and stayed in the \"Extreme Fear\" zone for at least 27 consecutive days. A market that exhibits both a steep downtrend and multi-day rebound rallies is precisely where choosing between a fixed stop and a trailing stop transitions from an execution preference to a quantitative risk decision."
+     ]
+    },
+    {
+     "h": "Concept: Two Exit Rules with Two Different Payoff Functions",
+     "t": [
+      "A fixed stop is a level determined once upon entry: S = P0 × (1 − d), where P0 is the entry price and d is the percentage distance. This level does not move until the trade is closed; therefore, it limits maximum loss, but in the event of a price reversal, it gives back all accumulated profit.",
+      "A trailing stop moves with the highest recorded price since entry (M): S = M × (1 − d) and never moves down. This rule is path-dependent: its outcome depends not only on the final price, but also on the sequence of peaks and corrections. It locks in profit, but in a trend with corrections deeper than d, it closes the trade before the trend ends.",
+      "The core empirical question is not which rule is \"better,\" but rather in what return structure each rule adds value: in a trending market with positive serial correlation, an exit following a drop contains information about the continuation of the drop; in a memoryless market, no such information exists, and every exit merely adds transaction costs and foregone gains from the rebound."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Value of a Stop Loss Depends on Trend Memory and Volatility Management",
+     "t": [
+      "Kaminski and Lo (2014) in the Journal of Financial Markets provided an analytical framework to measure the added or subtracted value of stop-loss rules and tested it on a buy-and-hold strategy of index futures contracts. Their empirical finding is that at longer sampling frequencies, certain stop-loss policies can increase expected return while substantially reducing volatility. Practical takeaway: the price observation horizon (daily versus intraday) is part of the rule itself.",
+      "Daniel and Moskowitz (2016) showed that trend-following and momentum strategies, despite positive average returns, suffer rare and persistent crashes; these crashes occur in \"panic states,\" following market drawdowns and amidst high volatility, and coincide with sharp rebounds. Their dynamic version approximately doubled the alpha and Sharpe ratio. Barroso and Santa-Clara (2015) also showed that momentum risk is time-varying and predictable, and managing it virtually eliminates those crashes and nearly doubles the Sharpe ratio. A trailing stop is a simple form of this risk management; a distance proportional to volatility aligns closer to the findings of these two studies than a fixed percentage.",
+      "Osler (2005) demonstrated in the foreign exchange market that when the rate reaches levels where stop-loss orders are clustered, the trend accelerates abnormally; the reaction to a stop loss is larger and more persistent than the reaction to a take profit, and the results are significant at an hourly horizon, not a daily one. Thus, stop losses that everyone places on obvious figures are themselves the engine of price cascades.",
+      "Fischbacher et al. (2017) showed in a controlled experiment that the possibility of ex-ante commitment to automatic selling with a stop loss causally reduces the \"disposition effect,\" whereas merely reminding subjects of such an effect does not. Therefore, part of the value of a stop loss is behavioral: automated execution, not intention."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Determining Distance Based on Volatility, Not a Round Number",
+     "t": [
+      "Step one, measure volatility: calculate the average daily trading range or recent daily change and make the trailing stop distance a multiple of it. A distance smaller than one or two typical daily movements increases the probability of a noise-induced exit.",
+      "Step two, determine the observation horizon: specify whether the stop loss is triggered by the daily close or by the intraday price. According to Kaminski and Lo's findings, the sampling frequency plays a role in the rule's value.",
+      "Step three, position sizing from distance: Size = Risk Amount ÷ (Entry Price − Stop-Loss Price). If you widen the distance to reduce noise, reduce the position size so that the risk amount remains constant.",
+      "Step four, regime adaptation: in panic states and high volatility where trend-following crashes are more likely, reduce position size instead of tightening the stop loss, and stay away from round and obvious levels where orders cluster."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Bitcoin and Gold with Two Types of Stop Losses",
+     "t": [
+      "Assumptions (hypothetical): 10000 USD account, 1% risk per trade, entry into Bitcoin at the reported December 18 price of 44700 USD, and an 8% distance for both stop-loss types. Fixed stop: 44700 × (100 − 8) ÷ 100 = 41124 USD. The risk amount is 100 USD, risk per unit is 3576 USD, so the allowable size is 0.027964 BTC with an approximate value of 1249.99 USD.",
+      "Trailing stop: Assuming the highest post-entry close is the December 22 close of 48033.77 USD, the exit level becomes 44191.07 USD. The locked-in result relative to entry is -1.14%, whereas the fixed stop still leaves the maximum loss at -8%. Current floating profit is 7.46%.",
+      "Noise test: With a 6.63% one-day gain, the previous day's close was approximately 45047.14 USD and the one-day movement is 2986.63 USD. The trailing stop dollar distance is 3842.7 USD, which is only 1.29 times the one-day movement. A similar day in the opposite direction is enough for the price to reach near the exit level; thus, in this regime, an 8% distance for the trailing stop is tight.",
+      "Gold: With a -3.5% weekly change, the close one week ago was approximately 3738.13 USD. Treating that level as both entry and hypothetical peak, a 3% trailing stop sits at 3625.99 USD and was triggered by the 3607.3 USD close (a loss of about 3%), whereas a 5% fixed stop at 3551.22 USD has not yet been triggered and the floating loss equals the weekly change, i.e., -3.5%. Which one was better depends solely on the subsequent price path."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "A stop loss is not a guaranteed price: during a price gap or order cascade—whose acceleration at clustered levels Osler documented—the order is executed with slippage and at a worse price.",
+      "Optimizing stop-loss distance over a short period, such as this Bitcoin crash, leads to overfitting; the result of the above example changes completely with a different entry date or hypothetical peak.",
+      "In a panic regime, tightening the trailing stop coincides precisely with the sharp rebounds recorded by Daniel and Moskowitz; early exit and re-entry at a higher price are the hidden cost of this rule. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have compared the stop-loss distance to recent market volatility rather than to a round number.",
+    "You have specified whether the stop loss is triggered by the daily close or the intraday price.",
+    "You have derived the position size from the risk amount and the stop-loss distance.",
+    "The stop-loss level is not on a round number or an obvious level where orders cluster.",
+    "You have factored the price gap scenario and order execution slippage into the drawdown estimate."
+   ],
+   "mistakes": [
+    "Using an overly tight trailing stop in a market with large daily movements.",
+    "Manually moving a fixed stop lower, which nullifies the ex-ante commitment.",
+    "Judging a rule based on a single trade or a short period.",
+    "Assuming that a stop loss is always executed at the exact specified price."
+   ],
+   "terms": [
+    [
+     "Trailing Stop",
+     "A stop loss that rises alongside the highest post-entry price and never moves down."
+    ],
+    [
+     "Serial Correlation",
+     "The correlation of each period's return with the returns of preceding periods; a condition upon which the value of stop-loss rules depends."
+    ],
+    [
+     "Disposition Effect",
+     "The investor's tendency to prematurely sell winning assets and hold onto losing assets."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2109,5 +2193,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:06+00:00"
+  }
  }
 }

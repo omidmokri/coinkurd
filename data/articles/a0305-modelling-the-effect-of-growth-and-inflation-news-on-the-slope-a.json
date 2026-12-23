@@ -437,6 +437,95 @@
      "کاهش بازده‌ها همراه با افت بیشتر سر بلند نسبت به سر کوتاه منحنی."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Growth and Inflation News on Curve Slope and Curvature",
+   "dek": "An Educational Guide to Quantifying Yield Curve Reaction to Growth and Inflation Surprises: Learn how to decompose the yield changes of different maturities into three factors—level, slope, and curvature—and assess the impact of each news item using recent U.S. Treasury weekly data.",
+   "sections": [
+    {
+     "h": "Context: Rate Hikes, Sticky Inflation, and a Resteeepening Curve",
+     "t": [
+      "The Federal Reserve raised rates by 25 bp at its December meeting to a range of 4.00% to 4.25%; nevertheless, the dollar closed the day about 0.14% lower. A day later, it was reported that the 10-year yield dropped 13 bp to 4.88% and the 2-year yield fell 5 bp to 4.74%; futures priced an average rate of 4.64% by June 2027 against 4.14% currently.",
+      "The November inflation data, released on December 10, showed headline inflation down 0.1% month-on-month with a 3.7% year-on-year growth; the core index grew 0.2% on the month and 2.9% on the year. The market expected 2.8% for annual core inflation, and the precise monthly core figure was 0.245%.",
+      "On the growth side, the unemployment rate ticked down from 4.1% to 4.0% as the labor force shrank, and a Fortune report described the economy as being in a \"jobless expansion.\" By December 18, the 10-year yield reached 4.98% and the 2-year hit 4.81%, and based on website data, the 10-year yield stood at 5.02% on December 21. The dollar index also closed at 106.16 on that same day."
+     ]
+    },
+    {
+     "h": "Concept: Level, Slope, and Curvature as Three Different Languages of a News Item",
+     "t": [
+      "Reviewing the work of Litterman and Scheinkman, Bliss explains that three factors account for most of the movement in yields across various maturities, with the first factor generating an average of 89.5% of the changes; the third factor can be interpreted as the \"hump\" or \"curvature\" factor. The assumption of parallel shifts across all maturities, upon which Macaulay duration relies, does not hold in practice.",
+      "In practice, three simple metrics are used: level as the average of yields, slope as long-term minus short-term yield (e.g., 10-year minus 2-year or 3-month), and curvature as a butterfly: twice the intermediate-term yield minus the sum of the short- and long-term yields. News that moves all maturities equally changes only the level; news that moves the short end more alters the slope.",
+      "Kuttner showed that the yield response to anticipated interest rate changes is practically zero and to the unexpected component is large and significant; therefore, the unit of measurement for any news model is the \"surprise,\" meaning the actual figure minus market expectation, not the published figure itself."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Long End of the Curve Also Reacts to News",
+     "t": [
+      "Gürkaynak, Sack, and Swanson found that long-term forward rates react significantly to the surprise component of many macroeconomic releases; this is inconsistent with the assumption of precise and fixed long-term expectations and indicates that market participants' views on long-term inflation are not strongly anchored. Practical implication: an inflation surprise can also shift the long end and alter the slope from both sides.",
+      "Ang, Piazzesi, and Wei showed that, contrary to earlier findings, the short-term rate has greater predictive power for GDP growth than any term spread, and confirmed this result in out-of-sample forecasting. Therefore, in the news model, the impact of growth news on the short end of the curve must be viewed separately and with a higher weight.",
+      "Recent weekly evidence also illustrates this distinction: according to one market estimate, the December 16 retail sales release typically shifts the 2-year and 10-year yields by about 3 bp each; meaning growth news with a predominantly level effect and no slope effect."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Event Regression on the Three Factors",
+     "t": [
+      "For each release, define the surprise and divide it by the historical standard deviation of surprises for comparability.",
+      "Calculate the daily change in level, slope (10-year minus 2-year), and curvature (twice the 2-year minus the 3-month and 10-year) on the release day.",
+      "Run three separate regressions: the change in each factor on the growth surprise and the inflation surprise; a significant coefficient on the slope means the news moves the short end more.",
+      "Isolate central bank decision days, because the anticipated part of the decision has no effect and creates sample contamination."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Decomposing Two Weeks of December into Level, Slope, and Curvature",
+     "t": [
+      "Step 1, Fed Decision Week: The slope change equals the 10-year drop minus the 2-year drop, which is -8 bp; the curve reacted with a \"Bull Flattening.\" The level change, averaged across the two maturities, was -9 bp.",
+      "Step 2, Slope on Two Dates: On December 11, the 10-year minus 2-year slope was 0.14 percentage points, and on December 18 it was 0.17 percentage points; representing a 3 bp steepening in the second week.",
+      "Step 3, Second Week Level: The 10-year yield rose 0.10 and the 2-year 0.07 percentage points, and their average is 0.085; thus, most of the second-week movement was a level shift, with only 0.03 contributing to the slope.",
+      "Step 4, Curvature on December 18: With the 3-month yield at 4.30%, the 2-year at 4.81%, and the 10-year at 4.98%, the butterfly is 0.34 percentage points and the 10-year minus 3-month slope is 0.68. Reminder: 3-month bill rates are reported on a discount basis and must be converted to bond-equivalent yields for precise comparison.",
+      "Step 5, Inflation Surprise: Annual core inflation was 0.1 percentage points higher than expected, and the precise core monthly figure was 0.045 higher than the rounded expectation. Futures pricing also indicated a 0.50 percentage point increase by June 2027, equivalent to two 25 bp hikes.",
+      "Step 6, Value of a Hypothetical Slope Position: If the hypothetical DV01 (Dollar Value of a 01) per leg of the position is $10,000, the 3 bp steepening in the second week had a $30,000 impact, and the 8 bp flattening in the first week had an $80,000 impact."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "One week of data is insufficient for coefficient estimation; the above example merely illustrates the decomposition mechanism. Furthermore, more accurate statistical models explain the term structure with more than three components, so three factors are an approximation.",
+      "Basis differences in rates (discount rate versus constant maturity yield) and differing source closing times can generate several basis points of error; in calculating curvature, which is derived from the difference of three rates, this error becomes larger.",
+      "On days when multiple news items are released simultaneously, separating the growth effect from the inflation effect via simple regression is difficult. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For each news item, I have calculated the surprise relative to market expectation, not the figure itself.",
+    "I have recorded changes in level, slope, and curvature separately.",
+    "I have standardized the basis for all rates.",
+    "I have isolated central bank decision days from the economic news sample.",
+    "I have measured position sensitivity to each factor (not just duration)."
+   ],
+   "mistakes": [
+    "Assuming parallel shifts of the curve and hedging solely with duration.",
+    "Responding to the published figure instead of the surprise.",
+    "Attributing every slope change to growth news, while an inflation surprise also shifts the long end.",
+    "Drawing conclusions from the term spread without considering the short-term rate for growth forecasting."
+   ],
+   "terms": [
+    [
+     "Slope Factor",
+     "A factor of the yield curve that moves long-term and short-term yields in opposite directions and is typically measured by the 10-year minus 2-year spread."
+    ],
+    [
+     "Curvature (Butterfly)",
+     "The hump factor of the curve, measured by twice the intermediate-term yield minus the sum of the short- and long-term yields."
+    ],
+    [
+     "Economic Surprise",
+     "The difference between the published figure and market expectation; the only part of the news that moves prices."
+    ],
+    [
+     "Bull Flattening",
+     "A decrease in yields accompanied by a larger drop in the long end relative to the short end of the curve."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1670,5 +1759,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:29+00:00"
+  }
  }
 }

@@ -401,6 +401,182 @@
      "دارایی‌ای با همبستگی مثبت ناکامل که ریسک سبد را کم می‌کند ولی در بحران محافظت نمی‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Bitcoin as Digital Gold: An Empirical Test of Correlation with Gold During Periods of Stress",
+   "dek": "Understand how the 'digital gold' claim can be evaluated using a conditional correlation test during days of stress, and why both December 2026 data and published research call this claim into question.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's decline alongside the relative resilience of gold",
+     "t": [
+      "After reaching an all-time high of $126,199 in October 2025, Bitcoin hit an annual low of $40,832 on December 5, falling more than 65% from its peak according to FXStreet.",
+      "The Crypto Fear and Greed Index remained below 10 every day from December 4 to 17; this is the longest single-digit streak on record, totaling 14 consecutive days. This is precisely the 'stress' condition under which the digital gold claim must be tested.",
+      "In the same environment, gold fell 0.9% to $3,625.57 on December 21, as the 10-year US Treasury yield exceeded 5% and traders priced in an 85% probability of a 25 basis point rate hike in January. However, according to the site's data, gold has risen 2.61% over the past month, while Bitcoin has changed by -21.6%.",
+      "The US Dollar Index (DXY) closed at 106.16 on December 21, having grown 7.85% over the year. According to Kitco, the dollar index approached a 21-month high by reaching 105.84, yet this time gold did not hit new lows."
+     ]
+    },
+    {
+     "h": "Concept: Hedge, Safe Haven, and Diversifier",
+     "t": [
+      "In research literature, three distinct roles are identified: a Hedge is an asset that is, on average, uncorrelated or negatively correlated with a reference asset; a Safe Haven is an asset that maintains this property during days of severe market decline; and a Diversifier only has imperfect positive correlation. Baur and Lucey showed that gold is, on average, a hedge for stocks and a safe haven in extreme conditions, but this property is short-term.",
+      "The 'digital gold' narrative is an empirical claim: if Bitcoin is truly a substitute for gold, it should exhibit the same pattern as gold during days of stress, meaning its conditional correlation with stocks in the lower tail of the distribution should be negative or near zero, and it should move in the same direction as gold.",
+      "Average correlation is not sufficient for this question. What matters is the conditional correlation in the lower tail of the return distribution, i.e., the days when an investor truly needs a safe haven asset."
+     ]
+    },
+    {
+     "h": "Research Evidence: Bitcoin is more of a diversifier than a safe haven",
+     "t": [
+      "Bouri et al., using a Dynamic Conditional Correlation (DCC) model and daily and weekly data from July 2011 to December 2015, concluded that Bitcoin is a weak hedge and is only suitable for diversification; the only exception was its role as a strong safe haven against extreme weekly drops in Asian stocks, and these properties changed depending on the time horizon.",
+      "Klein, Pham Thu, and Walther estimated time-varying conditional correlations using a BEKK-GARCH model. Their conclusion is explicit: gold acts as a flight-to-quality asset during periods of stress, but Bitcoin behaves in the 'exact opposite' manner and is positively correlated with bear markets; the result also held for the broad CRIX index.",
+      "Corbet et al., in the time and frequency domains, showed that cryptocurrencies are somewhat isolated from financial and economic assets and offer diversification benefits for short horizons, but their linkages change over time and are influenced by external economic and financial shocks.",
+      "Examples of this research date back to before the era of spot Bitcoin ETFs. Institutional capital inflows could change Bitcoin's link to risky assets; therefore, results must be re-tested with fresh data rather than assumed."
+     ]
+    },
+    {
+     "h": "Analytical Framework / Application: A three-step correlation test during periods of stress",
+     "t": [
+      "Step 1: Synchronize the daily logarithmic returns of Bitcoin, gold, and a stock index; since Bitcoin trades on weekends as well, keep only the common business days.",
+      "Step 2: Define days of stress using a predetermined rule, such as the lower percentiles of stock returns or periods when the Fear and Greed Index is in the single digits, and measure the correlation separately for normal days and days of stress.",
+      "Step 3: Use a DCC or BEKK-GARCH model for time-varying correlation, the same methods employed by Bouri et al. and Klein et al.",
+      "Step 4: Control for the dollar effect. Both assets are priced in dollars, and a strengthening dollar can simultaneously pressure both and create a spurious correlation.",
+      "If the correlation between Bitcoin and stocks is higher on days of stress than on normal days, Bitcoin has behaved as a risky asset in that sample, not a safe haven."
+     ]
+    },
+    {
+     "h": "Example using today's data: Bitcoin-to-gold ratio and the co-movement test",
+     "t": [
+      "The closing price of Bitcoin on December 22 was $48,033.77 and gold was $3,607.3 per ounce. Therefore, each Bitcoin is equivalent to 13.32 ounces of gold.",
+      "One-month horizon (stress period): Bitcoin -21.6% and gold 2.61%. The signs are opposite and the return gap between the two assets is 24.21 percentage points.",
+      "One-week horizon (rebound period): Bitcoin 8.41% and gold -3.5%; again, the signs are opposite and the gap is 11.91 percentage points. In neither horizon have the two assets moved in the same direction.",
+      "One-year horizon: Both are negative (Bitcoin -45.8% and gold -17.78%), but Bitcoin's decline is 2.58 times that of gold. The decline from the all-time high to the December 5 low is also calculated at 67.64%, which is consistent with the 'more than 65%' figure reported.",
+      "A hypothetical $10,000 portfolio with 50% weight in Bitcoin and 50% in gold over the past month: $5,000 in each asset; the loss in the Bitcoin portion is $1,080 and the gain in the gold portion is $130.5, meaning a net loss of $949.5 or 9.5%. If this same portfolio had been entirely gold, it would have yielded a $261 profit.",
+      "Three sign comparisons do not replace a correlation estimate; however, the direction is consistent with the findings of Klein et al.: in the month of stress, gold rose and Bitcoin fell along with the risky market."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlations are unstable: even the safe-haven property of gold, according to Baur and Lucey, is short-term, and the link between cryptocurrencies and other assets, according to Corbet et al., changes with external shocks. The result of one period should not be generalized to the next.",
+      "In the stress phase, forced selling and the liquidation of leveraged positions can temporarily increase the correlation of all assets. The 'digital gold' label should not replace position sizing management and worst-case scenario planning.",
+      "Isolate the dollar effect: According to Kitco, from the point when the dollar strengthened by about 6%, gold fell by about 16%. Without controlling for this common factor, the correlation between Bitcoin and gold may be spurious. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have defined the days of stress before viewing the results and with a clear rule.",
+    "I have measured the correlation separately for normal days and days of stress, not just the average for the entire period.",
+    "I have kept only common business days for comparison with gold and stocks.",
+    "I have controlled for the effect of the US Dollar Index as a common factor.",
+    "I have compared the result with published research and with data from the ETF era."
+   ],
+   "mistakes": [
+    "Equating 'low correlation on average' with 'safe haven in a crisis'.",
+    "Relying on the narrative of Bitcoin's limited supply instead of testing price behavior during days of decline.",
+    "Comparing asynchronous returns, for example, Bitcoin's weekend return with gold's business day return.",
+    "Generalizing the result of one month to the entire market cycle."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "An asset that is uncorrelated or negatively correlated with a reference asset during days of severe market decline."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A model that estimates the correlation between two returns at any given moment and shows its change over time."
+    ],
+    [
+     "Diversifier",
+     "An asset with imperfect positive correlation that reduces portfolio risk but does not provide protection in a crisis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بیت‌کوین وەک ئاڵتوونی دیجیتال: تاقیکردنەوەی ئەزموونیی هاوکێشەیی لەگەڵ ئاڵتوون لە ماوەکانی قەیراندا",
+   "dek": "تێبگە لەوەی کە چۆن دەکرێت بانگەشەی «ئاڵتوونی دیجیتال» لە رێگەی پشکنینی هاوکێشەی مەرجدارەوە لە رۆژانی قەیراندا هەڵسەنگێنرێت، و بۆچی داتاکانی کانوونی یەکەمی 2026 و لێکۆڵینەوە بڵاوکراوەکان هەردووکیان ئەم بانگەشەیە دەخەنە ژێر پرسیارەوە.",
+   "sections": [
+    {
+     "h": "چوارچێوەی بابەتی: داکەوتنی بیت‌کوین لە پاڵ خۆڕاگریی ڕێژەیی ئاڵتووندا",
+     "t": [
+      "بیت‌کوین پاش تۆمارکردنی بەرزترین ئاستی مێژوویی 126,199 دۆلار لە تشرینی یەکەمی 2025دا، لە رۆژی 5ی کانوونی یەکەمدا گەیشتە نزمترین ئاستی ساڵانەی 40,832 دۆلار و بەپێی ڕاپۆرتی FXStreet زیاتر لە 65 درصد لە بەرزترین ئاستی خۆی دوورکەوتەوە.",
+      "پێوەرەکانی ترس و تامەزرۆیی بازاڕی دراوی دیجیتال لە 4 تا 17ی کانوونی یەکەمدا هەموو رۆژێک لە خوار 10وە بوون؛ درێژترین ماوەی تاک ڕەقمی تۆمارکراو، واتە 14 رۆژی بەدوای یەک. ئەمە بە دقیقی هەمان دۆخی «قەیران»ە کە دەبێت بانگەشەی ئاڵتوونی دیجیتال تێیدا تاقی بکرێتەوە.",
+      "لە هەمان ژینگەکەدا، ئاڵتوون لە رۆژی 21ی کانوونی یەکەمدا بە دابەزینی 0.9 درصدی گەیشتە 3,625.57 دۆلار، چونکە سوودی 10 ساڵەی گەنجینەی ئەمریکا لە 5 درصد تێپەڕی و مامەڵەکاران ئەگەری 85 درصدیان بۆ بەرزکردنەوەی 25 خاڵی بنەمایی ڕێژەی سوود لە کانوونی دووەمدا نرخاند. لەگەڵ ئەوەشدا، بەپێی داتای ماڵپەڕەکە، ئاڵتوون لە مانگی ڕابردوودا 2.61 درصد بەرز بووەتەوە و بیت‌کوین -21.6 درصد گۆڕانکاری بەخۆیەوە بینیوە.",
+      "پێوەری دۆلار (DXY) لە 21ی کانوونی یەکەمدا لەسەر 106.16 داخرا و لە ماوەی یەک ساڵدا 7.85 درصد گەشەی کردووە. بە پێی نووسینی کیتکو، پێوەری دۆلار بە گەیشتن بە 105.84 نزیک بووەوە لە بەرزترین ئاستی 21 مانگی ڕابردوو، بەڵام ئەمجارە ئاڵتوون نەچوو بۆ ئاستە نزمە نوێیەکان."
+     ]
+    },
+    {
+     "h": "مۆفاهیم: دابینکردنی سەلامەتی، دارایی سەلام و جۆرەوجۆرکەر",
+     "t": [
+      "لە ئەدەبیاتی لێکۆڵینەوەیدا سێ رۆڵ لە یەکدی جیا دەکرێنەوە: دابینکردنی سەلامەتی (Hedge) ئەو داراییەیە کە بە تێکڕایی لەگەڵ دارایی سەرچاوەدا بێهاوکێشەیە یان هاوکێشەی نەرێنی هەیە؛ دارایی سەلام (Safe Haven) ئەو داراییەیە کە همین تایبەتمەندییە لە رۆژانی داکەوتنی توندی بازاڕدا بپارێزێت؛ و جۆرەوجۆرکەر (Diversifier) تەنها هاوکێشەی ئەرێنی ناتەواوی هەیە. باوەر و لووسی نیشانیان دا کە ئاڵتوون بە تێکڕایی دابینکردنی سەلامەتی پشکەکانە و لە بارودۆخی دەروەییدا دارایی سەلامە، بەڵام ئەم تایبەتمەندییە کورتخایەنە.",
+      "گێڕانەوەی «ئاڵتوونی دیجیتال» بانگەشەیەکی ئەزموونییە: ئەگەر بیت‌کوین بەڕاست جێگرەوەی ئاڵتوون بێت، دەبێت لە رۆژانی قەیراندا هەمان شێوازی ئاڵتوون نیشان بدات، واتە هاوکێشەی مەرجداری لەگەڵ پشکەکاندا لە بەشی خوارەوەی دابەشکردندا نەرێنی یان نزیک بە سفر بێت و لەگەڵ ئاڵتووندا هاوڕەو بجووڵێت.",
+      "هاوکێشەی تێکڕایی بۆ ئەم پرسیارە بەس نییە. ئەوەی گرنگە هاوکێشەی مەرجدارە لە بەشی خوارەوەی دابەشکردنی بەرهەمدا، واتە هەمان ئەو رۆژانەی کە سەرمایەگوزار بەڕاست پێویستی بە دارایی سەلام هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی لێکۆڵینەوە: بیت‌کوین زیاتر جۆرەوجۆرکەرە تاوەکو دارایی سەلام",
+     "t": [
+      "بوری و هاوکارانی بە مۆدێلی هاوکێشەی مەرجداری پویا (DCC) و داتای رۆژانە و هەفتانە لە تەمموزی 2011 تا کانوونی یەکەمی 2015 گەیشتنە ئەو ئەنجامەی کە بیت‌کوین دابینکردنی سەلامەتی لاوازە و تەنها بۆ فرەجۆرکردن گونجاوە؛ تەنها استثنا ڕۆڵی دارایی سەلامی بەهێز بوو لە بەرامبەر داکەوتنە دەروەییە هەفتانەکانی پشکە ئاسیاییەکان و ئەم تایبەتمەندییانە بەپێی ئۆفقی کاتی دەگۆڕان.",
+      "کلاین، فام تو و واڵتەر بە مۆدێلی BEKK-GARCH هاوکێشە مەرجدارە گۆڕاوەکانیان لە کاتدا خەملاند. ئەنجامەکەیان ڕوون و ئاشکرایە: ئاڵتوون لە ماوەکانی قەیراندا ڕۆڵی پەناگەی کوالێتی دەگێڕێت، بەڵام بیت‌کوین «بە دقیقی پێچەوانە» ڕەفتار دەکات و لەگەڵ بازاڕە داکەوتووەکاندا هاوکێشەی ئەرێنی هەیە؛ ئەنجامەکە بۆ پێوەری فراوانی CRIXـیش بەرقەرار بوو.",
+      "کوربەت و هاوکارانی لە بوارەکانی کات و فریکوونسیدا نیشانیان دا کە دراوە دیجیتالەکان بەراورد بە داراییە دارایی و ئابوورییەکان تا ڕادەیەک دابڕاون و بۆ ئۆفقە کورتەکان سوودی فرەجۆرکردنیان هەیە، بەڵام پەیوەندییەکانیان لە کاتدا دەگۆڕێت و لە شۆکە دەرەکییە ئابووری و داراییەکان کاریگەر دەبێت.",
+      "نموونەی ئەم لێکۆڵینەوانە دەگەڕێتەوە بۆ سەردەمی پێش ETFـە نەقدەکانی بیت‌کوین. هاتنەژوورەوەی سەرمایەی دامەزراوەیی دەکرێت پەیوەندی بیت‌کوین لەگەڵ داراییە پڕ مەترسیدارەکاندا بگۆڕێت؛ کەواتە دەبێت ئەنجامەکان بە داتای نوێوە دووبارە تاقی بکرێنەوە، نەک ئەوەی خەملێنرێن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری / بەکارهێنان: تاقیکردنەوەی سێ قۆناغی هاوکێشەیی لە ماوەکانی قەیراندا",
+     "t": [
+      "نگاوی یەکەم: بەرهەمی لۆگاریتمی ڕۆژانەی بیت‌کوین، ئاڵتوون و پێوەرێکی پشک بەیەکەوە هاوکات بکەن؛ لەبەر ئەوەی بیت‌کوین لە کۆتایی هەفتەشدا مامەڵەی پێوە دەکرێت، تەنها ڕۆژە کارییە هاوبەشەکان ڕاگرن.",
+      "نگاوی دووەم: ڕۆژانی قەیران بە یاسایەک کە پێشتر دیاری کراوە پێناسە بکەن، بۆ نموونە سەدەکانی خوارەوەی بەرهەمی پشکەکان یان ئەو ماوەیەی کە پێوەری ترس و تامەزرۆیی تاک ڕەقمییە، و هاوکێشەیی بە جیا لە ڕۆژە ئاساییەکان و ڕۆژانی قەیراندا هەڵسەنگێنن.",
+      "نگاوی سێدەم: بۆ هاوکێشەی گۆڕاو لە کاتدا لە مۆدێلی DCC یان BEKK-GARCH کەڵک وەربگرن، هەمان ئەو ڕێبازیانەی کە بوری و هاوکارانی و کلاین و هاوکارانی بەکاریان هێنا.",
+      "نگاوی چوارەم: کاریگەری دۆلار کۆنتڕۆڵ بکەن. هەردوو دارایی بە دۆلار نرخ دەکرێن و بەهێزبوونی دۆلار دەکرێت لە یەک کاتدا فشار بخاتە سەر هەردووکیان و هاوکێشەی ساختە دروست بکات.",
+      "ئەگەر هاوکێشەی بیت‌کوین و پشکەکان لە ڕۆژانی قەیراندا بەرزتر لە ڕۆژە ئاساییەکان بێت، بیت‌کوین لەو نموونەیەدا ڕەفتاری دارایی پڕ مەترسیدار بووە، نەک دارایی سەلام."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی بیت‌کوین بە ئاڵتوون و تاقیکردنەوەی هاوڕەوی",
+     "t": [
+      "نرخی داخستنی بیت‌کوین لە 22ی کانوونی یەکەمدا 48,033.77 دۆلار و ئاڵتوون 3,607.3 دۆلار بوو بۆ هەر ئۆنسەیەک. کەواتە هەر بیت‌کوینێک یەکسانە بە 13.32 ئۆنسە ئاڵتوون.",
+      "ئۆفقی یەک مانگی (ماوەی قەیران): بیت‌کوین -21.6 درصد و ئاڵتوون 2.61 درصد. نیشانەکان پێچەوانەن و دووری بەرهەمی دوو داراییەکە 24.21 خاڵی درصدییە.",
+      "ئۆفقی یەک هەفتەیی (ماوەی گەڕانەوە): بیت‌کوین 8.41 درصد و ئاڵتوون -3.5 درصد؛ جارێکی تر نیشانەکان پێچەوانەن و دووری 11.91 خاڵی درصدییە. لە هیچ یەکێک لە دوو ئۆفقەکەدا، دوو داراییەکە هاوڕەو نەجووڵاون.",
+      "ئۆفقی یەک ساڵی: هەردووکیان نەرێنێن (بیت‌کوین -45.8 و ئاڵتوون -17.78 درصد)، بەڵام داکەوتنی بیت‌کوین 2.58 ئەوەندەی داکەوتنی ئاڵتوونە. داکەوتن لە لووتکەی مێژووییەوە تا کفتی 5ی کانوونی یەکەمیش 67.64 درصد هەژمار دەکرێت کە لەگەڵ ژمارەی «زیاتر لە 65 درصد»ی ڕاپۆرتکراوگونجاوە.",
+      "سەبەتەی خەیاڵی 10,000 دۆلاری بە کێشی 50 درصد بیت‌کوین و 50 درصد ئاڵتوون لە مانگی ڕابردوودا: پشکی هەر داراییەک 5,000 دۆلار؛ زیانی بەشی بیت‌کوین 1,080 دۆلار و قازانجی بەشی ئاڵتوون 130.5 دۆلار، واتە زیانی خاوێن 949.5 دۆلار یاخود 9.5 درصد. همین سەبەتە ئەگەر بە تەواوی ئاڵتوون بووایە 261 دۆلار قازانجی دەدا.",
+      "سێ بەراوردی نیشانە جێگەی خەملاندنی هاوکێشەیی ناگرێت؛ بەڵام ئاراستەکەی لەگەڵ دۆزینەوەی کلاین و هاوکارانی گونجاوە: لە مانگی قەیراندا، ئاڵتوون بەرز بووەوە و بیت‌کوین لەگەڵ بازاڕە پڕ مەترسیدارەکەدا داکەوت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "هاوکێشەییەکان ناپایدارن: تەنانەت تایبەتمەندی دارایی سەلامی ئاڵتوون بە وتەی باوەر و لووسی کورتخایەنە، و پەیوەندی دراوە دیجیتالەکان لەگەڵ داراییەکانی تردا بە وتەی کوربەت و هاوکارانی بە شۆکە دەرەکییەکان دەگۆڕێت. ئەنجامی یەک ماوە نابێت بۆ ماوەی داهاتوو درێژ بکرێتەوە.",
+      "لە قۆناغی قەیراندا، فرۆشتنی زۆرەملێ و یەکلاییکردنەوەی پێگەی قەرزی دەکرێت هاوکێشەی هەموو داراییەکان بە کاتی بەرز بکاتەوە. تاگی «ئاڵتوونی دیجیتال» نابێت شوێنی بەڕێوەبردنی قەبارەی پێگە و سیناریۆی خراپترین دۆخ بگرێتەوە.",
+      "کاریگەری دۆلار جیا بکەنەوە: بەپێی ڕاپۆرتی کیتکو، لەو خاڵەوە کە دۆلار نزیکەی 6 درصد بەهێزتر بوو ئاڵتوون نزیکەی 16 درصد داکەوت. بێ کۆنتڕۆڵکردنی ئەم هۆکارە هاوبەشە، هاوکێشەی بیت‌کوین و ئاڵتوون دەکرێت ساختە بێت. ئەم بابەتە پەروەردەییە، ڕێنمایی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕۆژانی قەیران پێش بینینی ئەنجامەکان و بە یاسایەکی ڕوون پێناسە کردووە.",
+    "هاوکێشەیی بە جیا لە ڕۆژە ئاساییەکان و ڕۆژانی قەیراندا هەڵسەنگاندووە، نەک تەنها تێکڕای گشتی ماوەکە.",
+    "تەنها ڕۆژە کارییە هاوبەشەکانم بۆ بەراوردکردن لەگەڵ ئاڵتوون و پشکەکان ڕاگرتووە.",
+    "کاریگەری پێوەری دۆلارم وەک هۆکارێکی هاوبەش کۆنتڕۆڵ کردووە.",
+    "ئنجامەکەم لەگەڵ لێکۆڵینەوە بڵاوکراوەکان و لەگەڵ داتای سەردەمی ETF بەراورد کردووە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی «هاوکێشەی نزم لە تێکڕادا» لەگەڵ «دارایی سەلام لە قەیراندا».",
+    "پشتبەستن بە گێڕانەوەی دابینکردنی سنوورداری بیت‌کوین لەجیاتی تاقیکردنەوەی ڕەفتاری نرخ لە ڕۆژانی داکەوتندا.",
+    "بەراوردکردنی بەرهەمە ناتەریبەکان، بۆ نموونە بەرهەمی کۆتایی هەفتەی بیت‌کوین لەگەڵ بەرهەمی ڕۆژی کاری ئاڵتوون.",
+    "درێژکردنەوەی ئەنجامی یەک مانگ بۆ هەموو سووڕی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "داراییەک کە لە ڕۆژانی داکەوتنی توندی بازاڕی سەرچاوەدا لەگەڵی بێهاوکێشەیە یان هاوکێشەی نەرێنی هەیە."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلێک کە هاوکێشەی نێوان دوو بەرهەم لە هەر ساتێکدا دەخەمڵێنێت و گۆڕانکارییەکەی لە کاتدا نیشان دەدات."
+    ],
+    [
+     "Diversifier",
+     "داراییەک بە هاوکێشەی ئەرێنی ناتەواو کە مەترسی سەبەتە کەم دەکاتەوە بەڵام لە قەیراندا پارێزگاری ناکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2119,5 +2295,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:20+00:00"
+  }
  }
 }

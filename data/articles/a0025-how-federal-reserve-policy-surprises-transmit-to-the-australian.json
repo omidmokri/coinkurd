@@ -398,6 +398,90 @@
      "ارزی که نرخ حقیقی آن به‌طور معنادار تحت اثر قیمت جهانی کالاهای صادراتی کشور است."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of the Policy Surprise Transmission Mechanism from the Federal Reserve to AUD and NZD",
+   "dek": "A theoretical and practical guide for separating the anticipated and surprise components of the Federal Reserve's decision, tracking its transmission channels to the Australian and New Zealand dollars, and quantitatively assessing this mechanism using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Fully Anticipated Rate Hike and the 2027 Tightening Path",
+     "t": [
+      "On December 9, 2026, the Federal Open Market Committee voted 12 to 0 to raise the federal funds rate target range by a quarter of a percentage point to 4% to 4.25%. The median of members' interest rate projections is 4.1% for the end of 2026 and 4.6% for the end of 2027.",
+      "Ahead of the meeting, the market considered this hike virtually certain: the probability of a 25 basis point increase was 97% on Kalshi and approximately 96.3% on CME FedWatch, with the probability of two hikes by the January 27 meeting at about 69%. By December 21, the probability of a January hike rose to 80%, and the probability of another hike in March reached just over 50%.",
+      "During this same period, the Australian dollar reached a 17-month low of 0.6400 on December 16, and the U.S. Dollar Index registered a 21-month high of 106.25; on that day, AUD and NZD fell by 0.51% and 0.52% against the dollar, respectively. The New Zealand dollar also traded around 0.5350, close to its 2009 lows. The U.S. Dollar Index closed at 106.16 on December 21."
+     ]
+    },
+    {
+     "h": "Concept: Surprise, Not the Decision Itself, Moves Prices",
+     "t": [
+      "A policy surprise is the difference between the actual decision and what the market had priced in prior to the announcement. This surprise has two components: the \"action\" surprise in that meeting's rate, and the \"path\" surprise stemming from the statement, economic projections, and the Fed Chair's tone regarding subsequent meetings.",
+      "The first channel is the interest rate differential: an increase in expected U.S. rates reduces the yield advantage of AUD and NZD. The second channel is risk appetite: these two currencies are risk-sensitive, and during equity shocks, the dollar typically strengthens.",
+      "The third channel is commodities: for Australia and New Zealand, global export commodity prices have a strong and persistent effect on the real exchange rate; thus, any Fed shock that alters global growth and commodity demand is also transmitted through this channel."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Unexpected Component, the Statement, and Asymmetry",
+     "t": [
+      "Kuttner (2001), using federal funds futures contracts, decomposed rate changes into anticipated and unexpected components: the reaction of bond yields to the anticipated component is practically zero, whereas to the unexpected component it is large and significant.",
+      "Rosa (2011) demonstrated that regarding the impact of U.S. monetary policy on the level and volatility of exchange rates, the surprise component of statements accounts for the largest share of explainable changes, and exchange rates absorb meeting surprises.",
+      "Andersen, Bollerslev, Diebold, and Vega (2003), using high-frequency currency data, showed that data release surprises generate jumps in the conditional mean of exchange rates and that the reaction is asymmetric: bad news has a larger effect than good news.",
+      "Chen and Rogoff (2002) showed that for Australia and New Zealand, global export commodity prices have a strong and persistent effect on the floating real exchange rate; therefore, the reaction of AUD and NZD to the Fed must be assessed after controlling for commodity shocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Trace Transmission",
+     "t": [
+      "Record pre-meeting expectations: Note the probabilities from futures and prediction markets for the current meeting and subsequent meetings.",
+      "Decompose the surprise into action and path: Action = announced rate minus expected rate; Path = change in subsequent meeting probabilities and change in members' projections.",
+      "Assess the reaction in a short window: The longer the window, the more other shocks, such as Chinese data or dairy prices, enter the equation.",
+      "Isolate the channels: Observe changes in U.S. bond yields (rate channel), equity indices such as the ASX 200 (risk channel), and commodity prices (trade channel) alongside the movement of AUD and NZD."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Measuring the December Surprise",
+     "t": [
+      "Action surprise: With a 96.3% CME probability, the expected change was 24.08 basis points and the actual change was 25 basis points; thus the action surprise was only 0.92 basis points. According to Kuttner's finding, such an anticipated component should not have a significant effect.",
+      "Path surprise: The probability of a January hike rose from about 69% to 80%; the expected change for the January meeting shifted from 17.25 to 20.00 basis points, and the approximate path surprise is 2.75 basis points (assuming the December hike was already considered certain). The 0.5 percentage point gap between the 2026 and 2027 median rates is also equivalent to two 25 basis point hikes.",
+      "Reaction on decision day: Despite the rate hike and hawkish projections, the U.S. Dollar Index closed about 0.14% lower, and the 10-year yield dropped 5.5 basis points to reach about 4.96%; meaning the pre-announcement level was around 5.015%. This is Rosa's message: the direction of movement is determined by the surprise relative to expectations, not the label \"hawkish\".",
+      "Transmission to AUD and NZD: The 0.51% decline in AUD from the 0.6400 level equals 32.64 pips, and the 0.52% decline in NZD from 0.5350 equals 27.82 pips; the percentages are roughly equal, but the pip sizes differ. If we accept a hypothetical coefficient of 0.05% AUD movement per basis point of path surprise, a 2.75 basis point surprise explains 0.1375% or 8.80 pips of movement; meaning the large part of that day's movement came from other channels."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Identification problem: In a week where Chinese retail sales grew 0.5% against an expected 0.7% and the GDT dairy price index fell three percent, attributing the entire NZD drop to the Fed is a mistake.",
+      "Sensitivity coefficients are not stable over time, and the hypothetical coefficient in the above example is not an empirical estimate; prior to use, it must be re-estimated using high-frequency data and a short window. Also, the reaction to bad news is larger than to good news.",
+      "Prediction and futures market probabilities also contain errors and risk premia, and the measured surprise is only approximate. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "1) I have recorded market probabilities for the current and future meetings prior to the announcement.",
+    "2) I have decomposed the surprise into action and path components.",
+    "3) I have measured the reaction within a short time window around the announcement.",
+    "4) I have controlled for simultaneous commodity shocks and Chinese data.",
+    "5) I have calculated the movement in both percentage and pips for each currency pair."
+   ],
+   "mistakes": [
+    "Interpreting any rate hike as dollar-positive news, regardless of market expectations.",
+    "Ignoring the statement and members' projections and focusing solely on the announced rate.",
+    "Attributing multi-day movements to a single event while other shocks have also occurred.",
+    "Treating the reactions of AUD and NZD as identical despite differences in the two countries' export structures."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "The difference between the Federal Reserve's decision or message and what the market had priced in prior to the announcement."
+    ],
+    [
+     "Path Surprise",
+     "Changes in market expectations regarding future meetings resulting from the statement and projections."
+    ],
+    [
+     "Commodity Currency",
+     "A currency whose real exchange rate is significantly affected by the country's global export commodity prices."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2186,5 +2270,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:40+00:00"
+  }
  }
 }

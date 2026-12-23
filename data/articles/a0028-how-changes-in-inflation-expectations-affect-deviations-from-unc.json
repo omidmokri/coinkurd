@@ -419,6 +419,182 @@
      "احتمال حرکت‌های ناگهانی و بزرگ خلاف جهت معاملات کری، که به چولگی منفی بازده آن‌ها می‌انجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "The impact of changes in inflation expectations on deviations from Uncovered Interest Parity",
+   "dek": "Understand how a decline or surge in inflation expectations alters the deviation of the exchange rate from Uncovered Interest Parity through real interest rates and risk premiums, and measure this deviation step-by-step for USD/JPY and EUR/USD this week.",
+   "sections": [
+    {
+     "h": "Context: Softer inflation expectations, a dollar that remains stronger",
+     "t": [
+      "In December 2026, three major central banks raised rates simultaneously: the Federal Reserve brought the target range to 4.00 to 4.25 percent, the European Central Bank moved the deposit rate from 2.50 to 2.75 percent, and the Bank of Japan increased the policy rate from 1.25 to 1.50 percent.",
+      "Meanwhile, U.S. household inflation expectations retreated slightly: the University of Michigan's one-year inflation expectation in the final December reading reached 3.5 percent from 3.7, and the five-year expectation reached 3.2 percent from 3.3. Market measures are lower; the five-year breakeven inflation rate was recorded at 2.13 percent on December 21, and the five-year, five-year forward inflation expectation rate was 2.17 percent.",
+      "However, the dollar not only did not weaken but headed toward its eighth consecutive week of gains. The dollar index is at 106.16 units in the latest site reading, and its one-year growth is 7.85 percent; USD/JPY closed at 161.684 and EUR/USD at 1.069, and the yen reached below 162 against the dollar on December 16, near the level that had previously triggered Japanese currency intervention."
+     ]
+    },
+    {
+     "h": "Concept: Uncovered Interest Parity and its deviation",
+     "t": [
+      "Uncovered Interest Parity (UIP) states that if investors are risk-neutral, the currency of the high-interest country must depreciate over the investment horizon by the interest rate differential so that the expected returns on deposits are equal. The deviation from UIP is the excess return: the interest rate differential minus the actual change in the exchange rate. In practice, this deviation is not zero, and the literature calls it the \"UIP puzzle.\"",
+      "Inflation expectations enter this equation through two channels. The first channel is the real interest rate: with a constant nominal rate, a decrease in expected inflation raises the real rate. The second channel is the risk premium: the change in the nominal rate must be decomposed into the real rate, expected inflation, and the inflation risk premium, and each component has a different message for the currency.",
+      "Before any calculation, specify which real rate you are measuring: the nominal rate minus survey expectations, minus market breakeven inflation, or minus realized inflation. These three measures show a significant gap in today's data."
+     ]
+    },
+    {
+     "h": "Research evidence: High real rate, currency stronger than UIP prediction",
+     "t": [
+      "Engel (2016, American Economic Review) put two puzzles together: high-interest countries have higher expected returns on short-term deposits, and countries with higher real interest rates have a stronger currency than what the expected path of the real rate differential under UIP explains. This is exactly the channel through which changes in inflation expectations operate.",
+      "Eichenbaum and Evans (1995, Quarterly Journal of Economics) showed that a U.S. monetary policy contractionary shock strengthens the dollar persistently and significantly, both nominally and in real terms, and creates persistent deviations from UIP in favor of U.S. rates. Faust et al. (2007, Journal of Monetary Economics) also observed that the release of stronger-than-expected data strengthens the dollar on the same day, which is consistent with a decrease in the relative risk premium.",
+      "The other side of the coin is crash risk. Brunnermeier, Nagel, and Pedersen showed that the movement of high-interest currencies relative to low-interest ones has negative skewness, and the reason is the sudden unwinding of carry trades during periods of liquidity drops. Menkhoff et al. (2012, Journal of Finance) also showed that global currency volatility risk explains more than 90 percent of the cross-sectional difference in the returns of five carry portfolios."
+     ]
+    },
+    {
+     "h": "Analytical framework: Decomposing UIP deviation into nominal, inflation, and risk components",
+     "t": [
+      "Step 1: Construct the short-term nominal interest rate differential of the two countries from the latest central bank decision (for the target range, use the midpoint).",
+      "Step 2: Read the realized change in the exchange rate over the same horizon and calculate the UIP deviation as the interest rate differential plus the return of the high-interest currency (linear approximation).",
+      "Step 3: Construct the real rate of each country using a uniform inflation expectation measure and see how much the change in inflation expectations has shifted the real rate differential.",
+      "Step 4: Place the level of global volatility and funding liquidity alongside the deviation; a large deviation in a volatile environment is more a sign of a risk premium and the probability of trade unwinding than a risk-free opportunity.",
+      "Survey inflation expectations and market breakeven inflation do not measure the same thing; the latter also contains the inflation risk premium and liquidity premium components."
+     ]
+    },
+    {
+     "h": "Example on today's data: USD/JPY and EUR/USD",
+     "t": [
+      "The midpoint of the Federal Reserve's target range is 4.125 percent. Its difference with the Bank of Japan's 1.50 percent rate is 2.625 percentage points, and with the European Central Bank's 2.75 percent deposit rate, it is 1.375 percentage points.",
+      "According to UIP, the yen should appreciate by about 2.625 percent annually against the dollar; however, USD/JPY has risen 3.41 percent over the past year. Using a linear approximation and assuming the interest rate differential remained constant throughout the year (a simplifying assumption, as rates changed during the year), the UIP deviation for a long dollar position funded by the yen is about 6.035 percentage points. For EUR/USD with a one-year decline of 9.14 percent, this same deviation becomes about 10.515 percentage points.",
+      "Now let's isolate the inflation component. With the Michigan one-year inflation expectation, the U.S. short-term real rate is 0.625 percent and was 0.425 percent before the new reading; meaning just a 0.2-point drop in expectations, without a change in the nominal rate, has raised the real rate by 0.2 points. For Japan, with November's 2.6 percent core inflation as a proxy, the real rate is negative 1.1 percent and the real rate differential between the two countries is 1.725 percentage points.",
+      "Choosing the inflation measure changes the result: if instead of the survey we use the 2.13 percent five-year breakeven inflation, the U.S. real rate becomes 1.995 percent; the gap between the household five-year expectation (3.2 percent) and the market is 1.07 percentage points.",
+      "Finally, let's construct the breakeven point: for a hypothetical $100,000 long USD/JPY position, the carry income is $2,625 annually, and the position only loses money after one year if USD/JPY falls from 161.684 to below approximately 157.44. This figure is not a forecast; it is just the threshold that UIP considers the expected mean."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A positive UIP deviation is not a free reward; part of it is compensation for crash risk. The proximity of USD/JPY to the previous intervention range shows that a policy decision can wipe out months of carry returns in a few days.",
+      "Construct the real rate differential using one inflation measure for both countries; combining a survey expectation for one country and realized inflation for another, as was done in the example for simplicity, is only an initial approximation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the midpoint of the target range and the deposit rate from each central bank's official statement.",
+    "Match the exchange rate change horizon with the interest rate horizon.",
+    "Select a uniform inflation expectation measure for both countries.",
+    "Record the change in inflation expectations separately from the change in the nominal rate.",
+    "Examine the level of global currency volatility and signs of intervention alongside the deviation."
+   ],
+   "mistakes": [
+    "Equating UIP deviation with risk-free profit.",
+    "Comparing the constructed real rate using survey expectations in one country and market breakeven inflation in another.",
+    "Ignoring the change in rates over the horizon and using today's rate for the entire past year without mentioning this assumption.",
+    "Interpreting currency strengthening after inflation data as a definitive violation of UIP, when it could be a change in the risk premium."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "The condition under which the interest rate differential must be offset by the expected change in the exchange rate."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference in yields between nominal bonds and inflation-indexed bonds of the same maturity, as a market measure of expected inflation."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing in a low-interest currency and investing in a high-interest currency to earn the rate differential."
+    ],
+    [
+     "Crash Risk",
+     "The probability of sudden and large movements against carry trades, which leads to the negative skewness of their returns."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی گۆڕانکارییەکانی چاوەڕوانییەکانی هەڵاوسان لەسەر لادانەکانی یەکسانیی ڕێژەی سوودی بێ-پۆشەر",
+   "dek": "تێبگە لەوەی کە چۆن دابەزین یان بەرزبوونەوەی چاوەڕوانییەکانی هەڵاوسان، لە ڕێگەی ڕێژەی سوودی ڕاستەقینە و پاداشتی مەترسییەوە، مەودای ڕێژەی ئاڵوگۆڕی دراو لە یەکسانیی ڕێژەی سوودی بێ-پۆشەر دەگۆڕێت و ئەم لادانە هەنگاو بە هەنگاو لەسەر دۆلار/ین و یۆرۆ/دۆلاری ئەم هەفتەیە بپێوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: چاوەڕوانییەکانی هەڵاوسانی هێورتر، دۆلارێک کە هێشتا بەهێزتر دەبێت",
+     "t": [
+      "لە کانوونی یەکەمی 2026 سێ بانکی ناوەندیی گەورە بە یەک کات ڕێژەی سوودیان بەرز کردەوە: فیدراڵ ڕیزێڤ مەودای ئامانجەکەی گەیاندە 4.00 بۆ 4.25 لەسەد، بانکی ناوەندیی ئەورووپا ڕێژەی سوودی سپاردەی لە 2.50 بۆ 2.75 لەسەد بەرز کردەوە و بانکی ژاپۆنیش ڕێژەی سیاسەتی لە 1.25 بۆ 1.50 لەسەد زیاد کرد.",
+      "لە هەمان کاتدا چاوەڕوانییەکانی هەڵاوسانی خێزانە ئەمریکییەکان کەمێک پاشەکشەی کرد: چاوەڕوانیی هەڵاوسانی یەک ساڵەی زانکۆی میشیگان لە خوێندنەوەی کۆتایی کانوونی یەکەمدا لە 3.7 بۆ 3.5 لەسەد و چاوەڕوانیی پێنج ساڵە لە 3.3 بۆ 3.2 لەسەد گەیشت. پێوەرەکانی بازاڕ نزمترن؛ هەڵاوسانی سەربەسەر (Breakeven)ی پێنج ساڵە لە 21ی کانوونی یەکەم 2.13 لەسەد و ڕێژەی هەڵاوسانی چاوەڕوانکراوی پێنج ساڵی دوای پێنج ساڵ 2.17 لەسەد تۆمار کرا.",
+      "لەگەڵ ئەوەشدا دۆلار نەک هەر لاواز نەبوو، بەڵکو بەرەو هەشتەمین هەفتەی بەردەوامی گەشەکردن چوو. پێنوێنی دۆلار لە دوایین تۆماری ماڵپەڕەکەدا 106.16 یەکەیە و گەشەی یەک ساڵەی 7.85 لەسەدەیە؛ دۆلار/ین لەسەر 161.684 و یۆرۆ/دۆلار لەسەر 1.069 داخراون و ین لە 16ی کانوونی یەکەمدا گەیشتە خوار 162 بەرامبەر دۆلار، نزیک لەو ئاستەی کە پێشتر دەستێوەردانی دراوی ژاپۆنی لێکەوتبووەوە."
+     ]
+    },
+    {
+     "h": "چەمک: یەکسانیی ڕێژەی سوودی بێ-پۆشەر و لادانەکەی",
+     "t": [
+      "یەکسانیی ڕێژەی سوودی بێ-پۆشەر (Uncovered Interest Parity, UIP) دەڵێت ئەگەر وەبەرهێنەران بێ-لایەن بن بەرامبەر مەترسی، دراوی وڵاتی خاوەن ڕێژەی سوودی بەرز دەبێت لە ئاسۆی وەبەرهێناندا بە ئەندازەی جیاوازیی ڕێژەی سوود لاواز ببێتەوە تا قازانجی چاوەڕوانکراوی سپاردەکان یەکسان بێت. لادان لە UIP هەمان قازانجی زیادەیە: جیاوازیی ڕێژەی سوود کەمکردنەوەی گۆڕانکاریی ڕاستەقینەی ڕێژەی ئاڵوگۆڕی دراو. لە پراکتیکدا ئەم لادانە سفر نییە و ئەدەبیاتی ئابووری پێی دەڵێت «مەتەڵی UIP».",
+      "چاوەڕوانییەکانی هەڵاوسان لە دوو ڕێگاوە دەچنە ناو ئەم هاوکێشەیەوە. ڕێگای یەکەم، ڕێژەی سوودی ڕاستەقینەیە: بە ڕێژەی سوودی ناوی جێگیر، دابەزینی هەڵاوسانی چاوەڕوانکراو ڕێژەی ڕاستەقینە بەرز دەکاتەوە. ڕێگای دووەم، پاداشتی مەترسییە: گۆڕانکاریی ڕێژەی ناوی دەبێت بۆ ڕێژەی ڕاستەقینە، هەڵاوسانی چاوەڕوانکراو و پاداشتی مەترسیی هەڵاوسان شیکار بکرێت، و هەر بەشێک پەیامێکی جیاوازی بۆ دراو هەیە.",
+      "پێش هەر ژمێرکارییەک دیاری بکە کام ڕێژەی ڕاستەقینە دەپێویت: ڕێژەی ناوی کەمکردنەوەی چاوەڕوانیی ڕاپرسی، کەمکردنەوەی هەڵاوسانی سەربەسەری بازاڕ، یان کەمکردنەوەی هەڵاوسانی ڕوویداو. ئەم سێ پێوەرە لە داتاکانی ئەمڕۆدا مەودایەکی بەرچاویان هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕێژەی ڕاستەقینەی بەرز، دراوی بەهێزتر لە پێشبینیی UIP",
+     "t": [
+      "ئەنگڵ (2016، American Economic Review) دوو مەتەڵی خستە تەنیشت یەک: وڵاتانی خاوەن ڕێژەی سوودی بەرز قازانجی چاوەڕوانکراوی بەرزیان لەسەر سپاردە کورتخایەنەکان هەیە، و ئەو وڵاتانەی ڕێژەی سوودی ڕاستەقینەی بەرزیان هەیە دراوێکی بەهێزتریان هەیە لەوەی کە ئاسۆی چاوەڕوانکراوی جیاوازیی ڕێژەی ڕاستەقینە لەژێر UIP ڕوونی دەکاتەوە. ئەمە بە وردی ئەو کەناڵەیە کە گۆڕانکاریی چاوەڕوانییەکانی هەڵاوسان لە ڕێگەیەوە کار دەکات.",
+      "ئایشنبام و ئیڤانز (1995، Quarterly Journal of Economics) نیشانیان دا کە شۆکی توندکردنەوەی سیاسەتی دراویی ئەمریکا دۆلار بە شێوەیەکی بەردەوام و واتادار، هەم ناوی و هەم ڕاستەقینە، بەهێز دەکات و لادانی بەردەوام لە UIP بە قازانجی ڕێژەکانی ئەمریکا دروست دەکات. فاوست و هاوکارانی (2007، Journal of Monetary Economics)یش بینییان بڵاوکردنەوەی داتای بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات و ئەمە لەگەڵ کەمبوونەوەی پاداشتی مەترسیی ڕێژەیی گونجاوە.",
+      "ڕووەکەی تری دراوەکە مەترسیی داڕمانە. برۆنەرمایەر، ناگڵ و پێدەرسن نیشانیان دا جووڵەی دراوە خاوەن ڕێژەی سوودی بەرزەکان بەرامبەر کەم-سوودەکان چەماوەیی نەرێنییان هەیە و هۆکارەکەشی کردنەوەی لەناکاوی مامەڵەکانی کێری (carry)یە لە ماوەکانی دابەزینی نەختینەییدا. مێنخۆف و هاوکارانی (2012، Journal of Finance)یش نیشانیان دا مەترسیی گۆڕانکاریی جیهانیی دراو زیاتر لە 90 لەسەدی جیاوازیی مەودایی قازانجی پێنج سەبەتەی کێری ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی لادانی UIP بۆ بەشی ناوی، هەڵاوسان و مەترسی",
+     "t": [
+      "هەنگاوی یەکەم: جیاوازیی ڕێژەی سوودی ناوی کورتخایەنی دوو وڵات لە دوایین بڕیاری بانکە ناوەندییەکان دروست بکە (بۆ مەودای ئامانج، خاڵی ناوەڕاست).",
+      "هەنگاوی دووەم: گۆڕانکاریی ڕوویداوی ڕێژەی ئاڵوگۆڕی دراو لە هەمان ئاسۆدا بخوێنەرەوە و لادانی UIP یەکسان بکە بە جیاوازیی ڕێژە زیادکردنی قازانجی دراوی بەهێز (نزیککردنەوەی هێڵی).",
+      "هەنگاوی سێیەم: ڕێژەی ڕاستەقینەی هەر وڵاتێک بە یەک پێوەری هەڵاوسانی چاوەڕوانکراوی یەکسان دروست بکە و ببینە گۆڕانکاریی چاوەڕوانییەکانی هەڵاوسان، جیاوازیی ڕێژەی ڕاستەقینەی چەند جووڵاندووە.",
+      "هەنگاوی چوارەم: ئاستی گۆڕانکاریی جیهانی و نەختینەیی دابینکردنی دارایی بخەرە تەنیشت لادانەکە؛ لادانی گەورە لە ژینگەی پڕ گۆڕانکاریدا زیاتر نیشانەی پاداشتی مەترسی و ئەگەری کردنەوەی مامەڵەکانە نەک دەرفەتی بێ-مەترسی.",
+      "چاوەڕوانیی هەڵاوسانی ڕاپرسی و هەڵاوسانی سەربەسەری بازاڕ یەک شت ناپێون؛ ئەوەی دووەمیان بەشی پاداشتی مەترسیی هەڵاوسان و پاداشتی نەختینەییشی لە خۆ گرتووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دۆلار/ین و یۆرۆ/دۆلار",
+     "t": [
+      "خاڵی ناوەڕاستی مەودای ئامانجی فیدراڵ ڕیزێڤ 4.125 لەسەدەیە. جیاوازییەکەی لەگەڵ ڕێژەی 1.50 لەسەدی بانکی ژاپۆن 2.625 یەکەی سەدەیە و لەگەڵ ڕێژەی سپاردەی 2.75 لەسەدی بانکی ناوەندیی ئەورووپا 1.375 یەکەی سەدەیە.",
+      "بەپێی UIP، ین دەبێت ساڵانە نزیکەی 2.625 لەسەد بەرامبەر دۆلار بەهێز بێت؛ بەڵام دۆلار/ین لە ساڵی ڕابردوودا 3.41 لەسەد بەرز بووەتەوە. بە نزیککردنەوەی هێڵی و بە گریمانەی جێگیربوونی جیاوازیی ڕێژەکان لە تەواوی ساڵدا (گریمانەیەکی ئاسانکار، چونکە ڕێژەکان لە درێژایی ساڵدا گۆڕاون)، لادانی UIP بۆ هەڵوێستی کڕینی دۆلار بە دابینکردنی دارایی ین نزیکەی 6.035 یەکەی سەدەیە. بۆ یۆرۆ/دۆلار بە دابەزینی یەک ساڵەی 9.14 لەسەد، هەمان لادان نزیکەی 10.515 یەکەی سەدە دەبێت.",
+      "ئێستا بەشی هەڵاوسان جیا بکەینەوە. بە چاوەڕوانیی هەڵاوسانی یەک ساڵەی میشیگان، ڕێژەی ڕاستەقینەی کورتخایەنی ئەمریکا 0.625 لەسەدەیە و پێش خوێندنەوەی نوێ 0.425 لەسەد بوو؛ واتە تەنها دابەزینی 0.2 یەکەی چاوەڕوانییەکان، بەبێ گۆڕانکاریی ڕێژەی ناوی، ڕێژەی ڕاستەقینەی 0.2 یەکە بەرز کردووەتەوە. بۆ ژاپۆن، بە هەڵاوسانی بنەڕەتیی 2.6 لەسەدی کانوونی یەکەم وەک جێگرەوە، ڕێژەی ڕاستەقینە نەرێنی 1.1 لەسەد و جیاوازیی ڕێژەی ڕاستەقینەی دوو وڵات 1.725 یەکەی سەدەیە.",
+      "هەڵبژاردنی پێوەری هەڵاوسان ئەنجامەکە دەگۆڕێت: ئەگەر لە جیاتی ڕاپرسی لە هەڵاوسانی سەربەسەری پێنج ساڵەی 2.13 لەسەدی کەڵک وەربگرین، ڕێژەی ڕاستەقینەی ئەمریکا 1.995 لەسەد دەبێت؛ مەودای چاوەڕوانیی پێنج ساڵەی خێزان (3.2 لەسەد) و بازاڕ 1.07 یەکەی سەدەیە.",
+      "لە کۆتاییدا خاڵی سەربەسەر دروست بکەین: بۆ هەڵوێستی گریمانەیی 100000 دۆلاریی کڕینی دۆلار/ین، داهاتی کێری ساڵانە 2625 دۆلارە و هەڵوێستەکە تەنها کاتێک دوای ساڵێک زیانی دەبێت کە دۆلار/ین لە 161.684 بۆ خوار نزیکەی 157.44 دابەزێت. ئەم ژمارەیە پێشبینی نییە؛ تەنها ئاستێکە کە UIP بە تێکڕای چاوەڕوانکراوی دەزانێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لادانی ئەرێنیی UIP پاداشتی بێبەرامبەر نییە؛ بەشێکی قەرەبووی مەترسیی داڕمانە. نزیکیی دۆلار/ین لە مەودای دەستێوەردانی پێشوو نیشان دەدات بڕیارێکی سیاسەتی دەتوانێت قازانجی چەند مانگەی کێری لە چەند ڕۆژێکدا بسڕێتەوە.",
+      "جیاوازیی ڕێژەی ڕاستەقینە بە پێوەرێکی هەڵاوسان بۆ هەردوو وڵات دروست بکە؛ تێکەڵکردنی چاوەڕوانیی ڕاپرسی بۆ وڵاتێک و هەڵاوسانی ڕوویداو بۆ ئەوی تر، وەک ئەوەی لە نموونەکەدا بۆ ئاسانکاری ئەنجام درا، تەنها نزیککردنەوەیەکی سەرەتاییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خاڵی ناوەڕاستی مەودای ئامانج و ڕێژەی سپاردە لە بەیاننامەی فەرمیی هەر بانکێکی ناوەندی بخوێنەرەوە.",
+    "ئاسۆی گۆڕانکاریی ڕێژەی ئاڵوگۆڕی دراو لەگەڵ ئاسۆی ڕێژەی سوود هاوتەریب بکە.",
+    "بۆ هەردوو وڵات پێوەرێکی هەڵاوسانی چاوەڕوانکراوی یەکسان هەڵبژێرە.",
+    "گۆڕانکاریی چاوەڕوانییەکانی هەڵاوسان جیا لە گۆڕانکاریی ڕێژەی ناوی تۆمار بکە.",
+    "ئاستی گۆڕانکاریی جیهانیی دراو و نیشانەکانی دەستێوەردان لە تەنیشت لادانەکەدا لێکۆڵینەوە بکە."
+   ],
+   "mistakes": [
+    "یەکسان زانینی لادانی UIP لەگەڵ قازانجی بێ-مەترسی.",
+    "بەراوردکردنی ڕێژەی ڕاستەقینەی دروستکراو بە چاوەڕوانیی ڕاپرسی لە وڵاتێک و هەڵاوسانی سەربەسەری بازاڕ لە وڵاتێکی تر.",
+    "پشتگوێخستنی گۆڕانکاریی ڕێژەکان لە درێژایی ئاسۆکە و بەکارهێنانی ڕێژەی ئەمڕۆ بۆ تەواوی ساڵی ڕابردوو بەبێ ئاماژەدان بەم گریمانەیە.",
+    "لێکدانەوەی بەهێزبوونی دراو دوای داتای هەڵاوسان وەک پێشێلکردنی یەکجاریی UIP، لە کاتێکدا دەکرێت گۆڕانکاریی پاداشتی مەترسی بێت."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "ئەو مەرجەی کە بەپێی ئەو جیاوازیی ڕێژەی سوود دەبێت بە گۆڕانکاریی چاوەڕوانکراوی ڕێژەی ئاڵوگۆڕی دراو قەرەبوو بکرێتەوە."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی قازانجی قەواڵە ناوییەکان و قەواڵە هەڵاوسان-تەوەرەکانی هاو-ماوە، وەک پێوەری بازاڕیی هەڵاوسانی چاوەڕوانکراو."
+    ],
+    [
+     "Carry Trade",
+     "قەرزکردن بە دراوی کەم-سوود و وەبەرهێنان لە دراوی خاوەن ڕێژەی سوودی بەرز بۆ بەدەستهێنانی جیاوازیی ڕێژە."
+    ],
+    [
+     "Crash Risk",
+     "ئەگەری جووڵەی لەناکاو و گەورەی پێچەوانەی مامەڵەکانی کێری، کە دەبێتە هۆی چەماوەیی نەرێنیی قازانجەکانیان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2241,5 +2417,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:06+00:00"
+  }
  }
 }

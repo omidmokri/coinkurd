@@ -440,6 +440,180 @@
      "خانواده‌ای از معیارهای افت که حداکثر افت و میانگین افت حالت‌های حدی آن‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Expected Maximum Drawdown: The Magdon-Ismail Formula and Backtest Comparison",
+   "dek": "An educational guide on quantifying the expected maximum drawdown based on the results of Magdon-Ismail et al.; using square-root, logarithmic, and linear scaling laws, and comparing it with the MDD of a backtest on this week's Bitcoin and margin debt data.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's 45.8% decline and the cooling of margin debt",
+     "t": [
+      "Bitcoin closed at 48033.77 USD on December 22, 2026; its one-year return is -45.8% and its one-month return is -21.6%, although it has risen 8.41% in the last week. In the same period, the S&P 500 closed at 7349.16 with a one-year return of 8.48%.",
+      "Crypto Briefing, citing an analyst on December 17, noted that previous Bitcoin bear market cycles saw declines ranging from 76% to over 85%. In US equities, margin debt, which had peaked at 1.50 trillion USD by June 2026, fell by 6.1% in November to 1.36 trillion USD.",
+      "These figures raise the fundamental risk management question: What is the relationship between the maximum drawdown observed in a backtest and the drawdown that is \"expected\" to occur over the actual trading horizon?"
+     ]
+    },
+    {
+     "h": "Concept: Maximum Drawdown and its Expected Value",
+     "t": [
+      "Drawdown is the distance of the current value from the previous all-time high, and Maximum Drawdown (MDD) is the largest such distance in the entire history. In other words, MDD is the largest drop from a peak to a trough and indicates how persistent losses can be.",
+      "Magdon-Ismail et al. (2004) derived the distribution of MDD and its expected value for Brownian motion with drift μ and volatility σ, i.e., dX = μdt + σdW, in the form of an infinite series. The key result is the asymptotic behavior: with positive drift, the expected MDD grows logarithmically with time; with zero drift, it is proportional to the square root of time; and with negative drift, it is linear.",
+      "For prices modeled by geometric Brownian motion, the logarithmic drift is obtained via Ito's lemma: μ = μ0 − 0.5σ0². Thus, high volatility, even with positive arithmetic returns, can drive the logarithmic drift to zero or negative, shifting the MDD growth regime from logarithmic to square-root or linear."
+     ]
+    },
+    {
+     "h": "Research Evidence: Scaling Laws, Calmar Ratio, and Drawdown Control",
+     "t": [
+      "Magdon-Ismail and Atiya (2004) presented analytical results in Risk that linked MDD to mean returns and the Sharpe ratio, showing that because MDD is included in metrics like the Calmar ratio, these ratios are dependent on the length of the track record. Their proposed scaling laws allow for the comparison of funds with different time horizons.",
+      "Grossman and Zhou (1993) showed that an investor who does not want to lose more than a fixed percentage of their maximum wealth must keep the share of the risky asset proportional to the \"surplus\" W − αM; meaning, the closer you get to the drawdown limit, the lower the risk should be.",
+      "Chekhlov, Uryasev, and Zabarankin (2005) introduced the \"Conditional Drawdown\" (CDD) family, which encompasses maximum drawdown and average drawdown as limiting cases, and applied it to a real-world asset allocation problem. This means a single-number MDD is only one end of the drawdown information spectrum.",
+      "In the MATLAB Financial Toolbox documentation, for a real fund series, the realized maximum drawdown is reported as 0.1813 and the expected value calculated under the assumption of geometric Brownian motion as 0.1545; it is emphasized there that the expected MDD is not a loss ceiling, but an estimate of its mean."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Comparing Backtest MDD with Expected Value",
+     "t": [
+      "Estimate the drift μ and volatility σ from the backtest log returns and identify the regime: positive, zero, or negative drift.",
+      "Divide the realized backtest MDD by the expected MDD for the same horizon; a ratio close to one means the backtest is consistent with the model, while a ratio much less than one suggests the backtest is likely lucky or overfitted.",
+      "Scale the horizon: in zero drift, the expected MDD grows with the square root of time; quadrupling the horizon doubles it.",
+      "Do not directly compare Calmar ratios of records with different lengths; first, normalize them to the same horizon using the scaling law.",
+      "Make the drawdown control rule explicit: reduce position size proportional to the distance of current wealth from the allowed drawdown limit."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: From Margin Debt Decline to Backtest MDD Scaling",
+     "t": [
+      "Step 1, Margin Debt Decline: From a peak of 1.50 to 1.36 trillion USD, the decline is -0.0933, which is about 9.33% from the peak.",
+      "Step 2, Recovery Asymmetry: Bitcoin's -45.8% one-year return requires a growth of 0.845, or 84.5%, to return to the starting point. For the 76% and 85% declines of previous cycles, the required growth is 3.1667 and 5.6667 times the remaining capital.",
+      "Step 3, Backtest vs. Expected Value: In the MATLAB example, the ratio of realized MDD to its expected value is 1.1735 and the difference is 0.0268, or 2.68 percentage points. The backtest was worse than the model mean, which is consistent with the definition of \"expected, not ceiling.\"",
+      "Step 4, Horizon Scaling: If the one-year expected MDD is 15.45% and zero drift is assumed, it reaches 30.9% for a four-year horizon (square root of 4 is 2); in negative drift, linear growth brings it to 61.8%.",
+      "Step 5, Calmar Ratio: With a hypothetical annual return of 11%, the Calmar ratio is 0.712 with a one-year MDD and 0.356 with a four-year MDD. The same strategy receives half the score simply due to the length of the record.",
+      "Step 6, Logarithmic Drift: With a hypothetical arithmetic return of 0.08 and hypothetical volatility of 0.2, the drift is 0.06; with a hypothetical volatility of 0.4, the drift reaches 0 and the MDD regime shifts from logarithmic to square-root of time."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The Brownian assumption ignores fat tails and jumps; the 76% to 85% declines of Bitcoin cycles show that the actual MDD can be much larger than the model's expected value.",
+      "The backtest MDD is only one observation; the expected value is also a mean, not a ceiling. For a risk budget, look at the full distribution or conditional drawdown.",
+      "Estimating drift from a short record is highly erroneous, and misidentifying the regime changes the scaling from logarithmic to linear. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Estimate drift and volatility from log returns, not arithmetic ones.",
+    "Determine the drift regime (positive, zero, negative) before scaling the MDD.",
+    "Calculate the ratio of the backtest MDD to the expected MDD for the same horizon.",
+    "Compare the Calmar ratio only after normalizing the horizons.",
+    "Along with MDD, also report the average drawdown or conditional drawdown."
+   ],
+   "mistakes": [
+    "Treating the expected MDD as the worst-case scenario.",
+    "Comparing the Calmar ratio of a one-year record with a five-year record.",
+    "Forgetting the recovery asymmetry after large declines.",
+    "Keeping position size constant when approaching the allowed drawdown limit."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "The largest decline from a peak to the next trough in the value history."
+    ],
+    [
+     "Calmar Ratio",
+     "The ratio of return to maximum drawdown, which is sensitive to the length of the record."
+    ],
+    [
+     "Conditional Drawdown (CDD)",
+     "A family of drawdown metrics where maximum drawdown and average drawdown are its limiting cases."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئومێد دەباغچی مکری: ئومێدی بیرکاریانەی زۆرترین دابەزینی سەرمایە: فورموڵی Magdon-Ismail و بەراوردکردن لەگەڵ بک‌تست",
+   "dek": "فێرکاریی پێوانەکردنی ئومێدی بیرکاریانەی زۆرترین دابەزینی سەرمایە لەسەر بنەمای ئەنجامەکانی مگدون-ئیسماعیل و هاوکارانی؛ بە بەکارهێنانی یاسای پێوانەی ڕەگی دووجا، لۆگاریتمی و هێڵی، و بەراوردکردنی لەگەڵ MDDی بک‌تست لەسەر داتاکانی ئەم هەفتەیەی بیتکۆین و قەرزی مارجین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی 45.8 لەسەدیی بیتکۆین و کەمبوونەوەی قەرزی مارجین",
+     "t": [
+      "بیتکۆین لە 22ی دیسەمبەری 2026 لەسەر 48033.77 دۆلار داخرا؛ قازانجی ساڵانەکەی 45.8- لەسەد و قازانجی مانگانەکەی 21.6- لەسەد بوو، هەرچەندە لە هەفتەی ڕابردوودا 8.41 لەسەد بەرز بووەتەوە. لە هەمان ماوەدا S&P 500 بە داخستنی 7349.16 خاوەنی قازانجی ساڵانەی 8.48 لەسەدە.",
+      "کریپتۆ بریفینگ لە 17ی دیسەمبەردا بە گێڕانەوە لە شیکارێکەوە بیرهێنایەوە کە دابەزینی سووڕە دابەزیوەکانی پێشووی بیتکۆین لە 76 تا زیاتر لە 85 لەسەد بووە. لە پشکەکانی ئەمریکاشدا قەرزی مارجین کە تا ژوئەنی 2026 گەیشتبووە لوتکەی 1.50 تریلیۆن دۆلار، لە نۆڤەمبەردا بە 6.1 لەسەد کەمبوونەوە گەیشتە 1.36 تریلیۆن دۆلار.",
+      "ئەم ژمارانە پرسیاری سەرەکیی بەڕێوەبردنی مەترسی دەخەنە ڕوو: ئەو زۆرترین دابەزینەی لە بک‌تستدا بینیومانە، چ ڕێژەیەکی هەیە لەگەڵ ئەو دابەزینەی کە «بە شێوەیەکی چاوەڕوانکراو» لە ئاسۆی ڕاستەقینەی مامەڵەدا ڕوودەدات؟"
+     ]
+    },
+    {
+     "h": "چەمک: زۆرترین دابەزینی سەرمایە و ئومێدی بیرکاریانەی",
+     "t": [
+      "دابەزینی سەرمایە (Drawdown) مەودای نێوان بەهای ئێستا و بەرزترین بەهای تۆمارکراوی پێشووە و زۆرترین دابەزینی سەرمایە (MDD) گەورەترین مەودایە لە تەواوی مێژووەکەیدا. واتە MDD گەورەترین کەوتنە لە لوتکەیەکەوە بۆ دۆڵێک و نیشان دەدات زیان تا چەند دەکرێت بەردەوام بێت.",
+      "مگدون-ئیسماعیل و هاوکارانی (2004) بۆ جووڵەی براونی بە ڕێڕەوی μ و نوسانی σ، واتە dX = μdt + σdW، دابەشبوونی MDDیان بە شێوەی زنجیرەیەکی بێکۆتا و ئومێدی بیرکاریانەی ئەویان بەدەستهێنا. ئەنجامی سەرەکی ڕەفتاری ئاسۆییە: بە ڕێڕەوی ئەرێنی، ئومێدی MDDی لۆگاریتمی لەگەڵ کاتدا گەشە دەکات؛ بە ڕێڕەوی سفر، لەگەڵ ڕەگی دووجای کاتدا؛ و بە ڕێڕەوی نەرێنی، بە شێوەی هێڵی.",
+      "بۆ نرخگەلێک کە بە جووڵەی براونیی ئەندازەیی مۆدێل دەکرێن، ڕێڕەوی لۆگاریتمی بە گۆڕانکاریی ئیتۆ بەدەست دێت: μ = μ0 − 0.5σ0². کەواتە نوسانی بەرز تەنانەت بە قازانجی ژمێریاریی ئەرێنیشەوە دەتوانێت ڕێڕەوی لۆگاریتمی بگەیەنێتە سفر یان نەرێنی و ڕژێمی گەشەی MDD لە لۆگاریتمییەوە بۆ ڕەگی دووجا یان هێڵی بگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: یاسای پێوانە، ڕێژەی کالمار و کۆنترۆڵی دابەزین",
+     "t": [
+      "مگدون-ئیسماعیل و عەتیە (2004) لە گۆڤاری Risk ئەنجامە شیکارییەکانیان کە MDD بە قازانجی مامناوەند و ڕێژەی شارپ دەبەستێتەوە خستە ڕوو و نیشانیان دا چونکە MDD لە پێوەرەکاندا وەک ڕێژەی کالمار (Calmar) بەکاردێت، ئەم ڕێژانە بەستراونەتەوە بە درێژیی مێژووەکە. یاساکانی پێوانەی پێشنیارکراویان ڕێگە بە بەراوردکردنی سندوقگەلێک دەدات کە مێژووی کاتیی جیاوازیان هەیە.",
+      "گراسمن و ژۆ (1993) نیشانیان دا ئەو وەبەرهێنەرەی نایەوێت زیاتر لە ڕێژەیەکی جێگیری بەرزترین سەرمایەکەی لەدەست بدات، دەبێت پشکی دارایی پڕمەترسی بە ڕێژەی «زیادە»ی W − αM ڕابگرێت؛ واتە هەرچەندە لە لوتکەی دابەزین نزیکتر بیتەوە، مەترسی دەبێت کەمتر بێت.",
+      "چەخڵۆف، ئوریاسێف و زابارانکین (2005) خێزانی «دابەزینی مەرجدار» (CDD)یان ناساند کە زۆرترین دابەزین و مامناوەندی دابەزین وەک دۆخی سنووری لەخۆ دەگرێت و لە کێشەیەکی ڕاستەقینەی دابەشکردنی داراییدا بەکارهات. ئەمە واتە MDDی تاک‌ژمارەیی تەنها یەک سەر لە تیشکی زانیاریی دابەزینە.",
+      "لە بەڵگەنامەکانی تۆڵبۆکسی دارایی مەتڵەبدا، لەسەر زنجیرەیەکی ڕاستەقینەی سندوقێک، زۆرترین دابەزینی بەدیهاتوو 0.1813 و ئومێدی بیرکاریانەی ژمێردراو بە گریمانەی براونیی ئەندازەیی 0.1545 ڕاگەیەندراوە؛ لەوێدا جەخت کراوەتەوە کە ئومێدی MDD لوتکەی زیان نییە، بەڵکو مەزەندەیەکە لە مامناوەندەکەی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەراوردکردنی MDDی بک‌تست لەگەڵ ئومێدی بیرکاریانە",
+     "t": [
+      "لە قازانجە لۆگاریتمییەکانی بک‌تست، ڕێڕەوی μ و نوسانی σ مەزەندە بکەن و ڕژێمەکە دەستنیشان بکەن: ڕێڕەوی ئەرێنی، سفر یان نەرێنی.",
+      "MDDی بەدیهاتووی بک‌تست دابەش بکەن بەسەر ئومێدی MDDی هەمان ئاسۆ؛ ڕێژەی نزیک لە یەک واتە بک‌تست لەگەڵ مۆدێلەکە گونجاوە، ڕێژەی زۆر کەمتر لە یەک واتە بک‌تست ئەگەری هەیە بەختەوەر بووبێت یان زیاتر لە پێویست ڕێکخرا بێت (overfitted).",
+      "ئاسۆکە پێوانە بکەن: لە ڕێڕەوی سفردا، MDDی چاوەڕوانکراو بە ڕەگی دووجای کات گەشە دەکات؛ چوار هێندەبوونی ئاسۆکە، ئەو دوو هێندە دەکات.",
+      "ڕێژەی کالمار بۆ مێژووی جیاواز بە ڕاستەوخۆ بەراورد مەکەن؛ سەرەتا بە یاسای پێوانە هاوئاسۆی بکەن.",
+      "بنەمای کۆنترۆڵی دابەزین ڕوون بکەنەوە: قەبارەی پۆزیشن بە ڕێژەی مەودای سەرمایەی ئێستا لە لوتکەی ڕێگەپێدراوی دابەزین کەم بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە دابەزینی قەرزی مارجینەوە تا پێوانەکردنی MDDی بک‌تست",
+     "t": [
+      "هەنگاوی 1، دابەزینی قەرزی مارجین: لە لوتکەی 1.50 بۆ 1.36 تریلیۆن دۆلار، دابەزین یەکسانە بە 0.0933-، واتە نزیکەی 9.33 لەسەد لە لوتکەکەوە.",
+      "هەنگاوی 2، نایەکسانیی گەڕانەوە: قازانجی ساڵانەی 45.8- لەسەدیی بیتکۆین بۆ گەڕانەوە بۆ خاڵی دەستپێک پێویستی بە گەشەی 0.845، واتە 84.5 لەسەد هەیە. بۆ دابەزینەکانی 76 و 85 لەسەدیی سووڕەکانی پێشوو، گەشەی پێویست 3.1667 و 5.6667 هێندەی سەرمایەی ماوەتەوە.",
+      "هەنگاوی 3، بک‌تست بەرامبەر ئومێدی بیرکاریانە: لە نموونەی مەتڵەبدا، ڕێژەی MDDی بەدیهاتوو بۆ ئومێدەکەی 1.1735ە و جیاوازییەکەی 0.0268، واتە 2.68 یەکەی لەسەد. بک‌تستەکە خراپتر بووە لە مامناوەندی مۆدێلەکە، کە لەگەڵ پێناسەی «ئومێد، نەک لوتکە» گونجاوە.",
+      "هەنگاوی 4، پێوانەکردنی ئاسۆ: ئەگەر ئومێدی MDDی ساڵانە 15.45 لەسەد بێت و ڕێڕەوی سفر گریمانە بکرێت، بۆ ئاسۆی چوار ساڵە (ڕەگی دووجای 4 یەکسانە بە 2) دەگاتە 30.9 لەسەد؛ لە ڕێڕەوی نەرێنیدا، گەشەی هێڵییەکەی دەیگەیەنێتە 61.8 لەسەد.",
+      "هەنگاوی 5، ڕێژەی کالمار: بە قازانجی ساڵانەی گریمانەیی 11 لەسەد، کالمار بە MDDی ساڵانە 0.712 و بە MDDی چوار ساڵە 0.356ە. هەمان ستراتیژی تەنها بەهۆی درێژیی مێژووەکەوە نیوەی نمرە وەردەگرێت.",
+      "هەنگاوی 6، ڕێڕەوی لۆگاریتمی: بە قازانجی ژمێریاریی گریمانەیی 0.08 و نوسانی گریمانەیی 0.2، ڕێڕەو یەکسانە بە 0.06؛ بە نوسانی گریمانەیی 0.4 ڕێڕەو دەگاتە سفر و ڕژێمی MDD لە لۆگاریتمییەوە بۆ ڕەگی دووجای کات دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی براونی کلکە پانەکان و بازدانەکان پشتگوێ دەخات؛ دابەزینەکانی 76 تا 85 لەسەدیی سووڕەکانی بیتکۆین نیشان دەدات MDDی ڕاستەقینە دەکرێت زۆر گەورەتر بێت لە ئومێدی بیرکاریانەی مۆدێلەکە.",
+      "MDDی بک‌تست تەنها یەک بینینە؛ ئومێدی بیرکاریانەش مامناوەندە، نەک لوتکە. بۆ بودجەی مەترسی، دابەشبوونی تەواو یان دابەزینی مەرجدار ببینە.",
+      "مەزەندەکردنی ڕێڕەو لە مێژوویەکی کورتدا زۆر هەڵەی تێدایە و دەستنیشانکردنی هەڵەی ڕژێم، پێوانەکردنەکە لە لۆگاریتمییەوە بۆ هێڵی دەگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێڕەو و نوسان لە قازانجی لۆگاریتمییەوە مەزەندە بکەن، نەک ژمێریاری.",
+    "ڕژێمی ڕێڕەو (ئەرێنی، سفر، نەرێنی) پێش پێوانەکردنی MDD دیاری بکەن.",
+    "ڕێژەی MDDی بک‌تست بۆ ئومێدی MDDی هەمان ئاسۆ بژمێرن.",
+    "ڕێژەی کالمار تەنها دوای هاوئاسۆکردن بەراورد بکەن.",
+    "لەپاڵ MDD، مامناوەندی دابەزین یان دابەزینی مەرجداریش ڕاپۆرت بکەن."
+   ],
+   "mistakes": [
+    "تێگەیشتن لە ئومێدی MDD وەک خراپترین دۆخی مومکین.",
+    "بەراوردکردنی کالماری مێژوویەکی یەک ساڵە لەگەڵ مێژوویەکی پێنج ساڵە.",
+    "لەبیرکردنی نایەکسانیی گەڕانەوە دوای دابەزینە گەورەکان.",
+    "جێگیر ڕاگرتنی قەبارەی پۆزیشن لە کاتی نزیکبوونەوە لە لوتکەی دابەزینی ڕێگەپێدراو."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "گەورەترین دابەزین لە لوتکەیەکەوە بۆ دۆڵی داهاتوو لە مێژووی بەهادا."
+    ],
+    [
+     "Calmar Ratio",
+     "ڕێژەی قازانج بە زۆرترین دابەزینی سەرمایە کە بە درێژیی مێژووەکە هەستیارە."
+    ],
+    [
+     "Conditional Drawdown (CDD)",
+     "خێزانێک لە پێوەرەکانی دابەزین کە زۆرترین دابەزین و مامناوەندی دابەزین دۆخی سنووریی ئەون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1631,5 +1805,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:23+00:00"
+  }
  }
 }

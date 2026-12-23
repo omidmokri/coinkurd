@@ -375,6 +375,174 @@
      "جزء ضمنی Covered Call که پس از رشد، مواجههٔ سهامی را کم و پس از افت، زیاد می‌کند و طبق شواهد پاداش درخوری ندارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Index Covered Call: BXM Index returns versus S&P 500 and the hidden cost of the profit cap",
+   "dek": "Understand exactly what selling a call option on the S&P 500 sells: it collects the volatility risk premium but surrenders a portion of the upside return; by breaking down BXM returns through research and calculating step-by-step using today's market data.",
+   "sections": [
+    {
+     "h": "Context: Implied volatility after a turbulent week",
+     "t": [
+      "During the week of December 7-11, the S&P 500 closed at 7066.17 with a 3.16% decline, and the VIX index rose 7.29% to 23.25; meaning the options market demanded a higher price for future volatility. The technology sector fell 6.60% in the same week.",
+      "According to site data, the S&P 500 closed at 7349.16 on December 21, showing a one-week return of 5.22%, and the VIX returned to 17.0 on the same day; its one-week change was -30.92%. Such a sharp reversal is the exact environment where call sellers both collect more premium and are more exposed to missing out on growth.",
+      "Meanwhile, the exchange-traded derivatives market is larger than ever: its volume reached 126.21 billion contracts in the first ten months of 2026, which is 30.1% higher than the same period last year, and about 64% of SPX option trades consisted of 0DTE contracts."
+     ]
+    },
+    {
+     "h": "Concept: Covered Call means selling the right side of the return distribution",
+     "t": [
+      "The Covered Call strategy (buying a stock portfolio and simultaneously selling a call option on the same portfolio) is measured in its index version by the BXM index: holding the S&P 500 and selling a monthly At-the-Money call option. The received premium is immediate income, but any return above the strike price goes to the option buyer.",
+      "Therefore, the return of this strategy has three components: stock return, the premium which is the reward for selling volatility, and the profit cap which constitutes the main cost in strong bull months. The Variance Risk Premium is the gap between implied variance and realized variance, which the option seller receives on average.",
+      "“Every new financial instrument first hides risk and then moves it; no instrument to date has ever destroyed it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Similar return, lower volatility, and an unrewarded component",
+     "t": [
+      "Callan's historical evaluation for Cboe showed that the BXM compound annual return since June 1, 1988, was 11.77%, versus 11.67% for the S&P 500, while the BXM standard deviation at 9.29% was about two-thirds of the S&P 500's 13.89% volatility.",
+      "Israelov and Nielsen in the Financial Analysts Journal (2015) decomposed Covered Call returns: the equity component had the largest share of risk and return; the volatility selling component had a Sharpe ratio near 1.0 but accounted for only 10% of the risk; and the third component, an 'Equity Reversal' strategy, accounted for about 25% of the risk without providing a significant return. This is the hidden cost of the profit cap.",
+      "Bollerslev, Tauchen, and Zhou in the Review of Financial Studies (2009) showed that the variance risk premium explains a non-negligible part of market return variations after 1990 and that a high premium is associated with higher future returns. Johnson in JFQA (2017) also showed that the slope of the VIX term structure contains information about the price of variance risk, not merely the expectation of VIX changes."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four questions before evaluating a Covered Call fund or strategy",
+     "t": [
+      "Read the premium in the language of volatility: VIX is annualized; for a one-month horizon, divide it by the square root of 12 to obtain the monthly implied standard deviation.",
+      "Decompose the return: evaluate the equity share, the volatility selling share, and the equity reversal share separately; the total Sharpe ratio can hide the unrewarded component.",
+      "Do not measure risk only by standard deviation: the reduction in BXM volatility comes mainly from cutting off the right tail of the distribution, not from protection against the left tail; in a crash, the premium only compensates for a small fraction of the loss.",
+      "Examine the status of the variance risk premium and the slope of the VIX term structure; a higher premium does not necessarily mean a better trade, as it is often paid during volatile periods."
+     ]
+    },
+    {
+     "h": "Example using today's data: Approximate premium, break-even point, and surrendered profit",
+     "t": [
+      "Step 1, monthly implied volatility: Divide the VIX of 17.0 by the square root of 12 (about 3.4641); the one-month implied volatility becomes about 4.91%.",
+      "Step 2, approximate ATM call premium: Using the Brenner–Subrahmanyam approximation (a coefficient of about 0.4 times the period volatility), the premium is about 1.96% of the index price; at 7349.16 points, about 144.04 points. This is an approximate and hypothetical estimate, and the actual market price will differ due to implied volatility skew.",
+      "Step 3, break-even point: 7349.16 minus 144.04 equals 7205.12; below this level, the Covered Call holder incurs a loss at the end of the period.",
+      "Step 4, bullish scenario: If the index rises by the 5.22% growth of the recent week in one month, the Covered Call return is limited to the 1.96% premium and 3.26 percentage points of profit are surrendered; this is the cost of the profit cap.",
+      "Step 5, bearish scenario: If a decline similar to the 3.16% of the week of December 7-11 repeats, the premium reduces the loss to about 1.20%, but does not eliminate it.",
+      "Step 6, effect of VIX level: With a VIX of 23.25 on December 11, the monthly volatility would be about 6.71% and the approximate premium about 2.68%. In historical comparison, the BXM return-to-volatility ratio was about 1.27 versus 0.84 for the S&P 500."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The most important risk is the misinterpretation of lower volatility: the lower standard deviation of BXM comes from eliminating large positive returns, while large negative losses remain almost entirely intact. In a continuous bull market, the return gap with the index can accumulate.",
+      "A higher premium in volatile periods is a reward for accepting more risk, not risk-free income. Historical BXM returns do not guarantee future returns, and the premium estimate in this article is approximate. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert VIX to monthly volatility and compare the premium with it.",
+    "Calculate the break-even point and the profit cap before entering.",
+    "Decompose historical returns into the three components of equity, volatility selling, and equity reversal.",
+    "Assess the strong bullish scenario and the crash scenario separately.",
+    "Examine the slope of the VIX term structure and the status of the variance risk premium."
+   ],
+   "mistakes": [
+    "Equating the premium with a risk-free dividend.",
+    "Interpreting lower standard deviation as protection against a crash.",
+    "Ignoring the opportunity cost in strong bull months.",
+    "Comparing the return of a short period with the index and generalizing it to all cycles."
+   ],
+   "terms": [
+    [
+     "BXM",
+     "Cboe index for the strategy of buying the S&P 500 and selling a monthly At-the-Money call option."
+    ],
+    [
+     "Variance Risk Premium",
+     "The gap between the options market's implied variance and realized variance; the reward that the volatility seller receives."
+    ],
+    [
+     "Equity Reversal",
+     "The implicit component of a Covered Call that reduces equity exposure after growth and increases it after a decline, and according to evidence, does not provide a significant reward."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "Covered Call لەسەر پێوەر: قازانجی پێوەری BXM بەرامبەر S&P 500 و تێچووی شاراوەی سەقفی قازانج",
+   "dek": "تێبگە لەوەی کە فرۆشتنی بژاردەی کڕین (Call Option) لەسەر پێوەری S&P 500 بە وردی چی دەفرۆشێت: قەرەبووی مەترسیی گۆڕانکاری (Volatility Risk Premium) کۆدەکاتەوە، بەڵام بەشێک لە قازانجی بەرزبوونەوە لەدەست دەدات؛ ئەمەش بە شیکاریی توێژینەوەیی بۆ قازانجی BXM و ژماردنی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆی بازاڕ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گۆڕانکاریی پێشبینیکراو (Implied Volatility) دوای هەفتەیەکی پڕ لە ئاڵۆزی",
+     "t": [
+      "لە هەفتەی ٧ تا ١١ی کانوونی یەکەم، S&P 500 بە دابەزینی ٣.١٦٪ لەسەر ٧٠٦٦.١٧ داخرا و پێوەری VIX بە گەشەی ٧.٢٩٪ گەیشتە ٢٣.٢٥؛ ئەمەش واتە بازاڕی بژاردەی مامەڵە بۆ گۆڕانکاریی داهاتوو نرخی بەرزتری داوا کرد. کەرتی تەکنەلۆژیا لە هەمان هەفتەدا ٦.٦٠٪ دابەزی.",
+      "بەپێی داتای ماڵپەڕەکە، S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ داخرا کە قازانجی هەفتانەی ٥.٢٢٪ نیشان دەدات، و VIX لە هەمان ڕۆژدا گەڕایەوە بۆ ١٧.٠؛ گۆڕانکاریی هەفتانەکەی -٣٠.٩٢٪ بوو. ئەم گۆڕانکارییە خێرایە هەمان ئەو ژینگەیەیە کە تێیدا فرۆشیارانی بژاردەی کڕین، هەم پریمیۆمی زیاتر وەردەگرن و هەم زیاتر لە مەترسیی دواکەوتن لە گەشەدان.",
+      "لە هەمان کاتدا، بازاڕی مشتەقە داراییەکان لە هەر کاتێکی تر گەورەترە: قەبارەکەی لە دە مانگی یەکەمی ٢٠٢٦ گەیشتە ١٢٦.٢١ ملیار گرێبەست کە ٣٠.١٪ زیاترە لە هەمان ماوەی ساڵی پێشوو، و نزیکەی ٦٤٪ی مامەڵەکانی بژاردەی SPX لەلایەن گرێبەستەکانی 0DTE پێکدێت."
+     ]
+    },
+    {
+     "h": "چەمک: Covered Call واتە فرۆشتنی بەشی ڕاستی دابەشبوونی قازانج",
+     "t": [
+      "ستراتیژیی Covered Call (کڕینی سەبەتەی پشک و فرۆشتنی هاوکاتی بژاردەی کڕین لەسەر هەمان سەبەتە) لە وەشانی پێوەردا بە پێوەری BXM دەپێورێت: هێشتنەوەی S&P 500 و فرۆشتنی مانگانەی بژاردەی کڕینی یەک مانگە لە نزیک نرخی ئێستا (At-the-Money). پریمیۆمی وەرگیراو داهاتی خێرایە، بەڵام هەر قازانجێک لە سەرووی نرخی جێبەجێکردن (Strike Price) دەگاتە دەستی کڕیاری بژاردەکە.",
+      "کەواتە قازانجی ئەم ستراتیژییە سێ بەشی هەیە: قازانجی پشک، پریمیۆم کە پاداشتی فرۆشتنی گۆڕانکارییە، و سەقفی قازانج کە لە مانگە بەرزبوونەوە بەهێزەکاندا تێچووی سەرەکی پێکدەهێنێت. قەرەبووی مەترسیی گۆڕانکاری (Variance Risk Premium) هەمان مەودای نێوان گۆڕانکاریی پێشبینیکراو و گۆڕانکاریی ڕاستەقینەیە کە فرۆشیاری بژاردە بە تێکڕا وەری دەگرێت.",
+      "«هەر ئامرازێکی داراییی تازە سەرەتا ڕیسک دەشارێتەوە و پاشان جێگۆڕکێی پێدەکات؛ تا ئەمڕۆ هیچ ئامرازێک ڕیسکی لەناو نەبردووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی هاوشێوە، گۆڕانکاریی کەمتر، و بەشێکی بێ پاداشت",
+     "t": [
+      "هەڵسەنگاندنی مێژوویی Callan بۆ Cboe نیشانی دا قازانجی تێکەڵاوی ساڵانەی BXM لە ١ی حوزەیرانی ١٩٨٨ بەرامبەر ١١.٧٧٪ بووە، بەرامبەر ١١.٦٧٪ بۆ S&P 500، لە کاتێکدا لادانی پێوانەیی BXM بە ٩.٢٩٪ نزیکەی دوو لەسەر سێی گۆڕانکاریی ١٣.٨٩٪ی S&P 500 بووە.",
+      "Israelov و Nielsen لە Financial Analysts Journal (٢٠١٥) قازانجی Covered Call-یان لێک جیا کردەوە: بەشی پشک زۆرترین پشکی مەترسی و قازانجی هەبووە؛ بەشی فرۆشتنی گۆڕانکاری ڕێژەی شارپی نزیک بە ١.٠ بووە بەڵام تەنها ١٠٪ی مەترسییەکەی دروست کردووە؛ و بەشی سێیەم، واتە ستراتیژیی «گەڕانەوەی سادەی پشک» (Equity Reversal)، نزیکەی ٢٥٪ی مەترسییەکەی پێک هێناوە بێ ئەوەی قازانجێکی شایستە بدات. ئەمە هەمان تێچووی شاراوەی سەقفی قازانجە.",
+      "Bollerslev، Tauchen و Zhou لە Review of Financial Studies (٢٠٠٩) نیشانیان دا قەرەبووی مەترسیی گۆڕانکاری بەشێکی نەخوازراوی گۆڕانکارییەکانی قازانجی بازاڕ دوای ١٩٩٠ ڕوون دەکاتەوە و قەرەبووی بەرز لەگەڵ قازانجی داهاتووی بەرزتردا دێت. Johnson لە JFQA (٢٠١٧)یش نیشانی دا لاریی پێکهاتەی کاتیی VIX زانیاریی نرخی مەترسیی گۆڕانکاری لە خۆ دەگرێت، نەک تەنها چاوەڕوانیی گۆڕانی VIX."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پرسیار پێش هەڵسەنگاندنی سندوقێک یان ستراتیژییەکی Covered Call",
+     "t": [
+      "پریمیۆم بە زمانی گۆڕانکاری بخوێننەوە: VIX ساڵانەیە؛ بۆ ئاسۆی یەک مانگە دابەشی بکەنە سەر ڕەگی دووجای ١٢ تا لادانی پێوانەییی مانگانەی پێشبینیکراو بەدەست بێت.",
+      "قازانج لێک جیا بکەنەوە: پشکی پشک، پشکی فرۆشتنی گۆڕانکاری و پشکی گەڕانەوەی سادەی پشک بە جیا بپێون؛ ڕێژەی شارپی گشتی دەتوانێت بەشە بێ پاداشتەکە بشارێتەوە.",
+      "مەترسی تەنها بە لادانی پێوانەیی مەپێون: کەمبوونەوەی گۆڕانکاریی BXM زیاتر لە بڕینی کلکی ڕاستی دابەشبوونەوە دێت، نەک لە پاراستن بەرامبەر کلکی چەپ؛ لە دابەزیندا، پریمیۆم تەنها بەشێکی بچووکی زیانەکە قەرەبوو دەکاتەوە.",
+      "دۆخی قەرەبووی مەترسیی گۆڕانکاری و لاریی پێکهاتەی کاتیی VIX تاوتوێ بکەن؛ پریمیۆمی بەرز بە مانای مامەڵەی باشتر نییە، چونکە زۆرجار لە ماوە پڕ لە ئاڵۆزییەکاندا دەدرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پریمیۆمی خەمڵێنراو، خاڵی یەکسانبوون و قازانجی لەدەستچوو",
+     "t": [
+      "هەنگاوی ١، گۆڕانکاریی مانگانەی پێشبینیکراو: VIXی بەرامبەر ١٧.٠ دابەشی ڕەگی دووجای ١٢ (نزیکەی ٣.٤٦٤١) دەکەین؛ گۆڕانکاریی یەک مانگەی پێشبینیکراو نزیکەی ٤.٩١٪ دەبێت.",
+      "هەنگاوی ٢، پریمیۆمی خەمڵێنراوی بژاردەی کڕینی ATM: بە خەمڵاندنی برنەر–سابرامانیام (لێدەرێکی نزیک بە ٠.٤ لێکدانی گۆڕانکاریی ماوەکە)، پریمیۆم نزیکەی ١.٩٦٪ی نرخی پێوەرەکەیە؛ لەسەر ٧٣٤٩.١٦ یەکە، نزیکەی ١٤٤.٠٤ یەکە. ئەمە خەمڵاندنێکی نزیکەیی و گریمانەییە و نرخی ڕاستەقینەی بازاڕ بەهۆی چەماوەییبوونی گۆڕانکاریی پێشبینیکراو جیاواز دەبێت.",
+      "هەنگاوی ٣، خاڵی یەکسانبوون: ٧٣٤٩.١٦ کەمکردنەوەی ١٤٤.٠٤ واتە ٧٢٠٥.١٢؛ لە خوار ئەم ئاستە، خاوەنی Covered Call لە کۆتایی ماوەکەدا زیان دەکات.",
+      "هەنگاوی ٤، سیناریۆی بەرزبوونەوە: ئەگەر پێوەرەکە لە یەک مانگدا بە ئەندازەی گەشەی ٥.٢٢٪ی هەفتەی ڕابردوو بەرز ببێتەوە، قازانجی Covered Call بە پریمیۆمی ١.٩٦٪ سنووردار دەبێت و ٣.٢٦ یەکەی سەدی قازانج لەدەست دەچێت؛ ئەمە هەمان تێچووی سەقفی قازانجە.",
+      "هەنگاوی ٥، سیناریۆی دابەزین: ئەگەر دابەزینێکی هاوشێوەی ٣.١٦٪ی هەفتەی ٧ تا ١١ی کانوونی یەکەم دووبارە ببێتەوە، پریمیۆم زیانەکە بۆ نزیکەی ١.٢٠٪ کەم دەکاتەوە، بەڵام نایسڕێتەوە.",
+      "هەنگاوی ٦، کاریگەریی ئاستی VIX: بە VIXی بەرامبەر ٢٣.٢٥ لە ١١ی کانوونی یەکەم، گۆڕانکاریی مانگانە نزیکەی ٦.٧١٪ و پریمیۆمی خەمڵێنراو نزیکەی ٢.٦٨٪ دەبوو. لە بەراوردێکی مێژووییشدا ڕێژەی قازانج بە گۆڕانکاریی BXM نزیکەی ١.٢٧ بەرامبەر ٠.٨٤ بۆ S&P 500 بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گرنگترین مەترسی، تێگەیشتنی هەڵەیە لە گۆڕانکاریی کەمتر: لادانی پێوانەییی کەمتر لە BXM لە سڕینەوەی قازانجە گەورە ئەرێنییەکانەوە دێت، لە کاتێکدا زیانە گەورە نەرێنییەکان بە نزیکەیی بە تەواوی دەمێننەوە. لە بازاڕێکی بەرزبوونی بەردەوامدا، جیاوازیی قازانج لەگەڵ پێوەرەکەدا دەتوانێت کەڵەکە ببێت.",
+      "پریمیۆمی بەرز لە ماوە پڕ لە ئاڵۆزییەکاندا پاداشتی قبوڵکردنی مەترسیی زیاترە، نەک داهاتی بێ مەترسی. قازانجی مێژوویی BXM زامنی قازانجی داهاتوو نییە و خەمڵاندنی پریمیۆم لەم بابەتەدا نزیکەییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "VIX بگۆڕن بۆ گۆڕانکاریی مانگانە و پریمیۆمەکەی لەگەڵ بەراورد بکەن.",
+    "خاڵی یەکسانبوون و سەقفی قازانج پێش چوونە ناوەوە بژمێرن.",
+    "قازانجی مێژوویی بۆ سێ بەشی پشک، فرۆشتنی گۆڕانکاری و گەڕانەوەی سادەی پشک لێک جیا بکەنەوە.",
+    "سیناریۆی بەرزبوونەوەی بەهێز و سیناریۆی دابەزین بە جیا هەڵسەنگێنن.",
+    "لاریی پێکهاتەی کاتیی VIX و دۆخی قەرەبووی مەترسیی گۆڕانکاری تاوتوێ بکەن."
+   ],
+   "mistakes": [
+    "یەک زانینی پریمیۆم لەگەڵ قازانجی دابەشکراوی بێ مەترسی.",
+    "لێکدانەوەی لادانی پێوانەییی کەمتر وەک پاراستن بەرامبەر دابەزین.",
+    "پشتگوێخستنی تێچووی هەلی (Opportunity Cost) لە مانگە بەرزبوونەوە بەهێزەکاندا.",
+    "بەراوردکردنی قازانجی ماوەیەکی کورت لەگەڵ پێوەر و گشتاندنی بۆ هەموو سووڕەکان."
+   ],
+   "terms": [
+    [
+     "BXM",
+     "پێوەری Cboe بۆ ستراتیژیی کڕینی S&P 500 و فرۆشتنی مانگانەی بژاردەی کڕین لە نزیک نرخی ئێستا."
+    ],
+    [
+     "Variance Risk Premium",
+     "مەودای گۆڕانکاریی پێشبینیکراوی بازاڕی بژاردە لەگەڵ گۆڕانکاریی ڕاستەقینە؛ ئەو پاداشتەی فرۆشیاری گۆڕانکاری وەری دەگرێت."
+    ],
+    [
+     "Equity Reversal",
+     "بەشی پێشبینیکراوی Covered Call کە دوای گەشە، ڕووبەڕووبوونەوەی پشک کەم دەکاتەوە و دوای دابەزین، زیاد دەکات و بەپێی بەڵگەکان پاداشتێکی شایستەی نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1538,5 +1706,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:00+00:00"
+  }
  }
 }

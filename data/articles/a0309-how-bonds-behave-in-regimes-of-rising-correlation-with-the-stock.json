@@ -427,6 +427,188 @@
      "فرار به سوی کیفیت؛ جابه‌جایی سرمایه از سهام به اوراق امن در دوره‌های عدم‌قطعیت."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Bond Behavior in Regimes of Increasing Correlation with the Stock Market",
+   "dek": "A theoretical and practical guide to understanding Treasury bond behavior when their return correlation with equities shifts from negative to positive: why the hedging role weakens, how the term premium changes, and how to measure it using duration and this month's data.",
+   "sections": [
+    {
+     "h": "Context: 5% Yield, 3.7% Inflation, and the Question of the Hedging Role of Bonds",
+     "t": [
+      "The yield on the 10-year U.S. Treasury note was recorded at 5.02% on December 21, while the Consumer Price Index rose 3.7% year-over-year in November and core inflation grew 2.9%. In such an environment, the key question for multi-asset portfolios is whether bonds still rise when equities fall.",
+      "T. Rowe Price's 2027 outlook reminds us that the stock-bond correlation has risen noticeably in recent years and was mostly positive before the early 2000s; as it notes, this correlation partly reflects whether the market is reacting more to growth expectations or to inflation.",
+      "However, the past two weeks painted a different picture: in the week of December 7-11, the S&P 500 index dropped 3.16% and the 10-year yield fell 13 basis points; in the week ending December 18, stocks rose about 3.3% and the 10-year yield rose 6 basis points. In both weeks, bond and stock returns moved in opposite directions, and the index closed at 7349.16 points on December 21."
+     ]
+    },
+    {
+     "h": "Concept: Bonds as a \"Recession Hedge\" or an \"Inflation Bet\"",
+     "t": [
+      "The return correlation between equities and nominal bonds depends on the dominant shock type. When growth shocks dominate, bad economic news lowers corporate earnings and interest rates together: equities fall and bond prices rise, making the return correlation negative. When inflation shocks dominate, higher inflation drives up interest rates while simultaneously reducing the present value of earnings: both assets lose together and correlation turns positive.",
+      "In the positive correlation regime, bonds transform from a \"recession hedge\" into an \"inflation bet\": duration risk adds to portfolio risk rather than reducing it, and investors demand a higher term premium to hold long-term bonds.",
+      "The main tool for assessing bond behavior in any regime is the duration approximation: the percentage price change is approximately equal to the negative effective duration multiplied by the yield change."
+     ]
+    },
+    {
+     "h": "Research Evidence: Variable Correlation, Variable Premium",
+     "t": [
+      "Campbell, Sunderam & Viceira (2017) showed that the covariance of Treasury bond and stock returns was unusually high in the early 1980s and negative in the 2000s, especially during the 2000-2002 and 2007-2009 recessions; the decline in this covariance since the early 1980s has lowered the term premium. The reverse of this mechanism warns that a return to positive correlation can push the term premium higher.",
+      "Baele et al. (2010), using a dynamic factor model, found that fundamental macro variables play a small role in explaining stock-bond correlation; meaning the correlation regime cannot be predicted solely from macroeconomic data.",
+      "Connolly et al. (2005) found a negative relationship between equity market uncertainty measures and the future correlation of stock and bond returns: on days when implied volatility rises, bonds outperform stocks, and diversification benefits increase with rising uncertainty; the same phenomenon of \"flight to quality.\"",
+      "Fama & French (1989) showed that the term premium in expected stock and bond returns exhibits a cyclical pattern, low near peaks and high near troughs, and Ang & Bekaert (2002) found that regime-switching models predict interest rates better than single-regime models and that regimes align with the U.S. business cycle."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Regime Identification and Adjusting the Role of Bonds",
+     "t": [
+      "Track the rolling correlation of weekly stock and bond returns across two short and long windows; a sustained crossing of the short window into positive territory is an early sign of a regime change, not proof of it.",
+      "Dissect the source of the shock: on inflation release days, if stocks and bonds lose in the same direction, the inflation shock dominates; on employment data or weak earnings days, moving in opposite directions indicates the dominance of a growth shock.",
+      "Monitor the term premium: the Federal Reserve's estimate for the zero-coupon 10-year term premium was 0.9048% on December 4; its rise alongside positive correlation is consistent with the Campbell et al. mechanism.",
+      "In the positive regime, treat duration as a return-generating tool rather than portfolio insurance, and consider complementary tools for recession hedging.",
+      "Take uncertainty seriously: a jump in implied volatility usually pushes correlation back into negative territory."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Bond Yield with Duration and a Hypothetical 60/40 Portfolio",
+     "t": [
+      "Step 1, December 7-11 week: We base our analysis on a 7-to-10-year bond fund with an effective duration of 6.89 years. A 13-basis-point drop in yield equals 0.13 percentage points, and the approximate bond price return is about 0.90% positive.",
+      "Step 2, week ending December 18: A 6-basis-point increase in yield yields an approximate return of -0.41% for bonds, while equities rose about 3.3%.",
+      "Step 3, hypothetical 60% stock and 40% bond portfolio: In the first week, the portfolio return was -1.54% versus -3.16% for pure equities; in the second week, it was 1.82%. In these two weeks, bonds performed their classical hedging role.",
+      "Step 4, hypothetical positive regime scenario: If that same 3.16% equity drop had been accompanied by a 13-basis-point yield increase (inflation shock), bonds would have returned about -0.90% and the portfolio -2.26%; meaning 0.72 percentage points of extra loss in a single week solely due to the change in correlation sign.",
+      "Step 5, impact on annual portfolio volatility: With hypothetical volatility of 16% for equities and 7% for bonds, the portfolio variance equals 92.16 plus 7.84 plus 53.76 multiplied by the correlation coefficient. With a hypothetical correlation of -0.3, portfolio volatility becomes about 9.16%, and with +0.3 it becomes about 10.78%; roughly 17.7% more risk with no change in weights.",
+      "Step 6, yield cushion: With a 5.02% yield and a duration of 6.89, an increase of about 0.73 percentage points (73 basis points) in a year wipes out one year of coupon yield. The approximate real return with 3.7% inflation is about 1.32%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Two weeks of data are not enough to diagnose a regime; weekly correlation is noisy and a major event can reverse it. Duration approximation also ignores convexity and coupon return and is less accurate for large yield changes.",
+      "Remember from the finding of Baele et al. that macro data alone does not explain the correlation regime; relying solely on the inflation figure to predict correlation is an error.",
+      "The volatilities, weights, and correlation coefficients in this hypothetical example are illustrative and only show the mechanism. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the rolling correlation of stocks and bonds across two windows.",
+    "On inflation data days, mark the co-movement of the two assets.",
+    "Monitor the term premium and implied volatility alongside correlation.",
+    "Simulate the effect of a correlation sign change on portfolio volatility.",
+    "Calculate the yield cushion (yield divided by duration)."
+   ],
+   "mistakes": [
+    "Assuming the negative correlation between stocks and bonds remains constant.",
+    "Diagnosing the regime based on a few limited weeks.",
+    "Ignoring convexity during large yield changes.",
+    "Equating high nominal yield with better risk hedging."
+   ],
+   "terms": [
+    [
+     "Stock-Bond Correlation",
+     "Stock and bond return correlation; an indicator that determines the hedging role of bonds in a portfolio."
+    ],
+    [
+     "Term Premium",
+     "Term premium; the extra return demanded for holding long-term bonds instead of rolling over short-term bonds."
+    ],
+    [
+     "Effective Duration",
+     "Effective duration; the approximate sensitivity of bond prices to yield changes."
+    ],
+    [
+     "Flight to Quality",
+     "Flight to quality; the reallocation of capital from equities to safe bonds during periods of uncertainty."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری قەرزەکان لە ڕژێمەکانی بەرزبوونەوەی هاوکێشی لەگەڵ بازاڕی پشکەکان",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ ناسینی ڕەفتاری قەرزەکانی خەزێنە کاتێک هاوکێشیی قازانجیان لەگەڵ پشکەکان لە نەرێنییەوە بۆ ئەرێنی دەگۆڕێت: بۆچی ڕۆڵی دڵنیایی (پۆششی مەترسی) لاواز دەبێت، قازانجی کاتی چۆن دەگۆڕێت و چۆن بە بەکارهێنانی ماوە (Duration) و داتاکانی ئەم مانگە هەڵسەنگاندنی بۆ بکەین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی 5 لەسەد، هەڵاوسانی 3.7 لەسەد و پرسیار لەسەر ڕۆڵی دڵنیایی قەرزەکان",
+     "t": [
+      "قازانجی قەرزەکانی دە ساڵەی خەزێنەی ئەمریکا لە 21ی کانوونی یەکەمدا 5.02 لەسەد تۆمار کرا و پێوەرەی نرخی بەکاربەر لە مانگی تشرینی دووەمدا بەراورد بە ساڵی پێشوو 3.7 لەسەد و هەڵاوسانی بنەڕەتی 2.9 لەسەد گەشەی کرد. لە ژینگەیەکی وادا پرسیاری سەرەکیی سەبەتە فرەداراییەکان ئەوەیە کە ئایا قەرزەکان هێشتا کاتێک پشکەکان دادەبەزن، بەرز دەبنەوە؟",
+      "تێڕوانینی 2027ی تی ڕۆ پرایس (T. Rowe Price) بیر دەخاتەوە کە هاوکێشیی پشک و قەرزەکان لە ساڵانی ڕابردوودا بە شێوەیەکی بەرچاو بەرز بووەتەوە و پێش سەرەتای دەیەی 2000یش زیاتر ئەرێنی بووە؛ بە نووسینی ئەو، ئەم هاوکێشییە تا ڕادەیەک ڕەنگدانەوەی ئەوەیە کە بازاڕ زیاتر کاردانەوەی بۆ پێشبینییەکانی گەشە یان هەڵاوسان هەیە.",
+      "بەڵام دوو هەفتەی ڕابردوو وێنەیەکی تریان نیشان دا: لە هەفتەی 7 تا 11ی کانوونی یەکەمدا پێوەرەی S&P 500 بە ڕێژەی 3.16 لەسەد دابەزی و قازانجی دە ساڵە 13 خاڵی بنەڕەتی (bp) هاتە خوارەوە؛ لە هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەمدا پشکەکان نزیکەی 3.3 لەسەد بەرز بوونەوە و قازانجی دە ساڵە 6 خاڵی بنەڕەتی بەرز بووەوە. لە هەردوو هەفتەکەدا قازانجی قەرز و پشکەکان پێچەوانەی یەکتر بوون و پێوەرەکە لە 21ی کانوونی یەکەمدا لە 7349.16 خاڵدا داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: قەرزەکان وەک «دڵنیایی دژی پاشەکشە» یان «بەتینگێڕان لەسەر هەڵاوسان»",
+     "t": [
+      "هاوکێشیی قازانجی پشک و قەرزەکان بە جۆری شۆکی زاڵەوە بەندە. کاتێک شۆکی گەشە زاڵە، هەواڵی خراپی ئابووری قازانجی کۆمپانیاکان و ڕێژەی سوود پێکەوە دادەبەزێنێت: پشکەکان دادەبەزن و نرخی قەرزەکان بەرز دەبێتەوە و هاوکێشیی قازانجەکان نەرێنییە. کاتێک شۆکی هەڵاوسان زاڵە، هەڵاوسانی بەرزتر ڕێژەی سوود بەرز دەکاتەوە و هاوکات بەهای ئێستای قازانجەکان کەم دەکاتەوە: هەردوو داراییەکە پێکەوە زیان دەکەن و هاوکێشییەکە ئەرێنی دەبێت.",
+      "لە ڕژێمی هاوکێشیی ئەرێنیدا، قەرزەکان لە «دڵنیایی دژی پاشەکشە» دەگۆڕێن بۆ «بەتینگێڕان لەسەر هەڵاوسان»: مەترسیی ماوە (Duration) لە جیاتی کەمکردنەوەی مەترسیی سەبەتەکە، زیادەی دەکات و وەبەرهێنەران بۆ هێشتنەوەی قەرزە درێژخایەنەکان داوای قازانجی کاتی (Term Premium) زیاتر دەکەن.",
+      "ئامرازی سەرەکیی پێوانی ڕەفتاری قەرزەکان لە هەر ڕژێمێکدا، نزیککردنەوەی ماوەیە: گۆڕانی ڕێژەیی نرخ نزیکەی یەکسانە بە نەرێنیی ماوەی کاریگەر لێکدانی گۆڕانی قازانج."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هاوکێشیی گۆڕاو، قازانجی گۆڕاو",
+     "t": [
+      "کامپبێل، سۆندەرام و ڤیسیرا (Campbell, Sunderam & Viceira, 2017) نیشانیان دا کە کۆڤاریانسی قازانجی قەرزەکانی خەزێنە و پشکەکان لە سەرەتای دەیەی 1980دا بە شێوەیەکی نائاسایی بەرز و لە دەیەی 2000دا، بەتایبەت لە پاشەکشەکانی 2000 تا 2002 و 2007 تا 2009دا، نەرێنی بووە؛ کەمبوونەوەی ئەم کۆڤاریانسە لە سەرەتای دەیەی 1980وە قازانجی کاتیی دابەزاندووە. پێچەوانەی ئەم میکانیزمە هۆشداری دەدات کە گەڕانەوەی هاوکێشیی ئەرێنی دەتوانێت قازانجی کاتی بەرز بکاتەوە.",
+      "بێڵ، بەکەرت و ئینگلبێرشت (Baele et al., 2010) بە مۆدێلی عاملی پویا بۆیان دەرکەوت کە گۆڕاوە بنەڕەتییە ماکرۆییەکان پشکێکی کەمیان لە ڕوونکردنەوەی هاوکێشیی پشک و قەرزەکاندا هەیە؛ واتە ڕژێمی هاوکێشییەکە ناکرێت تەنها لەسەر بنەمای داتای ماکرۆ پێشبینی بکرێت.",
+      "کۆنۆلی، ستێڤەرز و سان (Connolly et al., 2005) پەیوەندییەکی نەرێنییان لە نێوان پێوەرەکانی نادڵنیایی بازاڕی پشک و هاوکێشیی داهاتووی قازانجی پشک و قەرزەکاندا دۆزییەوە: لەو ڕۆژانەی کە نادڵنیایی (Volatility) بەرز دەبێتەوە، قەرزەکان بەراورد بە پشکەکان قازانجی باشتر دەدەن و سوودی هەمەجۆرکردن بە زیادبوونی نادڵنیایی زیاتر دەبێت؛ هەمان دیاردەی «هەڵاتن بەرەو کوالێتی».",
+      "فاما و فێرنچ (Fama & French, 1989) نیشانیان دا کە قازانجی ماوە لە قازانجی چاوەڕوانکراوی پشک و قەرزەکاندا خشتەی خولی هەیە، نزیک لووتکەکان نزم و نزیک بنەکان بەرزە، و ئەنگ و بەکەرت (Ang & Bekaert, 2002) بۆیان دەرکەوت کە مۆدێلەکانی گۆڕانی ڕژێمی ڕێژەی سوود باشتر لە مۆدێلەکانی تاک-ڕژێمی پێشبینی دەکەن و ڕژێمەکان لەگەڵ خولی بازرگانیی ئەمریکادا دەگونجێن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەستنیشانکردنی ڕژێم و ڕێکخستنی ڕۆڵی قەرزەکان",
+     "t": [
+      "هاوکێشیی خولاوەی قازانجی هەفتانەی پشک و قەرزەکان لە دوو پەنجەرەی کورت و درێژدا بەدواداچوون بکەن؛ تێپەڕینی بەردەوامی پەنجەرەی کورت بۆ ناوچەی ئەرێنی، نیشانەی سەرەتایی گۆڕانی ڕژێمە، نەک سەلماندنی.",
+      "سەرچاوەی شۆکەکە جیا بکەنەوە: لە ڕۆژانی بڵاوکردنەوەی هەڵاوساندا، ئەگەر پشک و قەرزەکان بە هەمان ئاراستە زیان دەکەن، شۆکی هەڵاوسان زاڵە؛ لە ڕۆژانی داتای کار یان قازانجی لاواز، جووڵەی پێچەوانە نیشانەی زاڵبوونی شۆکی گەشەیە.",
+      "قازانجی کاتی چاودێری بکەن: مەزەندەی فیدراڵ ڕیزێڤ بۆ قازانجی کاتیی قەرزەکانی دە ساڵەی بێ کوپۆن لە 4ی کانوونی یەکەمدا 0.9048 لەسەد بوو؛ بەرزبوونەوەی هاوکات لەگەڵ هاوکێشیی ئەرێنی، لەگەڵ میکانیزمی کامپبێل و هاوکارانیدا دەگونجێت.",
+      "لە ڕژێمی ئەرێنیدا، ماوە (Duration) وەک ئامرازی بەدەستهێنانی قازانج ببینن نەک بیمەی سەبەتەکە، و بۆ دڵنیایی دژی پاشەکشە بیر لە ئامرازی تەواوکەر بکەنەوە.",
+      "نادڵنیایی بە هەند وەربگرن: بازدانی نادڵنیایی (Implied Volatility) بەزۆری هاوکێشییەکە دەگێڕێتەوە بۆ نەرێنی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی قەرزەکان بە ماوە و سەبەتەی 60/40ی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، هەفتەی 7 تا 11ی کانوونی یەکەم: سندووقی قەرزەکانی حەوت تا دە ساڵە بە ماوەی کاریگەری 6.89 ساڵ بنەما دەگرین. دابەزینی 13 خاڵی بنەڕەتیی قازانج واتە 0.13 خاڵی سەدی، و قازانجی نزیکەی نرخی قەرزەکان نزیکەی 0.90 لەسەد ئەرێنییە.",
+      "هەنگاوی 2، هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم: بەرزبوونەوەی 6 خاڵی بنەڕەتیی قازانج، قازانجی نزیکەی -0.41 لەسەد بۆ قەرزەکان دەدات، لە کاتێکدا پشکەکان نزیکەی 3.3 لەسەد بەرز بوونەوە.",
+      "هەنگاوی 3، سەبەتەی گریمانەیی 60 لەسەد پشک و 40 لەسەد قەرز: لە هەفتەی یەکەمدا قازانجی سەبەتەکە -1.54 لەسەد بەرامبەر -3.16 لەسەدی پشکەکان بوو؛ لە هەفتەی دووەمدا 1.82 لەسەد. لەم دوو هەفتەیەدا قەرزەکان ڕۆڵی دڵنیایی کلاسیکییان گێڕا.",
+      "هەنگاوی 4، سیناریۆی گریمانەیی ڕژێمی ئەرێنی: ئەگەر هەمان دابەزینی 3.16 لەسەدی پشکەکان لەگەڵ بەرزبوونەوەی 13 خاڵی بنەڕەتیی قازانجدا بوایە (شۆکی هەڵاوسان)، قەرزەکان نزیکەی -0.90 لەسەد و سەبەتەکە -2.26 لەسەد قازانجیان دەدا؛ واتە 0.72 خاڵی سەدی زیان زیاتر لە یەک هەفتەدا تەنها بەهۆی گۆڕانی نیشانەی هاوکێشییەکە.",
+      "هەنگاوی 5، کاریگەری لەسەر نادڵنیایی ساڵانەی سەبەتەکە: بە نادڵنیایی گریمانەیی 16 لەسەد بۆ پشکەکان و 7 لەسەد بۆ قەرزەکان، ڤاریانسی سەبەتەکە یەکسانە بە 92.16 کۆی 7.84 کۆی 53.76 لێکدانی کۆئێفیسیێنتی هاوکێشی. بە هاوکێشیی گریمانەیی 0.3- نادڵنیایی سەبەتەکە نزیکەی 9.16 لەسەد و بە 0.3+ نزیکەی 10.78 لەسەد دەبێت؛ نزیکەی 17.7 لەسەد مەترسیی زیاتر بەبێ هیچ گۆڕانکارییەک لە کێشەکاندا.",
+      "هەنگاوی 6، بالیفتی قازانج: بە قازانجی 5.02 لەسەد و ماوەی 6.89، بەرزبوونەوەی نزیکەی 0.73 خاڵی سەدی (73 خاڵی بنەڕەتی) لە ساڵێکدا قازانجی کوپۆنی ساڵێک لەناو دەبات. قازانجی ڕاستەقینەی نزیکەیی لەگەڵ هەڵاوسانی 3.7 لەسەد نزیکەی 1.32 لەسەد دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "دوو هەفتە داتا بۆ دەستنیشانکردنی ڕژێم بەس نییە؛ هاوکێشیی هەفتانە پڕ لە ژاوەژاوە و ڕووداوێکی گەورە دەتوانێت بیگەڕێنێتەوە. نزیککردنەوەی ماوەش چەماوەیی (Convexity) و قازانجی کوپۆن لەبەرچاو ناگرێت و بۆ گۆڕانکارییە گەورەکانی قازانج وردییەکی کەمتری هەیە.",
+      "لە دۆزینەوەکەی بێڵ و هاوکارانیدا لەبیرتان بێت کە داتای ماکرۆ بەتەنها ڕژێمی هاوکێشی ڕوون ناکاتەوە؛ تەنها پشت بەستن بە ژمارەی هەڵاوسان بۆ پێشبینیی هاوکێشی هەڵەیە.",
+      "نادڵنیاییەکان، کێشەکان و کۆئێفیسیێنتەکانی هاوکێشی لەم نموونە گریمانەییەدان و تەنها میکانیزمەکە نیشان دەدەن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوکێشیی خولاوەی پشک و قەرزەکان لە دوو پەنجەرەدا تۆمار بکەن.",
+    "لە ڕۆژانی داتای هەڵاوساندا، هاوئاراستەیی دوو داراییەکە نیشانە بکەن.",
+    "قازانجی کاتی و نادڵنیایی (Volatility) لەگەڵ هاوکێشییەکەدا چاودێری بکەن.",
+    "کاریگەریی گۆڕانی نیشانەی هاوکێشی لەسەر نادڵنیایی سەبەتەکە شێوەکاری بکەن.",
+    "بالیفتی قازانج (قازانج دابەشکردن بەسەر ماوە) هەژمار بکەن."
+   ],
+   "mistakes": [
+    "گریمانەی جێگیریی هاوکێشیی نەرێنیی پشک و قەرزەکان.",
+    "دەستنیشانکردنی ڕژێم لەسەر بنەمای چەند هەفتەیەکی سنووردار.",
+    "لەبەرچاونەگرتنی چەماوەیی لە گۆڕانکارییە گەورەکانی قازانجدا.",
+    "یەکزانینی قازانجی ئەسمی بەرز لەگەڵ دڵنیایی مەترسیی باشتر."
+   ],
+   "terms": [
+    [
+     "Stock-Bond Correlation",
+     "هاوکێشیی قازانجی پشک و قەرزەکان؛ پێوەرێک کە ڕۆڵی دڵنیایی قەرزەکان لە سەبەتەکەدا دیاری دەکات."
+    ],
+    [
+     "Term Premium",
+     "قازانجی کاتی؛ ئەو قازانجە زیادەیەی کە بۆ هێشتنەوەی قەرزە درێژخایەنەکان لە جیاتی خولاندنەوەی قەرزە کورتخایەنەکان داوا دەکرێت."
+    ],
+    [
+     "Effective Duration",
+     "ماوەی کاریگەر؛ هەستیاریی نزیکەیی نرخی قەرزەکان بەرامبەر گۆڕانی قازانج."
+    ],
+    [
+     "Flight to Quality",
+     "هەڵاتن بەرەو کوالێتی؛ گواستنەوەی سەرمایە لە پشکەکانەوە بۆ قەرزە ئەمنەکان لە سەردەمەکانی نادڵنیاییدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1676,5 +1858,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:47+00:00"
+  }
  }
 }

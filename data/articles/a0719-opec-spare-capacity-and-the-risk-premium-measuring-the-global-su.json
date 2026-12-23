@@ -349,6 +349,89 @@
      "درصد تغییر مقدار عرضه یا تقاضا در برابر یک درصد تغییر قیمت."
     ]
    ]
+  },
+  "en": {
+   "title": "OPEC+ Excess Capacity and Risk Premium: Gauging the Global Supply Buffer",
+   "dek": "An educational guide on quantifying the gap between OPEC+ nominal and effective spare capacity, and why the shrinking of this buffer heightens oil price sensitivity to any disruption news.",
+   "sections": [
+    {
+     "h": "Context: Effective spare capacity at 0.55 million barrels and Brent near $94",
+     "t": [
+      "The International Energy Agency announced in its December 11 report that global oil supply fell by 2.3 million barrels per day in November to reach 103.1 million barrels; Persian Gulf oil exports dropped by nearly 1 million barrels to 17.8 million barrels, and the flow passing through the Strait of Hormuz remained at about 11.8 million barrels per day. Observed global inventories also declined by 38 million barrels in November.",
+      "The key takeaway from the OPEC+ table is that the group's crude oil supply is 36.27 million barrels per day, its sustainable capacity is 43.95 million barrels, but its effective spare capacity is only 0.55 million barrels per day.",
+      "Prices reflect this fragility: Brent closed at $93.9 on December 22, up 3.63 percent in a single day and 12.9 percent in a week, and is 55.28 percent higher compared to a year ago. The U.S. Strategic Petroleum Reserve has also reached 270.5 million barrels, its lowest level in over four decades."
+     ]
+    },
+    {
+     "h": "Concept: Nominal Spare Capacity, Effective Spare Capacity, and Risk Premium",
+     "t": [
+      "Spare capacity is the production that can be brought to the market in a short period and maintained for a while. Nominal capacity is the difference between sustainable capacity and current production; however, effective capacity counts only the portion that actually reaches the market. If export routes are closed or infrastructure is damaged, the idle capacity is not a buffer.",
+      "The risk premium is the portion of the price that the market pays for the probability of future disruption. When the buffer is small, any disruption news is directly transmitted to the price, because oil supply and demand are highly inelastic in the short run.",
+      "With supply elasticity εs and demand elasticity εd, the percentage change in price due to a supply shock is approximately equal to the percentage shock divided by (εs − εd)."
+     ]
+    },
+    {
+     "h": "Empirical Research: Buffers, Expectations, and Low Elasticities",
+     "t": [
+      "Pirog, Smith, and Zimmerle (The Energy Journal, 2018) showed that OPEC's use of spare capacity has reduced oil price volatility, perhaps by as much as half, and the size of this buffer capacity has been consistent with the macroeconomic needs of the global economy.",
+      "Kempf (American Economic Review, 2021), using high-frequency data around OPEC announcements, demonstrated that negative supply news immediately drives up oil prices, gradually reduces production, increases inventories, and raises inflation expectations; meaning the supply expectations channel is strong.",
+      "Kilian (2009) showed that oil price shocks are not all of one kind: supply shocks, global demand shocks, and oil market-specific demand shocks have different effects; therefore, not every price surge should be attributed to a supply risk premium.",
+      "Caldara, Cavallo, and Iacoviello estimated supply elasticity at 0.08 and demand elasticity at -0.08; these figures explain why small supply shocks generate large price movements."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Monitoring the Supply Buffer",
+     "t": [
+      "Track effective capacity separately from nominal capacity and express it as a percentage of global supply.",
+      "Place other buffers alongside it: commercial inventories and strategic reserves. In the week ending December 11, U.S. crude oil inventories fell by 2.1 million barrels to 422.5 million barrels.",
+      "Deconstruct the origin of price movement: Did the price move on supply news or demand data? This separation, following Kilian, is the basis for estimating the risk premium.",
+      "Monitor the Brent-WTI spread; on December 16, Brent was 85.61 and WTI was 78.06 dollars; website data also shows WTI at 77.73 dollars on December 15 with a one-month change of -15.47 percent. An increase in this spread typically reflects greater risk in international maritime supply."
+     ]
+    },
+    {
+     "h": "Example Based on Today's Data: Buffer Size and Price Sensitivity",
+     "t": [
+      "Step 1, nominal capacity: 43.95 minus 36.27 equals 7.68 million barrels per day, which is about 7.45 percent of global supply. However, the effective capacity of 0.55 million barrels is only 0.53 percent of global supply and about 7.2 percent of nominal capacity.",
+      "Step 2, price sensitivity: With elasticities of 0.08 and -0.08, every 1 percent supply shortfall shifts the price by about 6.25 percent.",
+      "Step 3, hypothetical 1 million barrels per day disruption: The effective capacity of 0.55 covers it, leaving 0.45 million barrels uncovered, which is 0.436 percent of supply and creates about 2.73 percent upward pressure on the price; on $93.9 Brent, that is about $2.56 per barrel. If effective capacity were equal to nominal capacity, this same disruption would be fully absorbed.",
+      "Step 4, buffer and volatility: If the annual price volatility without a buffer is assumed to be 40 percent, the reduction of up to half reported by Pirog and co-authors brings it down to 20 percent; with today's negligible buffer, the market tends toward that higher volatility."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Do not equate high nominal capacity with the actual buffer; in the recent report, the gap between sustainable capacity and production is several times larger than the effective capacity.",
+      "Elasticities are approximate and period-dependent, and a drop in global demand can neutralize the effect of a supply shortage; the numbers in this example are for understanding the mechanism, not for price forecasting. This article is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have separated effective spare capacity from nominal capacity.",
+    "I have expressed the buffer as a percentage of global supply.",
+    "I have examined commercial inventories and strategic reserves alongside spare capacity.",
+    "I have distinguished the origin of price movement between supply and demand.",
+    "I have measured price sensitivity to a hypothetical disruption using research elasticities."
+   ],
+   "mistakes": [
+    "Counting production capacity behind blocked export routes as spare capacity.",
+    "Attributing every price surge to a supply risk premium.",
+    "Ignoring demand contraction when estimating the price impact of a disruption.",
+    "Using long-term elasticities to analyze short-term shocks."
+   ],
+   "terms": [
+    [
+     "Effective Spare Capacity",
+     "The portion of spare capacity that in practice and in the short term reaches the global market."
+    ],
+    [
+     "Risk Premium",
+     "The portion of the price that the market pays for the probability of future supply disruption."
+    ],
+    [
+     "Price Elasticity",
+     "The percentage change in supply or demand quantity in response to a one percent change in price."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1526,5 +1609,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:09+00:00"
+  }
  }
 }

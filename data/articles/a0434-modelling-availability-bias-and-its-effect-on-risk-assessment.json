@@ -398,6 +398,186 @@
      "معامله‌ای که از جلب توجه ناگهانی به یک دارایی برمی‌خیزد، نه از تحلیل."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Availability Bias and Its Impact on Risk Assessment",
+   "dek": "Understand how the fresh memory of the December 2026 drawdown skews the subjective probability of risk away from the statistical base rate, and step-by-step assess the impact of this bias on volatility estimation and position sizing using a weighted-average model.",
+   "sections": [
+    {
+     "h": "Context: The December That Etched Fear into Memory",
+     "t": [
+      "The Crypto Fear and Greed Index dropped to 5 on December 9, 2026, on a scale of 0 to 100. The index remained below 10 every day from December 4 to December 17, whereas the longest previous single-digit streak was 8 days, from June 14 to June 21, 2022. Simultaneously, Bitcoin fell more than 65 percent from its all-time high of 126,199 USD in October 2025, reaching an annual low of 40,832 USD on December 5.",
+      "In the stock market, margin debt fell by 87.6 billion USD in November, marking the largest monthly dollar decline in FINRA records. The VIX closed around 26 on December 10, with its recent peak near 36 on November 20; the 12-month average is approximately 18.5.",
+      "The data picture is now different: Bitcoin closed at 48,033.77 on December 22 with a weekly change of 8.41 percent; the VIX stood at 17.0 on December 21. The question of this article is which picture the trader's mind uses to gauge risk: the vivid and fresh image of the crash, or the long-term base rate?"
+     ]
+    },
+    {
+     "h": "Concept: Availability Bias in the Language of Probability",
+     "t": [
+      "Tversky and Kahneman introduced three heuristic shortcuts in judgment under uncertainty: representativeness, availability of instances or scenarios, and adjustment from an anchor. According to them, these heuristics are low-cost and usually effective, but they lead to systematic and predictable errors.",
+      "Availability bias means that an individual estimates the probability of an event based on the ease with which its instances can be recalled. An event that is recent, noisy, or painful is more easily remembered and thus appears more probable.",
+      "For modeling, we take the subjective probability as a weighted average of two components: the frequency in the recent window and the long-term base rate. The weight of the recent window indicates the intensity of the bias: a weight of zero represents complete statistical judgment, and a weight of one represents judgment based solely on fresh memory. The same logic can be applied to volatility: subjective volatility is a weighted average of current volatility and the most prominent recent peak."
+     ]
+    },
+    {
+     "h": "Research Evidence: Attention, Salience, and Extrapolation",
+     "t": [
+      "Barber and Odean showed that retail investors are net buyers of attention-grabbing stocks; in their view, attention first determines the set of options and then preferences determine the choice. This is the mechanism of availability at the asset-selection level.",
+      "Barber, Huang, Odean, and Schwarz found in Robinhood user data that the average 20-day abnormal return for the most heavily bought stocks each day is -4.7 percent; meaning that trades stemming from sudden attention are, on average, loss-making.",
+      "The research study \"Extrapolative beliefs in the cross-section\" demonstrated that investors extrapolate from recent returns, and this extrapolation is stronger when returns are negative and salient, with their weight decaying as they age; the crowd's consensus ranking predicts next week's return to be negative. This is precisely the structure of the weighted model above.",
+      "Baker and Wurgler also showed that when market sentiment is low at the beginning of a period, the subsequent return of volatile, young, and non-profit-making assets is relatively high; collective fear has the greatest impact on assets whose valuation is more subjective."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Separate Memory from Statistics",
+     "t": [
+      "Establish the base rate: Count the frequency of the event in the longest available sample, such as all daily readings of an index.",
+      "Isolate the salient window: Count the same frequency over the past few weeks and record the difference between the two.",
+      "Assess your bias weight: Compare past subjective estimates with the weighted-average formula to determine your implicit weight.",
+      "Adjust position sizing using measured volatility rather than remembered volatility, and accept a rule change only after statistical verification.",
+      "Comparing with a similar historical period moderates the salience effect: a period of intense fear also occurred in June 2022, and the path thereafter was not one-directional."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Subjective Probability vs. Base Rate",
+     "t": [
+      "Step 1, Base rate: Only about 7 readings out of 3,225 daily Fear and Greed Index readings have been 6 or lower; the base rate is 0.217 percent. However, someone who only remembers December 2026 has seen two readings of 6 and 5 in less than a week.",
+      "Step 2, Post-fear path: Following the 8-day streak of June 2022, Bitcoin rose from 20,723 USD on June 21 to 23,165 USD on July 21, an increase of 11.78 percent; however, on September 21 it stood at 18,547 USD, which is 10.50 percent lower than June 21. Intense fear alone did not determine the subsequent direction.",
+      "Step 3, Subjective volatility: The current VIX is 17.0 and the recent prominent peak is near 36. Assuming a weight of 0.4 for the peak, the subjective volatility becomes 24.6; 44.7 percent higher than the measured value.",
+      "Step 4, Daily movement: Using the square root of 252 days, which is approximately 15.87, the actual VIX indicates a daily movement of 1.07 percent, and the subjective volatility indicates a movement of 1.55 percent.",
+      "Step 5, Impact on position sizing: In a hypothetical 10,000 USD account with a hypothetical risk of 1 percent and a stop loss set at 2 times the daily movement, the position size is 4,672.90 USD with actual volatility and 3,225.81 USD with subjective volatility; the bias reduces the position by 30.97 percent. In a calm period, the opposite occurs, causing the position to be oversized."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Availability bias runs both ways: following a crash, we view risk as higher than reality, and following a calm period, lower than reality. Both errors lead to incorrect position sizing.",
+      "The base rate is not infallible either: if the market structure has changed, the long-term sample may be outdated. December's 14-day single-digit streak was itself a new record; therefore, weighting fresh data is not always an error, provided it is done consciously and measurably.",
+      "Trading based on noisy news, as we saw in the Robinhood evidence, has generated a negative average abnormal return. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For every risk, write down the long-term base rate before making a judgment.",
+    "Count the frequency of the event in the recent window separately and record its difference from the base rate.",
+    "Calculate the position size using today's measured volatility.",
+    "Find a similar historical period and examine the subsequent path.",
+    "Mark decisions made following noisy news in your trading journal and evaluate their outcomes separately."
+   ],
+   "mistakes": [
+    "Estimating the probability of another crash solely based on the severity of the recent crash.",
+    "Confusing an asset's \"high visibility\" with its \"attractiveness\".",
+    "Extrapolating recent negative and salient returns into the future.",
+    "Shrinking or enlarging a position based on the volatility we remember, not the volatility we have measured."
+   ],
+   "terms": [
+    [
+     "Availability Heuristic",
+     "Estimating the probability of an event based on the ease of recalling its instances."
+    ],
+    [
+     "Base Rate",
+     "The long-term frequency of an event across the entire available sample; the starting point of any probability estimation."
+    ],
+    [
+     "Salience",
+     "The salience of an event in the mind due to recency, intensity, or media coverage."
+    ],
+    [
+     "Attention-Induced Trading",
+     "A trade that stems from a sudden attention-grab toward an asset rather than from analysis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی لادانی بەردەستبوون و کاریگەرییەکەی لەسەر هەسەنگاندنی مەترسی",
+   "dek": "تێبگەن کە چۆن بیروەریی تازەی داڕمانی مانگی کانونی یەکەمی 2026 ئەگەری عەقڵیی مەترسی لە ڕێژەی بنەڕەتیی ئاماری دوور دەکاتەوە و بە مۆدێلێکی ناوەندی کێشکراو، کاریگەریی ئەم لادانە لەسەر مەزنەخەمڵاندنی لەرزۆکی و قەبارەی پێگەیەکە بە هەنگاو هەڵسەنگێنن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ئەو مانگی کانونی یەکەمەی ترس لە یادگەی خۆیدا نەخشاند",
+     "t": [
+      "پێوەرە پێشبینیکەرەکەی ترس و تەمای دراوی کریپتۆ لە 9ی کانونی یەکەمی 2026 گەیشتە 5؛ پێوەرێک کە مەوداکەی لە 0 تا 100ە. ئەم پێوەرە لە 4 تا 17ی کانونی یەکەم هەموو ڕۆژێک لەژێر 10دا بوو، لە کاتێکدا درێژترین ماوەی تاک-ڕەقەمیی پێشوو 8 ڕۆژ بوو، لە 14 تا 21ی حوزەیرانی 2022. هاوکات بیتکۆین زیاتر لە 65 لەسەد لە لووتکەی مێژوویی 126,199 دۆلاریی تشرینی یەکەمی 2025 دوورکوتەوە و لە 5ی کانونی یەکەمدا گەیشتە نزمترین ئاستی ساڵانەی 40,832 دۆلار.",
+      "لە بازاڕی پشکیشدا قەرزەی سەروەریی گەرەنتی لە تشرینی دووەمدا 87.6 ملیار دۆلار دابەزی کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRAدا. VIX لە 10ی کانونی یەکەمدا لە دەورووبەری 26 داخرا و لووتکە تازەکەی نزیکەی 36 بوو لە 20ی تشرینی دووەمدا؛ ناوەندی 12 مانگە دەورووبەری 18.5ە.",
+      "ئێستا وێنەی دۆتەکان جیاوازە: بیتکۆین لە 22ی کانونی یەکەمدا لەسەر 48033.77 داخرا و گۆڕانکارییە حەفتانەکەی 8.41 لەسەدە؛ VIX لە 21ی کانونی یەکەمدا لەسەر 17.0 بوو. پرسیاری ئەم وتارە ئەوەیە کە مێشکی بازرگان مەترسی بە کام وێنە هەڵدەسەنگێنێت: وێنە زیندوو و تازەکەی داڕمان، یان ڕێژەی بنەڕەتیی درێژخایەن؟"
+     ]
+    },
+    {
+     "h": "چەمک: لادانی بەردەستبوون بە زمانی ئەگەر",
+     "t": [
+      "Tversky و Kahneman سێ کورتەبڕی عەقڵییان لە دادوەریکردن لەژێر بڕیارلێوەنەویستیدا ناساند: نوێنەرایەتی، بەردەستبوونی نموونەکان یان سیناریۆکان، و ڕێکخستن لە لەنگەرێکەوە. بە گوتەی ئەوان ئەم کورتەبڕانە تێچووی کەمە و بە شێوەیەکی گشتی کاریگەرن، بەڵام دەبنە هۆی هەڵەی ڕێکوپێک و پێشبینیکراو.",
+      "لادانی بەردەستبوون (Availability Bias) واتە کەسێک ئەگەری ڕووداوێک لەسەر بنەمای ئاسانیی بیرکەوتنەوەی نموونەکانی مەزنەخەمڵێنێت. ئەو ڕووداوەی کە تازە، دەنگەدەنگدار یان بەئازار بووە، ئاسانتر دەبێتەوە یاد و لە ئەنجامدا ئەگەرتر دەردەکەوێت.",
+      "بۆ مۆدێلکردن، ئەگەری عەقڵی بە ناوەندی کێشکراوی دوو پێکهاتە وەردەگرین: فراوانی لە پەنجەرەی تازەدا و ڕێژەی بنەڕەتیی درێژخایەن. کێشی پەنجەرەی تازە قورسیی لادانەکە دەردەخات: کێشی سفر واتە دادوەریکردنی ئاماریی تەواو و کێشی یەک واتە دادوەریکردن تەنها لەسەر بنەمای بیروەریی تازە. هەمان لۆژیک بۆ لەرزۆکی بەکار دەهێنرێت: لەرزۆکی عەقڵی، ناوەندی کێشکراوی لەرزۆکی ئێستا و دیارترین لووتکەی تازەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەرنج، دیاری و درێژبوونەوە",
+     "t": [
+      "Barber و Odean نیشانیان دا کە سەرمایەگوزارە تاکەکەسییە کڕیاری خاوێنی پشکە سەرنجڕاکێشەکانن؛ بە گوتەی ئەوان سەرەتا سەرنج کۆمەڵەی بژاردەکان دیاری دەکات و پاشان ئارەزووەکانی هەڵبژاردن. ئەمە هەمان میکانیزمی بەردەستبوونە لە ئاستی هەڵبژاردنی سامان.",
+      "Barber، Huang، Odean و Schwarz لە داتای بەکارهێنەرانی Robinhoodدا بۆیان دەرکەوت کە ناوەندی قازانجی نائاسایی 20 ڕۆژە بۆ پشکە پڕکڕدراوەکانی هەموو ڕۆژێک -4.7 لەسەدە؛ واتە ئەو مامەڵەیەی لە سەرنجی لەناکاو هەڵدەستێت، بە تێکڕایی زیانبەخش بووە.",
+      "توێژینەوەی «Extrapolative beliefs in the cross-section» نیشانی دا کە سەرمایەگوزاران لە قازانجە تازەکانەوە درێژبوونەوە دەکەن و ئەم درێژبوونەوەیە کاتێک بەهێزترە کە قازانجەکان نەرێنی و دیار بن و کێشیان لەگەڵ کۆنبەبووندا کەم ببێتەوە؛ پلەبەندیی کۆمەڵی دەنگدان، قازانجی حەفتەی داهاتوو بە نەرێنی پێشبینی دەکات. ئەمە بە وردی پێکهاتەی مۆدێلی کێشکراوی سەرەوەیە.",
+      "Baker و Wurglerیش نیشانیان دا کە کاتێک هەستی بازاڕ لە سەرەتای ماوەکەدا نزمە، قازانجی داهاتووی سامانە لەرزۆک، گەنج و سوودآور نەبووەکان بە شێوەیەکی ڕێژەیی بەرزە؛ ترسی گشتی، زۆرترین کاریگەریی هەیە لەسەر ئەو سامانانەی کە بەهای هەڵسەنگاندنیان عەقڵییترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ جیاکردنەوەی بیروەری لە ئامار",
+     "t": [
+      "ڕێژەی بنەڕەتی دروست بکەن: فراوانیی ڕووداوەکە لە درێژترین نموونەی بەردەستدا بژمێرن، بۆ نموونە هەموو خوێندنەوە ڕۆژانەکانی پێوەرێک.",
+      "پەنجەرەی دیار جیا بکەنەوە: هەمان فراوانی لە چەند حەفتەی ڕابردوودا بژمێرن و جیاوازیی ئەم دووانە تۆمار بکەن.",
+      "کێشی لادانی خۆتان هەڵسەنگێنن: مەزنەخەمڵاندنە عەقڵییەکانی ڕابردوو لەگەڵ هاوکێشەی ناوەندی کێشکراودا بەراورد بکەن تاوەکو کێشی ناونیشانیتان دەردەکەوێت.",
+      "قەبارەی پێگە لەگەڵ لەرزۆکی پێوانەکراودا ڕێک بخەن، نەک لەگەڵ لەرزۆکی بیرمەندا؛ و گۆڕانکاریی بنەما تەنها پاش پشکنینی ئاماری قبووڵ بکەن.",
+      "بەراوردکردن لەگەڵ ماوەی هاوشێوەی مێژوویی، کاریگەریی دیاری ڕێک دەکاتەوە: لە حەفتەی حوزەیرانی 2022شدا ماوەی ترسی توند ڕووی دا و ڕێڕەوی پاش ئەوە یەک ئاراستە نەبوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەگەری عەقڵی بەرانبەر ڕێژەی بنەڕەتی",
+     "t": [
+      "هەنگاوی 1، ڕێژەی بنەڕەتی: تەنها دەورووبەری 7 خوێندنەوە لە 3,225 خوێندنەوەی ڕۆژانەی پێوەری ترس و تما 6 یان کەمتر بووە؛ ڕێژەی بنەڕەتی 0.217 لەسەدە. بەڵام ئەو کەسەی تەنها کانونی یەکەمی 2026ی لە یادە، دوو خوێندنەوەی 6 و 5ی لە کەمتر لە حەفتەیەکدا بینیوە.",
+      "هەنگاوی 2، ڕێڕەوی پاش ترسی هاوشێوە: پاش ماوەی 8 ڕۆژەی حوزەیرانی 2022، بیتکۆین لە 20,723 دۆلارەوە لە 21ی حوزەیراندا گەیشتە 23,165 دۆلار لە 21ی تەممووزدا، واتە 11.78 لەسەد بەرز بووەوە؛ بەڵام لە 21ی ئەیلوولدا لە 18,547 دۆلاردا بوو، واتە 10.50 لەسەد نزمتر لە 21ی حوزەیران. ترسی توند بە تەنها ئاراستەی داهاتووی دیاری نەکرد.",
+      "هەنگاوی 3، لەرزۆکی عەقڵی: VIXی ئێستا 17.0 و لووتکەی دیاری تازە نزیکەی 36ە. بە کێشی خەیاڵی 0.4 بۆ لووتکە، لەرزۆکی عەقڵی دەبێتە 24.6؛ 44.7 لەسەد زیاتر لە بڕی پێوانەکراو.",
+      "هەنگاوی 4، جووڵەی ڕۆژانە: بە ڕەگی دووەمی 252 ڕۆژ کە دەورووبەری 15.87ە، VIXی ڕاستەقینە جووڵەی ڕۆژانەی 1.07 لەسەدی و لەرزۆکی عەقڵی جووڵەی 1.55 لەسەدی دەردەخات.",
+      "هەنگاوی 5، کاریگەری لەسەر قەبارەی پێگە: لە هەژماری خەیاڵی 10,000 دۆلاریدا بە مەترسیی خەیاڵی 1 لەسەد و سنوری زیان 2 هێندەی جووڵەی ڕۆژانە، قەبارەی پێگە بە لەرزۆکی ڕاستەقینە 4,672.90 دۆلارە و بە لەرزۆکی عەقڵی 3,225.81 دۆلارە؛ لادان، پێگەکە 30.97 لەسەد بچووکتر دەکاتەوە. لە ماوەی ئارامیدا پێچەوانەکەی ڕوو دەدات و پێگە لە ڕادبەدەر گەورە دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "لادانی بەردەستبوون دوو ئاراستەیە: پاش داڕمان، مەترسی زیاتر لە واقیع و پاش ماوەی ئارامی، کەمتر لە واقیع دەبینین. هەردوو هەڵە دەبنە هۆی قەبارەی نادروستی پێگە.",
+      "ڕێژەی بنەڕەتیش بێهەڵە نییە: ئەگەر پێکهاتەی بازاڕ گۆڕابێت، نموونەی درێژخایەن لەوانەیە کۆن بووبێت. ماوەی 14 ڕۆژەی تاک-ڕەقەمیی کانونی یەکەم خۆی تۆمارێکی تازە بوو؛ کەواتە کێشدان بە داتای تازە هەمیشە هەڵە نییە، بە مەرجێک ئاگادارانە و پێوانەکراو بێت.",
+      "مامەڵە لەسەر بنەمای هەواڵە دەنگەدەنگدارەکان، هەروەک لە بەڵگەکانی Robinhoodدا بینیمان، بە تێکڕایی قازانجی نائاسایی نەرێنی هەبووە. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر مەترسییەک، ڕێژەی بنەڕەتیی درێژخایەن پێش دادوەریکردن بنووسن.",
+    "فراوانیی ڕووداو لە پەنجەرەی تازەدا بە جیا بژمێرن و جیاوازییەکەی لەگەڵ ڕێژەی بنەڕەتدا تۆمار بکەن.",
+    "قەبارەی پێگە لەگەڵ لەرزۆکی پێوانەکراوی ئەمڕۆدا هەژمار بکەن.",
+    "ماوەیەکی مێژوویی هاوشێوە بدۆزنەوە و ڕێڕەوی پاش ئەوە پشکنین.",
+    "بڕیارە دراوەکان پاش هەواڵە دەنگەدەنگدارەکان لە دەفتەری مامەڵەکاندا نیشانە بکەن و ئەنجامەکەیان بە جیا هەڵسەنگێنن."
+   ],
+   "mistakes": [
+    "مەزنەخەمڵاندنی ئەگەری داڕمانی داهاتوو تەنها لەسەر بنەمای توندیی داڕمانی تازە.",
+    "یەک گرتنی «زۆر بیستراوبوون»ی سامانێک لەگەڵ «سەرنجڕاکێشبوون»ی.",
+    "درێژبوونەوەی قازانجی نەرێنی و دیاری تازە بۆ داهاتوو.",
+    "بچووککردنەوە یان گەورەکردنی پێگە لەسەر بنەمای ئەو لەرزۆکییەی دەیخەینەوە یاد، نەک ئەو لەرزۆکییەی پێوانەمان کردووە."
+   ],
+   "terms": [
+    [
+     "Availability Heuristic",
+     "مەزنەخەمڵاندنی ئەگەری ڕووداوێک لەسەر بنەمای ئاسانیی بیرکەوتنەوەی نموونەکانی."
+    ],
+    [
+     "Base Rate",
+     "فراوانیی درێژخایەنی ڕووداوێک لە کۆی نموونەی بەردەستدا؛ خاڵی دەستپێکی هەر مەزنەخەمڵاندنێکی ئەگەر."
+    ],
+    [
+     "Salience",
+     "دیاریی ڕووداوێک لە مێشکدا بە هۆی تازەیی، توندی یان داپۆشینی ڕاگەیاندن."
+    ],
+    [
+     "Attention-Induced Trading",
+     "مامەڵەیەک کە لە سەرنجڕاکێشکردنی لەناکاوی سامانێک هەڵدەستێت، نەک لە شیکاری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1633,5 +1813,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:35+00:00"
+  }
  }
 }

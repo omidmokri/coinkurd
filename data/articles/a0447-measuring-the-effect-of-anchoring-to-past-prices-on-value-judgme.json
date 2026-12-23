@@ -410,6 +410,186 @@
      "ارزش هر واحد دارایی به قیمت آخرین جابه‌جایی آن؛ نمایندهٔ قیمت خرید جمعی دارندگان."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Effect of Anchoring to Past Prices on Value Assessment",
+   "dek": "Educational Guide to Price Anchoring Quantification: How the All-Time High, Recent Low, and Holder Cost Basis Shift Our Assessment of Whether an Asset is 'Cheap' or 'Expensive', and How to Quantify This Shift Using Bitcoin Data as of December 2026.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin Down 65 Percent From Its Peak and a Mindset Still Fixed on the High",
+     "t": [
+      "Bitcoin reached an all-time high of $126,199 in October 2025, hit an annual low of $40,832 on December 5, 2026, and traded around $44,700 by December 18—representing a decline of over 65 percent from the peak.",
+      "Data shows the closing price on December 22 at $48,033.77 with a one-year return of -45.8 percent, while the S&P 500 index rose 8.48 percent over the same one-year horizon; the performance spread between the two markets is 54.28 percentage points.",
+      "In such an environment, common market questions ('How far is it from the peak?', 'Is it below my purchase price?') are all built upon a past reference point. This article demonstrates how these reference points skew value assessments and how this skewness can be measured."
+     ]
+    },
+    {
+     "h": "Concept: The Anchor, Incomplete Adjustment, and the Anchor Distance",
+     "t": [
+      "Anchoring is one of the three heuristic mental shortcuts in judgment under uncertainty introduced by Tversky and Kahneman: an individual starts from an initial value and 'adjusts' their estimate, but the adjustment is typically insufficient. In their own words, these heuristics are low-cost and often efficient, but they produce systematic and predictable errors.",
+      "In the market, an anchor can be the all-time high, the 52-week high, a personal purchase price, a recent low, or a round number. The baseline metric for measurement is the 'anchor distance': current price divided by the anchor, minus 1. George and Hwang applied this exact ratio using the 52-week high and termed it ' proximity to high'.",
+      "Anchor distance is not a measure of value in itself; it merely indicates the price level around which traders' minds perceive a 'gain' or 'loss'. Value must be assessed using a metric independent of past prices, and the gap between the two should then be taken as the measure of bias."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the 52-Week High to Expert Forecasts",
+     "t": [
+      "George and Hwang (2004) demonstrated that the proximity of price to the 52-week high explains a large portion of momentum strategy profits, has greater predictive power than past returns, and the forecasted returns do not reverse in the long run; this pattern is consistent with the explanation that the peak anchor slows down the incorporation of good news near that level.",
+      "Lee and Yu (2012) separated two anchors at the aggregate market level: proximity of the Dow index to the 52-week high positively predicts future market returns, whereas proximity to the all-time high negatively predicts them; this result was replicated across G7 countries as well. Thus, different anchors can exert opposing effects.",
+      "Campbell and Sharpe (2009) showed that consensus expert forecasts for monthly economic data systematically bias toward the prior months' values, and bond yields react only to the unpredictable component of the error, rather than the part originating from the anchor.",
+      "At the individual level, Odean's study of 10,000 brokerage accounts showed that investors exhibit a strong tendency to sell winners and hold losers (the disposition effect); the purchase price serves as the anchor. Frazzini (2006) added that stocks with large unrealized losses react slowly to negative news. Osler (2003) also documented the clustering of take-profit orders at round numbers and stop-loss orders directly behind them."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Anchor Ladder and Anchor Weight",
+     "t": [
+      "Step one, list the anchors: all-time high, 52-week high, recent low, round levels, and the average cost basis of holder groups (from on-chain data).",
+      "Step two, compute the anchor distance for each: (Price ÷ Anchor) − 1. The anchor backed by the largest asset volume likely generates the strongest behavioral pressure.",
+      "Step three, anchor weight ($\\lambda$): If the independent value estimate is $X$, the anchor is $A$, and an analyst's stated estimate is $F$, then $\\lambda = (F - X) \\div (A - X)$. This represents the structure of incomplete adjustment and is estimated in practice via regression across multiple forecasts.",
+      "Step four, holder behavior: The ratio of realized value to market value and the number of consecutive days of selling at a loss indicate the extent to which the 'purchase price' anchor has translated into forced liquidation or resistance to selling.",
+      "Record each anchor with its date and source; comparing today's price against an anchor whose date is unspecified creates a new anchor in itself."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Four Anchors for Bitcoin",
+     "t": [
+      "Step 1, All-Time High Anchor: With a price of $48,033.77 and an all-time high of $126,199, the anchor distance is -61.94 percent. However, returning to the peak requires a 162.73 percent gain; an asymmetry that an anchored mind typically overlooks.",
+      "Step 2, Short-Term Holder Cost Basis Anchor: The realized value of short-term holders is $339.1 billion and their market value is $259.5 billion; the ratio is 1.3067. With the price at approximately $44,700 around those days, the approximate average purchase price for this group is calculated at $58,411, placing the December 22 price 17.77 percent below it.",
+      "Step 3, Nearby Anchors: Prior to the early December sell-off, the price was approximately $60,000; the ratio of the current price to that level is 0.8006. The distance from the $40,832 low is +17.64 percent, and the $50,900 level cited in reports for pattern confirmation sits 5.97 percent above the current price.",
+      "Step 4, Anchor Weight with Hypothetical Figures: Assume an independent value estimate of $45,000 (hypothetical) and a peak anchor weight of 0.3 (hypothetical). The anchored estimate becomes $69,359.7, which is 54.13 percent higher than the independent estimate; observing this exact figure from an analyst allows the 0.3 weight to be recovered via the third-step formula.",
+      "Interpretation: Today's strongest behavioral pressure likely originates from the short-term holders' cost basis anchor rather than the all-time high; similarly, selling at a loss has persisted for 45 consecutive days, marking the third-longest streak in network history. This is a behavioral description, not a price prediction."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "'Being cheap' relative to the all-time high does not imply intrinsic value; a 61.94 percent decline is merely a distance from a past figure and conveys nothing about intrinsic value.",
+      "Holder group cost bases are estimated from on-chain data and vary depending on the definition of 'short-term' and the comparison date; the figure of $58,411 is an approximation.",
+      "Research findings regarding the 52-week high derive primarily from U.S. equities and G7 indices, and transferring them directly to cryptocurrencies without independent testing is erroneous. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record at least three anchors (peak, low, group cost basis) with their dates for every asset.",
+    "Calculate both the anchor distance and the required growth needed to return to the anchor.",
+    "Derive the value estimate using a method independent of past prices and subsequently compare it with the anchor.",
+    "Estimate the anchor weight across multiple analyst forecasts rather than relying on a single figure.",
+    "Incorporate order clustering at round numbers into your anchor mapping."
+   ],
+   "mistakes": [
+    "Conflating 'distance from the peak' with 'discount relative to value'.",
+    "Using one's personal purchase price as the criterion for selling decisions (the disposition effect).",
+    "Ignoring the fact that the 52-week high and all-time high have exhibited opposing effects in research studies.",
+    "Extrapolating stock market findings to crypto assets without testing."
+   ],
+   "terms": [
+    [
+     "Anchoring",
+     "Starting an estimation from an initial figure followed by insufficient adjustment."
+    ],
+    [
+     "52-Week High Nearness",
+     "The ratio of the current price to the highest price of the past 52 weeks."
+    ],
+    [
+     "Disposition Effect",
+     "The propensity to sell winning positions prematurely and hold losing positions indefinitely."
+    ],
+    [
+     "Realized Cap",
+     "The value of each unit of an asset at its last-transferred price; represents the collective cost basis of holders."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی لەنگەرگرتن بە نرخەکانی ڕابردوو لەسەر هەڵسەنگاندنی بەها",
+   "dek": "فێرکاریی پێوانەکردنی لەنگەری نرخ: چۆن لووتکەی مێژوویی، بنکەی ئەم دواییانە و تێکڕای نرخی کڕینی خاوەنەکان، هەڵسەنگاندنی ئێمە بۆ «هەرزان» یان «گران» بوونی سەرمایەیەک دەگۆڕن و چۆن ئەم گۆڕانکارییە بە ژمارە بپێوین؛ بە بەکارهێنانی داتاکانی بیتکۆین لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بیتکۆین 65 لەسەد ژێر لووتکە و مێشکێک کە هێشتا سەیری لووتکە دەکات",
+     "t": [
+      "بیتکۆین لە تشرینی یەکەمی 2025 لووتکەی مێژوویی 126,199 دۆلاری تۆمار کرد، لە 5ی کانوونی یەکەمی 2026 گەیشتە بنکەی ساڵانەی 40,832 دۆلار و تا 18ی کانوونی یەکەم بە نزیکەی 44,700 دۆلار مامەڵەی پێوە دەکرا؛ واتە زیاتر لە 65 لەسەد دابەزین لە لووتکەوە.",
+      "داتای ماڵپەڕەکە داخستنی 22ی کانوونی یەکەمی بە 48033.77 دۆلار لەگەڵ قازانجی ساڵانەی -45.8 لەسەد نیشان دەدات، لە کاتێکدا پێنوێنی S&P 500 لە هەمان ئاسۆی ساڵانەدا 8.48 لەسەد بەرز بووەتەوە؛ جیاوازیی ئەنجامی هەردوو بازاڕەکە 54.28 یەکەی سەدییە.",
+      "لە واقیعێکی وادا پرسیارە باوەکانی بازاڕ («چەند لە لووتکەوە دوورە؟»، «ئایا لە ژێر نرخی کڕینی مندایە؟») هەموویان لەسەر خاڵێکی وەرگیراوی ڕابردوو بنیات نراون. ئەم وتارە نیشان دەدات ئەم خاڵە وەرگیراوانە چۆن هەڵسەنگاندنی بەها لار دەکەن و چۆن دەکرێت ئەم لارییە بپێورێت."
+     ]
+    },
+    {
+     "h": "چەمک: لەنگەر، ڕێکخستنی ناتەواو و مەودای لەنگەری",
+     "t": [
+      "لەنگەرگرتن (Anchoring) یەکێکە لە سێ ڕێگە کورتەکەی مێشکی بۆ بڕیاردان لە دۆخی نادیاردا کە تڤێرسکی و کانێمان پێشکەشیان کرد: تاک لە ژمارەیەکی سەرەتاییەوە دەست پێ دەکات و مەزەندەی خۆی لەو ژمارەیەوە «ڕێک دەخات»، بەڵام ڕێکخستنەکە بەزۆری ناتەواوە. بە گوتەی خۆیان ئەم ڕێگە کورتانە تێچوویان کەمە و زۆرجار کاران، بەڵام هەڵەی سیستەماتیک و پێشبینی‌کراو دروست دەکەن.",
+      "لە بازاڕدا، لەنگەر دەکرێت لووتکەی مێژوویی، لووتکەی 52 هەفتە، نرخی کڕینی کەسی، بنکەی ئەم دواییانە یان ژمارەیەکی خڕ بێت. پێوەری بنەڕەتی بۆ پێوانەکردن، «مەودای لەنگەری»یە: نرخی ئێستا دابەشی لەنگەر، کەمکردنەوەی 1. جۆرج و هوانگ هەمان ڕێژەیان لەگەڵ لووتکەی 52 هەفتە بەکار هێنا و ناویان نا «نزیکی لە لووتکە».",
+      "مەودای لەنگەری خۆی پێوەری بەها نییە؛ تەنیا دەڵێت مێشکی مامەڵەکاران بەرامبەر بە چ ژمارەیەک هەستی «قازانج» یان «زیان» دەکات. بەها دەبێت بە پێوەرێکی سەربەخۆ لە نرخی ڕابردوو بپێورێت و پاشان مەودای نێوان ئەو دووانە وەک پێوانەی لایەنگری بخوێنرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە لووتکەی 52 هەفتەوە تا پێشبینیی شارەزایان",
+     "t": [
+      "جۆرج و هوانگ (2004) نیشانیان دا نزیکیی نرخ لە لووتکەی 52 هەفتە بەشێکی گەورەی قازانجی ستراتیژیی مۆمێنتەم ڕوون دەکاتەوە، هێزی پێشبینییەکەی لە قازانجی ڕابردوو زیاترە و قازانجی پێشبینی‌کراو لەگەڵیدا لە درێژخایەندا ناگەڕێتەوە؛ ئەم نەخشەیە لەگەڵ ئەو ڕوونکردنەوەیە گونجاوە کە لەنگەری لووتکە، وەرگرتنی هەواڵی باش لە نزیک ئەو ئاستە خاو دەکاتەوە.",
+      "لی و یو (2012) لە ئاستی کۆی بازاڕدا دوو لەنگەریان جیا کردەوە: نزیکیی پێنوێنی داو لە لووتکەی 52 هەفتە قازانجی داهاتووی بازاڕ بە ئەرێنی پێشبینی دەکات، بەڵام نزیکی لە لووتکەی مێژوویی بە نەرێنی پێشبینی دەکات؛ ئەنجامەکە لە وڵاتانی G7-یش دووبارە بووەوە. کەواتە لەنگەرە جیاوازەکان دەکرێت کاریگەریی پێچەوانەیان هەبێت.",
+      "کەمبڵ و شارپ (2009) نیشانیان دا پێشبینییە کۆدەنگییەکانی شارەزایان بۆ داتا ئابوورییەکانی مانگانە بە شێوەیەکی سیستەماتیک بەرەو بڕی مانگەکانی پێشوو لایەنگریی هەیە و قازانجی قەواڵەکان تەنیا کاردانەوەی بۆ ئەو بەشە پێشبینی‌نەکراوەی هەڵەکە دەبێت، نەک ئەو بەشەی لە لەنگەرەوە هاتووە.",
+      "لە ئاستی تاکەکەسی‌دا، ئۆدین بە تۆماری 10,000 هەژمار نیشانی دا وەبەرهێنەران ئارەزوویەکی زۆریان بۆ فرۆشتنی براوەکان و هێشتنەوەی دۆڕاوەکان هەیە (کاریگەریی ئارەزوومەندانە)؛ نرخی کڕین هەمان لەنگەرە. فراتزینی (2006) زیادی کرد ئەو پشکانەی زیانی نەکراویان هەیە کاردانەوەی درەنگیان بۆ هەواڵی نەرێنی هەیە. ئۆسلەر (2003)یش کۆبوونەوەی فەرمانەکانی سنووری قازانجی لەسەر ژمارە خڕەکان و سنووری زیانی ڕێک لە پشتیانەوە تۆمار کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پلیکانی لەنگەرەکان و کێشی لەنگەر",
+     "t": [
+      "هەنگاوی یەکەم، لیستی لەنگەرەکان: لووتکەی مێژوویی، لووتکەی 52 هەفتە، بنکەی ئەم دواییانە، ئاستە خڕەکان و تێکڕای نرخی کڕینی گرووپە خاوەنەکان (لە داتاکانی زنجیرەیی).",
+      "هەنگاوی دووەم، مەودای لەنگەریی هەر کامیان: (نرخ ÷ لەنگەر) − 1. ئەو لەنگەرەی زۆرترین قەبارەی سەرمایەی لە پشتە، ئەگەری زۆرە زۆرترین فشاری ڕەفتاری دروست بکات.",
+      "هەنگاوی سێیەم، کێشی لەنگەر (λ): ئەگەر مەزەندەی سەربەخۆی بەها X و لەنگەر A بێت و مەزەندەی ڕاگەیەندراوی شیکارێک F بێت، ئەوا λ = (F − X) ÷ (A − X). ئەمە هەمان پێکهاتەی ڕێکخستنی ناتەواوە و لە پراکتیکدا بە ڕێگرێسیۆن لەسەر چەند مەزەندەیەک خەمڵێنراو دەبێت.",
+      "هەنگاوی چوارەم، ڕەفتاری خاوەنەکان: ڕێژەی بەهای بەدیهاتوو بە بەهای بازاڕ و ژمارەی ڕۆژانی بەدوای یەکی فرۆشتن بە زیان نیشان دەدات لەنگەری «نرخی کڕین» تا چ ڕادەیەک بۆ فرۆشتنی ناچاری یان بەرگری لە بەرامبەر فرۆشتن گۆڕاوە.",
+      "هەر لەنگەرێک بە مێژوو و سەرچاوەکەیەوە تۆمار بکە؛ بەراوردکردنی نرخی ئەمڕۆ لەگەڵ لەنگەرێک کە مێژووەکەی ڕوون نییە، خۆی لەنگەرێکی نوێ دروست دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چوار لەنگەر بۆ بیتکۆین",
+     "t": [
+      "هەنگاوی 1، لەنگەری لووتکەی مێژوویی: بە نرخی 48033.77 دۆلار و لووتکەی 126,199 دۆلار، مەودای لەنگەری نەرێنی 61.94 لەسەد دەبێت. بەڵام گەڕانەوە بۆ لووتکە پێویستی بە گەشەی 162.73 لەسەدی هەیە؛ نایەکسانییەک کە مێشکی لەنگەرگیراو بەزۆری پشتگوێی دەخات.",
+      "هەنگاوی 2، لەنگەری نرخی کڕینی گرووپی کورتخایەن: بەهای بەدیهاتووی خاوەنە کورتخایەنەکان 339.1 ملیار دۆلار و بەهای بازاڕیان 259.5 ملیار دۆلارە؛ ڕێژەکە 1.3067ە. بە نرخی نزیکەی 44,700 دۆلار لە هەمان ڕۆژەکاندا، تێکڕای نزیکەی نرخی کڕینی ئەم گرووپە 58411 دۆلار دەست دەکەوێت و نرخی 22ی کانوونی یەکەم 17.77 لەسەد لە ژێر ئەوەدایە.",
+      "هەنگاوی 3، لەنگەرە نزیکەکان: پێش دابەزینی سەرەتای کانوونی یەکەم نرخ نزیکەی 60,000 دۆلار بوو؛ ڕێژەی نرخی ئێستا بەوە 0.8006ە. مەودا لە بنکەی 40,832 دۆلار ئەرێنی 17.64 لەسەد دەبێت و ئاستی 50,900 دۆلار کە ڕاپۆرتەکان بۆ پشتڕاستکردنەوەی نەخشەکە ئاماژەیان پێ کردووە، 5.97 لەسەد بەرزتر لە نرخی ئێستا جێگیر بووە.",
+      "هەنگاوی 4، کێشی لەنگەر بە ژمارە خەیاڵییەکان: گریمان مەزەندەی سەربەخۆی بەها 45,000 دۆلار (خەیاڵی) و کێشی لەنگەری لووتکە 0.3 (خەیاڵی) بێت. مەزەندەی لەنگەرگیراو دەبێتە 69359.7 دۆلار، واتە 54.13 لەسەد بەرزتر لە مەزەندەی سەربەخۆ؛ و ئەگەر هەمان ژمارە لە شیکارێکەوە ببینین، کێشی 0.3 بە هاوکێشەی هەنگاوی سێیەم دووبارە بەدەست دێتەوە.",
+      "لێکدانەوە: زۆرترین فشاری ڕەفتاری ئەمڕۆ ئەگەری زۆرە لە لەنگەری نرخی کڕینی خاوەنە کورتخایەنەکانەوە بێت، نەک لە لووتکەی مێژوویی؛ هەروەک چۆن فرۆشتن بە زیان 45 ڕۆژ بەدوای یەک بەردەوام بووە کە سێیەم درێژترین زنجیرەی مێژووی تۆڕەکەیە. ئەمە وەسفێکی ڕەفتارییە، نەک پێشبینیی نرخ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«هەرزان بوون» بەراورد بە لووتکەی مێژوویی هۆکاری بەهاداری نییە؛ دابەزینی 61.94 لەسەدی تەنیا مەودایە لە ژمارەیەکی ڕابردوو و دەربارەی بەهای زاتی هیچ ناڵێت.",
+      "تێکڕای نرخی کڕینی گرووپەکان لە داتای زنجیرەیی خەمڵێنراوە و بە پێناسەی «کورتخایەن» و مێژووی بەراوردکردن دەگۆڕێت؛ ژمارەی 58411 دۆلار نزیکەییە.",
+      "ئەنجامە توێژینەوەییەکان دەربارەی لووتکەی 52 هەفتە بەزۆری لە پشکەکانی ئەمریکا و پێنوێنەکانی G7 هاتووە و گواستنەوەی ڕاستەوخۆی بۆ دراوە دیجیتاڵییەکان بەبێ تاقیکردنەوەی سەربەخۆ هەڵەیە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر سەرمایەیەک لانیکەم سێ لەنگەر (لووتکە، بنکە، نرخی کڕینی گرووپی) بە مێژووەوە تۆمار بکە.",
+    "مەودای لەنگەری و گەشەی پێویست بۆ گەڕانەوە بۆ لەنگەر هەردووکیان بپێوە.",
+    "مەزەندەی بەها بە ڕێگەیەکی سەربەخۆ لە نرخی ڕابردوو بنیات بنێ و پاشان لەگەڵ لەنگەر بەراورد بکە.",
+    "کێشی لەنگەر لەسەر چەند مەزەندەی شیکارەکان خەمڵێنە، نەک لەسەر یەک ژمارە.",
+    "کۆبوونەوەی فەرمانەکان لەسەر ژمارە خڕەکان لە نەخشەی لەنگەرەکاندا لەبەرچاو بگرە."
+   ],
+   "mistakes": [
+    "یەکخستنی «مەودا لە لووتکە» لەگەڵ «داشکاندن بەراورد بە بەها».",
+    "بەکارهێنانی نرخی کڕینی کەسی وەک پێوەری بڕیاری فرۆشتن (کاریگەریی ئارەزوومەندانە).",
+    "پشتگوێخستنی ئەوەی لووتکەی 52 هەفتە و لووتکەی مێژوویی لە توێژینەوەکاندا کاریگەریی پێچەوانەیان هەبووە.",
+    "گشتاندنی ئەنجامەکانی بازاڕی پشک بۆ دراوی دیجیتاڵی بەبێ تاقیکردنەوە."
+   ],
+   "terms": [
+    [
+     "Anchoring",
+     "دەستپێکردنی مەزەندە لە ژمارەیەکی سەرەتایی و ڕێکخستنی ناتەواو لەوەوە."
+    ],
+    [
+     "52-Week High Nearness",
+     "ڕێژەی نرخی ئێستا بە بەرزترین نرخی 52 هەفتەی ڕابردوو."
+    ],
+    [
+     "Disposition Effect",
+     "ئارەزووی فرۆشتنی زووی براوەکان و هێشتنەوەی درێژخایەنی دۆڕاوەکان."
+    ],
+    [
+     "Realized Cap",
+     "بەهای هەر یەکەی سەرمایە بە نرخی دوایین گۆڕانکارییەکەی؛ نوێنەری نرخی کڕینی کۆیی خاوەنەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1635,5 +1815,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:22+00:00"
+  }
  }
 }

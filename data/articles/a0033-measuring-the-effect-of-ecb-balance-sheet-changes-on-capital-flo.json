@@ -364,6 +364,170 @@
      "سنجش واکنش قیمت در پنجرهٔ زمانی کوتاه پیرامون یک اعلان برای جداکردن اثر خبر."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of European Central Bank balance sheet changes on euro capital flows",
+   "dek": "A guide to quantifying the effect of asset purchases and balance sheet normalization by the European Central Bank on portfolio capital flows and the euro rate: from reading the Eurosystem weekly financial statement to event windows and the share of foreign investors.",
+   "sections": [
+    {
+     "h": "Context: Higher rates, a shrinking balance sheet, and a weak euro",
+     "t": [
+      "On December 17, 2026, the European Central Bank raised the deposit rate by 0.25 percentage points, from 2.50% to 2.75%; the main refinancing operations rate is 2.90% and the marginal lending facility rate is 3.15%, effective from December 23.",
+      "However, the euro closed at 1.069 USD in the site data as of December 22, with a one-year change of -9.14%; the dollar index has risen 7.85% in the same period. Previously, euro futures contracts reached 1.0750 on December 10, the lowest level since March 2025.",
+      "Alongside interest rates, the second channel of monetary policy is the balance sheet. According to the Eurosystem financial statement on December 11, the public sector purchase portfolio is 1602.1 billion euros and the pandemic emergency purchase portfolio is 1245.0 billion euros. The question of this article: How do changes in these figures translate into capital flows toward the euro, and how do we measure it?"
+     ]
+    },
+    {
+     "h": "Concept: The portfolio rebalancing channel and the role of the buyer of last resort",
+     "t": [
+      "When a central bank buys bonds, someone must sell them. If the seller is a foreign investor, they receive euros and typically convert them into non-euro assets; this implies portfolio capital outflow and downward pressure on the euro. In balance sheet normalization (QT), the direction is reversed: the market must absorb the additional supply of bonds, and if the final buyer is foreign, capital inflow occurs.",
+      "Therefore, to measure the impact, three quantities are required: the size of the change in the central bank's bond holdings, the share of sectors and countries that acted as counterparties, and the sensitivity of yields and exchange rates to this shift.",
+      "The Eurosystem weekly financial statement records monetary policy bonds at amortized cost, so the weekly change mainly reflects maturities and reinvestments, not market price fluctuations."
+     ]
+    },
+    {
+     "h": "Research evidence: Foreigners were the counterparties to purchases",
+     "t": [
+      "Koijen, Koulischer, Nguyen, and Yogo, using security-level holdings data for the period from March 2015 to December 2017, showed that investors outside the euro area provided the majority of the Eurosystem's purchases. Their estimate is a 65 basis point reduction in government bond yields on average, which varies between 38 and 83 basis points across countries.",
+      "Bragant, Fedora, and Schmitz, in an ECB research paper, found that domestic investors in the euro area, particularly funds and households, moved from targeted bonds toward the closest foreign substitutes, and this rebalancing was more intense in the first six quarters of the program.",
+      "Krishnamurthy, Nagel, and Vissing-Jorgensen showed for Italy, Spain, and Portugal that 37% of the yield reduction was due to lower default risk, 13% to lower redenomination risk, and 50% to the reduction in market segmentation effects. Fratzscher et al. also showed for the Federal Reserve that the effect of actual purchase operations on portfolio allocation was larger than the effect of announcements; a point that is also key for assessing the European balance sheet."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four measurement tools",
+     "t": [
+      "Volume tracking: Extract the weekly and monthly change in APP and PEPP portfolios from the Eurosystem financial statement and view it separately from the change in the monetary base.",
+      "Event window: Measure the EUR/USD reaction in the minutes and hours following the decision to isolate the announcement effect from the general trend.",
+      "Counterparty breakdown: Track the share of foreign buyers of euro area bonds using balance of payments statistics; this is the same channel that research has deemed most important.",
+      "Separating operations from announcements: Estimate the cumulative effect of the actual flow of balance sheet reduction separately from the announcement day."
+     ]
+    },
+    {
+     "h": "Example using today's data: Balance sheet composition and the December 17 event window",
+     "t": [
+      "Step 1, Portfolio size: The sum of the four APP portfolios is 1987.9 billion euros, and with PEPP, the total monetary policy bond portfolio is 3232.9 billion euros. The PEPP share is 38.51%.",
+      "Step 2, Monetary base: The weekly decrease of 5.2 billion euros against a level of 3851.9 billion euros is only 0.135%; meaning the weekly effect is small and must be accumulated over monthly and quarterly horizons.",
+      "Step 3, Event window: The euro was around 1.0709 before the decision, jumped to 1.0723 (an increase of 0.0014 or 0.13%), then fell to 1.0684 after the press conference (a decrease of 0.0025 from the starting point) and stood near 1.0706; the net change was only 0.0003. The announcement effect of the rate hike was effectively neutralized.",
+      "Step 4, Hypothetical normalization scenario: If bond holdings decrease by 300 billion euros (hypothetical) in one year and, like the purchase period, the foreign share in absorbing it is 60% (hypothetical), a gross inflow of 180 billion euros of portfolio capital is required. If the yield effect is assumed to be symmetric and proportional, and this reduction is one-quarter the size of the studied program (hypothetical), the yield increase is estimated at about 16.25 basis points."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The balance sheet effect is slow and cumulative and operates simultaneously with interest rate differentials, US inflation, and global risk aversion; attributing the entire movement of the euro to the balance sheet is an omitted variable bias.",
+      "The symmetry of the effect of buying and selling bonds is not guaranteed, and the share of foreigners during the normalization period may differ from the purchase period. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The change in APP and PEPP portfolios has been extracted from the weekly financial statement.",
+    "The event window before and after the announcement has been recorded with precise prices.",
+    "The share of foreign investors in buying or selling bonds has been examined.",
+    "The interest rate effect has been separated from the balance sheet effect.",
+    "Scenario assumptions have been explicitly stated as hypothetical."
+   ],
+   "mistakes": [
+    "Equating the announcement day effect with the full effect of balance sheet normalization.",
+    "Reading the weekly change in bonds as a change in market value, even though it is recorded at amortized cost.",
+    "Assuming the automatic symmetry of the effect of buying and selling bonds.",
+    "Ignoring the differences between countries in yield sensitivity."
+   ],
+   "terms": [
+    [
+     "Portfolio Rebalancing",
+     "Investors shifting toward substitute assets when the central bank absorbs or releases a portion of bond supply."
+    ],
+    [
+     "Quantitative Tightening",
+     "Reducing central bank bond holdings by not reinvesting maturities or by selling."
+    ],
+    [
+     "Event Study",
+     "Measuring price reaction in a short time window around an announcement to isolate the news effect."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی هاوسەنگیی بانکی ناوەندیی ئەورووپا لەسەر لێشاوی سەرمایە بۆ ناو یۆرۆ",
+   "dek": "فێرکاریی پێوانەکردنی کاریگەریی کڕین و بچووککردنەوەی قەرزەکان لە هاوسەنگیی بانکی ناوەندیی ئەورووپا لەسەر لێشاوی سەرمایەی پۆرتفۆلیۆ و بەهای یۆرۆ: لە خوێندنەوەی خشتەی باری هەفتانەی سیستەمی یۆرۆوە تاوەکو پەنجەرەی رووداو و پشکبەشیی وەبەرهێنەرانی بیانی.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سوودی بەرزتر، هاوسەنگیی بچووکتربوو و یۆرۆی لاواز",
+     "t": [
+      "بانکی ناوەندیی ئەورووپا لە ١٧ی کانوونی یەکەمی ٢٠٢٦ ڕێژەی سوودی سپاردەی بە ٠.٢٥ خاڵی سەدی بەرز کردەوە و لە ٢.٥٠%ـەوە گەیاندیە ٢.٧٥%; ڕێژەی سەرەکیی ئۆپەراسیۆنەکان ٢.٩٠% و ڕێژەی ئاسانکاریی قەرزدانیش ٣.١٥% لە ٢٣ی کانوونی یەکەمەوە دەچنە بواری جێبەجێکردنەوە.",
+      "سەڕەڕای ئەوەش، یۆرۆ لە داتای ماڵپەڕەکەدا تاوەکو ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ دۆلار داخراوە و گۆڕانکاریی یەک ساڵەی -٩.١٤%ـە؛ پێوەرەی دۆلار لە هەمان ماوەدا ٧.٨٥% بەرز بووەتەوە. پێشتریش گرێبەستە ئایندەیییەکانی یۆرۆ لە ١٠ی کانوونی یەکەمدا گەیشتنە ١.٠٧٥٠ کە نزمترین ئاست بوو لە ئازاری ٢٠٢٥ـەوە.",
+      "تەنیشت ڕێژەی سوود، کەناڵی دووەمی سیاسەتی پۆلەتیکی دراوی بریتییە لە هاوسەنگیی دارایی. بەپێی خشتەی باری سیستەمی یۆرۆ لە ١١ی کانوونی یەکەمدا، پۆرتفۆلیۆی کڕینی کەرتی گشتی ١٦٠٢.١ ملیار یۆرۆ و پۆرتفۆلیۆی لەناکاوی پەتای کۆرۆناش ١٢٤٥.٠ ملیار یۆرۆیە. پرسیاری ئەم وتارە: چۆن ئەم ژمارانە دەگۆڕێن بۆ لێشاوی سەرمایە بەرەو یۆرۆ و چۆن دەیانپێوین؟"
+     ]
+    },
+    {
+     "h": "چەمک: کەناڵی هاوسەنگکردنەوەی پۆرتفۆلیۆ و ڕۆڵی فرۆشیاری کۆتایی",
+     "t": [
+      "کاتێک بانکی ناوەندی قەرزەکان دەکڕێت، دەبێت کەسێک ئەو قەرزانە بفرۆشێت. ئەگەر فرۆشیار وەبەرهێنەری بیانی بێت، ئەو یۆرۆ وەردەگرێت و بە شێوەیەکی گشتی دەیگۆڕێت بۆ داراییی غەیری یۆرۆیی؛ واتە دەرچوونی سەرمایەی پۆرتفۆلیۆ و گوشاری دابەزین بۆ سەر یۆرۆ. لە کاتی بچووککردنەوەی هاوسەنگیی دارایی (QT) ئاراستەکە پێچەوانەیە: بازاڕ دەبێت خستنەڕووی زیادەی قەرزەکان هەڵمژێت و ئەگەر کڕیاری کۆتایی بیانی بێت، هاتنی سەرمایە روو دەدات.",
+      "کەواتە بۆ پێوانەکردنی کاریگەرییەکە، سێ بڕ پێویستن: قەبارەی گۆڕانکاریی پاشەکەوتی قەرزەکانی بانکی ناوەندی، پشکی بەشەکان و ئەو وڵاتانەی کە بوونەتە لایەنی بەرامبەر و هەستیاریی بازدە و بەهای دراو بەم گواستنەوەیە.",
+      "خشتەی باری هەفتانەی سیستەمی یۆرۆ قەرزەکانی سیاسەتی پۆلەتیکی دراو بە تێچووی ژمارەیی دابەزێنراو تۆمار دەکات، کەواتە گۆڕانکارییە هەفتانەکەی زیاتر ماوەبەسەرچوون و جێگرەوە نیشان دەدات، نەک نوسانی نرخی بازاڕ."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بیانییەکان لایەنی بەرامبەری کڕینەکان بوون",
+     "t": [
+      "کۆین (Koijen)، کۆلیشێر، نگوین و یوگۆ بە داتای دارایی لە ئاستی هەموو قەرزەکاندا بۆ ماوەی ئازاری ٢٠١٥ تاوەکو کانوونی یەکەمی ٢٠١٧ پیشانیان دا کە وەبەرهێنەرانی دەرەوەی ناوچەی یۆرۆ زۆربەی کڕینەکانی سیستەمی یۆرۆیان دابین کرد. مەزەندەکردنی ئەوان بریتییە لە دابەزینێکی ٦٥ خاڵی بنکەیی لە بازدەی قەرزەکانی دەوڵەت بە تێکڕا کە لە نێوان وڵاتاندا لە ٣٨ تا ٨٣ خاڵی بنکەیی دەگۆڕێت.",
+      "بێرگانت، فیدۆرا و شمیست لە تۆمارە توێژینەوەییەکانی بانکی ناوەندیی ئەورووپادا بۆیان دەرکەوت کە وەبەرهێنەرانی ناوخۆیی ناوچەی یۆرۆ، بەتایبەت سندوقەکان و خێزانەکان، لە قەرزە ئامانجکراوەکانی کڕین بەرەو نزیکترین جێگرەوە بیانییەکان گوازراوەتەوە و ئەم هاوسەنگکردنەوەیە لە شەش وەرزی یەکەمی بەرنامەکەدا تووندتر بوو.",
+      "کریشنامۆورتی، ناگڵ و ڤیسینگ‌یۆرگنسن بۆ ئیتالفیا، ئیسپانیا و پورتوگال پیشانیان دا کە ٣٧%ـی دابەزینی بازدە لە کەمبوونەوەی مەترسیی نەدانی قەرز، ١٣% لە کەمبوونەوەی مەترسیی دەرچوون لە یۆرۆ و ٥٠% لە کەمبوونەوەی کاریگەریی پۆلێنکردنی بازاڕەوە بووە. فراتسشێر و هاوکارانیش بۆ فیدراڵ ڕێزڤ پیشانیان دا کە کاریگەریی ئۆپەراسیۆنە ڕاستەقینەکانی کڕین لەسەر دابەشکردنی پۆرتفۆلیۆ لە کاریگەریی ڕاگەیاندنەکان گەورەتر بوو؛ خاڵێک کە بۆ پێوانەکردنی هاوسەنگیی ئەورووپا سەنتراڵیشە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار ئامرازی پێوانەکردن",
+     "t": [
+      "بەدواداچوونی قەبارە: گۆڕانکاریی هەفتانە و مانگانەی پۆرتفۆلیۆکانی APP و PEPP لە خشتەی باری سیستەمی یۆرۆ دەربهێنە و بە جیایی لە گۆڕانکاریی دراوی بنەڕەتی سەیر بکە.",
+      "پەنجەرەی ڕووداو: کاردانەوەی EUR/USD لە خولەک و کاتژمێرەکانی دوای بڕیارەکە هەڵسەنگێنە بۆ ئەوەی کاریگەریی ڕاگەیاندن لە ڕەوتی گشتی جیابکرێتەوە.",
+      "جیاکردنەوەی لایەنی بەرامبەر: بە ئاماری خشتەی باری پێدروانەکان، پشکی کڕیارانی بیانیی قەرزەکانی ناوچەی یۆرۆ بەدواداچوون بکە؛ ئەمە هەمان ئەو کەناڵەیە کە توێژینەوەکان بە گرنگترینیان دانووە.",
+      "جیاکردنەوەی ئۆپەراسیۆن لە ڕاگەیاندن: کاریگەریی کۆکەرەوەی لێشاوی ڕاستەقینەی کەمبوونەوەی پاشەکەوت بە جیایی لە ڕۆژی ڕاگەیاندن مەزەندە بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێکهاتەی هاوسەنگی و پەنجەرەی ڕووداوی ١٧ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی ١، قەبارەی پۆرتفۆلیۆکان: کۆی چوار پۆرتفۆلیۆی APP یەکسانە بە ١٩٨٧.٩ ملیار یۆرۆ و لەگەڵ PEPPـدا، کۆی قەرزەکانی سیاسەتی پۆلەتیکی دراو ٣٢٣٢.٩ ملیار یۆرۆیە. پشکی PEPP یەکسانە بە ٣٨.٥١%.",
+      "هەنگاوی ٢، دراوی بنەڕەتی: کەمبوونەوەی هەفتانەی ٥.٢ ملیار یۆرۆ بەرامبەر بە ئاستی ٣٨٥١.٩ ملیار یۆرۆ، تەنها ٠.١٣٥%ـە؛ واتە کاریگەرییە هەفتانەیەکە بچووکە و دەبێت لەسەر ئاسۆکانی مانگانە و وەرزیی کۆببێتەوە.",
+      "هەنگاوی ٣، پەنجەرەی ڕووداو: یۆرۆ پێش بڕیارەکە نزیکەی ١.٠٧٠٩ بوو، بازی دا بۆ ١.٠٧٢٣ (بەرزبوونەوەی ٠.٠٠١٤ یان ٠.١٣%)، پاشان دوای کۆنگرەی ڕۆژنامەوانی دابەزبوو بۆ ١.٠٦٨٤ (دابەزینێکی ٠.٠٠٢٥ لە خاڵی دەستپێکەوە) و لە نزیک ١.٠٧٠٦ وەستا؛ گۆڕانکارییە پوختەکە تەنها ٠.٠٠٠٣ بوو. کاریگەریی ڕاگەیاندنی بەرزکردنەوەی سوود بە کردەیی پووچەڵ بووەوە.",
+      "هەنگاوی ٤، سیناریۆی گریمانەیی بچووککردنەوە: ئەگەر پاشەکەوتی قەرزەکان لە ماوەی ساڵێکدا ٣٠٠ ملیار یۆرۆ (گریمانەیی) کەمببێتەوە و وەک سەردەمی کڕین، پشکی بیانییەکان لە هەڵمژینیدا ٦٠% (گریمانەیی) بێت، هاتنی ناخالسی ١٨٠ ملیار یۆرۆی سەرمایەی پۆرتفۆلیۆ پێویستە. ئەگەر کاریگەریی بازدە هاوسەنگ و گونجاو گریمانە بکرێت و ئەم کەمبوونەوەیە یەک لە چواری قەبارەی بەرنامە لێکۆڵینەوەلێکراوەکە بێت (گریمانەیی)، بەرزبوونەوەی بازدە نزیکەی ١٦.٢٥ خاڵی بنکەیی مەزەندە دەکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "کاریگەریی هاوسەنگیی دارایی خاو و کۆکەرەوەیە و هاوکات لەگەڵ جیاوازیی ڕێژەی سوود، هەڵاوسانی ئەمەریکا و مەترسیلەرزیی جیهانی کار دەکات؛ پاڵپێوەنانی تەواوی جووڵەی یۆرۆ بە هاوسەنگییەوە، هەڵەی گۆڕاوی لابراوە.",
+      "هاوسەنگیی کاریگەریی کڕین و فرۆشتنی قەرزەکان زامن نەکراوە و پشکی بیانییەکان لە سەردەمی بچووککردنەوەدا دەکرێت جیاواز بێت لە سەردەمی کڕین. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی پۆرتفۆلیۆکانی APP و PEPP لە خشتەی باری هەفتانە دەرهێنراوە.",
+    "پەنجەرەی ڕووداو پێش و دوای ڕاگەیاندن بە نرخە وردەکانەوە تۆمار کراوە.",
+    "پشکی وەبەرهێنەرانی بیانی لە کڕین یان فرۆشتنی قەرزەکاندا تاوتوێ کراوە.",
+    "کاریگەریی ڕێژەی سوود لە کاریگەریی هاوسەنگیی دارایی جیا کراوەتەوە.",
+    "گریمانەکانی سیناریۆ بە ئاشکرا بە گریمانەیی ڕاگەیەندراون."
+   ],
+   "mistakes": [
+    "یەکسانزانینی کاریگەریی ڕۆژی ڕاگەیاندن لەگەڵ کاریگەریی تەواوی بچووککردنەوەی هاوسەنگیی دارایی.",
+    "خوێندنەوەی گۆڕانکاریی هەفتانەی قەرزەکان وەک گۆڕانکاریی نرخی بازاڕ، لەگەڵ ئەوەی بە بەهای دابەزێنراو تۆمار دەکرێت.",
+    "گریمانەی خۆکارانەی هاوسەنگیی کاریگەریی کڕین و فرۆشتنی قەرزەکان.",
+    "گوێنەدان بە جیاوازیی وڵاتان لە هەستیاریی بازدە."
+   ],
+   "terms": [
+    [
+     "Portfolio Rebalancing",
+     "گواستنەوەی وەبەرهێنەران بەرەو دارایییە جێگرەوەکان کاتێک بانکی ناوەندی بەشێک لە خستنەڕووی قەرزەکان هەڵدەمژێت یان ئازاد دەکات."
+    ],
+    [
+     "Quantitative Tightening",
+     "بچووککردنەوەی پاشەکەوتی قەرزەکانی بانکی ناوەندی بە نەگۆڕینەوەی ماوەبەسەرچوونەکان یان فرۆشتن."
+    ],
+    [
+     "Event Study",
+     "پێوانەکردنی کاردانەوەی نرخ لە پەنجەرەی کاتیی کورتی دەوروبەری ڕاگەیاندنێکدا بۆ جیاکردنەوەی کاریگەریی هەواڵ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1548,5 +1712,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:14+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:38+00:00"
+  }
  }
 }

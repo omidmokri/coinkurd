@@ -404,6 +404,178 @@
      "میزان پایداری سود و پشتیبانی آن از جریان نقد."
     ]
    ]
+  },
+  "en": {
+   "title": "Beneish M-Score: Detecting the Probability of Earnings Manipulation Using Accounting Ratios",
+   "dek": "Learn how the Beneish M-Score model measures the probability of earnings manipulation using eight accounting ratios, what research evidence says about its detection power and future returns, and why in today's reporting season with explosive sales growth in semiconductor companies, distinguishing 'accounting distortion' from 'structural root' is critical.",
+   "sections": [
+    {
+     "h": "Context: 366% Sales Growth and the Gap Between Earnings and Revenue in Forecasts",
+     "t": [
+      "On December 17, Micron reported quarterly revenue of $63.61 billion, a 366% increase compared to $13.64 billion the previous year. A week earlier, Oracle announced its free cash flow for the last quarter was -$24.4 billion, with capital expenditures, primarily for data centers, reaching $30.8 billion. Such figures are exactly where the question of earnings quality becomes serious: to what extent is reported profit supported by cash?",
+      "At the market level, FactSet has estimated S&P 500 earnings growth for 2027 at 16.4% and revenue growth at 9.9%; a 6.5 percentage point gap that must come from profit margins. Meanwhile, the S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92 on December 21. When earnings growth expectations outpace sales growth, earnings quality screening tools become more valuable."
+     ]
+    },
+    {
+     "h": "Concept: Eight Indicators and One Threshold",
+     "t": [
+      "The M-Score is a model proposed by Messod Beneish to detect earnings manipulation. Its variables are designed to capture two things: distortions left by manipulation in financial statements, and conditions that may incentivize a company to manipulate. Its eight indicators are: DSRI (Days Sales in Receivables Index), GMI (Gross Margin Index), AQI (Asset Quality Index), SGI (Sales Growth Index), DEPI (Depreciation Index), SGAI (Sales, General and Administrative Expenses Index), LVGI (Leverage Index), and TATA (Total Accruals to Total Assets).",
+      "The eight-variable formula is: M = −4.84 + 0.92 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI −0.172 SGAI + 4.679 TATA − 0.327 LVGI. The threshold for this version of the model is -1.78; a score higher than that means the probability of manipulation is above the warning level. Every indicator except TATA is the ratio of the current year to the previous year; therefore, the number 1 means 'no change'.",
+      "The largest coefficient belongs to TATA: accruals, meaning the gap between accounting profit and operating cash flow, is the model's strongest signal. This is consistent with Sloan's earlier finding that earnings persistence depends on its cash and accrual components."
+     ]
+    },
+    {
+     "h": "Research Evidence: Detection Power and Future Returns",
+     "t": [
+      "Beneish (1999) in the Financial Analysts Journal showed that there is a systematic relationship between the probability of manipulation and certain financial statement variables, and the model identifies nearly half of the companies involved in earnings manipulation before public disclosure. Since the stock price of exposed companies falls sharply, the model is a useful screening tool; however, the author himself emphasizes that screening results must be examined to determine whether the distortion is due to manipulation or has another structural root.",
+      "Beneish, Lee, and Nichols (2013), using 43,544 firm-year observations from 1993 to 2010, showed that companies with a higher M-Score have lower returns across all deciles of size, book-to-market, momentum, accruals, and short interest. Non-warning companies outperformed warning companies by an average of 9.9 percentage points, the long-short strategy of extreme deciles had a one-year abnormal return of 8.3%, and the model correctly predicted 12 out of 17 high-profile frauds, including Enron.",
+      "Sloan (1996) in The Accounting Review showed that investors 'fixate' on the earnings figure and do not fully reflect the information of cash and accrual components in the price until it affects future earnings; the return of the hedge portfolio buying the lowest accrual decile and selling the highest decile was 10.4% (t-statistic of 4.71). According to BLN, the M-Score's predictive power comes from its ability to predict changes in accruals."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Score to Judgment",
+     "t": [
+      "Take the data from the annual financial statements of two consecutive years and exclude financial institutions; in the original research, these companies were also removed from the sample.",
+      "Decompose the score: Before any judgment, measure each indicator's contribution to the distance of the score from the 'no change' state to determine whether the warning comes from receivables, accruals, or simply sales growth.",
+      "Examine the structural root: Sharp sales growth in the industry cycle, mergers and acquisitions, or business model changes can increase SGI and AQI without manipulation.",
+      "Place the M-Score alongside cash signals: Comparing net income with operating cash flow and free cash flow provides a more complete picture of earnings quality."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: A Hypothetical Company and the Effect of Micron's Growth",
+     "t": [
+      "Step 1, two sample indicators: A hypothetical company with 1500 units of sales and 210 units of accounts receivable in the current year, and 1000 sales and 100 receivables in the previous year. The receivables-to-sales ratio has increased from 0.1 to 0.14 and DSRI is 1.4; SGI is also 1.5.",
+      "Step 2, full score: With other hypothetical indicators GMI of 1.1, AQI of 1.2, DEPI of 1, SGAI of 0.9, TATA of 0.05, and LVGI of 1.1, the M score becomes -1.314, which is 0.466 units above the -1.78 threshold; meaning the hypothetical company is placed on the warning list.",
+      "Step 3, decomposition: The DSRI contribution is 1.288 and the SGI contribution is 1.338, while accruals only added 0.234. Thus, the bulk of the warning comes from the growth of receivables and sales, and the analyst's next question is whether the receivables will be converted into cash receipts.",
+      "Step 4, real growth effect: The ratio of Micron's quarterly revenue to the previous year is 4.66. In a company where all its indicators are 1 and TATA is zero, the base score is -2.48; replacing SGI with 4.66 brings the score to 0.78, well above -1.78. This example is purely methodological (data is quarterly, not annual) and shows that explosive growth resulting from an industry cycle can create a false warning without any sign of manipulation.",
+      "Step 5, supplementary cash assessment: At Oracle, free cash flow for the quarter was -$24.4 billion and capital expenditures were $30.8 billion; since free cash flow equals operating cash flow minus capital expenditures, the implied operating cash flow is about $6.4 billion. The M-Score measures accruals from the gap between earnings and operating cash flow, not from capital expenditures; therefore, in capital-intensive companies, AQI and DEPI indicators and the policy of capitalizing expenses must be examined separately."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The M-Score measures probability, not a verdict: The model finds about half of manipulations before disclosure, so it misses the other half and also gives false warnings in high-growth companies. Coefficients are estimated from a historical sample and do not cover financial institutions.",
+      "All figures for the hypothetical company are fabricated and using Micron's quarterly data is only to demonstrate the model's sensitivity to sales growth, not an evaluation of that company. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Construct indicators from the annual financial statements of two consecutive years and with a consistent definition.",
+    "Compare the score with the threshold of that same version of the model.",
+    "Calculate the contribution of each indicator separately.",
+    "Compare net income with operating and free cash flow.",
+    "Before any conclusion, examine the structural root of the distortion."
+   ],
+   "mistakes": [
+    "Equating a high score with proof of fraud.",
+    "Applying the model to banks and financial institutions.",
+    "Using quarterly data instead of annual without regard for seasonality.",
+    "Ignoring low-accrual companies that apparently have high earnings quality."
+   ],
+   "terms": [
+    [
+     "Beneish M-Score",
+     "An eight-variable score based on accounting ratios to measure the probability of earnings manipulation."
+    ],
+    [
+     "Accruals (TATA)",
+     "The gap of accounting profit from operating cash flow, relative to total assets; the model's highest-coefficient variable."
+    ],
+    [
+     "DSRI",
+     "The ratio of days sales in accounts receivable this year to last year."
+    ],
+    [
+     "Earnings Quality",
+     "The degree of earnings persistence and its support by cash flow."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "M-Scoreـی بنیش: دۆزینەوەی ئەگەری دەستکاریکردنی قازانج بە بەکارهێنانی ڕێژە ژمێریارییەکان",
+   "dek": "فێربن کە چۆن مۆدێلی M-Scoreـی بنیش بە هەشت ڕێژەی ژمێریاری ئەگەری دەستکاریکردنی قازانج دەپێوێت، بەڵگە توێژینەوەییەکان سەبارەت بە توانای دەستنیشانکردن و گەڕانەوەی داهاتووی چی دەڵێن، و بۆچی لە وەرزی ڕاپۆرتکردنی ئەمڕۆدا لەگەڵ گەشەی تەقینەوەئاسای فرۆشی کۆمپانیاکانی نیمچەگەیەنەر، جیاکردنەوەی «شێواندنی ژمێریاری» لە «ڕەگی پێکهاتەیی» گرنگە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەشەی ٣٦٦٪ـی فرۆش و کەلێنی نێوان قازانج و داهات لە پێشبینییەکاندا",
+     "t": [
+      "کۆمپانیای Micron لە ١٧ی کانوونی یەکەم داهاتی وەرزیی ٦٣.٦١ ملیار دۆلاری ڕاگەیاند کە بەراورد بە ١٣.٦٤ ملیار دۆلاری ساڵی پێشوو ٣٦٦٪ گەشەی کردبوو. هەفتەیەک پێش ئەوە، Oracle ڕایگەیاند کە تێکرای نەختینەی ئازادی وەرزی ڕابردووی -٢٤.٤ ملیار دۆلار بووە و خەرجی سەرمایەیی، بەتایبەت بۆ سەنتەرەکانی داتا، گەیشتووەتە ٣٠.٨ ملیار دۆلار. ئەم ژمارانە بە وردی ئەو شوێنەن کە پرسی کوالێتیی قازانج تێیدا جیددی دەبێت: قازانجی ڕاگەیەندراو تا چ ڕادەیەک لەلایەن نەختینەوە پشتیوانی دەکرێت؟",
+      "لە ئاستی بازاڕدا، FactSet گەشەی قازانجی S&P 500 لە ساڵی ٢٠٢٧ بە ١٦.٤٪ و گەشەی داهاتی بە ٩.٩٪ خەمڵاندووە؛ کەلێنێکی ٦.٥ خاڵی سەدی کە دەبێت لە حاشییەی قازانجەوە بێت. هاوکات S&P 500 لە ٢١ی کانوونی یەکەم لە ٧٣٤٩.١٦ خاڵ و Nasdaq 100 لە ٢٧٨٩٧.٩٢ خاڵ داخرا. کاتێک چاوەڕوانی گەشەی قازانج لە گەشەی فرۆش پێش دەکەوێت، ئامرازەکانی پشکنینی کوالێتیی قازانج بایەخی زیاتر پەیدا دەکەن."
+     ]
+    },
+    {
+     "h": "چەمک: هەشت پێوەر و یەک سنوور",
+     "t": [
+      "M-Score مۆدێلێکە کە Messod Beneish بۆ دەستنیشانکردنی دەستکاریکردنی قازانج پێشنیاری کردووە. گۆڕاوەکانی بۆ تۆمارکردنی دوو شت دیزاین کراون: ئەو شێواندنەی کە دەستکاریکردن لە ڕاپۆرتە داراییەکاندا بەجێی دەهێڵێت، و ئەو بارودۆخانەی کە ڕەنگە کۆمپانیا هان بدات بۆ دەستکاریکردن. هەشت پێوەرەکەی بریتین لە: DSRI (پێوەری ڕۆژەکانی فرۆش لە حیسابە وەرگیراوەکان)، GMI (حاشییەی قازانجی گشتی)، AQI (کوالێتیی داراییەکان)، SGI (گەشەی فرۆش)، DEPI (دابەزینی بەها)، SGAI (خەرجییەکانی فرۆش، گشتی و کارگێڕی)، LVGI (قەرز)، و TATA (کۆی بڕگە قەرەبووکراوەکان بۆ کۆی داراییەکان).",
+      "هاوکێشەی هەشت گۆڕاوەکە بەم شێوەیەیە: M = −4.84 + 0.92 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI −0.172 SGAI + 4.679 TATA − 0.327 LVGI. سنووری ئەم وەشانەی مۆدێلەکە -١.٧٨ـە؛ نمرەی بەرزتر لەوە واتە ئەگەری دەستکاریکردن لە ئاستی هۆشداری بەرزترە. هەر پێوەرێک جگە لە TATA ڕێژەی ساڵی ئێستا بۆ ساڵی پێشووە؛ بۆیە ژمارە ١ واتە «بێ گۆڕانکاری».",
+      "گەورەترین کۆئێفیسیێنت هی TATAـیە: بڕگە قەرەبووکراوەکان، واتە مەودای نێوان قازانجی ژمێریاری و تێکرای نەختینەی کارگێڕی، بەهێزترین نیشانەی مۆدێلەکەیە. ئەمە لەگەڵ دۆزینەوە کۆنەکەی Sloan هاوتایە کە پایداریی قازانج بەستراوەتەوە بە بەشی نەختینەیی و قەرەبووکراوەی ئەو قازانجە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: توانای دەستنیشانکردن و گەڕانەوەی داهاتوو",
+     "t": [
+      "Beneish (١٩٩٩) لە Financial Analysts Journal نیشانی دا کە پەیوەندییەکی ڕێکخراو لە نێوان ئەگەری دەستکاریکردن و هەندێک گۆڕاوی ڕاپۆرتە داراییەکاندا هەیە و مۆدێلەکە نزیکەی نیوەی ئەو کۆمپانیایانەی کە دەستیان لە دەستکاریکردنی قازانجدا هەبووە، پێش ئاشکراکردنی گشتی دەستنیشانی دەکات. لەبەر ئەوەی نرخی پشکی کۆمپانیا ئاشکراکراوەکان بە توندی دادەبەزێت، مۆدێلەکە ئامرازێکی پشکنینی بەسوودە؛ بەڵام خودی نووسەر جەخت دەکاتەوە کە ئەنجامی پشکنینەکان دەبێت لێکۆڵینەوەیان بۆ بکرێت تا دەربکەوێت شێواندنەکە بەهۆی دەستکاریکردنەوەیە یان ڕەگێکی پێکهاتەیی تری هەیە.",
+      "Beneish، Lee و Nichols (٢٠١٣) بە ٤٣٥٤٤ چاودێریی کۆمپانیا-ساڵ لە ١٩٩٣ تا ٢٠١٠ نیشانیان دا کە ئەو کۆمپانیایانەی M-Scoreـیان بەرزترە لە هەموو دەیەکانی قەبارە، بەهای دەفتەری بۆ بازاڕ، مۆمێنتۆم، بڕگە قەرەبووکراوەکان و فرۆشی کورتخایەن، گەڕانەوەی کەمتریان هەیە. کۆمپانیا بێ هۆشدارییەکان بە تێکڕا ٩.٩ خاڵی سەدی لە کۆمپانیا هۆشداریپێدراوەکان باشتر کاریان کرد، ستراتیژی کڕین-فرۆشتنی دەیەکانی کۆتایی گەڕانەوەی نائاسایی ساڵانەی ٨.٣٪ـی هەبوو و مۆدێلەکە لە ١٢ حاڵەت لە ١٧ ساختەکاریی دەنگدانەوەدار، لەوانە Enron، پێشبینییەکی ڕاستی هەبوو.",
+      "Sloan (١٩٩٦) لە The Accounting Review نیشانی دا کە وەبەرهێنەران لەسەر ژمارەی قازانج «جێگیر» دەبن و زانیاریی پێکهاتە نەختینەیی و قەرەبووکراوەکان تا ئەو کاتەی لە قازانجەکانی داهاتوودا کاریگەری دانانێت، بە تەواوی لە نرخدا ڕەنگ نادەنەوە؛ گەڕانەوەی سەبەتەی داپۆشەری کڕینی نزمترین دەیەی قەرەبووکراوە و فرۆشتنی بەرزترین دەیەی ١٠.٤٪ (ئامارەی t یەکسان بە ٤.٧١) بوو. بە وتەی BLN، توانای پێشبینیکردنی M-Score لە تواناکەیەوە بۆ پێشبینیکردنی گۆڕانی بڕگە قەرەبووکراوەکان دێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە نمرەوە بۆ بڕیاردان",
+     "t": [
+      "داتاکان لە ڕاپۆرتە داراییە ساڵانەکانی دوو ساڵی بەدوای یەک وەربگرن و دامەزراوە داراییەکان بخەنە لاوە؛ لە توێژینەوە سەرەکییەکەشدا ئەم کۆمپانیایانە لە نموونەکە لابرابوون.",
+      "نمرەکە شیکار بکەن: پێش هەر بڕیاردانێک، پشکی هەر پێوەرێک لە مەودای نمرەکە تا دۆخی «بێ گۆڕانکاری» بپێون تا دەربکەوێت هۆشدارییەکە لە وەرگیراوەکان، بڕگە قەرەبووکراوەکان یان تەنها گەشەی فرۆشەوە دێت.",
+      "ڕەگی پێکهاتەیی تاوتوێ بکەن: گەشەی توندی فرۆش لە سووڕی پیشەسازیدا، یەکگرتن و کڕین یان گۆڕانی مۆدێلی کار دەتوانێت بەبێ دەستکاریکردن، SGI و AQI بەرز بکاتەوە.",
+      "M-Score لە تەنیشت نیشانە نەختینەییەکان دابنێن: بەراوردکردنی قازانجی پاک لەگەڵ تێکرای نەختینەی کارگێڕی و تێکرای نەختینەی ئازاد، وێنەیەکی تەواوتر لە کوالێتیی قازانج دەدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کۆمپانیایەکی خەیاڵی و کاریگەریی گەشەی Micron",
+     "t": [
+      "هەنگاوی ١، دوو پێوەری نموونە: کۆمپانیایەکی خەیاڵی بە فرۆشی ١٥٠٠ یەکە و حیسابی وەرگیراوی ٢١٠ یەکە لە ساڵی ئێستا، و فرۆشی ١٠٠٠ و وەرگیراوی ١٠٠ لە ساڵی پێشوو. ڕێژەی وەرگیراو بۆ فرۆش لە ٠.١ بۆ ٠.١٤ بەرز بووەتەوە و DSRI یەکسانە بە ١.٤؛ SGIـیش ١.٥ـە.",
+      "هەنگاوی ٢، نمرەی تەواو: بە پێوەرە خەیاڵییەکانی تر GMI یەکسان بە ١.١، AQI یەکسان بە ١.٢، DEPI یەکسان بە ١، SGAI یەکسان بە ٠.٩، TATA یەکسان بە ٠.٠٥ و LVGI یەکسان بە ١.١، نمرەی M دەبێتە -١.٣١٤ کە ٠.٤٦٦ یەکە لە سنووری -١.٧٨ بەرزترە؛ واتە کۆمپانیا خەیاڵییەکە دەکەوێتە لیستی هۆشدارییەوە.",
+      "هەنگاوی ٣، شیکاری: پشکی DSRI یەکسان بە ١.٢٨٨ و پشکی SGI یەکسان بە ١.٣٣٨ـە، لە کاتێکدا بڕگە قەرەبووکراوەکان تەنها ٠.٢٣٤ـیان زیاد کردووە. کەواتە بەشی زۆری هۆشدارییەکە لە گەشەی وەرگیراوەکان و فرۆشەوە دێت و پرسیاری داهاتووی شیکارکار ئەوەیە کە ئایا وەرگیراوەکان دەگۆڕێن بۆ وەرگرتنی نەختینە.",
+      "هەنگاوی ٤، کاریگەریی گەشەی ڕاستەقینە: ڕێژەی داهاتی وەرزیی Micron بۆ ساڵی پێشوو ٤.٦٦ـە. لە کۆمپانیایەکدا کە هەموو پێوەرەکانی ١ و TATA سفر بێت، نمرەی بنەڕەتی -٢.٤٨ـە؛ جێگۆڕکێی SGI بە ٤.٦٦ نمرەکە دەگەیەنێتە ٠.٧٨، زۆر بەرزتر لە -١.٧٨. ئەم نموونەیە تەنها ڕێوشوێنییە (داتاکە وەرزییە، نەک ساڵانە) و نیشانی دەدات گەشەی تەقینەوەئاسای بەهۆی سووڕی پیشەسازییەوە دەتوانێت بەبێ هیچ نیشانەیەکی دەستکاریکردن، هۆشداریی هەڵە دروست بکات.",
+      "هەنگاوی ٥، پێوانی نەختینەیی تەواوکەر: لە Oracle، تێکرای نەختینەی ئازادی وەرز -٢٤.٤ ملیار دۆلار و خەرجی سەرمایەیی ٣٠.٨ ملیار دۆلار بوو؛ چونکە تێکرای نەختینەی ئازاد یەکسانە بە تێکرای نەختینەی کارگێڕی کەمکردنەوەی خەرجی سەرمایەیی، تێکرای نەختینەی کارگێڕیی ناڕاستەوخۆ نزیکەی ٦.٤ ملیار دۆلارە. M-Score بڕگە قەرەبووکراوەکان لە مەودای قازانج و تێکرای نەختینەی کارگێڕی دەپێوێت، نەک لە خەرجی سەرمایەیی؛ بۆیە لە کۆمپانیا سەرمایەبەرەکاندا دەبێت پێوەرەکانی AQI و DEPI و سیاسەتی سەرمایەکردنی خەرجییەکان بە جیا تاوتوێ بکرێن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "M-Score ئەگەر دەپێوێت، نەک حوکم: مۆدێلەکە نزیکەی نیوەی دەستکاریکردنەکان پێش ئاشکراکردن دەدۆزێتەوە، کەواتە نیوەکەی تری لەدەست دەدات و لە کۆمپانیا گەشەسەندووەکاندا هۆشداریی هەڵەش دەدات. کۆئێفیسیێنتەکان لە نموونەیەکی مێژووییەوە خەمڵێنراون و دامەزراوە داراییەکان ناگرێتەوە.",
+      "هەموو ژمارەکانی کۆمپانیا خەیاڵییەکە دەستکردن و بەکارهێنانی داتای وەرزیی Micron تەنها بۆ نیشاندانی هەستیاریی مۆدێلەکەیە بۆ گەشەی فرۆش، نەک هەڵسەنگاندنی ئەو کۆمپانیایە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەرەکان لە ڕاپۆرتە داراییە ساڵانەکانی دوو ساڵی بەدوای یەک و بە پێناسەیەکی یەکگرتوو دروست بکەن.",
+    "نمرەکە لەگەڵ سنووری هەمان وەشانی مۆدێلەکە بەراورد بکەن.",
+    "پشکی هەر پێوەرێک بە جیا حیساب بکەن.",
+    "قازانجی پاک لەگەڵ تێکرای نەختینەی کارگێڕی و ئازاد بەراورد بکەن.",
+    "پێش هەر ئەنجامگیرییەک، ڕەگی پێکهاتەیی شێواندنەکە تاوتوێ بکەن."
+   ],
+   "mistakes": [
+    "یەکزانینی نمرەی بەرز لەگەڵ سەلماندنی ساختەکاری.",
+    "جێبەجێکردنی مۆدێلەکە لەسەر بانکەکان و دامەزراوە داراییەکان.",
+    "بەکارهێنانی داتای وەرزی لە جیاتی ساڵانە بەبێ سەرنجدان بە وەرزیبوون.",
+    "پشتگوێخستنی کۆمپانیا کەم-قەرەبووکراوەکان کە بە ڕواڵەت کوالێتیی قازانجیان بەرزە."
+   ],
+   "terms": [
+    [
+     "Beneish M-Score",
+     "نمرەی هەشت گۆڕاوەی پشت بەستوو بە ڕێژە ژمێریارییەکان بۆ پێوانی ئەگەری دەستکاریکردنی قازانج."
+    ],
+    [
+     "Accruals (TATA)",
+     "مەودای قازانجی ژمێریاری لە تێکرای نەختینەی کارگێڕی، بەراورد بە کۆی داراییەکان؛ زۆرترین کۆئێفیسیێنتی گۆڕاوی مۆدێلەکە."
+    ],
+    [
+     "DSRI",
+     "ڕێژەی ڕۆژەکانی فرۆش لە حیسابە وەرگیراوەکانی ئەمساڵ بۆ ساڵی پێشوو."
+    ],
+    [
+     "Earnings Quality",
+     "ئاستی پایداریی قازانج و پشتیوانیی ئەو قازانجە لە تێکرای نەختینە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1578,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:31+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:41+00:00"
+  }
  }
 }

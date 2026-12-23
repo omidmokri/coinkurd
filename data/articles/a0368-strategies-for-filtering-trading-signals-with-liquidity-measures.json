@@ -417,6 +417,174 @@
      "فاصلهٔ قیمت اجرای واقعی از قیمتی که هنگام ارسال سفارش دیده می‌شد."
     ]
    ]
+  },
+  "en": {
+   "title": "Signal Filtering Strategies with Liquidity Metrics",
+   "dek": "A theoretical and practical guide to constructing four liquidity gates (depth, Amihud ratio, cost-to-edge, and VIX regime) before executing any signal, with step-by-step calculations on a thin holiday-week market.",
+   "sections": [
+    {
+     "h": "Context: Holiday Week and a Low-Depth Market",
+     "t": [
+      "The U.S. stock market closes early at 1:00 PM Eastern time on Christmas Eve, three hours earlier than usual, is closed on December 25, and normal trading resumes on December 28. Trade Ideas reminded in its December 18 report that on such days bid-ask spreads widen and market orders are filled further away from the observed price.",
+      "This warning comes in a context where liquidity was already fragile prior to the holidays: a Goldman Sachs note on November 20 reported the depth at the best level of the S&P 500 E-mini futures order book at 1.5 million USD, compared to its long-term average of 13 to 18 million USD, with a stress threshold set at 7 million USD. Under those conditions, average-sized orders moved prices by 0.4 to 0.6 percent.",
+      "According to site data, the S&P 500 closed at 7349.16 on December 21, and Bitcoin reached 48033.77 USD with a 6.63 percent daily gain on December 22; the VIX index also closed at 17.0 with a one-month change of -52.63 percent. Sharp movements in a thin market are precisely where technical signals suffer the highest execution error."
+     ]
+    },
+    {
+     "h": "Concept: The Liquidity Filter, A Gate Between Signal and Execution",
+     "t": [
+      "A liquidity filter is a rule applied before executing a signal to ask whether the market at that moment can absorb the desired volume without a cost exceeding the expected edge. A good signal in a thin market may turn into a losing trade because execution costs form part of the expected return.",
+      "The four common metrics are: order book depth within a 1 percent range of the mid-price, the bid-ask spread, price slippage for fixed sizes, and the Amihud illiquidity ratio, which is the daily average of absolute returns divided by dollar volume. CryptoSlate explains that as 1 percent depth decreases, the same trade size produces a larger price movement.",
+      "The subtle point is that a narrow spread can mask the true cost; Cointelegraph showed that selling 10 Bitcoins in a thin weekend market filled at much lower prices despite a low initial spread.",
+      "“Volume is the market's voice and price is its words; a good analyst hears both together.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Paper Returns vs. Execution Costs",
+     "t": [
+      "Amihud (2002) showed that expected market illiquidity has a positive effect on future excess returns, but stock returns have a negative relationship with contemporaneous unexpected illiquidity, an effect stronger in small-cap stocks. For signal filtering, this means a sudden jump in ILLIQ is a sign of simultaneous price risk.",
+      "Avramov, Chordia, and Goyal (2006) found a strong relationship between short-term reversals and stock illiquidity, concluding that the profits of reversal strategies are likely smaller than transaction costs. Chordia et al. (2009) showed that the post-earnings-announcement drift strategy yields only 0.04 percent monthly return in the most liquid stocks and 2.43 percent in the least liquid stocks, but transaction costs swallow 70 to 100 percent of the paper profits.",
+      "Nagel (2012) found liquidity provision returns to be predictable by the VIX: during turbulent periods, expected returns and the Sharpe ratio of liquidity provision spike. Brunnermeier and Pedersen (2009) also showed that market liquidity and funding liquidity reinforce each other, and liquidity can dry up suddenly."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Sequential Gates for Every Signal",
+     "t": [
+      "Depth Gate: Divide the current depth by the stress threshold; a ratio below 1 means the trade size must be scaled down proportionally or the signal must be discarded.",
+      "ILLIQ Gate: Compare today's Amihud ratio with the asset's historical median, and during abnormal jumps, invalidate breakout signals.",
+      "Cost-to-Edge Gate: Divide the estimated slippage for the actual order size by the signal's expected edge; a ratio close to or exceeding 1 means the signal is not worth executing.",
+      "Regime Gate: Use the level and direction of the VIX to separate mean-reversion signals (which offer higher rewards in turbulence) from trend-following signals."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Applying the Four Gates",
+     "t": [
+      "Step 1, Depth Gate: A depth of 1.5 million USD divided by the 7 million threshold is 0.2143, and compared to the long-term average floor of 13 million, it is only 0.1154. If the base trade size is 10000 USD (hypothetical), the allowed size after filtering becomes 2143 USD.",
+      "Step 2, ILLIQ Gate: Consider Bitcoin's 6.63 percent daily return with a 20 billion dollar volume (hypothetical); ILLIQ equals 0.3315 percent per billion dollars. For an ordinary day with a 2 percent return and 30 billion volume (hypothetical), ILLIQ equals 0.0667; a 4.97-fold ratio means today's breakout signal was issued under abnormal liquidity conditions.",
+      "Step 3, Cost-to-Edge: In the Kraken sample, the first fill was 31000 CAD and the average sale price was 25505 CAD; slippage was 17.73 percent. In the E-mini, for a signal with an expected edge of 0.5 percent (hypothetical), a 0.4 to 0.6 percent movement caused by the order creates a cost-to-edge ratio between 0.8 and 1.2, meaning the signal must be rejected.",
+      "Step 4, Regime and Research Lesson: The VIX dropped from 25.40 on December 15 to 17.00 on December 21, a 33.07 percent decline. Based on Nagel's finding, the reward for reversal signals is lower in this calmer regime. Also, in the evidence by Chordia et al., the 2.43 percent monthly paper profit drops to 0.729 percent after a 70 percent cost and to zero with a 100 percent cost."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The thresholds in this example (base size, ILLIQ volumes, and signal edge) are hypothetical; every asset and every trading hour requires its own threshold and must be estimated from the historical data of that same market.",
+      "Displayed depth may not equal actual depth; during stress, market and funding liquidity dry up simultaneously, and yesterday's filter is not enough for today.",
+      "The liquidity filter reduces the number of trades, and backtests without a cost model overestimate unfiltered profits. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare order book depth with the stress threshold prior to every execution.",
+    "Assess today's Amihud ratio against the asset's historical median.",
+    "Calculate estimated slippage for the actual order size, not the smallest order.",
+    "Scale down trade sizes during holidays and low-volume hours.",
+    "Record the level and direction of the VIX to distinguish signal regimes."
+   ],
+   "mistakes": [
+    "Relies on a narrow spread as a sign of sufficient liquidity.",
+    "Backtesting signals without deducting execution cost and price impact.",
+    "Using a fixed depth threshold for all hours and assets.",
+    "Ignoring the simultaneity of liquidity dry-ups and turbulence."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity (ILLIQ)",
+     "The average of daily absolute returns divided by dollar volume; the price impact per unit of volume."
+    ],
+    [
+     "Market Depth",
+     "The sum of bid and ask orders within a specified distance from the mid-price, such as 1 percent."
+    ],
+    [
+     "Slippage",
+     "The distance between the actual execution price and the price observed when the order was submitted."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی سیگناڵەکان بە پێوەرەکانی نەقدینەیی",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دروستکردنی چوار دەروازەی نەقدینەیی (قووڵایی، ڕێژەی Amihud، تێچووی گەیشتن بە لێوار و دۆخی VIX) پێش جێبەجێکردنی هەر سیگناڵێک، بە ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر بازاڕێکی کەم‌قووڵ لە هەفتەی پشووەکاندا.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: هەفتەی پشووەکان و بازاڕێکی خاوەن قووڵایی کەم",
+     "t": [
+      "بازاڕی پشکی ئەمریکا لە شەوی کریسمسدا کاتژمێر ١ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات، سێ کاتژمێر زووتر لە کاتی ئاسایی دادەخرێت، ڕۆژی ٢٥ی دیسەمبەر داخراوە و مامەڵەی ئاسایی لە ٢٨ی دیسەمبەرەوە دەست پێدەکاتەوە. Trade Ideas لە ڕاپۆرتی ١٨ی دیسەمبەردا وەبیری هێنایەوە کە لەم جۆرە ڕۆژانەدا سپریدی کڕین و فرۆشتن فراوانتر دەبێت و فەرمانەکانی بازاڕ لە نرخێکی دوورتر لەو نرخەی بینراوە، جێبەجێ دەبن.",
+      "ئەم هۆشدارییە لەو کاتەدا دەدرێت کە نەقدینەیی پێش پشووەکان خۆی لاواز بوو: تێبینییەکەی Goldman Sachs لە ٢٠ی نۆڤەمبەردا قووڵایی باشترین ئاستی دەفتەری فەرمانی گرێبەستەکانی E-miniی پێنوێنی S&P 500ی بە ١.٥ ملیۆن دۆلار ڕاگەیاند، لە کاتێکدا تێکڕای درێژخایەنی ئەو بڕە ١٣ تا ١٨ ملیۆن دۆلارە و ئاستی بەرگەی گوشار ٧ ملیۆن دۆلار دیاری کراوە. لەو دۆخەدا فەرمانە مامناوەندەکان نرخەکەیان ٠.٤ تا ٠.٦ لەسەد دەجووڵاند.",
+      "بەپێی داتای ماڵپەڕەکە، S&P 500 لە ٢١ی دیسەمبەردا لەسەر ٧٣٤٩.١٦ داخرا و بیتکۆین لە ٢٢ی دیسەمبەردا بە ٦.٦٣ لەسەد گەشەی ڕۆژانە گەیشتە ٤٨٠٣٣.٧٧ دۆلار؛ پێنوێنی VIXیش لەسەر ١٧.٠ و بە گۆڕانکارییەکی مانگانەی -٥٢.٦٣ لەسەد داخرا. جووڵە خێراکان لە بازاڕێکی کەم‌قووڵدا ئەو شوێنەن کە سیگناڵە تەکنیکییەکان زۆرترین هەڵەی جێبەجێکردنیان تێدایە."
+     ]
+    },
+    {
+     "h": "چەمک: پاڵاوتنی نەقدینەیی، دەروازەیەک لە نێوان سیگناڵ و جێبەجێکردن",
+     "t": [
+      "پاڵاوتنی نەقدینەیی (Liquidity Filter) یاسایەکە کە پێش جێبەجێکردنی سیگناڵ دەپرسێت ئایا بازاڕ لەم ساتەدا دەتوانێت قەبارەی داواکراو بەبێ تێچووی زیاتر لە لێواری چاوەڕوانکراو هەڵبمژێت. سیگناڵی باش لە بازاڕێکی کەم‌قووڵدا ڕەنگە ببێتە مامەڵەیەکی زیانبەخش، چونکە تێچووی جێبەجێکردن بەشێکە لە قازانجی چاوەڕوانکراو.",
+      "چوار پێوەری باو بریتین لە: قووڵایی دەفتەری فەرمان لە مەودای ١ لەسەدی نرخی ناوەند، سپریدی کڕین و فرۆشتن، خلیسکانی نرخ (Slippage) بۆ قەبارە جێگیرەکان، و ڕێژەی نەبوونی نەقدینەیی Amihud کە تێکڕای ڕۆژانەی ڕەهای بازگەکان دابەشی قەبارەی دۆلارییە. CryptoSlate ڕوونی دەکاتەوە کە بە کەمبوونەوەی قووڵایی ١ لەسەد، هەمان قەبارەی مامەڵە جووڵەیەکی نرخی گەورەتر دروست دەکات.",
+      "خاڵە وردەکە ئەوەیە کە سپریدی تەسک دەتوانێت تێچووی ڕاستەقینە بشارێتەوە؛ Cointelegraph نیشانی دا کە فرۆشتنی ١٠ بیتکۆین لە بازاڕێکی کەم‌قووڵی کۆتایی هەفتەدا، سەرەڕای سپریدی سەرەتایی کەم، بە نرخێکی زۆر نزمتر جێبەجێ بوو.",
+      "«قەبارەی مامەڵە دەنگی بازاڕە و نرخ قسەکەی؛ شیکەرەوەی باش هەردووکیان پێکەوە دەبیستێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی سەر کاغەز و تێچووی جێبەجێکردن",
+     "t": [
+      "Amihud (2002) نیشانی دا کە نەبوونی نەقدینەیی چاوەڕوانکراوی بازاڕ کاریگەری ئەرێنی لەسەر قازانجی زیادەی داهاتوو هەیە، بەڵام قازانجی پشکەکان لەگەڵ نەبوونی نەقدینەیی چاوەڕواننەکراوی هاوکات پەیوەندی نەرێنی هەیە و ئەم کاریگەرییە لە پشکە بچووکەکاندا بەهێزترە. بۆ پاڵاوتنی سیگناڵ واتە بازدانی لەناکاوی ILLIQ نیشانەی مەترسی نرخی هاوکاتە.",
+      "Avramov، Chordia و Goyal (2006) پەیوەندییەکی بەهێزیان لە نێوان گەڕانەوە کورتخایەنەکان و نەبوونی نەقدینەیی پشک دۆزییەوە و گەیشتنە ئەو ئەنجامەی کە قازانجی ستراتیژی پێچەوانە ئەگەری زۆرە لە تێچووەکانی مامەڵە کەمتر بێت. Chordia و هاوکارانی (2009) نیشانیان دا کە ستراتیژی ڕەوت دوای ڕاگەیاندنی قازانج لە نەقدینەترین پشکەکاندا تەنها ٠.٠٤ لەسەد و لە کەم‌نەقدینەترین پشکەکاندا ٢.٤٣ لەسەد قازانجی مانگانەی هەیە، بەڵام تێچووی مامەڵەکان ٧٠ تا ١٠٠ لەسەدی قازانجی سەر کاغەز دەخوات.",
+      "Nagel (2012) قازانجی دابینکردنی نەقدینەیی بە VIX بە پێشبینیکراو دۆزییەوە: لە سەردەمانی پشێویدا، قازانجی چاوەڕوانکراو و ڕێژەی شارپی دابینکردنی نەقدینەیی باز دەدات. Brunnermeier و Pedersen (2009)یش نیشانیان دا کە نەقدینەیی بازاڕ و نەقدینەیی دابینکردنی دارایی یەکتر بەهێز دەکەن و نەقدینەیی دەکرێت لەناکاو وشک ببێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار دەروازەی بەدوای یەک بۆ هەر سیگناڵێک",
+     "t": [
+      "دەروازەی قووڵایی: قووڵایی ئێستا دابەشی ئاستی بەرگەی گوشار بکە؛ ڕێژەی کەمتر لە ١ واتە قەبارەی مامەڵە دەبێت بە هەمان ڕێژە بچووک بکرێتەوە یان سیگناڵەکە پشتگوێ بخرێت.",
+      "دەروازەی ILLIQ: ڕێژەی Amihudی ئەمڕۆ لەگەڵ ناوەندی مێژوویی هەمان دارایی بەراورد بکە و لە بازدانە نائاساییەکاندا سیگناڵەکانی شکاندن بە دروست مەزانە.",
+      "دەروازەی تێچووی گەیشتن بە لێوار: خلیسکانی مەزەندەکراو بۆ قەبارەی ڕاستەقینەی فەرمان دابەشی لێواری چاوەڕوانکراوی سیگناڵەکە بکە؛ ڕێژەی نزیک یان زیاتر لە ١ واتە سیگناڵەکە شایەنی جێبەجێکردن نییە.",
+      "دەروازەی دۆخ: ئاست و ئاڕاستەی VIX بۆ جیاکردنەوەی سیگناڵە پێچەوانەکان (کە لە پشێویدا پاداشتی زیاتریان هەیە) لە سیگناڵە ڕەوتییەکان بەکار بهێنە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جێبەجێکردنی چوار دەروازەکە",
+     "t": [
+      "هەنگاوی ١، دەروازەی قووڵایی: قووڵایی ١.٥ ملیۆن دۆلاری دابەشی ئاستی بەرگەی ٧ ملیۆن، ٠.٢١٤٣یە و بەراورد بە بنکەی تێکڕای درێژخایەن، واتە ١٣ ملیۆن، تەنها ٠.١١٥٤ە. ئەگەر قەبارەی بنەڕەتی مامەڵە ١٠٠٠٠ دۆلار بێت (خەیاڵی)، قەبارەی ڕێگەپێدراو دوای پاڵاوتن دەبێتە ٢١٤٣ دۆلار.",
+      "هەنگاوی ٢، دەروازەی ILLIQ: قازانجی ڕۆژانەی ٦.٦٣ لەسەدی بیتکۆین لەگەڵ قەبارەی دۆلاری ٢٠ ملیار (خەیاڵی) لەبەرچاو بگرە؛ ILLIQ یەکسانە بە ٠.٣٣١٥ لەسەد بەرامبەر هەر ملیار دۆلارێک. بۆ ڕۆژێکی ئاسایی بە قازانجی ٢ لەسەد و قەبارەی ٣٠ ملیار (خەیاڵی)، ILLIQ یەکسانە بە ٠.٠٦٦٧؛ ڕێژەی ٤.٩٧ هێندە واتە سیگناڵی شکاندنی ئەمڕۆ لە دۆخی نەقدینەیی نائاساییدا دەرچووە.",
+      "هەنگاوی ٣، تێچووی گەیشتن بە لێوار: لە نموونەی Kraken یەکەم جێبەجێبوون ٣١٠٠٠ دۆلاری کەنەدی و تێکڕای فرۆشتن ٢٥٥٠٥ دۆلاری کەنەدی بوو؛ خلیسکانی ١٧.٧٣ لەسەد. لە E-mini، بۆ سیگناڵێک بە لێواری چاوەڕوانکراوی ٠.٥ لەسەد (خەیاڵی)، جووڵەی ٠.٤ تا ٠.٦ لەسەدی بەهۆی فەرمان، ڕێژەی تێچووی گەیشتن بە لێوار لە نێوان ٠.٨ تا ١.٢ دروست دەکات؛ واتە سیگناڵەکە دەبێت ڕەت بکرێتەوە.",
+      "هەنگاوی ٤، دۆخ و وانەی توێژینەوە: VIX لە ٢٥.٤٠ لە ١٥ی دیسەمبەر گەیشتە ١٧.٠٠ لە ٢١ی دیسەمبەر، واتە ٣٣.٠٧ لەسەد دابەزین. لەسەر بنەمای دۆزینەوەکەی Nagel، پاداشتی سیگناڵە پێچەوانەکان لەم دۆخە ئارامترەدا کەمترە. هەروەها لە بەڵگەکانی Chordia و هاوکارانیدا، ٢.٤٣ لەسەد قازانجی مانگانەی سەر کاغەز دوای تێچووی ٧٠ لەسەدی دەگاتە ٠.٧٢٩ لەسەد و بە تێچووی ١٠٠ لەسەدی دەبێتە سفر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئاستەکانی ئەم نموونەیە (قەبارەی بنەڕەتی، قەبارەکانی ILLIQ و لێواری سیگناڵ) خەیاڵین؛ هەر داراییەک و هەر کاتژمێرێکی مامەڵە ئاستی خۆی دەوێت و دەبێت لە داتای مێژوویی هەمان بازاڕ مەزەندە بکرێت.",
+      "قووڵایی نیشاندراو ڕەنگە لەگەڵ قووڵایی ڕاستەقینە یەکسان نەبێت؛ لە گوشاردا، نەقدینەیی بازاڕ و دابینکردنی دارایی هاوکات وشک دەبن و پاڵاوتنی دوێنێ بۆ ئەمڕۆ بەس نییە.",
+      "پاڵاوتنی نەقدینەیی ژمارەی مامەڵەکان کەم دەکاتەوە و بک‌تێستی بێ مۆدێلی تێچوو، قازانجی پاڵاوتنەکراو زیاتر لە ڕاستی نیشان دەدات. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قووڵایی دەفتەری فەرمان پێش هەر جێبەجێکردنێک لەگەڵ ئاستی بەرگەی گوشار بەراورد بکە.",
+    "ڕێژەی Amihudی ئەمڕۆ لەگەڵ ناوەندی مێژوویی هەمان دارایی بپێوە.",
+    "خلیسکانی مەزەندەکراو بۆ قەبارەی ڕاستەقینەی فەرمان، نەک بچووکترین فەرمان، حیساب بکە.",
+    "لە ڕۆژانی پشووەکان و کاتژمێرە کەم‌قەبارەکاندا قەبارەی مامەڵە بچووک بکەرەوە.",
+    "ئاست و ئاڕاستەی VIX بۆ جیاکردنەوەی دۆخی سیگناڵەکان تۆمار بکە."
+   ],
+   "mistakes": [
+    "متمانەکردن بە سپریدی تەسک وەک نیشانەی نەقدینەیی پێویست.",
+    "بک‌تێستی سیگناڵ بەبێ لێدەرکردنی تێچووی جێبەجێکردن و کاریگەری نرخی.",
+    "بەکارهێنانی ئاستێکی جێگیری قووڵایی بۆ هەموو کاتژمێرەکان و داراییەکان.",
+    "پشتگوێخستنی هاوکاتبوونی وشکبوونی نەقدینەیی لەگەڵ پشێویدا."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity (ILLIQ)",
+     "تێکڕای ڕەهای بازگەکان ڕۆژانە دابەشی قەبارەی دۆلاری؛ کاریگەری نرخی هەر یەکەیەک لە قەبارە."
+    ],
+    [
+     "Market Depth",
+     "کۆی فەرمانەکانی کڕین و فرۆشتن لە مەودای دیاریکراو لە نرخی ناوەند، وەک ١ لەسەد."
+    ],
+    [
+     "Slippage",
+     "مەودای نرخی جێبەجێکردنی ڕاستەقینە لەو نرخەی کە کاتی ناردنی فەرمانەکە دەبینرا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2169,5 +2337,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:14+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:20+00:00"
+  }
  }
 }

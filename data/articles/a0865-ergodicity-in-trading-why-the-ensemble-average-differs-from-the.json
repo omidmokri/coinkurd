@@ -432,6 +432,170 @@
      "کسر کلی؛ به کار بردن بخشی از شرط کلی برای معاوضهٔ بخشی از رشد با امنیت بیشتر در برابر خطای تخمین و افت سرمایه."
     ]
    ]
+  },
+  "en": {
+   "title": "Ergodicity in Trading: Why the Ensemble Average Differs from an Account's Path",
+   "dek": "Understand why in multiplicative processes like trading, the expected value of returns is not the same as the fate of a single account, and calculate the gap between the ensemble average and the time average step-by-step using today's Bitcoin data and the Peters coin-toss game.",
+   "sections": [
+    {
+     "h": "Context: The 65% Bitcoin Drawdown and Accounts That Did Not Recover",
+     "t": [
+      "After hitting an all-time high of 126,199 USD in October 2025, Bitcoin reached an annual low of 40,832 USD on December 5, falling more than 65% from its peak according to FXStreet. Per site data, the price closed at 48,033.77 on December 22; the one-month change is -21.6%, and the one-year change is -45.8%, while the one-week change was positive 8.41%.",
+      "During this same week, the market experienced both a low near 42,450 USD and a daily jump of nearly 8%. For a trader liquidated at the bottom with leverage, the subsequent jump is worthless; they are no longer in the game to benefit from the recovery.",
+      "Meanwhile, the S&P 500 index closed at 7,349.16, recording a one-year return of positive 8.48%. When it is said that the \"market average\" or the \"trader average\" is profitable, this statement refers to a collection of accounts at a single moment, not the path a specific account follows over time. The difference between these two is the subject of Ergodicity."
+     ]
+    },
+    {
+     "h": "Concept: Time Average vs. Expected Value",
+     "t": [
+      "In his 2019 paper in Nature Physics, Ole Peters provides a simple definition: a quantity is called ergodic if its time average is equal to its expected value. The expected value (Ensemble Average) is the average result over a very large number of parallel players; the time average (Time Average) is the result a single player experiences by repeating the game over time.",
+      "Peters' famous example is a coin-toss game: heads wins 50% of current wealth, and tails loses 40% of it. Because gains and losses are applied as a percentage of current wealth, the process is multiplicative. In a multiplicative process, wealth itself is not ergodic, but its logarithmic growth rate is; this is why Peters reports the expected logarithmic change of this game as approximately -0.05, even though the expected value of the wealth change is positive.",
+      "The expected value answers the question, \"If a thousand people each play once, what happens on average?\" The time average answers the question, \"If I play a thousand times in a row, where does my account end up?\" A trader has only one account and one path."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Kelly Criterion to Drawdown Constraints",
+     "t": [
+      "In 1956, John Kelly showed that a gambler who bets their entire capital on every round will go bankrupt with probability 1 if the game continues indefinitely, even if each bet individually has a positive expected value. His solution was to maximize the logarithmic growth rate of capital, which later became known as the \"Kelly Criterion.\"",
+      "In 2010, MacLean, Thorp, and Ziemba summarized the pros and cons of this criterion in Quantitative Finance: the bets suggested by Kelly can be very large and are risky in the short term; betting more than Kelly is never profitable, as it both increases risk and reduces long-term growth. They emphasize that E log calculations are highly sensitive to estimation errors of the mean, and for caution, the bet size should be reduced; the common solution is \"Fractional Kelly.\"",
+      "In 2016, Busseti, Ryu, and Boyd reformulated this problem with an explicit risk constraint: the probability of drawdown to an undesirable level is limited, and by using a bound for this probability, the problem becomes a convex optimization that guarantees compliance with the drawdown constraint. This approach directly addresses the ergodic concern: protecting the path, not just the average."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Ergodic Tests for a Trading System",
+     "t": [
+      "Measure returns logarithmically: The arithmetic mean of percentage returns in a multiplicative process is always more optimistic than the growth the account actually experiences.",
+      "Determine position size using the Kelly Criterion and, in practice, a fraction of it; a \"Half-Kelly\" bet is exactly half of the full Kelly bet and trades off a portion of growth for greater security.",
+      "Before starting, define the maximum probability of drawdown to a specific level and align the position size with that constraint, not the other way around.",
+      "View backtest results path by path: The median of paths and the worst-case simulated paths are more telling than the average profit of all paths."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Coin-Toss Game, Fractional Kelly, and the Bitcoin Path",
+     "t": [
+      "Step 1, Ensemble Average: The win coefficient is 1.5 and the loss coefficient is 0.6, so the simple average per round is 1.05, meaning 5% growth. After 10 rounds, the ensemble average becomes 1.62889 times, and a hypothetical 10,000 USD account will be 16,288.9 USD on average.",
+      "Step 2, Single Account Path: Each pair of heads and tails gives a coefficient of 0.9, meaning a 10% loss every two rounds. In a typical 10-round path with 5 heads and 5 tails, the final coefficient is 0.59049; the hypothetical account reaches 5,904.9 USD and loses 40.95%, while the ensemble average showed a profit.",
+      "Step 3, Fractional Kelly: With a probability of 0.5, a win of 0.5, and a loss of 0.4, the full Kelly fraction is 0.25. If only 0.25 of capital is put into the game per round, the coefficient for each pair of heads and tails is 1.0125, and the account path grows; with a fraction of 0.5, the coefficient becomes 1 and growth is zero, and with a full bet, the same 0.9 from the previous step is obtained.",
+      "Step 4, Bitcoin: Even a pair of symmetric daily moves equal to today's 6.63% change, i.e., a coefficient of 1.0663 followed by 0.9337, brings the account to 0.9956. A -21.6% one-month drawdown requires 27.55% growth to recover without leverage, but with 2x leverage, the loss becomes 43.2%, and recovering it requires 76.06% growth. To return from 48,033.77 to the 126,199 USD peak also requires 162.73% growth."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Fractional Kelly is accurate in the coin-toss game because probabilities and coefficients are known; in the real market, these inputs are estimates, and according to MacLean, Thorp, and Ziemba, logarithmic calculations are highly sensitive to estimation errors of the mean. Thus, the calculated fraction is a ceiling, not a target.",
+      "Leverage makes the process more severely non-ergodic: liquidation is an absorbing state that cuts the path forever, and no ensemble average compensates for it. An explicit constraint on the probability of drawdown before entry mitigates this state. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record returns logarithmically or as a growth coefficient, not as an arithmetic mean of percentages.",
+    "For every strategy, estimate the full Kelly fraction and apply only a fraction of it.",
+    "Write down the maximum tolerable drawdown and the probability of reaching it before trading.",
+    "Report the median and worst-case simulated paths alongside the average.",
+    "Before increasing leverage, calculate the growth required to recover from a typical drawdown."
+   ],
+   "mistakes": [
+    "Equating the \"average trader profit\" or the average of backtests with what the individual's own account experiences.",
+    "Increasing position size simply because the expected value of each trade is positive.",
+    "Betting more than Kelly in the hope of faster growth; while above that, risk increases and growth decreases.",
+    "Ignoring the asymmetry of loss and recovery: percentage drawdown and the growth required to recover are not equal."
+   ],
+   "terms": [
+    [
+     "Ergodicity",
+     "Ergodicity: A property of a quantity whose time average is equal to its expected value. Wealth in multiplicative processes does not have this property."
+    ],
+    [
+     "Kelly Criterion",
+     "Kelly Criterion: Choosing a fraction of capital in each bet that maximizes the long-term logarithmic growth rate."
+    ],
+    [
+     "Fractional Kelly",
+     "Fractional Kelly: Applying a portion of the full Kelly bet to trade off a portion of growth for greater security against estimation error and drawdown."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ارگودیسیتی لە مامەڵەگەریدا: بۆچی تێکڕای گرووپی لەگەڵ ڕێڕەوی ھەژمارێک جیاوازە",
+   "dek": "تێبگەن لەوەی بۆچی لە پرۆسە لێکدراوەکاندا وەک مامەڵەگەری، ھیوای بیرکاریانەی قازانج لەگەڵ چارەنووسی ھەژمارێکی تاک یەکگرتوو نییە، و بە داتای ئەمڕۆی بیتکۆین و یاریی سکەی Peters، مەودای نێوان تێکڕای گرووپی و تێکڕای کاتی ھەنگاو بە ھەنگاو بژمێرن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: داکەوتنی زیاتر لە 65 لەسەدی بیتکۆین و ئەو ھەژمارانەی نەگەیشتنەوە بە گەڕانەوە",
+     "t": [
+      "بیتکۆین دوای تۆمارکردنی لووتکەی مێژوویی 126199 دۆلار لە تشرینی یەکەمی 2025، لە ڕۆژی 5ی کانوونی یەکەم گەیشتە نزمترین ئاستی ساڵانە کە 40832 دۆلار بوو و بەپێی ڕاپۆرتی FXStreet زیاتر لە 65 لەسەد لە لووتکەکەی دوورکەوتەوە. بەپێی داتای ماڵپەڕەکە، نرخ لە 22ی کانوونی یەکەم لەسەر 48033.77 داخرا؛ گۆڕانکاریی یەک مانگ -21.6 لەسەد و گۆڕانکاریی یەک ساڵ -45.8 لەسەد دەبێت، لە کاتێکدا گۆڕانکاریی یەک هەفتە 8.41 لەسەد ئەرێنی بووە.",
+      "لە ھەمان ھەفتەی بازاردا ھەم نزمترین ئاستی نزیک 42450 دۆلار و ھەم بەرزبوونەوەی ڕۆژانەی نزیک 8 لەسەد تاقی کرایەوە. بۆ مامەڵەگەرێک کە بە قەرز (لێڤەرێج) لە نزمترین ئاستدا لیکویید بووە، بەرزبوونەوەی داھاتوو هیچ بەھەیەکی نییە؛ ئەوئیتر لە یارییەکەدا نییە بۆ ئەوەی لە گەڕانەوەی بەشێک سوودمەند بێت.",
+      "هاوکات نیشانەی S&P 500 بە داخستنی لەسەر 7349.16 یەکە، قازانجی یەک ساڵی 8.48 لەسەدی ئەرێنی تۆمار کردووە. کاتێک دەوترێت «تێکڕای بازار» یان «تێکڕای مامەڵەگەران» قازانجدا بووە، ئەم ڕستەیە سەبارەت بە کۆمەڵێک ھەژمارە لە یەک ساتدا، نەک سەبارەت بەو ڕێڕەوەی کە ھەژمارێکی دیاریکراو لە درێژایی کاتدا تێیدا تێپەڕ دەبێت. جیاوازیی ئەم دووانە، بابەتی ارگودیسیتی (Ergodicity)یە."
+     ]
+    },
+    {
+     "h": "چەمک: تێکڕای کاتی بەرانبەر ھیوای بیرکاریانە",
+     "t": [
+      "Ole Peters لە وتارە ساڵی 2019کەیدا لە Nature Physics پێناسەیەکی ئاسان پێشکەش دەکات: بڕێک بە ارگودیک دەناسین ئەگەر تێکڕای کاتییەکەی لەگەڵ ھیوای بیرکاریانەکەیدا یەکسان بێت. ھیوای بیرکاریانە (Ensemble Average) تێکڕای ئەنجامە لەسەر ژمارەیەکی زۆر لە یاریکەری هاوتەریب; تێکڕای کاتی (Time Average) ئەو ئەنجامەیە کە یاریکەرێکی تاک بە دووبارەکردنەوەی یارییەکە لە درێژایی کاتدا ئەزموونی دەکات.",
+      "نموونە بەناوبانگەکەی Peters یارییەکی سکەیە: بە هاتنی شیر 50 لەسەدی سامانە ئێستاکەت دەبەیتەوە و بە هاتنی خط 40 لەسەدی لەدەست دەدەیت. لەبەر ئەوەی قازانج و زیان بە شێوەی ڕێژەی سەد لە سەدی سامانی ئێستا جێبەجێ دەبن، پرۆسەکە لێکدراوە. لە پرۆسەی لێکدراودا خودی سامان ارگودیک نییە، بەڵام ڕێژەی گەشەی لۆگاریتمییەکەی ارگودیکە؛ بەم ھۆکارە Peters گۆڕانی لۆگاریتمیی چاوەڕوانکراوی ئەم یارییە بە نزیکەی -0.05 ڕادەگەیەنێت، لەگەڵ ئەوەی ھیوای بیرکاریانەی گۆڕانی سامان ئەرێنییە.",
+      "ھیوای بیرکاریانە وەڵامی ئەم پرسیارە دەداتەوە کە «ئەگەر ھەزار کەس هەریەکە و یەک جار یاری بکەن، بە تێکڕا چ ڕوودەدات؟». تێکڕای کاتی وەڵامی ئەم پرسیارە دەداتەوە کە «ئەگەر من هەزار جار لە دوای یەک یاری بکەم، ھەژمارەکەم بۆ کوێ دەگات؟». مامەڵەگەر تەنها یەک ھەژمار و یەک ڕێڕەوی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە پێوەری گشتییەوە تاوەکو مەرجی ئەگەری دابەزینی سەرمایە",
+     "t": [
+      "John Kelly لە ساڵی 1956 دەرخست کە قیماربازێک لە هەر خولێکدا تەواوی سەرمایەکەی مەرجی لەسەر دابنێت، ئەگەر یارییەکە بێپایان درێژە پێبدات بە ئەگەری 1 تووشی ڕووخان دەبێت، تەنانەت ئەگەر هەر مەرجێک بەتەنها ھیوای بیرکاریانەی ئەرێنی هەبێت. چارەسەرەکەی بریتی بوو لە بەرزکردنەوەی ڕێژەی گەشەی لۆگاریتمیی سەرمایە کە دواتر بە «پێوەری گشتی» (Kelly Criterion) ناوبانگی دەرکرد.",
+      "MacLean، Thorp و Ziemba لە ساڵی 2010 لە Quantitative Finance خاسییەتە باش و خراپەکانی ئەم پێوەرەیان کۆکردەوە: مەرجە پێشنیارکراوەکانی گشتی ڕەنگە زۆر گەورە بن و لە ماوەیەکی کورتدا پرتریسکە؛ مەرجدانان لە سەرووی گشتییەوە هەرگیز بەقازانج نییە، چونکە هەم ریسک بەرز دەبێتەوە و هەم گەشەی درێژخایەن کەم دەبێتەوە. ئەوان جەخت لەسەر ئەوە دەکەنەوە کە ژمێرکارییەکانی E log زۆر هەستیارن بە هەڵەی خەمڵاندنی تێکڕا و بۆ وریاکاری دەبێت قەبارەی مەرج بچووکتر بکرێتەوە؛ چارەسەری باو، «بەشی گشتی» (Fractional Kelly)یە.",
+      "Busseti، Ryu و Boyd لە ساڵی 2016 هەمان کێشەیان بە مەرجێکی ڕوونی ریسکەوە نووسییەوە: ئەگەری دابەزینی سەرمایە تاوەکو ئاستێکی نەخوازراو سنووردار دەبێت و بە بەکارهێنانی سنورێک بۆ ئەم ئەگەرییە، کێشەکە دەگۆڕدرێت بۆ باشتکردنی هەڵاوێردراو کە ڕەچاوکردنی مەرجی دابەزینی سەرمایە مسۆگەر دەکات. ئەم ڕێبازە بەڕاستەوخۆ وەڵامی نیگەرانیی ارگودیک دەداتەوە: پاراستنی ڕێڕەو، نەک تەنها تێکڕا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار تاقیکردنەوەی ارگودیک بۆ سیستمێکی مامەڵەگەری",
+     "t": [
+      "قازانجەکان بە شێوەی لۆگاریتمی هەڵسەنگێنن: تێکڕای ژمێرەیی قازانجە ڕێژەییەکان لە پرۆسەی لێکدراودا هەمیشە گەشبینترە لەو گەشەیەی کە هەژمارەکە بەڕاستی ئەزموونی دەکات.",
+      "قەبارەی شوێن پێناسە بکەن بە پێوەری گشتی و لە کرداردا بە بەشێک لەو; مەرجی «نیوە گشتی» بە وردی نیوەی مەرجی تەواوی گشتییە و بەشێک لە گەشە بە ئەمنیەتێکی زیاتر دەگۆڕێتەوە.",
+      "پێش دەستپێکردن، لووتکەی ئەگەری دابەزینی سەرمایە تاوەکو ئاستێکی دیاریکراو پێناسە بکەن و قەبارەی شوێن لەگەڵ ئەو مەرجەدا بگونجێنن، نەک پێچەوانەکەی.",
+      "ئەنجامەکانی پاشپشکنین (بەکست) ڕێڕەو بە ڕێڕەو ببینن: ناوەڕاستی ڕێڕەوەکان و خراپترین ڕێڕەوە شێوەکاری کراوەکان، لە تێکڕای قازانجی هەموو ڕێڕەوەکان ڕوونترن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یاریی سکە، بەشی گشتی و ڕێڕەوی بیتکۆین",
+     "t": [
+      "هەنگاوی 1، تێکڕای گرووپی: ضریبی بردنەوە 1.5 و ضریبی دۆڕان 0.6ە، کەواتە تێکڕای ئاسایی لە هەر خولێکدا 1.05 قات واتە 5 لەسەد گەشەیە. دوای 10 خول، تێکڕای گرووپی دەبێتە 1.62889 قات و هەژماری خەیاڵی 10000 دۆلاری بە تێکڕا دەبێتە 16288.9 دۆلار.",
+      "هەنگاوی 2، ڕێڕەوی هەژمارێک: هەر جووتە شیر و خط ضریبی 0.9 دەدات، واتە 10 لەسەد زیان لە هەردوو خولەکەدا. لە ڕێڕەوی ئاسایی 10 خولی بە 5 شیر و 5 خط، ضریبی کۆتایی 0.59049ە; هەژماری خەیاڵی دەگەاتە 5904.9 دۆلار و 40.95 لەسەد زیان دەکات، لە کاتێکدا تێکڕای گرووپی قازانجی نیشان دەدا.",
+      "هەنگاوی 3، بەشی گشتی: بە ئەگەری 0.5، بردنەوەی 0.5 و دۆڕانی 0.4، بەشی گشتی یەکسانە بە 0.25. ئەگەر تەنها 0.25ی سەرمایە لە هەر خولێکدا بخرێتە گەمەکەوە، ضریبی هەر جووتە شیر و خط 1.0125ە و ڕێڕەوی هەژمار گەشە دەکات; بە بەشی 0.5 ضریب دەبێتە 1 و گەشە سفیرە، و بە مەرجی تەواو هەمان 0.9ی هەنگاوی پێشوو بەدەست دێت.",
+      "هەنگاوی 4، بیتکۆین: تەنانەت جووتە جووڵەیەکی هاوسەنگی ڕۆژانە بە قەبارەی گۆڕانی 6.63 لەسەدی ئەمڕۆ، واتە ضریبی 1.0663 و پاشان 0.9337، هەژمارەکە دەگەیەنێتە 0.9956. دابەزینی یەک مانگی -21.6 لەسەدی بێ لێڤەرێج بۆ قەرەبووکردنەوەی 27.55 لەسەد گەشەی پێویستە، بەڵام بە لێڤەرێجی 2 قات زیانەکە دەبێتە 43.2 لەسەد و قەرەبووکردنەوەی 76.06 لەسەد گەشەی دەوێت. بۆ گەڕانەوە لە 48033.77 بۆ لووتکەی 126199 دۆلاریش 162.73 لەسەد گەشە پێویستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ریسک و هەڵەکان کە دەبێت خۆیان لێ بەدور بگیریێت",
+     "t": [
+      "بەشی گشتی لە یاریی سکەدا ڕاستە چونکە ئەگەرەکان و ضریبەکان دیارن; لە بازاری ڕاستەقینەدا ئەم داتایانە خەمڵێنراون و بە وتەی MacLean، Thorp و Ziemba ژمێرکارییە لۆگاریتمییەکان زۆر هەستیارن بە هەڵەی خەمڵاندنی تێکڕا. کەواتە ئەو بەشە ژمێرکراوە لووتکەیە، نەک ئامانج.",
+      "لێڤەرێج، پرۆسەکە توندتر نا-ارگودیک دەکات: لیکویید بون دۆخێکی ڕکێشە کە ڕێڕەو بۆ هەمیشە دەبڕێت و هیچ تێکڕایەکی گرووپی قەرەبووی ناکاتەوە. مەرجی ڕوونی ئەگەری دابەزینی سەرمایە پێش چونەژوورەوە، ئەم دۆخە کۆنتڕۆڵ دەکات. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجەکان بە شێوەی لۆگاریتمی یان ضریبی گەشە تۆمار بکەن، نەک تێکڕای ژمێرەیی ڕێژەی سەدەکان.",
+    "بۆ هەر ستراتیژییەک، بەشی گشتی بژمێرن و تەنها بەشێک لەو بەکار بهێنن.",
+    "زۆرترین دابەزینی سەرمایەی قابیلی بەرگەگرتن و ئەگەری گەیشتن پێی پێش مامەڵە بنووسن.",
+    "ناوەڕاست و خراپترین ڕێڕەوە شێوەکاری کراوەکان لە پاڵ تێکڕادا ڕابگەیەنن.",
+    "پێش زیادکردنی لێڤەرێج، گەشەی پێویست بۆ قەرەبووکردنەوەی دابەزینێکی ئاسایی بژمێرن."
+   ],
+   "mistakes": [
+    "یەکخستنی «تێکڕای قازانجی مامەڵەگەران» یان تێکڕای بەکستەکان لەگەڵ ئەوەی کە هەژماری خودی کەسەکە ئەزموونی دەکات.",
+    "گەورەکردنی شوێن تەنها بەو هۆیەی کە ھیوای بیرکاریانەی هەر مامەڵەیەک ئەرێنییە.",
+    "مەرجدانان لە سەرووی گشتییەوە بە هیوا بە گەشەی خێراتر; لە کاتێکدا لە سەرووی ئەوەوە ریسکی زیاتر و گەشەی کەمتر دەبێت.",
+    "گوێپێنەدانی نایەکسانی زیان و قەرەبوو: دابەزینی ڕێژەیی و گەشەی پێویست بۆ گەڕانەوە یەکسان نین."
+   ],
+   "terms": [
+    [
+     "Ergodicity",
+     "ارگودیسیتی؛ خاسییەتی بڕێک کە تێکڕای کاتییەکەی لەگەڵ ھیوای بیرکاریانەکەیدا یەکسان بێت. سامان لە پرۆسە لێکدراوەکاندا ئەم خاسییەتەی نییە."
+    ],
+    [
+     "Kelly Criterion",
+     "پێوەری گشتی؛ هەڵبژاردنی بەشێک لە سەرمایە لە هەر مەرجێکدا کە ڕێژەی گەشەی لۆگاریتمیی درێژخایەن بەرز دەکاتەوە."
+    ],
+    [
+     "Fractional Kelly",
+     "بەشی گشتی؛ بەکارهێنانی بەشێک لە مەرجی گشتی بۆ گۆڕینەوەی بەشێک لە گەشە بە ئەمنیەتێکی زیاتر لە بەرانبەر هەڵەی خەمڵاندن و دابەزینی سەرمایە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1609,5 +1773,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:50+00:00"
+  }
  }
 }

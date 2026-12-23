@@ -393,6 +393,168 @@
      "بازده غیرعادی؛ تفاوت بازده واقعی با بازدهی که مدل مرجع برای آن روز انتظار دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Sports results and collective mood: Edmans' research on market returns following a national team's loss",
+   "dek": "Understand how the research by Edmans, García, and Norli utilized a national team's loss as a shock to collective mood, how its 49-basis-point effect measures against today's daily market volatility, and why this same collective mood is at a historical record in today's Crypto Fear & Greed Index.",
+   "sections": [
+    {
+     "h": "Context: The longest period of extreme fear and the slow return of calm to Wall Street",
+     "t": [
+      "The Crypto Fear & Greed Index has recorded below 10 every day from December 4 to 17; the previous longest single-digit streak was 8 days, from June 14 to 21, 2022. This index reached 5 on December 9, which is very close to the bottom of the 0 to 100 range, and as of that date, it had remained in the \"extreme fear\" zone for at least 27 consecutive days.",
+      "In the US stock market, the picture is different: according to site data, the VIX index closed at 17.0 on December 21 and fell -30.92 percent in one week; the S&P 500, with a close of 7349.16, rose 5.22 percent in one week, and the Russell 2000, with a close of 2695.66, rose 2.87 percent in the same period.",
+      "This dichotomy raises an old question: Does investors' \"collective mood,\" independent of fundamental news, move prices? To answer this, behavioral finance literature needed events that would shift collective mood but not be related to corporate cash flows; national football match results are among the best examples."
+     ]
+    },
+    {
+     "h": "Concept: A national loss as an exogenous shock to collective mood",
+     "t": [
+      "In their 2007 article in the Journal of Finance, Edmans, García, and Norli examined the stock market's reaction to sudden changes in investor mood. Relying on psychological evidence regarding the strong link between football results and individual mood, international football results are the primary variable for collective mood in this research.",
+      "The design logic is simple: the result of a national match contains no information about future corporate earnings, yet it affects millions of people simultaneously and in the same direction. If prices were determined entirely rationally, no significant abnormal return should be observed on the day after a loss.",
+      "The key point is asymmetry: the main finding of the research is the \"Loss Effect,\" meaning a significant market decline following a loss; a win does not create a mirror image of this."
+     ]
+    },
+    {
+     "h": "Research evidence: From football and sunshine to sentiment indices",
+     "t": [
+      "The central finding of Edmans and his colleagues is that the market experiences a significant decline after a football loss; for example, a loss in the knockout stage of the World Cup leads to an abnormal return of −49 basis points the following day. This effect is stronger in small-cap stocks and in more important games, remains robust when changing the methodology, and is also observed after international cricket, rugby, and basketball games.",
+      "In 2003, Hirshleifer and Shumway tested the same idea with morning sunshine in the city of the primary stock exchange of 26 countries from 1982 to 1997: sunshine had a highly significant correlation with stock returns, but rain and snow were ineffective after controlling for sunshine. More importantly, weather-based strategies required frequent trading, and relatively minor transaction costs wiped out their profits.",
+      "In 2006, Baker and Wurgler showed that waves of sentiment affect securities whose valuation is subjective and whose arbitrage is difficult: small, young, volatile, and loss-making stocks. Da, Engelberg, and Gao also showed with the FEARS index, based on household internet searches from 2004 to 2011, that this index predicts short-term return reversals and temporary increases in volatility."
+     ]
+    },
+    {
+     "h": "Analytical framework: How to measure a collective mood shock",
+     "t": [
+      "The event must be exogenous: it should have no direct link to earnings, interest rates, or economic policy; otherwise, the collective mood effect cannot be separated from the information effect.",
+      "Compare the effect size with normal daily volatility; an effect that is significant in the average of thousands of events may be lost in the noise on a single day.",
+      "Isolate the market segment: The theoretical and empirical expectation is that small and volatile stocks should be more sensitive to collective mood.",
+      "Before any practical conclusion, reduce transaction costs; the experience of weather research showed that a statistically significant effect is not necessarily exploitable."
+     ]
+    },
+    {
+     "h": "Example using today's data: The −49 basis point effect versus S&P 500 daily volatility",
+     "t": [
+      "Step 1, converting the effect to index units: An abnormal return of −49 basis points means a 0.49 percent decline. On the S&P 500's close of 7349.16 points, this effect is about 36.01 points, and for a hypothetical $100,000 portfolio, it means a $490 daily loss. On the Russell 2000 with a close of 2695.66, the same percentage is equivalent to 13.21 points.",
+      "Step 2, comparison with volatility: A VIX of 17.0 is the expected annual volatility. Assuming 252 trading days and an approximate square root of 15.87 (since 15.87 times 15.87 is about 251.86), the expected daily volatility is about 1.0712 percent. Thus, the loss effect is only about 0.4574 of a daily standard deviation.",
+      "Step 3, crypto collective mood: The current 14-day streak below 10 is 1.75 times the previous record of 8 days. However, that previous record did not have a uniform result: Bitcoin went from about $20,723 on June 21, 2022, to about $23,165 by July 21, which is an 11.78 percent gain, but it closed near $18,547 on September 21 of that same year, which is -10.5 percent relative to the starting point."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The Edmans effect is a statistical average over a large number of events in different countries; as the example showed, on a single day, it is less than half a daily standard deviation and is easily hidden under macro news. Transaction costs, as seen in the weather research, can also wipe out the entire advantage.",
+      "Extreme collective mood, whether in football or in the Fear & Greed Index, is not a reliable timing signal: after the 2022 fear record, Bitcoin's one-month and three-month paths went in two opposite directions. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before attributing a market move to collective mood, set aside the fundamental and macro news of that same day.",
+    "Compare the effect size with the implied daily standard deviation (from the VIX).",
+    "Examine the sensitivity of small and volatile stocks separately from the main index.",
+    "Subtract the round-trip transaction cost from the average effect.",
+    "Read sentiment indices together, not as a single number."
+   ],
+   "mistakes": [
+    "Generalizing the average of several hundred events to predict the market on the day after a specific game.",
+    "Assuming the win and loss effects are symmetrical; the research reports the loss effect.",
+    "Ignoring transaction costs in collective mood-based strategies.",
+    "Interpreting a fear record as a definitive sign of a price bottom."
+   ],
+   "terms": [
+    [
+     "Investor Sentiment",
+     "Investor sentiment; a belief or collective mood that is not justified by fundamental information and affects securities that are difficult to value more heavily."
+    ],
+    [
+     "Loss Effect",
+     "Loss effect; the negative abnormal return of a country's stock market on the trading day following its national team's loss."
+    ],
+    [
+     "Abnormal Return",
+     "Abnormal return; the difference between the actual return and the return that the reference model expects for that day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئەنجامە وەرزشییەکان و باری دەروونیی بەکۆمەڵ: توێژینەوەکەی Edmans دەربارەی گەڕانەوەی بازاڕ دوای دۆڕانی تیمی نیشتمانی",
+   "dek": "تێبگە لەوەی کە توێژینەوەکەی Edmans، García و Norli چۆن دۆڕانی تیمی نیشتمانی وەک شۆکێکی باری دەروونیی بەکۆمەڵ بەکاردەهێنێت، کاریگەریی 49 خاڵی بنەڕەتییەکەی چەندە بەرامبەر بە گۆڕانکاریی ڕۆژانەی بازاڕی ئەمڕۆ، و بۆچی هەمان باری دەروونی لە پێوەرەکانی ترس و تەمای کریپتۆی ئەمڕۆدا لە ئاستێکی پێوانەییدایە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: درێژترین ماوەی ترسی توند و گەڕانەوەی ئارامی بۆ وال ستریت",
+     "t": [
+      "پێوەری ترس و تەمای کریپتۆ لە 4 تا 17ی کانوونی یەکەم هەموو ڕۆژێک لە خوار 10 تۆمار کراوە؛ درێژترین زنجیرەی تاکە ژمارەی پێشوو 8 ڕۆژ بوو، لە 14 تا 21ی حوزەیرانی 2022. ئەم پێوەرە لە 9ی کانوونی یەکەم گەیشتە 5 کە زۆر نزیکە لە بنکەی مەودای 0 تا 100 و لەو ڕێکەوتەدا لانیکەم 27 ڕۆژ بە بەردەوامی لە مەودای «ترسی توند» مابووەوە.",
+      "لە بازاڕی پشکەکانی ئەمریکادا وێنەکە جیاوازە: بەپێی داتای ماڵپەڕەکە، پێوەری VIX لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا و لە یەک هەفتەدا -30.92٪ دابەزی؛ S&P 500 بە داخستنی 7349.16 لە یەک هەفتەدا 5.22٪ و Russell 2000 بە داخستنی 2695.66 لە هەمان ماوەدا 2.87٪ بەرز بوونەوە.",
+      "ئەم دووانەییە پرسیارێکی کۆن دەورووژێنێت: ئایا «باری دەروونیی» وەبەرهێنەران، سەربەخۆ لە هەواڵە بنەڕەتییەکان، نرخەکان دەجووڵێنێت؟ ئەدەبیاتی دارایی ڕەفتاری بۆ وەڵامدانەوە، پێویستی بە ڕووداوانێک بوو کە باری دەروونیی بەکۆمەڵ بگۆڕن بەڵام پەیوەندییان بە تێچووی نەختینەی کۆمپانیاکانەوە نەبێت؛ ئەنجامی یارییە نیشتمانییەکانی تۆپی پێ یەکێکە لە باشترین نموونەکان."
+     ]
+    },
+    {
+     "h": "چەمک: دۆڕانی نیشتمانی وەک شۆکێکی دەرەکیی باری دەروونیی بەکۆمەڵ",
+     "t": [
+      "Edmans، García و Norli لە وتارەکەی ساڵی 2007یان لە Journal of Finance کاردانەوەی بازاڕی پشکەکانیان بەرامبەر بە گۆڕانکارییە لەناکاوەکانی باری دەروونیی وەبەرهێنەران لێکۆڵینەوە کرد. بە پشتبەستن بە بەڵگە دەروونییەکان دەربارەی پەیوەندیی بەهێزی ئەنجامی تۆپی پێ و باری دەروونیی تاکەکان، ئەنجامە نێودەوڵەتییەکانی تۆپی پێ گۆڕاوە سەرەکییەکەی باری دەروونیی بەکۆمەڵە لەم توێژینەوەیەدا.",
+      "لۆژیکی دیزاینەکە سادەیە: ئەنجامی یارییەکی نیشتمانی هیچ زانیارییەکی دەربارەی قازانجی داهاتووی کۆمپانیاکان تێدا نییە، بەڵام ملیۆنان کەس بە یەک کات و بە یەک ئاراستە کاریگەر دەکات. ئەگەر نرخەکان بە تەواوی بە عەقڵانی دیاری بکرێن، ڕۆژی دوای دۆڕان نابێت گەڕانەوەیەکی نائاسایی (Abnormal Return)ی بەرچاو ببینرێت.",
+      "خاڵی سەرەکی نەبوونی هاوسەنگییە: دۆزینەوە سەرەکییەکەی توێژینەوەکە «کاریگەریی دۆڕان» (Loss Effect)ە، واتە دابەزینی بەرچاوی بازاڕ دوای دۆڕان؛ بردنەوە، وێنەیەکی هاوشێوەی ئەوە دروست ناکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە تۆپی پێ و خۆرەوە تا پێوەرەکانی هەست و سۆز",
+     "t": [
+      "دۆزینەوەی سەرەکیی Edmans و هاوکارانی ئەوەیە کە دوای دۆڕان لە تۆپی پێدا، بازاڕ دابەزینێکی بەرچاوی هەیە؛ بۆ نموونە، دۆڕان لە قۆناغی دەرکردنی جامی جیهانی دەبێتە هۆی گەڕانەوەی نائاسایی ڕۆژی دواتر بە بڕی −49 خاڵی بنەڕەتی. ئەم کاریگەرییە لە پشکە بچووکەکان و لە یارییە گرنگترەکاندا بەهێزترە، بە گۆڕینی میتۆدۆلۆژیای لێکۆڵینەوەکە هەر بە جێگیری دەمێنێتەوە و دوای یارییە نێودەوڵەتییەکانی کریکێت، ڕاگبی و باسکەیشدا دەبینرێت.",
+      "Hirshleifer و Shumway لە 2003 هەمان بیرۆکەیان بە خۆری بەیانیان لە شاری بۆرسەی سەرەکیی 26 وڵات لە ماوەی 1982 تا 1997 تاقی کردەوە: خۆر پەیوەندییەکی زۆر بەهێزی لەگەڵ گەڕانەوەی پشکەکان هەبوو، بەڵام باران و بەفر دوای کۆنتڕۆڵکردنی خۆر بێکاریگەر بوون. خاڵی گرنگتر ئەوەیە کە ستراتیژییەکانی پشت بەستوو بە کەشوهەوا پێویستیان بە مامەڵەی زۆر بوو و تێچووە کەمەکانی مامەڵەکردن قازانجەکەیانی لەناو دەبرد.",
+      "Baker و Wurgler لە 2006 نیشانیان دا شەپۆلەکانی هەست و سۆز زیاتر کاریگەری لەسەر ئەو پشکانە دادەنێت کە نرخاندنیان زەینییە و ئاربیتراژکردنیان ئەستەمە: پشکە بچووک، گەنج، پڕ گۆڕانکاری و زیانبارەکان. Da، Engelberg و Gaoیش بە پێوەری FEARSی پشت بەستوو بە گەڕانی ئینتەرنێتی خێزانەکان لە 2004 تا 2011 نیشانیان دا ئەم پێوەرە گەڕانەوەی کورتخایەنی قازانج و بەرزبوونەوەی کاتیی گۆڕانکارییەکان پێشبینی دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چۆن شۆکێکی باری دەروونیی بەکۆمەڵ بپێوین",
+     "t": [
+      "ڕووداوەکە دەبێت دەرەکی بێت: هیچ پەیوەندییەکی ڕاستەوخۆی بە قازانج، ڕێژەی سوود یان سیاسەتی ئابوورییەوە نەبێت، ئەگینا کاریگەریی باری دەروونیی بەکۆمەڵ لە کاریگەریی زانیارییەکان جیا ناکرێتەوە.",
+      "قەبارەی کاریگەرییەکە بە گۆڕانکاریی ئاسایی ڕۆژانە بەراورد بکە؛ کاریگەرییەک کە لە تێکڕای هەزاران ڕووداودا بەرچاوە، لە ڕۆژێکی دیاریکراودا ڕەنگە لە ناو ژاوەژاوەکەدا ون ببێت.",
+      "بەشی بازاڕەکە جیا بکەرەوە: چاوەڕوانیی تیۆری و ئەزموونی ئەوەیە کە پشکە بچووک و پڕ گۆڕانکارییەکان، هەستیاریی زیاتریان بەرامبەر بە باری دەروونیی بەکۆمەڵ هەبێت.",
+      "پێش هەر ئەنجامگیرییەکی کردەیی، تێچووی مامەڵەکردن کەم بکەرەوە؛ ئەزموونی توێژینەوەی کەشوهەوا نیشانی دا کاریگەریی ئاماریی بەرچاو بە مەرج نییە سوودی لێ وەربگیرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی −49 خاڵی بنەڕەتی بەرامبەر بە گۆڕانکاریی ڕۆژانەی S&P 500",
+     "t": [
+      "هەنگاوی 1، گۆڕینی کاریگەرییەکە بۆ یەکەی پێوەر: گەڕانەوەی نائاسایی −49 خاڵی بنەڕەتی واتە دابەزینی 0.49٪. لەسەر داخستنی 7349.16ی S&P 500 ئەم کاریگەرییە نزیکەی 36.01 خاڵە و بۆ سەبەتەیەکی گریمانەیی 100000 دۆلاری، 490 دۆلار زیانی ڕۆژانە دەگەیەنێت. لەسەر Russell 2000 بە داخستنی 2695.66، هەمان ڕێژە بەرامبەرە بە 13.21 خاڵ.",
+      "هەنگاوی 2، بەراورد لەگەڵ گۆڕانکاری: VIXی 17.0 گۆڕانکاریی ساڵانەی چاوەڕوانکراوە. بە گریمانەی 252 ڕۆژی مامەڵەکردن و ڕەگی دووەمی نزیکەی 15.87 (چونکە 15.87 لە 15.87 نزیکەی 251.86یە)، گۆڕانکاریی ڕۆژانەی چاوەڕوانکراو نزیکەی 1.0712٪ە. کەواتە کاریگەریی دۆڕان تەنها نزیکەی 0.4574ی لادانی پێوانەیی ڕۆژانەیە.",
+      "هەنگاوی 3، باری دەروونیی کریپتۆ: زنجیرەی ئێستای 14 ڕۆژەی خوار 10، 1.75 هێندەی تۆماری پێشووی 8 ڕۆژەیە. بەڵام هەمان تۆماری پێشوو ئەنجامێکی یەکگرتووی نەبوو: بیتکۆین لە نزیکەی 20723 دۆلار لە 21ی حوزەیرانی 2022 تا 21ی تەمموز گەیشتە نزیکەی 23165 دۆلار کە 11.78٪ گەشەیە، بەڵام لە 21ی ئەیلوولی هەمان ساڵ نزیکەی 18547 دۆلار داخرا کە -10.5٪ بەراورد بە خاڵی دەستپێکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "کاریگەریی Edmans تێکڕایەکی ئامارییە لەسەر ژمارەیەکی زۆر ڕووداو لە وڵاتانی جیاوازدا؛ وەک نموونەکە نیشانی دا، لە ڕۆژێکی دیاریکراودا کەمتر لە نیوەی لادانی پێوانەیی ڕۆژانەیە و بە ئاسانی لە ژێر هەواڵە گەورەکاندا ون دەبێت. تێچووی مامەڵەکردنیش، وەک لە توێژینەوەی کەشوهەوادا بینرا، دەتوانێت تەواوی سوودەکە لەناو ببات.",
+      "باری دەروونیی سنووردار، چ لە تۆپی پێ و چ لە پێوەری ترس و تەما، ئاماژەیەکی متمانەپێکراوی کات دیاریکردن نییە: دوای تۆماری ترسی 2022، ڕێڕەوی یەک مانگە و سێ مانگەی بیتکۆین بە دوو ئاراستەی پێچەوانەدا ڕۆیشت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش ئەوەی جووڵەی بازاڕ بدەیتە پاڵ باری دەروونیی بەکۆمەڵ، هەواڵە بنەڕەتی و گەورەکانی هەمان ڕۆژ وەلا بنێ.",
+    "قەبارەی کاریگەرییەکە بە لادانی پێوانەیی ڕۆژانەی ناڕاستەوخۆ (لە VIX) بەراورد بکە.",
+    "هەستیاریی پشکە بچووک و پڕ گۆڕانکارییەکان جیا لە پێوەری گشتی لێکۆڵینەوە لێ بکە.",
+    "تێچووی چوون و هاتنی مامەڵەکردن لە تێکڕای کاریگەرییەکە کەم بکەرەوە.",
+    "پێوەرەکانی هەست و سۆز پێکەوە بخوێنەرەوە، نەک تەنها یەک ژمارەی دیاریکراو."
+   ],
+   "mistakes": [
+    "گشتاندنی تێکڕای چەند سەد ڕووداوێک بۆ پێشبینیکردنی بازاڕ لە سبەی یارییەکی دیاریکراودا.",
+    "بە هاوشێوە دانانی کاریگەریی بردنەوە و دۆڕان؛ توێژینەوەکە تەنها کاریگەریی دۆڕان ڕاپۆرت دەکات.",
+    "لەبەرچاونەگرتنی تێچووی مامەڵەکردن لە ستراتیژییەکانی پشت بەستوو بە باری دەروونیی بەکۆمەڵ.",
+    "لێکدانەوەی تۆماری ترس وەک نیشانەیەکی یەکلاکەرەوەی بنکەی نرخ."
+   ],
+   "terms": [
+    [
+     "Investor Sentiment",
+     "هەست و سۆزی وەبەرهێنەر؛ باوەڕ یان باری دەروونیی بەکۆمەڵ کە بە زانیارییە بنەڕەتییەکان پاساو ناهێنرێتەوە و زیاتر کاریگەری لەسەر ئەو پشکانە دادەنێت کە نرخاندنیان ئەستەمە."
+    ],
+    [
+     "Loss Effect",
+     "کاریگەریی دۆڕان؛ گەڕانەوەی نائاسایی نەرێنیی بازاڕی پشکەکانی وڵاتێک لە ڕۆژی مامەڵەکردنی دوای دۆڕانی تیمی نیشتمانیی ئەو وڵاتە."
+    ],
+    [
+     "Abnormal Return",
+     "گەڕانەوەی نائاسایی؛ جیاوازیی گەڕانەوەی ڕاستەقینە لەگەڵ ئەو گەڕانەوەیەی کە مۆدێلی سەرەکی بۆ ئەو ڕۆژە چاوەڕوانی دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2083,5 +2245,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:50+00:00"
+  }
  }
 }

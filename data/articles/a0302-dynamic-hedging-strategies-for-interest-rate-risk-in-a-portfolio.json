@@ -380,6 +380,168 @@
      "نسبت هجی که با واریانس و کوواریانس شرطی در طول زمان به‌روز می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Hedging Strategies for Interest Rate Risk in Portfolios",
+   "dek": "A theoretical and practical guide to dynamic interest rate risk hedging: from duration and DV01 matching to convexity adjustment and regime-based rebalancing, with step-by-step calculations on U.S. Treasury yields following the Federal Reserve rate hike in December 2026.",
+   "sections": [
+    {
+     "h": "Context: A 10 to 13 basis point shift in the 10-year yield in the two weeks following the rate hike",
+     "t": [
+      "The Federal Reserve raised the policy rate by a quarter of a percentage point, bringing it to the 4.00% to 4.25% range. In the week of the decision, the 10-year yield fell 13 basis points to 4.88%, but jumped 10 basis points the following week, closing December 18 at 4.98%; the 2-year yield was 4.81% on the same day. Data shows the 10-year yield at 5.02% on December 21 and the Dollar Index at 106.16 on the same day, with a one-month growth of 2.18%.",
+      "The futures market is pricing in an average rate of 4.64% by June 2027, compared to the current 4.14%, and the median forecast of FOMC members for the federal funds rate in 2027 is 4.6%. In such an environment, a bond portfolio or a mixed portfolio with a static hedge—set once and left alone—drifts away from its target risk with every shift of several dozen basis points."
+     ]
+    },
+    {
+     "h": "Concept: Duration, DV01, and why a hedge must be dynamic",
+     "t": [
+      "Duration is an attempt to quantify the fact that longer-term bonds experience larger price changes in response to rate changes. The first-order approximation of price change is equal to negative duration multiplied by the change in yield, and DV01, the dollar value of a one basis point change, expresses this same sensitivity in dollars. A hedger brings the portfolio's DV01 to the target level by selling Treasury futures contracts.",
+      "Dynamic hedging is necessary for two reasons. First, convexity: the relationship between price and yield is not linear, so duration changes as rates move, and the hedge ratio must be rebalanced. Second, regime change: the volatility and correlation of rates are not constant over time, and the optimal hedge ratio does not remain fixed."
+     ]
+    },
+    {
+     "h": "Research evidence: Convexity, time-varying hedge ratios, and hedge feedback in the market",
+     "t": [
+      "A study in Financial Management (1992) showed that the relative importance of convexity increases as rates fall and decreases as rates rise; convexity is usually small compared to duration but can become large. Therefore, at the current rate level near 5%, convexity adjustment is marginal for small shifts but cannot be ignored for large scenarios.",
+      "Kroner and Sultan (1993) estimated time-varying hedge ratios for currency futures using an error correction model and a GARCH error structure, showing that these ratios provide greater risk reduction than conventional models, and this risk reduction compensates for transaction costs for most investors. The logic of the method, i.e., updating the hedge ratio with conditional variance and covariance, is also applicable to interest rate futures.",
+      "Hanson (2014) showed that changes in mortgage bond duration act like a large shock to the amount of market interest rate risk and are a positive feedback mechanism that exacerbates rate volatility. Ang and Bekaert (2002) also found that regime-switching models of interest rates outperform single-regime models in out-of-sample forecasting. The common message: reactive hedgers are themselves part of the volatility they face."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four rules of dynamic hedging",
+     "t": [
+      "Define the target in terms of duration or DV01, not nominal amount: the number of futures contracts is equal to the difference between the portfolio's DV01 and the target, divided by the DV01 of each contract.",
+      "Rebalancing band: Instead of daily rebalancing, trade when the effective duration deviates from the target by more than a threshold; this threshold is determined by transaction costs and rate volatility.",
+      "Convexity scenario: For shifts larger than a few dozen basis points, add the convexity effect to the duration approximation.",
+      "Regime conditioning: In a high-volatility rate regime, tighten the band and increase the frequency of reviews; do the opposite in a calm regime."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical bond portfolio in December 2026",
+     "t": [
+      "Step 1, Risk size: Consider a hypothetical $1,000,000 portfolio with a hypothetical duration of 7. A 10 basis point jump in the 10-year yield in the week ending December 18 creates a $7,000 loss according to the duration approximation; the portfolio's DV01 is $700.",
+      "Step 2, Number of contracts: If the goal is to reduce duration to 4 and the DV01 of each futures contract is assumed to be $80, the DV01 must be reduced by $300, which is 3.75 contracts; by rounding to 4 contracts, the effective duration falls slightly below the target.",
+      "Step 3, Policy scenario with convexity: The gap between the rate priced for June 2027 and the current rate is 0.50 percentage points. With a duration of 7 and a hypothetical convexity of 60, the duration approximation is -3.5% and the convexity adjustment is 0.075%; the total change is -3.425%, meaning a $34,250 loss without a hedge.",
+      "Step 4, Need for rebalancing: After the same shift, the portfolio's dollar duration (based on initial value) decreases by approximately the convexity multiplied by the yield change: 0.30 units, meaning the DV01 is about $30 smaller. If the hypothetical rebalancing band is 0.25, this change crosses the band and the hedge must be reduced so that the portfolio is not over-hedged."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Basis and curve risk: Treasury futures are tied to a specific maturity, and if different parts of the curve do not move in unison, the DV01 hedge is not perfect; the 4.98% and 4.81% gap between the 10-year and 2-year on December 18 shows that the slope of the curve is an independent variable itself.",
+      "Mixed portfolio hedging: The correlation between stocks and bonds is not constant; in the week the S&P 500 rose, bond yields also rose. Design the interest rate hedge separately from equity risk.",
+      "Excessive rebalancing increases transaction costs, and in a tense market, the hedge flow itself can exacerbate rate movement; predetermine the band and frequency of rebalancing. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the portfolio's DV01 and the target in dollars.",
+    "Take the DV01 of each futures contract from the specifications of that specific maturity.",
+    "Add convexity adjustment for large scenarios.",
+    "Predetermine the rebalancing band based on cost and rate volatility.",
+    "Reclassify the rate volatility regime at each review."
+   ],
+   "mistakes": [
+    "Hedging based on nominal amount instead of DV01.",
+    "Assuming duration remains constant after a large rate move.",
+    "Ignoring curve slope risk when hedging with a single maturity.",
+    "Daily rebalancing without calculating costs."
+   ],
+   "terms": [
+    [
+     "DV01",
+     "The dollar value change of a position for a one basis point change in yield."
+    ],
+    [
+     "Convexity",
+     "The curvature of the price-yield relationship that causes duration to change as rates move."
+    ],
+    [
+     "Dynamic Hedge Ratio",
+     "A hedge ratio that is updated over time with conditional variance and covariance."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژیی هێجینگی دینامیکی بۆ مەترسیی ڕێژەی سوود لە پۆرتفۆلیۆدا",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ هێجینگی دینامیکی مەترسیی ڕێژەی سوود: لە هاوتەریبکردنی دێریشن (Duration) و DV01 تاوەکو چاککردنی چەماوەیی (Convexity) و ڕێکخستنەوەی بنەما لەسەر ڕێژیم، بە ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر قازانجی قەواڵە خەزێنەییەکانی ئەمریکا دوای بەرزکردنەوەی ڕێژەی سوود لەلایەن فیدراڵ ڕیزێڤ لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جووڵەی 10 تا 13 خاڵی بنەڕەتی (bp) لە قازانجی 10 ساڵە لە دوو هەفتەی دوای بەرزکردنەوەی ڕێژەی سوود",
+     "t": [
+      "فیدراڵ ڕیزێڤ ڕێژەی سیاسەتی بە چارەکێکی یەکەی سەدی بەرزکردەوە و گەیاندیە بازنەی 4.00 تا 4.25 لەسەد. لە هەفتەی بڕیارەکەدا، قازانجی 10 ساڵە 13 خاڵی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد، بەڵام هەفتەی دواتر 10 خاڵی بنەڕەتی بەرزبووەوە و 18ی کانوونی یەکەمی لە 4.98 لەسەد داخست؛ قازانجی 2 ساڵە لە هەمان ڕۆژدا 4.81 لەسەد بوو. داتای سایتەکە قازانجی 10 ساڵە لە 21ی کانوونی یەکەم بە 5.02 لەسەد و شاخصی دۆلار لە هەمان ڕۆژدا بە 106.16 بە گەشەی مانگانەی 2.18 لەسەد نیشان دەدات.",
+      "بازاڕی ئاتی (Futures) بە تێکڕا ڕێژەی 4.64 لەسەد تا حوزەیرانی 2027 لە بەرامبەر 4.14 لەسەدی ئێستا نرخاندن دەکات و ناوەندی پێشبینی ئەندامانی کۆمیتەی بازاڕی کراوە بۆ ڕێژەی سوودی فیدراڵ لە 2027 بەرامبەر 4.6 لەسەدە. لەم جۆرە ژینگەیەدا، پۆرتفۆلیۆی قەواڵە یان پۆرتفۆلیۆی تێکەڵاو بە هێجێکی جێگیر (Static) کە تەنها جارێک ڕێک بخرێت و بەجێبهێڵدرێت، بە هەر جووڵەیەکی چەند دەیەیی خاڵی بنەڕەتی لە مەترسیی ئامانجەکەی دوور دەکەوێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: دێریشن، DV01 و بۆچی هێج دەبێت دینامیکی بێت",
+     "t": [
+      "دێریشن (Duration) هەوڵێکە بۆ پێوانەکردنی ئەو ڕاستییەی کە قەواڵە درێژخایەنەکان لە بەرامبەر گۆڕانی ڕێژەی سوود، گۆڕانی گەورەتری نرخ ئەزموون دەکەن. نزیککراوەی پلەی یەکەمی گۆڕانی نرخ بەرامبەرە بە نێگەتیڤی دێریشن لێکدانی گۆڕانی قازانج و DV01، کە بەهای دۆلاریی گۆڕانی یەک خاڵی بنەڕەتییە، هەمان هەستیاری بە دۆلار دەردەبڕێت. هێجەر بە فرۆشتنی گرێبەستەکانی ئاتیی خەزێنە، DV01ی پۆرتفۆلیۆ دەگەیەنێتە ئاستی ئامانج.",
+      "هێجی دینامیکی (Dynamic Hedging) دوو هۆکاری هەیە. یەکەم چەماوەیی (Convexity): پەیوەندی نرخ و قازانج هێڵکاری نییە، بۆیە دێریشن بە جووڵەی ڕێژەی سوود دەگۆڕێت و ڕێژەی هێج دەبێت ڕێکبخرێتەوە. دووەم گۆڕانی ڕێژیم: نائارامی و پەیوەندیی ڕێژەکان لە درێژەی کاتدا جێگیر نین و ڕێژەی هێجی ئۆپتیمالیش جێگیر نامێنێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: چەماوەیی، ڕێژەی هێجی گۆڕاو لەگەڵ کات و کاردانەوەی هێج لە بازاڕدا",
+     "t": [
+      "توێژینەوەیەک لە Financial Management (1992) نیشانی دا گرنگیی ڕێژەیی چەماوەیی بە دابەزینی ڕێژەکان بەرز دەبێتەوە و بە بەرزبوونەوەی ڕێژەکان کەم دەبێتەوە؛ چەماوەیی بەزۆری لە بەرامبەر دێریشن بچووکە بەڵام دەکرێت گەورە ببێت. کەواتە لە ئاستی ڕێژەی ئێستا کە نزیکە لە 5 لەسەد، چاککردنی چەماوەیی بۆ جووڵە بچووکەکان لاوەکییە بەڵام بۆ سیناریۆ گەورەکان ناکرێت پشتگوێ بخرێت.",
+      "Kroner و Sultan (1993) بە مۆدێلی ڕاستکردنەوەی هەڵە و پێکهاتەی هەڵەی GARCH ڕێژەکانی هێجی گۆڕاو لەگەڵ کاتیان بۆ گرێبەستەکانی ئاتیی دراو مەزەندە کرد و نیشانیان دا ئەم ڕێژانە بەراورد بە مۆدێلە باوەکان کەمکردنەوەی مەترسیی زیاتر دەدەن و ئەم کەمکردنەوەی مەترسییە بۆ زۆربەی وەبەرهێنەران تێچووی مامەڵەکان قەرەبوو دەکاتەوە. لۆژیکی ڕێگاکە، واتە نوێکردنەوەی ڕێژەی هێج بە ڤاریانس و کۆڤاریانسی مەرجدار، بۆ ئاتییەکانی ڕێژەی سوودیش دەگوازرێتەوە.",
+      "Hanson (2014) نیشانی دا گۆڕانی دێریشن لە قەواڵە ڕەهنییەکان وەک شۆکێکی گەورە بۆ بڕی مەترسیی ڕێژەی سوودی بازاڕ کار دەکات و سازوکاری کاردانەوەی ئەرێنییە کە نائارامیی ڕێژەکان توندتر دەکات. Ang و Bekaert (2002)یش بۆیان دەرکەوت مۆدێلەکانی گۆڕانی ڕێژیمی ڕێژەی سوود لە پێشبینیکردنی دەرەکی لە مۆدێلە تاک ڕێژیمییەکان باشترن. پەیامی هاوبەش: هێجکەرە کاردانەوەییەکان خۆیان بەشێکن لەو نائارامییەی کە ڕووبەڕووی دەبنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار بنەمای هێجی دینامیکی",
+     "t": [
+      "ئامانجەکە بە دێریشن یان DV01 پێناسە بکەن، نەک بە بڕی ئەسمی: ژمارەی گرێبەستی ئاتی بەرامبەرە بە جیاوازیی DV01ی پۆرتفۆلیۆ و ئامانج دابەشکراو بەسەر DV01ی هەر گرێبەستێک.",
+      "باندی ڕێکخستنەوە: لە جیاتی ڕێکخستنەوەی ڕۆژانە، کاتێک دێریشن کاریگەر لە ئاستێکی دیاریکراو لە ئامانج دوورکەوتەوە مامەڵە بکەن؛ ئەم ئاستە بە تێچووی مامەڵەکان و نائارامیی ڕێژەکان دیاری دەکرێت.",
+      "سیناریۆی چەماوەیی: بۆ جووڵە گەورەتر لە چەند دەیەیی خاڵی بنەڕەتی، کاریگەریی چەماوەیی بۆ سەر نزیککراوەی دێریشن زیاد بکەن.",
+      "مەرجدارکردنی ڕێژیم: لە ڕێژیمی پڕ نائارامیی ڕێژەدا، باندەکە تەنگتر و ژمارەی پێداچوونەوەکان زیاتر بکەن؛ لە ڕێژیمی ئارامدا پێچەوانەکەی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆرتفۆلیۆی گریمانەیی قەواڵە لە کانوونی یەکەمی 2026",
+     "t": [
+      "هەنگاوی 1، قەبارەی مەترسی: پۆرتفۆلیۆی گریمانەیی 1000000 دۆلاری بە دێریشن گریمانەیی 7 لەبەرچاو بگرن. بازدانی 10 خاڵی بنەڕەتیی قازانجی 10 ساڵە لە هەفتەی کۆتایی 18ی کانوونی یەکەم، بەپێی نزیککراوەی دێریشن 7000 دۆلار زیان دروست دەکات؛ DV01ی پۆرتفۆلیۆ 700 دۆلارە.",
+      "هەنگاوی 2، ژمارەی گرێبەست: ئەگەر ئامانج کەمکردنەوەی دێریشن بۆ 4 بێت و DV01ی هەر گرێبەستێکی ئاتی بە گریمانە 80 دۆلار بێت، دەبێت DV01 بە بڕی 300 دۆلار کەم بکرێتەوە کە دەکاتە 3.75 گرێبەست؛ بە خڕکردنەوەی بۆ 4 گرێبەست، دێریشن کاریگەر کەمێک دەکەوێتە خوار ئامانجەکەوە.",
+      "هەنگاوی 3، سیناریۆی سیاسەتی لەگەڵ چەماوەیی: مەودای ڕێژەی نرخێنراو تا حوزەیرانی 2027 و ڕێژەی ئێستا 0.50 خاڵی بنەڕەتییە. بە دێریشن 7 و چەماوەیی گریمانەیی 60، نزیککراوەی دێریشن -3.5 لەسەد و چاککردنی چەماوەیی 0.075 لەسەد دەبێت؛ گۆڕانی کۆی گشتی -3.425 لەسەد، واتە 34250 دۆلار زیان بەبێ هێج.",
+      "هەنگاوی 4، پێویستی بە ڕێکخستنەوە: دوای هەمان جووڵە، دێریشن دۆلاریی پۆرتفۆلیۆ (بەپێی بەهای سەرەتایی) نزیکەی بە ئەندازەی چەماوەیی لێکدانی گۆڕانی قازانج کەم دەبێتەوە: 0.30 یەکە، واتە DV01 نزیکەی 30 دۆلار بچووکتر. ئەگەر باندی ڕێکخستنەوەی گریمانەیی 0.25 بێت، ئەم گۆڕانە لە باندەکە تێدەپەڕێت و هێجەکە دەبێت بچووکتر بکرێتەوە تا پۆرتفۆلیۆ زیاتر لە پێویست هێج نەکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەترسیی بنەما (Basis) و چەماوەیی: ئاتییەکانی خەزێنە بە وادەی دیاریکراو بەستراونەتەوە و ئەگەر بەشە جیاوازەکانی چەماوەکە بە یەکسانی نەجووڵێن، هێجی DV01 تەواو نییە؛ جیاوازیی 4.98 و 4.81 لەسەدی 10 و 2 ساڵە لە 18ی کانوونی یەکەم نیشان دەدات لاریی چەماوەکە خۆی گۆڕاوێکی سەربەخۆیە.",
+      "هێجی پۆرتفۆلیۆی تێکەڵاو: پەیوەندیی پشک و قەواڵە جێگیر نییە؛ لەو هەفتەیەی S&P 500 گەشەی کرد، قازانجی قەواڵەکانیش بەرزبووەوە. هێجی ڕێژەی سوود بە جیا لە مەترسیی پشک دیزاین بکەن.",
+      "ڕێکخستنەوەی زیاتر لە پێویست تێچووی مامەڵەکان بەرز دەکاتەوە و لە بازاڕی پڕ لە فشاردا، خۆی جەریانی هێج دەتوانێت جووڵەی ڕێژەکان توندتر بکات؛ باند و ژمارەی ڕێکخستنەوەکان لە پێشەوە دیاری بکەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "DV01ی پۆرتفۆلیۆ و ئامانج بە دۆلار تۆمار بکەن.",
+    "DV01ی هەر گرێبەستێکی ئاتی لە تایبەتمەندییەکانی هەمان وادە وەربگرن.",
+    "بۆ سیناریۆ گەورەکان چاککردنی چەماوەیی زیاد بکەن.",
+    "باندی ڕێکخستنەوە لەسەر بنەمای تێچوو و نائارامیی ڕێژە لە پێشەوە دیاری بکەن.",
+    "ڕێژیمی نائارامیی ڕێژە لە هەر پێداچوونەوەیەکدا دووبارە پۆلێن بکەنەوە."
+   ],
+   "mistakes": [
+    "هێج لەسەر بنەمای بڕی ئەسمی لە جیاتی DV01.",
+    "گریمانەی جێگیر مانەوەی دێریشن دوای جووڵەی گەورەی ڕێژە.",
+    "پشتگوێخستنی مەترسیی لاریی چەماوە لە هێجکردن بە یەک وادە.",
+    "ڕێکخستنەوەی ڕۆژانە بەبێ حیسابکردنی تێچوو."
+   ],
+   "terms": [
+    [
+     "DV01",
+     "گۆڕانی بەهای دۆلاریی پێگەیەک بەرامبەر بە یەک خاڵی بنەڕەتی گۆڕانی قازانج."
+    ],
+    [
+     "Convexity",
+     "چەماوەیی پەیوەندیی نرخ و قازانج کە دەبێتە هۆی گۆڕانی دێریشن بە جووڵەی ڕێژە."
+    ],
+    [
+     "Dynamic Hedge Ratio",
+     "ڕێژەی هێج کە بە ڤاریانس و کۆڤاریانسی مەرجدار لە درێژەی کاتدا نوێ دەکرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2114,5 +2276,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:16+00:00"
+  }
  }
 }

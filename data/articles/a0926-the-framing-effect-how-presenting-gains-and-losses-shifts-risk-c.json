@@ -385,6 +385,186 @@
      "ترکیب حساسیت بیشتر به زیان با ارزیابی مکرر پرتفوی که دارایی پرنوسان را ناخوشایندتر جلوه می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Framing Effect: How the Display of Profit, Loss, and Risk Preference Shifts",
+   "dek": "Learn how presenting a single data point as a profit or loss, or across a different time horizon, shifts risk preference, and how to curb this bias by quantifying frames on today's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: One Asset, Four Contradictory Narratives in One Week",
+     "t": [
+      "Bitcoin closed on December 22, 2026, at a closing price of USD 48,033.77. The same asset gained 6.63% in a day and 8.41% in a week, yet its one-month return was -21.6% and its one-year return was -45.8%. All four figures are correct; the difference lies solely in the frame chosen for display.",
+      "According to FXStreet, following its all-time high of USD 126,199 in October 2025, Bitcoin reached an annual low of USD 40,832 on December 5, sitting more than 65% away from its peak. Furthermore, the Crypto Fear & Greed Index stood at 5 out of 100 on December 9, remaining in the \"Extreme Fear\" zone for at least 27 consecutive days; an environment where the presentation of losses exerts the strongest impact on decisions.",
+      "Over the same period, the S&P 500 rose by 8.48% over one year. An investor viewing both assets on a single screen, depending on which interval column sits atop the report, derives a completely different narrative of \"profit\" and \"loss.\"",
+      "Framing is not restricted to cryptocurrencies. A December 10 report by the U.S. Bureau of Labor Statistics (BLS) showed that the CPI-U index fell by 0.1% on a monthly basis in November, while 12-month inflation stood at 3.7%; a single report that can be published with two contradictory headlines."
+     ]
+    },
+    {
+     "h": "Concept: Valuation Relative to a Reference Point, Not Final Wealth",
+     "t": [
+      "Tversky and Kahneman defined the Framing Effect in a 1981 article in Science as follows: the psychological principles that govern the perception of decision problems and the evaluation of probabilities and outcomes produce predictable shifts in preferences when the same problem is formulated in different ways. According to them, the dependence of preference on problem formulation poses a serious challenge for rational choice theory.",
+      "The theoretical root of this effect lies in Prospect Theory: value is assigned to gains and losses relative to a reference point rather than to final wealth; the value function is concave in the domain of gains and convex in the domain of losses, and this structure leads to risk-seeking behavior in the face of sure losses.",
+      "The cumulative version of this theory (1992) estimated the parameters: the median power of the value function for gains and losses was 0.88, and the median loss aversion coefficient (λ) was 2.25. The key takeaway is the fourfold pattern of risk: risk aversion for high-probability gains and risk-seeking for high-probability losses.",
+      "In financial markets, three frames are most common: the gain/loss frame (which reference point: entry price, all-time high, or yesterday's price), the time frame (daily, weekly, or annual evaluation window), and the unit frame (percentage versus dollar amount)."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Classical Experiments to Real Brokerage Accounts",
+     "t": [
+      "In the 1981 study, the reversal of preferences was demonstrated both in hypothetical and real monetary choices and in questions concerning human lives; meaning the framing effect is not sensitive to real sums of money and does not disappear when outcomes become real.",
+      "Thaler and Johnson (1990) showed that prior outcomes affect subsequent risk-taking, whereas normative theory considers only incremental outcomes important. Their two patterns are critical for the trader: the \"House Money effect\" following a profit, and the \"Break-even effect\" in which options offering a chance to recover losses become exceptionally attractive.",
+      "Benartzi and Thaler (1995), using the concept of \"Myopic Loss Aversion,\" explained that even long-term investors evaluate their portfolios frequently, and because they are more sensitive to losses than gains, the shorter the time frame, the more unappealing a volatile asset appears.",
+      "Odean (1998), by examining the records of 10,000 accounts at a discount brokerage, showed that investors have a strong propensity to sell winning stocks and hold losers—behavior that is not justified by the subsequent performance of the portfolio and results in lower after-tax returns for taxable accounts.",
+      "Summary of Evidence: Framing is not a calculation error, it is an error in selecting the reference point. Its remedy is also not more precise calculation, but fixing the reference point and evaluation window prior to decision-making."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Neutralizing Framing via Multi-Horizon Reporting and a Fixed Reference Point",
+     "t": [
+      "Step one, defining the reference point prior to entry: write down the entry price, holding horizon, and exit level so that the all-time high or yesterday's price cannot replace them later.",
+      "Step two, multi-horizon reporting: always view daily, weekly, monthly, and yearly returns side by side; displaying only a single horizon constitutes selective framing.",
+      "Step three, dual units simultaneously: record every result in both percentage and monetary terms, as percentages become magnified on a scaled-down base.",
+      "Step four, fixed evaluation frequency: per the finding of myopic loss aversion, limit portfolio reviews to a predetermined schedule rather than responding to every price movement.",
+      "Step five, the \"Would I enter today?\" test: evaluate the position as if you are deciding to enter today at the current price; this test neutralizes the break-even effect.",
+      "Quantitative rule: If the loss aversion coefficient is 2.25, a loss equivalent in size to a gain is felt roughly 2.25 times more heavily. Therefore, prior to any decision, calculate the expected value in monetary terms without emotional weighting, and use \"felt value\" solely to recognize your own psychological pressure."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: A Bitcoin Position in Four Frames",
+     "t": [
+      "Assume an investor bought a hypothetical USD 10,000 worth of Bitcoin one year ago. With a one-year return of -45.8%, the current position value is USD 5,420 and the monetary loss is USD 4,580.",
+      "The same position in the weekly frame: with an 8.41% weekly gain, the weekly dollar profit is USD 420.46; and in the daily frame with a 6.63% gain, the daily profit is USD 337.00. Seeing the weekly chart, the investor feels a sense of \"profit,\" whereas their position sits at a loss of approximately USD 4,580 relative to the entry price.",
+      "Felt value using a loss aversion coefficient of 2.25 (for simplicity, the 0.88 power curvature is ignored): in the annual frame, the USD 4,580 loss equates to negative 10,305 units of felt value, and in the weekly frame, the USD 420.46 profit equates to positive 420.46 units. The gap between the two frames for a single position is 9,884.54 units; this is the very pressure that can divorce a decision from analysis.",
+      "Reference point frame: To return to the entry price, with a return of -45.8%, a gain of 84.50% is required; however, if the reference point is the all-time high of USD 126,199, the distance from the price of USD 48,033.77 reaches 162.73%. Choosing the reference point, without any change in data, nearly doubles the magnitude of the \"psychological loss.\"",
+      "Key takeaway of the example: The necessary information for decision-making is identical across all four frames: current price and the future probability distribution. Past path is a sunk cost and merely alters the frame."
+     ]
+    },
+    {
+     "h": "Execution of Risk and Pitfalls to Avoid",
+     "t": [
+      "The most dangerous consequence of the loss frame is chasing the break-even point: when an option offers a chance to recover losses, it becomes exceptionally attractive, and the trader may increase position size or move the stop-loss.",
+      "In the phase of extreme fear, such as the reading of 5 on the Fear & Greed Index on December 9, moment-by-moment portfolio reviews impose a short-term frame and, per evidence of myopic loss aversion, unnecessarily degrade risk tolerance.",
+      "Take the unit frame seriously as well: the same inflation report showing a 0.1% monthly decline also reported 3.7% annual inflation. Prior to reacting to any headline, examine the interval and calculation base. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have I written down the reference point (entry price and horizon) prior to entry?",
+    "Have I viewed the return across all four horizons—daily, weekly, monthly, and yearly—side by side?",
+    "Have I recorded the result in both percentage and monetary amounts?",
+    "Does today's decision pass the \"If I entered today\" test?",
+    "Is the portfolio review frequency predetermined?"
+   ],
+   "mistakes": [
+    "Comparing the current price to the all-time high instead of the entry price and drawing an emotional conclusion from it.",
+    "Increasing volume to reach the break-even point following a large loss.",
+    "Taking on more risk than planned with \"house money\" after a few winning trades.",
+    "Prematurely selling winning positions and holding losers (disposition effect)."
+   ],
+   "terms": [
+    [
+     "Framing Effect",
+     "A predictable shift in preference when the same decision problem is formulated in different ways."
+    ],
+    [
+     "Reference Point",
+     "The level against which gains and losses are measured; in prospect theory, value pertains to change relative to this point, rather than final wealth."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "The combination of heightened sensitivity to losses with frequent portfolio evaluation that makes a volatile asset appear more unappealing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی چوارچێوەدانان (Framing): چۆنیەتیی نیشاندانی قازانج و زیان و گۆڕانی هەڵبژاردنی مەترسی",
+   "dek": "فێربن چۆن نیشاندانی داتا یەکێک لە قاڵبی قازانج یان زیان، یان لە ئاسۆیەکی کاتی جیاوازدا، پێشینەی مەترسی دەگۆڕێت و چۆن بە پێوانەکردنی چوارچێوەکان لەسەر داتای ئەمڕۆی بیتکۆین، ئەم لادانە کۆنتڕۆڵ بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سەرمایەیەک، چوار گێڕانەوەی دژبەیەک لە یەک هەفتەدا",
+     "t": [
+      "بیتکۆین لە ٢٢ی دیسەمبەری ٢٠٢٦ بە نرخی کۆتایی ٤٨٠٣٣.٧٧ دۆلار داخرا. هەمان سەرمایە لە یەک ڕۆژدا ٦.٦٣٪ و لە یەک هەفتەدا ٨.٤١٪ گەشەی کردووە، بەڵام قازانجی یەک مانگەی -٢١.٦٪ و قازانجی یەک ساڵەی -٤٥.٨٪ بووە. هەموو چوار ژمارەکە ڕاستن؛ جیاوازییەکە تەنها لەو چوارچێوەیەدایە کە بۆ نیشاندان هەڵدەبژێردرێت.",
+      "بەپێی ڕاپۆرتی FXStreet، بیتکۆین دوای بەرزترین ئاستی مێژوویی ١٢٦١٩٩ دۆلار لە ئۆکتۆبەری ٢٠٢٥، ڕۆژی ٥ی دیسەمبەر گەیشتە نزمترین ئاستی ساڵانەی ٤٠٨٣٢ دۆلار و زیاتر لە ٦٥٪ لە بەرزترین ئاستەکەی دوورکەوتەوە. پێوەرەی ترس و تەمای دراوە دیجیتاڵییەکانیش ڕۆژی ٩ی دیسەمبەر لەسەر ژمارە ٥ لە ١٠٠ وەستا و لانیکەم ٢٧ ڕۆژی بەدوای یەک لە مەودای «ترسی توند» مایەوە؛ ژینگەیەک کە تێیدا چۆنیەتیی نیشاندانی زیان زۆرترین کاریگەری لەسەر بڕیار هەیە.",
+      "لە هەمان ماوەدا، پێوەرەی S&P 500 لە یەک ساڵدا ٨.٤٨٪ بەرز بووەتەوە. ئەو وەبەرهێنەرەی کە هەردوو سەرمایەکە لە یەک لاپەڕەدا دەبینێت، بەپێی ئەوەی کام ستوونی ماوە لەسەر ڕاپۆرتەکە بێت، گێڕانەوەیەکی تەواو جیاواز لە «قازانج» و «زیان» وەردەگرێت.",
+      "چوارچێوەدانان تەنها بۆ دراوە دیجیتاڵییەکان نییە. ڕاپۆرتی ١٠ی دیسەمبەری ئیدارەی ئاماری کاری ئەمریکا (BLS) نیشانی دا کە پێوەرەی CPI-U لە نۆڤەمبەردا ٠.١٪ دابەزینی مانگانەی هەبووە، لە کاتێکدا هەڵاوسانی ١٢ مانگە ٣.٧٪ بووە؛ ڕاپۆرتێکی یەکگرتوو کە دەکرێت بە دوو سەردێڕی دژبەیەک بڵاوبکرێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: هەڵسەنگاندن بەپێی خاڵی وەرگرتن، نەک سەروەتی کۆتایی",
+     "t": [
+      "تڤێرسکی و کانێمان لە وتارەکەی ساڵی ١٩٨١ی گۆڤاری Science کاریگەریی چوارچێوەدانان (Framing Effect)-یان بەم شێوەیە پێناسە کرد: ئەو بنەما دەروونییانەی کە زاڵن بەسەر تێگەیشتن لە کێشەی بڕیاردان و هەڵسەنگاندنی ئەگەرەکان و دەرەنجامەکان، کاتێک کێشەیەکی یەکگرتوو بە شێوەی جیاواز دادەڕێژرێت، لادانێکی پێشبینیکراو لە پێشینەکاندا دروست دەکات. بە وتەی ئەوان، وابەستەیی پێشینە بە داڕشتنی کێشەکە، نیگەرانییەکی جیددییە بۆ تیۆریی هەڵبژاردنی عەقڵانی.",
+      "ڕەگی تیۆریی ئەم کاریگەرییە لە تیۆریی دیدگادایە (Prospect Theory): بەها دەدرێتە پاڵ قازانج و زیان بەپێی خاڵێکی وەرگرتن، نەک سەرمایەی کۆتایی؛ فانکشنی بەها لە ناوچەی قازانجدا چەماوە و لە ناوچەی زیاندا هەڵاوساوە و هەمان پێکهاتە دەبێتە هۆی مەترسی‌پەژراندن بەرامبەر بە زیانە یەکلاییەکان.",
+      "وەشانی کۆکراوەی ئەم تیۆرییە (١٩٩٢) پارامەترەکانی مەزەندە کرد: ناوەندی توانای فانکشنی بەها بۆ قازانج و زیان ٠.٨٨ و ناوەندی کۆفیسیێنتی زیان-نەویستی (λ) یەکسان بوو بە ٢.٢٥. دەرەنجامی گرنگ، نەخشی چوارینەی مەترسییە: مەترسی-نەویستی لە قازانجە ئەگەری بەرزەکان و مەترسی-پەژراندن لە زیانە ئەگەری بەرزەکان.",
+      "لە بازاڕی داراییدا سێ چوارچێوە باوترن: چوارچێوەی قازانج/زیان (کام خاڵی وەرگرتن: نرخی چوونەژوورەوە، بەرزترین ئاستی مێژوویی یان نرخی دوێنێ)، چوارچێوەی کاتی (ماوەی هەڵسەنگاندنی ڕۆژانە، هەفتانە یان ساڵانە) و چوارچێوەی یەکە (سەدی بەرامبەر بە بڕی دۆلاری)."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە تاقیکردنەوە کلاسیکییەکانەوە تا هەژمارە ڕاستەقینەکانی برۆکەری",
+     "t": [
+      "لە توێژینەوەی ١٩٨١دا، پێچەوانەبوونەوەی پێشینەکان هەم لە هەڵبژاردنە داراییە خەیاڵییەکان و هەم ڕاستەقینەکان و هەم لە پرسیارە پەیوەندیدارەکان بە ژیانی مرۆڤەکان نیشان درا؛ واتە کاریگەریی چوارچێوە هەستیار نییە بە بڕی ڕاستەقینەی پارە و بە ڕاستەقینەبوونی دەرەنجامەکان لەناو ناچێت.",
+      "تێیلەر و جۆنسن (١٩٩٠) نیشانیان دا دەرەنجامە پێشووەکان کاریگەرییان لەسەر مەترسی-پەژراندنی داهاتوو هەیە، لە کاتێکدا تیۆریی ستاندارد تەنها دەرەنجامی زیادە بە گرنگ دەزانێت. دوو نەخشی ئەوان بۆ بازرگان گرنگە: «کاریگەریی پارەی ماڵ» (House Money) دوای قازانج، و «کاریگەریی سەربەسەر» (Break-even) کە تێیدا ئەو بژاردانەی کە هەلی قەرەبووکردنەوەی زیان دەدەن بە تایبەتی سەرنجڕاکێش دەبن.",
+      "بێنارتی و تێیلەر (١٩٩٥) بە چەمکی «زیان-نەویستیی کورت-بینانە» (Myopic Loss Aversion) ڕوونیان کردەوە کە تەنانەت وەبەرهێنەری درێژخایەنیش پۆرتفۆلیۆکەی بەردەوام هەڵدەسەنگێنێت و چونکە بەرامبەر بە زیان هەستیارترە لە قازانج، هەرچەند چوارچێوەی کاتی کورتتر بێت، سەرمایەی پڕ-نوسان ناخۆشتر دەردەکەوێت.",
+      "ئۆدین (١٩٩٨) بە لێکۆڵینەوەی تۆمارەکانی ١٠,٠٠٠ هەژمار لە برۆکەرییەکی داشکاندندا نیشانی دا وەبەرهێنەران بە توندی ئارەزوویان هەیە پشکە قازانج-دەرەکان بفرۆشن و زیان-دەرەکان ڕابگرن؛ ڕەفتارێک کە بە ئەنجامی داهاتووی پۆرتفۆلیۆکە پاساو ناهێنرێتەوە و بۆ هەژمارە باج-گرەکان دەبێتە هۆی قازانجی کەمتر دوای باج.",
+      "کۆتاییهێنان بە بەڵگەکان: چوارچێوەدانان هەڵەی ژماردن نییە، هەڵەی هەڵبژاردنی خاڵی وەرگرتنە. چارەسەرەکەشی ژماردنی وردتر نییە، بەڵکو جێگیرکردنی خاڵی وەرگرتن و ماوەی هەڵسەنگاندنە پێش بڕیاردان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بێلایەنکردنی چوارچێوە بە ڕاپۆرتی فرە-ئاسۆ و خاڵی وەرگرتنی جێگیر",
+     "t": [
+      "هەنگاوی یەکەم، پێناسەکردنی خاڵی وەرگرتن پێش چوونەژوورەوە: نرخی چوونەژوورەوە، ئاسۆی ڕاگرتن و ئاستی دەرچوون بنووسن تا دواتر بەرزترین ئاستی مێژوویی یان نرخی دوێنێ جێگەی نەگرێتەوە.",
+      "هەنگاوی دووەم، ڕاپۆرتی فرە-ئاسۆ: قازانجی ڕۆژانە، هەفتانە، مانگانە و ساڵانە هەمیشە پێکەوە ببینن؛ نیشاندانی تەنها یەک ماوە هەمان چوارچێوەدانانی هەڵبژێردراوە.",
+      "هەنگاوی سێیەم، دوو یەکە بە هاوکات: هەر دەرەنجامێک هەم بە سەد و هەم بە بڕی پارە تۆمار بکەن، چونکە سەد لەسەر بنەمای بچووککراوە گەورە دەکرێت.",
+      "هەنگاوی چوارەم، فرێکوێنسی هەڵسەنگاندنی جێگیر: بەپێی دۆزینەوەی زیان-نەویستیی کورت-بینانە، پێداچوونەوەی پۆرتفۆلیۆ بە بەرنامەیەکی پێشوەختە دیاریکراو سنووردار بکەن، نەک بە هەر جوڵەیەکی نرخ.",
+      "هەنگاوی پێنجەم، تاقیکردنەوەی «ئەمڕۆ دەچوومە ژوورەوە؟»: پێگەکە بەو شێوەیە هەڵسەنگێنن کە وەک بڵێی ئەمڕۆ بە نرخی ئێستا بڕیاری چوونەژوورەوەتان هەیە؛ ئەم تاقیکردنەوەیە کاریگەریی سەربەسەر بێ-کاریگەر دەکات.",
+      "بنەمای پێوانەیی: ئەگەر کۆفیسیێنتی زیان-نەویستی ٢.٢٥ بێت، زیانێک بە ئەندازەی قازانجێک نزیکەی ٢.٢٥ هێندە قورستر هەست پێ دەکرێت. کەواتە پێش هەر بڕیارێک، بەهای چاوەڕوانکراو بە بڕی پارە و بێ کێشی هەستیاری بژمێرن و «بەهای هەستپێکراو» تەنها بۆ ناسینی فشاری دەروونی خۆتان بەکار بهێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێگەیەکی بیتکۆین لە چوار چوارچێوەدا",
+     "t": [
+      "وا دابنێن وەبەرهێنەرێک ساڵێک لەمەوبەر بڕی خەیاڵیی ١٠٠٠٠ دۆلار بیتکۆینی کڕیوە. بە قازانجی ساڵانەی -٤٥.٨٪، بەهای ئێستای پێگەکە ٥٤٢٠ دۆلار و زیانی پارەییەکەی ٤٥٨٠ دۆلارە.",
+      "هەمان پێگە لە چوارچێوەی هەفتانەدا: بە گەشەی ٨.٤١٪ی هەفتە، قازانجی دۆلاریی هەفتە ٤٢٠.٤٦ دۆلارە؛ و لە چوارچێوەی ڕۆژانەدا بە گەشەی ٦.٦٣٪، قازانجی ڕۆژ ٣٣٧.٠٠ دۆلار. وەبەرهێنەر بە بینینی نەخشەی هەفتانە هەستی «قازانج» دەکات، لە کاتێکدا پێگەکەی بەرامبەر بە نرخی چوونەژوورەوە نزیکەی ٤٥٨٠ دۆلار زیانی هەیە.",
+      "بەهای هەستپێکراو بە کۆفیسیێنتی زیان-نەویستی ٢.٢٥ (بۆ ئاسانکاری، چەماوەیی توانای ٠.٨٨ پشتگوێ خراوە): لە چوارچێوەی ساڵانەدا زیانی ٤٥٨٠ دۆلاری هاوتایە بە نێگەتیڤ ١٠٣٠٥ یەکە بەها هەست پێ دەکرێت و لە چوارچێوەی هەفتانەدا قازانجی ٤٢٠.٤٦ دۆلاری هاوتایە بە پۆزەتیڤ ٤٢٠.٤٦ یەکە. مەودای دوو چوارچێوەکە بۆ پێگەیەکی یەکگرتوو ٩٨٨٤.٥٤ یەکەیە؛ ئەمە هەمان ئەو فشارەیە کە دەتوانێت بڕیار لە شیکاری جیا بکاتەوە.",
+      "چوارچێوەی خاڵی وەرگرتن: بۆ گەڕانەوە بۆ نرخی چوونەژوورەوە، بە قازانجی -٤٥.٨٪، گەشەیەکی یەکسان بە ٨٤.٥٠٪ پێویستە؛ بەڵام ئەگەر خاڵی وەرگرتن بەرزترین ئاستی ١٢٦١٩٩ دۆلاری بێت، مەودای نرخی ٤٨٠٣٣.٧٧ دۆلار دەگاتە ١٦٢.٧٣٪. هەڵبژاردنی خاڵی وەرگرتن، بێ هیچ گۆڕانکارییەک لە داتاکەدا، ئەندازەی «زیانی دەروونی» نزیکەی دوو هێندە دەکات.",
+      "خاڵی سەرەکیی نموونەکە: زانیاریی پێویست بۆ بڕیار لە هەر چوار چوارچێوەکەدا یەکگرتووە: نرخی ئێستا و دابەشبوونی ئەگەری داهاتوو. ڕێگەی ڕابردوو تێچووی لەدەستچووە و تەنها چوارچێوەکە دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "مەترسیدارترین دەرەنجامی چوارچێوەی زیان، بەدواداچوونی خاڵی سەربەسەرە: کاتێک بژاردەیەک هەلی قەرەبووکردنەوەی زیان دەدات، بە تایبەتی سەرنجڕاکێش دەبێت و بازرگان ڕەنگە ئەندازەی پێگەکە گەورە بکات یان سنووری زیان بگۆڕێت.",
+      "لە قۆناغی ترسی تونددا، وەک خوێندنەوەی ٥ی پێوەرەی ترس و تەمای ٩ی دیسەمبەر، پێداچوونەوەی لەحزەیی پۆرتفۆلیۆ چوارچێوەی کورت-خایەن دەسەپێنێت و بەپێی بەڵگەکانی زیان-نەویستیی کورت-بینانە، تەحەمولی مەترسی بەبێ هۆ دادەبەزێنێت.",
+      "چوارچێوەی یەکەش بە جیددی وەربگرن: هەمان ڕاپۆرتی هەڵاوسانی کە دابەزینی مانگانەی ٠.١٪ی نیشان دا، هەڵاوسانی ساڵانەی ٣.٧٪یشی ڕاگەیاند. پێش کاردانەوە بەرامبەر بە هەر سەردێڕێک، ماوە و بنەمای ژماردنەکە بپشکنن. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا خاڵی وەرگرتن (نرخی چوونەژوورەوە و ئاسۆ)م پێش چوونەژوورەوە نووسیوە؟",
+    "ئایا قازانجم لە هەر چوار ئاسۆی ڕۆژانە، هەفتانە، مانگانە و ساڵانە پێکەوە بینیوە؟",
+    "ئایا دەرەنجامەکەم هەم بە سەد و هەم بە بڕی پارە تۆمار کردووە؟",
+    "ئایا بڕیاری ئەمڕۆ لە تاقیکردنەوەی «ئەگەر ئەمڕۆ دەچوومە ژوورەوە» تێدەپەڕێت؟",
+    "ئایا فرێکوێنسی پێداچوونەوەی پۆرتفۆلیۆ پێشوەختە دیاریکراوە؟"
+   ],
+   "mistakes": [
+    "بەراوردکردنی نرخی ئێستا لەگەڵ بەرزترین ئاستی مێژوویی لە جیاتی نرخی چوونەژوورەوە و دەرەنجامی هەستیاری لێی.",
+    "زیادکردنی قەبارە بۆ گەیشتن بە خاڵی سەربەسەر دوای زیانێکی گەورە.",
+    "مەترسی-پەژراندنی زیاتر لە بەرنامە بە «پارەی ماڵ» دوای چەند مامەڵەیەکی قازانج-دەر.",
+    "فرۆشتنی زووەوەی پێگە قازانج-دەرەکان و ڕاگرتنی زیان-دەرەکان (کاریگەریی ئارەزوومەندانە)."
+   ],
+   "terms": [
+    [
+     "Framing Effect",
+     "گۆڕانی پێشبینیکراوی پێشینە کاتێک کێشەیەکی بڕیاردانی یەکگرتوو بە شێوەی جیاواز دادەڕێژرێت."
+    ],
+    [
+     "Reference Point",
+     "ئاستێک کە قازانج و زیانی پێ دەپێورێت؛ لە تیۆریی دیدگادا بەها دەدرێتە پاڵ گۆڕان بەرامبەر بەم خاڵە، نەک سەروەتی کۆتایی."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵکردنی هەستیاریی زیاتر بەرامبەر بە زیان لەگەڵ هەڵسەنگاندنی بەردەوامی پۆرتفۆلیۆ کە سەرمایەی پڕ-نوسان ناخۆشتر نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1594,5 +1774,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:18+00:00"
+  }
  }
 }

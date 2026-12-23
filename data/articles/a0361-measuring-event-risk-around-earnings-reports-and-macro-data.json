@@ -464,6 +464,186 @@
      "بازده مازاد بالاتر بازار سهام در روزهای انتشار برنامه‌ریزی‌شدهٔ دادهٔ کلان نسبت به روزهای دیگر."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring event risk around earnings reports and macroeconomic data",
+   "dek": "An educational guide on quantifying event risk by isolating the variance of the report day from daily volatility, assessing macroeconomic data surprises, and measuring position sizing based on gap risk, using data from Micron, November employment, and this week's VIX.",
+   "sections": [
+    {
+     "h": "Context: A week of consecutive earnings reports and macroeconomic data",
+     "t": [
+      "December 2026 was a clear example of event clustering. On December 9, the Federal Reserve raised the target range for the interest rate by a quarter of a percentage point to 4% to 4.25%. Five days earlier, the November employment report showed a decline of 6,000 jobs, while the Reuters survey had expected approximately 90,000 new jobs.",
+      "During the week of December 7-11, the S&P 500 index fell 3.16% to close at 7066.17, and the VIX reached 23.25. However, at the latest site update, the S&P 500 is at 7349.16 and the VIX is at 17.0; this means that after passing through the events, the market has shed a large portion of the priced-in uncertainty.",
+      "At the stock level, Micron showed a classic example of \"Gap Risk\" on December 17: the stock rose more than 7% in the regular session, closed just below $860, and after the report was released, it reached approximately $790 in after-hours trading."
+     ]
+    },
+    {
+     "h": "Concept: Event risk is the variance released at a known moment",
+     "t": [
+      "Event risk is the portion of price risk whose timing is known in advance, but whose direction and magnitude are not. Its difference from daily volatility is that it is compressed into a jump; consequently, a stop-loss designed for continuous movements is bypassed by the price gap and executed at a worse price.",
+      "The key idea for measurement is variance decomposition: the total variance until an option's expiration is equal to the variance of normal days plus the variance of the event day. By having the implied volatility of a contract that encompasses the event and an estimate of the volatility of normal days, the event day's share can be isolated.",
+      "For macroeconomic data, the complementary metric is the \"standardized surprise\": the distance of the actual figure from the consensus, alongside its distance from the range of forecasts. A figure that falls outside the entire range of forecasts is considered a tail event."
+     ]
+    },
+    {
+     "h": "Research evidence: Event days are riskier and have higher returns",
+     "t": [
+      "Dubinsky, Johannes, Kock, and Seeger (2019, Review of Financial Studies), using models that separate earnings report day uncertainty from daily volatility, showed that the predicted price uncertainty on these days is quantitatively large, varies over time, and contains information about future return volatility.",
+      "Gao, Xing, and Zhang (2018, JFQA) found that at-the-money (ATM) straddles on stocks usually have negative returns, but a straddle bought 3 days before an earnings report yielded a significant 3.34% return; their interpretation is that investors underestimate the magnitude of uncertainty surrounding earnings reports.",
+      "Savor and Wilson (2013, JFQA), for the period 1958 to 2009, showed that the average excess stock return on macroeconomic data release days was 11.4 basis points, compared to 1.1 basis points on other days; that is, about 10.36 times higher. They estimate that more than 60% of the annual equity risk premium is earned on these days.",
+      "Ederington and Lee (1996, JFQA), in the options market for Treasury bonds, Eurodollars, and the German mark, showed that implied volatility before the release of important news contains its predicted effect, and after the release, with the resolution of uncertainty, it usually declines."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps for event risk budgeting",
+     "t": [
+      "Step 1, Calendar: List all scheduled events for the holding period (earnings reports, central bank meetings, employment, inflation) and identify their overlaps.",
+      "Step 2, Implied size: Using the variance decomposition method, extract the event day's standard deviation from the option price and compare it with the standard deviation of a normal day.",
+      "Step 3, Historical size: Place the actual gaps of similar past events alongside the implied figure; the larger number becomes the basis for the stress scenario.",
+      "Step 4, Position size: Adjust volume based on \"loss in the gap,\" not the stop-loss distance. A stop-loss on an event day is no guarantee of execution price."
+     ]
+    },
+    {
+     "h": "Example using today's data: Micron gap, employment surprise, and VIX at 17.0",
+     "t": [
+      "Step 1, Gap size: From the close near $860 to about $790 in after-hours trading, the change is (790 − 860) ÷ 860, which is about -8.14%. Another report had recorded the initial after-hours drop at 4.3%; meaning the gap deepened in a few hours.",
+      "Step 2, Fixed stop-loss: For a hypothetical $10,000 account with 1% risk, the loss budget is $100. If the hypothetical stop-loss is 3% below the price, the position size is 100 ÷ 0.03, which is about $3,333.33. With an -8.14% gap, the actual loss is 3,333.33 × 8.14 ÷ 100, which is about $271.33; 2.71 times the budget.",
+      "Step 3, Gap-based measurement: If the same $100 budget is divided by the 8.14% gap, the position size is 100 ÷ 8.14 × 100, which is about $1,228.5, less than half the size of Step 2.",
+      "Step 4, Variance decomposition (hypothetical numbers): Assume an option with 5 trading days to expiration that includes an earnings report has an implied annual volatility of 60% and normal day volatility of 40%. Total variance, i.e., the square of 60% multiplied by 5 and divided by 252, is 0.00714, and the variance of 4 normal days, i.e., the square of 40% multiplied by 4 and divided by 252, is 0.00254. The difference, 0.0046, is the event day variance. Its square root is about 6.78% (check: 0.0678 × 0.0678 = 0.0046), while the standard deviation of a normal day is about 2.52% (0.0252 × 0.0252 = 0.000635); meaning the event day has about 2.69 times the risk of a normal day.",
+      "Step 5, Macro surprise: The employment figure of -6,000 against a consensus of 90,000 means a negative surprise of 96,000 jobs. With the -78,000 job revision from two months prior, the fresh negative information reaches 174,000 jobs. The lowest forecast was 50,000; thus, the actual figure came in 56,000 jobs below the entire range. The dollar index moved from 105.14 to 104.86, i.e., about -0.27%, and the 10-year yield fell by approximately 4 basis points.",
+      "Step 6, Index normal day metric: VIX at 17.0 is equivalent to a daily standard deviation of about 17.0 ÷ 15.8745, i.e., 1.071% for the S&P 500; at the 7349.16 level, this is about 78.71 points. The VIX is about 26.88% lower compared to 23.25 on December 11; the same resolution of uncertainty after the event described by Ederington and Lee."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Implied volatility is not a perfect substitute for event risk; Gao et al. showed that the market sometimes underestimates the magnitude of uncertainty. Therefore, always compare the implied figure with the largest historical gap.",
+      "After-hours liquidity is low and its prices may change within a few hours; just as in Micron, the drop went from 4.3% to about 8%. Do not consider the initial after-hours figure as the end of the reaction.",
+      "The higher returns of event days in research are multi-decade averages and guarantee nothing about the next event; the goal of this framework is to measure and limit loss, not to predict direction. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have recorded all scheduled events for the holding period in the calendar.",
+    "You have isolated the event day standard deviation from the option price.",
+    "You have compared the implied figure with the largest historical gap of similar events.",
+    "You have calculated the position size based on the loss in the gap, not the stop-loss distance.",
+    "For macroeconomic data, you have noted the consensus and the range of forecasts before release."
+   ],
+   "mistakes": [
+    "Assuming that a stop-loss on the report day is executed exactly at the set price.",
+    "Reading the first after-hours reaction as the final reaction.",
+    "Ignoring the previous months' revisions in employment data and looking only at the current month's figure.",
+    "Using the index VIX to measure the event risk of a single stock."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "The portion of the total variance until option expiration that belongs to the event day and is obtained by subtracting the variance of normal days."
+    ],
+    [
+     "Gap Risk",
+     "The danger of a price jump from one level to another without trading in between, which executes a stop-loss at a worse price."
+    ],
+    [
+     "Standardized Surprise",
+     "The distance of the released figure from the consensus, measured by the dispersion or range of forecasts."
+    ],
+    [
+     "Announcement Premium",
+     "The higher excess return of the stock market on scheduled macroeconomic data release days compared to other days."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی ڕووداو لە دەوروبەری ڕاپۆرتەکانی قازانج و داتاکانی ئابووریی گشتی",
+   "dek": "فێرکاریی چەندێتی‌کردنی مەترسیی ڕووداو بە جیاکردنەوەی گۆڕانکاریی ڕۆژی ڕاپۆرت لە گۆڕانکاریی ڕۆژانە، پێوانەکردنی سەرسوڕمانیی داتای ئابووریی گشتی و پێوانەکردنی قەبارەی پۆزیسیۆن لەسەر بنەمای زیانی کەلێن (Gap)، بە بەکارهێنانی داتاکانی مایکرۆن، دامەزراندنی مانگی نۆڤەمبەر و VIXی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو هەفتەیەی کە ڕاپۆرتی قازانج و داتای ئابووریی گشتی بەدوای یەکدا هاتن",
+     "t": [
+      "دیسەمبەری 2026 نموونەیەکی ڕوونی چڕبوونەوەی ڕووداوەکان بوو. فیدراڵ ڕیزێڤ لە 9ی دیسەمبەر مەودای ئامانجی ڕێژەی سوودی بە چارەکێکی یەکەی سەدی بەرزکردەوە و گەیاندیە 4 بۆ 4 و چارەکێک لە سەد. پێنج ڕۆژ پێش ئەوە، ڕاپۆرتی دامەزراندن بۆ مانگی نۆڤەمبەر کەمبوونەوەی 6,000 هەلی کاری نیشاندا، لە کاتێکدا ڕاپرسیی ڕۆیتەرز چاوەڕوانی نزیکەی 90,000 هەلی کاری نوێی دەکرد.",
+      "لە هەفتەی 7 بۆ 11ی دیسەمبەر، پێنوێنی S&P 500 بە دابەزینی 3.16 لە سەد لەسەر 7066.17 داخرا و VIX گەیشتە 23.25. بەڵام لە دوایین تۆماری سایتەکەدا، S&P 500 لەسەر 7349.16 و VIX لەسەر 17.0ە؛ واتە بازاڕ دوای تێپەڕاندنی ڕووداوەکان، بەشێکی گەورەی ئەو نادڵنیاییەی کە لە نرخەکاندا دانرابوو، بەتاڵی کردووەتەوە.",
+      "لە ئاستی پشکدا، مایکرۆن لە 17ی دیسەمبەر نموونەیەکی کلاسیکی «مەترسیی کەلێن» (Gap Risk)ی نیشاندا: پشکەکە لە دانیشتنی ئاساییدا زیاتر لە 7 لە سەد بەرزبووەوە، کەمێک کەمتر لە 860 دۆلار داخرا و دوای بڵاوبوونەوەی ڕاپۆرتەکە، لە مامەڵەکانی دوای بازاڕدا گەیشتە نزیکەی 790 دۆلار."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو واتە ئەو گۆڕانکارییەی (Variance) کە لە ساتێکی دیاریکراودا ئازاد دەبێت",
+     "t": [
+      "مەترسیی ڕووداو بەشێکە لە مەترسیی نرخ کە کاتی ڕوودانەکەی لە پێشەوە دیارە بەڵام ئاراستە و قەبارەکەی نا. جیاوازییەکەی لەگەڵ گۆڕانکاریی ڕۆژانەدا ئەوەیە کە لە بازدانێکی چڕدا کۆ دەبێتەوە؛ لە ئەنجامدا ستۆپ-لۆس (Stop-Loss) کە بۆ جووڵە بەردەوامەکان دیزاین کراوە، بەسەر کەلێنی نرخدا تێدەپەڕێت و بە نرخێکی خراپتر جێبەجێ دەبێت.",
+      "بیرۆکەی سەرەکی بۆ پێوانەکردن، جیاکردنەوەی گۆڕانکارییە: کۆی گۆڕانکاری تا کاتی پێگەیشتنی بژاردەیەک (Option) یەکسانە بە گۆڕانکاریی ڕۆژە ئاساییەکان لەگەڵ گۆڕانکاریی ڕۆژی ڕووداوەکە. بە هەبوونی گۆڕانکاریی ناڕاستەوخۆی (Implied Volatility) ئەو گرێبەستەی کە ڕووداوەکە دەگرێتەوە و خەمڵاندنێک بۆ گۆڕانکاریی ڕۆژە ئاساییەکان، دەکرێت پشکی ڕۆژی ڕووداوەکە جیا بکرێتەوە.",
+      "بۆ داتاکانی ئابووریی گشتی، پێوەرێکی تەواوکەر «سەرسوڕمانیی ستانداردکراو»ە: مەودای نێوان ژمارەی ڕاستەقینە لەگەڵ کۆدەنگیی بازاڕ، لەگەڵ مەودای نێوان پێشبینییەکان. هەر ژمارەیەک کە لە دەرەوەی تەواوی مەودای پێشبینییەکان بێت، وەک ڕووداوی پەراوێزی (Tail Event) هەژمار دەکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ڕۆژانی ڕووداو مەترسیدارتر و پڕقازانجترن",
+     "t": [
+      "دۆبینسکی، یۆهانێس، کەک و زیگەر (2019، Review of Financial Studies) بەو مۆدێلانەی کە نادڵنیایی ڕۆژی ڕاپۆرتی قازانج لە گۆڕانکاریی ڕۆژانە جیا دەکەنەوە، نیشانیاندا کە نادڵنیایی پێشبینیکراوی نرخ لەم ڕۆژانەدا لە ڕووی چەندێتییەوە گەورەیە، بە تێپەڕبوونی کات دەگۆڕێت و زانیاریی لەسەر گۆڕانکاریی داهاتووی قازانج هەیە.",
+      "گاو، شینگ و ژانگ (2018، JFQA) بۆیان دەرکەوت کە ستراڵەکانی لە شوێنی خۆی (ATM) لەسەر پشکەکان بەزۆری قازانجی نەرێنییان هەیە، بەڵام ئەو ستراڵەی کە 3 ڕۆژ پێش ڕاپۆرتی قازانج دەکرێت، قازانجێکی بەرچاوی 3.34 لە سەدی داوە؛ لێکدانەوەی ئەوان ئەوەیە کە وەبەرهێنەران قەبارەی نادڵنیایی دەوروبەری ڕاپۆرتی قازانج بە کەم دەخەمڵێنن.",
+      "ساوەر و ویڵسن (2013، JFQA) بۆ ماوەی 1958 تا 2009 نیشانیاندا کە تێکڕای قازانجی زیادەی پشکەکان لە ڕۆژانی بڵاوکردنەوەی داتای ئابووریی گشتی 11.4 خاڵی بنەڕەتی (bp) و لە ڕۆژانی تردا 1.1 خاڵی بنەڕەتی بووە؛ واتە نزیکەی 10.36 هێندە. بە خەمڵاندنی ئەوان زیاتر لە 60 لە سەدی قازانجی مەترسیی ساڵانەی پشکەکان لە هەمان ئەم ڕۆژانەدا بەدەست دێت.",
+      "ئەدێرینگتۆن و لی (1996، JFQA) لە بازاڕی بژاردەی قەواڵەی خەزێنە، یۆرۆدۆلار و مارکی ئەڵمانیدا نیشانیاندا کە گۆڕانکاریی ناڕاستەوخۆ پێش بڵاوکردنەوەی هەواڵە گرنگەکان، کاریگەریی پێشبینیکراوی خۆی تێدایە و دوای بڵاوکردنەوە، بە نەمانەوەی نادڵنیایی، بەزۆری کەم دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ بودجەدانانی مەترسیی ڕووداو",
+     "t": [
+      "هەنگاوی یەکەم، ڕۆژژمێر: هەموو ڕووداوە کاتدارەکانی ماوەی هەڵگرتن (ڕاپۆرتی قازانج، دانیشتنی بانکی ناوەندی، دامەزراندن، هەڵاوسان) لیست بکەن و یەکتربڕینیان دیاری بکەن.",
+      "هەنگاوی دووەم، قەبارەی ناڕاستەوخۆ: بە ڕێگەی جیاکردنەوەی گۆڕانکاری، لادانی پێوانەیی ڕۆژی ڕووداو لە نرخی بژاردەکە دەربهێنن و بەراوردی بکەن لەگەڵ لادانی پێوانەیی ڕۆژێکی ئاسایی.",
+      "هەنگاوی سێیەم، قەبارەی مێژوویی: کەلێنە ڕاستەقینەکانی ڕووداوە هاوشێوەکانی ڕابردوو لە تەنیشت ژمارە ناڕاستەوخۆکە دابنێن؛ ژمارە گەورەکە دەبێتە بنەمای سیناریۆی گوشار.",
+      "هەنگاوی چوارەم، قەبارەی پۆزیسیۆن: قەبارەکە بە «زیانی کەلێن» ڕێکبخەن، نەک بە مەودای ستۆپ-لۆس. ستۆپ-لۆس لە ڕۆژی ڕووداودا گەرەنتیی نرخی جێبەجێکردن نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەلێنی مایکرۆن، سەرسوڕمانیی دامەزراندن و VIX لە 17.0",
+     "t": [
+      "هەنگاوی 1، قەبارەی کەلێن: لە داخستنی نزیکەی 860 دۆلارەوە تا نزیکەی 790 دۆلار لە مامەڵەکانی دوای بازاڕدا، گۆڕانکارییەکە یەکسانە بە (790 - 860) ÷ 860 واتە نزیکەی نەرێنی 8.14 لە سەد. ڕاپۆرتێکی تر دابەزینی سەرەتایی دوای بازاڕی 4.3 لە سەد تۆمار کردبوو؛ واتە کەلێنەکە لە چەند کاتژمێرێکدا قووڵتر بووەوە.",
+      "هەنگاوی 2، ستۆپ-لۆسی جێگیر: بۆ هەژماری خەیاڵیی 10,000 دۆلاری بە مەترسیی 1 لە سەد، بودجەی زیان 100 دۆلارە. ئەگەر ستۆپ-لۆسی خەیاڵی 3 لە سەد لە خوار نرخی ئێستا بێت، قەبارەی پۆزیسیۆن 100 ÷ 0.03 واتە نزیکەی 3333.33 دۆلار دەبێت. بە کەلێنی نەرێنی 8.14 لە سەدی، زیانی ڕاستەقینە 3333.33 × 8.14 ÷ 100 واتە نزیکەی 271.33 دۆلارە؛ 2.71 هێندەی بودجەکە.",
+      "هەنگاوی 3، پێوانەکردن لەسەر بنەمای کەلێن: ئەگەر هەمان بودجەی 100 دۆلاری بەسەر کەلێنی 8.14 لە سەدیدا دابەش بکرێت، قەبارەی پۆزیسیۆن 100 ÷ 8.14 × 100 واتە نزیکەی 1228.5 دۆلارە، واتە کەمتر لە نیوەی قەبارەی هەنگاوی 2.",
+      "هەنگاوی 4، جیاکردنەوەی گۆڕانکاری (ژمارەی خەیاڵی): گریمان بژاردەیەک بە 5 ڕۆژی مامەڵەکردن تا کاتی پێگەیشتن کە ڕاپۆرتی قازانج دەگرێتەوە، گۆڕانکاریی ناڕاستەوخۆی ساڵانەی 60 لە سەد و گۆڕانکاریی ڕۆژە ئاساییەکان 40 لە سەد بێت. کۆی گۆڕانکاری، واتە چوارگۆشەی 60 لە سەد لێکدانی 5 و دابەشکردنی بەسەر 252، یەکسانە بە 0.00714 و گۆڕانکاریی 4 ڕۆژی ئاسایی، واتە چوارگۆشەی 40 لە سەد لێکدانی 4 و دابەشکردنی بەسەر 252، یەکسانە بە 0.00254. جیاوازییەکە، واتە 0.0046، گۆڕانکاریی ڕۆژی ڕووداوەکەیە. ڕەگی دووجای ئەو نزیکەی 6.78 لە سەدە (کۆنترۆڵ: 0.0678 × 0.0678 = 0.0046)، لە کاتێکدا لادانی پێوانەیی ڕۆژێکی ئاسایی نزیکەی 2.52 لە سەدە (0.0252 × 0.0252 = 0.000635)؛ واتە ڕۆژی ڕووداو نزیکەی 2.69 هێندەی ڕۆژێکی ئاسایی مەترسیی هەیە.",
+      "هەنگاوی 5، سەرسوڕمانیی ئابووریی گشتی: ژمارەی دامەزراندنی نەرێنی 6,000 بەرامبەر بە کۆدەنگیی 90,000 واتە سەرسوڕمانیی نەرێنیی 96,000 هەلی کار. بە ڕاستکردنەوەی نەرێنیی 78,000 هەلی کاری دوو مانگ لەمەوبەر، زانیارییە نەرێنییە تازەکە دەگاتە 174,000 هەلی کار. نزمترین پێشبینی 50,000 بوو؛ کەواتە ژمارە ڕاستەقینەکە 56,000 هەلی کار لە خوار تەواوی مەوداکە هات. پێنوێنی دۆلار لە 105.14 گەیشتە 104.86، واتە نزیکەی نەرێنی 0.27 لە سەد، و قازانجی 10 ساڵە نزیکەی 4 خاڵی بنەڕەتی دابەزی.",
+      "هەنگاوی 6، پێوەری ڕۆژی ئاسایی پێنوێن: VIX لە 17.0 بەرامبەرە بە لادانی پێوانەیی ڕۆژانەی نزیکەی 17.0 ÷ 15.8745 واتە 1.071 لە سەد بۆ S&P 500؛ لەسەر ئاستی 7349.16 واتە نزیکەی 78.71 یەکە. VIX بەراورد بە 23.25 لە 11ی دیسەمبەر نزیکەی 26.88 لە سەد نزمترە؛ هەمان نەمانەوەی نادڵنیایی دوای ڕووداوەکە کە ئەدێرینگتۆن و لی باسیان کردووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گۆڕانکاریی ناڕاستەوخۆ جێگرەوەیەکی تەواوی مەترسیی ڕووداو نییە؛ گاو و هاوکارانی نیشانیاندا کە بازاڕ هەندێک جار قەبارەی نادڵنیایی بە کەم دەخەمڵێنێت. کەواتە ژمارە ناڕاستەوخۆکە هەمیشە لەگەڵ گەورەترین کەلێنی مێژووییدا بەراورد بکەن.",
+      "نەقدینەیی لە مامەڵەکانی دوای بازاڕدا کەمە و نرخەکانی لەوانەیە لە چەند کاتژمێرێکدا بگۆڕێن؛ وەک ئەوەی لە مایکرۆن دابەزین لە 4.3 لە سەدەوە گەیشتە نزیکەی 8 لە سەد. ژمارەی سەرەتایی دوای بازاڕ بە کۆتایی کاردانەوەکە مەزانن.",
+      "قازانجی بەرزتری ڕۆژانی ڕووداو لە توێژینەوەکاندا تێکڕای چەند دەیەیە و هیچ شتێک بۆ ڕووداوی داهاتوو گەرەنتی ناکات؛ ئامانجی ئەم چوارچێوەیە پێوانەکردن و سنووردارکردنی زیانە، نەک پێشبینیکردنی ئاراستە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو ڕووداوە کاتدارەکانی ماوەی هەڵگرتنت لە ڕۆژژمێردا تۆمار کردووە.",
+    "لادانی پێوانەیی ڕۆژی ڕووداوت لە نرخی بژاردەکە جیا کردووەتەوە.",
+    "ژمارە ناڕاستەوخۆکەت لەگەڵ گەورەترین کەلێنی مێژوویی ڕووداوە هاوشێوەکان بەراورد کردووە.",
+    "قەبارەی پۆزیسیۆنت بە زیانی کەلێن حیساب کردووە، نەک بە مەودای ستۆپ-لۆس.",
+    "بۆ داتاکانی ئابووریی گشتی، کۆدەنگی و مەودای پێشبینییەکانت پێش بڵاوکردنەوە تێبینی کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە ستۆپ-لۆس لە ڕۆژی ڕاپۆرتدا بە وردی لەو نرخەدا جێبەجێ دەبێت کە دیاری کراوە.",
+    "خوێندنەوەی یەکەم کاردانەوەی دوای بازاڕ وەک کاردانەوەی کۆتایی.",
+    "پشتگوێخستنی ڕاستکردنەوەی مانگەکانی پێشوو لە داتای دامەزراندندا و تەنها سەیرکردنی ژمارەی مانگی ئێستا.",
+    "بەکارهێنانی VIXی پێنوێن بۆ پێوانەکردنی مەترسیی ڕووداوی پشکێکی تاک."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "بەشێک لە کۆی گۆڕانکاری تا کاتی پێگەیشتنی بژاردە کە دەگەڕێتەوە بۆ ڕۆژی ڕووداو و لە کەمکردنەوەی گۆڕانکاریی ڕۆژە ئاساییەکان بەدەست دێت."
+    ],
+    [
+     "Gap Risk",
+     "مەترسیی بازدانی نرخ لە ئاستێکەوە بۆ ئاستێکی تر بەبێ مامەڵەکردن لە ناوەڕاستدا، کە ستۆپ-لۆس لە نرخێکی خراپتردا جێبەجێ دەکات."
+    ],
+    [
+     "Standardized Surprise",
+     "مەودای نێوان ژمارەی بڵاوکراوە لەگەڵ کۆدەنگی، پێوانەکراو بە پەرتبوون یان مەودای پێشبینییەکان."
+    ],
+    [
+     "Announcement Premium",
+     "قازانجی زیادەی بەرزتری بازاڕی پشکەکان لە ڕۆژانی بڵاوکردنەوەی پلاندانراوی داتای ئابووریی گشتی بەراورد بە ڕۆژانی تر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1683,5 +1863,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:28+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:34+00:00"
+  }
  }
 }

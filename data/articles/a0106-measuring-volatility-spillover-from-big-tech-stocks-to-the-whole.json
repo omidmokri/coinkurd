@@ -386,6 +386,180 @@
      "مدلی که همبستگی میان دارایی‌ها را در هر دوره بر پایهٔ نوسان شرطی به‌روز می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility spillover from large-cap tech stocks to the entire Nasdaq index",
+   "dek": "Learn how to measure the share of a few tech giants in the total volatility of the Nasdaq 100 index using weight, beta, and forecast error variance decomposition, and why correlations during high-volatility periods should not be read without adjustment.",
+   "sections": [
+    {
+     "h": "Context: The week where four stocks determined the index's direction",
+     "t": [
+      "In the week ending December 21, 2026, the Nasdaq 100 (NDX) index closed at 27897.92 units with a 7.5% gain; during the same week, Nvidia rose 14.42% and Microsoft rose 7.14%. A month prior, the picture was the opposite: Microsoft's one-month return is -7.93% and Nvidia's is -3.11%.",
+      "The pressure before this rebound began from the semiconductor chain. The Philadelphia Semiconductor Index fell 17.1% in November, and Margin Debt decreased by $87.6 billion in the same month. On December 17, Micron stock also fell 4.3% after-hours despite $63.61 billion in quarterly revenue, and SanDisk and SK hynix shares retreated more than 5% before the opening bell.",
+      "The VIX fear index was around 26 on December 10 and is now at 17.0. This article's question is exactly this: what portion of these ups and downs \"spills over\" from a few large stocks to the entire index, and how can it be quantified?"
+     ]
+    },
+    {
+     "h": "Concept: Weight concentration, beta, and directional spillover",
+     "t": [
+      "The Nasdaq 100 index is market-cap weighted, and its rules impose caps: no company's weight should exceed 24%, and the sum of weights of companies each exceeding 4.5% should not exceed 48%. However, high concentration remains: Apple has 12.17%, Microsoft 8.36%, Nvidia 7.94%, and Amazon 7.24% weight; meaning four names make up 35.71% of the index.",
+      "A stock's actual share of index risk is not just its weight; it is the product of its weight and its beta relative to the index (Component Contribution to Variance). A stock with low weight but high beta can generate more volatility than its weight suggests.",
+      "Volatility Spillover goes one step further: it asks what share of the index's future volatility forecast error is explained by today's shock in stock A's volatility. Diebold and Yilmaz constructed this metric from forecast error variance decomposition in a VAR model, and in their 2012 version, they generalized it so that it is not sensitive to the ordering of variables and also provides \"directional\" spillover (from which to which)."
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility spillover is jumpy, not trending",
+     "t": [
+      "Diebold and Yilmaz (2009) showed in 19 global stock markets that return spillover has a slow, upward trend, but volatility spillover has no trend and appears as clear jumps. Practical takeaway: spillover should be measured in rolling windows, not with a single fixed number.",
+      "Gabaix (2011) showed that when the distribution of firm sizes is fat-tailed, firm-specific shocks do not cancel out in aggregation; idiosyncratic movements of the 100 largest US firms explain about one-third of output growth volatility. This same \"granular\" logic in an index with concentrated weights turns a stock's idiosyncratic shock into the index's systematic risk.",
+      "Forbes and Rigobon (2002) warned that heteroskedasticity biases correlation-based spillover tests; after adjustment, the increase in correlation during crises almost disappeared, and they termed it \"interdependence.\" For time-varying correlation, Engle's (2002) DCC model combines the flexibility of univariate GARCH with a simple model for correlations."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers of measurement, from simple to model-based",
+     "t": [
+      "First layer, return decomposition: Approximate each name's share of the index's weekly movement by the product of weight and return, and compare it with its weight.",
+      "Second layer, variance contribution: Construct the rolling beta of each stock and report weight × beta as its share of index risk.",
+      "Third layer, directional spillover: Fit a VAR model on the daily volatility of large stocks and the index, and using generalized variance decomposition, track the \"received from others\" and \"transmitted to others\" shares in a rolling window.",
+      "Read all three layers together: If a name's return contribution is greater than its weight and its transmitted spillover has also jumped, the index has effectively become \"leveraged\" to that name; this state is more common during earnings report weeks or chip supply chain news."
+     ]
+    },
+    {
+     "h": "Example on today's data: Nvidia and Microsoft's share of the 7.5% growth",
+     "t": [
+      "1) Nvidia's approximate contribution to the index's weekly return is its return multiplied by its weight; dividing it by the index growth gives Nvidia a 15.27% share of the total movement. For Microsoft, the same calculation is 7.96%.",
+      "2) These two stocks together have generated 23.23% of the index's movement, while their combined weight is 16.3%; meaning the ratio of movement share to weight is 1.43.",
+      "3) Variance layer with hypothetical inputs: If Nvidia's annualized volatility is 50%, the index volatility is 25%, and their correlation is 0.8, Nvidia's beta is 1.6 and its contribution to index variance is 12.7%; approximately 1.6 times its weight.",
+      "4) Spillover layer with hypothetical number: If in a 10-day variance decomposition, 40% of the index volatility forecast error comes from its own shocks, 60% is \"received from others.\" Note that weights are as of December 23 and returns are for the week ending December 21; thus, the numbers in points 1 and 2 are approximate."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Do not read high-volatility period correlations without adjustment. The VIX has reached 17.0 from about 26 on December 10, meaning a -34.62% change; correlations estimated at the peak of fear, due to that same heteroskedasticity bias, likely overestimate spillover.",
+      "Volatility spillover is jumpy; a number that is low today may multiply in the next earnings report week. Drawing conclusions from a fixed window gives a calmer picture than reality. Weights also shift with annual rebalancing; the entry of new stocks in the December rebalancing changes the spillover matrix, and the model must be refitted with the new composition.",
+      "Generalized variance decomposition does not make the sum of rows exactly one and must be normalized; without it, comparing spillover at different times is misleading. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Obtain the index's daily weights from an up-to-date source and match their date with the date of the returns.",
+    "Compare each name's share of index movement with its weight.",
+    "Construct rolling beta and weight × beta contribution for large names.",
+    "Measure directional spillover in a rolling window, not a fixed window.",
+    "Adjust crisis-period correlations for heteroskedasticity."
+   ],
+   "mistakes": [
+    "Equating a stock's weight with its share of index risk.",
+    "Interpreting the increase in correlation at the peak of fear as true spillover.",
+    "Using variance decomposition sensitive to variable ordering without testing other orderings.",
+    "Ignoring the change in index composition after annual rebalancing."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of an asset's volatility forecast error variance that comes from the shocks of other assets."
+    ],
+    [
+     "Component Contribution",
+     "The product of weight and beta of a component; its share of the total portfolio or index variance."
+    ],
+    [
+     "Granular Hypothesis",
+     "A hypothesis that considers idiosyncratic shocks of very large firms as a source of part of the total volatility."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "A model that updates the correlation between assets in each period based on conditional volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی پەڕینەوەی ناسەقامگیری لە پشکە تەکنەلۆجییە گەورەکانەوە بۆ تەواوی پشکی ناسداک",
+   "dek": "فێرببن کە چۆن پشکی چەند زەبەلاحێکی تەکنەلۆجی لە ناسەقامگیریی تەواوی پشکی Nasdaq 100 بە بەکارهێنانی کێش، بیتا و شیکاریی ڤاریانسی هەڵەی پێشبینی دەپێون و بۆچی دەبێت هاوکێشەی قۆناغە پرناسەقامگیرییەکان بێ دەستکاری نەخوێنرێنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو هەفتەیەی کە تێیدا چوار پشک ئاراستەی پشکیان دیاری کرد",
+     "t": [
+      "لەو هەفتەیەی کە لە 21ی کانوونی یەکەمی 2026 کۆتایی هات، پشکی Nasdaq 100 (NDX) بە 7.5 کۆنت و بە بەرزبوونەوەوە لەسەر 27897.92 خاڵ داخرا؛ لە هەمان هەفتەدا پشکی انویدیا 14.42 کۆنت و مایکروسافت 7.14 کۆنت بەرز بوونەوە. مانگێک پێش ئەوە دیمەنەکە پێچەوانە بوو: قازانجی مانگانەی مایکروسافت -7.93 کۆنت و انویدیا -3.11 کۆنت بوو.",
+      "پەستانەکە پێش ئەم گەڕانەوەیە لە زنجیرەی نیوەگەیەنەرەکانەوە دەستی پێ کرد. پشکی نیوەگەیەنەری فیلادلفیا لە تشرینی دووەمدا 17.1 کۆنت دابەزی و قەرزەکانی هەژماری مەرجین (Margin Debt) لە هەمان مانگدا 87.6 ملیار دۆلار کەم بوونەوە. هەروەها لە 17ی کانوونی یەکەمدا پشکی مایکرۆن سەرەڕای داهاتی وەرزیی 63.61 ملیار دۆلاری، لەدوای داخستنی بازار 4.3 کۆنت دابەزی و پشکەکانی SanDisk و SK hynix پێش کردنەوەی بازار زیاتر لە 5 کۆنت پاشەکشەیان کرد.",
+      "پشکی ترسی VIX لە 10ی کانوونی یەکەمدا دەوروبەری 26 بوو و ئێستا لەسەر 17.0 جێگیرە. پرسیاری ئەم وتارە ئەوەیە: چ بەشێک لەم بەرز و نزمبوونەوانە لە چەند پشکێکی گەورەوە «دەپەڕێتەوە» بۆ سەر تەواوی پشکەکە و چۆن دەکرێت بکرێتە پێوەرێکی ژمارەیی؟"
+     ]
+    },
+    {
+     "h": "مفهوم: تمرکز وزنی، بتا و سرایت جهت‌دار",
+     "t": [
+      "پشکی ناسداک 100 لەسەر بنەمای بەهای بازار کێشەکەی دەستنیشان دەکرێت و ڕێساکانی سنور دەنێن: کێشی هیچ کۆمپانیایەک دەبێت لە 24 کۆنت زیاتر نەبێت و کۆی کێشی ئەو کۆمپانیایانەی کە هەر یەکەیان زیاتر لە 4.5 کۆنت کێشیان هەیە، دەبێت لە 48 کۆنت تێپەڕ نەبێت. لەگەڵ ئەوەشدا چڕی بە بەرزی دەمێنێتەوە: ئەپڵ 12.17، مایکروسافت 8.36، انویدیا 7.94 و ئامازۆن 7.24 کۆنت کێشیان هەیە؛ واتە چوار ناو 35.71 کۆنتی پشکەکەن.",
+      "پشکی ڕاستەقینەی پشکێک لە مەترسیی پشکەکەدا تەنها کێشەکەی نییە؛ بەڵکو ئەنجامی لێکدانی کێشەکە لە بیتای بەرامبەر پشکەکە (بەشداریی پێکهاتەیی لە ڤاریانس یان Component Contribution). پشکێک کە کێشی کەم بێت بەڵام بیتای بەرز بێت دەتوانێت لە کێشی خۆی زیاتر ناسەقامگیری دروست بکات.",
+      "پەڕینەوەی ناسەقامگیری (Volatility Spillover) هەنگاوێک لە پێشترەوەیە: پرسیار ئەوە دەکات کە شۆکی ئەمڕۆ لە ناسەقامگیریی پشکی الف، چ بەشێک لە هەڵەی پێشبینیی ناسەقامگیریی پشکەکە لە ڕۆژانی داهاتوودا روون دەکاتەوە. دیبولد و ییلماز ئەم پێوەرەیان لە شیکاریی ڤاریانسی هەڵەی پێشبینی لە مۆدێلی VAR دا دروست کرد و لە وەشانی 2012 دا بە جۆرێک فراوانتریان کرد کە هەستیار نەبێت بە ڕیزبەندیی گۆڕاوەکان و پەڕینەوەی «ئاراستەدار» (لە کامەوە بۆ کام)ـیش دەربخات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پەڕینەوەی ناسەقامگیری پەرەسەندنە، نەک ڕەوتێکی جێگیر",
+     "t": [
+      "دیبولد و ییلماز (2009) لە 19 بازاڕی پشکی جیهاندا پیشانیان دا کە پەڕینەوەی قازانج ڕەوتێکی هێمن و بەرزبوونەوەی هەیە، بەڵام پەڕینەوەی ناسەقامگیری هیچ ڕەوتێکی نییە و وەک بازدانی ئاشکرا دەردەکەوێت. پەیامی پراکتیکی: دەبێت پەڕینەوە لە پەنجەرە خولاوەکاندا بپێورێت، نەک بە یەک ژمارەی جێگیر.",
+      "گابایکس (2011) پیشانی دا کاتێک دابەشبوونی قەبارەی کۆمپانیاکان ئەستووربێت، شۆکە تایبەتەکانی کۆمپانیاکان لە کۆکردنەوەدا پووچەڵ نابنەوە؛ جووڵە تایبەتەکانی 100 کۆمپانیای گەورەی ئەمریکا نزیکەی یەک لە سێی ناسەقامگیری گەشەی بەرهەمهینان ڕوون دەکەنەوە. هەر ئەم لۆژیکە «دانەیی» (Granular)ـیە لە پشکێکدا کە کێشی چڕبووەوەی هەیە، شۆکی تایبەتی پشکێک دەگۆڕێت بۆ مەترسیی سیستەماتیکی پشکەکە.",
+      "فۆربیس و ڕیگوبون (2002) هۆشدارییان دا کە نایەکسانیی ڤاریانس، تاقیکردنەوەکانی پەڕینەوەی پشتبەستوو بە هاوکێشەی هاوکاتی لار دەبەن؛ لەدوای ڕێکخستنەوە، بەرزبوونەوەی هاوکێشە لە قەیرانەکاندا نزیکەی نەما و ناویان لێ نا «پەیوەندیی دوولایەنە». بۆ هاوکێشەی گۆڕاو لە کاتدا، مۆدێلی DCCی انگڵ (2002) نەرمیی GARCHی یەک گۆڕاوی لەگەڵ مۆدێلێکی سادە بۆ هاوکێشەکان تێکەڵ دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ توێژی پێوانە، لە سادەوە تا مۆدێل تەوەر",
+     "t": [
+      "توێژی یەکەم، شیکاریی قازانج: پشکی هەر ناوێک لە جووڵەی هەفتانەی پشکەکە بە ئەنجامی لێکدانی کێش لە قازانج مەزەندە بکەن و لەگەڵ کێشەکەی بەرواردی بکەن.",
+      "توێژی دووەم، بەشداری لە ڤاریانسدا: بیتای خولاوەی هەر پشکێک دروست بکەن و کێش × بیتا وەک پشکی ئەو لە مەترسیی پشکەکە ڕابگەیەنن.",
+      "توێژی سێیەم، پەڕینەوەی ئاراستەدار: لەسەر ناسەقامگیریی ڕۆژانەی پشکە گەورەکان و پشکەکە، مۆدێلی VAR بگونجێنن و بە شیکاریی ڤاریانسی فراوانکراو، پشکی «وەرگیراو لەوانی تر» و «نێردراو بۆ ئەوانی تر» لە پەنجەرەی خولاوەدا بەدواداچوون بۆ بکەن.",
+      "هەردوو سێ توێژەکە پێکەوە بخوێننەوە: ئەگەر پشکی قازانجی ناوێک لە کێشەکەی زیاتر بێت و پەڕینەوەی نێردراوی ئەویش بازی داوە، ئەوا پشکەکە لە کردەدا بۆ ئەو ناوە «ئەهەرەم» بووە؛ ئەم دۆخە لە هەفتەکانی راگەیاندنی قازانج یان هەواڵەکانی زنجیرەی دابینکردنی چیپدا باوترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکی انویدیا و مایکروسافت لە گەشەی 7.5 کۆنتی",
+     "t": [
+      "1) بەشداریی مەزەندەکراوی انویدیا لە قازانجی هەفتانەی پشکەکەدا یەکسانە بە قازانجەکەی لێکدراوی کێش؛ دابەشکردنی بەسەر گەشەی پشکەکەدا، پشکی انویدیا دەکاتە 15.27 کۆنت لە کۆی جووڵەکە. بۆ مایکروسافت هەمەم ژمێرکارییە 7.96 کۆنتە.",
+      "2) ئەم دوو پشکە پێکەوە 23.23 کۆنتی جووڵەی پشکەکەیان دروست کردووە، لە کاتێکدا کێشی هاوبەشیان 16.3 کۆنتە؛ واتە ڕێژەی پشک لە جووڵە بۆ کێش 1.43یە.",
+      "3) توێژی ڤاریانس بە خستنەڕووی خەیاڵی: ئەگەر ناسەقامگیری ساڵانەی انویدیا 50 کۆنت، ناسەقامگیری پشکەکە 25 کۆنت و هاوکێشەکەیان 0.8 بێت، بیتای انویدیا دەبێتە 1.6 و بەشداریی ئەو لە ڤاریانسی پشکەکەدا دەبێتە 12.7 کۆنت؛ نزیکەی 1.6 هێندەی کێشەکەی.",
+      "4) توێژی پەڕینەوە بە ژمارەی خەیاڵی: ئەگەر لە شیکاریی ڤاریانسی 10 ڕۆژەدا، 40 کۆنتی هەڵەی پێشبینی ناسەقامگیری پشکەکە لە شۆکەکانی خودی خۆی بێت، 60 کۆنت «وەرگیراو لەوانی تر»ـە. ئاگادار بن کە کێشەکان پەیوەندیدارن بە 23ی کانوونی یەکەم و قازانجەکان پەیوەندیدارن بە هەفتەی کۆتایی هاتوو لە 21ی کانوونی یەکەم؛ کەواتە ژمارەکانی بڕگەی 1 و 2 مەزەندەکراون."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بپارێزیت",
+     "t": [
+      "هاوکێشەکانی قۆناغی پرناسەقامگیری بە بێ دەستکاری مەخوێننەوە. VIX لە دەوروبەری 26 لە 10ی کانوونی یەکەمەوە گەیشتووەتە 17.0، واتە گۆڕانکارییەکی -34.62 کۆنتی؛ ئەو هاوکێشانەی کە لە لوتکەی ترسردا مەزەندە کراون، بەهۆی هەمان لاریی نایەکسانیی ڤاریانس، ئەگەری هەیە پەڕینەوەکە بە زیاتر لە راستی پیشان بدەن.",
+      "پەڕینەوەی ناسەقامگیری پەرەسەندنە؛ ئەو ژمارەیەی کە ئەمڕۆ نزمە ڕەنگە لە هەفتەی ڕاگەیاندنی قازانجی داهاتوودا چەند هێندە برزببێتەوە. دەرئەنجامگیری لە پەنجەرەیەکی جێگیرەوە، دیمەنێکی هێمنتر لە ڕاستی پیشان دەدات. کێشەکانیش بە نۆژەنکردنەوەی ساڵانە دەگۆڕێن؛ هاتنی پشکی نوێ لە نۆژەنکردنەوەی کانوونی یەکەمدا، ماتریکسی پەڕینەوە دەگۆڕێت و دەبێت مۆدێلەکە بە پێکهاتە نوێیەکە سەرلەنوێ بگونجێنرێت.",
+      "شیکاریی ڤاریانسی فراوانکراو کۆی ڕیزەکان بە وردی یەک نادات و دەبێت ستاندارد بکرێت؛ بە بێ ئەوە، بەراوردکردنی پەڕینەوە لە کاتە جیاوازەکاندا گومڕاکەرە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کێشەکانی رۆژی پشکەکە لە سەرچاوەی نوێوە وەرگرن و مێژووەکەی لەگەڵ مێژووی قازانجەکاندا بگونجێنن.",
+    "پشکی هەر ناوێک لە جووڵەی پشکەکە لەگەڵ کێشەکەی بەروارد بکەن.",
+    "بیتای خولاوە و بەشداریی کێش × بیتا بۆ ناوە گەورەکان دروست بکەن.",
+    "پەڕینەوەی ئاراستەدار لە پەنجەرەی خولاوەدا بپێون نەک لە پەنجەرەیەکی جێگیردا.",
+    "هاوکێشەکانی قۆناغی قەیران بۆ نایەکسانی ڤاریانس ڕێک بخەن."
+   ],
+   "mistakes": [
+    "بەیەکزانینی کێشی پشکێک لەگەڵ پشکی لە مەترسیی پشکەکەدا.",
+    "لێکدانەوەی بەرزبوونەوەی هاوکێشە لە لوتکەی ترسردا وەک پەڕینەوەی ڕاستەقینە.",
+    "بەکارهێنانی شیکاری ڤاریانسی هەستیار بە ڕیزبەندی گۆڕاوەکان بە بێ تاقیکردنەوەی ڕیزبەندییەکانی تر.",
+    "گوێپێنەدانی گۆڕانی پێکهاتەی پشک دوای نۆژەنکردنەوەی ساڵانە."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "پشکی ڤاریانسی هەڵەی پێشبینی ناسەقامگیری داراییەک کە لە شۆکەکانی داراییەکانی ترەوە سەرچاوە دەگرێت."
+    ],
+    [
+     "Component Contribution",
+     "ئەنجامی لێکدانی کێش لە بیتای پێکهاتەیەک؛ پشکی لە ڤاریانسی کۆی سەبەتە یان پشک."
+    ],
+    [
+     "Granular Hypothesis",
+     "بۆچوونێک کە شۆکە تایبەتەکانی کۆمپانیا زۆر گەورەکان بە سەرچاوەی بەشێک لە ناسەقامگیری کۆ دەزانێت."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "مۆدێلێک کە هاوکێشەی نێوان داراییەکان لە هەر قۆناغێکدا لەسەر بنەمای ناسەقامگیری مەرجی نوێ دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2152,5 +2326,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:33+00:00"
+  }
  }
 }

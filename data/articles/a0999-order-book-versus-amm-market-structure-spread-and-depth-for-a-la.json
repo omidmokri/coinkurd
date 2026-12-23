@@ -525,6 +525,192 @@
      "قاعدهٔ تجربی که اثر قیمت سفارش‌های بزرگ را متناسب با ریشهٔ دوم حجم آن‌ها می‌داند."
     ]
    ]
+  },
+  "en": {
+   "title": "Order-Driven Market Structure vs. AMM: Spread and Depth Differences for Large Orders",
+   "dek": "Learn how the execution cost of a large order in a centralized order book and a constant product automated market maker is constructed from the spread, depth, and price curve shape, and how to compare the two numerically.",
+   "sections": [
+    {
+     "h": "Context: The Growing Share of AMMs in a Volatile Week",
+     "t": [
+      "In the first 11 months of 2026, Uniswap ranked second globally as a decentralized exchange with a cumulative spot trading volume of 0.67 trillion USD, trailing Binance at 2.94 trillion USD. This means the volume of the largest centralized order book is still approximately 4.39 times that of the largest automated market maker.",
+      "Based on a December 7 report, Uniswap recorded over 20 billion USD in volume in one week, accounting for 26 percent of total DEX volume; its 30-day volume reached 70.6 billion USD.",
+      "Simultaneously, volatility is extreme: Bitcoin changed by 6.63 percent on December 22 and 8.41 percent over the week, while Ethereum moved 11.99 percent in a week. In such an environment, and on the eve of holidays when market reports indicate wider spreads and higher slippage, the key question for a large order is: is it cheaper to execute in an order book or an AMM pool?"
+     ]
+    },
+    {
+     "h": "Concept: Explicit Spread vs. Implicit Price Curve",
+     "t": [
+      "In an order-driven market (CLOB), liquidity is arranged as limit orders at discrete price levels. The cost of executing a market order has two components: the bid-ask half-spread, and \"depth traversal\" when the order volume exceeds the first-level inventory. Depth at each level depends on market maker decisions and can vanish during tense moments.",
+      "In an AMM with the constant product formula, x·y=k, there is no spread in the classical sense; instead, there is a fixed fee (0.30 percent in v2) and a continuous curve where every trade larger relative to the pool depth moves the price further.",
+      "Therefore, the \"effective spread\" of an AMM for a round trip is at least twice the fee, i.e., 0.6 percent in a 0.30 percent pool, plus the price impact. Version 3, with concentrated liquidity in a price range and fee tiers of 0.05, 0.30, and 1 percent, has increased capital efficiency and enhanced effective depth around the current price."
+     ]
+    },
+    {
+     "h": "Research Evidence: When Does an AMM Outperform an Order Book?",
+     "t": [
+      "A study in the Journal of Finance (2025) examining 95.8 million interactions on Uniswap showed that persistent arbitrage opportunities do not exist in this market and identified conditions under which an AMM outperforms a limit order market; thus, the superiority is not absolute and depends on liquidity conditions and trade size.",
+      "Formal analysis of constant product markets also shows that under common conditions, the prices of these markets should closely follow the reference market price; hence, the pool's spot price is usually a suitable reference, but the cost of a large order comes from the shape of the curve, not the spot price.",
+      "On the order book side, a study in the Journal of Finance (1996) showed that trading with limit orders in their sample outperformed market orders, and a shortage of limit orders leads to more severe short-term volatility. Research on abnormal price impact also explains why large orders should be fragmented and follow the \"square root\" law in price impact.",
+      "The cost of AMM liquidity is borne by its providers: in 17 v3 pools covering 43 percent of total value locked, the fees earned were 199.3 million USD and impermanent loss was 260.1 million USD; this explains why pool depth remains limited.",
+      "Depth fragility in centralized markets is also real: a Goldman Sachs note reported the depth of the best level for E-mini contracts at 1.5 million USD against a long-term average of 13 to 18 million USD, and medium orders moved the price by 0.4 to 0.6 percent."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Comparing Total Execution Cost",
+     "t": [
+      "Step 1: Calculate the AMM cost using the exact formula. To buy Δx from a pool with reserves x and y, the amount paid without fees is y·Δx/(x−Δx); then divide it by (1 minus the fee rate).",
+      "Step 2: Calculate the order book cost by summing the sell-side levels until the volume is filled, plus the Taker fee. Accept the displayed depth with caution, as it may be canceled before your order arrives.",
+      "Step 3: Determine the allowed slippage. Uniswap interfaces default to a 0.5 percent slippage tolerance; if the calculated price impact is higher, the transaction will fail or become an arbitrage target.",
+      "Step 4: Consider order fragmentation. In an order book, temporal splitting helps rebuild depth; in an AMM, the impact of each piece is smaller, but arbitrageurs return the price to the reference between pieces, and the fee for each piece is paid separately."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Buying 500 ETH in Two Structures",
+     "t": [
+      "Assume a hypothetical pool holds 10,000 ETH and its price is aligned with the December 22 closing price of Ethereum, i.e., 1546.79 Tether. The pool's Tether reserve becomes 15,467,900.",
+      "A hypothetical purchase of 500 ETH without considering fees requires 814,100 Tether; the average execution price is 1628.2 Tether, which is 5.263 percent higher than the spot price.",
+      "With a 0.30 percent fee, the net multiplier is 0.997 and the amount paid becomes 816,549.65 Tether. The value of the same volume at the spot price is 773,395 Tether, so the additional cost is 43,154.65 Tether or 5.58 percent.",
+      "Now consider a hypothetical order book with five sell levels, each 100 ETH, at prices of 1547, 1548, 1550, 1555, and 1560. The cost of traversing these five levels is 776,000 Tether and the average price is 1552; the additional cost relative to the spot value is 2605 Tether or 0.337 percent.",
+      "With a hypothetical Taker fee of 0.1 percent (776 Tether), the total additional cost is 3381 Tether or 0.437 percent; meaning in this scenario, the AMM cost is about 12.77 times that of the order book.",
+      "How deep must the pool be to compete with this cost? Subtracting the 0.30 percent fee, only 0.137 percent remains for price impact. Approximately, the required reserve is 365,463.5 ETH, meaning a pool with a total value of about 1,130,590,574 Tether, about 36.5 times our hypothetical pool.",
+      "Also observe the non-linearity of the curve: a 5 ETH order in the same pool has only 0.05 percent price impact, but a 1000 ETH order reaches 11.11 percent; doubling the volume from 500 to 1000 more than doubles the impact."
+     ]
+    },
+    {
+     "h": "Execution Risks and Mistakes to Avoid",
+     "t": [
+      "The depth displayed in an order book is not guaranteed; as seen in E-mini contracts, the depth of the best level can fall to a fraction of the long-term average and the actual cost can be several times the estimate.",
+      "In an AMM, a public transaction is queued before confirmation, and high slippage tolerance exposes it to front-running; set slippage tolerance proportional to the calculated price impact, not higher.",
+      "The example above is constructed with hypothetical numbers and its result is not generalizable: in v3 concentrated pools or in shallow concentrated currency pairs, the order of costs can be reversed. Before any execution, recalculate the cost with the live data of the same market. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the spot price, pool reserves, and fee level from the contract or official interface.",
+    "Calculate the AMM cost using the exact formula y·Δx/(x−Δx), not a linear approximation.",
+    "In the order book, sum the sell levels until the volume is completely filled and add the Taker fee.",
+    "Compare the total cost of the two paths as a percentage of the spot value.",
+    "Set the slippage tolerance equal to the calculated price impact plus a small margin.",
+    "For very large orders, consider temporal fragmentation or splitting between several markets."
+   ],
+   "mistakes": [
+    "Comparing the nominal fees of two markets without considering price impact and depth.",
+    "Assuming the pool's spot price is the execution price of a large order.",
+    "Complete reliance on the depth displayed during low-volume hours and holidays.",
+    "Increasing slippage tolerance without calculation to ensure the transaction \"definitely executes.\""
+   ],
+   "terms": [
+    [
+     "Constant Product Market Maker",
+     "An automated market maker that keeps the product of the reserves of two assets constant (or increasing) after each trade."
+    ],
+    [
+     "Price Impact",
+     "The price change resulting from the trade itself; the larger the volume relative to the depth, the greater it is."
+    ],
+    [
+     "Concentrated Liquidity",
+     "Liquidity limited to a price range in Uniswap v3 that increases capital efficiency."
+    ],
+    [
+     "Square-root Impact Law",
+     "A rule of thumb that considers the price impact of large orders proportional to the square root of their volume."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێکهاتەی بازاڕی فەرمان-تەوەر بەرامبەر AMM: جیاوازیی سپرید و قووڵایی بۆ فەرمانی گەورە",
+   "dek": "فێربە کە چۆن تێچووی جێبەجێکردنی فەرمانێکی گەورە لە دەفتەری فەرمانی ناوەندگیر و لە بازاڕسازی خۆکاری لێکدانی نەگۆڕدا لە سپرید، قووڵایی و شێوەی چەماوەی نرخ دروست دەبێت و چۆن ئەم دووانە بە ژمارە بەراورد بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پشکی گەشەسەندووی AMMەکان لە هەفتەیەکی پڕ لە گۆڕانکاری",
+     "t": [
+      "لە ١١ مانگی یەکەمی ٢٠٢٦، یونی‌سواپ (Uniswap) وەک بۆرسەیەکی دی‌سێنتراڵایز (DEX) بە قەبارەی مامەڵەی سپۆتی کۆکراوەی ٠.٦٧ تریلیۆن دۆلار لە پلەی دووەمی جیهاندا، دوای بایننس بە ٢.٩٤ تریلیۆن دۆلار، جێگیر بوو. واتە قەبارەی گەورەترین دەفتەری فەرمانی ناوەندگیر هێشتا نزیکەی ٤.٣٩ هێندەی گەورەترین بازاڕسازی خۆکارە.",
+      "بەپێی ڕاپۆرتی ٧ی دیسەمبەر، یونی‌سواپ لە یەک هەفتەدا زیاتر لە ٢٠ ملیار دۆلار قەبارەی تۆمار کرد و پشکی لە کۆی قەبارەی DEXەکان ٢٦٪ بوو؛ قەبارەی ٣٠ ڕۆژەی گەیشتە ٧٠.٦ ملیار دۆلار.",
+      "لە هەمان کاتدا گۆڕانکاری زۆر توندە: بیتکۆین لە ڕۆژی ٢٢ی دیسەمبەر ٦.٦٣٪ و لە یەک هەفتەدا ٨.٤١٪ گۆڕانکاری بەخۆیەوە بینی و ئەتێریۆم لە یەک هەفتەدا ١١.٩٩٪ جووڵەی کرد. لە دۆخێکی وادا، و لە ئان و ساتی پشووەکاندا کە بەپێی ڕاپۆرتی بازاڕ سپریدەکان پانتر و لێژبوونی نرخ (Slippage) زیاتر دەبێت، پرسیاری سەرەکی بۆ فەرمانی گەورە ئەوەیە: جێبەجێکردنی لە دەفتەری فەرماندا هەرزانترە یان لە حەوزی AMM؟"
+     ]
+    },
+    {
+     "h": "چەمک: سپریدی ئاشکرا بەرامبەر چەماوەی نرخی ناڕاستەوخۆ",
+     "t": [
+      "لە بازاڕی فەرمان-تەوەر (CLOB)، نەقدینەیی بە شێوەی فەرمانی سنووردار (Limit Order) لە ئاستە جیاوازەکانی نرخدا ڕێک دەخرێت. تێچووی جێبەجێکردنی فەرمانی بازاڕ دوو بەشی هەیە: نیوە-سپریدی باشترین کڕین و فرۆشتن، و «پێوانەی قووڵایی» کاتێک قەبارەی فەرمان لە بڕی ئاستی یەکەم زیاتر بێت. قووڵایی لە هەر ئاستێکدا بەندە بە بڕیاری بازاڕسازان و لە ساتە پڕ لە گوشارەکاندا دەکرێت ون ببێت.",
+      "لە AMM بە هاوکێشەی لێکدانی نەگۆڕ، x·y=k، سپرید بە واتای کلاسیکی بوونی نییە؛ لە جیاتی ئەوە کرێی نەگۆڕ (لە وەشانی دووەمدا ٠.٣٠٪) و چەماوەیەکی بەردەواممان هەیە کە هەر مامەڵەیەکی گەورەتر بەراورد بە قووڵایی حەوزەکە، نرخ زیاتر دەجووڵێنێت.",
+      "کەواتە «سپریدی کاریگەر»ی AMMێک بۆ هاتن و چوون بەلایەنی کەمەوە دوو هێندەی کرێیەکە، واتە ٠.٦٪ لە حەوزی ٠.٣٠٪دا، لەگەڵ کاریگەری نرخ. وەشانی سێیەم بە نەقدینەیی چڕکراوە لە بازنەیەکی نرخ و ئاستەکانی کرێی ٠.٠٥٪، ٠.٣٠٪ و ١٪، کارایی سەرمایەی بەرز کردووەتەوە و قووڵایی کاریگەری لە دەوروبەری نرخی ئێستادا زیاد کردووە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کەی AMM لەسەر دەفتەری فەرمان سەرکەوتووترە؟",
+     "t": [
+      "توێژینەوەیەک لە Journal of Finance (٢٠٢٥) بە لێکۆڵینەوەی ٩٥.٨ ملیۆن کارلێک لە یونی‌سواپ دەریخست کە دەرفەتی ئاربیتراژی بەردەوام لەم بازاڕەدا بوونی نییە و ئەو دۆخانەی دیاری کرد کە تێیدا AMM لەسەر بازاڕی فەرمانی سنووردار سەرکەوتوو دەبێت؛ واتە سەرکەوتووییەکە ڕەها نییە و بەندە بە دۆخی نەقدینەیی و قەبارەی مامەڵە.",
+      "شیکاری ڕووکەشی بازاڕەکانی لێکدانی نەگۆڕیش دەریدەخات لە دۆخە باوەکاندا، نرخی ئەم بازاڕانە دەبێت لە نزیکەوە نرخی بازاڕی سەرچاوە بەدوادا بکات؛ کەواتە نرخی ساتەوەختی حەوزەکە بەزۆری سەرچاوەیەکی گونجاوە، بەڵام تێچووی فەرمانی گەورە لە شێوەی چەماوەکەوە دێت، نەک لە نرخی ساتەوەخت.",
+      "لە لای دەفتەری فەرمان، توێژینەوەیەک لە Journal of Finance (١٩٩٦) دەریخست مامەڵە بە فەرمانی سنووردار لە نموونەکەیاندا لەسەر فەرمانی بازاڕ سەرکەوتوو بووە و کەمیی فەرمانی سنووردار دەبێتە هۆی گۆڕانکارییە کورتخایەنە توندترەکان. توێژینەوە لەسەر کاریگەری نرخی نائاسایی ڕوونی دەکاتەوە بۆچی فەرمانە گەورەکان دەبێت ورد بکرێن و لە یاسای «ڕەگی دووجا» لە کاریگەری نرخدا پەیڕەوی بکەن.",
+      "تێچووی نەقدینەیی AMM دابینکەرانی دابینی دەکەن: لە ١٧ حەوزی وەشانی سێیەمدا کە ٤٣٪ی بەهای قفڵکراوی دادەپۆشی، کرێی بەدەستهاتوو ١٩٩.٣ ملیۆن دۆلار و زیانی ناجێگیر ٢٦٠.١ ملیۆن دۆلار بوو؛ ئەمە ڕوونی دەکاتەوە بۆچی قووڵایی حەوزەکان سنووردار دەمێنێتەوە.",
+      "شکۆیی قووڵایی لە بازاڕە ناوەندگیرەکانیشدا ڕاستەقینەیە: تێبینی گۆڵدمان ساکس قووڵایی باشترین ئاستی گرێبەستەکانی E-mini بە ١.٥ ملیۆن دۆلار بەرامبەر تێکڕای درێژخایەنی ١٣ بۆ ١٨ ملیۆن دۆلار ڕاگەیاند و فەرمانە مامناوەندەکان نرخەکەیان ٠.٤ بۆ ٠.٦٪ دەجووڵاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەراوردکردنی تێچووی کۆی جێبەجێکردن",
+     "t": [
+      "هەنگاوی یەکەم: تێچووی AMM بە هاوکێشەی ورد حیساب بکە. بۆ کڕینی Δx لە حەوزێک بە کۆگاکانی x و y، بڕی پارەی دراو بەبێ کرێ یەکسانە بە y·Δx/(x−Δx)؛ پاشان دابەشی بکە سەر (١ کەمکردنەوەی ڕێژەی کرێ).",
+      "هەنگاوی دووەم: تێچووی دەفتەری فەرمان بە کۆکردنەوەی ئاستەکانی لای فرۆشتن تا پڕبوونی قەبارەکە، لەگەڵ کرێی Taker، حیساب بکە. قووڵایی نیشاندراو بە وریاییەوە وەربگرە، چونکە ڕەنگە پێش گەیشتنی فەرمانەکەت هەڵبوەشێتەوە.",
+      "هەنگاوی سێیەم: لێژبوونی ڕێگەپێدراو دیاری بکە. ڕووکارەکانی یونی‌سواپ بە شێوەی بنەڕەتی بەرگەی لێژبوونی ٠.٥٪ بەکار دەهێنن؛ ئەگەر کاریگەری نرخی حیسابکراو بەرزتر بێت، مامەڵەکە سەرکەوتوو نابێت یان دەبێتە ئامانجی ئاربیتراژ.",
+      "هەنگاوی چوارەم: وردکردنی فەرمان هەڵسەنگێنە. لە دەفتەری فەرماندا، دابەشکردنی کاتی یارمەتی بنیاتنانەوەی قووڵایی دەدات؛ لە AMMدا، کاریگەری هەر پارچەیەک کەمترە بەڵام ئاربیتراژەرەکان نرخەکە لە نێوان پارچەکاندا بۆ سەرچاوە دەگەڕێننەوە و کرێی هەر پارچەیەک بە جیا دەدرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کڕینی ٥٠٠ ETH لە دوو پێکهاتەدا",
+     "t": [
+      "وا دابنێ حەوزێکی خەیاڵی ١٠٠٠٠ ETH لە خۆ دەگرێت و نرخەکەی لەگەڵ نرخی کۆتایی ٢٢ی دیسەمبەری ئەتێریۆم، واتە ١٥٤٦.٧٩ تێدەر، هاوتایە. کۆگای تێدەری حەوزەکە یەکسانە بە ١٥٤٦٧٩٠٠.",
+      "کڕینی خەیاڵی ٥٠٠ ETH بەبێ لەبەرچاوگرتنی کرێ پێویستی بە ٨١٤١٠٠ تێدەرە؛ تێکڕای نرخی جێبەجێکردن ١٦٢٨.٢ تێدەرە، واتە ٥.٢٦٣٪ بەرزتر لە نرخی ساتەوەخت.",
+      "بە کرێی ٠.٣٠٪، کۆفیسیێنتی پوخت ٠.٩٩٧ و بڕی پارەی دراو ٨١٦٥٤٩.٦٥ تێدەر دەبێت. بەهای هەمان قەبارە بە نرخی ساتەوەخت ٧٧٣٣٩٥ تێدەرە، کەواتە تێچووی زیادە ٤٣١٥٤.٦٥ تێدەر یان ٥.٥٨٪یە.",
+      "ئێستا دەفتەری فەرمانێکی خەیاڵی لەبەرچاو بگرە بە پێنج ئاستی فرۆشتن، هەر کامیان ١٠٠ ETH، لە نرخەکانی ١٥٤٧، ١٥٤٨، ١٥٥٠، ١٥٥٥ و ١٥٦٠. تێچووی پێوانەی ئەم پێنج ئاستە ٧٧٦٠٠٠ تێدەر و تێکڕای نرخ ١٥٥٢یە؛ تێچووی زیادە بەراورد بە بەهای ساتەوەخت ٢٦٠٥ تێدەر یان ٠.٣٣٧٪ دەبێت.",
+      "بە کرێی Takerی خەیاڵی ٠.١٪ (٧٧٦ تێدەر)، تێچووی زیادەی کۆی ٣٣٨١ تێدەر یان ٠.٤٣٧٪یە؛ واتە لەم سیناریۆیەدا تێچووی AMM نزیکەی ١٢.٧٧ هێندەی دەفتەری فەرمانە.",
+      "حەوزەکە بۆ کێبڕکێ لەگەڵ ئەم تێچووە دەبێت چەند قووڵ بێت؟ بە لێدەرکردنی کرێی ٠.٣٠٪، تەنها ٠.١٣٧٪ بۆ کاریگەری نرخ دەمێنێتەوە. بە شێوەیەکی نزیکەیی کۆگای پێویست ٣٦٥٤٦٣.٥ ETHیە، واتە حەوزێک بە بەهای کۆی نزیکەی ١١٣٠٥٩٠٥٧٤ تێدەر، نزیکەی ٣٦.٥ هێندەی حەوزە خەیاڵییەکەی ئێمە.",
+      "نا-هێڵیی چەماوەکەش ببینە: فەرمانی ٥ ETH لە هەمان حەوزدا تەنها ٠.٠٥٪ کاریگەری نرخی هەیە، بەڵام فەرمانی ١٠٠٠ ETH دەگاتە ١١.١١٪؛ دوو هێندەکردنی قەبارە لە ٥٠٠ بۆ ١٠٠٠، کاریگەرییەکە زیاتر لە دوو هێندە دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قووڵایی نیشاندراو لە دەفتەری فەرماندا مسۆگەر نییە؛ وەک لە گرێبەستەکانی E-mini بینرا، قووڵایی باشترین ئاست دەکرێت بۆ بەشێک لە تێکڕای درێژخایەن دابەزێت و تێچووی ڕاستەقینە چەند هێندەی مەزەندە بێت.",
+      "لە AMMدا، مامەڵەی گشتی پێش پەسەندکردن لە ڕیزدا دادەنرێت و بەرگەی لێژبوونی بەرز دەیخاتە بەر مەترسی مامەڵە پێشوەختەکان؛ بەرگەی لێژبوون بەپێی کاریگەری نرخی حیسابکراو ڕێک بخە، نەک بەرزتر.",
+      "نموونەی سەرەوە بە ژمارەی خەیاڵی دروست کراوە و ئەنجامەکەی گشتگیر ناکرێت: لە حەوزە ناوەندگیرەکانی وەشانی سێیەم یان لە جووت-دراوی کەم-قووڵایی ناوەندگیردا، ڕیزبەندی تێچووەکان دەکرێت پێچەوانە بێتەوە. پێش هەر جێبەجێکردنێک، تێچووەکە بە داتا ساتەوەختییەکانی هەمان بازاڕ دووبارە حیساب بکە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی ساتەوەخت، کۆگاکانی حەوز و ئاستی کرێ لە گرێبەست یان ڕووکاری فەرمی بخوێنەرەوە.",
+    "تێچووی AMM بە هاوکێشەی وردی y·Δx/(x−Δx) حیساب بکە، نەک بە نزیککردنەوەی هێڵی.",
+    "لە دەفتەری فەرماندا، ئاستەکانی فرۆشتن تا پڕبوونی تەواوی قەبارەکە کۆ بکەرەوە و کرێی Taker زیاد بکە.",
+    "تێچووی کۆی دوو ڕێگاکە بە شێوەی ڕێژەیی لە بەهای ساتەوەخت بەراورد بکە.",
+    "بەرگەی لێژبوون یەکسان بە کاریگەری نرخی حیسابکراو لەگەڵ حاشییەیەکی بچووک ڕێک بخە.",
+    "بۆ فەرمانە زۆر گەورەکان، وردکردنی کاتی یان دابەشکردن لە نێوان چەند بازاڕدا هەڵسەنگێنە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی کرێی ناوی دوو بازاڕ بەبێ لەبەرچاوگرتنی کاریگەری نرخ و قووڵایی.",
+    "دانانی گریمانەی ئەوەی نرخی ساتەوەختی حەوز، نرخی جێبەجێکردنی فەرمانی گەورەیە.",
+    "متمانەی تەواو بە قووڵایی نیشاندراو لە کاتژمێرە کەم-قەبارەکان و پشووەکاندا.",
+    "بەرزکردنەوەی بێ-حیسابی بەرگەی لێژبوون بۆ «دڵنیابوون لە جێبەجێبوون»ی مامەڵەکە."
+   ],
+   "terms": [
+    [
+     "Constant Product Market Maker",
+     "بازاڕسازێکی خۆکار کە لێکدانی کۆگای دوو سەروەتەکە دوای هەر مامەڵەیەک نەگۆڕ (یان بەرەو بەرزبوونەوە) دەهێڵێتەوە."
+    ],
+    [
+     "Price Impact",
+     "گۆڕانی نرخ کە لە خودی مامەڵەکەوە دێت؛ هەرچەند قەبارە بەراورد بە قووڵایی گەورەتر بێت، زیاترە."
+    ],
+    [
+     "Concentrated Liquidity",
+     "نەقدینەیی سنووردار بۆ بازنەیەکی نرخ لە وەشانی سێیەمی یونی‌سواپ کە کارایی سەرمایە بەرز دەکاتەوە."
+    ],
+    [
+     "Square-root Impact Law",
+     "یاسای ئەزموونی کە کاریگەری نرخی فەرمانە گەورەکان بەراورد بە ڕەگی دووجای قەبارەکەیان دەزانێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1782,5 +1968,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:08+00:00"
+  }
  }
 }

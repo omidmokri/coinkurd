@@ -490,6 +490,100 @@
      "تفاوت نوسان ضمنی اختیار خرید و فروش هم‌دلتا که جهت چولگی ریسک را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the structure of the currency forward curve and roll yield in major currency pairs",
+   "dek": "Learn how the currency forward rate curve is constructed from interest rate differentials, what the roll yield is in EUR/USD, USD/JPY, and GBP/USD with the latest central bank rates, and why this yield is not obtained without the risk of a crash.",
+   "sections": [
+    {
+     "h": "Context: Four central banks, four different paths for interest rates",
+     "t": [
+      "In the final weeks of the year, the interest rate differential between major currencies shifted again. On December 9, the Federal Reserve, with a 12-to-0 vote, raised the target range for the federal funds rate to 4.00 to 4.25 percent. The European Central Bank raised the deposit rate from 2.50 to 2.75 percent, the Bank of Japan raised the key rate from 1.25 to 1.50 percent, and the Bank of England, with a 5-to-4 vote, kept the bank rate at 4 percent.",
+      "In the same period, EUR/USD closed at 1.069 on December 22, USD/JPY at 161.684, and GBP/USD at 1.2786. The euro has lost 9.14 percent and the pound 5.18 percent against the dollar over one year, while USD/JPY is 3.41 percent higher than a year ago.",
+      "The market is also still pricing in the continuation of the path: according to MUFG, an 80 percent probability for a 25 basis point hike in the Fed rate on January 27 is factored into prices. Any change in this expectation directly changes the slope of the currency forward price curve."
+     ]
+    },
+    {
+     "h": "Concept: Forward rate, forward points, and roll yield",
+     "t": [
+      "The Forward Rate is not the market's forecast of the future rate; it is a price derived from Covered Interest Parity: the forward rate equals the spot rate multiplied by the ratio of \"one plus the interest rate of the quote currency\" to \"one plus the interest rate of the base currency\" for the same maturity. The currency with the lower interest rate trades at a premium in the forward market, and the high-interest currency trades at a discount.",
+      "The difference between the forward and spot rates is called \"Forward Points\". If we plot these points for maturities from one week to one year, the \"currency forward curve\" is formed. The slope of this curve has two components: the expected path of the interest rate differential at each maturity, and the deviation from covered parity, which is called \"Cross-Currency Basis\" in the literature.",
+      "Roll Yield is the profit that the holder of a forward contract earns solely from the convergence of the forward rate to the spot rate, provided the spot rate remains constant. A buyer of a high-interest currency in the forward market buys it at a discount, and if the spot rate does not change, this discount turns into profit; this is the \"carry\" in the form of a forward contract.",
+      "Roll yield is not a guaranteed profit; it is only the portion of the return that is known before any price movement. Total return equals roll yield plus the change in the spot rate."
+     ]
+    },
+    {
+     "h": "Research evidence: The forward rate is not an unbiased predictor, but carry has crash risk",
+     "t": [
+      "Fama (1984) in the Journal of Monetary Economics showed that most changes in forward rates are due to changes in the risk premium, and the premium component is negatively correlated with the expected spot rate component. The practical implication of this finding is that, on average, the movement of the spot rate does not neutralize the forward discount or premium, and the roll yield does not vanish in the long run.",
+      "Koijen et al. (2018) in the Journal of Financial Economics decomposed the expected return of each asset into \"carry\" and expected price appreciation and showed that carry predicts the returns of currencies, bonds, commodities, and stocks in the cross-section and time series; however, carry strategies are exposed to global recession, liquidity, and volatility risks.",
+      "Brunnermeier et al. (2008) showed that exchange rate movement between high-interest and low-interest currencies has negative skewness; that is, small and continuous gains are accompanied by sudden crashes that occur during periods of reduced risk appetite and funding liquidity.",
+      "Du et al. (2018) in the Journal of Finance showed that the deviation from covered parity for major currencies is persistent and systematic and becomes more severe in contracts that sit on bank balance sheets at the end of the quarter. Borio et al. in the BIS Quarterly Review estimated that a 1 percent increase in the Libor-OIS spread, combined with 1 percent more hedging demand, widened the three-month JPY/USD basis by about 45 basis points."
+     ]
+    },
+    {
+     "h": "Analytical framework: Reading the forward curve in five steps",
+     "t": [
+      "Step one: For each maturity, take the interest rates of the two currencies from the same source (interbank rate or OIS of the same maturity; in its absence, the policy rate as an approximation).",
+      "Step two: Calculate the theoretical forward rate and forward points using covered parity and compare them with market points; the remaining difference is an estimate of the cross-currency basis.",
+      "Step three: Calculate the annualized roll yield for each maturity and see if the curve is linear or if its slope differs at short and long maturities; the difference in slope indicates the market's expectation of the monetary policy path.",
+      "Step four: Divide the roll yield by the implied volatility of the same maturity. This \"carry-to-volatility ratio\" shows how much pre-known return each unit of risk has.",
+      "Step five: Look at the options market skew (Risk Reversal); if the market pays more to protect against a crash in the high-interest currency, the risk of a carry crash is factored into prices."
+     ]
+    },
+    {
+     "h": "Example on today's data: One-year forward curve for three currency pairs",
+     "t": [
+      "Step 1, dollar rate: The midpoint of the 4.00 to 4.25 percent range is 4.125 percent. For simplicity, we use policy rates instead of the one-year money market rate: 2.75 percent for the euro, 1.50 percent for the yen, and 4 percent for the pound.",
+      "Step 2, EUR/USD: The theoretical one-year forward rate is 1.0833 and forward points are about 143 pips positive; the euro trades at a premium. The roll yield for the buyer of the euro forward, assuming the spot rate remains constant at 1.069, is negative 1.32 percent per year.",
+      "Step 3, USD/JPY: The one-year forward rate is 157.61; that is 4.07 yen lower than the spot rate of 161.684. The buyer of the dollar forward, if the spot rate remains constant, gets a positive roll yield of 2.58 percent. For the three-month maturity, the forward rate is 160.63 and the annualized roll yield is 2.62 percent; the curve is almost linear.",
+      "Step 4, GBP/USD: Since the rates of the two currencies are close, the forward rate is 1.2801 and forward points are only about 15 pips, and the roll yield becomes negative 0.12 percent.",
+      "Step 5, carry-to-volatility ratio: The one-year implied volatility of USD/JPY is 7.93 and EUR/USD is 6.58 percent. The ratio for USD/JPY is 0.33 and for EUR/USD (absolute value) is 0.20. On a notional principal of $100,000 in USD/JPY, the annual roll yield is $2,580, while one standard deviation of annual movement is $7,930.",
+      "Step 6, skew: The one-month 25-delta risk reversal of USD/JPY is negative 1.59; that is, the dollar put option against the yen is more expensive than the call option, and the market pays for the crash of this very carry position. If the 80 percent probability of a 25 basis point Fed hike is realized, the expected increase in the rate differential is about 20 basis points."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The above calculation is done with policy rates; actual market points are affected by the interbank and OIS rates of each maturity and by the cross-currency basis and may be several tens of basis points away from the theoretical number, especially near the end of the quarter.",
+      "Roll yield is only realized if the spot rate remains constant; evidence shows that carry losses occur suddenly and during periods of liquidity stress, and one standard deviation of annual movement is several times the roll yield.",
+      "Changing monetary policy expectations shifts the entire curve; update the assessment with every central bank decision and every inflation data point, and determine position size based on volatility, not on roll yield. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have taken the interest rates of the two currencies for the same maturity and from the same source.",
+    "I have compared the theoretical forward rate with actual market points.",
+    "I have calculated the roll yield annually and for several maturities.",
+    "I have measured the carry-to-volatility ratio with the implied volatility of the same maturity.",
+    "I have examined the risk reversal and the calendar of central bank decisions.",
+    "I have determined the position size based on volatility."
+   ],
+   "mistakes": [
+    "Mistaking the forward rate for the market's forecast of the future spot rate.",
+    "Equating roll yield with certain profit and ignoring changes in the spot rate.",
+    "Using policy rates instead of market rates for precise pricing.",
+    "Ignoring the cross-currency basis at the end of the quarter.",
+    "Increasing position size solely because the rate differential has widened."
+   ],
+   "terms": [
+    [
+     "Forward Points",
+     "The difference between the forward rate and the spot rate, which is derived from the interest rate differential of the two currencies."
+    ],
+    [
+     "Roll Yield",
+     "The return obtained from the convergence of the forward rate to the spot rate, provided the spot rate remains constant."
+    ],
+    [
+     "Cross-Currency Basis",
+     "The deviation of the market price from covered interest parity, which arises from hedging demand and arbitrage constraints."
+    ],
+    [
+     "Risk Reversal",
+     "The difference in implied volatility between same-delta call and put options, which indicates the direction of risk skew."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2252,5 +2346,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:41+00:00"
+  }
  }
 }

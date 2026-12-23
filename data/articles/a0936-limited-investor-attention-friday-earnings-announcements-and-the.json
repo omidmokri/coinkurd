@@ -416,6 +416,178 @@
      "حواس‌پرتی سرمایه‌گذار: کاهش واکنش به یک خبر به دلیل رقابت اخبار دیگر بر سر توجه."
     ]
    ]
+  },
+  "en": {
+   "title": "Limited Investor Attention: Earnings Announcements on Fridays and Slower Market Reactions",
+   "dek": "Understand why earnings announcements on a Friday, when investor attention is lower, weaken the immediate price reaction and strengthen the delayed reaction, and how to quantify the share of the delayed reaction on today's market data.",
+   "sections": [
+    {
+     "h": "Context: The Short Christmas Week and a Compressed Reporting Calendar",
+     "t": [
+      "The U.S. stock market is in a low-volume, holiday-affected state this week: the NYSE and Nasdaq close three hours earlier than usual at 1:00 PM ET on Christmas Eve; the market is closed on Friday, December 25, and normal trading resumes on Monday, December 28, after a three-day holiday. This is the type of time window in which investor attention naturally declines.",
+      "The market backdrop has also been heated: according to site data, the S&P 500 closed at 7349.16 on 2026-12-21, growing 5.22% in one week; the Nasdaq 100 was at 27897.92 on the same day, with a weekly growth of 7.5%. In such an environment, macroeconomic news and index movements divide the limited attention of investors among themselves.",
+      "The reporting season has not stopped either; for instance, the options market had priced in an 8.29% move in either direction ahead of Nike's Thursday report, which is close to the 8.65% average of the previous four reports. The question of this article is: if the same news were released on a day with less attention, would the market price it with the same speed?"
+     ]
+    },
+    {
+     "h": "Concept: Attention as a Scarce Resource",
+     "t": [
+      "The Limited Attention hypothesis states that information processing is costly for investors and their mental capacity is limited; therefore, even public information may not be reflected immediately and fully in prices. Barber and Odean showed that many investors only consider stocks for purchase that have first captured their attention; in their words, attention first determines the choice set and then choice preferences.",
+      "The implication of this hypothesis for earnings announcements is underreaction: if a portion of market participants does not see the news at the moment of release, the reaction on the announcement day is smaller, and the rest of the adjustment occurs in the following days and weeks. This gradual adjustment is the Post-Earnings Announcement Drift (PEAD); that is, the tendency of a stock's cumulative abnormal return to move in the direction of the earnings surprise for several weeks after the announcement.",
+      "Friday is a suitable natural experiment because, before the weekend closure, distraction and reduced focus are more likely, without the economic content of the news necessarily changing."
+     ]
+    },
+    {
+     "h": "Research Evidence: Friday, Distraction, and Drift",
+     "t": [
+      "DellaVigna and Pollet (2009) compared the market reaction to earnings announcements on Friday with other days of the week. The result: Friday announcements have a smaller immediate reaction and a larger delayed reaction; the share of the delayed reaction out of the total reaction is 60% on Friday and 40% on other business days, and the abnormal trading volume around the announcement day is 10% lower on Friday. The authors consider these findings to support the explanation of the Post-Earnings Announcement Drift based on underreaction to information.",
+      "Hirshleifer, Lim, and Teoh (2009) tested the same mechanism with another variable: the more companies that announce earnings on a given day, the weaker the immediate price and volume reaction of a company to its earnings surprise, and the stronger the post-announcement drift. This result shows that the issue is not Friday itself, but the competition of news for limited attention.",
+      "Livnat and Mendenhall (2006) showed that the size of the drift depends on the definition of surprise, and when the surprise is measured by analyst forecasts, the drift is significantly larger than in the time-series model case. On the other hand, Barber et al. (2022) observed that stocks that had the most Robinhood user purchases on any given day had a 20-day abnormal return of −4.7%; meaning that excessive attention also leads to mispricing.",
+      "French and Roll (1986) also showed that return variance is much higher during trading hours than during closed hours, and the return variance of a three-day holiday is only 10.7% higher than the return variance of a normal day; meaning that information is mainly absorbed into the price through trading itself, not by the passage of calendar time."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring the Share of Delayed Reaction",
+     "t": [
+      "Define the total reaction as the cumulative abnormal return from the announcement day until the end of the drift window, and divide it into two parts: immediate (announcement day and the following day) and delayed (subsequent days).",
+      "Calculate the ratio of the delayed reaction to the total reaction separately for Friday and non-Friday announcements; the benchmark in research is 60% versus 40%.",
+      "Record the number of simultaneous announcements on the same day and the abnormal volume as secondary indicators of attention.",
+      "Define earnings surprise based on analyst forecasts, because the drift is larger and more apparent with this definition.",
+      "Compare the result with the implied reaction of the options market to see if the first-day reaction was less than expected."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Nike Report and Friday Closure",
+     "t": [
+      "Step 1, Implied Range: With a closing price of $34.52 and an implied move of 8.29%, the lower bound is $31.66 and the upper bound is $37.38. This range is slightly smaller than the historical average: 0.36 percentage points less than 8.65%.",
+      "Step 2, Immediate and Delayed Decomposition: Assume (hypothetically) that the total reaction of a stock to an earnings surprise is 10%. If the announcement is on a non-Friday, the delayed share is 40%; so 4 percentage points are delayed and 6 percentage points are immediate. If the same news is announced on Friday, 6 percentage points will be delayed and only 4 percentage points will be immediate.",
+      "Step 3, Immediate Reaction Ratio: The Friday immediate reaction is 4 divided by 6, which is 0.67 of the immediate reaction on other days; in other words, about one-third of the first-day reaction is transferred to subsequent days.",
+      "Step 4, Three-Day Holiday Effect: If variance grew linearly with calendar time, the variance of three holidays would be 3 times that of one day; but French and Roll's evidence shows a coefficient of 1.107. The ratio of 3 to 1.107 is 2.71; meaning information absorption during the holiday is approximately 2.71 times slower than the calendar time assumption. The same logic applies to the December 25–28 holiday: news released before the holiday is mainly absorbed into the price starting Monday, December 28.",
+      "Step 5, Dollar Value of the Difference: For a (hypothetical) $10,000 portfolio, the 2 percentage point difference in immediate reaction between Friday and other days is equivalent to $200; a figure that must be evaluated before deducting transaction costs and risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Selection Bias: Companies choose the announcement day themselves and may deliberately move weaker news to Friday; therefore, part of the difference may be related to the news content, not just attention.",
+      "Liquidity is low during holiday weeks and the cost of executing trades increases; do not mistake slow price reaction for a cost-free opportunity. Higher variance during trading hours also means risk is concentrated after the reopening.",
+      "The attention effect is two-sided: excessive attention also leads to mispricing, as seen in high-attention Robinhood stocks. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the day and time of the earnings announcement and the market holiday status thereafter.",
+    "Count the number of companies announcing earnings on the same day.",
+    "Measure earnings surprise with analyst forecasts, not just with a time-series model.",
+    "Compare the first-day reaction with the implied move of the options market.",
+    "Calculate the share of the delayed reaction separately for Friday and other days."
+   ],
+   "mistakes": [
+    "Assuming all announcement days are the same and ignoring the effect of Friday and busy days.",
+    "Generalizing the result without controlling for the selection bias of the announcement day by companies.",
+    "Calculating holiday risk based on calendar days instead of trading days.",
+    "Equating attention-grabbing with value; high-attention stocks can also have negative abnormal returns."
+   ],
+   "terms": [
+    [
+     "Limited Attention",
+     "Limited Attention: The limited capacity of investors to process information, which causes slow absorption of news into prices."
+    ],
+    [
+     "Post-Earnings Announcement Drift (PEAD)",
+     "Post-Earnings Announcement Drift: The gradual movement of abnormal returns in the direction of the earnings surprise for several weeks after the announcement."
+    ],
+    [
+     "Investor Distraction",
+     "Investor Distraction: Reduced reaction to a piece of news due to the competition of other news for attention."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سەرنجی سنوورداری سەرمایەگذاران: ڕاگەیاندنی قازانج لە ڕۆژانی هەینی و کاردانەوەی خاوتر بازاڕ",
+   "dek": "تێبگە لەوەی کە بۆچی ڕاگەیاندنی قازانج لە ڕۆژی هەینیدا، کاتێک سەرنجی سەرمایەگذاران کەمترە، کاردانەوەی خێرای نرخ لاوازتر دەکات و کاردانەوەی دواکەوتوو بەهێزتر دەکات، و چۆن پشکی کاردانەوەی دواکەوتوو لەسەر دراوەی ئەمڕۆی بازاڕ کەمتی بژمێرە.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: هەفتەی کورتی کریسمەس و خشتەی کاتی فشردەی راپۆرتەکان",
+     "t": [
+      "بازاڕی پشکی ئەمەریکا ئەم هەفتەیە لە بارودۆخێکی کەم قەبارە و پشوودا دایە: بۆڕسەی نیویۆرک و نەزداک لە ئێوارەی کریسمەسدا سێ کاتژمێر زووتر لە باو، واتە کاتژمێر 1ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات، دادەخرێن؛ هەینی 25ی کانونی یەکەم بازاڕ پشووە و مامەڵەی ئاسایی لە دووشەممە 28ی کانونی یەکەمەوە، پاش پشووێکی سێ ڕۆژە، دەستپێدەکاتەوە. ئەمە هەمان جۆری پەنجەرەی کاتییە کە تیایدا سەرنجی سەرمایەگذاران بە شێوەیەکی سروشتی کەم دەکاتەوە.",
+      "پاشخانی بازاڕیش گەرموگوڕ بووە: بەپێی داتاکانی ماڵپەڕەکە، پێوەرەی S&P 500 لە 2026-12-21 لەسەر 7349.16 یەکە داخرا و لە هەفتەیەکدا 5.22 کۆتایی پێهات و گەشەی کرد؛ نەزداک 100 لە هەمان ڕۆژدا 27897.92 یەکە بوو و گەشەی هەفتانەی 7.5 لەسەدی هەبوو. لە چنین فەزایەکدا، هەواڵە گەورەکان و جووڵەی پێوەرەکان سەرنجی سنوورداری سەرمایەگذاران لە نێوان خۆیاندا دابەش دەکەن.",
+      "وەرزەی ڕاپۆرتدانیش نەوەستاوە؛ بۆ نموونە، بازاڕی بژاردەی کڕین و فرۆشتن پێش ڕاپۆرتی پێنجشەممەی نایکی جووڵەیەکی 8.29 لەسەدی لە هەردووک ئاراستەکەدا نرخپێوەری کردبوو کە نزیکە لە تێکڕای 8.65 لەسەدی کاردانەوەکانی چوار ڕاپۆرتی پێشوو. پرسیاری ئەم وتارە ئەوەیە: ئەگەر هەمان هەواڵ لە ڕۆژێکدا بە سەرنجی کەمتر بڵاوببێتەوە، ئایا بازاڕ بە هەمان خێرایی نرخپێوەری دەکات؟"
+     ]
+    },
+    {
+     "h": "چەمک: سەرنج وەک سەرچاوەی دەگمەن",
+     "t": [
+      "بۆچوونی سەرنجی سنووردار (Limited Attention) دەڵێت پرۆسێسکردنی زانیاری بۆ سەرمایەگذاران تێچووی هەیە و توانای دەروونیان سنووردارە؛ بۆیە تەنانەت زانیاری گشتیش لەوانەیە دەستبەجێ و تەواو لە نرخدا نەبینرێتەوە. باربەر و ئۆدیان پیشانیان دا کە زۆرێک لە سەرمایەگذاران تەنها ئەو پشکانە بۆ کڕین لەبەرچاو دەگرن کە سەرەتا سەرنجیان ڕاکێشاوە؛ بە گوتەی خۆیان، سەرەتا سەرنج کۆمەڵەی هەڵبژاردن دیاری دەکات و پاشان ئارەزووەکانی هەڵبژاردن.",
+      "دەرهاویشتەی ئەم بۆچوونە بۆ ڕاگەیاندنی قازانج، کەم-کاردانەوەیە (Underreaction): ئەگەر بەشێک لە یاریگەران هەواڵەکە لە کاتی بڵاوبوونەوەیدا نەبینن، کاردانەوەی ڕۆژی ڕاگەیاندن بچووکتر دەبێت و باقی ڕاستکردنەوەکە لە ڕۆژەکان و هەفتەکانی دواتردا روودەدات. ئەم ڕاستکردنەوە ڕێژەیییە هەمان لادانی پاش ڕاگەیاندنی قازانجە (PEAD)؛ واتە ئارەزووی بەدەستهاتنەوەی نائاسایی کۆبووەوەی پشک بۆ جووڵە لە ئاراستەی سەرسوڕهێنانی قازانج بۆ چەند هەفتەیەک پاش ڕاگەیاندن.",
+      "ڕۆژی هەینی تاقیکردنەوەیەکی سروشتی گونجاوە، چونکە پێش پشووی کۆتایی هەفتە، سەرلێشێوان و کەمبوونەوەی سەرنج ئەگەرچی زیاترە، بێئەوەی ناوەڕۆکی ئابووری هەواڵەکە مەرج بنەما بگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: هەینی، سەرلێشێوان و لادان",
+     "t": [
+      "دێلاڤیگنا و پۆلێت (2009) کاردانەوەی بازاڕ بۆ ڕاگەیاندنی قازانج لە ڕۆژی هەینیدا لەگەڵ ڕۆژەکانی تری هەفتە بەراورد کرد. ئەنجام: ڕاگەیاندنەکانی هەینی کاردانەوەی خێرای کەمتر و کاردانەوەی دواکەوتووی زیاتریان هەیە؛ پشکی کاردانەوەی دواکەوتوو لە کۆی کاردانەوە لە هەینیدا 60 لەسەد و لە ڕۆژەکانی تری کاردا 40 لەسەدە، و قەبارەی مامەڵەی نائاسایی دەوروبەری ڕۆژی ڕاگەیاندن لە هەینیدا 10 لەسەد کەمترە. نووسەران ئەم دۆزینەوانە بە پاڵپشتی ڕوونکردنەوەی لادانی پاش ڕاگەیاندنی قازانج لەسەر بنەمای کەم-کاردانەوە بەرامبەر زانیاری دەزانن.",
+      "هیرشلیفەر، لیم و تێۆه (2009) هەمان کارپێکەر لەگەڵ گۆڕاوێکی تر تاقیکردەوە: هەرچەندە کۆمپانیای زیاتر لە ڕۆژێکدا قازانج ڕابگەیەنن، کاردانەوەی خێرای نرخ و قەبارەی کۆمپانیایەک بۆ سەرسوڕهێنانی قازانجەکەی لاوازتر دەبێت و لادانی پاش ڕاگەیاندن بەهێزتر دەبێت. ئەم ئەنجامە دەردەخات کێشەکە خودی هەینی نییە، بەڵکو کێبڕکێی هەواڵەکانە لەسەر سەرنجی سنووردار.",
+      "لیڤنات و مێندنهاڵ (2006) پیشانیان دا کە قەبارەی لادان بەستراوە بە پێناسەی سەرسوڕهێنان و کاتێک سەرسوڕهێنان بە پێشبینی شرۆڤەکاران پێوراوە، لادان بە شێوەیەکی مانادار گەورەترە لە دۆخی مۆدێلی زنجیرەی کاتی. لە لایەکی ترەوە، باربەر و هاوکاران (2022) بینیان کە ئەو پشکانەی لە هەر ڕۆژێکدا زۆرترین کڕینی بەکارهێنەرانی ڕابین‌هود هەبووە، بەدەستهاتنەوەی نائاسایی 20 ڕۆژەی −4.7 لەسەدیان هەبووە؛ واتە سەرنجی زۆر لە ڕادبەدەرش دەبێتە هۆی نرخپێوەری نادروست.",
+      "فڕەنچ و ڕۆڵ (1986) هەروەها پیشانیان دا کە ڤاریانسی بەدەستهاتنەوە لە کاتژمێرەکانی مامەڵەدا زۆر زیاترە لە کاتژمێرەکانی پشوو و ڤاریانسی بەدەستهاتنەوەی پشووێکی سێ ڕۆژە تەنها 10.7 لەسەد زیاترە لە ڤاریانسی بەدەستهاتنەوەی ڕۆژێکی ئاسایی؛ واتە زانیاری سەرەکییەکان لە ڕێگەی خودی مامەڵەوە لە نرخدا هەڵدەمژرێت، نەک بە تێپەڕبوونی کاتی ڕۆژژمێری."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی پشکی کاردانەوەی دواکەوتوو",
+     "t": [
+      "کۆی کاردانەوە وەک بەدەستهاتنەوەی نائاسایی کۆبووەوە لە ڕۆژی ڕاگەیاندنەوە تا کۆتایی پەنجەرەی لادان پێناسە بکە و بیکە بە دوو بەشی خێرا (ڕۆژی ڕاگەیاندن و ڕۆژی دواتر) و دواکەوتوو (ڕۆژەکانی دواتر).",
+      "ڕێژەی کاردانەوەی دواکەوتوو بۆ کاردانەوەی کۆشتی بۆ ڕاگەیاندنەکانی هەینی و نائەینی بە جیا هەژمار بکە؛ پێوەری سەرچاوە لە توێژینەوەدا، 60 لەسەد بەرامبەر 40 لەسەدە.",
+      "ژمارەی ڕاگەیاندنە هاوکاتەکان لە هەمان ڕۆژدا و قەبارەی نائاسایی وەک نیشاندەرە لاوەکییەکانی سەرنج تۆمار بکە.",
+      "سەرسوڕهێنانی قازانج لەسەر بنەمای پێشبینی شرۆڤەکاران پێناسە بکە، چونکە لادان بەم پێناسەیە گەورەتر و ئاشکراترە.",
+      "ئەنجامەکە لەگەڵ کاردانەوەی ناچاری بازاڕی بژاردەی کڕین و فرۆشتن بەراورد بکە بۆ ئەوەی بزانێت کاردانەوەی ڕۆژی یەکەم کەمتر بووە لە چاوەڕوانی یان نە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر دراوەی ئەمڕۆ: ڕاپۆرتی نایکی و پشووکاری هەینی",
+     "t": [
+      "هەنگاوی 1، مەودای ناچار: بە نرخی داخستنی 34.52 دۆلار و جووڵەی ناچاری 8.29 لەسەدی، سنووری خوارەوە 31.66 دۆلار و سنووری سەرەوە 37.38 دۆلارە. ئەم مەودایە کەمێک بچووکترە لە تێکڕای مێژوویی: 0.36 یەکەی لەسەد کەمتر لە 8.65 لەسەد.",
+      "هەنگاوی 2، جیاکردنەوەی خێرا و دواکەوتوو: دابنێ (فەرزی) کۆی کاردانەوەی پشکێک بۆ سەرسوڕهێنانی قازانج 10 لەسەد بێت. ئەگەر ڕاگەیاندن لە ڕۆژی نائەینیدا بێت، پشکی دواکەوتوو 40 لەسەدە؛ کەواتە 4 یەکەی لەسەد دواکەوتوو و 6 یەکەی لەسەد خێرایە. ئەگەر هەمان هەواڵ لە هەینیدا ڕابگەیەنرێت، 6 یەکەی لەسەد دواکەوتوو و تەنها 4 یەکەی لەسەد خێرا دەبێت.",
+      "هەنگاوی 3، ڕێژەی کاردانەوەی خێرا: کاردانەوەی خێرای هەینی 4 دابەشکراو بەسەر 6، واتە 0.67 کاردانەوەی خێرای ڕۆژەکانی ترە؛ بە دەستەواژەیەکی تر نزیکەی یەک لەسەر سێی کاردانەوەی ڕۆژی یەکەم دەگوازرێتەوە بۆ ڕۆژەکانی داهاتوو.",
+      "هەنگاوی 4، کاریگەری پشووی سێ ڕۆژە: ئەگەر ڤاریانس بە کاتی ڕۆژژمێری هێڵی گەشەی بکردایە، ڤاریانسی سێ ڕۆژی پشوو 3 هێندەی یەک ڕۆژ دەبوو؛ بەڵام بەڵگەی فڕەنچ و ڕۆڵ ضریبی 1.107 پیشان دەدات. ڕێژەی 3 بۆ 1.107 یەکسانە بە 2.71؛ واتە هەڵمژینی زانیاری لە پشوودا نزیکەی 2.71 جار خاوترە لە فەرزی کاتی ڕۆژژمێری. بۆ پشووی 25 تا 28ی کانونی یەکەمیش هەمان لۆژیک بەڕێوەیە: هەواڵی بڵاوکراوە پێش پشوو، سەرەکییەکان لە دووشەممە 28ی کانونی یەکەمەوە لە نرخدا هەڵدەمژرێت.",
+      "هەنگاوی 5، بەهای دۆلاری جیاوازی: بۆ سەبەتەیەکی (فەرزی) 10000 دۆلاری، جیاوازی 2 یەکەی لەسەدی کاردانەوەی خێرا لە نێوان هەینی و ڕۆژەکانی تردا هاوتاست بە 200 دۆلار؛ ژمارەیەک کە پێش لێدەرکردنی تێچووی مامەڵە و مەترسی دەبێت بپێورێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دور بکەویتەوە",
+     "t": [
+      "لادانی هەڵبژاردن: کۆمپانیاکان ڕۆژی ڕاگەیاندن خۆیان هەڵدەبژێرن و لەوانەیە هەواڵە لاوازەکان بە مەبەست بگوازنەوە بۆ هەینی؛ بۆیە بەشێک لە جیاوازییەکە لەوانەیە پەیوەندی بە ناوەڕۆکی هەواڵەوە هەبێت، نەک تەنها بە سەرنجەوە.",
+      "لە هەفتەکانی پشوودا نەقدینەیی کەمە و تێچووی جێبەجێکردنی مامەڵە زیاد دەکات؛ کاردانەوەی خاوی نرخ لەگەڵ دەرفەتی بێ تێچوو هەڵە مەکە. ڤاریانسی زیاتر لە کاتژمێرەکانی مامەڵەدا واتە مەترسی پاش کردنەوە لەسەر سەنتەر کۆدەبێتەوە.",
+      "کاریگەری سەرنج دوولایەنەیە: سەرنجی زۆر لە ڕادبەدەرش دەبێتە هۆی نرخپێوەری نادروست، هەروەک لە پشکە سەرنجڕاکێشەکانی ڕابین‌هوددا بینرا. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕۆژ و کاتژمێری ڕاگەیاندنی قازانج و دۆخی پشووی بازاڕ لە پاش ئەوەوە تۆمار بکە.",
+    "ژمارەی ئەو کۆمپانیایانەی کە هەمان ڕۆژ قازانج ڕادەگەیەنن بژمێرە.",
+    "سەرسوڕهێنانی قازانج بە پێشبینی شرۆڤەکاران بپێوە، نەک تەنها بە مۆدێلی زنجیرەی کاتی.",
+    "کاردانەوەی ڕۆژی یەکەم لەگەڵ جووڵەی ناچاری بازاڕی بژاردەی کڕین و فرۆشتن بەراورد بکە.",
+    "پشکی کاردانەوەی دواکەوتوو بە جیا بۆ هەینی و ڕۆژەکانی تر هەژمار بکە."
+   ],
+   "mistakes": [
+    "یەکسان دانانی هەموو ڕۆژەکانی ڕاگەیاندن و پشتگوێخستنی کاریگەری هەینی و ڕۆژە قەرەباڵغەکان.",
+    "فراوانکردنی ئەنجام بێ کۆنتڕۆڵکردنی لادانی هەڵبژاردنی ڕۆژی ڕاگەیاندن لەلایەن کۆمپانیاوە.",
+    "هەژمارکردنی مەترسی پشوو لەسەر بنەمای ڕۆژەکانی ڕۆژژمێر بە جێگەی ڕۆژەکانی مامەڵە.",
+    "یەک دانانی ڕاکێشانی سەرنج لەگەڵ بەها؛ پشکە سەرنجڕاکێشەکانیش دەتوانن بەدەستهاتنەوەی نائاسایی نەرێنییان هەبێت."
+   ],
+   "terms": [
+    [
+     "Limited Attention",
+     "سەرنجی سنووردار: توانای سنوورداری سەرمایەگذاران بۆ پرۆسێسکردنی زانیاری کە دەبێتە هۆی هەڵمژینی خاوی هەواڵ لە نرخدا."
+    ],
+    [
+     "Post-Earnings Announcement Drift (PEAD)",
+     "لادانی پاش ڕاگەیاندنی قازانج: جووڵەی ڕێژەیی بەدەستهاتنەوەی نائاسایی لە ئاراستەی سەرسوڕهێنانی قازانج بۆ چەند هەفتەیەک پاش ڕاگەیاندن."
+    ],
+    [
+     "Investor Distraction",
+     "سەرلێشێوانی سەرمایەگذار: کەمبوونەوەی کاردانەوە بۆ هەواڵێک بە هۆی کێبڕکێی هەواڵەکانی تر لەسەر سەرنج."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1611,5 +1783,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:17+00:00"
+  }
  }
 }

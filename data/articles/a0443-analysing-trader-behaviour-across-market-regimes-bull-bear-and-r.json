@@ -371,6 +371,170 @@
      "وضعیت نسبتاً پایدار روند و نوسان بازار که احتمال پایان آن به عمرش وابسته است."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Trader Behavior in Different Market Regimes (Bull, Bear, Range)",
+   "dek": "Understand that traders' behavioral biases do not manifest identically in bull, bear, and range markets; with research evidence, measurable metrics for a trading journal, and a step-by-step calculation on Bitcoin and S&P 500 data in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two Markets, Two Regimes, and a Month Full of Fear",
+     "t": [
+      "The Crypto Fear & Greed Index was below 10 every day from December 4 to 17; the previous longest single-digit streak was eight days in June 2022. Bitcoin holders have sold at a loss for 45 consecutive days, which is the third-longest streak in the network's history, with the record being 58 days. Short-term holders realized a net loss of $14.48 billion in just three days.",
+      "In the stock market, the regime is different: the S&P 500 fell 11.6% from its October 6 record to November 20, but according to the site's data, it closed at 7349.16 on December 21 with a weekly gain of 5.22%, and its one-year change is 8.48%; the VIX was 17.0 on the same day. Bitcoin was at 48033.77 on December 22, with a one-year change of -45.8%. A multi-market trader makes decisions simultaneously in two opposing regimes."
+     ]
+    },
+    {
+     "h": "Concept: Market Regime as a Conditional Variable for Behavior",
+     "t": [
+      "Bull, Bear, and Range regimes are three stable states of trend and volatility. Research has modeled the probability of the end of a bull or bear market as a function of its age and variables such as interest rates, rejecting the random walk hypothesis for both; meaning regimes have a temporal structure, and the trader's mind reacts to this structure.",
+      "The main idea of this article is that behavioral biases are not fixed and their intensity depends on the regime: in a bull regime, attention and risk-taking increase; in a bear regime, information avoidance and holding onto losses become dominant; and in a range regime, overtrading without a trend to cover costs is the primary damage."
+     ]
+    },
+    {
+     "h": "Research Evidence: Attention, Disposition Effect, and Risk-Taking After Gains and Losses",
+     "t": [
+      "Karlsson, Loewenstein, and Seppi (2009) showed that investors check their accounts more in bull markets than in flat or bear markets; the \"Ostrich Effect\" means burying one's head in the sand after bad news. Cooper, Gutierrez, and Hameed (2004) also found that the monthly momentum profit from 1929 to 1995 was 0.93% after positive market returns and -0.37% after negative returns.",
+      "Odean (1998), using data from 10,000 accounts, showed that investors realize gains earlier than losses (disposition effect); the Proportion of Gains Realized (PGR) for the whole year was 0.148 and the Proportion of Losses Realized (PLR) was 0.098, but in December these two swapped (PGR was 0.108 and PLR was 0.128), which is consistent with tax-loss selling. Odean (1999) also showed that the securities individuals buy yield on average 3.3% less than the securities they sell; a cost that is more prominent in a range-bound and high-frequency trading market.",
+      "A study on the Taiwan Index Options market (2010) found a strong positive relationship between the outcome of previous trades and subsequent risk-taking: traders take higher-than-average risks in the afternoon after morning gains. Kogan et al., with data from 200,000 retail traders, showed that the same individuals trade contrarian in stocks and gold, but momentum-style in cryptocurrencies; therefore, behavior is dependent on the type of market and its regime."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Regime-Conditional Behavioral Journal",
+     "t": [
+      "Regime Tagging: Mark every trade when recording it with the market regime of the same asset (bull, bear, or range) so that behavioral statistics can be extracted by regime.",
+      "Disposition Effect Metric: Calculate the PGR to PLR ratio separately for each regime; a ratio greater than 1 means gains are closed earlier than losses.",
+      "Attention Metric: Record the frequency of account or platform check-ins per week; a sharp decrease in check-ins during a bear regime is a sign of the Ostrich Effect.",
+      "Pre-trading Metric: In a range regime, compare the number of trades and net return after costs.",
+      "Post-outcome Risk Metric: Compare position size after profitable and losing days."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Measuring Fear in Bitcoin and a Hypothetical Journal",
+     "t": [
+      "Step 1, Depth of Unrealized Loss: The realized value of short-term holders is 339.1 and their market value is 259.5 billion dollars; the unrealized loss is 79.6 billion dollars, which is 23.47% of the cost basis. This is the area where the disposition effect fuels holding onto losses and the Ostrich Effect fuels reduced check-ins.",
+      "Step 2, Intensity of the Fear Regime: The 14-day streak of the index below 10 is 1.75 times the previous eight-day record, and the 45-day streak of selling at a loss has reached 77.59% of the 58-day record.",
+      "Step 3, Momentum Gap Between Regimes: The difference in monthly momentum profit after positive and negative markets is 1.30 percentage points; meaning a rule that works in a stock bull regime has yielded the opposite result in a bear regime.",
+      "Step 4, Hypothetical Journal: A trader in a bear regime has closed 30 out of 200 hypothetical profitable positions and 10 out of 160 hypothetical losing positions: PGR is 0.15, PLR is 0.0625, and the ratio is 2.4. This ratio is higher than the 1.51 ratio in the Odean sample, so this trader's disposition effect is more severe in the bear regime and requires a predetermined exit rule."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not determine the regime tag after the fact; determining the regime with look-ahead data invalidates behavioral statistics. Also, Pagan and Sossounov (2003) found that a simple random walk explains dated bull and bear markets almost as well, although the Lunde and Timmermann study rejected this assumption with an age-dependent model; therefore, a regime is a probabilistic label, not a definitive one.",
+      "Do not generalize behavior in one market to another: the same individuals who act contrarian in stocks are trend-followers in cryptocurrencies.",
+      "Behavioral metrics are tools for self-knowledge, not market direction signals; collective extreme fear does not necessarily indicate the end of a bear trend. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record every trade with the regime tag of that moment.",
+    "Calculate the PGR to PLR ratio monthly and by regime.",
+    "Compare the frequency of account check-ins across different regimes.",
+    "Set a cap on the number of trades in a range regime.",
+    "Monitor position size after profitable days."
+   ],
+   "mistakes": [
+    "Assuming one's behavior is identical across all regimes.",
+    "Abandoning account check-ins in a bear regime.",
+    "Generalizing stock behavioral patterns to cryptocurrencies.",
+    "Increasing risk after a gain instead of following a position-sizing rule."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "The tendency to sell profitable assets early and hold losing assets for a long time."
+    ],
+    [
+     "Ostrich Effect",
+     "Avoiding information and checking the account less after unfavorable news or market conditions."
+    ],
+    [
+     "Market Regime",
+     "A relatively stable state of market trend and volatility whose probability of ending depends on its age."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری مامەڵەکاران لە دۆخە جیاوازەکانی بازاڕدا (بەرزبوونەوە، دابەزین، مەودایی)",
+   "dek": "تێبگە کە لادانە ڕەفتارییەکانی مامەڵەکاران لە بازاڕی بەرزبوونەوە، دابەزین و مەوداییدا بە یەک شێوە دەرناکەون؛ لەگەڵ بەڵگەی توێژینەوەیی، پێوەرە پێوانەییەکان بۆ ژۆرناڵی مامەڵەکردن و ژماردنی هەنگاو بە هەنگاو لەسەر داتای بیتکۆین و S&P 500 لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو بازاڕ، دوو دۆخ و مانگێکی پڕ لە ترس",
+     "t": [
+      "پێوەرەی ترس و تەمای رمزارزەکان لە 4 تا 17ی کانوونی یەکەم هەموو ڕۆژێک لە خوار 10 بوو؛ درێژترین ماوەی تاکە ژمارەی پێشوو هەشت ڕۆژ بوو لە حوزەیرانی 2022. خاوەنەکانی بیتکۆین 45 ڕۆژ لەسەریەک کۆینەکانیان بە زیان فرۆشتووە کە سێیەم درێژترین زنجیرەی مێژووی تۆڕەکەیە و تۆمارەکەی 58 ڕۆژە. خاوەنە کورتخایەنەکان تەنها لە سێ ڕۆژدا 14.48 ملیار دۆلار زیانی پوختیان بەدیهێنا.",
+      "لە بازاڕی پشکدا دۆخەکە جیاوازە: S&P 500 لە تۆماری 6ی تشرینی یەکەم تا 20ی تشرینی دووەم 11.6٪ دابەزی، بەڵام بەپێی داتای ماڵپەڕەکە لە 21ی کانوونی یەکەم بە گەشەی هەفتانەی 5.22٪ لە 7349.16 داخرا و گۆڕانکاری ساڵانەکەی 8.48٪ە؛ VIX لە هەمان ڕۆژدا 17.0 بوو. بیتکۆین لە 22ی کانوونی یەکەم 48033.77 بوو، بە گۆڕانکاری ساڵانەی -45.8٪. مامەڵەکارێکی فرەبازاڕ هاوکات لە دوو دۆخی دژ بەیەکدا بڕیار دەدات."
+     ]
+    },
+    {
+     "h": "چەمک: دۆخی بازاڕ وەک گۆڕاوێکی مەرجدار بۆ ڕەفتار",
+     "t": [
+      "دۆخی بەرزبوونەوە (Bull)، دابەزین (Bear) و مەودایی (Range) سێ دۆخی جێگیری ڕەوت و گۆڕانکاریین. توێژینەوەکان ئەگەری کۆتاییهاتنی بازاڕێکی بەرزبوونەوە یان دابەزین وەک کاردانەوەی تەمەنەکەی و گۆڕاوەکانی وەک ڕێژەی سوود مۆدێل کردووە و گریمانەی هەنگاوی هەڕەمەکی بۆ هەردووکیان ڕەت کردووەتەوە؛ واتە دۆخەکان پێکهاتەی کاتییان هەیە و مێشکی مامەڵەکارانیش کاردانەوەی بۆ ئەم پێکهاتەیە دەبێت.",
+      "بیرۆکەی سەرەکی ئەم وتارە ئەوەیە کە لادانە ڕەفتارییەکان جێگیر نین و توندییەکەیان بە دۆخەکەوە بەستراوەتەوە: لە دۆخی بەرزبوونەوەدا سەرنج و مەترسیخوازبوون بەرز دەبێتەوە، لە دۆخی دابەزیندا خۆلادان لە زانیاری و ڕاگرتنی زیان زاڵ دەبێت، و لە دۆخی مەوداییدا مامەڵەکردنی زیاد لە پێویست بەبێ ئەوەی ڕەوتێک بۆ پۆشینی تێچووەکان هەبێت، زیانی سەرەکییە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سەرنج، کاریگەری تەمایلی و مەترسیخوازبوون دوای قازانج و زیان",
+     "t": [
+      "Karlsson، Loewenstein و Seppi (2009) نیشانیاندا وەبەرهێنەران لە بازاڕە بەرزبوونەوەکاندا هەژمارەکانیان زیاتر لە بازاڕە جێگیر یان دابەزینەکان دەپشکنن؛ «کاریگەری وشترمرغ» (Ostrich Effect) واتە دوای هەواڵی خراپ سەرت بخەیتە ژێر بەفر. Cooper، Gutierrez و Hameed (2004)یش بۆیان دەرکەوت قازانجی مانگانەی مۆمێنتۆم لە 1929 تا 1995 دوای گەڕانەوەی ئەرێنی بازاڕ 0.93٪ و دوای گەڕانەوەی نەرێنی -0.37٪ بووە.",
+      "Odean (1998) بە داتای 10,000 هەژمار نیشانی دا وەبەرهێنەران قازانجەکان زووتر لە زیانەکان بەدی دەهێنن (کاریگەری تەمایلی)؛ ڕێژەی قازانجە بەدیهاتووەکان (PGR) لە کۆی ساڵدا 0.148 و ڕێژەی زیانە بەدیهاتووەکان (PLR) 0.098 بوو، بەڵام لە کانوونی یەکەمدا شوێنی ئەم دووانە گۆڕا (PGR بەرامبەر 0.108 و PLR بەرامبەر 0.128) کە لەگەڵ فرۆشتنی باجیدا گونجاوە. Odean (1999)یش نیشانی دا ئەو پشکانەی خەڵک دەیانکڕن بە تێکڕا 3.3٪ کەمتر لەو پشکانەی دەیانفرۆشن گەڕانەوەیان هەیە؛ تێچوویەک کە لە بازاڕی مەودایی و پڕ مامەڵەدا بەرچاوترە.",
+      "توێژینەوەیەک لەسەر بازاڕی بژاردەی مامەڵەی پێنوێنی تایوان (2010) پەیوەندییەکی ئەرێنی بەهێزی لە نێوان ئەنجامی مامەڵەکانی پێشوو و مەترسیخوازبوونی دواتر دۆزییەوە: مامەڵەکاران دوای قازانجی بەیانیان، لە پاشنیوەڕۆدا مەترسی بەرزتر لە تێکڕا وەردەگرن. Kogan و هاوکارانی بە داتای 200,000 مامەڵەکاری ورد نیشانیاندا هەمان کەسان لە پشک و زێڕدا دژی ڕەوت، بەڵام لە رمزارزەکاندا وەک مۆمێنتۆم مامەڵە دەکەن؛ کەواتە ڕەفتار بە جۆری بازاڕ و دۆخەکەیەوە بەستراوەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ژۆرناڵی ڕەفتاری مەرجدار بە دۆخ",
+     "t": [
+      "نیشانەی دۆخ: هەر مامەڵەیەک کاتی تۆمارکردن بە دۆخی بازاڕی هەمان دارایی (بەرزبوونەوە، دابەزین یان مەودایی) نیشانە بکە تا ئاماری ڕەفتار بە جیاکردنەوەی دۆخەکان قابل دەرهێنان بێت.",
+      "پێوەری کاریگەری تەمایلی: ڕێژەی PGR بۆ PLR بۆ هەر دۆخێک بە جیا بژمێرە؛ ڕێژەی گەورەتر لە 1 واتە قازانجەکان زووتر لە زیانەکان دادەخرێن.",
+      "پێوەری سەرنج: ژمارەی جارەکانی پشکنینی هەژمار یان پلاتفۆرم لە هەفتەدا تۆمار بکە؛ کەمبوونەوەی توندی پشکنین لە دۆخی دابەزیندا نیشانەی کاریگەری وشترمرغە.",
+      "پێوەری پێش-مامەڵەیی: لە دۆخی مەوداییدا ژمارەی مامەڵەکان و قازانجی پوخت دوای تێچوو بەراورد بکە.",
+      "پێوەری مەترسی دوای ئەنجام: قەبارەی هەڵوێست دوای ڕۆژە قازانجدار و زیاندارەکان بەراورد بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانی ترس لە بیتکۆین و ژۆرناڵی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، قووڵایی زیانی بەدینەهاتوو: بەهای بەدیهاتووی خاوەنە کورتخایەنەکان 339.1 و بەهای بازاڕیان 259.5 ملیار دۆلارە؛ زیانی بەدینەهاتوو 79.6 ملیار دۆلار، واتە 23.47٪ی نرخی تەواوبوو. ئەمە هەمان ناوچەیە کە کاریگەری تەمایلی بۆ ڕاگرتنی زیان و کاریگەری وشترمرغ بۆ کەمکردنەوەی پشکنین پەرە پێ دەدەن.",
+      "هەنگاوی 2، توندی دۆخی ترس: زنجیرەی 14 ڕۆژەی پێوەرەکە لە خوار 10، 1.75 هێندەی تۆماری پێشووی هەشت ڕۆژەیە و زنجیرەی 45 ڕۆژەی فرۆشتن بە زیان گەیشتووەتە 77.59٪ی تۆماری 58 ڕۆژە.",
+      "هەنگاوی 3، کەلێنی مۆمێنتۆم لە نێوان دۆخەکاندا: جیاوازی قازانجی مانگانەی مۆمێنتۆم دوای بازاڕی ئەرێنی و نەرێنی 1.30 یەکەی سەدییە؛ واتە ئەو بنەمایەی لە دۆخی بەرزبوونەوەی پشکدا کار دەکات، لە دۆخی دابەزیندا ئەنجامی پێچەوانەی داوە.",
+      "هەنگاوی 4، ژۆرناڵی گریمانەیی: مامەڵەکردن لە دۆخی دابەزیندا لە 200 هەڵوێستی قازانجداری گریمانەیی 30 دانە و لە 160 هەڵوێستی زیانداری گریمانەیی 10 دانەی داخستووە: PGR بەرامبەر 0.15، PLR بەرامبەر 0.0625 و ڕێژەی 2.4. ئەم ڕێژەیە بەرزترە لە ڕێژەی 1.51ی نموونەی Odean، کەواتە کاریگەری تەمایلی ئەم مامەڵەکارە لە دۆخی دابەزیندا توندترە و پێویستی بە بنەمای دەرچوونی پێشوەختە دیاریکراو هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان خۆ بەدوور بگریت",
+     "t": [
+      "نیشانەی دۆخەکە دوای ڕوودان دیاری مەکە؛ دیاریکردنی دۆخ بە داتای داهاتوو (Look-ahead) ئاماری ڕەفتاری بێبایەخ دەکات. هەروەها Pagan و Sossounov (2003) بۆیان دەرکەوت هەنگاوێکی هەڕەمەکی سادە بازاڕە بەرزبوونەوە و دابەزینە مێژووییەکان بە نزیکەیی بە هەمان باشی ڕوون دەکاتەوە، هەرچەندە توێژینەوەی Lunde و Timmermann ئەم گریمانەیەی بە مۆدێلی بەستراوەیی بە تەمەن ڕەت کردووەتەوە؛ کەواتە دۆخ نیشانەیەکی ئەگەرییە، نەک یەکلاکەرەوە.",
+      "ڕەفتار لە بازاڕێکدا بۆ بازاڕێکی تر گشتگیر مەکە: هەمان ئەو کەسانەی لە پشکدا دژی ڕەوت کار دەکەن، لە رمزارزەکاندا ڕەوتگرن.",
+      "پێوەرە ڕەفتارییەکان ئامرازی خۆناسینن، نەک ئاماژەی ئاڕاستەی بازاڕ؛ ترسی توندی کۆمەڵایەتی بە مەرج نییە کۆتایی ڕەوتی دابەزین نیشان بدات. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەر مامەڵەیەک بە نیشانەی دۆخی هەمان سات تۆمار بکە.",
+    "ڕێژەی PGR بۆ PLR بە مانگانە و بە جیاکردنەوەی دۆخەکان بژمێرە.",
+    "ژمارەی جارەکانی پشکنینی هەژمار لە دۆخە جیاوازەکاندا بەراورد بکە.",
+    "لە دۆخی مەوداییدا سەقفی ژمارەی مامەڵەکان دیاری بکە.",
+    "قەبارەی هەڵوێست دوای ڕۆژە قازانجدارەکان چاودێری بکە."
+   ],
+   "mistakes": [
+    "بە یەک شێوە زانینی ڕەفتاری خۆت لە هەموو دۆخەکاندا.",
+    "وازهێنان لە پشکنینی هەژمار لە دۆخی دابەزیندا.",
+    "گشتگیرکردنی ئەڵگۆری ڕەفتاری پشک بۆ رمزارزەکان.",
+    "بەرزکردنەوەی مەترسی دوای قازانج لە جیاتی پەیڕەوکردنی بنەمای قەبارەی هەڵوێست."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "تەمای فرۆشتنی زووی داراییە قازانجدارەکان و ڕاگرتنی درێژخایەنی داراییە زیاندارەکان."
+    ],
+    [
+     "Ostrich Effect",
+     "خۆلادان لە زانیاری و پشکنینی کەمتر بۆ هەژمار دوای هەواڵ یان بازاڕی نەگونجاو."
+    ],
+    [
+     "Market Regime",
+     "دۆخی بە نزیکەیی جێگیری ڕەوت و گۆڕانکاری بازاڕ کە ئەگەری کۆتاییهاتنی بە تەمەنەکەیەوە بەستراوەتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2153,5 +2317,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:26+00:00"
+  }
  }
 }

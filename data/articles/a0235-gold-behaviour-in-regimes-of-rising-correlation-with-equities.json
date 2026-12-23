@@ -392,6 +392,172 @@
      "مدلی برای برآورد همبستگی متغیر با زمان میان بازده دارایی‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Gold's Behavior in Regimes of Increasing Correlation with the Stock Market",
+   "dek": "Understand why gold's hedging role against stocks is not constant, what research says about conditional correlation and bear markets, and how to measure the impact of a correlation regime shift on portfolio risk with a simple calculation.",
+   "sections": [
+    {
+     "h": "Context: Gold and stocks, sometimes aligned and sometimes at odds",
+     "t": [
+      "COMEX gold closed at $3,607.3 on December 22; 3.5% lower than a week ago and 17.78% lower than a year ago. In the same period, the S&P 500 index closed at 7,349.16 points on December 21, rising 5.22% in a week and 8.48% in a year. However, over a one-month horizon, both have risen: gold by 2.61% and the S&P 500 by about 2.42%.",
+      "Recent drivers for gold have been more rate- and dollar-related than stock market fear: following the Fed's decision, spot gold fell 3.9% on December 10, and on December 21, as the 10-year Treasury yield crossed 5% and the probability of a rate hike in January reached 85%, it reached $3,625.57. The 10-year real yield had also returned to 2.95% on December 3, the highest level of 2026.",
+      "The VIX index is at 17.0 and has fallen 52.63% in one month. This means the relationship between gold and stocks is currently being measured in a low-volatility, rate-driven regime; a regime in which gold's hedging role is not necessarily the same as in crisis periods."
+     ]
+    },
+    {
+     "h": "Concept: Hedge, Safe Haven, and Correlation Regime",
+     "t": [
+      "Baur & Lucey distinguish between two roles: a \"Hedge\" is an asset that is uncorrelated or negatively correlated with stocks on average, and a \"Safe Haven\" is an asset that behaves this way under extreme stock market conditions. These two definitions are independent; gold can be a hedge in one period and not in another.",
+      "A \"regime of increasing correlation\" is a period where the conditional correlation of gold and stock returns rises above its usual level. In such a regime, both assets react to a common factor, such as real interest rates, dollar strength, or global liquidity, and the diversification benefit of gold diminishes.",
+      "Correlation is not a fixed number; its estimate depends on the window length, data frequency, and the level of market volatility. Therefore, one must first identify the regime and then judge gold's role."
+     ]
+    },
+    {
+     "h": "Research Evidence: Conditional Correlation, Volatility, and Bear Markets",
+     "t": [
+      "Baur & Lucey (2010) in The Financial Review examined the constant and time-varying relationship of gold returns with stocks and bonds and found that gold is, on average, a hedge for stocks and a safe haven under extreme market conditions, but the safe haven property is short-lived.",
+      "Forbes & Rigobon (2002) in the Journal of Finance warned that correlation coefficients depend on market volatility and that heteroskedasticity biases correlation-based tests; after adjustment, the increase in correlation in the studied crises almost disappeared. Longin & Solnik (2001) also showed that correlation is associated not with volatility per se but with market trends and increases in bear markets.",
+      "Engle (2002) introduced the Dynamic Conditional Correlation (DCC) model, which combines the flexibility of univariate GARCH models with a parsimonious model for correlation; this model is a common tool for tracking the gold-stock correlation regime."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Identifying the Regime in Four Steps",
+     "t": [
+      "Calculate the rolling correlation of daily gold and stock index returns in both short and long windows, and alongside it, estimate the dynamic conditional correlation; the gap between these two indicates whether the regime is shifting or not.",
+      "Disaggregate correlation by volatility level (e.g., low and high VIX), because part of the increase in correlation during high-volatility periods is the statistical effect of volatility itself.",
+      "Measure correlation separately for days of severe stock market declines; being a safe haven is defined in the left tail of the distribution, not at the mean.",
+      "Identify the common factor: if gold and stocks move simultaneously with real yields and the dollar, the regime is \"rate-driven\" and the diversification benefit is less than imagined."
+     ]
+    },
+    {
+     "h": "Example using today's data: The effect of the correlation regime on portfolio variance",
+     "t": [
+      "Step 1, direction of movement in three horizons: In one week, gold fell 3.5% and the S&P 500 rose about 5.22% (at odds); in one month, both are positive and the ratio of gold change to stocks is 1.08 (aligned); in one year, they are at odds again. This simple example shows that the result is sensitive to the measurement horizon.",
+      "Step 2, hypothetical portfolio: 80% stocks and 20% gold, with a hypothetical annual volatility of 16% for stocks and 18% for gold. If the correlation is -0.2, the portfolio variance becomes 158.37 (percent squared).",
+      "Step 3, zero-correlation regime and increasing-correlation regime: With zero correlation, the variance is 176.80, and with a correlation of 0.5, it reaches 222.88.",
+      "Step 4, comparison with an all-stock portfolio (variance 256): In the hedging regime, the variance is 38.14% lower; in the increasing-correlation regime, only 12.94%. This means that the same 20% weight of gold has less than one-third the risk-reduction effect in an unfavorable regime compared to a hedging regime."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Estimated correlation mechanically rises during high-volatility periods; without adjusting for volatility, you may see a regime shift that is not real.",
+      "Gold's safe haven property is short-term and market-dependent; do not generalize the result of one period or one country to all periods.",
+      "The volatility and correlation numbers are hypothetical and only demonstrate the mechanism; for a real decision, an up-to-date estimate from your own portfolio data is necessary. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have estimated the correlation in two short and long windows and with a dynamic conditional model.",
+    "I have isolated the effect of the volatility level on correlation.",
+    "I have measured gold's behavior separately on days of severe stock market declines.",
+    "I have identified the common factor (real yields, dollar, liquidity).",
+    "I have calculated the effect of the unfavorable regime on portfolio variance."
+   ],
+   "mistakes": [
+    "Assuming that gold is always and in every horizon a hedge for stocks.",
+    "Judging the regime with only one time horizon.",
+    "Comparing the correlation of low-volatility and high-volatility periods without adjustment.",
+    "Increasing the weight of gold based on past negative correlation without examining the current driver."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "An asset that has zero or negative correlation with the stock market under extreme market conditions."
+    ],
+    [
+     "Hedge",
+     "An asset that, on average, has no correlation or negative correlation with stocks."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A model for estimating time-varying correlation between asset returns."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری زێڕ لە ڕژێمەکانی بەرزبوونەوەی هاوتەریبی لەگەڵ بازاڕی پشکەکان",
+   "dek": "تێبگە کە بۆچی ڕۆڵی پارێزگاریی زێڕ بەرامبەر بە پشکەکان جێگیر نییە، توێژینەوەکان لەسەر هاوتەریبیی مەرجدار و بازاڕە دابەزیوەکان چی دەڵێن و چۆن بە حیسابێکی سادە، کاریگەریی گۆڕانی ڕژێمی هاوتەریبی لەسەر مەترسیی سەبەتەی وەبەرهێنان هەڵدەسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: زێڕ و پشکەکان، هەندێک جار هاوئاڕاستە و هەندێک جار دژبەر",
+     "t": [
+      "زێڕی کامێکس لە ٢٢ی کانوونی یەکەم لە ٣٦٠٧.٣ دۆلار داخرا؛ ٣.٥٪ نزمتر لە هەفتەیەک پێشتر و ١٧.٧٨٪ نزمتر لە ساڵێک پێشتر. لە هەمان ماوەدا، پێوەرەی S&P 500 لە ٢١ی کانوونی یەکەم لە ٧٣٤٩.١٦ یەکە داخرا و لە هەفتەیەکدا ٥.٢٢٪ و لە ساڵێکدا ٨.٤٨٪ گەشەی کرد. بەڵام لە ئاسۆی یەک مانگدا هەردووکیان بەرز بوونەتەوە: زێڕ ٢.٦١٪ و S&P 500 نزیکەی ٢.٤٢٪.",
+      "بزوێنەرەکانی ئەم دواییەی زێڕ زیاتر لە جۆری ڕێژەی سوود و دۆلار بوون نەک ترسی بازاڕی پشکەکان: دوای بڕیارەکەی فیدراڵ، زێڕی نەقد لە ١٠ی کانوونی یەکەم ٣.٩٪ دابەزی و لە ٢١ی کانوونی یەکەم بە تێپەڕبوونی قازانجی دەساڵەی خەزێنە لە ٥٪ و ئەگەری ٨٥٪ی بەرزبوونەوەی ڕێژەی سوود لە کانوونی دووەم، گەیشتە ٣٦٢٥.٥٧ دۆلار. قازانجی ڕاستەقینەی دەساڵەش لە ٣ی کانوونی یەکەم بۆ ٢.٩٥٪، بەرزترین ئاستی ٢٠٢٦، گەڕابووەوە.",
+      "پێوەرەی VIX لە ١٧.٠ دایە و لە یەک مانگدا ٥٢.٦٣٪ دابەزیوە. واتە پەیوەندیی زێڕ و پشکەکان ئێستا لە ڕژێمێکی کەم-لەرەلەر و ڕێژە-تەوەردا دەپێورێت؛ ڕژێمێک کە تێیدا ڕۆڵی پارێزگاریی زێڕ بە مەرج نییە هەمان ڕۆڵی سەردەمانی قەیران بێت."
+     ]
+    },
+    {
+     "h": "چەمک: پارێزگاری، پەناگەی ئارام و ڕژێمی هاوتەریبی",
+     "t": [
+      "باوەر و لوسی (Baur & Lucey) دوو ڕۆڵ لە یەکتر جیا دەکەنەوە: «پارێزگاری» (Hedge) ئەو سەرمایەیەیە کە بە تێکڕا لەگەڵ پشکەکان هاوتەریبی نییە یان هاوتەریبیی نەرێنی هەیە، و «پەناگەی ئارام» (Safe Haven) ئەو سەرمایەیەیە کە لە بارودۆخی سنووریی بازاڕی پشکەکاندا ڕەفتارێکی لەو شێوەیەی هەیە. ئەم دوو پێناسەیە سەربەخۆن؛ زێڕ دەکرێت لە سەردەمێکدا پارێزگاری بێت و لە سەردەمێکی تردا نەبێت.",
+      "«ڕژێمی بەرزبوونەوەی هاوتەریبی» ئەو سەردەمەیە کە هاوتەریبیی مەرجداری قازانجی زێڕ و پشکەکان لە ئاستی ئاسایی خۆی بەرزتر دەبێتەوە. لە ڕژێمێکی وادا، هەردوو سەرمایەکە کاردانەوەیان بۆ هۆکارێکی هاوبەش دەبێت، وەک ڕێژەی سوودی ڕاستەقینە، هێزی دۆلار یان نەختینەی جیهانی، و سوودی هەمەجۆرکردنی زێڕ کەمدەبێتەوە.",
+      "هاوتەریبی ژمارەیەکی جێگیر نییە؛ مەزەندەکردنی بە درێژیی پەنجەرە، فرێکوێنسیی داتا و ئاستی لەرەلەری بازاڕەوە بەندە. هەر بۆیە سەرەتا دەبێت ڕژێمەکە دەستنیشان بکرێت و پاشان بڕیار لەسەر ڕۆڵی زێڕ بدرێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هاوتەریبیی مەرجدار، لەرەلەر و بازاڕی دابەزیو",
+     "t": [
+      "باوەر و لوسی (٢٠١٠) لە The Financial Review پەیوەندیی جێگیر و گۆڕاو بە کاتی قازانجی زێڕ لەگەڵ پشک و قەواڵەکاندا لێکۆڵینەوەیان کرد و بۆیان دەرکەوت کە زێڕ بە تێکڕا پارێزگاریی پشکەکانە و لە بارودۆخی سنووریی بازاڕدا پەناگەی ئارامە، بەڵام تایبەتمەندیی پەناگەی ئارام کورتخایەنە.",
+      "فۆربز و ڕیگۆبۆن (Forbes & Rigobon, 2002) لە Journal of Finance هۆشدارییان دا کە هاوکێشەکانی هاوتەریبی بە لەرەلەری بازاڕەوە بەندن و نایەکسانیی گۆڕانکاری، تاقیکردنەوەکانی بنەما لەسەر هاوتەریبی تووشی لادان دەکات؛ دوای ڕێکخستن، بەرزبوونەوەی هاوتەریبی لە قەیرانە لێکۆڵینەوە لێکراوەکاندا نزیکەی نەما. لۆنگن و سۆڵنیک (Longin & Solnik, 2001)یش نیشانیان دا کە هاوتەریبی نەک بە لەرەلەر بە تەنیا، بەڵکو بە ڕەوتی بازاڕەوە پەیوەندیدارە و لە بازاڕە دابەزیوەکاندا بەرز دەبێتەوە.",
+      "ئەنگڵ (Engle, 2002) مۆدێلی هاوتەریبیی مەرجداری دینامیکی (DCC)ی ناساند کە نەرمی و نیانیی مۆدێلەکانی GARCHی تاک-گۆڕەکی لەگەڵ مۆدێلێکی ئابووریانە بۆ هاوتەریبی تێکەڵ دەکات؛ ئەم مۆدێلە ئامرازێکی باوە بۆ بەدواداچوونی ڕژێمی هاوتەریبیی زێڕ و پشکەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەستنیشانکردنی ڕژێم لە چوار هەنگاودا",
+     "t": [
+      "هاوتەریبیی خولاوەی قازانجی ڕۆژانەی زێڕ و پێوەرەی پشکەکان لە دوو پەنجەرەی کورت و درێژدا حیساب بکە و لە تەنیشتیدا هاوتەریبیی مەرجداری دینامیکی مەزەندە بکە؛ مەودای نێوان ئەم دووانە نیشان دەدات ڕژێمەکە لە گۆڕاندایە یان نا.",
+      "هاوتەریبی بەپێی ئاستی لەرەلەر جیا بکەرەوە (بۆ نموونە VIXی نزم و بەرز)، چونکە بەشێک لە بەرزبوونەوەی هاوتەریبی لە سەردەمە لەرەلەر بەرزەکاندا، کاریگەرییەکی ئاماریی خودی لەرەلەرەکەیە.",
+      "هاوتەریبی بە جیا بۆ ڕۆژانی دابەزینی توندی پشکەکان بپێوە؛ پەناگەی ئارام بوون لە کۆتایی چەپی دابەشبوونەکەدا پێناسە دەکرێت، نەک لە تێکڕاکەدا.",
+      "هۆکارە هاوبەشەکە دەستنیشان بکە: ئەگەر زێڕ و پشکەکان هاوکات لەگەڵ قازانجی ڕاستەقینە و دۆلاردا دەجووڵێن، ڕژێمەکە «ڕێژە-تەوەر»ە و سوودی هەمەجۆرکردن لەوەی خەیاڵ دەکرێت کەمترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی ڕژێمی هاوتەریبی لەسەر گۆڕانکاریی سەبەتە",
+     "t": [
+      "هەنگاوی ١، ئاڕاستەی جووڵە لە سێ ئاسۆدا: لە هەفتەیەکدا زێڕ ٣.٥٪ دابەزیوە و S&P 500 نزیکەی ٥.٢٢٪ گەشەی کردووە (دژبەر)؛ لە مانگێکدا هەردووکیان ئەرێنین و ڕێژەی گۆڕانی زێڕ بۆ پشک ١.٠٨ە (هاوئاڕاستە)؛ لە ساڵێکدا دیسان دژبەرن. ئەم نموونە سادەیە نیشانی دەدات کە ئەنجامەکە بە ئاسۆی پێوانەکردنەوە هەستیارە.",
+      "هەنگاوی ٢، سەبەتەی گریمانەیی: ٨٠٪ پشک و ٢٠٪ زێڕ، بە لەرەلەری ساڵانەی گریمانەیی ١٦٪ بۆ پشک و ١٨٪ بۆ زێڕ. ئەگەر هاوتەریبی نەرێنی ٠.٢ بێت، گۆڕانکاریی سەبەتە دەبێتە ١٥٨.٣٧ (سەدی بە توان دوو).",
+      "هەنگاوی ٣، ڕژێمی بێ-هاوتەریبی و ڕژێمی بەرزبوونەوەی هاوتەریبی: بە هاوتەریبیی سفر، گۆڕانکاری ١٧٦.٨٠یە و بە هاوتەریبیی ٠.٥، دەگاتە ٢٢٢.٨٨.",
+      "هەنگاوی ٤، بەراورد لەگەڵ سەبەتەی تەنیا-پشک (گۆڕانکاری ٢٥٦): لە ڕژێمی پارێزگاریدا، گۆڕانکاری ٣٨.١٤٪ کەمترە؛ لە ڕژێمی بەرزبوونەوەی هاوتەریبی، تەنیا ١٢.٩٤٪. واتە هەمان کێشی ٢٠٪ی زێڕ، لە ڕژێمی نالەباردا کەمتر لە سێ یەکی کاریگەریی کەمکردنەوەی مەترسیی ڕژێمی پارێزگاریی هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هاوتەریبیی مەزەندەکراو لە سەردەمە لەرەلەر بەرزەکاندا بە شێوەیەکی میکانیکی بەرز دەبێتەوە؛ بەبێ ڕێکخستن بۆ لەرەلەر، لەوانەیە گۆڕانێکی ڕژێم ببینیت کە ڕاستەقینە نییە.",
+      "تایبەتمەندیی پەناگەی ئارامی زێڕ کورتخایەنە و بە بازاڕەوە بەندە؛ ئەنجامی سەردەمێک یان وڵاتێک بۆ هەموو سەردەمەکان گشتی مەکەرەوە.",
+      "ژمارەکانی لەرەلەر و هاوتەریبی لە نموونە گریمانەییەکەدان و تەنیا میکانیزمەکە نیشان دەدەن؛ بۆ بڕیاری ڕاستەقینە، مەزەندەی نوێکراوە لە داتای خودی سەبەتەکە پێویستە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوتەریبی لە دوو پەنجەرەی کورت و درێژ و بە مۆدێلی مەرجداری دینامیکی مەزەندە کردووە.",
+    "کاریگەریی ئاستی لەرەلەر لەسەر هاوتەریبی جیا کردووەتەوە.",
+    "ڕەفتاری زێڕ لە ڕۆژانی دابەزینی توندی پشکەکان بە جیا هەڵسەنگاندووە.",
+    "هۆکارە هاوبەشەکە (قازانجی ڕاستەقینە، دۆلار، نەختینە)ی دەستنیشان کردووە.",
+    "کاریگەریی ڕژێمی نالەبار لەسەر گۆڕانکاریی سەبەتە حیساب کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە زێڕ هەمیشە و لە هەر ئاسۆیەکی کاتیدا پارێزگاریی پشکەکانە.",
+    "دادوەری لەسەر ڕژێم تەنیا بە یەک ئاسۆی کاتی.",
+    "بەراوردکردنی هاوتەریبیی سەردەمە کەم-لەرەلەر و بەرز-لەرەلەرەکان بەبێ ڕێکخستن.",
+    "بەرزکردنەوەی کێشی زێڕ لەسەر بنەمای هاوتەریبیی نەرێنیی ڕابردوو بەبێ لێکۆڵینەوە لە بزوێنەری ئێستا."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "سەرمایەیەک کە لە بارودۆخی سنووریی بازاڕی پشکەکاندا هاوتەریبیی سفر یان نەرێنی لەگەڵیدا هەیە."
+    ],
+    [
+     "Hedge",
+     "سەرمایەیەک کە بە تێکڕا لەگەڵ پشکەکان هاوتەریبی نییە یان هاوتەریبیی نەرێنی هەیە."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلێک بۆ مەزەندەکردنی هاوتەریبیی گۆڕاو بە کات لە نێوان قازانجی سەرمایەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2110,5 +2276,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:54+00:00"
+  }
  }
 }

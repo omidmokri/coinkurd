@@ -388,6 +388,178 @@
      "سنجش بازده یا نوسان غیرعادی در پنجره‌ای پیرامون یک رویداد مشخص."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Key Network Events on Supply and Demand Structure",
+   "dek": "A tutorial on quantifying the impact of protocol events—from mining difficulty adjustments and staking exit queues to network upgrades—on fresh supply flows and block space demand; with step-by-step calculations using December 2026 Bitcoin and Ethereum data.",
+   "sections": [
+    {
+     "h": "Context: Lower Difficulty in Bitcoin, Long Exit Queue in Ethereum",
+     "t": [
+      "Bitcoin mining difficulty reached 134.68 trillion on December 12 at block 979,776, a 7.18% decrease; in the previous 2,016-block period, blocks were produced every 10.8 minutes on average. The hashrate after the adjustment was approximately 963 EH/s, and revenue per petahash per day was about 21.54 USD, with fees accounting for only about 1.1% of miner rewards. This is the fifth decrease of 7% or more this year, a new record.",
+      "In Ethereum, as of December 15, there were approximately 1.45 million ETH in the staking exit queue and 336,825 ETH in the entry queue; the expected exit time was estimated at about 26 days and the entry wait at about six days. However, 44.5 million ETH, equivalent to 36.4% of the circulating supply, remained staked. Data from the site on December 22 shows ETH at 1546.79 USD and Bitcoin at 48033.77 USD.",
+      "“Bitcoin's halving cuts the mining reward in half, not the demand; price is the story of both.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: Network Event as a Shock to Supply or Demand Flows",
+     "t": [
+      "Key network events can be classified into four categories: issuance events (halvings and difficulty adjustments that change the coin production rate), burn and fee events (such as the EIP-1559 mechanism), lock and unlock events (staking entry and exit), and upgrades or forks that change the rules. Each category either alters the \"fresh supply flow\" to the market or the \"demand for block space and holding.\"",
+      "In Bitcoin, the game theory model of Easley, O'Hara, and Basu highlights the role of mining rewards, transaction fees, price, and wait times in fee formation. Pagnotta also shows that miners spend resources to protect against attackers, and the feedback between price and security amplifies the impact of fundamental shocks on volatility; thus, a supply event also affects security and, through that channel, demand."
+     ]
+    },
+    {
+     "h": "Research Evidence: Forks, Fee Burning, and Staking",
+     "t": [
+      "A study on the \"fork effect\" showed that fork events do not have a significant effect on Bitcoin returns, but they have a strong positive effect on its volatility, with volatility remaining elevated for up to three days after the event. For quantification, consider an event window of at least a few days after the event and assess the impact on volatility separately from the impact on returns.",
+      "Empirical analysis of EIP-1559 showed that this mechanism has had only a small impact on gas fee levels and consensus security. In 2026 data, fee burning up to October 9 offset only 2.07% of gross issuance, and supply increased by about 0.64%; meaning the event that created the \"ultrasound money\" narrative has had a limited supply effect in the absence of block space demand.",
+      "In the \"staking tokenomics\" model, the total staking ratio shapes platform productivity and is tied to the reward rate and price dynamics. Empirical evidence shows that the correlation between the staking ratio and the reward rate is positive in cross-section but negative in time series, and the staking ratio positively predicts excess returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Every Network Event",
+     "t": [
+      "Issuance Shock: Calculate the change in the number of new coins per day based on the protocol rule and actual block production speed, not the nominal amount; then convert it to USD to compare with trading volume.",
+      "Lock and Unlock Shock: Convert the staking entry and exit queues into a percentage of circulating supply and into dollar value, and treat the wait time as \"supply latency.\"",
+      "Block Space Demand Shock: The share of fees in miner revenue or the burn-to-issuance ratio is a direct indicator of real demand for network usage.",
+      "Event Study: For upgrades like Hoodi, which was activated on the Hoodi testnet with a gas limit of approximately 200 million—nearly three times higher than before—and whose mainnet launch is targeted for January 2027, assess volatility and abnormal returns separately within a multi-day window; unconfirmed dates are themselves a source of uncertainty."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Daily Supply, Miner Revenue, and Exit Queue Pressure",
+     "t": [
+      "Step 1, Bitcoin Actual Issuance: With 1440 minutes per day and an average interval of 10.8 minutes, about 133.33 blocks were produced per day; with a reward of 3.125 BTC per block, daily issuance was 416.67 BTC, whereas at the 10-minute target interval it would have been 450 BTC. This means that before the difficulty adjustment, fresh supply was lower than the nominal rate.",
+      "Step 2, Two Methods for Daily Miner Revenue: The value of daily issuance at a price of 48033.77 USD is about 20.01 million USD; on the other hand, 963 EH/s equivalent to 963,000 PH/s multiplied by 21.54 USD gives about 20.74 million USD. The proximity of the two figures shows that miner revenue is almost entirely funded by issuance and the fee share, i.e., block space demand, is negligible.",
+      "Step 3, Ethereum Exit Queue Pressure: The exit queue is 4.30 times the entry queue, and the net supply awaiting release is 1,113,175 ETH. The implied circulating supply from the 36.4% ratio is about 122.25 million ETH, so the exit queue constitutes 1.19% of the circulating supply and 3.26% of staked ETH, and at a price of 1546.79 USD, it is worth about 2.24 billion USD.",
+      "Step 4, Burn-to-Issuance Ratio: 16,524.553 ETH burned against 796,623.377 ETH gross issuance gives a ratio of 2.07% and net issuance of 780,098.824 ETH. This figure can be compared with the exit queue: ETH in the staking exit queue is greater than the total net issuance of 2026 up to that date."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The exit queue means potential supply, not definitive selling; a portion of the exited ETH may be re-staked or held. Also, queue data and hashrate are estimates provided by data providers and differ between sources.",
+      "Do not equate the event's impact on volatility with its impact on price; fork evidence shows that returns do not change significantly, but volatility remains high for up to three days.",
+      "Network upgrade dates may shift due to audit findings; just as the Hoodi upgrade was delayed following a ChainSecurity audit. Define the event window based on the confirmed activation date. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated daily issuance based on the actual block production speed, not the nominal rate.",
+    "I have converted staking queues into a percentage of circulating supply and USD.",
+    "I track the fee share or burn ratio as a metric for block space demand.",
+    "In the event study, I have assessed the impact on volatility and returns separately.",
+    "I have recorded the event date from an official source and after it was finalized."
+   ],
+   "mistakes": [
+    "Equating a decrease in issuance with an increase in price, without measuring demand.",
+    "Interpreting the staking exit queue as definitive selling.",
+    "Exaggerating the supply effect of fee burning, while its impact on fee levels has been small.",
+    "Defining a one-day event window for an event that has a multi-day volatility effect."
+   ],
+   "terms": [
+    [
+     "Difficulty Adjustment",
+     "Periodic adjustment of Bitcoin mining difficulty to bring block intervals closer to the target."
+    ],
+    [
+     "Hashprice",
+     "Expected daily miner revenue per unit of processing power."
+    ],
+    [
+     "Staking Exit Queue",
+     "The queue of ETH that has requested to exit staking and is awaiting release."
+    ],
+    [
+     "Event Study",
+     "Measuring abnormal returns or volatility in a window surrounding a specific event."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی ڕووداوە سەرەکییەکانی تۆڕ لەسەر پێکهاتەی خواست و خستنەڕوو",
+   "dek": "فێربوونی کەمکردنەوەی کاریگەریی ڕووداوە پرۆتۆکۆڵییەکان، لە ڕێکخستنی سەختیی مائنکردن و ڕیزەڕۆژی دەرچوونی ستەیکینگەوە تاوەکو بەرزکردنەوەی تۆڕ، لەسەر تەوژمی خستنەڕووی تازە و خواستی بۆشایی بلۆک؛ بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر داتاکانی کانوونی یەکەمی 2026ـی بیتکۆین و ئێتیریۆم.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سەختیی کەمتر لە بیتکۆین، ڕیزەڕۆژی دەرچوونی درێژ لە ئێتیریۆم",
+     "t": [
+      "سەختیی مائنکردنی بیتکۆین لە 12ی کانوونی یەکەمدا لە بلۆکی 979,776 بە ڕێژەی 7.18 درصد کەمی کرد و گەیشتە 134.68 ترلیۆن؛ لە ماوەی 2,016 بلۆکی پێشوودا، بلۆکەکان بە تێکڕا هەم ١٠.٨ خولەک جارێک دروست دەبوون. ڕێژەی هاش دوای ڕێکخستن نزیکەی 963 ئێکساهاش لە چرکەیەکدا بوو و داهاتی هەر پێتاداشێک لە ڕۆژێکدا نزیکەی 21.54 دۆلار بوو و کرێیەکان تەنها نزیکەی 1.1 درصدی پاداتی مائنەرەکانیان پێکهێناوە. ئەمە پێنجەمین دابەزینی 7 درصدی یان زیاترە لە ساڵدا، واتە تۆمارێکی نوێ.",
+      "لە ئێتیریۆمدا، لە 15ی کانوونی یەکەمدا نزیکەی 1.45 ملیۆن ئێتیریۆم لە ڕیزەڕۆژی دەرچوونی ستەیکینگدا و 336,825 ئێتیریۆم لە ڕیزەڕۆژی هاتنەژوورەوەدا بوون؛ چاوەڕوانیی دەرچوون نزیکەی 26 ڕۆژ و چاوەڕوانیی هاتنەژوورەوە نزیکەی شەش ڕۆژ خەمڵێنرا. لەگەڵ ئەوەشدا 44.5 ملیۆن ئێتیریۆم، بەرامبەر بە 36.4 درصدی خستنەڕووی لەگەڕدا، هێشتا ستەیک کرابوو. داتاکانی ماڵپەڕی پاکێجی 22ی کانوونی یەکەم ئێتیریۆم بە 1546.79 و بیتکۆین بە 48033.77 دۆلار نیشان دەدەن.",
+      "«هاڤینگی بیتکۆین پاداشتی دەرهێنان نیوە دەکات، نەک داواکاری؛ نرخ چیرۆکی هەردووکیانە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: ڕووداوی تۆڕ وەک شۆکێک بۆ تەوژمی خستنەڕوو یان خواست",
+     "t": [
+      "ڕووداوە سەرەکییەکانی تۆڕ دەکرێت لە چوار پۆلدا دابەش بکرێن: ڕووداوەکانی بڵاوکردنەوە (هاڤینگ و ڕێکخستنەوەی سەختی کە خێرایی دروستکردنی دراوەکان دەگۆڕن)، ڕووداوەکانی سووتاندن و کرێ (وەک میکانیزمی EIP-1559)، ڕووداوەکانی قوفڵکردن و ئازادکردن (هاتنەژوورەوە و دەرچوونی ستەیکینگ) و بەرزکردنەوەکان یان لقلێکبوونەوەکان کە بنەماکان دەگۆڕن. هەر پۆلێک یان «تەوژمی خستنەڕووی تازە» بۆ بازاڕ دەگۆڕێت یان «خواستی بۆشایی بلۆک و هەڵگرتن».",
+      "لە بیتکۆیندا، مۆدێلی تیۆریی یاریی ایزلی، اوهارا و باسو ڕۆڵی پاداتی مائنکردن، کرێی مامەڵە، نرخ و کاتی چاوەڕوانی لە شێوگرتنی کرێیەکاندا بەرز دەنرخێنێت. پاگنوتاش نیشان دەدات کە مائنەرەکان بۆ پاراستن لە دژی هێرشبەران سەرچاوە خەرج دەکەن و کاردانەوەی نرخ و ئاسایش، کاریگەریی شۆکە بنەڕەتییەکان لەسەر مۆڕە بەهێزتر دەکات؛ کەواتە ڕووداوی خستنەڕوو کاریگەری لەسەر ئاسایش و لەو ڕێگەیەوە لەسەر خواستیش دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لقلێکبوونەوە، سووتاندنی کرێ و ستەیکینگ",
+     "t": [
+      "توێژینەوەی «کاریگەریی لقلێکبوونەوە» نیشانی دا کە ڕووداوەکانی لقلێکبوونەوە کاریگەرییەکی ئەوتۆیان لەسەر قازانجی بیتکۆین نییە، بەڵام کاریگەرییەکی ئەرێنیی بەهێزیان لەسەر مۆڕەی هەیە و مۆڕە تاوەکو سێ ڕۆژ دوای ڕووداوەکە بە بەرزی دەمێنێتەوە. بۆ کەمکردنەوە، پەنجەرەی ڕووداوەکە بەلانیکەمەوە چەند ڕۆژێک دوای ڕووداوەکە لە بەرچاو بگرە و کاریگەری لەسەر مۆڕە جیا لە کاریگەری لەسەر قازانج هەڵسەنگێنە.",
+      "شیکاریی ئەزموونیی EIP-1559 نیشانی دا کە ئەم میکانیزمە تەنها کاریگەرییەکی کەمی لەسەر ئاستی کرێی گەس و ئاسایشی کۆدەنگی هەبووە. لە داتاکانی ساڵی 2026ـشدا سووتاندنی کرێ تاوەکو 9ی تشرینی یەکەم تەنها 2.07 درصدی بڵاوکردنەوەی ناخالسی قەرەبوو کردەوە و خستنەڕوو نزیکەی 0.64 درصد بەرزتر بووەوە؛ واتە ئەو ڕووداوەی کە گێڕانەوەی «پارەی سەروودەنگ»ی دروست کرد، لە نەبوونی خواستی بۆشایی بلۆکدا، کاریگەرییەکی خستنەڕووی سنوورداری هەبووە.",
+      "لە مۆدێلی «تۆکنۆمیکسی ستەیکینگ»دا، ڕێژەی گشتیی ستەیکینگ بەرهەمداریی پلاتفۆرمەکە پێکدەهێنێت و بە ڕێژەی پاداش و جووڵەی نرخەوە دەبەسترێتەوە. بەڵگە ئەزموونییەکانی نیشان دەدەن هاوکێشەی ڕێژەی ستەیکینگ و ڕێژەی پاداش لە کاتدا ئەرێنییە بەڵام لە زنجیرە کاتییەکاندا نەرێنییە و ڕێژەی ستەیکینگ قازانجی زیادە بە شێوازێکی ئەرێنی پێشبینی دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ هەر ڕووداوێکی تۆڕ",
+     "t": [
+      "شۆکی بڵاوکردنەوە: گۆڕانی ژمارەی دراوی تازە لە ڕۆژێکدا لە بنەمای پرۆتۆکۆڵ و خێرایی ڕاستەقینەی دروستکردنی بلۆکەوە هەژمار بکە، نەک لە بڕی ناوی؛ پاشان بیگۆڕە بۆ دۆلار تاوەکو لەگەڵ قەبارەی مامەڵەکاندا بەراورد بکرێت.",
+      "شۆکی قوفڵکردن و ئازادکردن: ڕیزەڕۆژی هاتنەژوورەوە و دەرچوونی ستەیکینگ بگۆڕە بۆ درصدی خستنەڕووی لەگەڕدا و بۆ بەهای دۆلاری و کاتی چاوەڕوانی وەک «دواکەوتنی خستنەڕوو» لە بەرچاو بگرە.",
+      "شۆکی خواستی بۆشایی بلۆک: پشکی کرێ لە داهاتی مائنەر یان ڕێژەی سووتاندن بە بڵاوکردنەوە، نیشاندەری ڕاستەقخۆی خواستی ڕاستەقینەی بەکارهێنانی تۆڕەکەیە.",
+      "توێژینەوەی ڕووداو: بۆ بەرزکردنەوەکانی وەک گلمستردام، کە لەسەر تۆڕی تاقیکاریی هودی بە سەقفی گەسی نزیکەی 200 ملیۆن، نزیکەی سێ ئەوەندەی پێشوو، کارا بوو و دەستپێکردنی تۆڕی سەرەکییەکەی بۆ کانوونی دووەمی 2027 ئامانج لێگیراوە، مۆڕە و قازانجی ناسایی بە جیا و لە پەنجەرەی چەند ڕۆژیدا هەڵسەنگێنە؛ ڕێکەوتە یەکلانەبووەوەکان خۆیان سەرچاوەی نەبوونی دڵنیایین."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خستنەڕووی ڕۆژانە، داهاتی مائنەر و پەستانی ڕیزەڕۆژی دەرچوون",
+     "t": [
+      "هەنگاوی 1، بڵاوکردنەوەی ڕاستەقینەی بیتکۆین: بە 1440 خولەک لە ڕۆژێکدا و ماوەی تێکڕای 10.8 خولەک، نزیکەی 133.33 بلۆک لە ڕۆژێکدا دروست بوو؛ بە پاداتی 3.125 بیتکۆین لە هەر بلۆکێکدا، بڵاوکردنەوەی ڕۆژانە 416.67 بیتکۆین بوو، لە کاتێکدا لە ماوەی ئامانجی 10 خولەکدا دەبووە 450 بیتکۆین. واتە پێش ڕێکخستنی سەختی، خستنەڕووی تازە کەمتر لە ڕێژەی ناوی بوو.",
+      "هەنگاوی 2، دوو ڕێگا بۆ داهاتی ڕۆژانەی مائنەرەکان: بەهای بڵاوکردنەوەی ڕۆژانە بە نرخی 48033.77 دۆلار نزیکەی 20.01 ملیۆن دۆلارە؛ لە لایەکی ترەوە 963 ئێکساهاش بەرامبەر بە 963000 پێتاداش لێکدراوی 21.54 دۆلار، نزیکەی 20.74 ملیۆن دۆلار دەدات. نزیکیی هەردوو ژمارەکە نیشان دەدات داهاتی مائنەر نزیکەی بە تەواوی لە بڵاوکردنەوە دابین دەکرێت و پشکی کرێ، واتە خواستی بۆشایی بلۆک، ناچیزە.",
+      "هەنگاوی 3، پەستانی ڕیزەڕۆژی دەرچوونی ئێتیریۆم: ڕیزەڕۆژی دەرچوون 4.30 ئەوەندەی ڕیزەڕۆژی هاتنەژوورەوەیە و خستنەڕووی پوختەی چاوەڕێی ئازادکردن 1113175 ئێتیریۆمە. خستنەڕووی لەگەڕی شاراوە لە ڕێژەی 36.4 درصدییەوە نزیکەی 122.25 ملیۆن ئێتیریۆمە، کەواتە ڕیزەڕۆژی دەرچوون 1.19 درصدی خستنەڕووی لەگەڕدا و 3.26 درصدی ئێتیریۆمی ستەیککراو پێکهدەهێنێت و بە نرخی 1546.79 دۆلار نزیکەی 2.24 ملیار دۆلار بەهاکەیەتی.",
+      "هەنگاوی 4، ڕێژەی سووتاندن بە بڵاوکردنەوە: 16,524.553 ئێتیریۆمی سووتێنراو بەرامبەر بە 796,623.377 ئێتیریۆمی بڵاوکردنەوەی ناخالص، ڕێژەی 2.07 درصد و بڵاوکردنەوەی پوختەی 780098.824 ئێتیریۆم دەدات. ئەم ژمارەیە دەکرێت لەگەڵ ڕیزەڕۆژی دەرچووندا بەراورد بکرێت: ئێتیریۆم لە ڕیزەڕۆژی دەرچوونی ستەیکینگدا لە کۆی بڵاوکردنەوەی پوختەی 2026 تاوەکو ئەو ڕێکەوتە زیاترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "ڕیزەڕۆژی دەرچوون واتە خستنەڕووی ئەگەری، نەک فرۆشتنی یەکجاری؛ بەشێک لە ئێتیریۆمی دەرچوو ڕەنگە دیسانەوە ستەیک بکرێت یان هەڵبگیرێت. هەروەها داتاکانی ڕیزەکان و ڕێژەی هاش خەمڵاندنی دابینکەرانی داتان و لە نێوان سەرچاوەکاندا جیاوازی هەیە.",
+      "کاریگەریی ڕووداو لەسەر مۆڕە لەگەڵ کاریگەری لەسەر نرخدا تێکەڵ مەکە؛ بەڵگەکانی لقلێکبوونەوە نیشان دەدەن قازانجی مانادار نگۆڕێت بەڵام مۆڕە تاوەکو سێ ڕۆژ بە بەرزی دەمێنێتەوە.",
+      "ڕێکەوتی بەرزکردنەوەکانی تۆڕ ڕەنگە بەهۆی دۆزراوەکانی پشکنینەوە بگوازرێنەوە؛ هەر وەک چۆن بەرزکردنەوەی هودی دوای پشکنینی ChainSecurity دواخرا. پەنجەرەی ڕووداوەکە لەسەر بنەمای ڕێکەوتی یەکلاکەرەوەی کارابوون پێناسە بکە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بڵاوکردنەوەی ڕۆژانەم لە خێرایی ڕاستەقینەی دروستکردنی بلۆکەوە هەژمار کردووە، نەک لە ڕێژەی ناوی.",
+    "ڕیزەڕۆژەکانی ستەیکینگم بۆ درصدی خستنەڕووی لەگەڕدا و دۆلار گۆڕیوە.",
+    "پشکی کرێ یان ڕێژەی سووتاندن وەک پێوەری خواستی بۆشایی بلۆک بەدواداچوون بۆ دەکەم.",
+    "لە توێژینەوەی ڕووداوەکاندا، کاریگەری لەسەر مۆڕە و قازانجم بە جیا هەڵسەنگاندووە.",
+    "ڕێکەوتی ڕووداوەکەم لە سەرچاوەی فەرمی و دوای یەکلاکردنەوە تۆمار کردووە."
+   ],
+   "mistakes": [
+    "یەکسانکردنەوەی دابەزینی بڵاوکردنەوە لەگەڵ بەرزبوونەوەی نرخدا، بێ هەڵسەنگاندنی خواست.",
+    "لێکدانەوەی ڕیزەڕۆژی دەرچوونی ستەیکینگ وەک فرۆشتنی یەکجاری.",
+    "زێدەڕۆیی لە کاریگەریی خستنەڕووی سووتاندنی کرێدا، لە کاتێکدا کاریگەرییەکەی لەسەر ئاستی کرێ بچووک بووە.",
+    "پێناسەکردنی پەنجەرەی ڕووداوی یەک ڕۆژی بۆ ڕووداوێک کە کاریگەرییەکی مۆڕەی چەند ڕۆژی هەیە."
+   ],
+   "terms": [
+    [
+     "Difficulty Adjustment",
+     "ڕێکخستنەوەی خولیی سەختیی مائنکردنی بیتکۆین بۆ نزیککردنەوەی ماوەی بلۆکەکان لە ئامانج."
+    ],
+    [
+     "Hashprice",
+     "داهاتی ڕۆژانەی چاوەڕوانکراوی مائنەر بەرامبەر بە هەر یەکەیەک لە توانای پرۆسێسکردن."
+    ],
+    [
+     "Staking Exit Queue",
+     "ڕێژەی ئەو ئێتیریۆمەی کە داوای دەرچوونی لە ستەیکینگ کردووە و چاوەڕێی ئازادکردن دەکات."
+    ],
+    [
+     "Event Study",
+     "هەڵسەنگاندنی قازانج یان مۆڕەی ناسایی لە پەنجەرەیەکدا کە دەوروبەری ڕووداوێکی دیاریکراوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1598,5 +1770,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:59+00:00"
+  }
  }
 }

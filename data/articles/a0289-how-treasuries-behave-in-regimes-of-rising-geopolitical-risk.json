@@ -397,6 +397,172 @@
      "تغییر وضعیت پنهان بازار، مانند گذر از رژیم کم‌نوسان به پرنوسان، که روابط میان متغیرها را عوض می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Treasury Behavior in Geopolitical Risk Escalation Regimes",
+   "dek": "Understand why U.S. Treasuries act as a safe haven during some geopolitical shocks while selling off alongside oil in others, and how to quantitatively identify the prevailing regime by decomposing yields into expected rates and term premiums, using data from the tanker attacks in December.",
+   "sections": [
+    {
+     "h": "Context: Tanker Attacks and Yields That Did Not Decline",
+     "t": [
+      "In the week ending December 18, Iran targeted at least eight tankers within a 24-hour period, and Brent crude closed at $90.02 with a weekly gain of 6.2%, having touched a four-month low of $82.61 on December 15.",
+      "The classic flight-to-safety pattern suggests that capital should flow into Treasuries during such a week, causing yields to fall. However, the 10-year yield jumped 10 bp on Friday, December 18, closing at 4.98%, and rose 6 bp for the week; simultaneously, the S&P 500 gained approximately 3.3%. Data from the site recorded the 10-year yield at 5.02% on December 21.",
+      "A week earlier, the picture was the opposite: on December 11, amid a geopolitical sell-off in the energy market, January WTI fell $4.71 to $77.20, and the 10-year yield dropped 13 bp that week to 4.88%. This article addresses the following question: which geopolitical risk regime turns Treasuries into a safe haven, and which turns them into a risky asset?"
+     ]
+    },
+    {
+     "h": "Concept: Two Channels of Geopolitical Risk Impact on Treasuries",
+     "t": [
+      "Geopolitical risk affects yields through two opposing channels. The first is the disaster and growth channel: the probability of adverse events and declines in investment and employment rises, demand for safe assets increases, and yields fall. The second is the inflation and supply channel: if the shock passes through energy, inflation expectations and the inflation risk premium rise, and nominal yields increase.",
+      "To identify the dominant channel, the 10-year yield is decomposed into two components: the average expected overnight rate over the next ten years and the term premium. The term premium is the compensation an investor requires for accepting the risk of holding long-term bonds, which inflation shocks typically increase.",
+      "Identify the regime not by the news headline, but by the simultaneous reaction of prices: oil, yields, equities, gold, and the dollar."
+     ]
+    },
+    {
+     "h": "Research Evidence: Geopolitical Risk Index, Regimes, and Safe Assets",
+     "t": [
+      "Caldara and Iacoviello (2022) in the American Economic Review constructed a news-based index of adverse geopolitical events and risks, showing that rising geopolitical risk is a precursor to declines in investment and employment and is associated with a higher probability of disaster and larger downside risks. This is the growth channel where Treasuries typically benefit.",
+      "A paper in the Review of Financial Studies (2007) using a no-arbitrage term structure model with Markov regime-switching showed that priced-in regime-switching risks play a vital role in explaining time-varying expected excess returns on Treasuries, and that the behavior of the risk factor component differs significantly between high-volatility and low-volatility regimes. Therefore, bond behavior during a shock must be assessed conditional on the regime, not with a constant coefficient.",
+      "Research in the Review of Finance (2010) showed that the Swiss franc and Japanese yen strengthen against the dollar when U.S. equities fall, while U.S. bond prices and currency volatility rise; and research in the Financial Review (2010) showed that gold is, on average, a hedge for equities and a safe haven under extreme market conditions, but this property is short-lived."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Regime Identification Matrix in Four Indicators",
+     "t": [
+      "Oil Indicator: If a geopolitical shock pushes oil prices up, the inflation channel is active; if oil falls or remains stable, the growth and flight-to-safety channel is more dominant.",
+      "Equity Indicator: Classic flight-to-safety is accompanied by a simultaneous drop in equities and yields; a simultaneous rise in equities and yields indicates that a factor other than fear is driving the market.",
+      "Term Premium Indicator: Track the term premium's share of the 10-year yield; its rise during an oil shock is a sign of demand for inflation risk compensation.",
+      "Other Safe Asset Indicators: Observe gold and the dollar alongside bonds; if neither rises, the geopolitical shock has not yet reached a flight-to-safety regime."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Yield Decomposition and Sensitivity to Oil Shocks",
+     "t": [
+      "Step 1, Yield Decomposition: On December 21, the 10-year yield in the San Francisco Fed model was 5.06%, consisting of a 3.74% expected overnight rate and a 1.32% term premium. The term premium share is 26.09%.",
+      "Step 2, Oil Shock Intensity: Brent rose 8.97% from the $82.61 low on December 15 to $90.02 on December 18.",
+      "Step 3, Weekly Sensitivity: In the week ending December 18, for every 6.2% rise in Brent, the 10-year yield rose 6 bp; that is, approximately 0.97 bp for every 1% rise in oil. The positive sign of this ratio is consistent with the inflation channel, but since equities also rose 3.3%, the entire movement cannot be attributed to geopolitics.",
+      "Step 4, Impact on Bond Prices: For a hypothetical portfolio worth $100,000 with a hypothetical modified duration of 8, the 10 bp jump on December 18 creates a price loss of approximately 0.8%, or $800; the 6 bp rise for the entire week is equivalent to 0.48%.",
+      "Step 5, Curve Slope and Other Safe Havens: With a 4.98% 10-year yield and a 4.81% 2-year yield, the curve slope is 0.17 percentage points or 17 bp positive. In this same environment, gold changed -3.5% in one week and the dollar index rose 2.18% in one month; a sign that does not confirm classic flight-to-safety in gold."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Assuming that Treasuries are a safe haven in every geopolitical shock is a costly mistake. When a shock operates through the energy and inflation channel, long-term bonds may sell off alongside oil, and the hedge for the equity portfolio may fail.",
+      "The 0.97 bp sensitivity is derived from only one week of data, and the coincidence with the rebound in tech stocks has contaminated it; a reliable estimate requires multi-year data and control for monetary policy variables. Decomposing yields into term premiums is also the output of a model, not a direct market observation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before interpreting yield movements, record the simultaneous direction of oil and equities.",
+    "Separate the term premium and expected rate shares in yield changes.",
+    "Estimate yield sensitivity to oil across several separate periods and regimes.",
+    "Examine the behavior of gold and the dollar as confirmation or rejection of flight-to-safety.",
+    "Assess the potential loss of the bond portfolio using duration and yield-jump scenarios."
+   ],
+   "mistakes": [
+    "Treating all geopolitical shocks as identical without regard to the energy channel.",
+    "Attributing the entire weekly yield movement to a single news item, while equities and monetary policy have moved simultaneously.",
+    "Relying on the safe-haven property of gold for long periods, while this property is short-lived.",
+    "Using a constant coefficient instead of a regime-conditional model."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The portion of long-term bond yields paid for holding risk, beyond the average of expected short-term rates."
+    ],
+    [
+     "Geopolitical Risk Index",
+     "A news-based index of adverse geopolitical events and risks constructed by Caldara and Iacoviello."
+    ],
+    [
+     "Regime Shift",
+     "A change in the hidden state of the market, such as transitioning from a low-volatility to a high-volatility regime, which alters the relationships between variables."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری قەواڵەی خەزێنە لە ڕژێمەکانی بەرزبوونەوەی مەترسیی جیۆپۆلیتیک",
+   "dek": "تێبگە لەوەی بۆچی قەواڵەی خەزێنەی ئەمریکا لە هەندێک شۆکی جیۆپۆلیتیکدا وەک پەناگەیەکی ئارام دەمێنێتەوە و لە هەندێکی تردا هاوشانی نەوت دەفرۆشرێت، و چۆن بە شیکردنەوەی سوود بۆ ڕێژەی چاوەڕوانکراو و پریمەمی ماوە و بە بەکارهێنانی داتای هێرشەکانی سەر کەشتییە نەوتهەڵگرەکان لە مانگی کانوونی یەکەم، ڕژێمی زاڵ بە شێوەیەکی چەندێتی دیاری بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێرشەکانی سەر کەشتییە نەوتهەڵگرەکان و ئەو سوودەی دانەبەزی",
+     "t": [
+      "لەو هەفتەیەی کە لە ١٨ی کانوونی یەکەم کۆتایی هات، ئێران لانیکەم هەشت کەشتیی نەوتهەڵگری لە ماوەی ٢٤ کاتژمێردا کردە ئامانج و نەوتی برێنت بە گەشەی هەفتانەی ٦.٢٪ لە ٩٠.٠٢ دۆلار داخرا؛ ئەمە لە کاتێکدا بوو کە لە ١٥ی کانوونی یەکەمدا نزمترین ئاستی چوار مانگی ڕابردووی بە ٨٢.٦١ دۆلار تۆمار کردبوو.",
+      "شێوازی کلاسیکی پەنابردن بۆ پەناگە ئارامەکان دەڵێت لە هەفتەیەکی وادا سەرمایە دەچێتە ناو قەواڵەی خەزێنە و سوود دادەبەزێت. بەڵام سوودی ١٠ ساڵە لە ڕۆژی هەینی ١٨ی کانوونی یەکەم ١٠ خاڵی بنەڕەتی (bp) بەرزبووەوە و لە ٤.٩٨٪ داخرا و بە گشتی لە هەفتەکەدا ٦ خاڵی بنەڕەتی بەرزبووەوە؛ هاوکات S&P 500 نزیکەی ٣.٣٪ گەشەی کرد. داتاکانی ماڵپەڕەکە سوودی ١٠ ساڵەیان لە ٢١ی کانوونی یەکەمدا ٥.٠٢٪ تۆمار کردووە.",
+      "هەفتەیەک پێشتر دیمەنەکە پێچەوانە بوو: لە ١١ی کانوونی یەکەم و هاوکات لەگەڵ فرۆشتنی جیۆپۆلیتیک لە بازاڕی وزەدا، WTI مانگی کانوونی دووەم ٤.٧١ دۆلار دابەزی و گەیشتە ٧٧.٢٠ دۆلار، و سوودی ١٠ ساڵە لەو هەفتەیەدا ١٣ خاڵی بنەڕەتی دابەزی و گەیشتە ٤.٨٨٪. پرسیاری ئەم وتارە هەر ئەمەیە: کام ڕژێمی مەترسیی جیۆپۆلیتیک، قەواڵەی خەزێنە دەکاتە پەناگەی ئارام و کامیان دەکاتە سەرمایەیەکی پڕمەترسی؟"
+     ]
+    },
+    {
+     "h": "چەمک: دوو کەناڵی کاریگەریی مەترسیی جیۆپۆلیتیک لەسەر قەواڵەی خەزێنە",
+     "t": [
+      "مەترسیی جیۆپۆلیتیک لە دوو کەناڵی دژبەیەکەوە کاریگەری لەسەر سوود دادەنێت. کەناڵی یەکەم، کەناڵی کارەسات و گەشەپێدانە: ئەگەری ڕوودانی دۆخی نەخوازراو و دابەزینی وەبەرهێنان و هەلی کار بەرز دەبێتەوە، خواست بۆ سەرمایەی ئارام زیاد دەبێت و سوود دادەبەزێت. کەناڵی دووەم، کەناڵی هەڵاوسان و دابینکردنە: ئەگەر شۆکەکە لە ڕێگەی وزەوە بێت، چاوەڕوانییەکانی هەڵاوسان و پریمەمی مەترسیی هەڵاوسان بەرز دەبێتەوە و سوودی ناوی (Nominal Yield) زیاد دەکات.",
+      "بۆ دیاریکردنی کەناڵی زاڵ، سوودی ١٠ ساڵە بۆ دوو بەش دابەش دەکرێت: تێکڕای ڕێژەی شەوانەی چاوەڕوانکراو لە دە ساڵی داهاتوودا و پریمەمی ماوە (Term Premium). پریمەمی ماوە هەمان ئەو قەرەبووەیە کە وەبەرهێنەر بۆ قبوڵکردنی مەترسیی هەڵگرتنی قەواڵەی درێژخایەن دەیەوێت و شۆکەکانی هەڵاوسان بەزۆری ئەمە بەرز دەکەنەوە.",
+      "ڕژێمەکە نەک لە سەردێڕی هەواڵەکان، بەڵکو لە کاردانەوەی هاوکاتی نرخەکانەوە بناسە: نەوت، سوود، پشک، زێڕ و دۆلار."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەکان: پێوەرەکانی مەترسیی جیۆپۆلیتیک، ڕژێمەکان و سەرمایە ئارامەکان",
+     "t": [
+      "Caldara و Iacoviello (٢٠٢٢) لە گۆڤاری American Economic Review پێوەرێکی هەواڵییان لەسەر ڕووداوەکان و مەترسییە جیۆپۆلیتیکییە نەخوازراوەکان دروست کرد و نیشانیان دا کە بەرزبوونەوەی مەترسیی جیۆپۆلیتیک پێشەکیی دابەزینی وەبەرهێنان و هەلی کارە و بە ئەگەری زیاتری کارەسات و مەترسییە دابەزیوە گەورەکانەوە پەیوەستە. ئەمە هەمان کەناڵی گەشەپێدانە کە تێیدا قەواڵەی خەزێنە بەزۆری سوودمەند دەبێت.",
+      "وتارێک لە گۆڤاری Review of Financial Studies (٢٠٠٧) بە مۆدێلی پێکهاتەی کاتیی بێ ئاربیتراژ و گۆڕانی ڕژێمی مارکۆڤ نیشانی دا کە مەترسییە نرخ بۆ دانراوەکانی گۆڕانی ڕژێم لە ڕوونکردنەوەی گۆڕانکارییە کاتییەکانی سوودی زیادەی چاوەڕوانکراوی قەواڵەی خەزێنەدا ڕۆڵی گرنگیان هەیە و ڕەفتاری بەشی مەترسیی فاکتەر لە ڕژێمە پڕمەترسی و کەم‌مەترسییەکاندا جیاوازییەکی بەرچاوی هەیە. کەواتە ڕەفتاری قەواڵەکان لە کاتی شۆکدا دەبێت بە مەرجی ڕژێمەکە هەڵبسەنگێنرێت، نەک بە کۆفیسیێنتێکی جێگیر.",
+      "توێژینەوەیەک لە Review of Finance (٢٠١٠) نیشانی دا کە فرەنکی سویسری و یەنی ژاپۆنی لە کاتی دابەزینی پشکەکانی ئەمریکا بەرامبەر دۆلار بەهێز دەبن و لە هەمان کاتدا نرخی قەواڵەی ئەمریکا و نوسانی دراو بەرز دەبێتەوە؛ و توێژینەوەیەک لە Financial Review (٢٠١٠) نیشانی دا کە زێڕ بە تێکڕا پارێزەری مەترسیی پشکەکانە و لە دۆخی سنووریی بازاڕدا پەناگەیەکی ئارامە، بەڵام ئەم تایبەتمەندییە کورتخایەنە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی ناسینەوەی ڕژێم لە چوار نیشاندەردا",
+     "t": [
+      "نیشاندەری نەوت: ئەگەر شۆکی جیۆپۆلیتیک نرخی نەوت بەرز بکاتەوە، کەناڵی هەڵاوسان چالاکە؛ ئەگەر نەوت دابەزێت یان جێگیر بمێنێتەوە، کەناڵی گەشەپێدان و پەنابردن بۆ پەناگە ئارامەکان زاڵترە.",
+      "نیشاندەری پشک: پەنابردن بۆ پەناگە ئارامەکان بە شێوەی کلاسیک لەگەڵ دابەزینی پشک و دابەزینی سوود بە هاوکات دەبێت؛ گەشەی هاوکاتی پشک و سوود نیشان دەدات کە فاکتەرێکی تر جگە لە ترس، بازاڕ بەڕێوە دەبات.",
+      "نیشاندەری پریمەمی ماوە: پشکی پریمەمی ماوە لە سوودی ١٠ ساڵەدا بەدواداچوون بکە؛ بەرزبوونەوەی لە شۆکی نەوتدا، نیشانەی خواستی قەرەبووکردنەوەی مەترسیی هەڵاوسانە.",
+      "نیشاندەری سەرمایە ئارامەکانی تر: زێڕ و دۆلار لە تەنیشت قەواڵەکان ببینە؛ ئەگەر هیچ کامیان گەشە نەکەن، شۆکی جیۆپۆلیتیک هێشتا نەگەیشتووەتە ڕژێمی پەنابردن بۆ پەناگە ئارامەکان."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکردنەوەی سوود و هەستیاری بەرامبەر شۆکی نەوت",
+     "t": [
+      "هەنگاوی ١، شیکردنەوەی سوود: لە ٢١ی کانوونی یەکەمدا سوودی ١٠ ساڵە لە مۆدێلی فیدراڵ ڕیزەرڤی سانفرانسیسکۆ ٥.٠٦٪ بوو کە لە ٣.٧٤٪ ڕێژەی شەوانەی چاوەڕوانکراو و ١.٣٢٪ پریمەمی ماوە پێکهاتووە. پشکی پریمەمی ماوە ٢٦.٠٩٪یە.",
+      "هەنگاوی ٢، توندیی شۆکی نەوت: برێنت لە نزمترین ئاستی ٨٢.٦١ دۆلار لە ١٥ی کانوونی یەکەم تا ٩٠.٠٢ دۆلار لە ١٨ی کانوونی یەکەم ٨.٩٧٪ بەرزبووەوە.",
+      "هەنگاوی ٣، هەستیاریی هەفتانە: لە هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەم، بەرامبەر بە گەشەی ٦.٢٪ی برێنت، سوودی ١٠ ساڵە ٦ خاڵی بنەڕەتی بەرزبووەوە؛ واتە نزیکەی ٠.٩٧ خاڵی بنەڕەتی بەرامبەر بە هەر ١٪ گەشەی نەوت. نیشانەی ئەرێنیی ئەم ڕێژەیە لەگەڵ کەناڵی هەڵاوسان گونجاوە، بەڵام چونکە پشکەکانیش ٣.٣٪ گەشەیان کرد، ناتوانرێت هەموو جوڵەکە بۆ جیۆپۆلیتیک بگەڕێندرێتەوە.",
+      "هەنگاوی ٤، کاریگەری لەسەر نرخی قەواڵە: بۆ سەبەتەیەکی گریمانەیی بە بەهای ١٠٠,٠٠٠ دۆلار بە ماوەی (Duration) گریمانەیی ٨، بازدانی ١٠ خاڵی بنەڕەتیی ڕۆژی ١٨ی کانوونی یەکەم نزیکەی ٠.٨٪، واتە ٨٠٠ دۆلار زیانی نرخی دروست دەکات؛ گەشەی ٦ خاڵی بنەڕەتیی هەموو هەفتەکە یەکسانە بە ٠.٤٨٪.",
+      "هەنگاوی ٥، لاریی چەماوە و پەناگەکانی تر: بە سوودی ٤.٩٨٪ی ١٠ ساڵە و ٤.٨١٪ی ٢ ساڵە، لاریی چەماوەکە ٠.١٧ خاڵی سەدی یان ١٧ خاڵی بنەڕەتی ئەرێنییە. لە هەمان دۆخدا زێڕ لە یەک هەفتەدا -٣.٥٪ گۆڕانکاری بەسەردا هات و پێوەری دۆلار لە یەک مانگدا ٢.١٨٪ بەرزبووەوە؛ نیشانەیەک کە پەنابردن بۆ پەناگە ئارامەکان لە زێڕدا پشتڕاست ناکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی ئەوەی کە قەواڵەی خەزێنە لە هەر شۆکێکی جیۆپۆلیتیکدا پەناگەیەکی ئارامە، هەڵەیەکی تێچووی زۆرە. کاتێک شۆکەکە لە کەناڵی وزە و هەڵاوسانەوە کار دەکات، قەواڵە درێژخایەنەکان ڕەنگە هاوشانی نەوت بفرۆشرێن و پارێزگاریی مەترسیی سەبەتەی پشکەکان لەکار بکەوێت.",
+      "هەستیاریی ٠.٩٧ خاڵی بنەڕەتی تەنها لە داتای یەک هەفتە بەدەست هاتووە و هاوکاتی لەگەڵ گەڕانەوەی پشکەکانی تەکنەلۆژیا پیسی کردووە؛ مەزەندەی متمانەپێکراو پێویستی بە داتای چەند ساڵە و کۆنترۆڵکردنی گۆڕاوەکانی سیاسەتی دراوییە. شیکردنەوەی سوود بۆ پریمەمی ماوەش دەرەنجامی مۆدێلێکە، نەک بینینی ڕاستەوخۆی بازاڕ. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش لێکدانەوەی جوڵەی سوود، ئاراستەی هاوکاتی نەوت و پشکەکان تۆمار بکە.",
+    "پشکی پریمەمی ماوە و ڕێژەی چاوەڕوانکراو لە گۆڕانی سووددا جیا بکەرەوە.",
+    "هەستیاریی سوود بەرامبەر نەوت لە چەند قۆناغ و ڕژێمی جیاوازدا مەزەندە بکە.",
+    "ڕەفتاری زێڕ و دۆلار وەک پشتڕاستکردنەوە یان ڕەتکردنەوەی پەنابردن بۆ پەناگە ئارامەکان لێک بدەرەوە.",
+    "زیانی ئەگەریی سەبەتەی قەواڵەکان بە ماوە (Duration) و سیناریۆی بازدانی سوود هەڵبسەنگێنە."
+   ],
+   "mistakes": [
+    "بە یەکسان زانینی هەموو شۆکە جیۆپۆلیتیکییەکان بەبێ سەرنجدان بە کەناڵی وزە.",
+    "گەڕاندنەوەی هەموو جوڵەی هەفتانەی سوود بۆ یەک هەواڵ، لە کاتێکدا پشکەکان و سیاسەتی دراوی هاوکات جوڵاون.",
+    "پشت بەستن بە تایبەتمەندیی پەناگەی ئارامی زێڕ بۆ ماوەی درێژ، لە کاتێکدا ئەم تایبەتمەندییە کورتخایەنە.",
+    "بەکارهێنانی کۆفیسیێنتی جێگیر لە جیاتی مۆدێلی بە مەرجی ڕژێم."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "بەشێک لە سوودی قەواڵە درێژخایەنەکان کە زیاتر لە تێکڕای ڕێژە کورتخایەنە چاوەڕوانکراوەکان، بەرامبەر بە مەترسیی هەڵگرتن دەدرێت."
+    ],
+    [
+     "Geopolitical Risk Index",
+     "پێوەری هەواڵیی ڕووداوەکان و مەترسییە جیۆپۆلیتیکییە نەخوازراوەکان کە Caldara و Iacoviello دروستیان کردووە."
+    ],
+    [
+     "Regime Shift",
+     "گۆڕانی دۆخی شاراوەی بازاڕ، وەک تێپەڕین لە ڕژێمی کەم‌مەترسی بۆ پڕمەترسی، کە پەیوەندییەکانی نێوان گۆڕاوەکان دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2143,5 +2309,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:11+00:00"
+  }
  }
 }

@@ -360,6 +360,178 @@
      "جابه‌جایی سرمایه میان کشورها و دارایی‌ها در واکنش به تغییر بازده نسبی و ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Real Interest Rate Changes on Global Capital Flows",
+   "dek": "An educational guide to quantifying the chain of \"Federal Reserve decision ← real yield ← portfolio flows to emerging markets\" using December 2026 data; learn how to estimate the sensitivity of capital flows to real rates and why simple estimation is misleading.",
+   "sections": [
+    {
+     "h": "Context: A 2.84% real yield and slowing capital inflows to emerging markets",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the federal funds rate target range by a quarter of a percentage point to 4% to 4-1/4%, emphasizing in its statement that inflation remains elevated. The nominal 10-year Treasury yield closed at 5.02% on December 21, and the US Dollar Index, at 106.16 points, is 7.85% higher than a year ago.",
+      "More important than the nominal rate is the real yield: the 10-year TIPS (Treasury Inflation-Protected Securities) yield stood at 2.84% on December 18, compared to just 1.93% recorded on December 31, 2025. Against this backdrop, according to Reuters, investors had injected a net USD 101 billion into emerging market equities and bonds through the end of November, compared to USD 281 billion in the same period of the previous year; emerging market debt funds experienced USD 24.2 billion in outflows, and the futures market priced in a 50% probability of two consecutive Federal Reserve rate hikes."
+     ]
+    },
+    {
+     "h": "Concept: The real rate as the global price of money and three transmission channels",
+     "t": [
+      "The real interest rate is the nominal yield minus expected inflation. In the US bond market, the difference between the nominal yield and the co-terminal TIPS yield is termed \"Breakeven Inflation,\" and the TIPS yield is the most direct reading of the market's real rate.",
+      "Relative Yield Channel: A rise in the dollar real rate reduces the risk-adjusted relative attractiveness of emerging market assets, driving portfolios back toward US securities.",
+      "Banks' Risk-Taking Channel: Bruno and Shin demonstrated that banks' leverage adjustments form the core of the monetary transmission mechanism via risk-taking, and a US monetary tightening shock reduces cross-border bank capital flows.",
+      "Dollar Channel: That same decline in banking flows coincides with a stronger dollar, and a stronger dollar tightens financial conditions for US dollar debtors outside the United States."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the day of the Fed meeting to cross-country portfolio reallocation",
+     "t": [
+      "Hanson and Stein (2015) showed in the Journal of Financial Economics that a 100-basis-point increase in the 2-year nominal yield on the day of an FOMC decision announcement is associated with a 42-basis-point increase in the 10-year forward real rate; meaning that monetary policy, contrary to classical assumptions, also shifts long-term real rates.",
+      "Bruno and Shin (2015) found evidence of the spillover of US monetary policy onto cross-border bank capital flows: a tightening shock reduces banking flows, and this decline occurs simultaneously with the strengthening of the dollar.",
+      "Fratzscher et al., in a European Central Bank working paper, showed that the first round of quantitative easing (QE1) drove portfolios out of emerging markets into US equity and bond funds, while the second round (QE2) operated in the opposite direction; furthermore, the effect of actual Federal Reserve operations was significantly larger than the effect of announcements."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Estimating flow sensitivity to real rates in three layers",
+     "t": [
+      "Layer One, Nominal Rate Decomposition: Decompose the change in nominal yield into the change in the real rate (TIPS) and the change in breakeven inflation; only the real component alters the global opportunity cost of capital.",
+      "Layer Two, Policy Real Rate: Subtract the median core PCE inflation for that year from the median federal funds rate projection to derive the expected policy real rate path.",
+      "Layer Three, Flow Elasticity: Divide the change in portfolio flows by the change in the real rate and report it strictly as a descriptive, not causal, elasticity; then control for the dollar and risk-taking.",
+      "Do not confuse the reaction on the day of the decision with the reaction the following week: StoneX reports that since 2015, in 8 out of 10 pre-priced rate hikes, the dollar weakened on the decision day but strengthened in the following week in 8 out of 10 instances."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Emerging market flow elasticity relative to 2026 real yields",
+     "t": [
+      "Step 1, Real Rate Change and Nominal Rate Decomposition: The 10-year real yield has risen from 1.93% to 2.84%, representing a 0.91 percentage point increase. With a nominal yield of 4.98% on December 18, breakeven inflation is 2.14%; thus, long-term inflation expectations are anchored, and the primary pressure stems from the real component.",
+      "Step 2, Policy Real Rate: The median federal funds rate for 2026 is 4.1 and core PCE inflation is 3.3, resulting in a policy real rate of 0.8%. For 2027, these figures are 4.6 and 2.7, bringing the real rate to 1.9%. A 1.1-point increase in the real rate is more than twice the 0.5-point increase in the nominal rate; declining inflation alone renders policy more restrictive.",
+      "Step 3, Descriptive Flow Elasticity: Net inflows to emerging markets dropped from USD 281 billion to USD 101 billion, a decrease of USD 180 billion. Dividing this by the 0.91 percentage point increase in the real rate yields a simple elasticity of approximately USD 197.8 billion per percentage point.",
+      "Step 4, Hypothetical Meeting Day Scenario: If the 2-year yield rises by 25 basis points (hypothetically) on the next meeting day, the Hanson and Stein coefficient of 0.42 implies an increase of about 10.5 basis points in the 10-year forward real rate. Using the elasticity from Step 3, this is equivalent to a reduction of roughly USD 20.8 billion in annual flows; a figure that merely indicates the order of magnitude."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "The USD 197.8 billion elasticity is not causal: in that same year, a stronger dollar, lower risk-taking, and country-specific events also affected flows. The finding by Bruno and Shin indicates that the dollar channel and the banking channel operate simultaneously, and isolating them without a multivariate model is impossible.",
+      "The USD 1.4 billion inflow into emerging market debt funds over the past week demonstrates that weekly flows are volatile and a single data point should not dictate the trend. Fratzscher et al. also remind us that actual central bank operations have an impact vastly larger than announcements. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose the change in nominal yield into the real component (TIPS) and breakeven inflation.",
+    "Construct the policy real rate path from the Federal Reserve's projection table (rate minus core inflation).",
+    "Read portfolio flows from fund flow data or the balance of payments, not from prices.",
+    "Control flow elasticity with the dollar index and a risk-taking metric.",
+    "Record the reaction on the decision day and the week following it separately."
+   ],
+   "mistakes": [
+    "Conflating an increase in nominal rates with an increase in real rates, while falling inflation alone drives real rates higher.",
+    "Interpreting descriptive flow elasticity as a causal and stable relationship.",
+    "Drawing conclusions from a single week of flows in a market characterized by volatile flows.",
+    "Ignoring the banking and dollar channels and focusing solely on yield differentials."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate (نرخ بهرهٔ واقعی)",
+     "Nominal yield minus expected inflation; in the US market, the TIPS yield is its direct reading."
+    ],
+    [
+     "Breakeven Inflation (نرخ سربه‌سر تورم)",
+     "The difference between nominal and co-terminal TIPS yields; the inflation expected by the market."
+    ],
+    [
+     "Risk-Taking Channel (کانال ریسک‌پذیری)",
+     "The transmission of monetary policy via changes in bank leverage and risk-taking, and consequently cross-border capital flows."
+    ],
+    [
+     "Portfolio Rebalancing (بازتوازن پرتفوی)",
+     "The reallocation of capital across countries and assets in response to changes in relative yields and risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی سوودی ڕاستەقینەی ڕێژەی سوود لەسەر لێشاوی سەرمایەی جیهانی",
+   "dek": "فێرکاریی پێوانەکردنی زنجیرەی «بڕیاری فیدراڵی ڕێزێرڤ ← سوودی ڕاستەقینە ← لێشاوی پۆرتفۆلیۆ بۆ بازاڕە تازەپێگەیشتووەکان» بە داتاکانی کانوونی یەکەمی 2026؛ فێر ببن کە چۆن هەستیاریی لێشاوی سەرمایە بەرانبەر بە سوودی ڕاستەقینە مەزەندە بکەن و بۆچی مەزەندەی سادە چەواشەکارە.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: سوودی ڕاستەقینەی 2.84% و خاوبوونەوەی هاتنەژوورەوەی سەرمایە بۆ بازاڕە تازەپێگەیشتووەکان",
+     "t": [
+      "فیدراڵی ڕێزێرڤ لە 9ی کانوونی یەکەمی 2026 مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە بەرزکردنەوەیەکی یەک لەسەر چواری یەکەی لەسەدی گەیاندە 4 بۆ 4-1/4 لەسەد و لە ڕاگەیەندراوەکەدا جەخت کردەوە کە هەوساوێژی هێشتا بەرزە. سوودی ئەسمیی قەبالە 10 ساڵییەکان لە 21ی کانوونی یەکەم لەسەر 5.02 لەسەد داخرا و پێوەرەی دۆلار بە 106.16 خاڵ، 7.85 لەسەد لە ساڵی پێش خۆی بەرزترە.",
+      "گرنگتر لە سوودی ئەسمی، سوودی ڕاستەقینەیە: سوودی قەبالە هەوساوێژمحوورەکان (TIPS)ی 10 ساڵییەکان لە 18ی کانوونی یەکەم 2.84 لەسەد بوو، لە کاتێکدا لە 31ی کانوونی یەکەمی 2025 تەنها 1.93 لەسەد تۆمار کرابوو. لە هەمان بۆشاییدا، بەپێی ڕاپۆرتی ڕۆیتەرز، وەبەرهێنەران تا کۆتایی تشرینی دووەم بە بڕی خاوێنی 101 ملیار دۆلار پشک و قەبالەی بازاڕە تازەپێگەیشتووەکانیان خستووەتە ژوورەوە، بەرانبەر بە 281 ملیار دۆلار لە ماوەی هاوشێوەی ساڵی پێشوودا؛ سندوقەکانی قەرزاریی تازەپێگەیشتوو 24.2 ملیار دۆلار دەرچوونیان هەبووە و بازاڕی داهاتوو ئەگەری دوو بەرزکردنەوەی بەدوای یەکی سوودی فیدراڵی بە 50 لەسەد نرخبەندی کردووە."
+     ]
+    },
+    {
+     "h": "مفاهیم: سوودی ڕاستەقینە وەک نرخی جیهانیی پارە و سێ کەناڵی گواستنەوە",
+     "t": [
+      "سوودی ڕاستەقینەی (Real Interest Rate) سوودی ئەسمی کەمتر لە هەوساوێژی چاوەڕوانکراو. لە بازاڕی قەبالەی ئەمریکادا، جیاوازیی سوودی ئەسمی و سوودی TIPSـی هاوسەرەمێژوو ناودەبرێت بە «هەوساوێژی سەرەبەسر» (Breakeven Inflation) و سوودی TIPS ڕاستەوخۆترین خوێندنەوەیە لە سوودی ڕاستەقینەی بازاڕ.",
+      "کەناڵی سوودی ڕێژەیی: بەرزبوونەوەی سوودی ڕاستەقینەی دۆلاری، سەرنجڕاکێشیی ڕێژەییی داراییەکانی بازاڕە تازەپێگەیشتووەکان دوای ڕێکخستنی مەترسی کەم دەکاتەوە و پۆرتفۆلیۆکان بەرەو قەبالەی ئەمریکا دەگەڕێنێتەوە.",
+      "کەناڵی مەترسیخوازتیی بانکییەکان: برۆنۆ و شین دەرخست کە ڕێکخستنی تواناکاریی بانکییەکان تەوەرەی سازوکاری گواستنەوەی پارەییە لە ڕێگەی مەترسیخوزەتییەوە و شۆکی گرژکردنەوەی پارەیی ئەمریکا لێشاوی سەرمایەی بانکیی پەڕینەوەی سنوور کەم دەکاتەوە.",
+      "کەناڵی دۆلار: هەمان کەمبوونەوەی لێشاوی بانکی لەگەڵ بەهێزبوونی دۆلاردا هاوکاتە و دۆلاری بەهێزتر بارودۆخی دارایی قەرزدارە دۆلارییەکانی دەرەوەی ئەمریکا قورس‌تر دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە ڕۆژی کۆبوونەوەی فیدراڵی تا گواستنەوەی پۆرتفۆلیۆ لە نێوان وڵاتاندا",
+     "t": [
+      "هانسۆن و ستەین (Hanson & Stein, 2015) لە Journal of Financial Economics دەرخستن کە بەرزبوونەوەی 100 خاڵی بنەمایی سوودی ئەسمی 2 ساڵییە لە ڕۆژی ڕاگەیەندراوی بڕیاری FOMC لەگەڵ بەرزبوونەوەی 42 خاڵی بنەمایی سوودی ڕاستەقینەی داهاتووی 10 ساڵییەدا هاوکاتە؛ واتە سیاسەتی پارەیی، پێچەوانەی خەملاندنی کلاسیکی، سوودی ڕاستەقینەی درێژخایەنیش دەگوازێتەوە.",
+      "برۆنۆ و شین (Bruno & Shin, 2015) بەڵگەیان لەسەر لادانی سیاسەتی پارەیی ئەمریکا لەسەر لێشاوی سەرمایەی بانکیی پەڕینەوەی سنوور دۆزییەوە: شۆکی گرژکەر لێشاوی بانکی کەم دەکاتەوە و ئەم کەمبوونەوەیە لەگەڵ بەهێزبوونی دۆلاردا هاوکاتە.",
+      "فڕاتشەر و هاوکارانی لە وتاری کاریی بانکی ناوەندیی ئەوروپادا دەرخستن کە خولی یەکەمی ئاسانکاریی کمّی (QE1) پۆرتفۆلیۆکانی لە بازاڕە تازەپێگەیشتووەکانەوە بۆ سندوقەکانی پشک و قەبالەی ئەمریکا برد و خولی دووەم (QE2) بە ئاراستەی پێچەوانە کار کرد; لەگەڵ ئەوەی کاریگەریی ئۆپەراسیۆنە ڕاستەقینەکانی فیدراڵی زۆر گەورەتر بوو لە کاریگەریی ڕاگەیەندراوەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مەزەندەکردنی هەستیاریی لێشاو بۆ سوودی ڕاستەقینە لە سێ چیندا",
+     "t": [
+      "چینی یەکەم، جیاکردنەوەی سوودی ئەسمی: گۆڕانکاریی سوودی ئەسمی دابەش بکە بۆ گۆڕانکاریی سوودی ڕاستەقینە (TIPS) و گۆڕانکاریی سوودی سەرەبەسری هەوساوێژ؛ تەنها بەشی ڕاستەقینە تێچووی دەرفەتی جیهانیی سەرمایە دەگۆڕێت.",
+      "چینی دووەم، سوودی ڕاستەقینەی سیاسەتی: ناوەڕاستی پێشبینیی سوودی فیدراڵی منهای ناوەڕاستی هەوساوێژی ناوکیی PCEـی هەمان ساڵ بکە تا ڕێڕەوی سوودی ڕاستەقینەی سیاسەتیی چاوەڕوانکراو دەستکەوێت.",
+      "چینی سێیەم، کشانی لێشاو: گۆڕانکاریی لێشاوی پۆرتفۆلیۆ دابەش بکە لەسەر گۆڕانکاریی سوودی ڕاستەقینە و ئەوە تەنها وەک کشانێکی وەسفی، نه نەک هۆکاری، ڕاپۆرت بکە؛ پاشان بە دۆلار و مەترسیخوازتی کۆنتڕۆڵی بکە.",
+      "کاردانەوەی ڕۆژی بڕیار لەگەڵ کاردانەوەی هەفتەی دواتردا تێکەڵ مەکە: ستۆنێکس ڕاپۆرت دەکات کە لە 2015وە لە 8 حاڵەت لە کۆی 10 بەرزکردنەوەی سوودی پێشوەختە نرخبەندیکراو، دۆلار لە ڕۆژی بڕیاردا لاواز بووە، بەڵام لە 8 حاڵەت لە کۆی 10 لە هەفتەی دواتردا بەهێز بووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کشانی لێشاوی تازەپێگەیشتوو بەرانبەر بە سوودی ڕاستەقینەی 2026",
+     "t": [
+      "هەنگاوی 1، گۆڕانکاریی سوودی ڕاستەقینە و جیاکردنەوەی سوودی ئەسمی: سوودی ڕاستەقینەی 10 ساڵییە لە 1.93ەوە گەیشتووەتە 2.84 لەسەد، واتە 0.91 یەکەی لەسەد بەرزبوونەوە. بە سوودی ئەسمی 4.98 لەسەد لە 18ی کانوونی یەکەم، سوودی سەرەبەسری هەوساوێژ 2.14 لەسەدە؛ کەواتە چاوەڕوانیی هەوساوێژی درێژخایەن کۆنترۆڵ کراوە و گوشاری سەرەکی لە بەشی ڕاستەقینەوە هاتووە.",
+      "هەنگاوی 2، سوودی ڕاستەقینەی سیاسەتی: ناوەڕاستی سوودی فیدراڵی بۆ 2026 یەکسانە بە 4.1 و هەوساوێژی ناوکیی PCE یەکسانە بە 3.3، واتە سوودی ڕاستەقینەی سیاسەتی 0.8 لەسەد. بۆ 2027 ئەم ژمارانە 4.6 و 2.7ن و سوودی ڕاستەقینە دەگاتە 1.9 لەسەد. بەرزبوونەوەی 1.1 یەکەیی سوودی ڕاستەقینە، زیاتر لە دوو هێندەی بەرزبوونەوەی 0.5 یەکەیی سوودی ئەسمییە؛ دابەزینی هەوساوێژ بەتەنها سیاسەتەکە گرژتر دەکات.",
+      "هەنگاوی 3، کشانی وەسفیی لێشاو: هاتنەژوورەوەی خاوێن بۆ بازاڕە تازەپێگەیشتووەکان لە 281ەوە بۆ 101 ملیار دۆلار، واتە 180 ملیار دۆلار، کەمتر بووەتەوە. دابەشکردنی بەسەر 0.91 یەکەی لەسەد بەرزبوونەوەی سوودی ڕاستەقینەدا، کشانێکی سادەی هاوتا لەگەڵ نزیکەی 197.8 ملیار دۆلار بەرانبەر بە هەر یەکەی لەسەدێک دەدات.",
+      "هەنگاوی 4، سیناریۆی گریمانەیی ڕۆژی کۆبوونەوە: ئەگەر سوودی 2 ساڵییە لە ڕۆژی کۆبوونەوەی داهاتوودا 25 خاڵی بنەمایی (گریمانەیی) بەرز ببێتەوە، ضریبی 0.42ی هانسۆن و ستەین بەرزبوونەوەی نزیکەی 10.5 خاڵی بنەمایی لە سوودی ڕاستەقینەی داهاتووی 10 ساڵییەدا نیشان دەدات. بە کشانی هەنگاوی 3، ئەمە هاوتایە لەگەڵ دابەزینی نزیکەی 20.8 ملیار دۆلاری لێشاوی ساڵانە؛ ژمارەیەک کە تەنها پلەی گەورەیی نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "کشانی 197.8 ملیار دۆلاری هۆکاری نییە: لە هەمان ساڵدا دۆلاری بەهێزتر، مەترسیخوازتیی کەمتر و ڕووداوە تایبەتەکانی هەر وڵاتێکیش کاریان کردووە لەسەر لێشاو. دۆزینەوەی برۆنۆ و شین نیشان دەدات کە کەناڵی دۆلار و کەناڵی بانکی هاوکات کار دەکەن و جیاکردنەوەیان بێ مۆدێلی فرەگۆڕاو ناکرێت.",
+      "هاتنەژوورەوەی 1.4 ملیار دۆلاری هەفتەی ڕابردوو بۆ سندوقەکانی قەرزاریی تازەپێگەیشتوو نیشان دەدات کە لێشاوە هەفتەیییەکان پرنوسانن و داتایەک نەبێت بڕیار لەسەر ڕێڕەو بدات. فڕاتشەر و هاوکارانیش یادخەرەوەن کە ئۆپەراسیۆنی ڕاستەقینەی بانکی ناوەندی کاریگەرییەکی زۆر گەورەتری هەیە لە ڕاگەیەندراوەکان. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی سوودی ئەسمی دابەش بکە بۆ بەشی ڕاستەقینە (TIPS) و سوودی سەرەبەسری هەوساوێژ.",
+    "ڕێڕەوی سوودی ڕاستەقینەی سیاسەتی لە خشتەی پێشبینییەکانی فیدراڵی (سوود منهای هەوساوێژی ناوکی) دروست بکە.",
+    "لێشاوی پۆرتفۆلیۆ لە داتای لێشاوی سندوقەکان یان هاوسەنگیی پارەدان بخوێنەوە، نەک لە نرخ.",
+    "کشانی لێشاو بە پێوەرەی دۆلار و پێوەرێکی مەترسیخوازتی کۆنتڕۆڵ بکە.",
+    "کاردانەوەی ڕۆژی بڕیار و هەفتەی دوای ئەوە بە جیا تۆمار بکە."
+   ],
+   "mistakes": [
+    "یەکخستنی بەرزبوونەوەی سوودی ئەسمی لەگەڵ بەرزبوونەوەی سوودی ڕاستەقینەدا، لە کاتێکدا دابەزینی هەوساوێژ بەتەنها سوودی ڕاستەقینە بەرز دەکاتەوە.",
+    "لێکدانەوەی کشانی وەسفیی لێشاو وەک پەیوەندیی هۆکاری و جێگیر.",
+    "دەرئەنجامگرتن لە لێشاوی یەک هەفتە لە بازاڕێکدا کە لێشاوەکانی پرنوسانن.",
+    "گوێپێنەدانی کەناڵی بانکی و دۆلار و تەرکیزکردنی ڕەها لەسەر جیاوازیی سوودەکان."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate (نرخ بهرهٔ واقعی)",
+     "سوودی ئەسمی منهای هەوساوێژی چاوەڕوانکراو؛ لە بازاڕی ئەمریکادا سوودی TIPS خوێندنەوەی ڕاستەوخۆی ئەوە."
+    ],
+    [
+     "Breakeven Inflation (نرخ سربه‌سر تورم)",
+     "جیاوازیی سوودی قەبالە ئەسمییەکان و TIPSـی هاوسەرەمێژوو؛ ئەو هەوساوێژەی کە بازاڕ چاوەڕوانی دەکات."
+    ],
+    [
+     "Risk-Taking Channel (کانال ریسک‌پذیری)",
+     "گواستنەوەی سیاسەتی پارەیی لە ڕێگەی گۆڕانکاریی توانا و مەترسیخوازتیی بانکییەکانەوە و لە ئەنجامدا لێشاوی سەرمایەی پەڕینەوەی سنوور."
+    ],
+    [
+     "Portfolio Rebalancing (بازتوازن پرتفوی)",
+     "گواستنەوەی سەرمایە لە نێوان وڵاتان و داراییەکاندا لە کاردانەوەی گۆڕانکاریی سوودی ڕێژەیی و مەترسیدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1542,5 +1714,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:17+00:00"
+  }
  }
 }

@@ -395,6 +395,180 @@
      "مبلغ قطعی‌ای که فرد آن را با یک گزینهٔ پرریسک برابر می‌داند؛ کاهش آن نشانهٔ افزایش ریسک‌گریزی است."
     ]
    ]
+  },
+  "en": {
+   "title": "Behavioral Analysis Under Conditions of Extreme Volatility and High Uncertainty",
+   "dek": "Understand how extreme volatility and ambiguity alter trading decisions through stress hormones, asymmetric reactions to bad news, and short-term evaluation, and how to decouple position sizing from your state of mind using a two-regime behavioral protocol and implied volatility calculation.",
+   "sections": [
+    {
+     "h": "Context: VIX from near 36 to 17 in one month",
+     "t": [
+      "The Wall Street Fear Index (VIX) reached a peak near 36 on November 20. On December 10, it closed at approximately 26, following a 5.5-unit jump and a 26.5% increase from the previous session; a level that sat at the 93.8th percentile of the past year and was significantly higher than the 12-month average of approximately 18.5.",
+      "By December 21, the VIX reached 17, a -52.63% change in one month. In the same period, Bitcoin closed at 48,033.77 USD on December 22; a 6.63% gain in one day, but -21.6% in one month.",
+      "In the cryptocurrency market, the Fear and Greed Index stood at 8 and remained below 10 for 14 consecutive days; the longest period of extreme fear since the index's inception. Bitcoin bottomed near 40,800 on December 5 and around 42,450 this week. These past few weeks serve as a real-world laboratory for behavior under extreme volatility."
+     ]
+    },
+    {
+     "h": "Concept: Risk, Ambiguity, and the Mind Under Pressure",
+     "t": [
+      "Risk refers to unknown outcomes with more or less known probabilities; ambiguity means the probabilities themselves are unknown. In days of extreme volatility, both rise simultaneously. Fox and Tversky demonstrated that ambiguity aversion arises from comparisons with less ambiguous events; meaning that when a trader compares today's conditions with previous calm periods, this aversion intensifies.",
+      "Epstein and Schneider (2008) showed that investors behave toward low-quality information as if they accept the worst-case assessment of that information's quality; they react more strongly to bad news than to good news, and a shock to information quality can have a lasting negative effect on prices even without changes in fundamentals.",
+      "The third layer is the body: the physiological stress response, particularly the hormone cortisol, alters risk preference. Therefore, behavior under extreme volatility must be analyzed at three levels: probability perception, news processing, and physiological state."
+     ]
+    },
+    {
+     "h": "Research Evidence: Hormones, Emotion, and Evaluation Horizon",
+     "t": [
+      "Coates and Herbert (2008) measured the hormone levels of 17 London traders over 8 consecutive working days. Cortisol rose with the variance of trading results and market volatility, and the group's daily average cortisol had a strong correlation with the implied volatility of German Bunds, with r² = 0.86.",
+      "Kandasamy et al. (2014) raised the cortisol of volunteers over 8 days to the same level observed in traders. Participants became more risk-averse, and the Certainty Equivalent dropped from 25 to 14 GBP, a 44% decrease; whereas short-term cortisol increases had no significant effect. Chronic stress, not momentary stress, shifts risk preference.",
+      "Lo, Repin, and Steenbarger (2005), through daily monitoring of the emotions of 80 day traders over five weeks, found that those who reacted with more intense emotional responses to both gains and losses recorded significantly worse performance.",
+      "Benartzi and Thaler (1995) explained myopic loss aversion: greater sensitivity to losses combined with frequent portfolio evaluation. Haigh and List (2005) showed that professional Chicago Board of Trade traders exhibit this behavior even more than students; experience alone is not a shield."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Two-Regime Behavioral Protocol",
+     "t": [
+      "Regime Identification: Define the VIX entering the 25 to 30 range or the very high percentiles of the past year as a \"High Fear\" regime and write its behavioral rules in advance, not in the moment.",
+      "Volatility-Inverse Position Sizing: Keep daily dollar risk constant and divide the position size by the daily implied volatility so that increased volatility automatically reduces volume.",
+      "Reducing Evaluation Frequency: In a High Fear regime, limit profit and loss reviews to pre-determined points so that myopic loss aversion does not hijack the decision.",
+      "Asymmetric News Filter: For every piece of bad news, record an equally weighted piece of good news; the tendency to evaluate the worst-case scenario inflates the weight of bad news excessively.",
+      "Risk Appetite Delay: After several weeks of stress, risk aversion may peak just as volatility subsides; delegate the return to normal sizing to a rule, not a feeling.",
+      "Emotion Journal: Record the intensity of daily emotion on a fixed scale and compare it with trading results."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Daily Implied Volatility and Position Sizing",
+     "t": [
+      "1) Converting VIX to daily implied movement: By dividing by the annualization factor of 15.87 (the square root of 252 trading days), the peak of 36 is equivalent to 2.27%, the level of 26 is equivalent to 1.64%, and today's level of 17 is equivalent to 1.07% expected daily movement.",
+      "2) Volatility Subsidence: The drop in VIX from the peak of 36 to 17 is 52.8%; meaning that in less than a month, the market has returned from a High Fear regime to near the one-year average.",
+      "3) Position Sizing with Constant Risk: For a hypothetical 10,000 USD account with a hypothetical daily risk budget of 100 USD, the position size at the peak of volatility is 4,405 USD, at the level of 26 it is approximately 6,098 USD, and at today's level it is 9,346 USD.",
+      "4) Behavioral Gap: If the effect of chronic stress acts in the same proportion as the Kandasamy experiment, risk appetite reaches 0.56 of the normal level, and the trader takes a position of only about 5,234 USD instead of 9,346 USD. This figure is a hypothetical illustration, but it shows that the mind may still be in a fear regime while the rule permits normal sizing.",
+      "5) Emotion Behind Price: Bitcoin reached 48,033.77 USD from a low of about 42,450, which is a 13.15% recovery, while the Fear Index was still at 8. Collective sentiment lags behind price; this is the gap that the behavioral protocol is designed to fill."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Laboratory findings and small samples, such as 17 traders, cannot be directly generalized to an individual; use them to design rules, not to predict your exact behavior.",
+      "VIX is the implied volatility of US stocks, and its daily implied movement is not a suitable benchmark for cryptocurrencies or individual stocks; measure the volatility of each asset individually.",
+      "Lower volatility does not mean the end of uncertainty; shocks to information quality can be lasting. Write position sizing and stop-loss rules before entering and stick to them in every regime. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you identified the current volatility regime using a pre-defined numerical criterion?",
+    "Have you calculated position size based on daily volatility and a constant risk budget?",
+    "Have you limited and pre-determined the times for reviewing profit and loss?",
+    "Have you recorded good and bad news with equal weight?",
+    "Have you written today's emotional intensity in a journal before making a decision?"
+   ],
+   "mistakes": [
+    "Keeping trading volume constant while daily volatility has doubled.",
+    "Checking the portfolio in real-time on high-volatility days and reacting to every small loss.",
+    "Assuming that professional experience alone protects against behavioral biases.",
+    "Making decisions based on market mood instead of rules after several weeks of pressure."
+   ],
+   "terms": [
+    [
+     "Ambiguity Aversion",
+     "Preferring options with known probabilities over options with unknown probabilities."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "Combining greater sensitivity to loss with frequent portfolio evaluation, which leads to extreme conservative behavior."
+    ],
+    [
+     "Certainty Equivalent",
+     "The certain amount that an individual considers equivalent to a high-risk option; its decrease is a sign of increased risk aversion."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتار لە دۆخی گۆڕانکاریی توند و نادڵنیایی بەرزدا",
+   "dek": "تێبگە لەوەی کە چۆن گۆڕانکاریی توند و ناڕوونی لە ڕێگەی هۆرمۆنەکانی سترێس، کاردانەوەی نایەکسان بەرامبەر بە هەواڵی خراپ و هەڵسەنگاندنی کورتخایەن، بڕیارەکانی مامەڵەکردن دەگۆڕێت و چۆن بە پرۆتۆکۆڵێکی ڕەفتاریی دوو ڕژێمی و ژماردنی گۆڕانکاریی ناڕاستەوخۆ (Implied Volatility)، قەبارەی پۆزیسیۆن لە باری دەروونی جیا بکەیتەوە.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: VIX لە نزیک ٣٦ بۆ ١٧ لە ماوەی یەک مانگدا",
+     "t": [
+      "پێوەرەکانی ترس لە وۆڵ ستریت (VIX) لە ٢٠ی نۆڤەمبەر گەیشتە لوتکەی نزیک ٣٦. لە ١٠ی دیسەمبەر بە بازدانێکی ٥.٥ یەکەیی و گەشەی ٢٦.٥٪ بەراورد بە دانیشتنی پێشوو، لە دەوروبەری ٢٦ داخرا؛ ئاستێک کە لە سەدی ٩٣.٨ی ساڵی ڕابردوو و زۆر بەرزتر لە تێکڕای ١٢ مانگە، واتە نزیکەی ١٨.٥ بوو.",
+      "تا ٢١ی دیسەمبەر، VIX بە گۆڕانکاریی -٥٢.٦٣٪ لە مانگێکدا گەیشتە ١٧. لە هەمان ماوەدا بیتکۆین لە ٢٢ی دیسەمبەر لە ٤٨٠٣٣.٧٧ دۆلار داخرا؛ ٦.٦٣٪ گەشە لە یەک ڕۆژدا، بەڵام -٢١.٦٪ لە مانگێکدا.",
+      "لە بازاڕی دراوە دیجیتاڵییەکاندا، پێوەری ترس و تەمەع لەسەر ٨ وەستا و ١٤ ڕۆژی بەدوای یەک لە خوار ١٠ مایەوە؛ درێژترین ماوەی ترسی توند لە کاتی دروستبوونی ئەم پێوەرەوە. بیتکۆین لە ٥ی دیسەمبەر نزیک ٤٠,٨٠٠ و ئەم هەفتەیە دەوروبەری ٤٢,٤٥٠ کف کرد. ئەم چەند هەفتەیە، تاقیگەیەکی ڕاستەقینەیە بۆ ڕەفتار لەژێر گۆڕانکاریی تونددا."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسی، ناڕوونی و مێشکێک کە لەژێر فشارە",
+     "t": [
+      "مەترسی واتە دەرەنجامی نەزانراو بە ئەگەرگەلی کەم و زۆر زانراو؛ ناڕوونی (Ambiguity) واتە خودی ئەگەرەکانیش نەزانراون. لە ڕۆژانی گۆڕانکاریی تونددا هەردووکیان پێکەوە بەرز دەبنەوە. فۆکس و تڤێرسکی نیشانیان دا کە بێزاری لە ناڕوونی لە بەراوردکردن لەگەڵ ڕووداوە کەم ناڕوونەکانەوە دروست دەبێت؛ واتە کاتێک مامەڵەکار دۆخی ئەمڕۆ لەگەڵ ماوە ئارامەکانی پێشوو بەراورد دەکات، ئەم بێزارییە توندتر دەبێت.",
+      "ئێپستاین و شنایدەر (٢٠٠٨) نیشانیان دا وەبەرهێنەران بەرامبەر بە زانیاریی کوالێتی نزم بە جۆرێک ڕەفتار دەکەن کە وەک ئەوەی خراپترین هەڵسەنگاندن بۆ کوالێتی زانیارییەکان وەردەگرن؛ بەرامبەر بە هەواڵی خراپ توندتر لە هەواڵی باش کاردانەوەیان دەبێت و شۆک بۆ کوالێتی زانیارییەکان دەتوانێت تەنانەت بەبێ گۆڕانی بنەماکان، کاریگەریی نەرێنیی بەردەوامی لەسەر نرخەکان هەبێت.",
+      "توێژی سێیەم، جەستەیە: کاردانەوەی فیزۆلۆژیی سترێس، بەتایبەت هۆرمۆنی کۆرتیزۆڵ، پێشینەی مەترسی دەگۆڕێت. بۆیە ڕەفتار لە گۆڕانکاریی تونددا دەبێت لە سێ ئاستدا شیکار بکرێت: تێگەیشتنی ئەگەر، پرۆسێسکردنی هەواڵ و دۆخی فیزۆلۆژی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هۆرمۆن، سۆز و ئاسۆی هەڵسەنگاندن",
+     "t": [
+      "کۆتس و هێربێرت (٢٠٠٨) ئاستی هۆرمۆنی ١٧ مامەڵەکاری لەندەنییان لە ٨ ڕۆژی کاری بەدوای یەکدا پێوا. کۆرتیزۆڵ لەگەڵ گۆڕانکاریی دەرەنجامی مامەڵەکان و گۆڕانکاریی بازاڕ بەرز بووەوە و تێکڕای ڕۆژانەی کۆرتیزۆڵی گرووپەکە لەگەڵ گۆڕانکاریی ناڕاستەوخۆی قەواڵەکان (Bund) پەیوەندییەکی بەهێزی لەگەڵ r² = ٠.٨٦ هەبوو.",
+      "کانداسامی و هاوکارانی (٢٠١٤) کۆرتیزۆڵی خۆبەخشانیان لە ماوەی ٨ ڕۆژدا بە هەمان ئەندازەی بینراو لە مامەڵەکاران بەرز کردەوە. بەشداربووان مەترسی-گریزتر بوون و هاوتای دڵنیایی (Certainty Equivalent) لە ٢٥ بۆ ١٤ پاوەند دابەزی، واتە دابەزینی ٤٤٪؛ لە کاتێکدا بەرزبوونەوەی کورتخایەنی کۆرتیزۆڵ کاریگەرییەکی ئەوتۆی نەبوو. سترێسی درێژخایەن، نەک ساتەوەختی، پێشینەی مەترسی دەگۆڕێت.",
+      "لۆ، ڕێپین و ستینبارگەر (٢٠٠٥) بە پێوانی ڕۆژانەی سۆزی ٨٠ مامەڵەکاری ڕۆژانە لە پێنج هەفتەدا بۆیان دەرکەوت ئەوانەی بەرامبەر بە قازانج و زیان کاردانەوەی سۆزداریی توندتریان لە هەردوو ئاراستەدا هەبوو، ئەنجامێکی بەشێوەیەکی بەرچاو خراپتریان تۆمار کرد.",
+      "بێنارتی و تالەر (١٩٩٥) زیان-گریزیی کورتخایەنانەیان ڕوون کردەوە: هەستیاریی زیاتر بەرامبەر بە زیان لەگەڵ هەڵسەنگاندنی دووبارەی سەبەتە. هایگ و لیست (٢٠٠٥) نیشانیان دا مامەڵەکارانی پیشەیی بۆرسەی شیکاگۆ ئەم ڕەفتارە تەنانەت زیاتر لە خوێندکاران نیشان دەدەن؛ ئەزموون بە تەنیا قەڵغان نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پرۆتۆکۆڵی ڕەفتاریی دوو ڕژێمی",
+     "t": [
+      "دەستنیشانکردنی ڕژێم: هاتنی VIX بۆ مەودای ٢٥ بۆ ٣٠ یان سەدییە زۆر بەرزەکانی ساڵی ڕابردوو وەک ڕژێمی «ترسی بەرز» پێناسە بکە و بنەما ڕەفتارییەکانی لە پێشدا بنووسە، نەک لە ساتەوەختەکەدا.",
+      "قەبارەی پۆزیسیۆنی پێچەوانەی گۆڕانکاری: مەترسی دۆلاریی ڕۆژانە جێگیر ڕابگرە و قەبارەی پۆزیسیۆن دابەش بکە بەسەر گۆڕانکاریی ڕۆژانەی ناڕاستەوخۆدا تا بەرزبوونەوەی گۆڕانکاری، بەخۆکاری قەبارەکە کەم بکاتەوە.",
+      "کەمکردنەوەی فرێکوێنسی هەڵسەنگاندن: لە ڕژێمی ترسی بەرزدا، پشکنینی قازانج و زیان بە خاڵە پێشوەختە دیاریکراوەکان سنووردار بکە تا زیان-گریزیی کورتخایەنانە بڕیارەکە نەبات.",
+      "پاڵێوی هەواڵی نایەکسان: بۆ هەر هەواڵێکی خراپ، هەواڵێکی باشی هاوکێشیش تۆمار بکە؛ ئاراستە بۆ هەڵسەنگاندنی خراپترین دۆخ، کێشی هەواڵی خراپ لە ڕادەبەدەر بەرز دەکاتەوە.",
+      "دواخستنی ئارەزووی مەترسی: دوای چەند هەفتە سترێس، مەترسی-گریزی لەوانەیە هەر ئەو کاتە بگاتە لوتکە کە گۆڕانکارییەکە دابەزیوە؛ گەڕانەوە بۆ قەبارەی ئاسایی بە بنەما بسپێرە، نەک بە هەست.",
+      "دەفتەری سۆز: توندیی سۆزی ڕۆژانە لەسەر پێوەرێکی جێگیر تۆمار بکە و لەگەڵ دەرەنجامی مامەڵەکان بەراوردی بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گۆڕانکاریی ڕۆژانەی ناڕاستەوخۆ و قەبارەی پۆزیسیۆن",
+     "t": [
+      "١) گۆڕینی VIX بۆ جووڵەی ڕۆژانەی ناڕاستەوخۆ: بە دابەشکردن بەسەر کۆفیێنتی ساڵانەکردنی ١٥.٨٧ (ڕەگی دووجای ٢٥٢ ڕۆژی مامەڵەکردن)، لوتکەی ٣٦ هاوتای ٢.٢٧٪، ئاستی ٢٦ هاوتای ١.٦٤٪ و ئاستی ئەمڕۆ ١٧ هاوتای ١.٠٧٪ جووڵەی ڕۆژانەی چاوەڕوانکراوە.",
+      "٢) دابەزینی گۆڕانکاری: دابەزینی VIX لە لوتکەی ٣٦ بۆ ١٧ یەکسانە بە ٥٢.٨٪؛ واتە لە کەمتر لە مانگێکدا، بازاڕ لە ڕژێمی ترسی بەرزەوە بۆ نزیکی تێکڕای ساڵانە گەڕاوەتەوە.",
+      "٣) قەبارەی پۆزیسیۆن بە مەترسیی جێگیر: بۆ هەژماری گریمانەیی ١٠,٠٠٠ دۆلاری بە بودجەی مەترسیی ڕۆژانەی گریمانەیی ١٠٠ دۆلار، قەبارەی پۆزیسیۆن لە لوتکەی گۆڕانکاریدا ٤٤٠٥ دۆلار، لە ئاستی ٢٦ دەوروبەری ٦٠٩٨ دۆلار و لە ئاستی ئەمڕۆ ٩٣٤٦ دۆلارە.",
+      "٤) کەلێنی ڕەفتاری: ئەگەر کاریگەریی سترێسی درێژخایەن بە هەمان ڕێژەی تاقیکردنەوەی کانداسامی کار بکات، ئارەزووی مەترسی دەگاتە ٠.٥٦ی ئاستی ئاسایی و مامەڵەکار لە جیاتی ٩٣٤٦ دۆلار تەنیا دەوروبەری ٥٢٣٤ دۆلار پۆزیسیۆن وەردەگرێت. ئەم ژمارەیە وێنەیەکی گریمانەییە، بەڵام نیشانی دەدات مێشک لەوانەیە هێشتا لە ڕژێمی ترسدا بێت، لە کاتێکدا بنەماکە قەبارەی ئاسایی ڕێگەپێدراو دەکات.",
+      "٥) سۆزی پشت نرخ: بیتکۆین لە کف-ی دەوروبەری ٤٢,٤٥٠ بۆ ٤٨٠٣٣.٧٧ دۆلار گەیشت کە ١٣.١٥٪ گەڕانەوەیە، لە کاتێکدا پێوەری ترس هێشتا لەسەر ٨ بوو. هەستی کۆمەڵ لە نرخ دوا دەکەوێت؛ ئەمە هەمان ئەو مەودایەیە کە پرۆتۆکۆڵی ڕەفتاری بۆ پڕکردنەوەی دیزاین کراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەگەلێک کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دۆزراوە تاقیگەییەکان و نموونە بچووکەکان، وەک ١٧ مامەڵەکار، ناکرێت ڕاستەوخۆ بۆ تاکێک گشتگیر بکرێن؛ لەوان بۆ دیزاینی بنەما کەڵک وەربگرە، نەک بۆ پێشبینیکردنی ڕەفتاری وردی خۆت.",
+      "VIX گۆڕانکاریی ناڕاستەوخۆی پشکەکانی ئەمریکایە و جووڵەی ڕۆژانەی ناڕاستەوخۆی بۆ دراوە دیجیتاڵییەکان یان پشکە تاکەکان پێوەرێکی گونجاو نییە؛ بۆ هەر سەرمایەیەک گۆڕانکارییەکەی خۆی بپێوە.",
+      "کەمبوونەوەی گۆڕانکاری بە واتای کۆتاییهاتنی نادڵنیایی نییە؛ شۆک بۆ کوالێتی زانیارییەکان دەتوانێت بەردەوام بێت. بنەماکانی قەبارەی پۆزیسیۆن و سنووری زیان پێش چوونەژوورەوە بنووسە و لە هەر ڕژێمێکدا پێوەی پابەند بە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕژێمی ئێستای گۆڕانکاریت بە پێوەری ژمارەییی پێشوەختە دیاریکراو دەستنیشان کردووە؟",
+    "قەبارەی پۆزیسیۆنت لەسەر بنەمای گۆڕانکاریی ڕۆژانە و بودجەی مەترسیی جێگیر ژماردووە؟",
+    "کاتەکانی پشکنینی قازانج و زیانت سنووردار و پێشوەختە دیاری کردووە؟",
+    "هەواڵە باش و خراپەکانت بە کێشی یەکسان تۆمار کردووە؟",
+    "توندیی سۆزی ئەمڕۆت پێش بڕیاردان لە دەفتەرەکەدا نووسیوە؟"
+   ],
+   "mistakes": [
+    "جێگیر ڕاگرتنی قەبارەی مامەڵەکان لە کاتێکدا گۆڕانکاریی ڕۆژانە دوو هێندە بووە.",
+    "پشکنینی ساتەوەختیی سەبەتە لە ڕۆژانی پڕ گۆڕانکاریدا و کاردانەوە بەرامبەر بە هەر زیانێکی بچووک.",
+    "گومانکردن لەوەی ئەزموونی پیشەیی بە تەنیا لە لادانە ڕەفتارییەکان دەپارێزێت.",
+    "بڕیاردان لەسەر بنەمای باری دەروونیی بازاڕ لە جیاتی بنەما، دوای چەند هەفتە فشار."
+   ],
+   "terms": [
+    [
+     "Ambiguity Aversion",
+     "پێشخستنی ئەو بژاردانەی کە ئەگەرەکانیان زانراوە بەسەر ئەوانەی ئەگەرەکانیان نەزانراون."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵکردنی هەستیاریی زیاتر بەرامبەر بە زیان لەگەڵ هەڵسەنگاندنی دووبارەی سەبەتە کە دەبێتە هۆی ڕەفتاری پارێزکارانەی توندڕەو."
+    ],
+    [
+     "Certainty Equivalent",
+     "بڕە پارەی دڵنیای کە تاکێک بە یەکسان لەگەڵ بژاردەیەکی پڕمەترسی دەیزانێت؛ دابەزینی نیشانەی بەرزبوونەوەی مەترسی-گریزییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1606,5 +1780,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:20+00:00"
+  }
  }
 }

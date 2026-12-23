@@ -411,6 +411,170 @@
      "شاخص نوسان ضمنی 30 روزهٔ Deribit برای بیت‌کوین که انتظار سالانه‌شدهٔ نوسان را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Bitcoin Covered Call Yield Products: Source of Yield and Risk of Missing the Rally",
+   "dek": "Understand where the 'yield' of Bitcoin Covered Call products comes from, why it appears large given the current implied volatility, and calculate with today's data how much profit is lost during a rally and how much protection is lost during a decline.",
+   "sections": [
+    {
+     "h": "Context: High Implied Volatility Following a 65% Decline",
+     "t": [
+      "After reaching a peak of 126199 USD in October 2025, Bitcoin hit an annual low of 40832 USD by December 5, falling more than 65% from its peak. According to site data, the price closed at 48033.77 USD on December 22; the one-month change is -21.6% and the one-week change is 8.41%.",
+      "Meanwhile, the 30-day BSIV implied volatility index was at 74.84 on December 23, and the 7-day ATM implied volatility is 61.12%, while the average DVOL in 2026 until early November was only 42.4. According to Coinbase Markets, 41% of open interest in options expires on December 25. Ethereum also closed at 1546.79 with a 7-day ATM implied volatility of 66.33%.",
+      "In such an environment, products like the BITA fund, which sell ATM call options on about 25% to 35% of their assets and distribute monthly, attract attention with high 'yields'."
+     ]
+    },
+    {
+     "h": "Concept: Where Covered Call Yield Comes From",
+     "t": [
+      "In a Covered Call strategy, the holder of the underlying asset sells a call option and receives its premium. This premium is not a dividend; it is the price of selling a portion of future upside returns.",
+      "Israelov and Nielsen (2015) decomposed this strategy into three components: underlying asset exposure, short volatility, and a 'simple return' strategy that carries no premium. The source of the actual yield is the second component, the Volatility Risk Premium: the difference between implied volatility and the volatility that is subsequently realized.",
+      "Therefore, the announced distribution rate is primarily a function of the level of implied volatility: when implied volatility is high, the premium is higher, but this same high volatility means the probability of larger price movements in both directions is also higher."
+     ]
+    },
+    {
+     "h": "Research Evidence: From BXM to the Bitcoin Volatility Risk Premium",
+     "t": [
+      "In the Israelov and Nielsen decomposition, the short volatility component had a Sharpe ratio near 1.0 but accounted for only 10% of the risk; the return component contributed about 25% of the risk and had almost no return. Most of the risk and return came from the underlying asset itself.",
+      "Callan's study on the BXM index (buying the S&P 500 and selling monthly calls) showed that the annualized compound return since June 1988 was 11.77% versus 11.67% for the index, with a standard deviation of 9.29%, which is two-thirds of the 13.89% volatility of the S&P 500.",
+      "University of Sussex research, using more than 7 million option prices from Deribit, constructed a Bitcoin implied volatility index using the VIX methodology and examined its variance risk premium; it has also been shown in the stock market that the difference between implied and realized variance explains a significant portion of subsequent returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Questions Before Evaluating a Yield Product",
+     "t": [
+      "What percentage of the asset is covered? Selling calls on all assets places a full cap; partial coverage, such as 25% to 35%, retains part of the rally and provides less premium.",
+      "What are the strike price and maturity? ATM and short-term calls have the highest premium and the greatest upside limitation.",
+      "Where is the implied volatility relative to the historical average? Today's distribution rate should not be extrapolated to next year.",
+      "In a decline scenario, what fraction of the loss does the premium compensate for? A Covered Call is not a tool for protection against a crash."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Premium, Profit Cap, and Incomplete Protection",
+     "t": [
+      "Step 1, approximate premium for a monthly ATM call using the approximation 0.4 × σ × √T: the 30-day year fraction is 0.0822 and its square root is about 0.2867 (0.2867 times 0.2867 equals 0.0822). With σ at 74.84%, the premium is about 0.08583 of the price or 4122.74 USD for each 48033.77 USD Bitcoin.",
+      "Step 2, 'annualized' yield: 8.583% monthly multiplied by 12 is about 103%, but this number only makes sense if this same implied volatility repeats all year. The current level is 1.765 times the 42.4 average of this year. A fund that covers only 30% of the assets receives about 2.575% monthly premium.",
+      "Step 3, cost of missing the rally: If the price rises to one of the open interest clusters, i.e., 60000 USD, the simple holder makes 11966.23 USD profit, but the full Covered Call only has the 4122.74 USD premium; 7843.49 USD of profit is lost. The upside break-even point is the same 8.583%.",
+      "Step 4, incomplete protection: If the price drops 21.6% like last month, the underlying asset loss is 10375.29 USD, and after deducting the premium, 6252.55 USD of loss remains; the premium has compensated for only about 0.397 or 39.7% of the loss."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "The simple approximation used in the example is only accurate for the ATM price and low interest rates; the market's negative skew (7-day 25-delta skew of -6.88) and the fund's execution costs and fees change the actual premium.",
+      "A high distribution rate is usually a sign of high volatility, not risk-free income; in a sharp crash, most of the underlying asset loss remains, and in a sharp rally, the bulk of the profit is lost. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the coverage percentage, strike price, and maturity of the sold calls in the product's prospectus.",
+    "Compare the current implied volatility with the historical DVOL average.",
+    "Calculate the upside break-even point (premium divided by price).",
+    "Assess the premium's share of the loss in a decline scenario.",
+    "Compare the distribution rate with the total return (price plus distribution)."
+   ],
+   "mistakes": [
+    "Equating option premium with dividends or interest.",
+    "Annualizing the premium of a volatile month and expecting it to repeat.",
+    "Assuming that a Covered Call provides full protection against a crash.",
+    "Ignoring the profit cap in sharp Bitcoin rallies."
+   ],
+   "terms": [
+    [
+     "Covered Call",
+     "Holding the underlying asset and simultaneously selling a call option on it to receive a premium in exchange for limiting upside profit."
+    ],
+    [
+     "Volatility Risk Premium",
+     "The usually positive difference between implied volatility and realized volatility that an option seller receives as a reward for accepting risk."
+    ],
+    [
+     "DVOL",
+     "Deribit's 30-day implied volatility index for Bitcoin, which shows the annualized expectation of volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەرھەمەکانی بەرھەمی Covered Callی بیتکۆین: سەرچاوەی بەرھەم و مەترسیی لەدەستدانی ڕالی",
+   "dek": "تێبگە لەوەی کە «بەرھەم»ی بەرھەمەکانی Covered Callی بیتکۆین لەکوێوە دێت، بۆچی لەگەڵ نوسانی ضمنی ئێستای گەورە دیارە، و بە داتای ئەمڕۆ ژمێرە بکە کە لە ڕالییەکدا چەند قازانج و لە دابەزینێکدا چەند پارێزگاری لەدەست دەچێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نوسانی ضمنی بەرز دوای دابەزینی 65 در سەدی",
+     "t": [
+      "بیتکۆین دوای بەرزترین ئاستی 126199 دۆلار لە تشرینی یەکەمی 2025، تا 5ی کانوونی یەکەم گەیشتە نزمترین ئاستی ساڵانەی 40832 دۆلار و زیاتر لە 65 سەدی لە لوتکە دوور کەوتەوە. بەپێی داتای ماڵپەڕەکە، نرخ لە 22ی کانوونی یەکەم لەسەر 48033.77 داخرا؛ گۆڕانی یەک مانگی -21.6 سەد و یەک هەفتەی 8.41 سەدە.",
+      "لە هەمان کاتدا نیشاندەری نوسانی ضمنی 30 ڕۆژەی BSIV لە 23ی کانوونی یەکەم لەسەر 74.84 و نوسانی ضمنی ATMی حەوت ڕۆژە 61.12 سەدە، لە کاتێکدا تێکڕای DVOL لە ساڵی 2026 تا سەرەتای تشرینی دووەم تەنها 42.4 بوو. بەپێی Coinbase Marketsیش 41 سەدی پێگەکانی کراوەی بژاردەی مامەڵە لە 25ی کانوونی یەکەم سەرڕێژ دەبن. ئێتریۆمیش بە نوسانی ضمنی ATMی حەوت ڕۆژەی 66.33 سەد لەسەر 1546.79 داخراوە.",
+      "لە چنین فەزایەکدا بەرھەمەکان وەک سندوقی BITA کە لەسەر نزیکەی 25 تا 35 سەدی سەروەت و سامانی خۆیان بژاردەی کڕینی ATM دەفرۆشن و مانگانە دابەش دەکەن، بە «بەرھەم»ی بەرز سەرنج ڕادەکێشن."
+     ]
+    },
+    {
+     "h": "چەمک: بەرھەمی Covered Call لەکوێوە دێت",
+     "t": [
+      "لە ستراتیژیی Covered Callدا، خاوەنی سەروەت و سامانی بنەڕەتی بژاردەیەکی کڕین (Call) دەفرۆشێت و پرێمییەکەی وەردەگرێت. ئەم پرێمییە قازانجی دابەشراو نییە؛ بەهای فرۆشتنی بەشێک لە بەرھەمی بەرزبوونەوەی داهاتووە.",
+      "Israelov و Nielsen (2015) ئەم ستراتیژییەیان دابەش کرد بۆ سێ بەش: ڕووبەڕووبوونەوەی سەروەت و سامانی بنەڕەتی، فرۆشتنی نوسان (Short Volatility)، و ستراتیژییەکی «گەڕانەوەی ساکار» کە پاداشتێکی نییە. سەرچاوەی بەرھەمی ڕاستەقینە بەشی دووەمە واتە قەرەبووی مەترسیی نوسان (Volatility Risk Premium): جیاوازیی نوسانی ضمنی لەگەڵ ئەو نوسانەی کە دواتر تحقق دەبێت.",
+      "کەواتە ڕێژەی ڕاگەیەندراوی دابەشکردن پێش هەموو شتێک سەرچاوەکەی ئاستی نوسانی ضمنییە: کاتێک نوسانی ضمنی بەرزە پرێمی زیاترە، بەڵام هەمان نوسانی بەرز واتە ئەگەری جووڵە گەورەترەکانی نرخ لە هەردوو ئاراستەدا زیاترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە BXMەوە تا قەرەبووی مەترسیی نوسانی بیتکۆین",
+     "t": [
+      "لە شیکردنەوەی Israelov و Nielsenدا، بەشی فرۆشتنی نوسان ڕێژەی شارپی نزیک بە 1.0ی هەبوو بەڵام تەنها 10 سەدی مەترسییەکەی پێکهێنابوو؛ بەشی گەڕانەوە نزیکەی 25 سەدی مەترسییەکەی دەهێنا و نزیکەی هیچ بەرھەمێکی نەبوو. زۆرترین مەترسی و بەرھەم لە خودی سەروەت و سامانی بنەڕەتییەوە بوو.",
+      "توێژینەوەی Callan دەربارەی نیشاندەری BXM (کڕینی S&P 500 و فرۆشتنی مانگانەی Call) دەرخەری ئەوە بوو کە بەرھەمی تێکەڵەی ساڵانە لە حوزەیرانی 1988 یەکسان بوو بە 11.77 سەد لە بەرامبەر 11.67 سەدی نیشاندەرەکە، لەگەڵ لادانی پێوانەیی 9.29 سەد کە دوو لەسەر سێی نوسانی 13.89 سەدیی S&P 500ە.",
+      "توێژینەوەی زانکۆی ساسکس بە زیاتر لە 7 ملیۆن نرخی بژاردەی مامەڵە لە Deribit، نیشاندەری نوسانی ضمنی بیتکۆینی بە ڕێبازی VIX دروست کرد و قەرەبووی مەترسیی واریانسی ئەوی لێکۆڵییەوە؛ لە بازاڕی پشیشدا دەرخراوە که جیاوازیی واریانسی ضمنی و تحقق‌یاوو بەشێکی بەرچاو لە بەرھەمەکانی داهاتوو ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پرسیار پێش هەڵسەنگاندنی بەرھەمێکی بەرھەم",
+     "t": [
+      "چ سەدەیەک لە سەروەت و سامان بەرگریی لێ دەکرێت؟ فرۆشتنی Call لەسەر هەموو سەروەت و سامانێک سەقفی تەواو دەدات؛ بەرگریی بەشەکی وەک 25 تا 35 سەد، بەشێک لە ڕالییەکە دەهێڵێتەوە و پرێمیی کەمتر دەدات.",
+      "نرخی جێبەجێکردن و سەرڕێژ چییە؟ Callەکان ATM و کورتماوە زۆرترین پرێمی و زۆرترین سنووردارکردنی بەرزبوونەوەیان هەیە.",
+      "نوسانی ضمنی لە بەرامبەر تێکڕای مێژوویی لە کوێدایە؟ ڕێژەی دابەشکردنی ئەمڕۆ نابێت بدرێتە پاڵ ساڵی داهاتوو.",
+      "لە سیناریۆی دابەزیندا، پرێمی چ کەرتێک لە زیان قەرەبوو دەکاتەوە؟ Covered Call ئامرازی پاراستن نییە لە بەرامبەر داڕماندا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پرێمی، سەقفی قازانج و پاراستنی کەموکوڕ",
+     "t": [
+      "گامی 1، پرێمیی نزیکەییی Callی مانگانەی ATM بە نزیکردنەوەی 0.4 × σ × √T: کەرتەی ساڵی 30 ڕۆژە 0.0822 و ڕیشەی دووەمی نزیکەی 0.2867ە (0.2867 لە 0.2867 یەکسانە بە 0.0822). بە σی یەکسان بە 74.84 سەد، پرێمی نزیکەی 0.08583ی نرخ یاخود 4122.74 دۆلارە بۆ هەر بیتکۆینێکی 48033.77 دۆلاری.",
+      "گامی 2، بەرھەمی «ساڵانەکراو»: 8.583 سەدی مانگانە ضرب لە 12 نزیکەی 103 سەد دەبێت، بەڵام ئەم ژمارەیە تەنها لە حاڵەتی دووبارەبوونەوەی هەمان نوسانی ضمنی لە هەموو ساڵدا مانای هەیە. ئاستی ئێستای 1.765 بەرامبەر تێکڕای 42.4ی ئەمساڵە. سندوقێک کە تەنها 30 سەدی سەروەت و سامان بپۆشێت، نزیکەی 2.575 سەدی مانگانە پرێمی وەردەگرێت.",
+      "گامی 3، تێچووی لەدەستدانی ڕالی: ئەگەر نرخ تا یەکێک لە کۆمەڵە پێگەکانی کراوە یان 60000 دۆلار بەرز ببێتەوە، خاوەنی ساکار 11966.23 دۆلار قازانج دەکات، بەڵام Covered Callی تەواو تەنها پرێمیی 4122.74 دۆلاری هەیە؛ 7843.49 دۆلار قازانج لەدەست دەچێت. خاڵی سەرەبەسەری بەرزبوونەوە هەمان 8.583 سەدە.",
+      "گامی 4، پاراستنی کەموکوڕ: ئەگەر نرخ وەک مانگی ڕابردوو 21.6 سەد دابەزێت، زیانی سەروەت و سامانی بنەڕەتی 10375.29 دۆلارە و دوای لێدەرکردنی پرێمی 6252.55 دۆلار زیان دەمێنێتەوە؛ پرێمی تەنها نزیکەی 0.397 یاخود 39.7 سەدی زیانی قەرەبوو کردووەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "نزیکردنەوە سادەکەی کە لە نموونەکەدا بە کار هات تەنها بۆ نرخی ATM و ڕێژەی سوودی نزم دروستە؛ چەماوەیی نێگەتیڤی بازاڕ (چەماوەیی 25 دێلتای حەوت ڕۆژە -6.88) و تێچووی جێبەجێکردن و کرێی سندوق، پرێمیی ڕاستەقینە دەگۆڕن.",
+      "ڕێژەی دابەشکردنی بەرز بە شێوەیەکی گشتی نیشانەی نوسانی بەرزە، نەک داهاتی بێ مەترسی؛ لە داڕمانی تونددا زۆرترین زیانی سەروەت و سامانی بنەڕەتی دەمێنێتەوە و لە ڕالیی تونددا بەشی سەرەکیی قازانج لەدەست دەچێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەدی پۆشین، نرخی جێبەجێکردن و سەرڕێژی Callە فرۆشراوەکان لە ڕاگەیەندراوی فەرمی (ئومێدنامە)ی بەرھەمدا بخوێنەوە.",
+    "نوسانی ضمنیی ئێستا لەگەڵ تێکڕای مێژوویی DVOL بەراورد بکە.",
+    "خاڵی سەرەبەسەری بەرزبوونەوە (پرێمی دابەش کراو بەسەر نرخدا) بژمێرە.",
+    "پشکی پرێمی لە زیان لە سیناریۆی دابەزیندا هەڵسەنگێنە.",
+    "ڕێژەی دابەشکردن لەگەڵ کۆی بەرھەم (نرخ بەسەر یەکەوە دابەشکردن) بەراورد بکە."
+   ],
+   "mistakes": [
+    "یەک زانینی پرێمیی بژاردەی مامەڵە لەگەڵ قازانجی نەختینە یاخود سوود.",
+    "ساڵانەکردنی پرێمیی مانگێکی پرنوسان و چاوەڕوانیی دووبارەبوونەوەی.",
+    "گریمانەی ئەوەی کە Covered Call بەرگریی تەواو لە بەرامبەر داڕماندا دەدات.",
+    "گوێپێنەدانی سەقفی قازانج لە ڕالییە توندەکانی بیتکۆیندا."
+   ],
+   "terms": [
+    [
+     "Covered Call",
+     "هێشتنەوەی سەروەت و سامانی بنەڕەتی و فرۆشتنی هاوکاتی بژاردەی کڕین لەسەری بۆ وەرگرتنی پرێمی لە بەرامبەر سنووردارکردنی قازانجی بەرزبوونەوە."
+    ],
+    [
+     "Volatility Risk Premium",
+     "جیاوازیی بە شێوەیەکی گشتی ئەرێنیی نوسانی ضمنی لەگەڵ نوسانی تحقق‌یاوو کە فرۆشیاری بژاردەی مامەڵە وەک پاداشی قبووڵکردنی مەترسی وەریدەگرێت."
+    ],
+    [
+     "DVOL",
+     "نیشاندەری نوسانی ضمنی 30 ڕۆژەی Deribit بۆ بیتکۆین کە چاوەڕوانیی ساڵانەکراوی نوسان نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1626,5 +1790,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:58+00:00"
+  }
  }
 }

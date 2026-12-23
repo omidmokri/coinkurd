@@ -437,6 +437,184 @@
      "نرخ سیاستی منهای تورم؛ معیار انقباضی یا انبساطی بودن سیاست پولی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Spillover of Inflationary Shocks from the US to Europe and Asia",
+   "dek": "Teaching Inflation Spillover Quantification: Learn how to assess the US share in European and Japanese inflation after December 2026 data and monetary decisions by isolating the common energy shock, the exchange rate channel, and the Diebold-Yilmaz spillover index.",
+   "sections": [
+    {
+     "h": "Contextual Background: 3.7% Inflation on Both Sides of the Atlantic and the Rate Hike Wave",
+     "t": [
+      "US annual consumer inflation in November 2026 stood at 3.7% and core inflation at 2.9%; the headline index declined by 0.1% in November. The US energy index rose by 13.9% over twelve months. In the euro area, November inflation reached 3.7% from 4.0%, core inflation was 2.4%, and energy prices were 18.1% higher than a year earlier.",
+      "In the UK, November inflation remained at 3.6%, and in Japan, core inflation reached 2.6%. Policy responses also followed in succession: the Federal Reserve raised rates to 4.00%-4.25% on December 9, the European Central Bank increased the deposit rate from 2.50% to 2.75% on December 17, and the Bank of Japan moved rates from 1.25% to 1.50% on December 18; the Bank of England kept rates at 4% with a 5-to-4 vote.",
+      "At the same time, the dollar has strengthened: EUR/USD closed at 1.069 on December 22 with a one-year change of -9.14%, USD/JPY closed at 161.684 with a one-year change of 3.41%, and the US 10-year Treasury yield stood at 5.02% on December 21. The question is: what portion of this co-movement is spillover from the US, and what portion is a common shock, such as energy?"
+     ]
+    },
+    {
+     "h": "Concept: Spillover, Common Shock, and Three Transmission Channels",
+     "t": [
+      "Inflation spillover means that a portion of the inflation forecast error of one economy can be attributed to shocks from another economy. This concept differs from simple co-movement: if energy becomes expensive everywhere simultaneously, inflation rates move in the same direction without one having spilled over into the other.",
+      "The three main transmission channels from the US are: the exchange rate channel, because a stronger dollar makes dollar-priced commodities more expensive for Europe and Asia; the financial channel, because US monetary policy alters global financial conditions; and the commodity channel, because news of oil supply moves both prices and the dollar.",
+      "The standard measurement tool is the Diebold and Yilmaz spillover index: in a vector autoregression model, the share of shocks from other economies in the forecast error variance of each variable is calculated. The sum of these cross-shares divided by the total variance yields the total spillover index, and the difference between 'given' and 'received' indicates the net spillover of each economy."
+     ]
+    },
+    {
+     "h": "Research Evidence: US Monetary Policy, Oil, and Currency Response",
+     "t": [
+      "Using a framework whose results are invariant to variable ordering, Diebold and Yilmaz measured volatility spillover among US stock, bond, foreign exchange, and commodity markets from January 1999 to January 2010: spillover was limited prior to the financial crisis and increased as the crisis intensified. Therefore, spillover intensity is not constant and must be measured in rolling windows.",
+      "Miranda-Agrippino and Rey showed that US monetary tightening leads to a decline in the leverage of global financial intermediaries, and countries with floating exchange rates are similarly exposed to financial spillovers; meaning that a floating exchange rate is not a complete shield.",
+      "Känzig, using an oil supply news shock, showed that negative supply news immediately raises oil prices, increases prices and inflation expectations in the US, and weakens the dollar. This means that an energy shock can generate inflation everywhere simultaneously and must be isolated before attributing co-movement to spillover.",
+      "Clarida and Waldman, using 10-country data and 10-minute windows, showed that in inflation-targeting countries, bad inflation news is good news for the currency, causing it to strengthen; the coefficient of determination for core inflation exceeded 0.25. Forbes and Rigobon also warned that unadjusted correlations during volatile periods overstate spillover."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Isolating Spillover from Common Shocks in Four Steps",
+     "t": [
+      "Separate core and headline inflation: the gap between headline and core inflation in each economy provides a rough measure of the energy and food share.",
+      "Assess the currency channel: multiply the annual change of the dollar rate against the local currency by a hypothesized pass-through coefficient to obtain the approximate share of dollar-denominated imports in inflation.",
+      "Estimate the spillover index with a rolling window and track the US net spillover over time.",
+      "Compare the real policy rate: the policy rate minus core inflation indicates which central bank has more room to curb imported inflation.",
+      "Place US inflation release days and decision days of other central banks on a single calendar; spillover is first observed in the foreign exchange and bond markets."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Energy Share, Currency Channel, and Spillover Index",
+     "t": [
+      "Step 1, Headline-Core Gap: In the US it is 0.8 and in the euro area 1.3 percentage points. Europe's wider gap is consistent with its 18.1% energy inflation compared to the US 13.9%; part of the 3.7% co-movement of the two regions is a common energy shock, not spillover.",
+      "Step 2, Currency Channel: The -9.14% change in EUR/USD means the dollar has appreciated by 10.06% against the euro. Assuming a hypothetical pass-through coefficient of 0.05 to consumer inflation, the approximate share of this channel is 0.50 percentage points in Europe and about 0.17 percentage points in Japan with the 3.41% change in USD/JPY.",
+      "Step 3, Spillover Index with a Hypothetical Table: Assume that over a 10-month horizon, 30% of the variance of European inflation forecast error stems from US shocks, and 10% of US variance stems from European shocks. The total spillover index is 20% and the US net spillover is 20 percentage points.",
+      "Step 4, Real Policy Rate: The midpoint of the Fed target range is 4.125%; the real rate using core inflation is 1.225 in the US, 0.35 in the euro area, and -1.1% in Japan. The gap between the US and Europe is 0.875 percentage points, and this very gap sustains currency pressure."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Do not label co-movement as spillover: the 3.7% inflation in both regions partly stems from energy, and without isolating the common shock, the US role is overestimated.",
+      "The spillover index is sensitive to the forecast horizon, window length, and number of variables, and during volatile periods, unadjusted correlations are misleading. The figures in Step 3 are hypothetical and serve only to illustrate the methodology.",
+      "The exchange rate pass-through coefficient is not constant over time or across countries, and currency appreciation following bad inflation news depends on the credibility of the central bank's inflation target. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For each economy, record headline and core inflation side by side.",
+    "Read the annual change of the dollar rate against the local currency from daily data.",
+    "Isolate the energy shock prior to measuring spillover.",
+    "Calculate each central bank's real policy rate using core inflation.",
+    "Test the spillover index in a rolling window across multiple forecast horizons."
+   ],
+   "mistakes": [
+    "Attributing the entire co-movement of inflation rates to spillover from the US.",
+    "Relying on volatile-period correlations without adjustment.",
+    "Assuming that a floating exchange rate insulates an economy from US monetary policy.",
+    "Using a fixed pass-through coefficient for all countries and periods."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "The share of forecast error variance of other variables attributable to shocks, aggregated for the entire system."
+    ],
+    [
+     "Exchange-Rate Pass-Through",
+     "The percentage of exchange rate changes transmitted to import prices and subsequently to consumer inflation."
+    ],
+    [
+     "Common Shock",
+     "A shock that affects multiple economies simultaneously, such as a change in global energy prices."
+    ],
+    [
+     "Real Policy Rate",
+     "The policy rate minus inflation; a gauge of whether monetary policy is restrictive or expansionary."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی پەڕینەوەی شۆکە هەڵاوسانییەکان لە ئەمەریکا بۆ ئەورووپا و ئاسیا",
+   "dek": "فێربوونی ژمارەیی کردنەوەی پەڕینەوەی هەڵاوسان: فێر دەبن کە چۆن بە جیاکردنەوەی شۆکی هاوبەشی ئەنەرژی، کەناڵی ڕێژەی گۆڕینەوەی ئارز و پێوەرەی لێشاوی Diebold–Yilmaz، پشکی ئەمەریکا لە هەڵاوسانی ئەورووپا و ژاپۆن دوای داتا و بڕیارە دراوییەکانی کانونی یەکەمی 2026 هەڵسەنگێنن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: هەڵاوسانی 3.7 لەسەدی لە هەردوو لای ئەتڵەس و شەپۆلی بەرزبوونەوەی ڕێژە",
+     "t": [
+      "هەڵاوسانی ساڵانەی بەکارهێنەری ئەمەریکا لە تشرینی دووەمی 2026 بەرامبەر 3.7 لەسەد و هەڵاوسانی ناوکی 2.9 لەسەد بوو؛ پێوەری گشتی لە مانگی تشرینی دووەمدا 0.1 لەسەد دابەزی. پێوەری ئەنەرژی ئەمەریکا لە دوانزە مانگدا 13.9 لەسەد بەرز بووەتەوە. لە ناوچەی یۆرۆشدا هەڵاوسانی تشرینی دووەم لە 4.0 گەیشتە 3.7 لەسەد، هەڵاوسانی ناوکی 2.4 لەسەد بوو و نرخی ئەنەرژی 18.1 لەسەد بەرزتر لە ساڵی پێشوو بوو.",
+      "لە بەریتانیا هەڵاوسانی تشرینی دووەم لە 3.6 لەسەد مایەوە و لە ژاپۆن هەڵاوسانی ناوکی گەیشتە 2.6 لەسەد. کاردانەوەی سیاسیش لە دوای یەک هاتن: فیدراڵ ڕەزڤ لە 9ی کانونی یەکەمدا ڕێژەکەی گەیاندە 4.00 بۆ 4.25 لەسەد، بانکی ناوەندی ئەورووپا لە 17ی کانونی یەکەمدا ڕێژەی سپاردەی لە 2.50 بۆ 2.75 لەسەد و بانکی ژاپۆن لە 18ی کانونی یەکەمدا ڕێژەکەی لە 1.25 بۆ 1.50 لەسەد برد؛ بانکی ئینگلتەرا بە دەنگی 5 بە 4 ڕێژەکەی لە 4 لەسەد ڕاگرت.",
+      "هاوکات دۆلار بەهێز بووەتەوە: EUR/USD لە 22ی کانونی یەکەمدا لەسەر 1.069 بە گۆڕانی ساڵانەی -9.14 لەسەد و USD/JPY لەسەر 161.684 بە گۆڕانی ساڵانەی 3.41 لەسەد داخراون و قازانجی قەواڵە 10 ساڵییەکانی ئەمەریکا لە 21ی کانونی یەکەمدا لەسەر 5.02 لەسەد بوو. پرسیارەکە ئەوەیە: چ بەشێک لەم هاوکاتبوونە پەڕینەوەیە لە ئەمەریکاوە و چ بەشێک شۆکی هاوبەشە، بۆ نموونە ئەنەرژی؟"
+     ]
+    },
+    {
+     "h": "چەمک: پەڕینەوە، شۆکی هاوبەش و سێ کەناڵی گواستنەوە",
+     "t": [
+      "پەڕینەوەی شۆکی هەڵاوسانی (Inflation Spillover) واتە بەشێک لە هەڵەی پێشبینی هەڵاوسانی ئابوورییەک دەکرێت بدرێتە پاڵ شۆکەکانی ئابوورییەکی تر. ئەم چەمکە جیاوازە لە جووڵەی هاوبەشی ساکار: ئەگەر ئەنەرژی لە هەموو شوێنێک بە هاوکات گران ببێت، هەڵاوسانەکانیش هاوڕێ دەبن بێ ئەوەی یەکێکیان بۆ ئەوی تر پەڕیبێتەوە.",
+      "سێ کەناڵی سەرەکی گواستنەوە لە ئەمەریکاوە برێتین لە: کەناڵی ڕێژەی گۆڕینەوەی ئارز، چونکە دۆلاری بەهێزتر کاڵا بەرهەمدارکراوەکانی بە دۆلار بۆ ئەورووپا و ئاسیا گرانتر دەکات؛ کەناڵی دارایی، چونکە سیاسەتی دراویی ئەمەریکا بارودۆخی دارایی جیهانی دەگۆڕێت؛ و کەناڵی کاڵا، چونکە هەواڵی خستنەڕووی نەوت هم نرخەکان دەجووڵێنێت و هم دۆلار.",
+      "ئامرازی ستانداردی پێوانە، پێوەری لێشاوی Diebold و Yilmazە: لە مۆدێلێکی خۆئاراستەکراوی وێکتۆریدا، پشکی شۆکەکانی ئابوورییەکانی تر لە ڤاریانسی هەڵەی پێشبینی هەر گۆڕاوێک هەژمار دەکرێت. کۆی ئەم پشکە لێکدراوانە دابەش بە کۆی ڤاریانس، پێوەری لێشاوی گشتییە و جیاوازی «دراو» و «وەرگیراو» لێشاوی پەتیی هەر ئابوورییەک نیشان دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: سیاسەتی دراویی ئەمەریکا، نەوت و کاردانەوەی ئارز",
+     "t": [
+      "Diebold و Yilmaz بە چوارچێوەیەک کە ئەنجامەکانی پشت بە ڕێزبەندی گۆڕاوەکان نەبەستراوە، لێشاوی هەوسانیان لە نێوان بازاڕەکانی پشک، قەواڵە، ئارز و کاڵای ئەمەریکادا لە کانونی دووەمی 1999 تا کانونی دووەمی 2010 پێوانە کرد: پەڕینەوە تا پێش قەیرانی دارایی سنووردار بوو و بە توندبوونەوەی قەیرانەکە زیاد کرد. کەواتە توندی پەڕینەوە نەگۆڕ نییە و دەبێت لە پەنجەرە خلیسکاوەکاندا بپێوەرێت.",
+      "Miranda-Agrippino و Rey نیشانیان دا کە تەسکبوونەوەی دراویی ئەمەریکا دەبێتە هۆی کەمبوونەوەی توانا و متمانەی نێوەندگیرە داراییە جیهانییەکان و وڵاتانی خاوەن ڕێژەی گۆڕینەوەی ئارزی مەلەوانیش لەژێر مەترسیی پەڕینەوە داراییە هاوشێوەکاندا دەبن؛ واتە ڕێژەی گۆڕینەوەی ئارزی مەلەوان قەڵغانێکی تەواو نییە.",
+      "Känzig بە شۆکی هەواڵی خستنەڕووی نەوت نیشانی دا کە هەواڵی نەرێنی خستنەڕوو نرخی نەوت یەکسەر بەرز دەکاتەوە و لە ئەمەریکادا نرخەکان و چاوەڕوانییە هەڵاوسانییەکان زیاد دەکات و دۆلار لاواز دەکات. ئەمە واتە شۆکی ئەنەرژی دەتوانێت بە هاوکات لە هەموو شوێنێک هەڵاوسان دروست بکات و دەبێت پێش ئەوەی جووڵەی هاوبەش بدرێتە پاڵ پەڕینەوە، جیا بکرێتەوە.",
+      "Clarida و Waldman بە داتای 10 وڵات و پەنجەرەی 10 خولەکی نیشانیان دا لە وڵاتانی خاوەن ئامانجی هەڵاوسانیدا، هەواڵی خراپی هەڵاوسانی بۆ ئارز هەواڵی باشە و ئارز بەهێز دەبێت؛ ضریبی دیاریکردن بۆ هەڵاوسانی ناوکی لە 0.25 زیاتر بوو. Forbes و Rigobonـیش هۆشدارییان دا کە هاوکۆکی لە سەردەمە پرهەوسانەکاندا بێ ڕێکخستن، پەڕینەوە گەورەتر لە ڕاستی نیشان دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی پەڕینەوە لە شۆکی هاوبەش لە چوار هەنگاودا",
+     "t": [
+      "هەڵاوسانی ناوکی و گشتی جیا بکەنەوە: مەودای هەڵاوسانی گشتی لە ناوکی لە هەر ئابوورییەکدا، قەبارەی مەزەندەکراوی پشکی ئەنەرژی و خۆراک نیشان دەدات.",
+      "کەناڵی ئارز هەڵسەنگێنن: گۆڕانی ساڵانەی نرخی دۆلار بەرامبەر دراوی خۆجێیی لە ضریبێکی گواستنەوەی خەیاڵیدا لێک بدەن تا پشکی مەزەندەکراوی هاوردەی دۆلاری لە هەڵاوساندا بەدەست بێت.",
+      "پێوەری لێشاو بە پەنجەرەی خلیسکاو مەزەندە بکەن و لێشاوی پەتیی ئەمەریکا لە کاتدا بەدواداچوون بۆ بکەن.",
+      "ڕێژەی ڕاستەقینەی سیاسی بەراورد بکەن: ڕێژەی سیاسی کەمتر لە هەڵاوسانی ناوکی نیشان دەدات کام بانکی ناوەندی بۆ کۆنتڕۆڵکردنی هەڵاوسانی هاوردەکراو پانتایی زیاتری هەیە.",
+      "ڕۆژی بڵاوکردنەوەی هەڵاوسانی ئەمەریکا و ڕۆژەکانی بڕیاری بانکی ناوەندییەکانی تر لە خشتەیەکی یەکگرتوودا دابنێن؛ پەڕینەوە سەرەتا لە بازاڕی ئارز و قەواڵەکاندا دەبینرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکی ئەنەرژی، کەناڵی ئارز و پێوەری لێشاو",
+     "t": [
+      "هەنگاوی 1، مەودای گشتی و ناوکی: لە ئەمەریکا 0.8 و لە ناوچەی یۆرۆ 1.3 خاڵی سەدییە. درزە گەورەکەی ئەورووپا لەگەڵ هەڵاوسانی 18.1 لەسەدی ئەنەرژیدا بەرامبەر 13.9 لەسەدی ئەمەریکا گونجاوە؛ بەشێک لە هاوکاتبوونی 3.7 لەسەدی هەردوو ناوچەکە شۆکی هاوبەشی ئەنەرژییە، نەک پەڕینەوە.",
+      "هەنگاوی 2، کەناڵی ئارز: گۆڕانی -9.14 لەسەدی EUR/USD واتە دۆلار بەرامبەر یۆرۆ 10.06 لەسەد گرانتر بووە. بە ضریبی گواستنەوەی خەیاڵی 0.05 بۆ هەڵاوسانی بەکارهێنەر، پشکی مەزەندەکراوی ئەم کەناڵە لە ئەورووپا 0.50 خاڵی سەدی و لە ژاپۆن بە گۆڕانی 3.41 لەسەدی USD/JPY نزیکەی 0.17 خاڵی سەدییە.",
+      "هەنگاوی 3، پێوەری لێشاو لەگەڵ خشتەی خەیاڵی: خەیاڵ بکەن لە ئاسۆی 10 مانگەدا، 30 لەسەدی ڤاریانسی هەڵەی پێشبینی هەڵاوسانی ئەورووپا لە شۆکەکانی ئەمەریکا و 10 لەسەدی ڤاریانسی ئەمەریکا لە شۆکەکانی ئەورووپا بێت. پێوەری لێشاوی گشتی 20 لەسەد و لێشاوی پەتیی ئەمەریکا 20 خاڵی سەدییە.",
+      "هەنگاوی 4، ڕێژەی ڕاستەقینەی سیاسی: ناوەڕاستی مەودای فیدراڵ ڕەزڤ 4.125 لەسەد است؛ ڕێژەی ڕاستەقینە لەگەڵ هەڵاوسانی ناوکی لە ئەمەریکا 1.225، لە ناوچەی یۆرۆ 0.35 و لە ژاپۆن -1.1 لەسەد است. مەودای نێوان ئەمەریکا و ئەورووپا 0.875 خاڵی سەدییە و هەر ئەم مەودایە پەستانی دراوی بە هەڵواسراوی دەهێڵێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان بەدوور ببن",
+     "t": [
+      "هاوکاتبوون بە پەڕینەوە مەتاسەنگێنن: هەڵاوسانی 3.7 لەسەدی هەردوو ناوچەکە تا ڕادەیەک لە ئەنەرژییەوە دێت و بێ جیاکردنەوەی شۆکی هاوبەش، ڕۆڵی ئەمەریکا گەورەتر لە ڕاستی مەزەندە دەکرێت.",
+      "پێوەری لێشاو هەستیارە بە ئاسۆی پێشبینی، درێژی پەنجەرە و ژمارەی گۆڕاوەکان و لە سەردەمە پرهەوسانەکاندا، هاوکۆکی بێ ڕێکخستن سەرلێشێوێنەرە. ژمارەکانی هەنگاوی 3 خەیاڵین و تەنها ڕێبازەکە نیشان دەدەن.",
+      "ضریبی گواستنەوەی ڕێژەی گۆڕینەوەی ئارز لە درێژایی کات و لە نێوان وڵاتاندا یەکسان نییە و بەهێزبوونی ئارز دوای هەواڵی خراپی هەڵاوسانی، پشت بە متمانەی ئامانجی هەڵاوسانی بانکی ناوەندی دەبەستێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر ئابوورییەک، هەڵاوسانی گشتی و ناوکی لە تەنیشت یەکەوە تۆمار بکەن.",
+    "گۆڕانی ساڵانەی نرخی دۆلار بەرامبەر دراوی خۆجێیی لە داتای ڕۆژدا بخوێننەوە.",
+    "شۆکی ئەنەرژی پێش پێوانەی پەڕینەوە جیا بکەنەوە.",
+    "ڕێژەی ڕاستەقینەی سیاسی هەر بانکی ناوەندییەک لەگەڵ هەڵاوسانی ناوکیدا هەژمار بکەن.",
+    "پێوەری لێشاو لە پەنجەرەی خلیسکاو و بە چەند ئاسۆی پێشبینی تاقی بکەنەوە."
+   ],
+   "mistakes": [
+    "پێدانی کۆی جووڵەی هاوبەشی هەڵاوسانەکان بە پەڕینەوە لە ئەمەریکاوە.",
+    "پشت بەستن بە هاوکۆکی سەردەمی پرهەوسان بێ ڕێکخستن.",
+    "خەیاڵکردنی ئەوەی کە ڕێژەی گۆڕینەوەی ئارزی مەلەوان ئابووری لە سیاسەتی دراویی ئەمەریکا جیا دەکاتەوە.",
+    "بەکارهێنانی ضریبێکی گواستنەوەی نەگۆڕ بۆ هەموو وڵاتەکان و سەردەمەکان."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "پشکی شۆکەکانی گۆڕاوەکانی تر لە ڤاریانسی هەڵەی پێشبینی، کۆکراوە بۆ کۆی سیستەمەکە."
+    ],
+    [
+     "Exchange-Rate Pass-Through",
+     "ڕێژەی سەدی لە گۆڕانی ڕێژەی گۆڕینەوەی ئارز کە دەگوێزرێتەوە بۆ نرخی هاوردە و دواتر هەڵاوسانی بەکارهێنەر."
+    ],
+    [
+     "Common Shock",
+     "شۆکێک کە بە هاوکات کاریگەری دەکاتە سەر چەند ئابوورییەک، وەک گۆڕانی نرخی جیهانیی ئەنەرژی."
+    ],
+    [
+     "Real Policy Rate",
+     "ڕێژەی سیاسی کەمتر لە هەڵاوسان؛ پێوەری تەسککەرەوە یان فراوانکەر بوونی سیاسەتی دراوی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2241,5 +2419,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:47+00:00"
+  }
  }
 }

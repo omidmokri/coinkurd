@@ -382,6 +382,174 @@
      "نسبت پوشش متغیر با زمان؛ نسبت قراردادهای پوشش که با تغییر نوسان و همبستگی بازارها به‌روز می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "3-2-1 Crack Spread in Petroleum Refining: Calculating Refining Margin and Spread Trading",
+   "dek": "Educational guide on quantifying refining margins using the 3-2-1 crack spread: converting gallon-priced gasoline and diesel into USD per barrel, calculating margins using settlement prices from December 11, 2026, and the logic of hedging and spread trading based on research evidence.",
+   "sections": [
+    {
+     "h": "Market Context: Volatile Crude Oil, Gasoline at Nine-Month Lows",
+     "t": [
+      "On December 11, the near-month RBOB gasoline contract on NYMEX settled down 12.22 cents at $2.3563 per gallon, the January low-sulfur diesel (ULSD) contract fell 13.08 cents to $3.2193, and January WTI crude dropped $4.71 to $77.20 per barrel. Nevertheless, RBOB remains 33.9% higher year-on-year.",
+      "On the crude side, Brent gained 6.2% in the week ending December 18 following attacks on oil tankers, closing at $90.02; according to site data, Brent reached $93.9 on 2026-12-22 with a year-on-year change of 55.28%. Meanwhile, WTI closed at $77.73 on 2026-12-15, registering a -15.47% change over the month—a gap that highlights the importance of feedstock benchmark selection.",
+      "The U.S. Energy Information Administration (EIA) report also showed a 2.1 million-barrel draw in crude oil inventories to 422.5 million barrels, alongside builds in gasoline and distillate stocks. When feedstock and product prices move at differing paces, the refining margin, or crack spread, takes center stage."
+     ]
+    },
+    {
+     "h": "Concept: The 3-2-1 Crack Spread and Unit Conversions",
+     "t": [
+      "The crack spread represents the difference between the value of refined products and the cost of crude oil. In the 3-2-1 version, three crude oil contracts are paired against two gasoline contracts and one ULSD contract, because a typical refinery's gasoline output is roughly double that of distillates.",
+      "The spread is expressed in USD per barrel; therefore, gallon-based prices for gasoline and diesel must be multiplied by 42 (since one barrel equals 42 gallons). Formula: Spread = [2 × Gasoline (USD/barrel) + 1 × Diesel (USD/barrel) − 3 × Crude Oil] ÷ 3.",
+      "A refinery is naturally a \"crack buyer\": it buys crude and sells products. Its hedging entails selling products and buying oil in the futures market; this is the exact structure illustrated in the CME example by locking in a crack spread of $30.40 per barrel."
+     ]
+    },
+    {
+     "h": "Research Evidence: Cointegration and Dynamic Hedging",
+     "t": [
+      "Girma and Paulson (1999) demonstrated that futures prices for crude oil, gasoline, and heating oil are cointegrated, and the spread between crude oil and products is stationary, meaning it reverts to the mean. Risky arbitrage opportunities in the three common spreads were profitable and meaningful in the past, though the authors themselves emphasize that one cannot be certain these opportunities still exist.",
+      "Haigh and Holt (2002) analyzed crude oil, heating oil, and gasoline futures contracts simultaneously, showing that time-varying hedge ratios accounting for volatility spillover across markets using a multivariate GARCH model yield significant reductions in uncertainty even after transaction costs.",
+      "Market evidence also confirms the short-term instability of the spread: in 2025, the U.S. Gulf Coast 3-2-1 crack moved from just over $31.56 on November 18 to $23.25 on December 1, while the diesel crack dropped from $47.34 to $32.34."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Margin Calculation to Spread Trading",
+     "t": [
+      "Extract all three prices from the same settlement time and compatible contract months; combining Brent prices with New York ULSD or mismatched months creates a false spread.",
+      "Decompose the total spread into the gasoline crack and the diesel crack to determine which product is driving the margin.",
+      "To trade mean reversion, measure the distance of the spread from its moving average; Girma and Paulson found the moving average to be a valid testing variable for the spread.",
+      "For hedging, do not assume a constant hedge ratio; market volatility and the correlation among the three markets change over time and as expiration approaches."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The 3-2-1 Crack with December 11 Settlements",
+     "t": [
+      "Step 1, Unit Conversion: Gasoline at 2.3563 multiplied by 42 equals $98.96 per barrel, and diesel at 3.2193 multiplied by 42 equals $135.21 per barrel.",
+      "Step 2, Product Value and Feedstock Cost: Two barrels of gasoline and one barrel of diesel are valued at $333.13, while three barrels of WTI priced at $77.20 cost $231.60. The 3-2-1 crack stands at $33.84 per barrel.",
+      "Step 3, Decomposition: The gasoline crack is $21.76 and the diesel crack is $58.01 per barrel, meaning diesel constitutes the primary share of the margin.",
+      "Step 4, Impact of That Day's Movement: The change in the crack on December 11 stems from a 12.22-cent drop in gasoline, a 13.08-cent drop in diesel, and a $4.71 drop in oil: approximately -$0.54 per barrel, whereas oil prices fell by $4.71. This is the exact rationale for spread trading: directional price risk is largely eliminated, leaving margin risk.",
+      "Step 5, Refinery Scale: For a (hypothetical) refinery processing 100,000 barrels of oil per day, the daily gross margin before operating costs is roughly $3,384,000. By comparison, the 26.33% decline in the Gulf Coast crack during the final two weeks of November 2025 shows how rapidly this figure can shift."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "The figure of $33.84 is a simple spread prior to operating expenses, energy costs, catalysts, and crude quality differentials; the actual margin for any given refinery varies with its specific feedstock and product slate.",
+      "Stationarity of the spread in historical data does not guarantee rapid mean reversion; supply shocks such as tanker attacks can keep the spread detached from its mean for extended periods. Contract volumes and loss limits must be defined prior to entry.",
+      "Gulf Coast cracks and NYMEX cracks are not directly comparable due to differing delivery locations. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Gallon-based prices have been multiplied by 42 prior to calculation.",
+    "All three prices have been taken from the same settlement timestamp and compatible contract months.",
+    "The total spread has been decomposed into the gasoline crack and the diesel crack.",
+    "The distance of the spread from its moving average has been calculated.",
+    "The hedge ratio is revised as volatility changes."
+   ],
+   "mistakes": [
+    "Deducting gallon-priced gasoline directly from barrel-priced oil without unit conversion.",
+    "Assuming that any spread above its mean will inevitably revert shortly.",
+    "Equating the crack spread with a refinery's net profit.",
+    "Using a fixed hedge ratio during periods of high volatility."
+   ],
+   "terms": [
+    [
+     "Crack Spread",
+     "Crack spread; the difference between the value of refined products and the cost of crude oil in USD per barrel, serving as a proxy for the refining margin."
+    ],
+    [
+     "Cointegration",
+     "Cointegration; the long-term relationship among multiple price series whose linear combination is stationary and mean-reverting."
+    ],
+    [
+     "Time-varying Hedge Ratio",
+     "Time-varying hedge ratio; the ratio of hedging contracts updated as market volatility and correlations shift."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سپریدی کراکی 3-2-1 لە پاڵاوتنی نەوتدا: ژماردنی قازانجی پاڵاوتن و مامەڵەکردن بە سپرید",
+   "dek": "فێرکاریی پێوانەکردنی قازانجی پاڵاوتن بە سپریدی کراکی 3-2-1: گۆڕینی نرخی بەنزین و گازوایل لە گالۆنەوە بۆ دۆلار لە هەر بەرمیلێکدا، ژماردنی قازانج بە نرخەکانی داخستنی 11ی دیسەمبەری 2026، و لۆژیکی خۆپاراستن لە مەترسی و مامەڵەکردن بە سپرید لەسەر بنەمای بەڵگە توێژینەوەییەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نەوتی خاوی پڕ لە گۆڕانکاری، بەنزین لە نزمترین ئاستی نۆ مانگی ڕابردوودا",
+     "t": [
+      "لە 11ی دیسەمبەردا، گرێبەستی مانگی نزیکی بەنزینی RBOB لە نایمێکس بە دابەزینی 12.22 سەنت لەسەر 2.3563 دۆلار بۆ هەر گالۆنێک داخرا، گرێبەستی کانوونی دووەمی گازوایلی کەم-گوگرد (ULSD) بە دابەزینی 13.08 سەنت گەیشتە 3.2193 دۆلار و نەوتی WTIی کانوونی دووەم 4.71 دۆلار دابەزی و گەیشتە 77.20 دۆلار بۆ هەر بەرمیلێک. لەگەڵ ئەوەشدا، RBOB هێشتا بەراورد بە ساڵی پێشوو 33.9٪ بەرزترە.",
+      "لە لایەنی نەوتی خاوەوە، برێنت لە هەفتەی کۆتاییهاتوو بە 18ی دیسەمبەر دوای هێرش بۆ سەر تانکەرەکان 6.2٪ بەرز بووەوە و لەسەر 90.02 دۆلار داخرا؛ بەپێی داتاکانی ماڵپەڕەکە، برێنت لە 2026-12-22 گەیشتووەتە 93.9 دۆلار و گۆڕانکاریی ساڵانەکەی 55.28٪ بووە. لە هەمان کاتدا WTI لە 2026-12-15 لەسەر 77.73 دۆلار داخرا و لە ماوەی یەک مانگدا -15.47٪ گۆڕانکاریی بەخۆیەوە بینیبوو؛ جیاوازییەک کە گرنگیی هەڵبژاردنی پێوەری خاوی پاڵاوتن دەردەخات.",
+      "ڕاپۆرتی ئیدارەی زانیاریی وزەی ئەمریکا (EIA) هەروەها دابەزینی 2.1 ملیۆن بەرمیلی لە یەدەگی نەوتی خاو بۆ 422.5 ملیۆن بەرمیل و بەرزبوونەوەی یەدەگی بەنزین و بەرهەمە پاڵێوراوەکانی نیشان دا. کاتێک نرخی خاو و بەرهەمەکان بە خێرایی جیاواز دەجوڵێن، قازانجی پاڵاوتن یان هەمان سپریدی کراک دەبێتە جێگەی سەرنج."
+     ]
+    },
+    {
+     "h": "چەمک: سپریدی کراکی 3-2-1 و گۆڕینی یەکەکان",
+     "t": [
+      "سپریدی کراک (Crack Spread) بریتییە لە جیاوازیی بەهای بەرهەمە پاڵێوراوەکان و تێچووی نەوتی خاو. لە وەشانی 3-2-1دا، سێ گرێبەستی نەوتی خاو بەرامبەر دوو گرێبەستی بەنزین و یەک گرێبەستی ULSD دادەنرێت، چونکە بەرهەمهێنانی بەنزین لە پاڵاوگەیەکی ئاساییدا نزیکەی دوو هێندەی بەرهەمە پاڵێوراوەکانی دیکەیە.",
+      "سپرید بە دۆلار بۆ هەر بەرمیلێک دەردەبڕدرێت؛ بۆیە نرخی گالۆنی بەنزین و گازوایل دەبێت لە 42 بدرێت (هەر بەرمیلێک 42 گالۆنە). هاوکێشە: سپرید = [2 × بەنزین (دۆلار/بەرمیل) + 1 × گازوایل (دۆلار/بەرمیل) − 3 × نەوتی خاو] ÷ 3.",
+      "پاڵاوگە بە شێوەیەکی سروشتی «کڕیاری کراک»ە: نەوت دەکڕێت و بەرهەم دەفرۆشێت. خۆپاراستنی لە مەترسی واتە فرۆشتنی بەرهەمەکان و کڕینی نەوت لە بازاڕی داهاتوودا؛ هەمان ئەو پێکهاتەیەی کە لە نموونەی CMEدا بە قفڵکردنی سپریدی 30.40 دۆلار بۆ هەر بەرمیلێک نیشان دراوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هاو-کۆبوونەوە و خۆپاراستنی چالاک لە مەترسی",
+     "t": [
+      "گیرما و پۆڵسن (1999) نیشانیان دا کە نرخەکانی داهاتووی نەوتی خاو، بەنزین و نەوتی گەرمکەرەوە هاو-کۆبوونەوە (Cointegrated)ن و سپریدی نێوان نەوتی خاو و بەرهەمەکان جێگیرە؛ واتە دەگەڕێتەوە بۆ ئاستی ناوەند. دەرفەتەکانی ئاربیتراژی مەترسیدار لە سێ سپریدە باوەکەدا لە ڕابردوودا قازانج بەخش و واتادار بوون، بەڵام خودی نووسەران جەخت دەکەنەوە کە ناتوانرێت دڵنیا بین ئەو دەرفەتانە هێشتا بوونیان هەیە.",
+      "هەیگ و هۆڵت (2002) سێ گرێبەستی داهاتووی نەوتی خاو، نەوتی گەرمکەرەوە و بەنزینیان بە یەک کات شیکار کرد و نیشانیان دا کە ڕێژەکانی خۆپاراستن کە لەگەڵ کاتدا دەگۆڕێن و لێشاوی گۆڕانکاریی نێوان بازاڕەکان بە مۆدێلی GARCHی فرە-گۆڕەکی لەبەرچاو دەگرن، تەنانەت دوای تێچووی مامەڵەکان، کەمبوونەوەیەکی واتادار لە نادڵنیاییدا دروست دەکەن.",
+      "بەڵگەکانی بازاڕیش ناجێگیریی کورتخایەنی سپرید پشتڕاست دەکەنەوە: لە ساڵی 2025دا کراکی 3-2-1ی کەناری کەنداوی ئەمریکا لە کەمێک زیاتر لە 31.56 دۆلار لە 18ی نۆڤەمبەردا گەیشتە 23.25 دۆلار لە 1ی دیسەمبەردا و کراکی گازوایل لە 47.34 بۆ 32.34 دۆلار دابەزی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە ژماردنی قازانجەوە بۆ مامەڵەکردن بە سپرید",
+     "t": [
+      "هەر سێ نرخەکە لە یەک کاتی داخستن و مانگە گرێبەستییە گونجاوەکان وەربگرن؛ تێکەڵکردنی نرخی برێنت لەگەڵ ULSDی نیویۆرک یان مانگە نەگونجاوەکان، سپریدێکی هەڵە دروست دەکات.",
+      "سپریدی گشتی بۆ کراکی بەنزین و کراکی گازوایل دابەش بکەن تا دەربکەوێت قازانجەکە لە کام بەرهەمەوە دێت.",
+      "بۆ مامەڵەکردنی گەڕانەوە بۆ ناوەند، دووریی سپرید لە ناوەندی جووڵاوی خۆی بپێون؛ گیرما و پۆڵسن ناوەندی جووڵاویان بە گۆڕاوێکی تاقیکردنەوەی متمانەپێکراو بۆ سپرید دۆزییەوە.",
+      "بۆ خۆپاراستن لە مەترسی، ڕێژەی خۆپاراستن بە جێگیر مەزانن؛ گۆڕانکاری و پەیوەندیی سێ بازاڕەکە بە کات و نزیکبوونەوەی وادەی کۆتایی دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کراکی 3-2-1 بە داخستنەکانی 11ی دیسەمبەر",
+     "t": [
+      "هەنگاوی 1، گۆڕینی یەکە: بەنزین 2.3563 لێکدانی 42 یەکسانە بە 98.96 دۆلار بۆ هەر بەرمیلێک و گازوایل 3.2193 لێکدانی 42 یەکسانە بە 135.21 دۆلار بۆ هەر بەرمیلێک.",
+      "هەنگاوی 2، بەهای بەرهەم و تێچووی خاو: دوو بەرمیل بەنزین و یەک بەرمیل گازوایل 333.13 دۆلار بەهایە و سێ بەرمیل WTI بە نرخی 77.20 دۆلار، 231.60 دۆلار تێچووی هەیە. کراکی 3-2-1 یەکسانە بە 33.84 دۆلار بۆ هەر بەرمیلێک.",
+      "هەنگاوی 3، شیکردنەوە: کراکی بەنزین 21.76 و کراکی گازوایل 58.01 دۆلار بۆ هەر بەرمیلێکە؛ واتە گازوایل پشکی سەرەکیی قازانجەکە پێک دەهێنێت.",
+      "هەنگاوی 4، کاریگەریی جووڵەی ئەو ڕۆژە: گۆڕانی کراک لە 11ی دیسەمبەر لە دابەزینی 12.22 سەنت بۆ بەنزین، 13.08 سەنت بۆ گازوایل و 4.71 دۆلار بۆ نەوت بەدەست دێت: نزیکەی -0.54 دۆلار بۆ هەر بەرمیلێک؛ لە کاتێکدا نرخی نەوت 4.71 دۆلار دابەزی. ئەمە هەمان هۆکاری مامەڵەکردنی سپریدە: مەترسیی ئاراستەی نرخ تا ڕادەیەکی زۆر لادەبرێت و مەترسیی قازانج دەمێنێتەوە.",
+      "هەنگاوی 5، قەبارەی پاڵاوگە: بۆ پاڵاوگەیەکی (خەیاڵی) بە 100,000 بەرمیل نەوت لە ڕۆژێکدا، قازانجی گشتیی ڕۆژانە پێش تێچووە کارگێڕییەکان نزیکەی 3,384,000 دۆلارە. بۆ بەراورد، دابەزینی 26.33٪ی کراکی کەناری کەنداو لە دوو هەفتەی کۆتایی نۆڤەمبەری 2025 نیشان دەدات ئەم ژمارەیە چەند بە خێرایی دەتوانێت بگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "ژمارەی 33.84 دۆلار سپریدێکی سادەیە و پێش تێچووە کارگێڕییەکان، وزە، کاتالیست و جیاوازیی کوالێتیی نەوتە؛ قازانجی ڕاستەقینەی هەر پاڵاوگەیەک بەپێی تێکەڵەی خاو و بەرهەمەکەی جیاوازە.",
+      "جێگیریی سپرید لە داتای مێژووییدا گەرەنتیی گەڕانەوەی خێرا بۆ ناوەند نییە؛ شۆکەکانی دابینکردن وەک هێرش بۆ سەر تانکەرەکان دەتوانێت سپرید بۆ ماوەیەکی زۆر لە ناوەند دوور بخاتەوە. قەبارەی گرێبەستەکان و سنووری قەرەبووی زیان دەبێت پێش چوونە ناو مامەڵە دیاری بکرێت.",
+      "کراکی کەناری کەنداو و کراکی نایمێکس بەهۆی جیاوازیی شوێنی ڕادەستکردن ڕاستەوخۆ بەراورد ناکرێن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخەکانی گالۆن پێش ژماردن لە 42 دراون.",
+    "هەر سێ نرخەکە لە یەک کاتی داخستن و مانگە گونجاوەکان وەرگیراون.",
+    "سپریدی گشتی بۆ کراکی بەنزین و کراکی گازوایل دابەش کراوە.",
+    "دووریی سپرید لە ناوەندی جووڵاوی خۆی ژمێردراوە.",
+    "ڕێژەی خۆپاراستن لە مەترسی بە گۆڕانی ناجێگیری پێداچوونەوەی بۆ دەکرێت."
+   ],
+   "mistakes": [
+    "لێدەرکردنی نرخی گالۆنی بەنزین ڕاستەوخۆ لە نرخی بەرمیلی نەوت بەبێ گۆڕینی یەکە.",
+    "خەمڵاندنی ئەوەی کە هەر سپریدێکی سەرووی ناوەند بێگومان بەم زووانە دەگەڕێتەوە.",
+    "بە یەک زانینی سپریدی کراک لەگەڵ قازانجی پوختی پاڵاوگە.",
+    "بەکارهێنانی ڕێژەی خۆپاراستنی جێگیر لە ماوە پڕ لە گۆڕانکارییەکاندا."
+   ],
+   "terms": [
+    [
+     "Crack Spread",
+     "سپریدی کراک؛ جیاوازیی بەهای بەرهەمە پاڵێوراوەکان و تێچووی نەوتی خاو بە دۆلار بۆ هەر بەرمیلێک، پێوەرێکی خەمڵێنراوی قازانجی پاڵاوتن."
+    ],
+    [
+     "Cointegration",
+     "هاو-کۆبوونەوە؛ پەیوەندیی درێژخایەنی نێوان چەند زنجیرە نرخێک کە تێکەڵەی هێڵییان جێگیر و گەڕاوەیە بۆ ناوەند."
+    ],
+    [
+     "Time-varying Hedge Ratio",
+     "ڕێژەی خۆپاراستنی گۆڕاو بە کات؛ ڕێژەی گرێبەستەکانی خۆپاراستن کە بە گۆڕانی ناجێگیری و پەیوەندیی بازاڕەکان نوێ دەکرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1555,5 +1723,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:08+00:00"
+  }
  }
 }

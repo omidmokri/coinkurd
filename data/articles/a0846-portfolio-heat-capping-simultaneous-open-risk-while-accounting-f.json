@@ -433,6 +433,92 @@
      "همبستگی نامتقارن؛ افزایش همبستگی در بازار نزولی بدون افزایش مشابه در بازار صعودی."
     ]
    ]
+  },
+  "en": {
+   "title": "Portfolio Heat: Risk Cap While Simultaneously Accounting for Correlation",
+   "dek": "Educational Guide to Portfolio Heat Quantification: Why a Simple Sum of Position Risks Is Insufficient, How Correlation Between the S&P 500, Nasdaq 100, Gold, and Bitcoin Alters True Risk, and How to Adjust the Open Risk Cap in a Stress Scenario.",
+   "sections": [
+    {
+     "h": "Market Context: Deleveraging and Coordinated Market Movements",
+     "t": [
+      "According to Wolf Street, margin debt dropped by $88 billion (6.1%) in November 2026 to $1.36 trillion, a decline accompanied by the crash of semiconductor equities and forced selling driven by high leverage. In the crypto market, the BTC/USDT perpetual contract on Binance fell from $58,900 on December 2 to $45,474 on December 4, representing a 22.8% drop in two days.",
+      "Markets have since rebounded: according to website data, the S&P 500 gained 5.22% and the Nasdaq 100 rose by approximately 7.5% in the week ending December 21, while Bitcoin climbed 8.41% in the week ending December 22, whereas gold's weekly change was -3.5%. A trader holding concurrent positions in tech stocks and Bitcoin is effectively compounding a single large directional bet."
+     ]
+    },
+    {
+     "h": "Concept: From Simple Risk Summation to Correlated Risk",
+     "t": [
+      "Portfolio Heat is the aggregate loss incurred by the account if all open stop-losses are triggered simultaneously, expressed as a percentage of capital. The risk of each position equals the position size multiplied by the distance from entry to the stop-loss. Simply summing these numbers implicitly assumes that all positions have a correlation of 1, representing the worst-case scenario.",
+      "A more precise version treats position risks as vectors: combined risk is equal to the square root of the sum of the products of each pair of position risks and their correlation. If correlations equal 1, we arrive at the simple sum; if they equal zero, the square root of the sum of squares. However, correlation is not constant and changes precisely during stress; therefore, the heat cap must be measured against stress-scenario correlation rather than calm averages."
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation Increases in Bear Markets",
+     "t": [
+      "Longin and Solnik (2001, Journal of Finance), using extreme value theory, demonstrated that the multivariate normal assumption is rejected for the negative tail but not for the positive tail; correlation is linked to market trends and increases in bear markets rather than bull markets. This implies that diversification weakens precisely when it is needed most.",
+      "Forbes and Rigobon (2002) warned that heteroskedasticity biases correlation-coefficient-based tests; after adjustment, the increase in unconditional correlation during crises was practically negligible, a phenomenon they termed contagion. The practical takeaway for risk management is that correlation calculated during volatile periods should not be directly compared with calm periods. Engle (2002), using the Dynamic Conditional Correlation (DCC) model, provided a tool to estimate time-varying correlations using simple methods.",
+      "T. Rowe Price also notes in its 2027 outlook that the correlation between equities and bonds has risen noticeably in recent years and was frequently positive prior to the early 2000s; this demonstrates that even established asset relationships are not stable."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of the Heat Cap",
+     "t": [
+      "First Layer, Individual Position Risk: Determine size by dividing the allowable dollar risk by the stop-loss distance.",
+      "Second Layer, Simple Heat: The sum of the risks of all open positions; this serves as a conservative cap for a complete correlation state.",
+      "Third Layer, Correlated Heat Under Stress: Calculate using the bear-market scenario correlation matrix, and if it exceeds the cap, scale down all positions proportionally.",
+      "Assess gap risk separately; stop-losses during extreme moves may execute at significantly worse prices."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Four Simultaneous Positions",
+     "t": [
+      "Step 1, Simple Heat: A hypothetical $50,000 account holds a long position in each of the S&P 500, Nasdaq 100, gold, and Bitcoin, each risking 1%; this equals $500 per position and a simple heat of $2,000 or 4%.",
+      "Step 2, Bitcoin Position Size: At a price of $48,033.77 and a hypothetical stop-loss of 10%, the stop-loss distance is $4,803.38 and the position size is 0.1041 BTC.",
+      "Step 3, Correlated Heat Under Normal Conditions: With equal risk per position, variance in risk units equals 4 (diagonal terms) plus twice the sum of pairwise correlations. Assuming correlations of 0.9 between the two equity indices, 0.5 between each index and Bitcoin, and 0.1 between gold and every other asset, the pairwise sum is 2.2 and the variance is 8.4. Its square root is 2.898, yielding a correlated heat of 2.90%, or $1,449.",
+      "Step 4, Stress Scenario: In accordance with evidence of increased correlation in bear markets, we adjust correlations to 0.95, 0.8, 0.8, and 0.3 for gold. The pairwise sum is 3.45, variance is 10.9, and its square root is 3.3015; the stress heat becomes 3.30% or $1,650.75.",
+      "Step 5, Applying the Cap: If the stress heat cap is assumed to be 2.5%, the scaling factor is 0.7572, reducing the risk of each position from $500 to $378.60 and the Bitcoin position size to 0.0788 units.",
+      "Step 6, Gap Risk: If a drawdown such as the 22.8% two-legged drop in early December occurs and the stop-loss fails to execute at 10%, the loss on the initial 0.1041 BTC position will be $1,140.07, representing 2.28 times the planned risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The correlation matrix is an estimate and is subject to error; during volatile periods, the correlation coefficient is mechanically biased and should not be compared unadjusted with calm periods. Using stress correlation rather than historical averages provides the necessary margin of safety.",
+      "A stop-loss is not a guarantee of execution: the 22.8% two-day drop in Bitcoin demonstrated that actual losses can be multiples of planned risk, and leverage-driven forced selling exacerbates correlated movements. The correlations and caps in this example are hypothetical. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the dollar risk of each position based on its size and stop-loss distance.",
+    "I have recorded both simple heat and correlated heat.",
+    "I have assumed correlations for the bear-market scenario that exceed historical averages.",
+    "If stress heat exceeded the cap, I have scaled down all positions proportionally.",
+    "I have calculated losses under price-gap conditions for the most volatile asset."
+   ],
+   "mistakes": [
+    "Counting two highly correlated equity indices as two independent risks.",
+    "Using correlations from calm periods for the risk cap; correlation rises in bear markets.",
+    "Opening a new position without recalculating total portfolio heat.",
+    "Assuming precise stop-loss execution in 24/7 volatile markets."
+   ],
+   "terms": [
+    [
+     "Portfolio Heat",
+     "Portfolio Heat; the aggregate potential loss of all open positions if stop-losses are triggered, expressed as a percentage of capital."
+    ],
+    [
+     "Correlation Matrix",
+     "Correlation Matrix; a table of co-movement coefficients for each asset pair that determines combined risk."
+    ],
+    [
+     "Gap Risk",
+     "Gap Risk; the execution of a stop-loss at a price worse than the designated level during sharp market moves."
+    ],
+    [
+     "Asymmetric Correlation",
+     "Asymmetric Correlation; the increase in correlation during bear markets without a corresponding increase in bull markets."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2135,5 +2221,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:11+00:00"
+  }
  }
 }

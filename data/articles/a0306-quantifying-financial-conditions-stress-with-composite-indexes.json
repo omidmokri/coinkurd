@@ -487,6 +487,182 @@
      "چندک پایین توزیع شرطی رشد تولید که با سخت‌شدن شرایط مالی پایین‌تر می‌رود."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Financial Conditions Pressure Through Composite Indices",
+   "dek": "Education on Quantifying Financial Conditions Pressure Using Composite Indices: From z-score standardization and weighting to reading the Chicago Fed NFCI, along with constructing a simple four-component index on current data and demonstrating how the selection of components and weights alters the interpretation of the results.",
+   "sections": [
+    {
+     "h": "Context: A Calm Headline Index, Yet Fractures in Market Corners",
+     "t": [
+      "The Chicago Fed National Financial Conditions Index (NFCI) stood at -0.433 in its latest observation on December 11, 2026; a negative figure indicating financial conditions easier than the historical average.",
+      "Around those same days, signs of localized stress were visible: the year-end repo rate was priced at approximately 4.34 percent, 9 basis points above the Federal Reserve's target range, and banks drew roughly 99 billion USD from the Standing Repo Facility (SRF) across three trading sessions. In the credit market, the CCC-to-BB bond risk premium reached 1,150 basis points, the highest in three years of data, and the high-yield bond total spread widened by 71 basis points since late October to 385.",
+      "Concurrently, according to website data, the VIX closed at 17.0 on December 21 (a weekly change of -30.92 percent), the yield on the 10-year US Treasury was 5.02 percent, and the US Dollar Index stood at 106.16 with a one-year growth of 7.85 percent. The core question is: How can these non-concordant signals be aggregated into a single figure?"
+     ]
+    },
+    {
+     "h": "Concept: Z-Score, Weighting, and Sign Convention",
+     "t": [
+      "A Financial Conditions Index is a weighted average of numerous financial variables, each measured relative to the sample mean and divided by the sample standard deviation; namely, the z-score. The NFCI is constructed from 105 indicators of financial activity, features three sub-indices for risk, credit, and leverage, and is scaled to have a mean of zero and a standard deviation of one. A positive value implies conditions tighter than average, and a negative value implies easier conditions.",
+      "The adjusted version (ANFCI) removes a portion of each variable's variation related to economic activity and inflation prior to index construction; thus, it reflects financial pressure \"orthogonal to the economic cycle.\" The difference between these two versions is an analytical signal in its own right.",
+      "In the literature, \"financial stress\" is defined as the force exerted on economic agents by uncertainty and changing loss expectations in financial markets and institutions; a continuous variable whose extreme values constitute a financial crisis.",
+      "“Markets see the future before the economy does, and forget the past faster than people do.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Index Construction to Forecasting the Tails of Economic Growth",
+     "t": [
+      "Brave and Butters in Economic Perspectives (2011) introduced two novel financial conditions indices to quantify the relationship of traditional and emerging financial markets with each other and with economic conditions; the very framework that forms the basis of today's NFCI.",
+      "Illing and Liu extracted a financial stress index for Canada from a broad set of variables using factor analysis, econometric benchmarking, and GARCH models, demonstrating that conventional crisis measures in the literature do not adequately reflect high-stress events according to the Bank of Canada's internal surveys; meaning that the method of combining variables alters the outcome.",
+      "Adrian, Boyarchenko, and Giannone in the American Economic Review (2019) showed that the conditional distribution of output growth depends on financial conditions: as financial conditions tighten, lower quantiles shift downward while upper quantiles remain relatively stable. Therefore, the primary value of a composite index is measuring the left-tail risk of the economy, not forecasting the mean."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing and Reading a Composite Index in Five Steps",
+     "t": [
+      "Select components from multiple markets: equity volatility, credit spreads, rates, foreign exchange, and money markets; each sector represents a distinct pressure channel.",
+      "Transform each component into a z-score and harmonize the direction such that a higher number always signifies greater pressure.",
+      "Determine weights transparently: equal weights, factor weights (factor analysis), or weights based on economic activity forecasting power; test the results using all three methods.",
+      "Isolate the effect of the economic cycle, akin to the ANFCI, so that financial pressure can be observed independently of growth and inflation.",
+      "Focus on rate of change and sub-indices rather than levels; the headline index can remain calm while the CCC spread or repo flashes a warning."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: A Four-Component Index with Hypothetical Averages",
+     "t": [
+      "Step 1, the z-score of each component using hypothetical long-term means and standard deviations: VIX at (17.0 − 20) ÷ 8 ≈ -0.38; high-yield bond spread at (385 − 500) ÷ 250 = -0.46; 10-year yield at (5.02 − 4) ÷ 2 = 0.51; US Dollar Index at (106.16 − 100) ÷ 10 ≈ 0.62. A stronger dollar and higher rates denote tighter conditions.",
+      "Step 2, equal weighting: (−0.38 − 0.46 + 0.51 + 0.62) ÷ 4 ≈ 0.07; implying roughly average conditions, with a slight tilt toward tightness.",
+      "Step 3, differential weighting (hypothetical): 0.4 for credit, 0.3 for volatility, and 0.15 for each of rates and the dollar: 0.4 × (−0.46) + 0.3 × (−0.38) + 0.15 × 0.51 + 0.15 × 0.62 ≈ -0.13. Merely by changing the weights, the sign of the index inverted.",
+      "Step 4, velocity of change: VIX one week prior was roughly 17.0 ÷ (1 + (-30.92) ÷ 100) ≈ 24.61; its z-score is (24.61 − 20) ÷ 8 ≈ 0.58. The volatility component has shifted by 0.58 − (−0.38) = 0.96 standard deviations in one week.",
+      "Step 5, the credit component: a 71-basis-point widening of the spread since late October, with a hypothetical standard deviation of 250, equals 71 ÷ 250 ≈ 0.28 z-units; and the CCC-to-BB premium at 1,150 basis points, if measured on the same scale, is distant by (1150 − 500) ÷ 250 = 2.6 z-units. The headline index is calm, but the high-risk credit corner is not.",
+      "Step 6, comparison with the NFCI: the figure of -0.433 based on 105 indicators is easier than both of our simple versions; the difference stems from the number and diversity of components and the weighting methodology, indicating that an in-house four-component index should not replace the official index."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Long-term means and standard deviations in this hypothetical example are illustrative; the choice of the sample period alone can shift the z-scores. This is precisely why the NFCI is standardized over a sample starting in 1971.",
+      "A composite index can dilute localized stress: a repo rate 9 basis points above the target ceiling or a CCC spread at a three-year high gets lost in the average of 105 variables. Always examine sub-indices individually.",
+      "Financial conditions shift the tails of the growth distribution rather than its mean; interpreting the index as a point forecast for a recession or a boom is erroneous.",
+      "No composite index dictates market timing, and this example is strictly methodological, neither a forecast nor a signal. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Harmonize the sign and scale of each component prior to aggregation.",
+    "Compare results using at least two weighting methodologies.",
+    "Observe the business-cycle-adjusted index alongside the raw index.",
+    "Monitor credit and money market sub-indices separately.",
+    "Read the index for growth tail risk, not for its mean."
+   ],
+   "mistakes": [
+    "Aggregating raw variables without standardization.",
+    "Deriving complacency from the headline index when a specific market is under stress.",
+    "Treating weights and the sample period as fixed and ignoring the sensitivity of the results to them.",
+    "Using the index directly as a trading entry and exit signal."
+   ],
+   "terms": [
+    [
+     "NFCI",
+     "Chicago Fed National Financial Conditions Index; a weighted average of standardized financial indicators where a positive value signifies conditions tighter than average."
+    ],
+    [
+     "Z-score",
+     "The distance of a variable from the sample mean in terms of standard deviations; the common language of composite index components."
+    ],
+    [
+     "Growth-at-Risk",
+     "The lower quantile of the conditional distribution of output growth that shifts downward as financial conditions tighten."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆمیتەکردنی پەستانی دۆخی دارایی لە ڕێگەی پێوەرە تێکەڵەکانەوە",
+   "dek": "فێرکاریی کۆمیتەکردنی پەستانی دۆخی دارایی بە پێوەرە تێکەڵەکان: لە ستانداردکردنی نمرەی z و کێشکردنەوە تا خوێندنەوەی NFCI شیکاگۆ، لەگەڵ دروستکردنی پێوەرێکی سادەی چوار بەشی لەسەر داتای ئەمڕۆ و نیشاندانی ئەوەی کە چۆن هەڵبژاردنی بەشەکان و کێشەکان لێکدانەوەی ئەنجامەکە دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پێوەری گشتی هێمن، بەڵام کەلێن لە گۆشەکانی بازاڕدا",
+     "t": [
+      "پێوەری نیشتمانیی دۆخی دارایی فیدراڵ ڕیزەرڤی شیکاگۆ (NFCI) لە دوایین بینینی ١١ی دیسەمبەری ٢٠٢٦ لەسەر -٠.٤٣٣ بوو؛ ژمارەیەکی نەرێنی کە بە واتای دۆخێکی دارایی ئاسانتر لە تێکڕای مێژوویی دێت.",
+      "لە هەمان ڕۆژەکاندا نیشانەکانی پەستانی ناوخۆیی دەبینران: نرخی ڕیپۆ بۆ تێپەڕاندنی ساڵ بە نزیکەی ٤.٣٤٪ نرخێنرا، ٩ خاڵی بنەڕەتی بەرزتر لە مەودای ئامانجی فیدراڵ ڕیزەرڤ، و بانکەکان لە ماوەی سێ دانیشتنی مامەڵەکردندا نزیکەی ٩٩ ملیار دۆلار لە ئاسانکاریی ڕیپۆی هەمیشەیی (SRP) وەریانگرت. لە بازاڕی قەرزدا، قازانجی مەترسیی بۆندەکانی CCC بەرامبەر بە BB گەیشتە ١١٥٠ خاڵی بنەڕەتی، کە بەرزترین ئاستە لە سێ ساڵی داتاکاندا، و جیاوازیی گشتیی بۆندە پڕقازانجەکان لە کۆتایی ئۆکتۆبەرەوە ٧١ خاڵی بنەڕەتی فراوان بوو و گەیشتە ٣٨٥.",
+      "هاوکات بەپێی داتای سایتەکە، VIX لە ٢١ی دیسەمبەر لەسەر ١٧.٠ داخرا (گۆڕانی هەفتانە -٣٠.٩٢٪)، قازانجی بۆندەکانی دە ساڵەی ئەمریکا ٥.٠٢٪ بوو و پێوەری دۆلار لەسەر ١٠٦.١٦ بە گەشەی ساڵانەی ٧.٨٥٪ جێگیر بوو. پرسیاری سەرەکی ئەوەیە: ئەم نیشانە دژبەرانە چۆن لە ژمارەیەکی تاکدا کۆ بکەینەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: نمرەی z، کێشکردن و گرێبەستی نیشانە",
+     "t": [
+      "پێوەری تێکەڵەی دۆخی دارایی (Financial Conditions Index) تێکڕای کێشراوی ژمارەیەکی زۆر لە گۆڕاوە داراییەکانە کە هەر کامیان بەپێی تێکڕای نموونەکە پێوانە دەکرێن و بەسەر لادانی پێوانەیی نموونەکەدا دابەش دەکرێن؛ واتە نمرەی z. NFCI لە ١٠٥ پێوەری چالاکیی دارایی دروست کراوە، سێ ژێرپێوەری مەترسی، قەرز و قەرزاربوونی هەیە و بە جۆرێک پێوانە کراوە کە تێکڕای سفر و لادانی پێوانەیی یەکی هەبێت. بڕی ئەرێنی واتە دۆخەکە لە تێکڕا سەختترە و بڕی نەرێنی واتە ئاسانترە.",
+      "وەشانی دەستکاریکراو (ANFCI) پێش دروستکردنی پێوەرەکە، بەشێک لە گۆڕانکارییەکانی هەر گۆڕاوێک کە پەیوەندی بە چالاکیی ئابووری و هەڵاوسانەوە هەیە لادەبات؛ بۆیە پەستانی دارایی «زیادە لە سووڕی ئابووری» نیشان دەدات. جیاوازیی ئەم دوو وەشانە خۆی ئاماژەیەکی شیکارییە.",
+      "لە ئەدەبیاتدا، «پەستانی دارایی» (Financial Stress) بەو هێزە پێناسە کراوە کە نادڵنیایی و گۆڕانی چاوەڕوانیی زیان لە بازاڕەکان و دامەزراوە داراییەکاندا دەخاتە سەر چالاکانی ئابووری؛ گۆڕاوێکی بەردەوام کە بڕە سنوورییەکانی بە قەیرانی دارایی ناودەبرێن.",
+      "«بازاڕەکان داهاتوو زووتر لە ئابووری دەبینن و ڕابردوو زووتر لە مرۆڤەکان لەبیر دەکەن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە دروستکردنی پێوەرەوە تا پێشبینیکردنی لێواری گەشەی ئابووری",
+     "t": [
+      "Brave و Butters لە Economic Perspectives (٢٠١١) دوو پێوەری نوێی دۆخی داراییان ناساند بۆ ئەوەی پەیوەندیی بازاڕە داراییە نەریتی و تازەپێگەیشتووەکان لەگەڵ یەکتر و لەگەڵ دۆخی ئابووری کۆمیتە بکەن؛ هەمان ئەو چوارچێوەیەی کە بنەمای NFCIی ئەمڕۆیە.",
+      "Illing و Liu بۆ کەنەدا پێوەری پەستانی داراییان لە کۆمەڵەیەکی بەرفراوانی گۆڕاوەکان بە شیکاریی فاکتەری، پێوانەکردنی ئابووری و مۆدێلی GARCH دەرهێنا و نیشانیان دا کە پێوەرە باوەکانی قەیران لە ئەدەبیاتدا، ڕووداوە پڕپەستانەکان لە ڕوانگەی ڕاپرسیی ناوخۆیی بانکی کەنەدا بە باشی ڕەنگدانەوەی نییە؛ واتە شێوازی تێکەڵکردنی گۆڕاوەکان ئەنجامەکە دەگۆڕێت.",
+      "Adrian، Boyarchenko و Giannone لە American Economic Review (٢٠١٩) نیشانیان دا دابەشکردنی مەرجدار بۆ گەشەی بەرهەمهێنان بەستراوەتەوە بە دۆخی داراییەوە: بە سەختتربوونی دۆخی دارایی، کەمینە ڕێژەکانی خوارەوەی گەشە دادەبەزن لە کاتێکدا کەمینە ڕێژەکانی سەرەوە بە ڕێژەیەک جێگیر دەمێننەوە. کەواتە بەهای سەرەکیی پێوەری تێکەڵە، پێوانەکردنی مەترسیی لێواری چەپی ئابوورییە، نەک پێشبینیکردنی تێکڕا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردن و خوێندنەوەی پێوەرێکی تێکەڵە لە پێنج هەنگاودا",
+     "t": [
+      "بەشەکان لە چەند بازاڕێک هەڵبژێرن: ناجێگیریی پشکەکان، جیاوازیی قەرز، نرخەکان، دراو و بازاڕی پارە؛ هەر بەشێک کەناڵێکی پەستانی جیاوازە.",
+      "هەر بەشێک بکەن بە نمرەی z و ئاراستەکەی یەکسان بکەن، بە جۆرێک کە ژمارەی گەورەتر هەمیشە بە واتای پەستانی زیاتر بێت.",
+      "کێشەکان بە ڕوونی دیاری بکەن: کێشی یەکسان، کێشی فاکتەری (شیکاریی فاکتەری) یان کێش بەپێی هێزی پێشبینیکردنی چالاکیی ئابووری؛ ئەنجامەکە بە هەرسێ شێوازەکە تاقی بکەنەوە.",
+      "کاریگەریی سووڕی ئابووری وەک ANFCI جیا بکەنەوە تا پەستانی دارایی سەربەخۆ لە گەشە و هەڵاوسان ببینرێت.",
+      "لە جیاتی ئاست، سەیری گۆڕانکاری و ژێرپێوەرەکان بکەن؛ پێوەری گشتی دەکرێت هێمن بێت لە کاتێکدا جیاوازیی CCC یان ڕیپۆ هۆشداری دەدەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوەرێکی چوار بەشی بە تێکڕای گریمانەیی",
+     "t": [
+      "هەنگاوی ١، نمرەی zی هەر بەشێک بە تێکڕا و لادانی پێوانەیی درێژخایەنی گریمانەیی: VIX بە (١٧.٠ - ٢٠) ÷ ٨ ≈ -٠.٣٨؛ جیاوازیی بۆندە پڕقازانجەکان بە (٣٨٥ - ٥٠٠) ÷ ٢٥٠ = -٠.٤٦؛ قازانجی دە ساڵە بە (٥.٠٢ - ٤) ÷ ٢ = ٠.٥١؛ پێوەری دۆلار بە (١٠٦.١٦ - ١٠٠) ÷ ١٠ ≈ ٠.٦٢. دۆلاری بەهێزتر و نرخی بەرزتر بە واتای دۆخی سەختترە.",
+      "هەنگاوی ٢، کێشی یەکسان: (-٠.٣٨ - ٠.٤٦ + ٠.٥١ + ٠.٦٢) ÷ ٤ ≈ ٠.٠٧؛ واتە نزیکەی دۆخی تێکڕا، بە ئارەزوویەکی کەم بۆ سەختتربوون.",
+      "هەنگاوی ٣، کێشکردنی جیاواز (گریمانەیی): ٠.٤ بۆ قەرز، ٠.٣ بۆ ناجێگیری و ٠.١٥ بۆ هەر یەک لە نرخ و دۆلار: ٠.٤ × (-٠.٤٦) + ٠.٣ × (-٠.٣٨) + ٠.١٥ × ٠.٥١ + ٠.١٥ × ٠.٦٢ ≈ -٠.١٣. تەنها بە گۆڕینی کێشەکان، نیشانەی پێوەرەکە گۆڕا.",
+      "هەنگاوی ٤، خێرایی گۆڕان: VIX هەفتەیەک پێشتر نزیکەی ١٧.٠ ÷ (١ + (-٣٠.٩٢) ÷ ١٠٠) ≈ ٢٤.٦١ بوو؛ نمرەی zی ئەو (٢٤.٦١ - ٢٠) ÷ ٨ ≈ ٠.٥٨. بەشی ناجێگیری لە هەفتەیەکدا ٠.٥٨ - (-٠.٣٨) = ٠.٩٦ لادانی پێوانەیی جووڵاوە.",
+      "هەنگاوی ٥، بەشی قەرز: فراوانبوونی ٧١ خاڵی بنەڕەتیی جیاوازی لە کۆتایی ئۆکتۆبەرەوە، بە لادانی پێوانەیی گریمانەیی ٢٥٠، یەکسانە بە ٧١ ÷ ٢٥٠ ≈ ٠.٢٨ یەکەی z؛ و قازانجی CCC بەرامبەر بە BB بە ١١٥٠ خاڵی بنەڕەتی، ئەگەر بە هەمان پێوانە پێوانە بکرێت، (١١٥٠ - ٥٠٠) ÷ ٢٥٠ = ٢.٦ یەکەی z دووری هەیە. پێوەری گشتی هێمنە، بەڵام گۆشەی پڕمەترسیی قەرز نا.",
+      "هەنگاوی ٦، بەراورد لەگەڵ NFCI: ژمارەی -٠.٤٣٣ بە ١٠٥ پێوەر، لە هەردوو وەشانی سادەی ئێمە ئاسانترە؛ جیاوازییەکە لە ژمارە و فرەییی بەشەکان و شێوازی کێشکردنەوە دێت و نیشان دەدات پێوەرێکی ناوخۆیی چوار بەشی نابێت جێگەی پێوەری فەرمی بگرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "تێکڕا و لادانی پێوانەیی درێژخایەن لەم نموونەیەدا گریمانەیین؛ هەڵبژاردنی ماوەی نموونەکە بە تەنها دەتوانێت نمرەی z بگۆڕێت. NFCI بۆیە لەسەر نموونەیەک لە ١٩٧١ ستاندارد کراوە.",
+      "پێوەری تێکەڵە دەتوانێت پەستانی ناوخۆیی لاواز بکات: ڕیپۆی ٩ خاڵی بنەڕەتی بەرزتر لە سەقفی ئامانج یان جیاوازیی CCC لە بەرزترین ئاستی سێ ساڵدا، لە تێکڕای ١٠٥ گۆڕاوەکەدا ون دەبێت. هەمیشە ژێرپێوەرەکان بە جیا ببینن.",
+      "دۆخی دارایی زیاتر لێواری دابەشکردنی گەشە دەگۆڕێت تا تێکڕاکەی؛ خوێندنەوەی پێوەرەکە وەک پێشبینیی خاڵیی پاشەکشە یان بووژانەوە هەڵەیە.",
+      "هیچ پێوەرێکی تێکەڵە کاتی بازاڕ دیاری ناکات و ئەم نموونەیە تەنها ڕێوشوێنییە، نەک پێشبینی یان ئاماژە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نیشانە و پێوانەی هەر بەشێک پێش کۆکردنەوە یەکسان بکەن.",
+    "ئەنجامەکە بە لانیکەم دوو شێوازی کێشکردنەوە بەراورد بکەن.",
+    "پێوەری دەستکاریکراو بۆ سووڕی ئابووری لە تەنیشت پێوەری خاو ببینن.",
+    "ژێرپێوەرەکانی قەرز و بازاڕی پارە بە جیا چاودێری بکەن.",
+    "پێوەرەکە بۆ مەترسیی لێواری گەشە بخوێننەوە، نەک بۆ تێکڕاکەی."
+   ],
+   "mistakes": [
+    "کۆکردنەوەی گۆڕاوە خاوەکان بەبێ ستانداردکردن.",
+    "تێگەیشتنی ئارامی لە پێوەری گشتی کاتێک بازاڕێکی دیاریکراو لەژێر پەستاندایە.",
+    "جێگیر فەرزکردنی کێشەکان و ماوەی نموونەکە و پشتگوێخستنی هەستیاریی ئەنجامەکە بۆیان.",
+    "بەکارهێنانی ڕاستەوخۆی پێوەرەکە وەک ئاماژەی چوونەژوورەوە و دەرچوون لە مامەڵەکان."
+   ],
+   "terms": [
+    [
+     "NFCI",
+     "پێوەری نیشتمانیی دۆخی دارایی فیدراڵ ڕیزەرڤی شیکاگۆ؛ تێکڕای کێشراوی پێوەرە داراییە ستانداردکراوەکان کە بڕی ئەرێنییەکەی واتە دۆخی سەختتر لە تێکڕا."
+    ],
+    [
+     "Z-score",
+     "دووریی گۆڕاوێک لە تێکڕای نموونە بەپێی لادانی پێوانەیی؛ زمانی هاوبەشی بەشەکانی پێوەری تێکەڵە."
+    ],
+    [
+     "Growth-at-Risk",
+     "کەمینە ڕێژەی خوارەوەی دابەشکردنی مەرجداری گەشەی بەرهەمهێنان کە بە سەختبوونی دۆخی دارایی دادەبەزێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2187,5 +2363,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:19+00:00"
+  }
  }
 }

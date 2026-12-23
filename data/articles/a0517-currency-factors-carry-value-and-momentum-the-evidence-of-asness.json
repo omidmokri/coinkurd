@@ -400,6 +400,182 @@
      "ریسک کاهش ناگهانی توان تأمین مالی موقعیت‌ها در کل بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Carry, Value, and Momentum Currency Factors: Research Evidence from Asness, Moskowitz, and Pedersen in G10 Currencies",
+   "dek": "A theoretical and practical guide to the three main currency market factors; what each factor measures, what research evidence says about their premia and risks, and how to construct carry rankings and break-even thresholds step-by-step using the interest rates announced by central banks this very month.",
+   "sections": [
+    {
+     "h": "Context: The December Rate Hike Wave and Yield Spread Shifts",
+     "t": [
+      "This December mobilized almost all G10 central banks: the Federal Reserve brought the target range to 4.00 to 4.25 percent, the European Central Bank moved the deposit facility rate to 2.75 percent starting December 23, the Bank of Japan raised its rate from 1.25 to 1.50 percent, the Bank of England kept rates at 4 percent with a 5 to 4 vote, and the Swiss National Bank maintained its rate at 0 percent.",
+      "In the market, EUR/USD closed at 1.069 on December 22 with a one-year change of −9.14 percent; USD/JPY stood at 161.684 with a one-year change of 3.41 percent, and the Dollar Index was at 106.16 with a one-year growth of 7.85 percent. BNY also reports that positioning in high-yielding emerging market currencies is at its weakest level since the first half of 2020, and the market is awaiting the stabilization of Federal Reserve rate expectations before returning to carry."
+     ]
+    },
+    {
+     "h": "Concept: Three Signals, Three Different Logics",
+     "t": [
+      "Carry: The return obtained if the price remains unchanged. Koijen and colleagues decompose the expected return of any asset into \"carry,\" which is an ex-ante, model-free characteristic, and expected price appreciation. In currencies, carry is approximately equal to the short-term interest rate differential between two countries.",
+      "Momentum: A currency that has been stronger than others in recent months tends to remain stronger on average. Value: A currency that has cheapened over a multi-year horizon relative to its long-term benchmark tends to mean-revert. In the work of Asness, Moskowitz, and Pedersen, value in currencies is measured by the long-term change in the real exchange rate, not by a one-year figure.",
+      "The key point is that value and momentum inherently bet in opposite directions: one on the continuation of a move and the other on its reversal. This very opposition is the primary source of benefit from combining them."
+     ]
+    },
+    {
+     "h": "Research Evidence: Persistent Premia and Common Risks",
+     "t": [
+      "Asness, Moskowitz, and Pedersen in the Journal of Finance found persistent return premia for value and momentum across eight diverse markets and asset classes, including currencies. Value and momentum are negatively correlated both within each asset class and across classes, and global funding liquidity risk is part of the source of these patterns.",
+      "Koijen, Moskowitz, Pedersen, and Vrugt showed that carry predicts returns in the cross-section and time series across equities, bonds, commodities, credit, and options; however, carry strategies are typically exposed to global recession, liquidity, and volatility risks, and none alone explains the carry premium.",
+      "Menkhoff and colleagues found cross-sectional yield differentials of up to 10 percent per year for momentum in the foreign exchange market, but part of it is explained by transaction costs, and effective arbitrage constraints prevent easy exploitation of it. Moreover, currency momentum characteristics differ substantially from carry.",
+      "Regarding carry risk, Menkhoff, Sarno, Schmeling, and Schrimpf showed that global foreign exchange volatility innovation explains over 90 percent of the cross-sectional excess returns of five carry portfolios, and high-yield currencies perform poorly during unexpected volatility. Brunnermeier, Nagel, and Pedersen also documented the negative skewness of carry and its association with sudden unwinding of positions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing Three Signals for a Ten-Currency Portfolio",
+     "t": [
+      "Carry: Rank the policy rate or short-term rate of each currency; buying the highest and selling the lowest forms the cross-sectional carry portfolio.",
+      "Momentum: Rank the past return of each currency against the dollar over a multi-month horizon and keep the rebalancing monthly to reduce turnover costs.",
+      "Value: Measure the deviation of the real exchange rate from its long-term average; one-year data is not sufficient for this signal.",
+      "Combination: Due to the negative correlation between value and momentum, the combined portfolio typically has lower volatility than either component; perform weighting based on the volatility of each component."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Five-Currency Carry Ranking and JPY Break-Even Threshold",
+     "t": [
+      "Step 1, Dollar Rate: The midpoint of the Fed's target range is 4.125 percent. Ranking of five currencies by policy rate: USD 4.125, GBP 4, EUR 2.75, JPY 1.50, and CHF 0 percent.",
+      "Step 2, Cross-Sectional Carry Portfolio: Buy the top two currencies and sell the bottom two currencies. The average rate of the long side is 4.0625 and the short side is 0.75 percent, and the pre-cost annualized carry of the portfolio becomes 3.3125 percent.",
+      "Step 3, USD/JPY Carry: The interest rate differential is 2.625 percent. For a notional 100,000 USD, the annualized carry is approximately 2,625 USD. The one-year break-even threshold, meaning the level at which JPY appreciation wipes out the total carry, is calculated from 161.684 at approximately 157.44.",
+      "Step 4, Momentum: The one-year change of EUR/USD is −9.14 percent and USD/JPY is 3.41 percent; both signals indicate the dollar is stronger than the euro and the yen. Therefore, carry and momentum are aligned in the USD/JPY pair, and this alignment increases concentration risk and simultaneous unwinding risk.",
+      "Step 5, Benefit of Combination: With a hypothetical volatility of 10 percent for both components, a hypothetical weight of 0.5, and a hypothetical correlation of −0.4, the variance of the combined portfolio is 30 units, versus 100 units if the correlation were 1; meaning a 70 percent reduction in variance. This figure is hypothetical and only illustrates the mechanism."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Carry Crash Risk: Carry performs poorly during periods of turbulence and unexpected volatility, and its distribution has negative skewness; the break-even threshold of 157.44 can be breached in a few days during a volatility spike.",
+      "Cost and Capacity Risk: Part of the currency momentum premium is eroded by transaction costs; frequent rebalancing turns the premium into cost.",
+      "Common Liquidity Risk: Because global funding liquidity is part of the source of value and momentum premia, diversification across factors may decline simultaneously during liquidity stress. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you updated policy rates from the official statement of the same month?",
+    "Have you converted the carry of each pair into a price break-even threshold?",
+    "Have you examined the alignment of carry and momentum as concentration risk?",
+    "Have you constructed the value signal using long-term real exchange rate data rather than one-year data?",
+    "Have you accounted for transaction costs and rebalancing frequency in net returns?"
+   ],
+   "mistakes": [
+    "Equating carry with a guaranteed profit and ignoring its negative skewness.",
+    "Using one-year change as a value signal.",
+    "Adding aligned carry and momentum simultaneously without a common risk cap.",
+    "Ignoring rate changes after central bank meetings and remaining on the old ranking."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "The return of an asset if the price remains constant; in currencies, approximately the interest rate differential."
+    ],
+    [
+     "Currency Value",
+     "The deviation of the real exchange rate from its long-term benchmark."
+    ],
+    [
+     "Cross-sectional Momentum",
+     "Buying stronger currencies and selling weaker ones based on relative past performance."
+    ],
+    [
+     "Funding Liquidity Risk",
+     "The risk of a sudden reduction in the funding capacity of positions across the entire market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فاکتۆرەکانی Carry، Value و Momentum: بەڵگەی توێژینەوەکانی Asness، Moskowitz و Pedersen لە دراوەکانی G10",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ سێ فاکتۆرە سەرەکییەکەی بازاڕی دراو؛ ئەوەی هەر فاکتۆرێک چی دەپێوێت، بەڵگەی توێژینەوەکان لەسەر قازانج و مەترسییەکانیان چی دەڵێن و چۆن دەکرێت بەو ڕێژەی سوودانەی بانکە ناوەندییەکان هەر ئەم مانگە ڕایانگەیاند، ڕیزبەندی کری و ئاستی بێ-قازانج و بێ-زیان (سەربەسەر) بە هەنگاو بە هەنگاو دروست بکرێت.",
+   "sections": [
+    {
+     "h": "بناغەی بابەت: شەپۆلی بەرزکردنەوەی سوود لە کانوونی یەکەم و گۆڕانکاری لە جیاوازی سوودەکان",
+     "t": [
+      "لە کانوونی یەکەمی ئەمساڵدا نزیکەی هەموو بانکە ناوەندییەکانی گرووپی دە (G10) جووڵەیان کرد: فیدراڵ ڕیزێڤ مەودای ئامانجی بۆ 4.00 بۆ 4.25 لەسەد بەرزکردەوە، بانکی ناوەندی ئەورووپا ڕێژەی سوودی سپاردنی لە 23ی کانوونی یەکەم بۆ 2.75 لەسەد بەرزکردەوە، بانکی ژاپۆن ڕێژەکەی لە 1.25 بۆ 1.50 لەسەد بەرزکردەوە، بانکی ئینگلتەرا بە دەنگی 5 بەرامبەر 4 ڕێژەکەی لە 4 لەسەد هێشتەوە و بانکی نیشتمانی سویسرا ڕێژەکەی لە 0 لەسەد پاراست.",
+      "لە بازاڕدا، یۆرۆ/دۆلار لە 22ی کانوونی یەکەم لە 1.069 داخرا و گۆڕانکاری ساڵانەکەی −9.14 لەسەد بوو؛ دۆلار/ین لە 161.684 وەستا بە گۆڕانکاری ساڵانەی 3.41 لەسەد، و پێنوێنی دۆلار لە 106.16 بە گەشەی ساڵانەی 7.85 لەسەد. BNY هەروەها ڕایگەیاندووە کە پێگەی دراوە تازەپێگەیشتووەکان (Emerging Markets) لە لاوازترین ئاستیدایە لە نیوەی یەکەمی 2020ەوە و بازاڕ پێش گەڕانەوە بۆ کری، چاوەڕێی جێگیربوونی پێشبینییەکانی سوودی فیدراڵ ڕیزێڤ دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: سێ نیشانە، سێ لۆژیکی جیاواز",
+     "t": [
+      "کری (Carry): ئەو قازانجەی ئەگەر نرخ نەگۆڕێت بەدەست دێت. Koijen و هاوکارانی، قازانجی پێشبینیکراوی هەر داراییەک بۆ «کری»، کە تایبەتمەندییەکی پێشوەختە و بێ مۆدێلە، و بەرزبوونەوەی نرخی پێشبینیکراو شیدەکەنەوە. لە دراودا، کری نزیکەی یەکسانە بە جیاوازی ڕێژەی سوودی کورتخایەنی دوو وڵات.",
+      "مۆمێنتەم (Momentum): ئەو دراوەی لە مانگەکانی ڕابردوودا بەراورد بەوانی دیکە بەهێزتر بووە، بە تێکڕا بەهێزتر دەمێنێتەوە. بەها (Value): ئەو دراوەی لە ئاسۆی چەند ساڵەدا بەراورد بە پێوەرە درێژخایەنەکەی خۆی هەرزان بووە، ئارەزووی گەڕانەوەی هەیە. لە کاری Asness، Moskowitz و Pedersen، بەها لە دراوەکاندا بە گۆڕانکاری درێژخایەنی نرخی دراوی ڕاستەقینە دەپێورێت، نەک بە ژمارەیەکی ساڵانە.",
+      "خاڵی سەرەکی ئەوەیە کە بەها و مۆمێنتەم بە سروشت لە دوو ئاراستەی پێچەوانەدا گرەو دەکەن: یەکێکیان لەسەر بەردەوامی جووڵە و ئەوی دیکە لەسەر گەڕانەوەی. هەر ئەم دژایەتییە، سەرچاوەی سەرەکی سوودی تێکەڵکردنیانە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەکان: قازانجی بەردەوام و مەترسییە هاوبەشەکان",
+     "t": [
+      "Asness، Moskowitz و Pedersen لە Journal of Finance قازانجی بەردەوامی بەها و مۆمێنتەمیان لە هەشت بازاڕ و پۆلی دارایی جۆراوجۆردا دۆزییەوە، لەوانەش دراوەکان. بەها و مۆمێنتەم هەم لەناو هەر پۆلێکی دارایی و هەم لەنێوان پۆلەکاندا پەیوەندی نەرێنییان لەگەڵ یەکتر هەیە و مەترسی نەختینەیی دارایی جیهانی بەشێکە لە سەرچاوەی ئەم نەخشە.",
+      "Koijen، Moskowitz، Pedersen و Vrugt نیشانیاندا کە کری لە بڕگە و زنجیرەی کاتیدا، لە پشک، قەرز، کاڵا، متمانە و بژاردەی مامەڵەدا، قازانج پێشبینی دەکات؛ بەڵام ستراتیژییەکانی کری بەزۆری لەبەردەم مەترسی پاشەکشەی جیهانی، نەختینەیی و گۆڕانکاریدان و هیچ کامیان بە تەنیا قازانجی کری ڕوون ناکەنەوە.",
+      "Menkhoff و هاوکارانی لە بازاڕی دراودا جیاوازی قازانجی بڕگەیی تا 10 لەسەد لە ساڵێکدا بۆ مۆمێنتەم دۆزییەوە، بەڵام بەشێکی بەهۆی تێچووی مامەڵە ڕوون دەکرێتەوە و سنووردارکردنی کاریگەری ئاربیتراژ ڕێگرە لە سوودوەرگرتنی ئاسان لێی. هەروەها تایبەتمەندییەکانی مۆمێنتەمی دراوی لەگەڵ کری زۆر جیاوازە.",
+      "سەبارەت بە مەترسی کری، Menkhoff، Sarno، Schmeling و Schrimpf نیشانیاندا کە داهێنان لە گۆڕانکاری جیهانی دراودا زیاتر لە 90 لەسەدی قازانجی زیادەی بڕگەیی پێنج سەبەتەی کری ڕوون دەکاتەوە و دراوە پڕقازانجەکان لە کاتی گۆڕانکاری چاوەڕواننەکراودا قازانجی لاوازیان هەیە. Brunnermeier، Nagel و Pedersen هەروەها چەمانەوەی نەرێنی کری و پەیوەندییەکەی بە کردنەوەی لەناکاوی پێگەکان تۆمار کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی سێ نیشانە بۆ سەبەتەی دە دراو",
+     "t": [
+      "کری: ڕێژەی سیاسەتی یان ڕێژەی کورتخایەنی هەر دراوێک ڕیزبەندی بکەن؛ کڕینی بەرزترینەکان و فرۆشتنی نزمترینەکان سەبەتەی کری بڕگەیی دروست دەکات.",
+      "مۆمێنتەم: قازانجی ڕابردووی هەر دراوێک بەرامبەر دۆلار لە ئاسۆی چەند مانگەییدا ڕیزبەندی بکەن و بۆ کەمکردنەوەی تێچووی سووڕانەوە، پێداچوونەوەکە مانگانە بهێڵنەوە.",
+      "بەها: لادانی نرخی دراوی ڕاستەقینە لە تێکڕای درێژخایەن بپێون؛ داتای ساڵانە بۆ ئەم نیشانەیە بەس نییە.",
+      "تێکەڵکردن: بەهۆی پەیوەندی نەرێنی بەها و مۆمێنتەم، سەبەتەی تێکەڵاو بەزۆری گۆڕانکاری کەمتر لە هەر بەشێکی هەیە؛ کێشکردن بەپێی گۆڕانکاری هەر بەشێک ئەنجام بدەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕیزبەندی کری پێنج دراو و ئاستی سەربەسەری ین",
+     "t": [
+      "هەنگاوی 1، ڕێژەی دۆلار: ناوەندی مەودای ئامانجی فیدراڵ ڕیزێڤ 4.125 لەسەد. ڕیزبەندی پێنج دراو بەپێی ڕێژەی سیاسەتی: دۆلار 4.125، پاوەند 4، یۆرۆ 2.75، ین 1.50 و فرانک 0 لەسەد.",
+      "هەنگاوی 2، سەبەتەی کری بڕگەیی: کڕینی دوو دراوی سەرەوە و فرۆشتنی دوو دراوی خوارەوە. تێکڕای ڕێژەی لای کڕین 4.0625 و لای فرۆشتن 0.75 لەسەد و کری ساڵانەی سەبەتەکە پێش تێچوو دەبێتە 3.3125 لەسەد.",
+      "هەنگاوی 3، کری دۆلار/ین: جیاوازی ڕێژە 2.625 لەسەد. بۆ بڕێکی خەیاڵی 100,000 دۆلار، کری ساڵانە نزیکەی 2,625 دۆلارە. ئاستی سەربەسەری ساڵانە واتە ئەو ئاستەی کە بەهێزبوونی ین هەموو کری پاک دەکاتەوە، لە 161.684 نزیکەی 157.44 بەدەست دێت.",
+      "هەنگاوی 4، مۆمێنتەم: گۆڕانکاری ساڵانەی یۆرۆ/دۆلار −9.14 لەسەد و دۆلار/ین 3.41 لەسەد؛ هەردوو نیشانە دۆلار بەهێزتر لە یۆرۆ و ین نیشان دەدەن. کەواتە کری و مۆمێنتەم لە جووتە دۆلار/ین هاوئاراستەن و ئەم هاوئاراستەییە، مەترسی چڕبوونەوە و کردنەوەی هاوکاتی پێگەکان بەرز دەکاتەوە.",
+      "هەنگاوی 5، سوودی تێکەڵکردن: بە گۆڕانکاری خەیاڵی 10 لەسەد بۆ هەردوو بەش، کێشی خەیاڵی 0.5 و پەیوەندی خەیاڵی −0.4، ڤاریانسی سەبەتەی تێکەڵاو 30 یەکە، بەرامبەر 100 یەکە ئەگەر پەیوەندییەکە 1 بوایە؛ واتە 70 لەسەد کەمکردنەوەی ڤاریانس. ئەم ژمارەیە خەیاڵییە و تەنها سازوکارەکە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەترسی داڕمانی کری: کری لە قۆناغەکانی ئاڵۆزی و گۆڕانکاری چاوەڕواننەکراودا لاواز کار دەکات و دابەشبوونەکەی چەمانەوەی نەرێنی هەیە؛ ئاستی سەربەسەری 157.44 لە بازدانێکی گۆڕانکاریدا دەکرێت لە چەند ڕۆژێکدا بشکێنرێت.",
+      "مەترسی تێچوو و توانایی: بەشێک لە قازانجی مۆمێنتەمی دراوی بەهۆی تێچووی مامەڵە لەناو دەچێت؛ پێداچوونەوەی زۆر، قازانج دەکات بە تێچوو.",
+      "مەترسی نەختینەیی هاوبەش: چونکە نەختینەیی دارایی جیهانی بەشێکە لە سەرچاوەی قازانجی بەها و مۆمێنتەم، لە فشاری نەختینەییدا هەمەجۆرکردن لەنێوان فاکتۆرەکاندا لەوانەیە هاوکات کەم ببێتەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژە سیاسەتییەکانتان لە بەیاننامەی فەرمی هەمان مانگ نوێ کردووەتەوە؟",
+    "کری هەر جووتەیەک بۆ ئاستی سەربەسەری نرخی گۆڕیوە؟",
+    "هاوئاراستەیی کری و مۆمێنتەمتان وەک مەترسی چڕبوونەوە تاوتوێ کردووە؟",
+    "نیشانەی بەهاتان بە داتای درێژخایەنی نرخی دراوی ڕاستەقینە دروست کردووە، نەک ساڵانە؟",
+    "تێچووی مامەڵە و ژمارەی پێداچوونەوەکانتان لە قازانجی پوختدا لەبەرچاو گرتووە؟"
+   ],
+   "mistakes": [
+    "یەکسان دانانی کری بە قازانجی مسۆگەر و پشتگوێخستنی چەمانەوەی نەرێنییەکەی.",
+    "بەکارهێنانی گۆڕانکاری ساڵانە وەک نیشانەی بەها.",
+    "زیادکردنی هاوکاتی کری و مۆمێنتەمی هاوئاراستە بێ سەقفی مەترسی هاوبەش.",
+    "پشتگوێخستنی گۆڕانکاری ڕێژەکان دوای کۆبوونەوەکانی بانکی ناوەندی و مانەوە لەسەر ڕیزبەندی کۆن."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "قازانجی داراییەک لە ئەگەری جێگیرمانی نرخ؛ لە دراودا نزیکەی جیاوازی ڕێژەی سوود."
+    ],
+    [
+     "Currency Value",
+     "لادانی نرخی دراوی ڕاستەقینە لە پێوەری درێژخایەنی خۆی."
+    ],
+    [
+     "Cross-sectional Momentum",
+     "کڕینی دراوە بەهێزترەکان و فرۆشتنی لاوازترەکان بەپێی قازانجی ڕابردووی ڕێژەیی."
+    ],
+    [
+     "Funding Liquidity Risk",
+     "مەترسی کەمبوونەوەی لەناکاوی توانای دابینکردنی دارایی پێگەکان لە هەموو بازاڕەکەدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2154,5 +2330,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:03+00:00"
+  }
  }
 }

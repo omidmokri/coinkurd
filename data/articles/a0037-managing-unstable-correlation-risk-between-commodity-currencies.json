@@ -431,6 +431,96 @@
      "هم‌حرکتی بالای همیشگی بازارها که با سرایت (افزایش واقعی همبستگی پس از شوک) متفاوت است."
     ]
    ]
+  },
+  "en": {
+   "title": "Managing the Risk of Unstable Correlation Between Commodity-Linked Currencies and the Dollar Index",
+   "dek": "Understand why the relationship of the Australian Dollar, Canadian Dollar, and New Zealand Dollar with the Dollar Index and commodity prices shifts from one regime to another, and learn how to calculate and test the hedge ratio assuming unstable correlation.",
+   "sections": [
+    {
+     "h": "Context: 17-month lows for the Australian and Canadian Dollars that did not react to the oil surge",
+     "t": [
+      "On December 16, the Australian Dollar reached 0.6400 against the US Dollar, its lowest level in 17 months; simultaneously, the Dollar Index (DXY) recorded a 21-month high of 106.25 in European trading. In the same table, the Australian Dollar fell 0.51% and the New Zealand Dollar 0.52% against the US Dollar; meaning both commodity-linked currencies were hit by the strength of the dollar to nearly the same extent.",
+      "In Canada, the picture was more complex. The USD/CAD rate traded slightly above 1.4400, having seen a 21-month high near 1.4500 earlier that week. Market reports specify that a 5% weekly rise in crude oil \"usually\" helps the Loonie, but this time it did not; Canadian inflation fell to 2.4% in November.",
+      "Reuters recorded this same week as follows: the Canadian Dollar was 1.4415 against each US Dollar (69.37 US cents), fell 0.2% for the week, and recorded its second consecutive weekly decline, while US oil was $81.85 and the 2-year Canadian bond yield was about 156 basis points below its US equivalent at 3.263%. Based on site data, the Dollar Index closed at 106.16 on December 21 and rose 2.18% in one month.",
+      "The site's commodity data also shows the inconsistency of the relationship: WTI oil was $77.73 on December 15 with a one-month change of -15.47%, while copper closed at $5.3885 on December 22 with a one-month change of -1.62% and a weekly change of 2.77%. The two key commodities for Australia and Canada have moved with very different intensities in one month, and this means the \"commodity factor\" must be defined separately for each currency."
+     ]
+    },
+    {
+     "h": "Concept: A commodity-linked currency has two factors and their weights are not constant",
+     "t": [
+      "Chen and Rogoff showed that for Australia, Canada, and New Zealand, primary commodities constitute a significant share of exports, and for Australia and New Zealand, the global price of exported commodities has a \"strong and persistent effect\" on the floating real exchange rate; however, after controlling for the commodity price shock, the Purchasing Power Parity (PPP) puzzle remains visible in the residuals.",
+      "Therefore, the return of each commodity-linked currency can be decomposed into at least two factors: the dollar factor (the broad strength or weakness of the US Dollar, which the DXY summarizes) and the commodity factor (terms of trade). Unstable correlation risk means the coefficient of each factor changes over time, and a model estimated with a constant coefficient creates an incorrect hedge in a new regime.",
+      "Engle introduced the class of Dynamic Conditional Correlation (DCC) models for this very issue: the flexibility of univariate GARCH combined with a parsimonious parametric model for correlations, often estimated with simple two-step methods. The output of DCC is a daily correlation, not a constant number for the entire sample."
+     ]
+    },
+    {
+     "h": "Research evidence: The commodity coefficient is regime-dependent and correlation is deceptive during crises",
+     "t": [
+      "Cashin, Céspedes, and Sahay, using monthly commodity export price indices for 58 countries in the 1980–2002 period, found a long-term relationship between the real exchange rate and the real commodity price for only about one-third of the countries and emphasized that the long-term real exchange rate of these \"commodity currencies\" is not constant.",
+      "Chen, in a Bank of Canada workshop presentation, reported the simultaneous elasticity of exchange rate response mostly in the 0.2 to 1 range. For Canada, the commodity price coefficient against the US Dollar was 0.312 for the entire sample, but 0.172 before inflation targeting and 0.546 after; meaning one currency pair, two regimes with completely different coefficients.",
+      "Forbes and Rigobon showed that heteroskedasticity biases correlation-based contagion tests because correlation is conditional on market volatility. Longin and Solnik also found that correlation is related to market trends and increases in bear markets, not in bull markets. The conclusion for commodity-linked currencies: the correlation calculated in volatile weeks should not be generalized to a calm regime without adjustment."
+     ]
+    },
+    {
+     "h": "Analytical framework: Two-factor hedging with rolling correlation and a breakdown scenario",
+     "t": [
+      "Regress the daily return of AUDUSD or CADUSD on two variables: the return of the DXY and the return of the relevant commodity index (copper for Australia, oil for Canada). Estimate the coefficients in a rolling window or with DCC to observe regime shifts.",
+      "The minimum-variance hedge ratio is equal to the correlation multiplied by the ratio of the currency's standard deviation to the hedge instrument's standard deviation. Since the correlation is unstable, calculate at least two values (calm regime and stress regime) simultaneously.",
+      "Adjust the correlation result for volatility; a jump that comes only from rising volatility is not necessarily a structural change.",
+      "Define a breakdown rule: If the actual currency response to a commodity move appears with the opposite sign of the estimated coefficient (like Canada's recent week), include the interest rate factor separately in the model."
+     ]
+    },
+    {
+     "h": "Example using today's data: The gap between the historical coefficient and the Loonie's actual response",
+     "t": [
+      "Step 1, coefficient instability: The ratio of the coefficient after inflation targeting to the coefficient before it is 3.17; meaning the sensitivity of the Canadian Dollar to commodity prices has more than tripled.",
+      "Step 2, expected response: With an all-sample coefficient of 0.312, a 5% rise in oil should have approximately created a 1.56% strengthening of the Canadian Dollar. This calculation is only an approximation because the coefficient was estimated for the commodity index, not just oil.",
+      "Step 3, actual gap: The Canadian Dollar fell 0.2% in the same week; so the distance of the actual response from the model is 1.76 percentage points. Simultaneously, the 2-year yield gap of 156 basis points meant 1.56 percentage points to Canada's disadvantage; the interest rate factor has neutralized the commodity factor.",
+      "Step 4, position size: A hypothetical position of 100,000 Australian Dollars at a rate of 0.6400 is equivalent to 64,000 US Dollars.",
+      "Step 5, hedge ratio in two regimes: With a hypothetical standard deviation of 10% for the currency and 7% for the dollar instrument, and a hypothetical correlation of 0.8 in the calm regime and 0.5 in the stress regime, the hedge ratio becomes 1.14 and 0.71, respectively; for $64,000, this means 72,960 versus 45,440 dollars of hedging instrument.",
+      "Step 6, cost of regime error: If the ratio remains 1.14 but the actual correlation is 0.5, the hypothetical residual variance is 83.88, while with the optimal stress regime ratio it would be 75.00; meaning over-hedging itself creates 8.88 units of additional risk variance."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The coefficients reported in research are averages of long periods; Canada's 0.312 coefficient can appear with the opposite sign in a specific week, as seen in the week ending December 18. Every hedging model must also test the zero-correlation scenario.",
+      "Correlation rises in bear markets and may suddenly fall during a market recovery; a hedge built based on a stress regime becomes incomplete when returning to calm.",
+      "The news data in this article are instantaneous and rates have changed since publication. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have estimated the dollar and commodity coefficients separately and in a rolling window.",
+    "I have calculated the hedge ratio for two regimes: calm and stress.",
+    "I have adjusted the volatile period correlation for the volatility effect.",
+    "I have considered the short-term interest rate differential factor alongside the commodity factor.",
+    "I have tested the zero-correlation scenario on the entire position."
+   ],
+   "mistakes": [
+    "Using the all-sample coefficient for a week where the regime has changed.",
+    "Treating the Australian, Canadian, and New Zealand Dollars as identical; their export baskets and monetary policies are different.",
+    "Interpreting the correlation jump in a crisis as a structural change without adjusting for volatility.",
+    "Ignoring the asymmetry of correlation in bear and bull markets."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "A currency whose real rate moves significantly with the global price of the country's exported commodities."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A multivariate GARCH model that updates conditional correlation day by day."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "A ratio of the hedging instrument that minimizes the variance of the hedged position and depends on the correlation and the ratio of volatilities."
+    ],
+    [
+     "Interdependence",
+     "The constant high co-movement of markets, which is different from contagion (the actual increase in correlation after a shock)."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2167,5 +2257,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:21+00:00"
+  }
  }
 }

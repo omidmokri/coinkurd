@@ -351,6 +351,180 @@
      "جبرانی که سرمایه‌گذار برای تحمل عدم قطعیت تورم طلب می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "5y5y Inflation Swaps and Forward Rates: Measuring Long-Term Market Inflation Expectations",
+   "dek": "Educational guide on quantifying long-term inflation expectations from market pricing: from the mechanism of zero-coupon inflation swaps to extracting the five-year, five-year-forward (5y5y) rate from today's breakeven rates and comparing it with household surveys.",
+   "sections": [
+    {
+     "h": "Context: 5% Nominal Yields and Long-Term Inflation Expectations Near 2.2%",
+     "t": [
+      "The 10-year U.S. Treasury nominal yield stood at 5.02% on December 21. On the same day, the FRED 5y5y forward rate settled at 2.17%, the 5-year breakeven rate was 2.13%, and the 10-year breakeven rate was recorded at 2.16% on December 22.",
+      "In contrast, the final University of Michigan December survey showed household 5-year inflation expectations at 3.2%, down from 3.3% the previous month. The gap between market expectations and household expectations, and the question of which one represents the true \"expectation\", is the subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: Zero-Coupon Inflation Swaps and Forward Rates",
+     "t": [
+      "In a zero-coupon inflation swap, one party pays a fixed amount at maturity based on an agreed rate K, while the other pays an amount proportional to the realized inflation of the Consumer Price Index. The rate K, which sets the initial value of the contract to zero, is the \"inflation compensation\" for that horizon: inflation expectation plus the inflation risk premium.",
+      "The 5y5y forward rate is the expected average inflation over a five-year period starting five years from now. FRED constructs it from the nominal and real yields of 5-year and 10-year securities: the ratio of the 10-year growth factor to the 5-year growth factor, raised to the power of one-fifth. The logic is simple: short-term inflation is affected by transitory shocks, but the 5-to-10-year horizon should primarily reflect the credibility of the central bank's inflation target.",
+      "Mental Linear Approximation: The 5y5y rate is approximately equal to twice the 10-year rate minus the 5-year rate. This approximation has negligible error for rates near 2%."
+     ]
+    },
+    {
+     "h": "Research Evidence: Expectations, Risk Premia, and Liquidity Premia",
+     "t": [
+      "Haubrich, Pennacchi, and Ritchken estimated a model using nominal Treasury yields, survey inflation forecasts, and inflation swap rates, separating the economic forces driving short- and long-term real and inflation risk premia. Their key finding is that time-varying volatility is particularly evident in short-term real rates and expected inflation.",
+      "Ang, Bekaert, and Wei showed that the inflation risk premium, which increases with maturity, fully explains the typically upward-sloping nominal yield curve. Thus, the 5y5y rate cannot be equated directly with \"pure expectations\".",
+      "Fleckenstein, Longstaff, and Lustig demonstrated that a TIPS replicating the exact cash flows of a nominal bond via an inflation swap can diverge in price from the nominal bond by more than $20 per $100 nominal, with total mispricing exceeding $56 billion. This means TIPS breakeven rates and inflation swap rates are not always identical.",
+      "Gürkaynak, Sack, and Wright estimated the liquidity premium separately to extract inflation expectations from the TIPS curve. Gürkaynak, Sack, and Swanson also showed that long-term forward rates react significantly to the unanticipated component of many macroeconomic data releases, signaling that long-term expectations are not fully anchored."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Layers for Reading the 5y5y",
+     "t": [
+      "Level Layer: Compare the 5y5y rate with the central bank's inflation target; note that the Federal Reserve's target is in terms of PCE, whereas swaps and TIPS are tied to CPI.",
+      "Change Layer: Track the daily reaction of the 5y5y to macroeconomic data; large and persistent reactions at the distant horizon signal a weakening of the anchoring of expectations.",
+      "Premium Layer: Separate the inflation risk premium and the TIPS liquidity premium from pure expectations; comparing the inflation swap to the TIPS breakeven at the same maturity provides an approximate measure of the liquidity premium.",
+      "Comparison Layer: Put market expectations alongside surveys and term premium estimates; the 10-year term premium in the San Francisco Fed's estimate was 1.32% on December 21."
+     ]
+    },
+    {
+     "h": "Real-Data Example: From Breakeven Rates to 5y5y and Swap Cash Flows",
+     "t": [
+      "Step 1, 5y5y Approximation: With a 10-year breakeven rate of 2.16% and a 5-year rate of 2.13%, the linear approximation yields 2.19%, which is only 0.02 percentage points away from FRED's official figure of 2.17%. Part of this gap stems from the date mismatch between the two breakeven rates.",
+      "Step 2, Decomposition of the 10-Year Yield: The 5.02% nominal yield minus the 2.84% 10-year TIPS real yield gives an inflation compensation of 2.18%, which is consistent with the 2.16% breakeven; the real yield date is December 18 and the nominal yield date is December 21.",
+      "Step 3, 5-Year Swap Cash Flow: For a hypothetical $10 million nominal and a fixed rate assumed equal to the 5-year breakeven of 2.13%, the fixed payment at maturity is approximately $1,111,346. If realized inflation is hypothetically assumed to be 3% per year, the inflation leg pays approximately $1,592,741, making the net receipt for the inflation protection buyer approximately $481,395.",
+      "Step 4, Comparison with Surveys: Household 5-year expectations are 3.2% and the market 5y5y rate is 2.17%; the gap is 1.03 percentage points. This gap does not necessarily indicate an error in either metric; horizons, indices, and risk premia differ."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The 5y5y rate is not a pure expectation: the inflation risk premium rises with maturity, and during volatile periods, the TIPS liquidity premium can push inflation compensation below true expectations.",
+      "Wrong Comparison Tool: TIPS breakeven rates and inflation swap rates may diverge significantly due to mispricing between TIPS and nominal bonds; identify the source and mechanism of each before comparing the two series.",
+      "Date Error and Data Jumps: FRED series are updated on different dates; combining rates from two different dates, as seen in Step 1, introduces an error of a few hundredths of a percent, which is large in daily change analysis. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you extracted the 5y5y rate and breakeven rates from the same source and the same date?",
+    "Have you accounted for the reference index (CPI or PCE) in comparison with the central bank's target?",
+    "Have you separated the inflation risk premium and liquidity premium from pure expectations?",
+    "Have you compared the 5y5y reaction to the latest macroeconomic data with the reaction of short-term rates?",
+    "Have you placed the result alongside at least one expectations survey?"
+   ],
+   "mistakes": [
+    "Equating the breakeven rate or swap rate with pure inflation forecasting.",
+    "Using the 10-year breakeven rate instead of the 5y5y to measure the long-term anchor.",
+    "Ignoring the difference between TIPS and inflation swaps during periods of liquidity stress.",
+    "Drawing conclusions from a one-day change without checking the series update dates."
+   ],
+   "terms": [
+    [
+     "Zero-Coupon Inflation Swap",
+     "A contract that exchanges a fixed payment based on an agreed rate for a payment proportional to realized inflation at maturity."
+    ],
+    [
+     "5y5y Forward",
+     "The average expected inflation over a five-year period starting five years from now."
+    ],
+    [
+     "Breakeven Inflation",
+     "The yield difference between nominal and inflation-linked bonds of the same maturity."
+    ],
+    [
+     "Inflation Risk Premium",
+     "The compensation an investor demands for bearing inflation uncertainty."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سواپەکانی هەڵاوسان و ڕێژەی پێشوەختەی 5y5y: پێوانەکردنی چاوەڕوانییە درێژخایەنەکانی هەڵاوسانی بازاڕ",
+   "dek": "فێرکاریی پێوانەکردنی چاوەڕوانییە درێژخایەنەکانی هەڵاوسان لە نرخی بازاڕەوە؛ لە میکانیزمی سواپی هەڵاوسانی سفرکوپۆنەوە تا دەرکێشانی ڕێژەی پێشوەختەی پێنج ساڵی داهاتوو لە پێنج ساڵی دواتردا (5y5y) لە ڕێژە سەرەبەسەرەکانی ئەمڕۆ و بەراوردکردنی لەگەڵ راپرسیی خێزانەکان.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سوودی اسمی 5 درصدی و چاوەڕوانیی هەڵاوسانی درێژخایەن نزیک لە 2.2 درصد",
+     "t": [
+      "سوودی اسمیی قەواڵەکانی خەزێنەی ئەمریکا بۆ ماوەی 10 ساڵ لە 21ی کانوونی یەکەمدا 5.02 درصد بوو. لە هەمان ڕۆژدا، ڕێژەی پێشوەختەی 5y5y لە بنکەدراوەی FRED لەسەر 2.17 درصد ڕاوەستا و ڕێژەی سەرەبەسەری 5 ساڵە 2.13 درصد بوو؛ هەروەها ڕێژەی سەرەبەسەری 10 ساڵە لە 22ی کانوونی یەکەمدا 2.16 درصد تۆمار کر.",
+      "لە بەرانبەردا, راپرسیی کۆتاییی زانکۆی میشیگان لە کانوونی یەکەمدا، چاوەڕوانیی هەڵاوسانی 5 ساڵەی خێزانەکانی 3.2 درصد نیشان دا کە لە 3.3 درصدی مانگی پێشوو کەمترە. مەودای نێوان چاوەڕوانیی بازاڕ و چاوەڕوانیی خێزانەکان، و پرسیاری ئەوەی کامێکیان «چاوەڕوانیی» ڕاستەقینەیە، بابەتی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "مفهوم: سواپی هەڵاوسانی سفرکوپۆن و ڕێژەی پێشوەختە",
+     "t": [
+      "لە سواپی هەڵاوسانی سفرکوپۆندا (Zero-Coupon Inflation Swap)، لایەنێک لە کاتی پێگەیشتندا بڕێکی جێگیر لەسەر بنەمای ڕێژەی ڕێککەوتووی K دەدات و لایەنی تر بڕێک دەدات کە گونجاوە لەگەڵ هەڵاوسانی بەدیهاتووی ئاماژەی نرخی بەکاربردا. ڕێژەی K کە بەهای سەرەتاییی گرێبەستەکە دەکاتە سفر، «قەرەبووی هەڵاوسان» (Inflation Compensation)ی ئەو ئۆفقەیە: چاوەڕوانیی هەڵاوسان بەبڕی سەر قازانجی مەترسیی هەڵاوسان.",
+      "ڕێژەی پێشوەختەی 5y5y چاوەڕوانیی تێکڕای هەڵاوسانە لە ماوەی پێنج ساڵەدا کە پێنج ساڵ دواتر دەست پێ دەکات. بنکەدراوەی FRED ئەو ڕێژەیە لە سوودی اسمی و ڕاستەقینەی قەواڵەکانی 5 و 10 ساڵە دروست دەکات: ڕێژەی فاکتەری گەشەی دە ساڵە بۆ فاکتەری گەشەی پێنج ساڵە، بە توانا یەک لەسەر پێنج. لۆژیکەکە سادەیە: هەڵاوسانی کورتمەودا لەژێر کاریگەریی شۆکە تێپەڕەکاندایە، بەڵام ئۆفقی 5 تا 10 ساڵی داهاتوو دەبێت بە پلەی یەکەم متمانەی ئامانجی هەڵاوسانی بانکی ناوەندی نیشان بدات.",
+      "نزیککردنەوەی هێڵی بۆ مێشک: ڕێژەی 5y5y نزیکەی یەکسانە لەگەڵ دوو هێندەی ڕێژەی 10 ساڵە کەمکردنەوەی ڕێژەی 5 ساڵە. ئەم نزیککردنەوەیە بۆ ڕێژەکانی نزیک لە 2 درصد هەڵەیەکی کەمی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: چاوەڕوانی، قازانجی مەترسی و قازانجی شلۆقی",
+     "t": [
+      "هاوبرایچ، پێناکی و ریتچکن مۆدێلێکیان بە سوودی اسمیی خەزێنە، پێشبینییەکانی ڕاپرسیی هەڵاوسان و ڕێژەی سواپەکانی هەڵاوسان خەمڵاند و هێزە ئابوورییەکانی بزوێنەری قازانجی مەترسیی ڕاستەقینە و قازانجی مەترسیی هەڵاوسانی کورتمەودا و درێژخایەنیان جیا کردەوە. دۆزینەوەی گرنگی ئەوان ئەوەیە کە گۆڕانی گۆڕاو لە کاتدا بەتایبەت لە ڕێژە ڕاستەقینە کورتمەوداکان و هەڵاوسانی چاوەڕوانکراودا دەبینرێت.",
+      "انگ، بەکارت و وەی نیشانیان دا کە قازانجی مەترسیی هەڵاوسان کە لەگەڵ پێگەیشتندا زیاد دەکات، لێژیی بە شێوازێکی ئاسایی سەرکەوتووی چەماوەی سوودی اسمی بە تەواوی ڕوون دەکاتەوە. کەواتە ڕێژەی 5y5y ناکرێت ڕاستەوخۆ بە «چاوەڕوانیی خاوێن» یەکسان بکرێت.",
+      "فلێکنشتاین، لۆنگستاف و لوستیگ نیشانیان دا کە TIPSێک کە لەگەڵ سواپی هەڵاوسان بە شێوازێکی ورد هۆکاری پارەی قەواڵە اسمییەکان دروست دەکاتەوە، دەتوانێت زیاتر لە 20 دۆلار بۆ هەر 100 دۆلاری اسمی جیاوازیی نرخ لەگەڵ قەواڵە اسمییەکاندا هەبێت و کۆی نرخدانانی هەڵە لە 56 ملیار دۆلار تێپەڕیوە. واتە ڕێژەی سەرەبەسەری TIPS و ڕێژەی سواپی هەڵاوسان هەمیشە یەک نین.",
+      "گورکایناک، ساک و ڕایت بۆ دەرکێشانی چاوەڕوانییەکانی هەڵاوسان لە چەماوەی TIPS، قازانجی شلۆقییەکەیان بە جیا خەمڵاند. هەروەها گورکایناک، ساک و سوانسۆن نیشانیان دا کە ڕێژەکانی پێشوەختەی درێژخایەن کاردانەوەی مانادارانە بە بەشی ناتەواوی زۆرێک لە داتا مەزنەکان نیشان دەدەن، کە ئەمەش نیشانەی نەبەستنی تەواوی چاوەڕوانییە درێژخایەنەکانە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چین بۆ خوێندنەوەی 5y5y",
+     "t": [
+      "چینی ئاست: ڕێژەی 5y5y لەگەڵ ئامانجی هەڵاوسانی بانکی ناوەندی بەراورد بکەن؛ سەرنج بدەن کە ئامانجی فیدرال ڕەزڤ لەسەر بنەمای PCEیە و سواپەکان و TIPS بە CPI بەستراونەتەوە.",
+      "چینی گۆڕان: کاردانەوەی ڕۆژانەی 5y5y بۆ داتا مەزنەکان بەدواداچوون بکەن؛ کاردانەوە گەورە و بەردەوامەکان لە ئۆفقی دووردا، نیشانەی لاوازبوونی بەستەری چاوەڕوانییەکانە.",
+      "چینی قازانج: قازانجی مەترسیی هەڵاوسان و قازانجی شلۆقیی TIPS لە چاوەڕوانیی خاوێن جیابکەنەوە؛ بەراوردکردنی سواپی هەڵاوسان لەگەڵ سەرەبەسەری TIPS لە هەمان پێگەیشتندا، قەبارەی نزیکەی قازانجی شلۆقی نیشان دەدات.",
+      "چینی بەراورد: چاوەڕوانیی بازاڕ بخەنە تەنیشت راپرسییەکان و خەمڵاندنی قازانجی ماوە (Term Premium)؛ قازانجی ماوەی 10 ساڵە لە خەمڵاندنی فیدرال ڕەزڤی سانفرانسیسکۆ لە 21ی کانوونی یەکەمدا 1.32 درصد بوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ڕێژە سەرەبەسەرەکانەوە تا 5y5y و هۆکاری پارەی سواپ",
+     "t": [
+      "هەنگاوی 1، نزیککردنەوەی 5y5y: لەگەڵ ڕێژەی سەرەبەسەری 10 ساڵەی 2.16 و 5 ساڵەی 2.13 درصد، نزیککردنەوەی هێڵی 2.19 درصد دەدات کە تەنها 0.02 یەکەی درصد لە ژمارە فەرمییەکەی FRED کە 2.17 درصدە دوورە. بەشێک لەم مەودایە دەگەڕێتەوە بۆ یەکسان نەبوونی مێژووی هەردوو ڕێژەی سەرەبەسەر.",
+      "هەنگاوی 2، وردکردنەوەی سوودی 10 ساڵە: سوودی اسمی 5.02 درصد کەمکردنەوەی سوودی ڕاستەقینەی TIPSی دە ساڵە 2.84 درصد، قەرەبووی هەڵاوسانی 2.18 درصدی دەدات کە لەگەڵ سەرەبەسەری 2.16 درصدی هاوسەنگە؛ مێژووی سوودی ڕاستەقینە 18ی کانوونی یەکەم و سوودی اسمی 21ی کانوونی یەکەمە.",
+      "هەنگاوی 3، هۆکاری پارەی سواپی 5 ساڵە: بۆ اسمی خەیاڵی 10 ملیۆن دۆلار و دانانی ڕێژەی جێگیر یەکسان بە سەرەبەسەری 5 ساڵەی 2.13 درصد، پێدانی جێگیر لە کاتی پێگەیشتندا نزیکەی 1,111,346 دۆلارە. ئەگەر هەڵاوسانی بەدیهاتوو بە خەیاڵی 3 درصد لە ساڵێکدا بێت، لایەنی هەڵاوسان نزیکەی 1,592,741 دۆلار دەدات و خاوەنی وەرگیراوی خاوێنی پارێزگاریی هەڵاوسان نزیکەی 481,395 دۆلار دەبێت.",
+      "هەنگاوی 4، بەراوردکردن لەگەڵ راپرسی: چاوەڕوانیی 5 ساڵەی خێزانەکان 3.2 درصد و ڕێژەی 5y5yی بازاڕ 2.17 درصدە؛ مەوداکە 1.03 یەکەی درصدە. ئەم مەودایە بە زۆر نیشانەی هەڵەی یەکێک لە دوو پێوەرەکە نییە؛ ئۆفقەکان، ئاماژەکان و قازانجەکانی مەترسی جیاوازن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "ڕێژەی 5y5y چاوەڕوانیی خاوێن نییە: قازانجی مەترسیی هەڵاوسان لەگەڵ پێگەیشتندا بەرز دەبێتەوە و لە کاتی گۆڕانکارییەکاندا، قازانجی شلۆقیی TIPS دەتوانێت قەرەبووی هەڵاوسان لە چاوەڕوانیی ڕاستەقینە نزمتر نیشان بدات.",
+      "ئامرازی هەڵە بۆ بەراوردکردن: ڕێژەی سەرەبەسەری TIPS و ڕێژەی سواپی هەڵاوسان بەهۆی نرخدانانی هەڵە لە نێوان TIPS و قەواڵە اسمییەکاندا ڕەنگە مەودای ماناداریان هەبێت؛ پێش بەراوردکردنی دوو زنجیرە، سەرچاوە و میکانیزمی هریەکەیان دیاری بکەن.",
+      "هەڵەی مێژوو و بازی داتا: زنجیرەکانی FRED لە ڕۆژی جیاوازدا نوێ دەبنەوە؛ تێکەڵکردنی ڕێژەی دوو مێژووی جیاواز، وەکو لە هەنگاوی 1دا بینیمان، چەند سەدەکەی درصد هەڵە دروست دەکات کە لە شیکاریی گۆڕانکارییە ڕۆژانەکاندا گەورەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی 5y5y و ڕێژەی سەرەبەسەرەکانتان لە یەک سەرچاوە و یەک مێژوو هەڵگرتووە؟",
+    "ئاماژەی سەرچاوە (CPI یان PCE)تان لە بەراوردکردندا لەگەڵ ئامانجی بانکی ناوەندی لەبەر چاو گرتووە؟",
+    "قازانجی مەترسیی هەڵاوسان و قازانجی شلۆقی لە چاوەڕوانیی خاوێن جیا کردووەتەوە؟",
+    "کاردانەوەی 5y5y بۆ دوایین داتای مەزن لەگەڵ کاردانەوەی ڕێژە کورتمەوداکان بەراورد کردووە؟",
+    "ئەنجامەکەتان خستووەتە تەنیشت کەمتر لە راپرسییەکی چاوەڕوانییەکان؟"
+   ],
+   "mistakes": [
+    "یەکسانکردنی ڕێژەی سەرەبەسەر یان سواپ لەگەڵ پێشبینیی خاوێنی هەڵاوسان.",
+    "بەکارهێنانی ڕێژەی سەرەبەسەری 10 ساڵە بە وەکاتی 5y5y بۆ پێوانەکردنی بەستەری درێژخایەن.",
+    "گوێپێنەدانی جیاوازیی TIPS و سواپی هەڵاوسان لە سەردەمانی فشاری شلۆقیدا.",
+    "ئەنجامگیری لە گۆڕانی یەک ڕۆژە بێ بەداواداچوونی مێژووی نوێکردنەوەی زنجیرەکان."
+   ],
+   "terms": [
+    [
+     "Zero-Coupon Inflation Swap",
+     "ئەو گرێبەستەی کە لە کاتی پێگەیشتندا، پێدانی جێگیر لەسەر بنەمای ڕێژەی ڕێککەوتوو لەگەڵ پێدانی گونجاو لەگەڵ هەڵاوسانی بەدیهاتوو دەگۆڕێتەوە."
+    ],
+    [
+     "5y5y Forward",
+     "تێکڕای هەڵاوسانی چاوەڕوانکراو لەو پێنج ساڵەی کە پێنج ساڵ دواتر دەست پێ دەکات."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی سوودی قەواڵە اسمییەکان و بەستراوەکان بە هەڵاوسان لە هەمان پێگەیشتندا."
+    ],
+    [
+     "Inflation Risk Premium",
+     "ئەو قەرەبووەی کە سەرمایەگوزار بۆ بەرگگرتنی نەبوونی دڵنیاییی هەڵاوسان داوای دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1566,5 +1740,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:12+00:00"
+  }
  }
 }

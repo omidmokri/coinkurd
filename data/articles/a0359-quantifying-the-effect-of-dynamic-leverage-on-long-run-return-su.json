@@ -454,6 +454,180 @@
      "بالا رفتن اهرم در رونق و فروپاشی آن در بحران."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Dynamic Leverage on Long-Term Return Sustainability",
+   "dek": "An educational guide on quantifying why fixed leverage erodes compound growth during volatile periods, and how dynamic leverage based on volatility and the Kelly Criterion limits this erosion; with calculations based on the VIX index spike and drop in December 2026.",
+   "sections": [
+    {
+     "h": "Context: From VIX near 36 to 17 and the deleveraging of margin debt",
+     "t": [
+      "The US stock market fear index reached a peak near 36 on November 20 and closed around 26 on December 10, following a 26.5% jump; its twelve-month average is approximately 18.5. However, it closed at 17.0 on December 21, with a one-month change of -52.63%.",
+      "During the same period, the S&P 500 fell 11.6% from its October 6 record to November 20 and then rebounded; it closed at 7349.16 on December 21, rising 5.22% in one week.",
+      "According to FINRA data, margin debt fell by $88 billion, or 6.1%, in November to $1.36 trillion; this figure had peaked at $1.50 trillion in June 2026, which was 50% higher than a year earlier. This means leverage was built during the boom and forcibly liquidated during the downturn."
+     ]
+    },
+    {
+     "h": "Concept: Variance erosion and the difference between fixed and dynamic leverage",
+     "t": [
+      "Fixed leverage with daily rebalancing (such as leveraged ETFs) generates returns proportional to the price path, not just the endpoint. Avellaneda and Zhang showed that the term ((β−β²)/2)∫σ² appears in the value formula for such a portfolio; meaning the holder of a fund with leverage β greater than one has negative exposure to the realized variance of the underlying asset.",
+      "For β equal to 2, this coefficient is negative one, and for β equal to 3, it is negative three; therefore, the cost of volatility grows with the square of leverage, while expected return grows only linearly. This is the same mechanism that Cheng and Madhavan demonstrated with a simple example: a 10% drop in the index with 2x leverage brings the fund value to 80, and a subsequent 10% growth only brings it back to 96.",
+      "Dynamic leverage means leverage is a function of market conditions; its most common form is volatility targeting: leverage equals target volatility divided by current volatility. In this case, the portfolio variance remains approximately constant, and variance erosion is contained."
+     ]
+    },
+    {
+     "h": "Research evidence: External leverage is procyclical, targeted leverage is countercyclical",
+     "t": [
+      "Moreira and Muir (2017) showed that portfolios that take less risk during high volatility generate large alpha, significantly higher Sharpe ratios, and substantial utility benefits for the mean-variance investor; because volatility changes are not offset by proportional changes in expected returns.",
+      "In contrast, market leverage is naturally procyclical. Geanakoplos in \"The Leverage Cycle\" shows that without intervention, leverage becomes excessively high during booms and excessively low during bad times. Ang, Gorovyy, and Van Inwegen also found that lower financing costs and rising market values predict increased hedge fund leverage.",
+      "MacLean, Thorp, and Ziemba warn about the Kelly Criterion, noting that betting more than Kelly is never beneficial because risk increases and long-term growth decreases; and because logarithmic calculations are highly sensitive to mean estimation errors, the size must be reduced. Avellaneda and Zhang also reported that in 2008, most leveraged funds lagged their corresponding static strategy."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to assess the sustainability of a leverage rule",
+     "t": [
+      "Estimate current volatility; for US stocks, the VIX is the market's implied annual estimate and can replace realized volatility in approximate calculations.",
+      "Calculate the variance erosion of fixed leverage by multiplying the coefficient ((β−β²)/2) by the variance and compare it with the expected excess return.",
+      "Calculate the volatility-targeted leverage for several VIX levels to see how much the rule reduces risk at the peak of fear.",
+      "Set the leverage ceiling below the Kelly Criterion, and preferably a fraction of it; because the estimate of expected return is prone to error."
+     ]
+    },
+    {
+     "h": "Example using today's data: Fixed 2x leverage versus 15% volatility target",
+     "t": [
+      "Annualized variance at three December VIX levels: 0.0289 for 17, 0.0676 for 26, and 0.1296 for the peak near 36. With a fixed leverage of 2, the Avellaneda coefficient is negative one; thus, the annual erosion is 2.89%, 6.76%, and 12.96%, respectively.",
+      "Now, the dynamic leverage rule with a hypothetical 15% target volatility: leverage at VIX 17 is about 0.882, at 26 is about 0.577, and at 36 is about 0.417. The variance term in the portfolio growth logarithm, i.e., the square of leverage multiplied by variance divided by 2, is always 0.01125 in this rule, but for fixed 2x leverage at the peak of 36, it reaches 0.2592; that is, 23.04 times higher.",
+      "Kelly Criterion with a hypothetical 5% annual excess return: optimal leverage at VIX 17 is about 1.73 and at 36 is about 0.39. This means even the Kelly Criterion, which is the most aggressive growth rule, reduces leverage by more than four times at the peak of volatility; the ratio of the two is 4.44.",
+      "The path of the decline is also important: in the Cheng and Madhavan example, the index reaches 99 after a 10% drop and 10% growth, but the 2x fund reaches 96; meaning a 1-unit loss in the index is converted into a 4-unit loss with 2x leverage. The 11.6% drop from October to November with 2x leverage, before the path effect, would have been about 23.2%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "VIX is implied volatility, not realized; it usually contains a variance risk premium, and the above calculation is only a first-order approximation. Dynamic leverage also reacts with a lag to sudden volatility spikes and does not provide complete protection during price gaps.",
+      "Frequent rebalancing incurs transaction costs, and the simultaneous reduction of leverage by many players creates the same forced selling seen in the $88 billion November margin debt liquidation.",
+      "The estimate of expected return in the Kelly Criterion is highly sensitive; a small error in it can multiply leverage several times over. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Obtain current volatility from a reliable source and annualize it.",
+    "Calculate the variance erosion of fixed leverage for the current level and the recent peak of volatility.",
+    "Record the target volatility and leverage ceiling before entering.",
+    "Keep leverage below a fraction of the Kelly Criterion.",
+    "Include rebalancing costs and price slippage in the calculation."
+   ],
+   "mistakes": [
+    "Assuming that 2x leverage doubles the long-term return.",
+    "Increasing leverage after a quiet and profitable period, exactly the procyclical behavior of the leverage cycle.",
+    "Using the full Kelly Criterion with an optimistic return estimate.",
+    "Ignoring the dependence of leveraged fund returns on the price path."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "The reduction in the compound growth of a leveraged portfolio due to volatility, which grows with the square of leverage."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting leverage as the ratio of target volatility to current volatility to keep portfolio risk constant."
+    ],
+    [
+     "Kelly Criterion",
+     "The position size that maximizes the long-term logarithmic growth of wealth."
+    ],
+    [
+     "Leverage Cycle",
+     "The rise of leverage during a boom and its collapse during a crisis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی ڕێژەی سەرەکیی پویا لەسەر سەقامگیریی بەدەستھاتنی درێژخایەن",
+   "dek": "پەروەردەیی بۆ کەمکردنەوەی ئەوەی بۆچی ڕێژەی سەرەکیی جێگیر لە ماوە پڕ هەوسەکاندا گەشەی لێکدراو دەخورێنێت و چۆن ڕێژەی سەرەکیی پویای پشتبەستوو بە هەوس و پێوەری گشتی ئەم خواردنەوەیە سنووردار دەکات؛ بە هەژمارکردن لەسەر بەرزبوونەوە و دابەزینی پێوەری VIX لە مانگی کانونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: لە VIXی نزیک ٣٦ تا ١٧ و بەتاڵبوونەوەی قەرزی پەراوێزی",
+     "t": [
+      "پێوەری ترسی بازاڕی پشکی ئەمریکا لە ٢٠ی تشرینی دووەمدا گەیشتە لووتکەی نزیک ٣٦ و لە ١٠ی کانونی یەکەمدا بە بەرزبوونەوەیەکی ٢٦.٥٪ نزیکەی ٢٦ داخرا؛ تێکڕای دوانزە مانگەی نزیکەی ١٨.٥ە. بەڵام لە ٢١ی کانونی یەکەمدا لەسەر ١٧.٠ داخرا و گۆڕانی یەک مانگەی -٥٢.٦٣٪ە.",
+      "لە هەمان ماوەدا S&P 500 لە تۆمارکراوی ٦ی تشرینی یەکەم تا ٢٠ی تشرینی دووەم ١١.٦٪ دابەزی و پاشان گەڕایەوە؛ لە ٢١ی کانونی یەکەمدا لەسەر ٧٣٤٩.١٦ داخرا و لە یەک هەفتەدا ٥.٢٢٪ بەرزبووەوە.",
+      "بەپێی داتاکانی FINRA، قەرزی پەراوێزی (Margin Debt) لە تشرینی دووەمدا ٨٨ ملیار دۆلار، واتە ٦.١٪، کەمبووەوە و گەیشتە ١.٣٦ تریلیۆن دۆلار؛ ئەم ژمارەیە لە حوزەیرانی 2026 بە ١.٥٠ تریلیۆن دۆلار لووتکەی تۆمار کردبوو، کە ٥٠٪ لە ساڵێک پێشتر زیاتر بوو. واتە ڕێژەی سەرەکی لە گەشەسەندن دروست بوو و لە دابەزیندا بە ناچاری بەتاڵ کرایەوە."
+     ]
+    },
+    {
+     "h": "چەمک: خورانی گۆڕاویی و جیاوازیی ڕێژەی سەرەکیی جێگیر لەگەڵ ڕێژەی سەرەکیی پویا",
+     "t": [
+      "ڕێژەی سەرەکیی جێگیر بە ڕێکخستنەوەی ڕۆژانە (وەک سندوقە ڕێژەی سەرەکییەکان) بەدەستھاتنێک دروست دەکات کە لەگەڵ ڕێڕەوی نرخدا گونجاوە، نەک تەنها لەگەڵ خاڵی کۆتایی. ئاولاندا و ژانگ پیشانیان دا کە لە هاوکێشەی بەهای سەبەتەیەکی لەم جۆرەدا بڕی ((β−β²)/2)∫σ² دەردەکەوێت؛ واتە خاوەنی سندوقەکە بە ڕێژەی سەرەکیی βی گەورەتر لە یەک، بەرامبەر بە گۆڕاویی جێبەجێکراوی دارایی بنەڕەتی ڕووبەڕووبوونەوەی نەرێنیی هەیە.",
+      "بۆ βی یەکسان بە ٢ ئەم هاوکۆلکەیە نەرێنیی یەکە و بۆ βی یەکسان بە ٣ نەرێنیی سێیە؛ کەواتە تێچووی هەوس بە دووجای ڕێژەی سەرەکی گەشە دەکات، لە کاتێکدا بەدەستھاتنی چاوەڕوانکراو تەنها بە هێڵی گەشە دەکات. ئەمە هەمان ئەو سازوکارەیە کە چەنگ و مەداوان بە نموونەیەکی ئاسان پیشانیان دا: دابەزینی ١٠٪ی پێوەرەکە بە ڕێژەی سەرەکیی دوو هێندە، بەهای سندوقەکە دەگەیەنێتە ٨٠ و گەشەی ١٠٪ی دواتر تەنها دەگەڕێنێتەوە بۆ ٩٦.",
+      "ڕێژەی سەرەکیی پویا (Dynamic Leverage) واتە ڕێژەی سەرەکی کارکردی دۆخی بازاڕ بێت؛ باوترین شێوەی ئامانجگرتنی هەوسە: ڕێژەی سەرەکی یەکسانە بە هەوسی ئامانج دابەشکراو بەسەر هەوسی ئێستا. لەم دۆخەدا گۆڕاویی سەبەتەکە بە نزیکەیی جێگیر دەمێنێتەوە و خورانی گۆڕاویی کۆنتڕۆڵ دەکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ڕێژەی سەرەکیی دەرەکی هاتووچۆکەرە، ڕێژەی سەرەکیی ئامانجدار دژەخوولە",
+     "t": [
+      "مۆریرا و مۆیر (2017) پیشانیان دا ئەو سەبەتەیانەی لە هەوسی بەرزدا مەترسیی کەمتر دەگرنە ئەستۆ، ئەلفای گەورە، ڕێژەی شارپی بەرچاو بەرزتر و سوودی سوودمەندیی گەورە بۆ وەبەرهێنەری ناوەند-گۆڕاوی بەرهەم دەهێنن؛ چونکە گۆڕانکارییەکانی هەوس بە گۆڕانکارییە گونجاوەکانی بەدەستھاتنی چاوەڕوانکراو قەرەبوو ناکرێنەوە.",
+      "لە بەرامبەردا، ڕێژەی سەرەکیی بازاڕ بە شێوەیەکی سروشتی هاتووچۆکەرە (Procyclical). جیناکۆپلوس لە «خوولی ڕێژەی سەرەکی» دا پیشان دەدات بە بێ دەوەردان، ڕێژەی سەرەکی لە سەردەمی گەشەسەندنیدا زیاتر لە پێویست بەرز دەبێتەوە و لە سەردەمی خراپدا زیاتر لە پێویست نزم دەبێتەوە. ئینگ، گورووی و ڤەن‌اینۆگنیش بۆیان دەرکەوت کەمکردنەوەی تێچووی دابینکردنی دارایی و زیادبوونی بەهای بازاڕ، بەرزبوونەوەی ڕێژەی سەرەکیی سندوقەکانی هەڵسەنگاندنی مەترسی پێشبینی دەکات.",
+      "مەک‌لین، تۆڕپ و زیمبا سەبارەت بە پێوەری گشتی (Kelly Criterion) هۆشداری دەدەن کە قمارکردنی زیاتر لە پێوەری گشتی هەرگیز سوودبەخش نییە، چونکە مەترسی بەرز دەبێتەوە و گەشەی درێژخایەن کەم دەکاتەوە؛ و لەبەر ئەوەی ژمێرکارییە هەڵاواردەییەکان زۆر هەستیارن بەرامبەر بە هەڵەی خەمڵاندنی ناوەند، دەبێت قەبارەکە بچووک بکرێتەوە. ئاولاندا و ژانگیش ڕایانگەیاند کە لە 2008دا زۆرینەی سندوقە ڕێژەی سەرەکییەکان لە ڕێبازی جێگیری هاوتەبا دواکەوتن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردنی سەقامگیریی ڕێسایەکی ڕێژەی سەرەکی",
+     "t": [
+      "هەوسی ئێستا خەمڵێنن؛ بۆ پشکی ئەمریکا VIX خەمڵاندنی ساڵانەی زارەکیی بازاڕە و دەکرێت جێگرەوەی هەوسی جێبەجێکراو بێت لە ژمێرکاری نزیکەییدا.",
+      "خورانی گۆڕاویی ڕێژەی سەرەکیی جێگیر بە هاوکۆلکەی ((β−β²)/2) لێکدراوی گۆڕاوی هەژمار بکەن و بەراوردی بکەن بە بەدەستھاتنی زیادەی چاوەڕوانکراو.",
+      "ڕێژەی سەرەکیی ئامانجگرتنی هەوس بۆ چەند ئاستێکی VIX هەژمار بکەن بۆ ئەوەی ببینن ڕێساکە لە لووتکەی ترسدا تا چەند مەترسی کەم دەکاتەوە.",
+      "سەقفی ڕێژەی سەرەکی لەژێر پێوەری گشتی، و باشترە کەرتی ئەوە، دابنێن؛ چونکە خەمڵاندنی بەدەستھاتنی چاوەڕوانکراو هەڵەی تێدایە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی سەرەکیی ٢ی جێگیر بەرامبەر بە ئامانجی هەوسی ١٥٪",
+     "t": [
+      "گۆڕاویی ساڵانە لە سێ ئاستی VIXی کانونی یەکەمدا: بۆ ١٧ یەکسانە بە ٠.٠٢٨٩، بۆ ٢٦ یەکسانە بە ٠.٠٦٧٦ و بۆ لووتکەی نزیک ٣٦ یەکسانە بە ٠.١٢٩٦. بە ڕێژەی سەرەکیی جێگیری ٢ هاوکۆلکەی ئاولاندا نەرێنیی یەکەیە؛ کەواتە خورانی ساڵانە بە ڕیز بریتییە لە ٢.٨٩، ٦.٧٦ و ١٢.٩٦٪.",
+      "ئێستا ڕێسای ڕێژەی سەرەکیی پویا بە هەوسی ئامانجی گریمانەیی ١٥٪: ڕێژەی سەرەکی لە VIXی ١٧دا نزیکەی ٠.٨٨٢، لە ٢٦دا نزیکەی ٠.٥٧٧ و لە ٣٦دا نزیکەی ٠.٤١٧ دەبێت. بڕی گۆڕاوی لە ژمێرکاری هەڵاواردەی گەشەی سەبەتەدا، واتە دووجای ڕێژەی سەرەکی لێکدراوی گۆڕاوی دابەشکراو بەسەر ٢، لەم ڕێسایەدا هەمیشە ٠.٠١١٢٥ە، بەڵام بۆ ڕێژەی سەرەکیی جێگیری ٢ لە لووتکەی ٣٦دا دەگاتە ٠.٢٥٩٢؛ واتە ٢٣.٠٤ هێندە.",
+      "پێوەری گشتی بە بەدەستھاتنی زیادەی ساڵانەی گریمانەیی ٥٪: ڕێژەی سەرەکیی باشترین لە VIXی ١٧دا نزیکەی ١.٧٣ و لە ٣٦دا نزیکەی ٠.٣٩ە. واتە تەنانەت پێوەری گشتیش، کە توندوتیژترین ڕێسای گەشەیە، لە لووتکەی هەوسدا ڕێژەی سەرەکی زیاتر لە چوار هێندە کەم دەکاتەوە؛ ڕێژەی ئەم دووانە ٤.٤٤ە.",
+      "ڕێڕەوی دابەزینیش گرنگە: لە نموونەی چەنگ و مەداواندا پێوەرەکە دوای دابەزین و گەشەی ١٠٪ دەگاتە ٩٩، بەڵام سندوقی دوو هێندە دەگاتە ٩٦؛ واتە زیانی ١ یەکەیی پێوەرەکە بە ڕێژەی سەرەکیی ٢ دەگۆڕێت بۆ زیانی ٤ یەکەیی. دابەزینی ١١.٦٪ی تشرینی یەکەم تا تشرینی دووەم بە ڕێژەی سەرەکیی ٢، پێش کاریگەریی ڕێڕەو، نزیکەی ٢٣.٢٪ دەبوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "VIX هەوسی زارەکییە، نەک جێبەجێکراو؛ بە شێوەیەکی گشتی قەرەبووی مەترسی گۆڕاوی هەیەتی و هەژمارکردنی سەرەوە تەنها نزیککردنەوەی پلەی یەکەمە. ڕێژەی سەرەکیی پویاش بە دواکەوتنەوە وەڵامی بەرزبوونەوەی لەمسڕەی هەوس دەداتەوە و لە درزی نرخدا پاراستنی تەواو دابین ناکات.",
+      "ڕێکخستنەوەی بەردەوام تێچووی مامەڵەی هەیە و کەمکردنەوەی هاوکاتی ڕێژەی سەرەکی لەلایەن زۆرێک لە بەشداربووانەوە، هەمان فرۆشتنی ناچاری دروست دەکات کە لە بەتاڵبوونەوەی ٨٨ ملیار دۆلاری قەرزی پەراوێزی تشرینی دووەمدا بینرا.",
+      "خەمڵاندنی بەدەستھاتنی چاوەڕوانکراو لە پێوەری گشتیدا زۆر هەستیارە؛ هەڵەی بچووک لەوێدا دەکرێت ڕێژەی سەرەکی چەند هێندە بکات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەوسی ئێستا لە سەرچاوەی دیاریکراو وەربگرە و ساڵانە بکە.",
+    "خورانی گۆڕاویی ڕێژەی سەرەکیی جێگیر بۆ ئاستی ئێستا و لووتکەی ئەم دواییەی هەوس هەژمار بکە.",
+    "هەوسی ئامانج و سەقفی ڕێژەی سەرەکی پێش چوونەژوورەوە تۆمار بکە.",
+    "ڕێژەی سەرەکی لەژێر کەرتێکی پێوەری گشتی ڕاگرە.",
+    "تێچووی ڕێکخستنەوە و لێخلیسکانی نرخ لە هەژمارکردندا لەبەر چاو بگرە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە ڕێژەی سەرەکیی ٢ بەدەستھاتنی درێژخایەن دوو هێندە دەکات.",
+    "بەرزبوونەوەی ڕێژەی سەرەکی دوای ماوەی ئارام و سوود، بە دقیق هەمان ڕفتاری هاتووچۆکەری خوولی ڕێژەی سەرەکی.",
+    "بەکارهێنانی پێوەری گشتیی تەواو بە خەمڵاندنی گەشبینانەی بەدەستھاتن.",
+    "گوێپێنەدان بە پاشکۆیەتیی بەدەستھاتنی سندوقە ڕێژەی سەرەکییەکان بە ڕێڕەوی نرخ."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "کەمبوونەوەی گەشەی لێکدراوی سەبەتەیەکی ڕێژەی سەرەکی بەهۆی هەوسەوە، کە بە دووجای ڕێژەی سەرەکی گەورە دەبێت."
+    ],
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی ڕێژەی سەرەکی بە شێوەی ڕێژەی هەوسی ئامانج بۆ هەوسی ئێستا بە مەبەستی بە جێگیر ڕاگرتنی مەترسیی سەبەتە."
+    ],
+    [
+     "Kelly Criterion",
+     "قەبارەی شوێن کە گەشەی هەڵاواردەیی درێژخایەنی سەروەت زۆرینە دەکات."
+    ],
+    [
+     "Leverage Cycle",
+     "بەرزبوونەوەی ڕێژەی سەرەکی لە گەشەسەندن و داڕمانی لە قەیراندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1663,5 +1837,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:59+00:00"
+  }
  }
 }

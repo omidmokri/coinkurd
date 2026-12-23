@@ -375,6 +375,176 @@
      "مدلی که فرض می‌کند بازار میان چند وضعیت با نوسان و همبستگی متفاوت جابه‌جا می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Conditional VaR and Expected Shortfall Models in Crisis Regimes",
+   "dek": "Understand why Value at Risk (VaR) understates the severity of losses in a crisis regime, and how to calculate Expected Shortfall for calm and crisis regimes separately, using U.S. stock market volatility data from November and December 2026.",
+   "sections": [
+    {
+     "h": "From a VIX Near 36 Down to 17 in One Month",
+     "t": [
+      "The S&P 500 index dropped by 11.6 percent from its record high on October 6 to November 20, 2026, and on December 10 was still 9.5 percent below that record. The VIX index reached a peak near 36 on November 20, closed around 26 on December 10—placing it at the 93.8th percentile of the past year—while its 12-month average was about 18.5.",
+      "One month later, the picture is entirely different: the VIX closed at 17.00 on December 21 with a one-month change of -52.63 percent, while the S&P 500 stood at 7349.16 points. Concurrently, margin debt shrank by 119.3 billion USD over two months—about 8 percent—declining by 87.6 billion USD in November alone.",
+      "Such rapid shifting between a calm regime and a volatile regime brings up the central risk management question: how much loss does a model calibrated on calm data conceal in a crisis regime?"
+     ]
+    },
+    {
+     "h": "VaR, Expected Shortfall, and Regime Conditioning",
+     "t": [
+      "Value at Risk at a given confidence level is the loss threshold exceeded on only a small percentage of days; however, it says nothing about the magnitude of losses on those bad days. Expected Shortfall (ES), or CVaR, is the average loss within that tail and therefore accounts for the shape of the tail.",
+      "Acerbi and Tasche introduced ES as a remedy for the shortcomings of VaR, which is generally not a coherent risk measure. According to them, different definitions of ES yield the same result for continuous loss distributions, but the property of coherence may be lost in discrete distributions, and ES can be estimated effectively even in cases where standard VaR estimators fail.",
+      "The Basel framework adopts this exact logic: the calculation of ES must utilize a one-sided 97.5th percentile, ES is constructed over a 10-day baseline liquidity horizon, and it must be calibrated over a 12-month stress period.",
+      "Conditional models condition risk on a state. CoVaR, in the work of Adrian and Brunnermeier, is the change in the Value at Risk of the financial system conditional on an institution being in a state of distress; regime-conditional ES applies this same concept to the \"calm regime\" and the \"crisis regime\"."
+     ]
+    },
+    {
+     "h": "Tails Behave Differently in a Bear Market",
+     "t": [
+      "Longin and Solnik rejected the multivariate normality assumption for the negative tail of international equity returns, but not for the positive tail. They found that correlation depends on market trends, rather than volatility itself: correlation rises in a bear market, but not in a bull market.",
+      "Ang and Bekaert demonstrated with a regime-switching model that equity market return correlations increase in volatile bear markets, and regimes are characterized by higher correlation and volatility during bad periods. According to them, the cost of ignoring regimes is small for all-equity portfolios, but becomes large when a conditional risk-free asset is available.",
+      "Practical implication: if the negative tail is not normal during a crisis and correlations also rise, simply scaling calm-regime risk by a volatility ratio under-estimates tail loss."
+     ]
+    },
+    {
+     "h": "Constructing Regime-Conditional ES in Four Steps",
+     "t": [
+      "Regime identification: using a clear criterion, such as the level of the VIX relative to its 12-month average or a regime-switching model, divide historical days into a calm regime and a crisis regime.",
+      "Separate estimation: for each regime, isolate the 2.5 percent loss tail and calculate VaR and ES separately.",
+      "ES-to-VaR ratio: this ratio summarizes the tail shape; its increase in a crisis regime means that tail losses are not only larger, but also more dispersed.",
+      "Determine risk capital based on the crisis-regime ES, even when the market is in a calm regime; this is the rationale behind the stress-period calibration in the Basel framework."
+     ]
+    },
+    {
+     "h": "Calm and Crisis Regime ES for a Hypothetical Portfolio",
+     "t": [
+      "Step 1, the two-regime volatility ratio: the VIX peak on November 20 was around 36 and the December 21 level was 17.00; their ratio is 2.12. Step 2, tail size: in a hypothetical 200-day sample, the 2.5 percent tail consists of the 5 worst loss days.",
+      "Step 3, calm regime: five hypothetical large losses are 2.0, 2.2, 2.5, 2.8, and 3.5 percent. VaR at the tail boundary is 2.0 percent and ES, the average of these five losses, is 2.60 percent; the ES-to-VaR ratio is 1.30.",
+      "Step 4, crisis regime: five hypothetical large losses are 4.0, 4.5, 5.5, 7.0, and 10.0 percent. VaR is 4.0 percent and ES is 6.20 percent; the ES-to-VaR ratio reaches 1.55, meaning the tail has widened during the crisis.",
+      "Step 5, scaling error: if we scale up the calm-regime ES using only the VIX ratio, we obtain 5.51 percent, which is 0.69 percentage points, or 11.13 percent, lower than the crisis-regime ES. Step 6, in dollar terms: for a hypothetical 100000 USD portfolio, daily ES is 2600 USD in the calm regime and 6200 USD in the crisis regime.",
+      "Conclusion of the example: the crisis-regime VaR (4.0 percent) is even lower than the crisis-regime ES, and linear volatility scaling also conceals a portion of tail loss; therefore, simultaneously reporting VaR, ES, and their ratio for each regime is essential."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "With 5 observations in the tail, the ES estimate carries large sampling error; a single exceptional day can severely shift the average. Acerbi and Tasche warn that in discrete distributions, the details of the ES definition matter for preserving coherence; this same point applies to small empirical samples.",
+      "Regime detection is subject to lag: when the VIX deviates from its 12-month average, a portion of the loss has already occurred. Relying on calm-regime ES during calm days, such as the 17.00 level on December 21, may reduce risk capital right before a regime shift.",
+      "Loss figures in the hypothetical example are illustrative and only demonstrate the mechanism; for practical application, estimate the tail from the historical data of the specific portfolio and with stress-period calibration. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you defined a clear criterion to separate the calm regime and the crisis regime?",
+    "Have you calculated VaR and ES separately for each regime?",
+    "Have you reported the ES-to-VaR ratio in each regime?",
+    "Have you calibrated risk capital based on the stress period?",
+    "Have you accounted for the sampling error of ES given the small number of tail observations?"
+   ],
+   "mistakes": [
+    "Relying on VaR alone and ignoring the magnitude of losses on days beyond the threshold.",
+    "Linear scaling of calm-regime risk using the volatility ratio to estimate crisis risk.",
+    "Assuming normality of the negative tail and constancy of correlations in a bear market.",
+    "Reducing risk capital solely because the fear index has returned to a low level."
+   ],
+   "terms": [
+    [
+     "Expected Shortfall",
+     "The average loss on days when losses exceed the VaR threshold; a measure that accounts for the shape of the tail."
+    ],
+    [
+     "Coherent Risk Measure",
+     "A risk measure possessing properties such as subadditivity, meaning the risk of a diversified portfolio does not exceed the sum of the risks of its components."
+    ],
+    [
+     "Regime Switching",
+     "A model that assumes the market shifts among multiple states with differing volatility and correlation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Conditional VaR و Expected Shortfall لە دۆخە قەیراناوییەکاندا",
+   "dek": "تێبگەن بۆچی بەهای لە مەترسیدا (VaR) لە دۆخی قەیرانیدا قەبارەی زیانەکە کەمتر لە واقع نیشان دەدات و چۆن زیانی چاوەڕوانکراوی کۆتایی (Expected Shortfall) بۆ دۆخی ئارام و دۆخی قەیران بە جیا هەژمار بکەن؛ لەگەڵ داتای گۆڕانکاریی بازاڕی پشکی ئەمریکا لە تشرینی دووەم و کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "لە VIX نزیکەی 36 بۆ 17 لە مانگێکدا",
+     "t": [
+      "پێوەرەی S&P 500 لە بەرزترین ئاستی 6ی تشرینی یەکەمەوە تا 20ی تشرینی دووەمی 2026 بە ڕێژەی 11.6 کۆچ کرد و لە 10ی کانوونی یەکەمدا هێشتا 9.5 درصد لەو ڕێکۆردە نزمتر بوو. پێوەری VIX لە 20ی تشرینی دووەمدا گەیشتە لووتکەی نزیکەی 36، لە 10ی کانوونی یەکەمدا لە دەوروبەری 26 داخرا کە لە سەدکی 93.8ی ساڵی ڕابردوودا بوو، و ناوەندی 12 مانگەی نزیکەی 18.5 بوو.",
+      "مانگێک دواتر دیمەنەکە بە تەواوی جیاوازە: VIX لە ڕۆژی 21ی کانوونی یەکەم لە 17.00 داخرا و گۆڕانکارییە یەک مانگەکەی -52.63 درصد بوو، لە کاتێکدا S&P 500 لە 7349.16 خاڵدا وەستا. هاوکات قەرزکاریی هەژمارە متمانەییەکان (Margin Debt) لە ماوەی دوو مانگدا 119.3 ملیار دۆلار بچووک بووەوە، نزیکەی 8 درصد، و تەنها لە تشرینی دووەمدا 87.6 ملیار دۆلار دابەزی.",
+      "ئاوا گواستنەوەیەکی خێرا لە نێوان دۆخی ئارام و دۆخی پڕگوشاردا، پرسیاری سەرەکیی بەڕێوەبردنی مەترسی دەوروژێنێت: ئەو مۆدێلەی لەسەر داتای ئارام کالیبرە کراوە، لە دۆخی قەیرانیدا چەندە زیان دەشارێتەوە؟"
+     ]
+    },
+    {
+     "h": "VaR، Expected Shortfall و مەرجدارکردنی دۆخ",
+     "t": [
+      "بەهای لە مەترسیدا (Value at Risk) لە ئاستی متمانەی دیاریکراودا، سنووری ئەو زیانەیە کە تەنها لە بەشێکی کەم لە ڕۆژەکاندا تێدەپەڕێت؛ بەڵام هیچ باسێک لە قەبارەی زیان لەو ڕۆژە خراپانەدا ناکات. زیانی چاوەڕوانکراوی کۆتایی (Expected Shortfall) یان CVaR ناوەندی زیانە لەو کۆتاییەدا و هەر بۆیەش شێوەی کۆتاییەکە دەبینێت.",
+      "ئەچێربی و تاشێ ESـیان وەکو چارەسەر بۆ کەموکوڕییەکانی VaR پێشکەش کرد کە بە گشتی پێوەری مەترسیی یەکگرتوو (Coherent) نییە. بە وتەی ئەوان پێناسە جیاوازەکانی ES بۆ دابەشبوونی بەردەوامی زیان دەگەنە هەمان ئەنجام، بەڵام لە دابەشبوونی پچڕاوەدا ڕەنگە تایبەتمەندیی یەکگرتوویی لەدەست بچێت، و ES دەکرێت تەنانەت لەو حاڵەتانەشدا کە خەمڵێنەرە باوەکانی VaR شکان دەخۆن، بە شێوەیەکی کاریگەر بخەمڵێنرێت.",
+      "چوارچێوەی باسلش هەمان لۆژیکی پەژراندووە: لە هەژمارکردنی ESـدا دەبێت سەدکی 97.5ی یەک لایەنە بەکار بهێنرێت، ES لە ئاسۆی شلەسەندنەوەی بنەڕەتیی 10 ڕۆژە دروست دەبێت و دەبێت لەسەر ماوەیەکی گوشاری 12 مانگە کالیبرە بکرێت.",
+      "مۆدێلە مەرجدارەکان: مەترسی دەبەستنەوە بە دۆخێکی مەرجدارەوە. CoVaR لە لێکۆڵینەوەی ئەدریان و برونەرمایەردا گۆڕانی بەهای لە مەترسیدا بۆ سیستەمی داراییە بە مەرجی ئەوەی دامەزراوەیەک لە دۆخی گوشاردا بێت؛ ESـی مەرجدار بە دۆخیش هەمان بیرۆکە بۆ «دۆخی ئارام» و «دۆخی قەیران» بەکار دەهێنێت."
+     ]
+    },
+    {
+     "h": "کۆتاییەکان لە بازاڕی دابەزپووڕدا ڕفتاری تریان هەیە",
+     "t": [
+      "لۆنگین و سۆلنیک فەرزی ئاساییبوونی فرەگۆڕەوییان بۆ کۆتایی نەرێنیی پشکە نێودەوڵەتییەکان ڕەت کردەوە، بەڵام نەک بۆ کۆتایی ئەرێنی. ئەوان بۆیان دەرکەوت کە پەیوەندیی هاوبەش وابەستەی ڕەوتی بازاڕە، نەک خودی نوسان: پەیوەندیی هاوبەش لە بازاڕی دابەزپووڕدا بەرز دەبێتەوە، بەڵام لە بازاڕی بەرزپووڕدا نا.",
+      "ئانگ و بێکاێرت بە مۆدێلی گۆڕانکاریی دۆخ نیشانیان دا کە پەیوەندیی هاوبەشی بەرهەمی بازاڕەکانی پشک لە بازاڕە دابەزپووڕە پڕنوسانەکاندا زیاد دەکات و دۆخەکان بە پەیوەندیی هاوبەش و نوسانی بەرزتر لە ماوە خراپەکاندا دەناسرێنەوە. بە وتەی ئەوان تێچووی پشتگوێخستنی دۆخەکان بۆ سەبەتە تەواو پشکییەکان بچووکە، بەڵام کاتێک سەروەت و سامانی بێمەترسیی مەرجدار لەبەردەستدا بێت، گەورە دەبێت.",
+      "دەرئەنجامی کرداری: ئەگەر کۆتایی نەرێنی لە قەیراندا ئاسایی نەبێت و پەیوەندییە هاوبەشەکانیش بەرز ببنەوە، پۆلێنکردنی سادەی مەترسیی دۆخی ئارام بە ڕێژەی نوسان، زیانی کۆتایی کەمتر لە واقع دەخەمڵێنێت."
+     ]
+    },
+    {
+     "h": "دروستکردنی ESـی مەرجدار بە دۆخ لە چوار هەنگاودا",
+     "t": [
+      "ناسینەوەی دۆخ: بە پێوەرێکی ڕوون، وەکو ئاستی VIX بەراورد بە ناوەندی 12 مانگە یان مۆدێلی گۆڕانکاریی دۆخ، ڕۆژە مێژووییەکان دابەش بکەن بەسەر دۆخی ئارام و دۆخی قەیراندا.",
+      "خەمڵاندنی جیاواز: بۆ هەر دۆخێک، کۆتایی 2.5 درصدی زیانەکان جیا بکەنەوە و VaR و ES بە جیا هەژمار بکەن.",
+      "ڕێژەی ES بۆ VaR: ئەم ڕێژەیە شێوەی کۆتاییەکە کورت دەکاتەوە؛ بەرزبوونەوەی لە دۆخی قەیراندا واتە زیانەکانی کۆتایی نەک تەنها گەورەترن، بەڵکو پەرتەوازەترن.",
+      "سەرمایەی مەترسی لەسەر بنەمای ESـی دۆخی قەیران دیاری بکەن، تەنانەت کاتێک بازاڕ لە دۆخی ئارامدایە؛ ئەمە هەمان لۆژیکی کالیبراسیۆنە لەسەر ماوەی گوشار لە چوارچێوەی باسلدا."
+     ]
+    },
+    {
+     "h": "ESـی دۆخی ئارام و دۆخی قەیران بۆ سەبەتەیەکی خەیاڵی",
+     "t": [
+      "هەنگاوی 1، ڕێژەی نوسانی دوو دۆخەکە: لووتکەی VIX لە 20ی تشرینی دووەمدا نزیکەی 36 بوو و ئاستی 21ی کانوونی یەکەم 17.00 بوو؛ ڕێژەی ئەم دووانە 2.12یە. هەنگاوی 2، قەبارەی کۆتایی: لە نموونە خەیاڵیی 200 ڕۆژەدا، کۆتایی 2.5 درصدی 5 ڕۆژی خراپترین زیان لەخۆ دەگرێت.",
+      "هەنگاوی 3، دۆخی ئارام: پێنج گەورەترین زیانی خەیاڵی 2.0، 2.2، 2.5، 2.8 و 3.5 درصدن. VaR لە سنووری کۆتاییدا 2.0 درصدە و ES، ناوەندی ئەم پێنج زیانە، 2.60 درصدە؛ ڕێژەی ES بۆ VaR یەکسانە بە 1.30.",
+      "هەنگاوی 4، دۆخی قەیران: پێنج گەورەترین زیانی خەیاڵی 4.0، 4.5، 5.5، 7.0 و 10.0 درصدن. VaR یەکسانە بە 4.0 درصد و ES یەکسانە بە 6.20 درصد؛ ڕێژەی ES بۆ VaR دەگەاتە 1.55، واتە کۆتایی لە قەیراندا فراوانتر بووە.",
+      "هەنگاوی 5، هەڵەی پۆلێنکردن: ئەگەر ESـی دۆخی ئارام تەنها بە ڕێژەی VIX گەورە بکەین، 5.51 درصد بەدەست دێت کە 0.69 خاڵی سەدکی، یان 11.13 درصد، کەمترە لە ESـی دۆخی قەیران. هەنگاوی 6، بە دۆلار: بۆ سەبەتەی خەیاڵی 100000 دۆلاری، ESـی ڕۆژانە لە دۆخی ئارامدا 2600 دۆلارە و لە دۆخی قەیراندا 6200 دۆلارە.",
+      "ئەنجامی نموونەکە: VaRـی دۆخی قەیران (4.0 درصد) تەنانەت لە ESـی دۆخی قەیران کەمترە و پۆلێنکردنی هێڵیی نوسانش بەشێک لە زیانی کۆتایی دەشارێتەوە؛ بۆیە ڕاگەیاندنی هاوکاتی VaR، ES و ڕێژەکەیان بۆ هەر دۆخێک پێویستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت خۆیان لێ بەدور بگرین",
+     "t": [
+      "بە 5 بینین لە کۆتاییدا، خەمڵاندنی ES هەڵەیەکی نموونەگرتنی گەورەی هەیە؛ ڕۆژێکی نایاب دەتوانێت ناوەندەکە بە توندی بگوازێتەوە. ئەچێربی و تاشێ هۆشداری دەدەن کە لە دابەشبوونی پچڕاوەدا، وردەکاریی پێناسەی ES بۆ پاراستنی یەکگرتوویی گرنگە؛ هەمان خاڵ لە نموونە ئەزموونییە بچووکەکانیشدا ڕاستە.",
+      "دیاریکردنی دۆخ بە دواکەوتنەوە ئەنجام دەدرێت: کاتێک VIX لە ناوەندی 12 مانگە دوور دەکەوێتەوە، بەشێک لە زیانەکە ڕووی داوە. پشتبەستن بە ESـی دۆخی ئارام لە ڕۆژە ئارامەکاندا، وەکو ئاستی 17.00 لە 21ی کانوونی یەکەمدا، ڕەنگە سەرمایەی مەترسی پێش گۆڕانی دۆخەکە بە ڕاستی کەم بکاتەوە.",
+      "ژمارەکانی زیان لە نموونە خەیاڵییەکاندا و تەنها کارپێکردن نیشان دەدەن؛ بۆ بەکارهێنانی ڕاستەقینە، کۆتایی لە داتای مێژوویی هەمان سەبەتە و بە کالیبراسیۆن لەسەر ماوەی گوشار بخەمڵێنن. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەرێکی ڕووت بۆ جیاکردنەوەی دۆخی ئارام و دۆخی قەیران دیاری کردووە؟",
+    "VaR و ESـت بۆ هەر دۆخێک بە جیا هەژمار کردووە؟",
+    "ڕێژەی ES بۆ VaRـت لە هەر دۆخێکدا ڕاگەیاندووە؟",
+    "سەرمایەی مەترسیت لەسەر بنەمای ماوەی گوشار کالیبرە کردووە؟",
+    "هەڵەی نموونەگرتنی ESـت لەگەڵ ژمارەی کەمی بینینەکانی کۆتاییدا ڕەچاو کردووە؟"
+   ],
+   "mistakes": [
+    "پشتبەستن بە VaR بەتەنها و پشتگوێخستنی قەبارەی زیان لەو ڕۆژانەی کە لە سەرووی سنوورەوەن.",
+    "پۆلێنکردنی هێڵیی مەترسیی دۆخی ئارام بە ڕێژەی نوسان بۆ خەمڵاندنی مەترسیی قەیران.",
+    "فەرزی ئاساییبوونی کۆتایی نەرێنی و جێگیربوونی پەیوەندییە هاوبەشەکان لە بازاڕی دابەزپووڕدا.",
+    "کەمکردنەوەی سەرمایەی مەترسی تەنها لەبەر ئەوەی پێوەری ترس گەڕاوەتەوە بۆ ئاستێکی نزم."
+   ],
+   "terms": [
+    [
+     "Expected Shortfall",
+     "ناوەندی زیان لەو ڕۆژانەی کە زیان لە سنووری VaR تێدەپەڕێت؛ پێوەرێک کە شێوەی کۆتاییەکە دەبینێت."
+    ],
+    [
+     "Coherent Risk Measure",
+     "پێوەرێکی مەترسی کە تایبەتمەندییەکی وەکو ژێرکۆمەڵبوونی هەیە، واتە مەترسیی سەبەتەی هەمەچەشن زیاتر لە کۆی مەترسیی پێکهاتەکان نابێت."
+    ],
+    [
+     "Regime Switching",
+     "مۆدێلێک کە دەفەرزی بازاڕ لە نێوان چەند دۆخێکدا بە نوسان و پەیوەندیی هاوبەشی جیاوازدا دەگوێزرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1580,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:16+00:00"
+  }
  }
 }

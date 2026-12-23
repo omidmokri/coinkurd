@@ -405,6 +405,188 @@
      "چرخه‌ای که در آن فروش اجباری قیمت را پایین می‌برد و افت قیمت فراخوان‌های تازه می‌سازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Margin Call in a Securities Account: Reg T Maintenance Margin and Broker Forced Liquidation",
+   "dek": "A theoretical and practical guide to margin calls in securities accounts: Learn how Reg T initial margin and FINRA maintenance margin create the call threshold, how the call price and forced liquidation amount are calculated, and why market-wide forced liquidation can turn into a liquidity spiral.",
+   "sections": [
+    {
+     "h": "Context: The largest monthly decline in margin debt in FINRA statistics",
+     "t": [
+      "According to FINRA data, margin debt in U.S. brokerage accounts fell by $88 billion or 6.1% in November to $1.36 trillion; this figure had peaked in June 2026 at $1.50 trillion, which was 50% higher than a year prior.",
+      "According to another report on the same data, the $87.6 billion decline in November is the largest one-month dollar drop in FINRA records, and the cumulative two-month decline reached $119.3 billion, exceeding the $118 billion drop in late 2008; simultaneously, the PHLX Semiconductor Sector Index fell 17.1%.",
+      "The stock market, however, has calmed down after this forced liquidation: based on site data, the S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92 on 2026-12-21, both rising 5.22% and 7.5% respectively in one week. This is precisely when the margin call mechanism must be understood before the next round of volatility."
+     ]
+    },
+    {
+     "h": "Concept: Initial Margin, Maintenance Margin, and the Broker's Right to Sell",
+     "t": [
+      "Under the Federal Reserve's Regulation T, an investor can borrow up to 50 percent of the purchase price of marginable securities. FINRA requires a minimum deposit of $2,000 or 100 percent of the purchase price, whichever is less, before trading on margin.",
+      "After purchase, another rule applies: the Maintenance Margin according to FINRA rules is at least 25 percent of the market value of the securities, and brokerages can set stricter \"house\" requirements. If the account equity falls below the broker's requirement, the broker usually issues a margin call.",
+      "The broker can sell part or all of your securities without consulting you to settle the margin loan.",
+      "You do not have the right to choose which securities are sold.",
+      "You do not have the right to extend the margin call deadline.",
+      "The equity ratio is equal to market value minus the loan, divided by market value. Because the loan remains constant and the market value changes, the account leverage automatically increases as the price falls."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Individual Call to Liquidity Spiral",
+     "t": [
+      "Brunnermeier and Pedersen in the 2009 Review of Financial Studies showed that traders provide market liquidity and their ability depends on access to funding; when margins become destabilizing, market liquidity and funding liquidity reinforce each other, and a \"liquidity spiral\" is formed.",
+      "Geanakoplos in \"The Leverage Cycle\" argued that without intervention, leverage is too high during boom periods and too low during bad periods; Adrian and Shin also showed that market-value-based leverage is highly procyclical.",
+      "Elul, Jotikasthira, and Lundblad in the corporate bond market showed that forced liquidation due to regulatory constraints leads to price drops and subsequent reversals, and this effect is more severe when the capital of potential buyers is limited; the same pattern is expected in stock margin forced liquidations."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three numbers you must know before buying on margin",
+     "t": [
+      "Call Price: The market value at which the equity ratio reaches the maintenance requirement; equal to the loan divided by (one minus the maintenance rate).",
+      "Distance to Call: The percentage drop that brings the account to that price; compare this with historical asset drops, for example, the 17.1% drop in the semiconductor index in one month.",
+      "Forced Liquidation Multiplier: To cover a deficit by selling securities, the deficit must be divided by the maintenance rate; because selling reduces both market value and the loan.",
+      "The broker's house requirement, not the 25% FINRA minimum, is your actual threshold; this requirement may rise without prior notice for volatile or concentrated stocks."
+     ]
+    },
+    {
+     "h": "Example on today's data: Call price and forced liquidation amount",
+     "t": [
+      "Step 1, building the position: A hypothetical account buys $100,000 in securities and borrows half according to Reg T; the loan is $50,000 and equity is $50,000.",
+      "Step 2, call price: With a 25% maintenance, a call occurs when the market value reaches $66,666.67, meaning after a 33.33% drop. With a 40% house requirement, the threshold is $83,333.33 and the required drop is only 16.67%.",
+      "Step 3, semiconductor scenario: If the portfolio value drops by the same amount as the 17.1% fall in the PHLX index, the market value becomes $82,900 and equity becomes $32,900; the equity ratio is 39.69%, slightly below the 40% requirement. The required equity is $33,160 and the deficit is $260.",
+      "Step 4, forced liquidation: If instead of depositing $260 in cash, the broker sells securities, equity remains constant and the market value must reach $82,250; thus $650 in securities is sold, which is 2.5 times the cash deficit. At the market level, it is this multiplier that turns forced liquidation from small deficits into large volumes.",
+      "Step 5, translation to index: If the same hypothetical 50% loan structure is built at the end of the S&P 500 at 7349.16 points, a call with 25% maintenance occurs at about 4899.44 points and with a 40% requirement at about 6124.30 points."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Forced liquidation may occur at the worst price of the day, at the opening gap, or in securities you do not choose yourself; the broker is not obligated to contact you before selling, and the call deadline is not extendable.",
+      "Losses with margin can exceed the principal: In the official source example, a stock bought at $50 that has reached $15 has a 70% loss in a cash account, but in a margin account, more than 100% of the capital is lost and you owe the broker $10 plus interest.",
+      "The numbers in this article are for explaining the mechanism and are not index level predictions or price targets. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Ask for the broker's house maintenance requirement for each ticker, not just the FINRA minimum.",
+    "Calculate the call price and the percentage drop to it before entering.",
+    "Compare the historical asset drop with the distance to the call.",
+    "Keep enough cash outside the account to cover deficits.",
+    "Limit concentration in a volatile industry, as its house requirement may rise suddenly."
+   ],
+   "mistakes": [
+    "Assuming the broker will definitely contact you or provide a deadline before selling.",
+    "Equating Reg T initial margin with maintenance margin.",
+    "Calculating the deficit without considering that selling securities is a multiple of the cash deficit.",
+    "Ignoring the margin loan interest cost in return calculations."
+   ],
+   "terms": [
+    [
+     "Regulation T",
+     "Federal Reserve regulation for brokerage credit; it sets the loan limit for purchasing marginable securities."
+    ],
+    [
+     "Maintenance Margin",
+     "The minimum ratio of equity to market value that must be maintained after purchase."
+    ],
+    [
+     "Margin Call",
+     "A broker's request to deposit funds or securities when equity falls below the maintenance requirement."
+    ],
+    [
+     "Liquidity Spiral",
+     "A cycle in which forced liquidation lowers the price and the price drop creates new calls."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بانگ مارجین لە هەژماری پشکدا: مارجینی ڕاگرتنی Reg T و فرۆشتنی زۆرەملێی برۆکەر",
+   "dek": "ڕێنمایی تیۆری و کرداریی بانگ مارجین لە هەژماری پشکدا: فێر ببە کە چۆن مارجینی سەرەتایی Reg T و مارجینی ڕاگرتنی FINRA ئاستانەی بانگ دروست دەکەن، نرخی بانگ و بڕی فرۆشتنی زۆرەملێ چۆن ژمارەی بۆ دەکرێت، و بۆچی فرۆشتنی زۆرەملێ لە ئاستی بازاڕدا دەتوانێت ببێتە گێژاوی نەقدینەیی.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: گەورەترین دابەزینی مانگانەی قەرزی مارجین لە ئامارەکانی FINRA دا",
+     "t": [
+      "بەپێی داتاکانی FINRA، قەرزی مارجینی هەژمارەکانی برۆکەریی ئەمریکا لە تشرینی دووەمدا 88 ملیار دۆلار یان 6.1% دابەزی و گەیشتە 1.36 ترلیۆن دۆلار؛ ئەم ژمارەیە لە حوزەیرانی 2026 دا بە 1.50 ترلیۆن دۆلار گەیشتبووە لووتکە کە 50% لە ساڵێک پێش خۆی زیاتر بوو.",
+      "بەپێی ڕاپۆرتێکی تری هەمان داتا، دابەزینی 87.6 ملیار دۆلاریی تشرینی دووەم گەورەترین دابەزینی تاکە مانگانەی دۆلارییە لە تۆمارەکانی FINRA دا و کۆی دابەزینی دوو مانگە گەیشتووەتە 119.3 ملیار دۆلار کە لە دابەزینی 118 ملیار دۆلاریی کۆتایی 2008 زیاترە؛ هاوکات پۆلێنی نیوەگەیەنەرەکانی PHLX بە ڕێژەی 17.1% داڕما.",
+      "بەڵام بازاڕی پشک دوای ئەم فرۆشتنە زۆرەملێیە هێور بووەوە: بەپێی داتاکانی ماڵپەڕەکە، S&P 500 لە ڕۆژی 2026-12-21 لەسەر 7349.16 و ناسداک 100 لەسەر 27897.92 داخراون و هەردووکیان لە یەک هەفتەدا بە ترتیب 5.22% و 7.5% بەرز بوونەوە. ئەمە სწორատ ئەو کاتەیە کە دەبێت سازوکاری بانگ مارجین پێش خولی داهاتووی نوسان تێگەیشتنی بۆ بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: مارجینی سەرەتایی، مارجینی ڕاگرتن و مافی فرۆشتنی برۆکەر",
+     "t": [
+      "بەپێی ڕێساوەکانی T ی بانکی ناوەندی ئەمریکا (Regulation T)، وەبەرهێنەر دەتوانێت تاوەکو 50 لەسەدی نرخی کڕینی ئەو سەروەتە داراییانە قەرز بکات کە دەکەونە ژێر مارجینەوە. FINRA پێش مامەڵەکردن بە مارجینەوە، کەمترین بارمتەی 2,000 دۆلار یان 100 لەسەدی نرخی کڕین، هەرکامیان کەمتر بێت، بە ناچاری دادەنێت.",
+      "دوای کڕین، ڕێسایەکی تر باڵا دەستە: مارجینی ڕاگرتن (Maintenance Margin) بەپێی ڕێساکانی FINRA بە کەمی 25 لەسەدی بایەخی بازاڕی سەروەتە داراییەکانە و برۆکەرەکان دەتوانن مەرجی «ناوخۆیی» توندتر دابنێن. ئەگەر سەروەتی پەسەندی هەژمارەکە لە مەرجی برۆکەرەکە نزمتر ببێتەوە، برۆکەر بە شێوەیەکی گشتی بانگ مارجین دەردەکات.",
+      "برۆکەر دەتوانێت بەشێک یان هەموو پشکەکانت بێ ڕاوێژکردن پێکردن بفرۆشێت بۆ ئەوەی قەرزی مارجین یەکلایی بکاتەوە.",
+      "تۆ مافت نییە هەڵبژێریت کام پشکە دەفرۆشرێت.",
+      "تۆ مافی درێژکردنەوەی ماوەی بانگ مارجینت نییە.",
+      "ڕێژەی سەروەت یەکسانە بە بایەخی بازاڕ کەمکردنەوەی قەرز، دابەشکردن بەسەر بایەخی بازاڕدا. لەبەر ئەوەی قەرز جێگیر دەبێت و بایەخی بازاڕ دەگۆڕێت، ئیمێرەجی هەژمارەکە بە دابەزینی نرخ بەخۆڕسکی بەرز دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە بانگ مارجینی تاوەکو تاک بۆ گێژاوی نەقدینەیی",
+     "t": [
+      "برۆنەرمایر و پێدەرسەن (Brunnermeier و Pedersen) لە Review of Financial Studies ساڵی 2009 دا پیشانیان دا کە مامەڵەکاران نەقدینەی بازاڕ دابین دەکەن و تواناکەیان دەبەسترێتەوە بە دەستگەیشتن بە دابینکردنی داراییەوە؛ کاتێک مارجینەکان دەبنە هۆی ناجێگیری، نەقدینەی بازاڕ و نەقدینەی دابینکردنی دارایی یەکدی بەهێز دەکەن و «گێژاوی نەقدینە» پێکهاتەی بۆ دروست دەبێت.",
+      "جیناکۆپلۆس (Geanakoplos) لە «سوڕی ئیمێرەج» دا مشتومۆڵی لەسەر ئەوە کرد کە بێ دەوەردان، ئیمێرەج لە خولەکانی گەشەسەندن زۆر بەرزە و لە خولە خراپەکاندا زۆر نزمە؛ ئادریەن و شینیش پیشانیان دا کە ئیمێرەجی هەڵسەنگێنراو بە نرخی بازاڕ بە توندی هاوتەریب لەگەڵ سوڕەکەیە.",
+      "ئەلول، جۆتیکاستیرا و لاندبلاد لە بازاڕی سەروەتە داراییە کۆمپانیاکاندا پیشانیان دا کە فرۆشتنی زۆرەملێی بەهۆی کۆتوبەندی ڕێساییەوە، دابەزینی نرخ و پاشان گەڕانەوەی بەدوای خۆیدا دەهێنێت و ئەم کاریگەرییە کاتێک سەرمایەی کڕەرە ئەگەرییەکان سنووردارە توندترە؛ هەمان ئەو نەخشەیەی کە لە فرۆشتنی زۆرەملێی مارجینی پشکیشدا چاوەڕوان دەکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە کە دەبێت پێش کڕین بە مارجین بیانزانیت",
+     "t": [
+      "نرخی بانگ: ئەو بایەخەی بازاڕ کە تیایدا ڕێژەی سەروەت دەگاتە مەرجی ڕاگرتن؛ یەکسانە بە قەرز دابەش کراوە لەسەر (یەک کەمکردنەوەی ڕێژەی ڕاگرتن).",
+      "دووریی دابەزین تاوەکو بانگ: ڕێژەی دابەزین کە هەژمارەکە دەگەیەنێتە ئەو نرخە؛ بەراوردی بکە بە دابەزینە مێژووییەکانی سەروەتە داراییەکە، بۆ نموونە داڕمانی 17.1%ی پۆلێنی نیوەگەیەنەرەکان لە مانگێکدا.",
+      "ضریبی فرۆشتنی زۆرەملێ: بۆ قەرەبووکردنەوەی کورتهێنانی فرۆشتنی پشکەکان، دەبێت کورتهێنانەکە دابەش بکەیت بەسەر ڕێژەی ڕاگرتندا؛ لەبەر ئەوەی فرۆشتن هەم بایەخی بازاڕ و هەم قەرز کەم دەکاتەوە.",
+      "مەرجی ناوخۆیی برۆکەر، نەک کەمترینی 25 لەسەدی FINRA، ئاستانەی ڕاستەقینەی تۆیە؛ ئەم مەرجە ڕەنگە بۆ پشکە نوسان بەرزەکان یان چڕکراوەکان بێ ئاگاداری پێشوەختە بەرز ببێتەوە."
+     ]
+    },
+    {
+     "h": "نموونەی سەر داتای ئەمڕۆ: نرخی بانگ و بڕی فرۆشتنی زۆرەملێ",
+     "t": [
+      "گامی یەکەم، دروستکردنی پێگەی هەژمار: هەژماری خەیاڵی 100000 دۆلار پشک دەکڕێت و بەپێی Reg T نیوەی قەرز دەکات؛ قەرز 50000 دۆلار و سەروەتی پێویست 50000 دۆلارە.",
+      "گامی دووەم، نرخی بانگ: لەگەڵ ڕاگرتنی 25 لەسەد، بانگ کاتێک ڕوو دەدات کە بایەخی بازاڕ بگاتە 66666.67 دۆلار، واتە دوای دابەزینی 33.33%. لەگەڵ مەرجی ناوخۆیی 40 لەسەد، ئاستانە 83333.33 دۆلارە و دابەزینی پێویست تەنها 16.67%ە.",
+      "گامی سێیەم، سیناریۆی نیوەگەیەنەرەکان: ئەگەر بایەخی سەبەتەکە هەمەندازەی داڕمانی 17.1%ی پۆلێنی PHLX دابەزێت، بایەخی بازاڕ دەبێتە 82900 دۆلار و سەروەت دەبێتە 32900 دۆلار؛ ڕێژەی سەروەت 39.69%ە، کەمێک خوار مەرجی 40 لەسەد. سەروەتی پێویست 33160 دۆلار و کورتهێنان 260 دۆلارە.",
+      "گامی چوارەم، فرۆشتنی زۆرەملێ: ئەگەر لەجیاتی دانانی 260 دۆلار نەقد، برۆکەر پشک بفرۆشێت، سەروەت جێگیر دەبێت و دەبێت بایەخی بازاڕ بگاتە 82250 دۆلار؛ کەواتە 650 دۆلار پشک دەفرۆشرێت، واتە 2.5 هێندەی کورتهێنانی نەکدی. لە ئاستی بازاڕدا هەر ئەم ضریبەیە کە فرۆشتنی زۆرەملێ لە کورتهێنانە بچووکەکانەوە دەگۆڕێت بۆ قەبارە گەورەکان.",
+      "گامی پێنجەم، وەرگێڕان بۆ پۆلێن: ئەگەر هەمان پێکهاتەی خەیاڵی 50 لەسەد قەرز لە کۆتایی 7349.16 یەکە S&P 500 دا دروست ببێت، بانگ لەگەڵ ڕاگرتنی 25 لەسەد لە دەوروبەری 4899.44 یەکە و لەگەڵ مەرجی 40 لەسەد لە دەوروبەری 6124.30 یەکەدا ڕوو دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆتیان لێ بپارێزیت",
+     "t": [
+      "فرۆشتنی زۆرەملێ لە خراپترین نرخی ڕۆژدا، لە کەلێنی کردنەوەدا یان لەو پشکانەی کە خۆت هەڵیاننابژێریت ڕەنگە ئەنجام بدرێت؛ برۆکەر ناچار نییە پێش فرۆشتن پەیوەندیت پێوە بکات و ماوەی بانگیش شیاوی درێژکردنەوە نییە.",
+      "زیان بە مارجین دەتوانێت لە سەرمایەی سەرەکی تێپەڕ بکات: لە نموونەی سەرچاوەی فەرمیدا، ئەو پشکەی بە 50 دۆلار کڕراوە و گەیشتووەتە 15 دۆلار، لە هەژماری نەکدیدا 70 لەسەد زیانی هەیە بەڵام لە هەژماری مارجیندا زیاتر لە 100 لەسەدی سەرمایە لەدەست دەچێت و 10 دۆلار سەرەڕای قازانج قەرزار دەبیتەوە بۆ برۆکەر.",
+      "ژمارەکانی ئەم وتارە بۆ فێربوونی سازوکارەکەن و هیچ ئاستێکی پۆلێن پێشبینی ناکەن یان ئامانجی نرخ نیون. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەرجی ڕاگرتنی ناوخۆیی برۆکەر بۆ هەموو هێمایەک بپرسە، نەک تەنها کەمترینی FINRA.",
+    "نرخی بانگ و ڕێژەی دابەزین تاوەکو ئەو پێش چوونەژوورەوە هەژمار بکە.",
+    "دابەزینی مێژوویی سەروەتەکە بەراوردی بکە بە دووریی تاوەکو بانگ.",
+    "بۆ داپۆشینی کورتهێنان، نەقدی پێویست لە دەرەوەی هەژمارەکە لای خۆت دابنێ.",
+    "چڕبوونەوە لەسەر پیشەسازییەکی نوسان بەرز سنووردار بکە، چونکە مەرجی ناوخۆیی ئەو لە ناکاو دەتوانێت بەرز ببێتەوە."
+   ],
+   "mistakes": [
+    "بیروخەیاڵی ئەوەی کە برۆکەر پێش فرۆشتن بە دڵنیاییەوە پەیوەندی دەکات یان مۆڵەت دەدات.",
+    "تێکەڵکردنی مارجینی سەرەتایی Reg T لەگەڵ مارجینی ڕاگرتندا.",
+    "ژمارەکردنی کورتهێنان بێ ڕەچاوکردنی ئەوەی کە فرۆشتنی پشک چەند هێندەی کورتهێنانی نەکدییە.",
+    "گوێنەدانی تێچووی قازانجی قەرزی مارجین لە ژمارەکردنی بەرهەمدا."
+   ],
+   "terms": [
+    [
+     "Regulation T",
+     "ڕێساوەکانی بانکی ناوەندی بۆ متمانەی برۆکەری؛ سەقفی قەرز بۆ کڕینی سەروەتە داراییە مارجینەکان دیاری دەکات."
+    ],
+    [
+     "Maintenance Margin",
+     "کەمترین ڕێژەی سەروەت بۆ بایەخی بازاڕ کە دەبێت دوای کڕین بپارێزرێت."
+    ],
+    [
+     "Margin Call",
+     "داوای برۆکەر بۆ دانانی پارە یان پشک کاتێک سەروەت لە مەرجی ڕاگرتن نزمتر دەبێتەوە."
+    ],
+    [
+     "Liquidity Spiral",
+     "ئەو سوڕەی کە تیایدا فرۆشتنی زۆرەملێ نرخ دابەزێنێت و دابەزینی نرخ بانگی نوێ دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1581,5 +1763,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:15+00:00"
+  }
  }
 }

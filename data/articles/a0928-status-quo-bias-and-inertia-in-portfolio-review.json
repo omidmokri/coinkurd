@@ -381,6 +381,174 @@
      "رانش پرتفوی؛ فاصله گرفتن وزن دارایی‌ها از هدف در اثر تفاوت بازده‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Status Quo Bias and Inertia in Portfolio Review",
+   "dek": "Understand why investors leave their portfolio allocations untouched even after a volatile year, and how to measure the cost of this inertia by calculating weight drift using current data.",
+   "sections": [
+    {
+     "h": "Context: The Year That Quietly Shifted Weights",
+     "t": [
+      "Year-end is the traditional time for a portfolio review, but this year's data shows that the composition of many portfolios has shifted without any deliberate decision. The S&P 500 closed at 7,349.16 on December 21 with a one-year return of 8.48%; over the same period, gold closed at 3,607.3 USD per ounce, recording a one-year change of −17.78%. The yield on the 10-year US Treasury note stands at 5.02%.",
+      "At the same time, capital flows have been heavily skewed: about 2 trillion USD entered US funds and exchange-traded products, equity funds captured about 1.3 trillion USD—close to 70 percent of the total—and for every 1 USD of inflows into small-cap stocks, 41 USD went to large-cap stocks. This occurred while the S&P 500 also experienced an 11.6 percent decline from its October 6 peak to November 20."
+     ]
+    },
+    {
+     "h": "Concept: The \"Do Nothing\" Option as a Decision",
+     "t": [
+      "In their classic paper, Samuelson and Zeckhauser remind us that most real-world decisions, unlike textbook economic examples, feature a status quo option: doing nothing or maintaining the previous decision. They termed this disproportionate tendency to remain in the status quo the status quo bias.",
+      "In a portfolio, this bias manifests as inertia: weights drift with asset returns, and instead of returning them to the target, the investor accepts the new state as the default. The crucial point is that \"staying put\" is not cost-free; a drifted portfolio has a risk profile that differs from the initial plan.",
+      "Status quo bias differs from the disposition effect; the former is a preference for no change, while the latter is a preference for selling winners rather than losers. In portfolio review, these two often operate together."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Laboratory to Retirement Accounts",
+     "t": [
+      "Using a series of decision-making experiments, Samuelson and Zeckhauser demonstrated that individuals disproportionately cling to the status quo, and data from health insurance plan choices and faculty retirement programs showed that this bias is also pronounced in significant real-world decisions.",
+      "Madrian and Shea examined the savings behavior of employees at a large US corporation before and after the 401(k) plan was changed from voluntary enrollment to automatic enrollment. No economic features of the plan were altered, yet participation rose significantly, and a substantial portion of participants retained both the default participation rate and the default fund allocation—a behavior the authors attributed to inertia and the acceptance of defaults as investment advice.",
+      "Analyzing trading records from 10,000 accounts at a large brokerage, Odean showed that investors exhibit a strong preference for realizing gains rather than losses, and this behavior is neither explained by rebalancing incentives nor justified by subsequent portfolio performance. In other words, even when reallocations occur, their direction is frequently not rebalancing.",
+      "Fischbacher and colleagues demonstrated in an experiment that the possibility of a prior commitment to automatic selling causally reduces the disposition effect, whereas merely reminding participants of such an effect does not—a takeaway that is also important for the design of automatic rebalancing rules."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Transforming Review from a Choice into a Rule",
+     "t": [
+      "Write down your target weight and tolerance band in advance so that \"doing nothing\" does not automatically become the default option; automatic enrollment evidence shows that defaults shape behavior.",
+      "At each review, invert the question: If I were starting from zero today, would I buy these exact weights? This formulation reduces the psychological weight of the status quo.",
+      "Measure drift with a numerical metric and tie action to breaching the band, not to feelings about the market.",
+      "Entrust rebalancing execution to an automatic order or rule; calendar reminders alone are not sufficient."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: The Drift of a 70/30 Portfolio",
+     "t": [
+      "Step 1: A hypothetical 100,000 USD portfolio is constructed at the beginning of the period with 70 percent S&P 500 index equities and 30 percent gold. With a one-year return of 8.48 percent for equities and −17.78 percent for gold, the value of each component becomes as follows.",
+      "Step 2: Without any trades, the new weights have reached 75.48 percent equities and 24.52 percent gold; this represents a 5.48 percentage point drift toward equities.",
+      "Step 3: Assuming a hypothetical tolerance band of 5 percentage points, the drift has breached the band. The amount required to return to the target weight is derived from the difference between the current value of equities and 70 percent of the total value.",
+      "Step 4, the cost of inertia: If a decline matching the 11.6 percent autumn drop occurs again, this excess equity holding of 5,514.6 USD alone will generate approximately 639.69 USD in losses beyond the initial plan.",
+      "This calculation is not a prediction; it demonstrates that a drifted portfolio effectively carries more risk than the investor chose, and \"doing nothing\" is itself an allocation decision."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Mechanical rebalancing also entails costs: commissions, taxes, and selling trending assets. The tolerance band must be weighed against these costs so that inertia is not replaced by overtrading.",
+      "The target weight itself can become a psychological status quo; with changing conditions, such as a 5.02 percent yield on 10-year Treasuries, the target itself must be consciously reviewed.",
+      "Research evidence on inertia stems largely from retirement accounts and experiments, and the effect size may vary in the portfolios of active traders. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the target weight and tolerance band for each asset.",
+    "At each review, calculate the actual drift of the weights.",
+    "Ask the question \"If I were starting from zero\" for every position.",
+    "Estimate transaction costs and taxes prior to executing a rebalance.",
+    "Delegate rebalancing execution to automated rules as much as possible."
+   ],
+   "mistakes": [
+    "Treating \"doing nothing\" as a neutral and risk-free option.",
+    "Accepting default allocations as advice, as observed in automatic enrollment.",
+    "Selling winners and holding losers instead of returning weights to target.",
+    "Relying on calendar reminders without a defined execution rule."
+   ],
+   "terms": [
+    [
+     "Status Quo Bias",
+     "Status quo bias; the disproportionate tendency to maintain a previous decision or take no action."
+    ],
+    [
+     "Default Effect",
+     "Default effect; the tendency of individuals to remain in the option set for them without requiring any action on their part."
+    ],
+    [
+     "Portfolio Drift",
+     "Portfolio drift; the divergence of asset weights from their target as a result of differing returns."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لادەچوون لە دۆخی ئێستا و بێدەنگی لە پێداچوونەوەی پۆرتفۆلیۆدا",
+   "dek": "تێبگە کە بۆچی وەبەرھێنەران تەنانەت دوای ساڵێکی پڕ لە گۆڕانکاری، پێکھاتەی پۆرتفۆلیۆکەیان بە دەستنەکراوی دەھێڵنەوە و چۆن دەکرێت تێچووی ئەم بێدەنگییە بە ژماردنی لادانی کێشەکان لە داتای ئەمڕۆدا پێوانە بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵێک کە کێشەکانی بە بێدەنگی گۆڕی",
+     "t": [
+      "کۆتایی ساڵ کاتی باوی پێداچوونەوەی پۆرتفۆلیۆیە، بەڵام داتاکانی ئەمساڵ نیشان دەدەن کە پێکھاتەی زۆرێک لە پۆرتفۆلیۆکان بەبێ ھیچ بڕیارێکی ئاگایانە گۆڕاوە. پێنوێنی S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧,٣٤٩.١٦ یەکە داخرا و قازانجی ساڵانەکەی ٨.٤٨٪یە؛ لە ھەمان ماوەدا، زێڕ بە داخستنی ٣,٦٠٧.٣ دۆلار بۆ ھەر ئۆنسەیەک، گۆڕانکارییەکی ساڵانەی ١٧.٧٨٪-ی تۆمار کردووە. قازانجی قەواڵە داراییەکانی دە ساڵەی ئەمریکاش لە ٥.٠٢٪دایە.",
+      "لە ھەمان کاتدا، ڕۆیشتنی پارە بە توندی بەرەو لایەک بووە: نزیکەی ٢ تریلیۆن دۆلار چووە ناو سندوقەکان و بەرھەمە مامەڵەپێکراوەکانی ئەمریکاوە، سندوقەکانی پشک نزیکەی ١.٣ تریلیۆن دۆلار واتە نزیکەی ٧٠٪ی کۆی گشتییان ڕاکێشا و بەرامبەر بە ھەر ١ دۆلار کە چووە ناو پشکە بچووکەکان، ٤١ دۆلار چووە ناو پشکە گەورەکان. ئەمە لە کاتێکدایە کە S&P 500 لە ڕیکۆردی ٦ی تشرینی یەکەم تا ٢٠ی تشرینی دووەم ١١.٦٪ دابەزینیشی ئەزموون کرد."
+     ]
+    },
+    {
+     "h": "چەمک: بژاردەی «ھیچ مەکە» وەک بڕیارێک",
+     "t": [
+      "Samuelson و Zeckhauser لە وتارە کلاسیکییەکەیاندا بیردەخەنەوە کە زۆربەی بڕیارە ڕاستەقینەکان، بە پێچەوانەی نموونەکانی کتێبەکانی ئابووری، بژاردەیەکی دۆخی ئێستایان ھەیە: ھیچ نەکردن یان پاراستنی بڕیاری پێشوو. ئەوان ئەم ئاراستە ناڕێژەییە بۆ مانەوە لە دۆخی ئێستایان ناونا لادانی دۆخی ئێستا (Status Quo Bias).",
+      "لە پۆرتفۆلیۆدا، ئەم لادانە بە شێوەی بێدەنگی (Inertia) دەردەکەوێت: کێشەکان لەگەڵ قازانجی سەرمایەکان لادان (Drift) پەیدا دەکەن و وەبەرھێنەر لە جیاتی گەڕاندنەوەیان بۆ ئامانج، دۆخی نوێ وەک پێشفرض قبوڵ دەکات. خاڵی گرنگ ئەوەیە کە «مانەوە» بێ تێچوو نییە؛ پۆرتفۆلیۆی لاداو پرۆفایلێکی مەترسی جیاواز لە بەرنامەی سەرەتایی ھەیە.",
+      "لادانی دۆخی ئێستا لەگەڵ کاریگەری ئارەزوومەندانە جیاوازە؛ یەکەمیان پێشخستنی نەگۆڕانە و دووەمیان پێشخستنی فرۆشتنی براوەکان لە جیاتی دۆڕاوەکانە. لە پێداچوونەوەی پۆرتفۆلیۆدا، ئەم دووانە زۆرجار پێکەوە کار دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە تاقیگەوە تا ھەژمارەکانی خانەنشینی",
+     "t": [
+      "Samuelson و Zeckhauser بە کۆمەڵێک تاقیکردنەوەی بڕیاردان نیشانیان دا کە تاکەکان بە شێوەیەکی ناڕێژەیی بە دۆخی ئێستاوە دەنووسێن و داتاکانی ھەڵبژاردنی پلانی بیمەی تەندروستی و بەرنامەکانی خانەنشینی ئەندامانی دەستەی فێرکاری نیشانی دا کە ئەم لادانە لە بڕیارە گرنگە ڕاستەقینەکانیشدا بەرچاوە.",
+      "Madrian و Shea ڕەفتاری پاشەکەوتی کارمەندانی کۆمپانیایەکی گەورەی ئەمریکییان پێش و پاش گۆڕانی پلانی 401(k) لە تۆمارکردنی خۆویستانە بۆ تۆمارکردنی خۆکار لێکۆڵینەوە کرد. ھیچ تایبەتمەندییەکی ئابووری پلانەکە نەگۆڕا، بەڵام بەشداریکردن بە شێوەیەکی بەرچاو بەرز بووەوە و بەشێکی بەرچاو لە بەشداربووان ھەم ڕێژەی بەشداریکردنی پێشفرض و ھەم تەرخانکردنی سندوقی پێشفرضیان پاراست؛ ڕەفتارێک کە نووسەران دایان پاڵ بێدەنگی و وەرگرتنی پێشفرض وەک ڕێنمایی وەبەرھێنان.",
+      "Odean بە شیکاری تۆمارە مامەڵەییەکانی ١٠,٠٠٠ ھەژمار لە کارگێڕییەکی گەورەدا نیشانی دا وەبەرھێنەران ئارەزوویەکی بەھێزیان بۆ بەدیھێنانی قازانج لە جیاتی زیان ھەیە و ئەم ڕەفتارە نە بە پاڵنەری ھاوسەنگکردنەوە ڕوون دەکرێتەوە و نە بە ئەنجامی دواتری پۆرتفۆلیۆ پاساو دەدرێت. واتە کاتێک گۆڕانکاری ڕوو دەداتیش، ئاراستەکەی زۆرجار ھاوسەنگکردنەوە نییە.",
+      "Fischbacher و ھاوکارانی لە تاقیکردنەوەیەکدا نیشانیان دا ئەگەری بەڵێنی پێشوەختە بۆ فرۆشتنی خۆکار، کاریگەری ئارەزوومەندانە بە شێوەیەکی ھۆکاری کەمدەکاتەوە بەڵام بیرخستنەوەی ڕووت کاریگەری وای نییە؛ پەیامێک کە بۆ دیزاینی یاساکانی ھاوسەنگکردنەوەی خۆکاریش گرنگە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: گۆڕینی پێداچوونەوە لە ھەڵبژاردنەوە بۆ یاسا",
+     "t": [
+      "کێشی ئامانج و مەودای بەرگەگرتن لە پێشەوە بنووسە تا «ھیچ نەکردن» بە خۆکار بژاردەی پێشفرض نەبێت؛ بەڵگەکانی تۆمارکردنی خۆکار نیشان دەدەن کە پێشفرضەکان ڕەفتار دروست دەکەن.",
+      "لە ھەر پێداچوونەوەیەکدا، پرسیارەکە پێچەوانە بکەرەوە: ئەگەر ئەمڕۆ لە سفرەوە دەستم پێ دەکرد، ھەمان کێشم دەکڕی؟ ئەم داڕشتنە کێشی دۆخی ئێستا لە مێشکدا کەمدەکاتەوە.",
+      "لادان بە پێوەرێکی ژمارەیی بپێوە و کردارەکە بە تێپەڕین لە مەوداکە ببەستەوە، نەک بە ھەستکردن بەرامبەر بە بازاڕ.",
+      "جێبەجێکردنی ھاوسەنگکردنەوە بە فەرمان یان یاسایەکی خۆکار بسپێرە؛ بیرخستنەوەی ساڵنامەیی بە تەنیا بەس نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لادانی پۆرتفۆلیۆیەکی ٧٠/٣٠",
+     "t": [
+      "ھەنگاوی ١: پۆرتفۆلیۆیەکی گریمانەیی ١٠٠,٠٠٠ دۆلاری بە ٧٠٪ پشکی پێنوێنی S&P 500 و ٣٠٪ زێڕ لە سەرەتای ماوەکەدا دروست کراوە. بە قازانجی ساڵانەی ٨.٤٨٪ بۆ پشک و ١٧.٧٨٪- بۆ زێڕ، بەھای ھەر بەشێک بەم شێوەیە دەبێت.",
+      "ھەنگاوی ٢: کێشە نوێیەکان بەبێ ھیچ مامەڵەیەک گەیشتووەتە ٧٥.٤٨٪ پشک و ٢٤.٥٢٪ زێڕ؛ واتە لادانێکی ٥.٤٨ یەکەی سەدی بەرەو پشک.",
+      "ھەنگاوی ٣: بە مەودای بەرگەگرتنی گریمانەیی ٥ یەکەی سەدی، لادانەکە لە مەوداکە تێپەڕیوە. بڕی پێویست بۆ گەڕانەوە بۆ کێشی ئامانج لە جیاوازی بەھای ئێستای پشک و ٧٠٪ی بەھای کۆی گشتی بەدەست دێت.",
+      "ھەنگاوی ٤، تێچووی بێدەنگی: ئەگەر دابەزینێک بە ئەندازەی دابەزینی ١١.٦٪ی پاییز دووبارە ڕوو بدات، ھەمان ٥,٥١٤.٦ دۆلار زیادەی پشک بە تەنیا نزیکەی ٦٣٩.٦٩ دۆلار زیانی زیادە لەسەر بەرنامەی سەرەتایی دروست دەکات.",
+      "ئەم ژماردنە پێشبینی نییە؛ نیشان دەدات کە پۆرتفۆلیۆی لاداو بە کردەوە مەترسییەکی زیاتر لەوەی وەبەرھێنەر ھەڵبژاردبوو ھەڵدەگرێت و «کاری نەکردن» خۆی بڕیارێکی تەرخانکردنە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو ھەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "ھاوسەنگکردنەوەی میکانیکی تێچووشی ھەیە: کرێ، باج و فرۆشتنی سەرمایەی لە حاڵی ڕۆیشتندا. مەودای بەرگەگرتن دەبێت بەم تێچووانە بپێورێت تا بێدەنگی جێگەی خۆی بە زۆر مامەڵەکردن نەدات.",
+      "کێشی ئامانج خۆی لەوانەیە ببێتە دۆخی ئێستای مێشکی؛ بە گۆڕانی بارودۆخ، وەک قازانجی ٥.٠٢٪ی قەواڵە داراییەکانی دە ساڵە، خودی ئامانجەکەش دەبێت بە ئاگاییەوە پێداچوونەوەی بۆ بکرێت.",
+      "بەڵگە توێژینەوەییەکان دەربارەی بێدەنگی بە پلەی یەکەم لە ھەژمارەکانی خانەنشینی و تاقیکردنەوەکانەوە دێت و قەبارەی کاریگەرییەکە لە پۆرتفۆلیۆی مامەڵەکارانی چالاکدا دەکرێت جیاواز بێت. ئەم بابەتە فێرکارییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کێشی ئامانج و مەودای بەرگەگرتنی ھەر سەرمایەیەک بنووسە.",
+    "لە ھەر پێداچوونەوەیەکدا، لادانی ڕاستەقینەی کێشەکان بە ژماردن بپێوە.",
+    "پرسیاری «ئەگەر لە سفرەوە دەستم پێ دەکرد» بۆ ھەر پێگەیەک بپرسە.",
+    "تێچووی مامەڵە و باج پێش جێبەجێکردنی ھاوسەنگکردنەوە مەزەندە بکە.",
+    "جێبەجێکردنی ھاوسەنگکردنەوە تا دەکرێت بە یاسایەکی خۆکار بسپێرە."
+   ],
+   "mistakes": [
+    "تێگەیشتن لە «ھیچ نەکردن» وەک بژاردەی بێلایەن و بێ مەترسی.",
+    "قبوڵکردنی تەرخانکردنی پێشفرض وەک ڕێنمایی، وەک ئەوەی لە تۆمارکردنی خۆکاردا بینرا.",
+    "فرۆشتنی براوەکان و ھێشتنەوەی دۆڕاوەکان لە جیاتی گەڕاندنەوەی کێشەکان بۆ ئامانج.",
+    "پشت بەستن بە بیرخستنەوەی ساڵنامەیی بەبێ یاسایەکی جێبەجێکردنی دیاریکراو."
+   ],
+   "terms": [
+    [
+     "Status Quo Bias",
+     "لادانی دۆخی ئێستا؛ ئاراستەی ناڕێژەیی بۆ پاراستنی بڕیاری پێشوو یان ئەنجامنەدانی ھیچ کارێک."
+    ],
+    [
+     "Default Effect",
+     "کاریگەری پێشفرض؛ مانەوەی تاکەکان لە بژاردەیەکدا کە بەبێ کرداری ئەوان بۆیان دیاری کراوە."
+    ],
+    [
+     "Portfolio Drift",
+     "لادانی پۆرتفۆلیۆ؛ دوورکەوتنەوەی کێشی سەرمایەکان لە ئامانج بەھۆی جیاوازی قازانجەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2071,5 +2239,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:09+00:00"
+  }
  }
 }

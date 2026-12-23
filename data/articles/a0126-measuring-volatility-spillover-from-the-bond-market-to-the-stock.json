@@ -420,6 +420,95 @@
      "تجزیهٔ واریانس خطای پیش‌بینی که به ترتیب متغیرها در مدل حساس نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility spillover from the bond market to the stock market",
+   "dek": "A theoretical and practical guide to measuring volatility spillover from Treasury bonds to stocks: learn how the Diebold-Yilmaz spillover index is constructed from forecast error variance decomposition, how to interpret the directional contribution of bonds to stock volatility, and how to convert it into portfolio-realized risk using MOVE and VIX indices on this week's data.",
+   "sections": [
+    {
+     "h": "Context: A volatile week for bonds and the rapid cooling of stock volatility",
+     "t": [
+      "The week ending December 12 was the second-worst week of 2026 for U.S. stocks: the Dow Jones fell 1,767 points, with reports attributing this to a hawkish Federal Reserve, sticky 3.7% inflation, and uncertainty regarding AI infrastructure financing. In the same week, the 10-year Treasury yield fell 13 basis points to 4.88%.",
+      "The following week, the trend reversed: the 10-year yield jumped 10 basis points to close at 4.98% on Friday, December 18, while the S&P 500 rose about 3.3% and the Nasdaq 100 rose about 5.8%. According to FRED data, the VIX index fell from 25.40 on December 15 to 17.39 on December 18 and 17.00 on December 21.",
+      "Based on site data, the S&P 500 closed at 7349.16 on December 21 with a weekly gain of 5.22%, the VIX at 17.0 with a weekly change of -30.92%, and the 10-year yield at 5.02%. This means implied stock volatility subsided, but rate levels remained high and dynamic; the same situation that makes the question \"Does volatility spill over from bonds to stocks?\" practical."
+     ]
+    },
+    {
+     "h": "Concept: Spillover is the contribution of shocks in one market to the forecast error of another market",
+     "t": [
+      "Diebold and Yilmaz proposed a simple measure for the interdependence of asset returns and volatility that measures return spillover and volatility spillover separately. The logic is: decompose the forecast error variance of stock volatility into the share of shocks from stocks themselves and the share of shocks from other markets; the latter share is the spillover to stocks.",
+      "In the 2012 version, a generalized vector autoregression framework was used so that the variance decomposition would not be sensitive to the ordering of variables, and in addition to total spillover, \"directional\" spillover was defined: how much volatility moves from bonds to stocks and how much vice versa; the difference between these two is the net spillover.",
+      "For bond volatility, the MOVE index, sometimes called the \"bond VIX,\" measures the implied volatility of yields from a basket of one-month options on 2-, 5-, 10-, and 30-year bonds and is updated daily; its unit is annual basis points."
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility spillover has no trend, it has jumps",
+     "t": [
+      "In their application to 19 global stock markets, Diebold and Yilmaz found that return spillover has a mild, upward trend without jumps, but volatility spillover has no trend and exhibits clear jumps. Therefore, the spillover measure should be read as event-driven, not as a long-term average.",
+      "In a 2012 study on daily volatility spillover among U.S. stocks, bonds, currencies, and commodities from January 1999 to January 2010, spillover between markets was very limited before the 2007 financial crisis and increased as the crisis intensified; especially after the collapse of Lehman Brothers in September 2008, significant spillover occurred from stocks to other markets.",
+      "Biele, Bekart, and Engelbrecht showed with a dynamic factor model that macroeconomic fundamentals have a small share in explaining the correlation between stock and bond returns, and the factor model fails especially in fitting covariances. Forbes and Rigobon also remind us that the correlation coefficient is conditional on market volatility and, without adjustment, we mistakenly call the increase in correlation during a high-volatility period a spillover."
+     ]
+    },
+    {
+     "h": "Analytical framework: From implied indices to the spillover table",
+     "t": [
+      "Construct two daily series: stock volatility (VIX or S&P 500 realized volatility) and bond volatility (MOVE or 10-year yield realized volatility).",
+      "Fit a vector autoregression on the logarithm of volatilities and take the generalized variance decomposition for a horizon of, for example, 10 days.",
+      "Plot the directional contribution of bonds to stocks, stocks to bonds, and net spillover in a rolling window to observe the jumps.",
+      "Read the signal as a combination: the relationship between MOVE and VIX is incomplete, and it is better to be one of several inputs, not an independent trading signal."
+     ]
+    },
+    {
+     "h": "Example on today's data: Implied volatility and a hypothetical spillover table",
+     "t": [
+      "Step 1, drop in implied stock volatility: VIX went from 25.40 to 17.00, meaning a change of -33.07% in 4 trading days.",
+      "Step 2, conversion to daily movement: Using the rule of thumb of dividing by 16 (the approximate square root of the number of trading days in a year), a VIX of 17.00 means an expected daily movement of about 1.06% for the S&P 500; for a hypothetical $100,000 portfolio, about $1,060.",
+      "Step 3, bond volatility in the same language: MOVE was reported at about 55 in late 2025 and about 115 in early 2026; with the same rule, the expected daily movement of the yield had reached from 3.44 to 7.19 basis points, meaning 2.09 times.",
+      "Step 4, hypothetical spillover table: Assume that in the 10-day horizon variance decomposition, 80% of the stock volatility forecast error variance comes from itself and 20% from bonds, and for bonds, 90% from itself and 10% from stocks. The total spillover index is 15%.",
+      "Step 5, net spillover: Bonds give 20 units to stocks and take 10 units; the net spillover of bonds is positive 10, meaning bonds are a \"net transmitter\" of volatility.",
+      "Step 6, translation to portfolio risk: If 20% of daily stock variance comes from bonds, out of the dollar daily variance of 1,123,600 (the square of 1,060), the bond share is 224,720. This share can be managed with rate hedging or duration reduction, not with stock hedging."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Implied market indices show \"expected\" volatility and can move sharply; MOVE jumped about 29.69% in one week in September 2026. A spillover table estimated with data from a quiet period underestimates such jumps.",
+      "The model result is sensitive to the forecast horizon, window length, and number of lags; always compare several settings and adjust high-volatility period correlations for the volatility effect.",
+      "Statistical spillover is not necessarily a causal relationship; both markets may react to a single macro news item. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have aligned the stock and bond volatility series with a single frequency and closing time.",
+    "I have used generalized variance decomposition so that the result is not dependent on the ordering of variables.",
+    "I have observed the directional and net spillover in a rolling window.",
+    "I have tested the sensitivity of the result to the horizon and window length.",
+    "I have hedged the bond share in portfolio risk with rate instruments, not stocks."
+   ],
+   "mistakes": [
+    "Equating the jump in correlation during a high-volatility period with spillover.",
+    "Reading the long-term average of volatility spillover, while this measure is jumpy.",
+    "Independent use of the MOVE to VIX ratio as a trading signal.",
+    "Causal interpretation of statistical spillover without examining common news."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "The share of shocks from other markets in the forecast error variance of a market's volatility, from vector autoregression variance decomposition."
+    ],
+    [
+     "Directional Spillover",
+     "The spillover that reaches from a specific market to another; the difference between given and received spillover is net spillover."
+    ],
+    [
+     "MOVE Index",
+     "Implied volatility of U.S. Treasury yields from one-month options on 2- to 30-year maturities."
+    ],
+    [
+     "Generalized Variance Decomposition",
+     "Forecast error variance decomposition that is not sensitive to the ordering of variables in the model."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2166,5 +2255,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:23+00:00"
+  }
  }
 }

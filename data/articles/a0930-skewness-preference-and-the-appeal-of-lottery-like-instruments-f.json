@@ -375,6 +375,174 @@
      "سهم ارزان، پرنوسان و پرچولگی که از نظر ساختار بازده به بلیت لاتاری شبیه است."
     ]
    ]
+  },
+  "en": {
+   "title": "Skewness Preference and the Appeal of Lottery-Like Instruments for Retail Traders",
+   "dek": "Learn why retail traders pay more than expected value for low-probability, extremely high-payoff instruments—from zero-day-to-expiration options to prediction market contracts—and how to quantify this lottery premium using this week's data.",
+   "sections": [
+    {
+     "h": "Context: The Boom in Zero-Day Options and Prediction Markets",
+     "t": [
+      "According to Cboe data, zero-day-to-expiration (0DTE) options trading volume reached a record daily average of 24.2 million contracts in Q3 2026, accounting for approximately 36% of total options volume. In December, Cboe reported that 0DTE accounted for roughly 64% of SPX options trading this year, with retail participation making up 55% to 60%, and the share of retail accounts authorized for options rising from 4%–8% to 15%–17%.",
+      "Simultaneously, on the Kalshi prediction market, the option for a \"rate hike of more than 25 bps\" for the January Fed meeting traded at a 2-cent ask price, implying a 1% probability. In the Bitcoin market, which closed at $48,033.77 on December 22, Coinbase reported option positioning concentrated at deep out-of-the-money strike prices such as $80,000. The S&P 500 index, the underlying asset for SPX options, closed at 7,349.16 and the VIX index closed at 17.0 in the latest site record."
+     ]
+    },
+    {
+     "h": "Concept: Positive Skewness and the Price of Hope",
+     "t": [
+      "Skewness measures the asymmetry of a return distribution. A lottery-like instrument exhibits extreme positive skewness: in most instances a small amount is lost, while in a rare instance a multi-fold gain is realized. Skewness preference refers to the willingness to accept a negative expected return in exchange for this small probability of a large payoff.",
+      "Cumulative prospect theory provides the psychological explanation for this behavior: individuals overweight small probabilities, making them risk-seeking for low-probability gains and risk-averse for low-probability losses. This is the fourfold pattern of risk documented by Tversky and Kahneman.",
+      "Being lottery-like is a feature of the payoff structure, not the name of the instrument. A volatile small-cap stock, an out-of-the-money option, or a low-probability binary contract can all be lottery-like."
+     ]
+    },
+    {
+     "h": "Research Evidence: Who Buys Lotteries and What Price Do They Pay",
+     "t": [
+      "Tversky and Kahneman (1992) estimated the median exponent of the value function at 0.88 and the median loss aversion coefficient at 2.25, confirming the fourfold pattern: risk-seeking for low-probability gains and risk-aversion for low-probability losses.",
+      "Kumar (2009) showed that a propensity to gamble is correlated with investment decisions: socio-economic characteristics that explain higher spending on lotteries also predict the holding of lottery-like stocks; lottery-like investments are higher in regions with more favorable lottery environments; and state lotteries and lottery-like stocks attract very similar socio-economic clienteles.",
+      "Bali, Cakici, and Whitelaw (2011) found this same preference in stock pricing: the relationship between the previous month's maximum daily return (MAX) and future returns is negative and significant, with the raw and risk-adjusted return difference between the lowest and highest MAX deciles exceeding 1% per month; a result that persists after controlling for size, book-to-market, momentum, liquidity, and skewness. Put simply, stocks that resemble \"lottery tickets\" are, on average, bought at elevated prices.",
+      "The cost of this behavior is visible in real account data: Odean (1999) showed that the average return of securities purchased by retail investors was 3.3 percent lower than that of securities sold, and Barber and Odean (2001) found that excessive trading reduced the net returns of men by 2.65 percentage points annually and women by 1.72 percentage points."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Quantifying the Lottery Premium in Four Steps",
+     "t": [
+      "Estimate the probability of the favorable outcome from an independent source (broader market implied pricing, historical data, or a model), rather than from the instrument's own price.",
+      "Calculate the expected value by multiplying the probability by the payout and compare it to the price; the difference is the lottery premium.",
+      "Calculate the probability of total capital loss over repeated trades; in repetition, a lottery-like instrument erodes capital rather than building wealth.",
+      "Determine the share of total capital allocated to such instruments in advance as a fixed numerical amount, so that the decision is not influenced by the overweighting of small probabilities."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Kalshi 2-Cent Contract and Deep Out-of-the-Money Bitcoin Options",
+     "t": [
+      "Step 1, Expected Value: The \"rate hike of more than 25 bps\" contract pays 100 cents upon occurrence. With a 1% probability, the expected value is 100 × 1%, which is 1 cent, whereas the ask price is 2 cents; the expected return is (1 − 2) ÷ 2, or negative 50 percent.",
+      "Step 2, Hidden Fee: The sum of the yes and no prices for this option is 2 + 99, or 101 cents, and the sum of the yes prices for three outcomes is also 78 + 21 + 2, or 101 cents; this 1 extra cent is the market margin paid by the buyer of both sides.",
+      "Step 3, Skewness: For a binary outcome with a 1% probability, the skewness equals (1 − 2 × 0.01) ÷ sqrt(0.01 × 0.99), which is approximately 9.85; a heavily right-skewed distribution, exactly what skewness preference mentally rewards.",
+      "Step 4, Repetition: If someone buys 100 independent similar contracts (hypothetically), they pay 200 cents and the expected value received is 100 cents; and the probability that none of them win is 0.99 to the power of 100, which is approximately 36.6 percent.",
+      "Step 5, Bitcoin: With the price at $46,716 at the time of the Coinbase report, reaching the $80,000 strike price required a growth of (80,000 ÷ 46,716 − 1), or approximately 71.25 percent, all by the December 25 expiration. Such a call option looks cheap, but its payoff structure is that of a lottery."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "A lottery-like instrument with a negative expected value leads to capital erosion over long repetitions; following the gambler's ruin logic, a player with finite wealth in a negative expected value game eventually goes bankrupt.",
+      "A platform's stated probability is derived from prices itself and may carry the same bias; an independent probability is necessary to measure the lottery premium.",
+      "Ease of access to options and binary contracts does not reduce behavioral risk; the rapid growth of retail participation in 0DTE is precisely where this bias has its greatest effect. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have estimated the outcome probability from a source separate from the instrument's price.",
+    "You have calculated the expected value and market margin prior to trading.",
+    "You are aware of the probability of total capital loss in repetition.",
+    "You have established a fixed capital allocation cap for high-skewness instruments.",
+    "You have documented the expiration date and the distance of the strike price from the spot price in percentage terms."
+   ],
+   "mistakes": [
+    "Confusing a \"cheap\" price with a \"valuable\" instrument.",
+    "Judging based on a few memorable large wins while ignoring numerous small losses.",
+    "Ignoring market margin and commissions in binary contracts.",
+    "Increasing trade frequency in the hope of recovering losses, which evidence shows reduces net returns."
+   ],
+   "terms": [
+    [
+     "Skewness",
+     "A metric of return distribution asymmetry; positive skewness signifies a long tail toward large, low-probability gains."
+    ],
+    [
+     "Probability Weighting",
+     "The mental overweighting of probabilities in cumulative prospect theory, which perceives small probabilities as unrealistically large."
+    ],
+    [
+     "Lottery-type Stock",
+     "A cheap, volatile, highly skewed asset that resembles a lottery ticket in its payoff structure."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەسەندکردنی چەماوەیی و سەرنجڕاکێشیی ئامرازەکانی وەک تیروپشک بۆ مامەڵەکارانی تاک",
+   "dek": "فێربن بۆچی مامەڵەکارانی تاک بۆ ئامرازەکان بە ئەگەری کەم و قازانجی زۆر گەورە، لە بژاردەکانی ڕۆژی کۆتاییهاتنەوە تا گرێبەستەکانی بازاڕی پێشبینی، زیاتر لە بەهای چاوەڕوانکراو پارە دەدەن و چۆن ئەم «پریمەمی تیروپشکە» بە داتاکانی ئەم هەفتەیە پێوانە بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بووژانەوەی بژاردەکانی ڕۆژی کۆتاییهاتن و بازاڕەکانی پێشبینی",
+     "t": [
+      "بەپێی ڕاپۆرتی Cboe، قەبارەی مامەڵەی بژاردەکانی ڕۆژی کۆتاییهاتن (0DTE) لە چارەکی سێیەمی 2026 گەیشتە ڕیکۆردی تێکڕای ڕۆژانەی 24.2 ملیۆن گرێبەست، کە نزیکەی 36 لەسەدی کۆی قەبارەی بژاردەکانە. لە کانوونی یەکەمدا، Cboe ڕایگەیاند 0DTE ئەمساڵ نزیکەی 64 لەسەدی مامەڵەکانی بژاردەی SPX پێکدەهێنێت، 55 تا 60 لەسەدی ئەوە تاک بووە و پشکی هەژمارە تاکەکانی خاوەن مۆڵەتی بژاردە لە 4 تا 8 لەسەدەوە گەیشتووەتە 15 تا 17 لەسەد.",
+      "هاوکات، لە بازاڕی پێشبینی Kalshi، بژاردەی «بەرزبوونەوەی زیاتر لە 25 خاڵی بنەڕەتی» بۆ دانیشتنی کانوونی دووەمی فیدراڵ ڕیزێرف بە ئەگەری ڕاگەیەندراوی 1 لەسەد، نرخی کڕینی 2 سەنتی هەبوو. لە بازاڕی بیتکۆینیشدا، کە لە 22ی کانوونی یەکەم لەسەر 48,033.77 دۆلار داخرا، Coinbase سەرنجی پێگەی بژاردەکانی لەسەر نرخەکانی جێبەجێکردنی دوور وەک 80,000 دۆلار ڕاگەیاند. پێنوێنی S&P 500، دارایی بنەڕەتی بژاردەکانی SPX، لە دوایین تۆماری ماڵپەڕەکە لەسەر 7,349.16 و پێنوێنی VIX لەسەر 17.0 داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: چەماوەیی ئەرێنی و نرخی ئومێد",
+     "t": [
+      "چەماوەیی (Skewness) نایەکسانی دابەشبوونی قازانج دەپێوێت. ئامێری وەک تیروپشک چەماوەیی ئەرێنی توندی هەیە: لە زۆربەی حاڵەتەکاندا بڕێکی کەم لەدەست دەچێت و لە حاڵەتێکی دەگمەندا، قازانجێکی چەند قات بەدەست دێت. پەسەندکردنی چەماوەیی (Skewness Preference) واتە ئامادەیی بۆ قبوڵکردنی قازانجی چاوەڕوانکراوی نەرێنی لە بەرامبەر هەر ئەو ئەگەرە بچووکەی قازانجی گەورە.",
+      "تیۆریی دیدگای کۆکراوە ڕوونکردنەوەی دەروونی ئەم ڕەفتارە دەدات: مرۆڤەکان ئەگەرە بچووکەکان زیاتر لە ڕاستی کێش دەکەن، و هەر بۆیە لە قازانجە کەم ئەگەرەکاندا ریسکپەزیر و لە زیانە کەم ئەگەرەکاندا ریسک-گورین. ئەمە هەمان نەخشی چوارینەی ریسکە کە تڤێرسکی و کانێمان تۆماریان کرد.",
+      "تیروپشک-ئاساییبوون تایبەتمەندی پێکهاتەی قازانجە، نەک ناوی ئامرازەکە. پشکێکی بچووکی پڕنۆسان، بژاردەیەکی دوور لە پارە یان گرێبەستێکی دووانەیی کەم ئەگەر، هەموویان دەکرێت تیروپشک-ئاسا بن."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کێ تیروپشک دەکڕێت و چ بەهایەک دەدات",
+     "t": [
+      "تڤێرسکی و کانێمان (1992) ناوەندی توانای تابیعی بەهایان 0.88 و ناوەندی کۆفیێنتی زیان-گورینیان 2.25 مەزەندە کرد و نەخشی چوارینەیان پشتڕاست کردەوە: ریسکپەزیری بۆ قازانجە کەم ئەگەرەکان و ریسک-گورینی بۆ زیانە کەم ئەگەرەکان.",
+      "کومار (2009) نیشانی دا ئارەزوو بۆ قومارکردن لەگەڵ بڕیارەکانی وەبەرهێنان پەیوەستە: تایبەتمەندییە کۆمەڵایەتی-ئابوورییەکان کە تێچووی زیاتر لە تیروپشک ڕووندەکەنەوە، هەڵگرتنی پشکە تیروپشک-ئاساکانیش پێشبینی دەکەن، وەبەرهێنانی تیروپشک-ئاسا لەو ناوچانەی ژینگەی تیروپشکی گونجاوتر هەیە زیاترە و تیروپشکە دەوڵەتییەکان و پشکە تیروپشک-ئاساکان کڕیاری کۆمەڵایەتی-ئابووری زۆر هاوشێوە ڕادەکێشن.",
+      "بالی، چاکیجی و وایتلا (2011) هەمان پەسەندکردنیان لە نرخاندنی پشکەکاندا دۆزییەوە: پەیوەندی زۆرترین قازانجی ڕۆژانەی مانگی ڕابردوو (MAX) لەگەڵ قازانجی داهاتوو نەرێنی و واتادارە و جیاوازی قازانجی خاو و ڕێکخراو بە ریسکی نێوان دەیەی کەمترین و زۆرترین MAX زیاتر لە 1 لەسەد لە مانگێکدایە؛ ئەنجامێک کە دوای کۆنترۆڵکردنی قەبارە، بەهای دەفتەری بۆ بازاڕ، مۆمێنتۆم، نەقدینەیی و چەماوەیی هەر ماوەتەوە. بە زمانی سادە، ئەو پشکانەی وەک «بلیتی تیروپشک» دەردەکەون، بە تێکڕا گران دەکڕدرێن.",
+      "تێچووی ئەم ڕەفتارە لە داتاکانی هەژمارە ڕاستەقینەکاندا دەبینرێت: ئۆدین (1999) نیشانی دا قازانجی تێکڕای ئەو کاغەزانەی لەلایەن وەبەرهێنەرانی تاکەوە کڕدراون 3.3 لەسەد کەمتر بووە لەو کاغەزانەی فرۆشراون، و باربەر و ئۆدین (2001) بۆیان دەرکەوت مامەڵەی زیاد لە پێویست، قازانجی پوختی پیاوانی ساڵانە 2.65 خاڵی سەدی و ژنانی 1.72 خاڵی سەدی کەم کردووەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی پریمەمی تیروپشک لە چوار هەنگاودا",
+     "t": [
+      "ئەگەری دەرەنجامی دڵخواز لە سەرچاوەیەکی سەربەخۆ (نرخی ناڕاستەوخۆی بازاڕی بەرفراوانتر، داتاکانی مێژوویی یان مۆدێل) مەزەندە بکەن، نەک لە نرخی خودی ئامرازەکە.",
+      "بەهای چاوەڕوانکراو بە لێکدانی ئەگەر لە پێدان حیساب بکەن و لەگەڵ نرخ بەراورد بکەن؛ جیاوازییەکە، پریمەمی تیروپشکە.",
+      "ئەگەری لەدەستچوونی کۆی بڕەکە لە دووبارەکردنەوەی مامەڵەکان حیساب بکەن؛ ئامێری تیروپشک-ئاسا لە دووبارەکردنەوەدا، زیاتر لەوەی سەروەت دروست بکات، سەرمایە دەخورێنێت.",
+      "پشکی کۆی سەرمایەی کە بۆ ئەم جۆرە ئامرازانە تەرخان دەکەن لە پێشەوە و بە شێوەی ژمارەی جێگیر دیاری بکەن تا بڕیارەکە لەژێر کاریگەری کێشکردنی زیاد لە پێویستی ئەگەرە بچووکەکان نەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گرێبەستی 2 سەنتی Kalshi و بژاردەی دووری بیتکۆین",
+     "t": [
+      "هەنگاوی 1، بەهای چاوەڕوانکراو: گرێبەستی «بەرزبوونەوەی زیاتر لە 25 خاڵی بنەڕەتی» لە حاڵەتی ڕوویدا 100 سەنت دەدات. بە ئەگەری 1 لەسەد، بەهای چاوەڕوانکراو 100 × 1% واتە 1 سەنتە، لە کاتێکدا نرخی کڕین 2 سەنتە؛ قازانجی چاوەڕوانکراو (1 − 2) ÷ 2 واتە نەرێنی 50 لەسەد.",
+      "هەنگاوی 2، کرێی شاراوە: کۆی نرخەکانی بەڵێ و نەخێری هەمان بژاردە 2 + 99 واتە 101 سەنتە و کۆی نرخەکانی بەڵێی سێ دەرەنجامەکەش 78 + 21 + 2 واتە 101 سەنتە؛ ئەم 1 سەنتە زیادەیە، حاشییەی بازاڕە کە کڕیار هەردوو لایەنەکە دەیدات.",
+      "هەنگاوی 3، چەماوەیی: بۆ دەرەنجامی دووانەیی بە ئەگەری 1 لەسەد، چەماوەیی یەکسانە بە (1 − 2 × 0.01) ÷ ڕەگی دووجای(0.01 × 0.99) واتە نزیکەی 9.85؛ دابەشبوونێکی بە توندی چەماوە بۆ ڕاست، بە وردی هەمان شتێک کە پەسەندکردنی چەماوەیی پاداشتی دەروونی پێ دەدات.",
+      "هەنگاوی 4، دووبارەکردنەوە: ئەگەر کەسێک 100 گرێبەستی سەربەخۆی هاوشێوە بکڕێت (خەیاڵی)، 200 سەنت دەدات و بەهای چاوەڕوانکراوی وەرگیراو 100 سەنتە؛ و ئەگەری ئەوەی هیچ کامیان براوە نەبن 0.99 بە توانای 100 واتە نزیکەی 36.6 لەسەد.",
+      "هەنگاوی 5، بیتکۆین: بە نرخی 46,716 دۆلار لە کاتی ڕاپۆرتی Coinbase، گەیشتن بە نرخی جێبەجێکردنی 80,000 دۆلار پێویستی بە گەشەی (80,000 ÷ 46,716 − 1) واتە نزیکەی 71.25 لەسەد بوو، ئەویش تا کۆتاییهاتنی 25ی کانوونی یەکەم. ئەم جۆرە بژاردەی کڕینە هەرزان دەردەکەوێت، بەڵام پێکهاتەی قازانجەکەی هەمان تیروپشکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ریسک و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ئامێری تیروپشک-ئاسا بە بەهای چاوەڕوانکراوی نەرێنی، لە دووبارەکردنەوەی درێژخایەندا دەبێتە هۆی داخورانی سەرمایە؛ بەپێی لۆژیکی مایەپووچبوونی قومارچی، یاریزانێک بە سەروەتی سنووردار لە یارییەک بە بەهای چاوەڕوانکراوی نەرێنی لە کۆتاییدا مایەپووچ دەبێت.",
+      "ئەگەری ڕاگەیەندراوی پلاتفۆرمێک، خۆی لە نرخەکان دروست دەبێت و لەوانەیە هەمان لایەنگیری هەبێت؛ بۆ پێوانەکردنی پریمەمی تیروپشک، ئەگەری سەربەخۆ پێویستە.",
+      "ئاسانی دەستڕاگەیشتن بە بژاردەی مامەڵە و گرێبەستە دووانەییەکان، ریسکی ڕەفتاری کەم ناکاتەوە؛ گەشەی خێرای بەشداری تاک لە 0DTE بە وردی ئەو شوێنەیە کە ئەم لایەنگیرییە زۆرترین کاریگەری هەیە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری دەرەنجامەکەت لە سەرچاوەیەکی جیا لە نرخی ئامرازەکە مەزەندە کردووە.",
+    "بەهای چاوەڕوانکراو و حاشییەی بازاڕت پێش مامەڵە حیساب کردووە.",
+    "ئەگەری لەدەستچوونی کۆی بڕەکە لە دووبارەکردنەوەدا دەزانیت.",
+    "تەنی جێگیری پشکی سەرمایەت بۆ ئامرازە پڕچەماوەییەکان دیاری کردووە.",
+    "بەرواری کۆتاییهاتن و مەودای نرخی جێبەجێکردن تا نرخی ئێستات بە لەسەد نووسیوە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی «هەرزان بوونی» نرخ لەگەڵ «بەهادار بوونی» ئامراز.",
+    "دادوەری لەسەر بنەمای چەند بردنەوەیەکی گەورەی لەبیرنەکراو و پشتگوێخستنی زیانە بچووکە زۆرەکان.",
+    "پشتگوێخستنی حاشییەی بازاڕ و کرێ لە گرێبەستە دووانەییەکاندا.",
+    "زیادکردنی ژمارەی مامەڵەکان بە ئومێدی قەرەبووکردنەوە، کە بەپێی بەڵگەکان قازانجی پوخت کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Skewness",
+     "پێوانەی نایەکسانی دابەشبوونی قازانج؛ چەماوەیی ئەرێنی واتە پاشکۆی درێژ لە لای قازانجە گەورە و کەم ئەگەرەکان."
+    ],
+    [
+     "Probability Weighting",
+     "کێشکردنی دەروونی بۆ ئەگەرەکان لە تیۆریی دیدگای کۆکراوەدا کە ئەگەرە بچووکەکان زیاتر لە ڕاستی گەورە دەبینێت."
+    ],
+    [
+     "Lottery-type Stock",
+     "پشکی هەرزان، پڕنۆسان و پڕچەماوەیی کە لە ڕووی پێکهاتەی قازانجەوە لە بلیتی تیروپشک دەچێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2123,5 +2291,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:58+00:00"
+  }
  }
 }

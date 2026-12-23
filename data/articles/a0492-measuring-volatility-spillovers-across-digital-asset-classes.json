@@ -474,6 +474,180 @@
      "تجمیع بلوکی؛ جمع سلول‌های جدول سرریز دارایی‌ها برای ساخت جدول کلاس‌به‌کلاس."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Transmission Across Different Digital Asset Classes",
+   "dek": "Educational guide on quantifying volatility spillover at the digital asset class level: Learn how to group Bitcoin, smart chain platforms, exchange tokens, and payment tokens into separate categories, aggregate the asset-by-asset spillover table into a class-by-class table, and measure net shock senders and receivers using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Simultaneous yet Unequal Surge of Asset Classes After Severe Fear",
+     "t": [
+      "According to site data on December 22, Bitcoin closed up 6.63% daily at $48,033.77, Ethereum up 3.99% at $1,546.79, Solana up 4.1% at $60.41, BNB up 4.49% at $461.2, and XRP up 3.33% at $0.7795. On a weekly horizon, however, the order was reversed: Ethereum rose 11.99% and Solana 10.06%, while Bitcoin gained 8.41%, BNB 7.07%, and XRP 5.12%.",
+      "In the options market, according to the Block Scholes dashboard on December 23, the 7-day at-the-money implied volatility was 61.12% for Bitcoin and 66.33% for Ethereum. As reported by Crypto Briefing citing Coinbase Markets, Bitcoin's 3-day implied volatility dropped 11.7 points in a single week, representing the sharpest repricing across the entire volatility term structure.",
+      "The fourth class, stablecoins, exhibit no price volatility but act as a liquidity channel: according to Crypto Briefing, their global supply rose by $2.71 billion from a low of approximately $278.14 billion on December 6, remaining 11% below the peak near $312 billion in May."
+     ]
+    },
+    {
+     "h": "Concept: From the Asset Spillover Table to the Class Spillover Table",
+     "t": [
+      "The Diebold and Yilmaz framework is based on forecast error variance decomposition in a vector autoregressive model: each row of the table indicates what share of an asset's forecast error variance stems from shocks to other assets. The 2012 generalized version is invariant to the ordering of variables and also measures directional spillover.",
+      "To measure \"between classes\", first estimate the table for individual assets and then sum the cells block-by-block: spillover from class A to class B equals the sum of the shares that members of B receive from shocks to members of A, divided by the number of members in B. This approach is superior to direct estimation on class indices because it preserves within-class heterogeneity.",
+      "Three main outputs: \"To others\" spillover (row sum excluding the diagonal), \"From others\" spillover (column sum excluding the diagonal), and net spillover (the difference between the two). A class with a positive net spillover is a net sender of volatility shocks."
+     ]
+    },
+    {
+     "h": "Research Evidence: Bitcoin Dominates, but Is Not the Sole Sender",
+     "t": [
+      "Diebold and Yilmaz (2009) in the Economic Journal, using data from 19 global stock markets, showed that return spillover exhibits a slow upward trend without jumps, whereas volatility spillover is trendless and features clear jumps; meaning volatility transmission is a periodic, crisis-driven phenomenon.",
+      "Diebold and Yilmaz (2012) in the International Journal of Forecasting, using data from January 1999 to January 2010, demonstrated that volatility spillover among equity, bond, foreign exchange, and commodity markets was limited prior to the 2007 crisis and increased with the intensification of the crisis, particularly from equities to other markets following the collapse of Lehman Brothers in September 2008.",
+      "Yi, Xu, and Wang (2018) in the International Review of Financial Analysis examined the volatility connectedness of eight major cryptocurrencies and found that this connectedness is cyclical and has exhibited a clear upward trend since late 2016. In a network of 52 cryptocurrencies, large-scale assets were primarily shock senders, but certain overlooked cryptocurrencies such as Maidsafe Coin also proved to be significant net senders.",
+      "Alexander et al. (2020) in the Journal of Futures Markets, using minute-by-minute data, showed that BitMEX derivatives lead primary spot Bitcoin markets in price discovery and exert a positive net spillover effect; meaning the \"class\" must also be defined at the level of the trading venue rather than solely the asset."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps for Measuring Class-to-Class Transmission",
+     "t": [
+      "Functional classification: Bitcoin (market benchmark), smart contract platforms (Ethereum, Solana), exchange and payment tokens (BNB, XRP); stablecoins should be included as an external liquidity variable rather than a volatile asset.",
+      "Identical volatility metric: For all assets, calculate daily range volatility or the absolute value of log returns from a single source and closing hour, given that the crypto market has no official close.",
+      "Rolling window: Since connectedness is cyclical, estimate the table using a rolling window and plot the aggregate index over time.",
+      "Block aggregation: Convert the asset table cells into a class table and read the net spillover of each class.",
+      "Comparison with the options market: If the implied volatility ratio of two classes is inconsistent with the estimated spillover ratio, the market may be pricing in a new regime."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Movement Range Ratio and the Three-Class Spillover Table",
+     "t": [
+      "Step 1 (Weekly class average): The average weekly growth is 11.025% for platforms and 6.095% for exchange and payment tokens. Relative to Bitcoin, the movement range of platforms was 1.31 times and that of exchange tokens was 0.72 times.",
+      "Step 2 (Implied volatility ratio): Ethereum's implied volatility is 1.085 times that of Bitcoin; the options market prices the platform class as slightly more volatile than the price benchmark.",
+      "Step 3 (Hypothetical table): Assume that after block aggregation, 60% of Bitcoin's forecast error variance is explained by itself, 25% by platforms, and 15% by exchange tokens; platforms receive 45% from Bitcoin, 45% from themselves, and 10% from exchange tokens; and exchange tokens receive 35% from Bitcoin, 20% from platforms, and 45% from themselves. The \"From others\" spillover for the three classes is 40%, 55%, and 55%, respectively.",
+      "Step 4 (To others and net spillover): Bitcoin contributes 80% to others, platforms 45%, and exchange tokens 25%. Net spillover: Bitcoin +40, platforms -10, and exchange tokens -30 units; Bitcoin is a net sender and the other two classes are net receivers.",
+      "Step 5 (Aggregate index): The average spillover from others is 50%; meaning half of the unexpected volatility of each class originates externally. If platforms obtain a positive net spillover in the next window, it will align with the pattern of the past week where their growth was 1.31 times that of Bitcoin, though only actual table estimation can confirm this."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Weekly returns are not volatility: The movement range ratio in the first step is merely an initial indicator and does not replace estimating the spillover table using daily volatility data.",
+      "Table results are sensitive to window length, forecasting horizon, and lag order; because connectedness is cyclical, a static table can be misleading.",
+      "Classification is subjective: A small asset may be a large net sender and get lost in the block average; always examine the asset-by-asset table as well.",
+      "The figures in the spillover table of this hypothetical example are illustrative and do not constitute a prescription for any real portfolio. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have grouped the assets into separate classes based on their functionality.",
+    "I have constructed the volatility metric for all assets from a single source and closing hour.",
+    "I have estimated the spillover table using a rolling window and the generalized version.",
+    "I have extracted the net spillover of each class following block aggregation.",
+    "I have compared the result with the implied volatility of the options market."
+   ],
+   "mistakes": [
+    "Assuming Bitcoin is always the sole shock sender.",
+    "Using the variable-ordering-dependent version and interpreting the direction of spillover from it.",
+    "Including stablecoins as a volatile asset in the table.",
+    "Drawing conclusions from one-week returns instead of daily volatility data."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "Volatility spillover index; the share of an asset's forecast error variance that stems from shocks to other assets."
+    ],
+    [
+     "Net Transmitter",
+     "Net sender; an asset or class whose spillover to others exceeds the spillover it receives."
+    ],
+    [
+     "Block Aggregation",
+     "Block aggregation; summing the cells of the asset spillover table to construct a class-by-class table."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی بڵاوبوونەوەی گۆڕانکاریی نرخ لە نێوان پۆلە جیاوازەکانی داراییە دیجیتاڵییەکان",
+   "dek": "فێربوونی پێوانەکردنی بڵاوبوونەوەی گۆڕانکاریی نرخ لە ئاستی «پۆلی» دارایی دیجیتاڵ: فێرببن چۆن بیتکۆین، پلاتفۆرمەکانی گرێبەستی زیرەک و تۆکنەکانی ئاڵوگۆڕ و پارەدان لە گروپی جیاوازدا دابنێن، خشتەی لێشاوی دارایی-بۆ-دارایی بۆ خشتەی پۆل-بۆ-پۆل کۆبکەنەوە و نێرەر و وەرگری پوختی شۆکەکان بە داتای ئەم هەفتەیە بپێون.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی هاوکات بەڵام نایەکسانی پۆلەکان دوای ترسێکی زۆر",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە لە ٢٢ی دیسەمبەر، بیتکۆین بە گەشەی ڕۆژانەی ٦.٦٣% لە ٤٨٠٣٣.٧٧ دۆلار داخرا، ئێثریەم بە ٣.٩٩% لە ١٥٤٦.٧٩، سۆلانا بە ٤.١% لە ٦٠.٤١، BNB بە ٤.٤٩% لە ٤٦١.٢ و XRP بە ٣.٣٣% لە ٠.٧٧٩٥ دۆلار. لە ئاسۆی هەفتانەدا بەڵام ڕیزبەندییەکە پێچەوانە بوو: ئێثریەم ١١.٩٩% و سۆلانا ١٠.٠٦% بەرزبوونەوە، لە کاتێکدا بیتکۆین ٨.٤١%، BNB بە ڕێژەی ٧.٠٧% و XRP بە ڕێژەی ٥.١٢% گەشەیان کرد.",
+      "لە بازاڕی بژاردەدا (Option)، بەپێی تابلۆی Block Scholes لە ٢٣ی دیسەمبەر، گۆڕانکاریی نرخ (Volatility)ی حەوت ڕۆژەی هاوبەهای بیتکۆین ٦١.١٢% و ئێثریەم ٦٦.٣٣% بوو. بە ڕاپۆرتی Crypto Briefing بە گێڕانەوە لە Coinbase Markets، گۆڕانکاریی نرخی سێ ڕۆژەی بیتکۆین لە یەک هەفتەدا ١١.٧ یەکە دابەزی؛ توندترین دووبارە نرخاندنەوە لەسەر تەواوی پێکهاتەی کاتیی گۆڕانکاریی نرخ.",
+      "پۆلی چوارەم، ستەیبڵکۆینەکان، گۆڕانکاریی نرخیان نییە بەڵام کەناڵی نەختینەیین: بە ڕاپۆرتی Crypto Briefing، خستنەڕووی جیهانییان لە نزمترین ئاستی نزیکەی ٢٧٨.١٤ ملیار دۆلار لە ٦ی دیسەمبەر، ٢.٧١ ملیار دۆلار بەرزبووەتەوە و لە لوتکەی نزیکەی ٣١٢ ملیار دۆلار لە مانگی مایس ١١% نزمترە."
+     ]
+    },
+    {
+     "h": "چەمک: لە خشتەی لێشاوی داراییەکانەوە بۆ خشتەی لێشاوی پۆلەکان",
+     "t": [
+      "چوارچێوەی Diebold و Yilmaz پشت بە شیکردنەوەی گۆڕانی هەڵەی پێشبینی لە مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) دەبەستێت: هەر ڕیزێکی خشتەکە نیشان دەدات چ بەشێکی گۆڕانی هەڵەی پێشبینی داراییەک لە شۆکەکانی داراییەکانی ترەوە دێت. وەشانی گشتگیرکراوی ٢٠١٢ بە ڕیزبەندی گۆڕاوەکان هەستیار نییە و لێشاوی ئاراستەدار (Directional spillover)یش دەپێوێت.",
+      "بۆ پێوانەکردنی «نێوان پۆلەکان»، سەرەتا خشتەکە بۆ تاک-تاکی داراییەکان مەزەندە بکەن و پاشان خانەکان بە شێوەی بلۆک-بە-بلۆک کۆبکەنەوە: لێشاو لە پۆلی A بۆ پۆلی B یەکسانە بە کۆی ئەو بەشانەی کە ئەندامانی B لە شۆکی ئەندامانی A وەریدەگرن، دابەش بە ژمارەی ئەندامانی B. ئەم کارە لە مەزەندەی ڕاستەوخۆ لەسەر پێوەرەکانی پۆل باشترە، چونکە نایەکسانی ناو پۆلەکە دەپارێزێت.",
+      "سێ دەرەنجامی سەرەکی: لێشاوی «بۆ ئەوانی تر» (کۆی ستوون بەبێ تیرە)، لێشاوی «لە ئەوانی ترەوە» (کۆی ڕیز بەبێ تیرە) و لێشاوی پوخت (جیاوازی ئەم دووانە). پۆلێک کە لێشاوی پوختی ئەرێنی هەبێت، نێرەری پوختی شۆکی گۆڕانکاریی نرخە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بیتکۆین زاڵە، بەڵام تەنها نێرەر نییە",
+     "t": [
+      "Diebold و Yilmaz (٢٠٠٩) لە Economic Journal بە داتای ١٩ بازاڕی پشکی جیهانی نیشانیان دا لێشاوی گەڕانەوە (Return spillover) ڕەوتێکی هێواشی بەرزبوونی هەیە بەبێ ئەوەی بازدان (Jump)ی هەبێت، بەڵام لێشاوی گۆڕانکاریی نرخ بێ ڕەوتە و بازدانی ئاشکرای هەیە؛ واتە بڵاوبوونەوەی گۆڕانکاریی نرخ دیاردەیەکی خولی و قەیران-تەوەرە.",
+      "Diebold و Yilmaz (٢٠١٢) لە International Journal of Forecasting بە داتای کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠ نیشانیان دا لێشاوی گۆڕانکاریی نرخ لە نێوان بازاڕەکانی پشک، قەرز، دراو و کاڵا تا پێش قەیرانی ٢٠٠٧ سنووردار بوو و بە توندبوونی قەیرانەکە، بەتایبەت لە پشکەوە بۆ بازاڕەکانی تر دوای داڕمانی لێمان برادەرز لە ئەیلوولی ٢٠٠٨، زیادی کرد.",
+      "Yi، Xu و Wang (٢٠١٨) لە International Review of Financial Analysis پەیوەندی گۆڕانکاریی نرخی هەشت دراوی دیجیتاڵی سەرەکییان لێکۆڵینەوە و بۆیان دەرکەوت ئەم پەیوەندییە خولییە و لە کۆتایی ٢٠١٦ەوە ڕەوتێکی بەرزبوونی ئاشکرای هەبووە. لە تۆڕی ٥٢ دراوی دیجیتاڵدا، داراییە گەورەکان زیاتر نێرەری شۆک بوون، بەڵام هەندێک دراوی دیجیتاڵی کەم-بایەخ وەک Maidsafe Coinیش نێرەری پوختی واتادار بوون.",
+      "Alexander و هاوکاران (٢٠٢٠) لە Journal of Futures Markets بە داتای خولەک-بە-خولەک نیشانیان دا مشتەقەکانی BitMEX لە دۆزینەوەی نرخدا لەسەر بازاڕە نەختینە سەرەکییەکانی بیتکۆین پێش دەکەون و کاریگەری لێشاوی پوختی ئەرێنییان هەیە؛ واتە «پۆل»-ەکە دەبێت لە ئاستی شوێنی مامەڵەش پێناسە بکرێت، نەک تەنها دارایی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی پێوانەکردنی بڵاوبوونەوەی پۆل-بە-پۆل",
+     "t": [
+      "پۆلێنکردنی کارکردی: بیتکۆین (پێوەری بازاڕ)، پلاتفۆرمەکانی گرێبەستی زیرەک (ئێثریەم، سۆلانا)، تۆکنەکانی ئاڵوگۆڕ و پارەدان (BNB، XRP)؛ ستەیبڵکۆینەکان وەک گۆڕاوی نەختینەیی دەرەکی داخڵ بکەن نەک دارایی گۆڕانکاریی نرخ.",
+      "پێوەری گۆڕانکاریی نرخی یەکسان: بۆ هەمووان، گۆڕانکاریی نرخی مەودای ڕۆژانە یان بەهای ڕەهای گەڕانەوەی لۆگاریتمی لە یەک سەرچاوە و یەک کاتژمێری داخستن حیساب بکەن؛ بازاڕی کریپتۆ داخستنی فەرمی نییە.",
+      "پەنجەرەی خلیسکاو (Rolling window): چونکە پەیوەندییەکە خولییە، خشتەکە بە پەنجەرەی خلیسکاو مەزەندە بکەن و پێوەری گشتی لە درێژایی کاتدا بکێشن.",
+      "کۆکردنەوەی بلۆکی: خانەکانی خشتەی داراییەکان بۆ خشتەی پۆلەکان بگۆڕن و لێشاوی پوختی هەر پۆلێک بخوێننەوە.",
+      "بەراورد لەگەڵ بازاڕی بژاردە: ئەگەر ڕێژەی گۆڕانکاریی نرخی هاوبەهای دوو پۆل لەگەڵ ڕێژەی لێشاوی مەزەندەکراو نەگونجێت، لەوانەیە بازاڕەکە لە حاڵی نرخاندنەوەی ڕژێمێکی نوێدا بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی مەودای جوڵە و خشتەی لێشاوی سێ پۆلی",
+     "t": [
+      "هەنگاوی ١ (تێکڕای پۆل لە یەک هەفتەدا): تێکڕای گەشەی هەفتانەی پلاتفۆرمەکان ١١.٠٢٥% و تۆکنەکانی ئاڵوگۆڕ و پارەدان ٦.٠٩٥%یە. بەراورد بە بیتکۆین، مەودای جوڵەی پلاتفۆرمەکان ١.٣١ هێندە و تۆکنەکانی ئاڵوگۆڕ ٠.٧٢ هێندە بووە.",
+      "هەنگاوی ٢ (ڕێژەی گۆڕانکاریی نرخی هاوبەها): گۆڕانکاریی نرخی هاوبەهای ئێثریەم ١.٠٨٥ هێندەی بیتکۆینە؛ بازاڕی بژاردە، پۆلی پلاتفۆرمەکان کەمێک گۆڕانکاریی نرخ-بەرزتر لە پێوەری نرخ دادەنێت.",
+      "هەنگاوی ٣ (خشتەی گریمانەیی): گریمانە بکەن دوای کۆکردنەوەی بلۆکی، ٦٠%ی گۆڕانی هەڵەی بیتکۆین لە خۆی، ٢٥% لە پلاتفۆرمەکان و ١٥% لە تۆکنەکانی ئاڵوگۆڕ بێت؛ پلاتفۆرمەکان ٤٥% لە بیتکۆین، ٤٥% لە خۆی و ١٠% لە تۆکنەکانی ئاڵوگۆڕ؛ و تۆکنەکانی ئاڵوگۆڕ ٣٥% لە بیتکۆین، ٢٠% لە پلاتفۆرمەکان و ٤٥% لە خۆی. لێشاوی «لە ئەوانی ترەوە» بۆ سێ پۆلەکە ٤٠%، ٥٥% و ٥٥%یە.",
+      "هەنگاوی ٤ (لێشاو بۆ ئەوانی تر و پوخت): بیتکۆین ٨٠% بۆ ئەوانی تر دەدات، پلاتفۆرمەکان ٤٥% و تۆکنەکانی ئاڵوگۆڕ ٢٥%. لێشاوی پوخت: بیتکۆین +٤٠، پلاتفۆرمەکان -١٠ و تۆکنەکانی ئاڵوگۆڕ -٣٠ یەکە؛ بیتکۆین نێرەری پوخت و دوو پۆلەکەی تر وەرگری پوختن.",
+      "هەنگاوی ٥ (پێوەری گشتی): تێکڕای لێشاو لە ئەوانی ترەوە ٥٠%یە؛ واتە نیوەی گۆڕانکاریی نرخی پێشبینی نەکراوی هەر پۆلێک سەرچاوەی دەرەکی هەیە. ئەگەر لە پەنجەرەی داهاتوودا پلاتفۆرمەکان لێشاوی پوختی ئەرێنی وەربگرن، لەگەڵ نەخشی هەفتەی ڕابردوو کە گەشەیان ١.٣١ هێندەی بیتکۆین بوو دەگونجێت، بەڵام تەنها مەزەندەی ڕاستەقینەی خشتەکە دەتوانێت پشتڕاستی بکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "گەڕانەوەی هەفتانە، گۆڕانکاریی نرخ نییە: ڕێژەی مەودای جوڵەی هەنگاوی یەکەم تەنها نیشانەی سەرەتاییە و جێگەی مەزەندەی خشتەی لێشاو بە داتای گۆڕانکاریی نرخی ڕۆژانە ناگرێتەوە.",
+      "دەرەنجامی خشتەکە بە درێژی پەنجەرە، ئاسۆی پێشبینی و ژمارەی وەستانەکان هەستیارە؛ چونکە پەیوەندییەکە خولییە، خشتەیەکی جێگیر (Static) دەکرێت چەواشەکار بێت.",
+      "پۆلێنکردن بابەتییە: دارایی بچووک لەوانەیە نێرەری پوختی گەورە بێت و لە تێکڕای بلۆکەکەدا ون ببێت؛ هەمیشە سەیری خشتەی دارایی-بۆ-دارایی بکەن.",
+      "ژمارەکانی خشتەی لێشاوی ئەم نموونەیە گریمانەیین و بۆ هیچ پۆرتفۆلیۆیەکی ڕاستەقینە ڕاسپاردە نین. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "داراییەکانم بەپێی کارکرد لە پۆلی جیاوازدا گروپبەندی کردووە.",
+    "پێوەری گۆڕانکاریی نرخی هەموو داراییەکانم لە یەک سەرچاوە و یەک کاتژمێری داخستن دروست کردووە.",
+    "خشتەی لێشاوم بە پەنجەرەی خلیسکاو و وەشانی گشتگیرکراو مەزەندە کردووە.",
+    "لێشاوی پوختی هەر پۆلێکم دوای کۆکردنەوەی بلۆکی خوێندووەتەوە.",
+    "دەرەنجامەکەم لەگەڵ گۆڕانکاریی نرخی هاوبەهای بازاڕی بژاردە بەراورد کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی بیتکۆین هەمیشە تەنها نێرەری شۆکە.",
+    "بەکارهێنانی وەشانی بەستراو بە ڕیزبەندی گۆڕاوەکان و لێکدانەوەی ئاراستەی لێشاو لەوەوە.",
+    "داخڵکردنی ستەیبڵکۆینەکان وەک دارایی گۆڕانکاریی نرخ لە خشتەکەدا.",
+    "دەرەنجامگرتن لە گەڕانەوەی یەک هەفتە لە جیاتی داتای گۆڕانکاریی نرخی ڕۆژانە."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "پێوەری لێشاوی گۆڕانکاریی نرخ؛ بەشی گۆڕانی هەڵەی پێشبینی هەر داراییەک کە لە شۆکی داراییەکانی ترەوە دێت."
+    ],
+    [
+     "Net Transmitter",
+     "نێرەری پوخت؛ دارایی یان پۆلێک کە لێشاوی بۆ ئەوانی تری لە لێشاوی وەرگیراو زیاترە."
+    ],
+    [
+     "Block Aggregation",
+     "کۆکردنەوەی بلۆکی؛ کۆی خانەکانی خشتەی لێشاوی داراییەکان بۆ دروستکردنی خشتەی پۆل-بە-پۆل."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2206,5 +2380,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:56+00:00"
+  }
  }
 }

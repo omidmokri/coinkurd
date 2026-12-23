@@ -418,6 +418,96 @@
      "ارزش تحقق‌یافته؛ ارزش کوین‌ها بر اساس قیمت آخرین جابه‌جایی، که تقریبی از بهای تمام‌شدهٔ دارندگان است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Loss Aversion on the Over-Holding of Losing Positions",
+   "dek": "Learn how to quantify the tendency to hold losing positions and restrain it through ex-ante commitment using PGR and PLR ratios, the break-even gap, and on-chain data of short-term Bitcoin holders.",
+   "sections": [
+    {
+     "h": "Context: The Wave of Realized Losses in Bitcoin",
+     "t": [
+      "December 2026 is one of the clearest natural laboratories for assessing loss aversion. Bitcoin closed at 48033.77 USD on December 22, with a one-month return of -21.6 percent and a one-year return of -45.8 percent. Simultaneously, the S&P 500 closed at 7349.16 on December 21, with a one-year return of 8.48 percent; meaning two large groups of investors are facing entirely different reference points.",
+      "According to CryptoQuant, short-term Bitcoin holders (STH) realized net losses of 5.21, 4.76, and 4.50 billion USD across three waves on December 5, 11, and 17 respectively, totaling 14.48 billion USD. However, the realized value of this group is 339.1 billion USD and its market value is 259.5 billion USD; meaning approximately 79.6 billion USD in losses remains on paper.",
+      "On the other hand, according to on-chain analyst Maartunn, Bitcoin holders have sold at a net loss for 45 consecutive days; the third-longest streak in network history following the 58-day record and the 49-day period. The question of this article is precisely this: in such an environment, what fraction of market behavior can be attributed to loss aversion, and how can it be measured?"
+     ]
+    },
+    {
+     "h": "Concept: From Asymmetric Value Function to the Disposition Effect",
+     "t": [
+      "In Kahneman and Tversky's Prospect Theory, value is assigned to gains and losses relative to a reference point rather than final wealth; the value function is concave for gains and convex for losses, making individuals risk-seeking regarding certain losses. A losing position is precisely a \"certain loss\" if closed, and a gamble with the possibility of breaking even if held.",
+      "The cumulative version of the theory estimated the median loss aversion coefficient (λ) at 2.25 and the median power of the value function for gains and losses at 0.88. The combination of these two—namely the steep slope in the loss domain and its convexity—gives rise to the tendency to hold losers and sell winners early; a behavior that Shefrin and Statman termed the \"Disposition Effect\" in 1985.",
+      "Crucially, loss aversion alone does not explain the entire disposition effect; even benchmark reviews remind us that Prospect Theory does not account for the totality of the disposition effect. Therefore, \"measurement\" must be behavioral rather than an inference of the trader's intention."
+     ]
+    },
+    {
+     "h": "Research Evidence: PGR, PLR, and the Cost of Holding Losers",
+     "t": [
+      "Odean (1998, Journal of Finance) examined the trading records of 10,000 accounts from 1987 to 1993 and constructed two ratios: the Proportion of Gains Realized (PGR) and the Proportion of Losses Realized (PLR). Over the entire year, PGR was 0.148 and PLR was 0.098; however, in December, due to tax-loss selling, the order reversed: PLR was 0.128 and PGR was 0.108.",
+      "The cost of this behavior was also measured: the average excess return in the following year for sold winners was 3.4 percent higher than for losers that were not sold. In other words, investors held onto the exact assets that subsequently underperformed.",
+      "Frazzini (2006) showed that this bias affects prices: stocks with large unrealized capital losses underreact to negative news. Imas (2016, American Economic Review) also documented a key distinction: following a realized loss, individuals shun risk, but if the exact same loss remains on paper, they take on more risk.",
+      "Fishbacher, Hoffmann, and Schudy (2017) demonstrated in a causal experiment that the possibility of ex-ante commitment to automatic selling at a loss (stop-loss and take-profit) significantly reduces the disposition effect, whereas merely reminding traders of the trading plan has no such effect."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Metrics for Measuring Bias in the Trading Journal",
+     "t": [
+      "The first metric is the Personal Disposition Coefficient (DE = PGR − PLR). On any day you close at least one trade, divide all open positions into four categories: realized gain, paper gain, realized loss, and paper loss. PGR is the share of realized gains out of total gains, and PLR is the share of realized losses out of total losses; using Odean's method.",
+      "The second metric is the holding duration ratio: the average holding days of losers divided by the average holding days of winners. A number greater than one means losers stay in the portfolio longer.",
+      "The third metric is the break-even gap: the required gain to return from the current price to the cost basis. The larger this number, the stronger the temptation to \"wait until break-even\" and the higher the opportunity cost of locked capital.",
+      "For behavioral containment, the stop-loss order must be placed prior to entry, not after observing a loss; evidence from Fishbacher and colleagues shows that what works is automatic commitment, not notes or alerts."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Short-Term Holders' Paper Loss and a Hypothetical Journal",
+     "t": [
+      "Step 1, Magnitude of the paper loss: The difference between the realized value and market value of STHs is 79.6 billion USD, which amounts to 23.47 percent relative to this group's cost basis; consistent with the reported figure of 23.5 percent.",
+      "Step 2, Break-even gap: For this group's market value to reach the cost basis, a growth of 30.67 percent is required. This is the exact distance that the loss-averse mind interprets as \"just wait a little longer.\"",
+      "Step 3, Data check: The sum of the three loss waves is 14.47 billion USD, and the 0.01 difference from the reported 14.48 billion USD figure stems from rounding daily figures. The realized loss of these three days is roughly 18.18 percent of the remaining paper loss; meaning the larger fraction of the loss has not yet been realized.",
+      "Step 4, Hypothetical journal: A trader recorded 6 realized gains, 14 paper gains, 3 realized losses, and 27 paper losses during their selling days (all hypothetical). PGR equals 0.30, PLR equals 0.10, and the disposition coefficient is 0.20.",
+      "Step 5, Comparison with research benchmark: The disposition coefficient of Odean's sample was 0.05 and its PGR-to-PLR ratio was 1.51; in the hypothetical journal, this ratio reaches 3.00, meaning this trader's propensity to realize gains versus realizing losses is approximately twice that of Odean's sample.",
+      "Step 6, Psychological weight of the paper loss: For a hypothetical 1000 USD loss and using linear simplification (ignoring the 0.88 power), the coefficient of 2.25 equates the pain of this loss to the weight of a gain of approximately 2250 USD; it is this asymmetry that makes closing a position feel harder than holding it."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "A large realized loss at the market level does not necessarily mean the end of the disposition effect; it may simply be that the group carrying leverage or liquidity constraints was forced to sell while the rest continue to carry paper losses. On-chain data reflects collective behavior, not individual motivation.",
+      "Imas's finding warns that paper losses increase risk-taking; therefore, adding to a losing position (averaging down) without a pre-written rule is frequently the behavioral manifestation of this bias rather than analysis.",
+      "The December tax-loss selling season inverts the order of PGR and PLR; if you evaluate your journal using only December data, you may underestimate the bias. This content is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I calculate my journal's PGR and PLR at least monthly using Odean's method.",
+    "I record the average holding duration of losers and winners separately.",
+    "I place stop-loss orders prior to entry as automated orders rather than as notes.",
+    "For every loser, I calculate the required gain to break even and assess its opportunity cost.",
+    "I analyze December data separately due to tax-loss selling."
+   ],
+   "mistakes": [
+    "Using the entry price as the basis for exit decisions, while the reference point holds zero information regarding future returns.",
+    "Adding to a losing position solely to lower the average price, without a pre-determined rule.",
+    "Settling for alerts or reminders instead of automated stop-loss orders.",
+    "Interpreting market-wide realized losses as a definitive sign of capitulation and the end of the bias."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "The disposition effect; the tendency to sell winners early and hold losers for a long time, a term coined by Shefrin and Statman in 1985."
+    ],
+    [
+     "PGR / PLR",
+     "The proportion of realized gains and losses out of total gains and losses on selling days; 0.148 and 0.098 respectively in Odean's sample."
+    ],
+    [
+     "Loss Aversion",
+     "Loss aversion; greater sensitivity to losses compared to an equivalent gain, with a median coefficient of 2.25 in Tversky and Kahneman's estimation."
+    ],
+    [
+     "Realized Cap",
+     "Realized value; the value of coins based on the price of their last movement, serving as a proxy for holders' cost basis."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1627,5 +1717,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:33+00:00"
+  }
  }
 }

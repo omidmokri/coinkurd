@@ -419,6 +419,182 @@
      "نسبت شیب تابع ارزش در زیان به شیب آن در سود؛ میانهٔ برآورد تورسکی و کاهنمن 2.25 است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of mental accounting on overall performance evaluation",
+   "dek": "Learn how mental accounting distorts the perception of total portfolio performance and how this distortion can be measured using a simple coefficient applied to annual data for the S&P 500, Bitcoin, and gold.",
+   "sections": [
+    {
+     "h": "Context: A year with three different mental accounts",
+     "t": [
+      "Market data at the end of the current week presents a heterogeneous picture: the S&P 500 closed at 7349.16 points on December 21, up 8.48% over the year; Bitcoin closed at $48033.77 on December 22, with a year-over-year change of -45.8%; and gold saw a year-over-year change of -17.78% at $3607.3.",
+      "Investor behavior is consistent with this heterogeneity. According to Crypto Briefing, Bitcoin holders have sold at a loss for 45 consecutive days, the third-longest streak in the network's history; the record is 58 days. According to CryptoQuant, short-term holders recorded a total of $14.48 billion in realized losses over three days in December, and the unrealized loss for this group is approximately 23.5% of the cost basis.",
+      "In the stock market, margin debt decreased by $87.6 billion in November, reaching $1.36 trillion. The question of this article is behavioral: How does an investor who is simultaneously in all three markets view their total performance, and how far is this view from the actual figure?"
+     ]
+    },
+    {
+     "h": "Concept: Mental accounting and narrow framing",
+     "t": [
+      "Mental accounting is a model proposed by Richard Thaler to describe how economic outcomes are coded, categorized, and evaluated. The assumption of fungibility is violated in practice: a dollar of profit in a \"stock account\" and a dollar of loss in a \"crypto account\" are not equivalent in the mind.",
+      "Three components constitute this effect: how outcomes are experienced, how they are grouped into categories, and the frequency with which each account is evaluated. When each asset has a separate account, it is called narrow framing.",
+      "The link between this concept and prospect theory is clear: value is assigned to gains and losses relative to a reference point, not to final wealth, and the value function is steeper in the loss domain. Therefore, breaking a portfolio into multiple accounts increases the number of times the mind encounters a \"loss.\""
+     ]
+    },
+    {
+     "h": "Research evidence: From the laboratory to real brokerage accounts",
+     "t": [
+      "The recorded replication of 17 classic problems reviewed in Thaler's (1999) paper with approximately 1007 participants found empirical support for 11 problems, mixed support for three, and no support for three; meaning the core of mental accounting is robust, but not all of its manifestations.",
+      "Tversky and Kahneman (1992) estimated the median loss aversion coefficient (λ) at 2.25 and the median power of the value function at 0.88. Benartzi and Thaler (1995) showed that combining loss aversion with frequent evaluation, i.e., \"myopic loss aversion,\" explains the equity risk premium if investors evaluate their portfolios annually.",
+      "Haigh and List (2005), working with professional traders at the Chicago Board of Trade, found that professionals are not only not immune to this bias but exhibit behavior consistent with it more than students do. Odean (1998) also showed in the records of 10,000 brokerage accounts that investors sell winning stocks sooner than losing stocks; a sign that each position has a separate mental account."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three indicators for measuring the mental accounting effect",
+     "t": [
+      "Integration gap: Calculate the mental value of the portfolio once by summing net gains and losses (broad framing) and once by summing the value of each account separately (narrow framing). The ratio of the two numbers is the \"perception distortion coefficient.\"",
+      "Frequency gap: Evaluate the same portfolio with monthly and annual horizons; the higher the frequency, the higher the probability of seeing a loss in at least one account.",
+      "Realization gap: Track the ratio of realized losses to unrealized losses in cohorts with similar behavior; on-chain statistics of short-term holders are a ready-made sample.",
+      "In this framework, take λ from the literature and assume the value function is linear for simplification; the goal is a relative comparison of two frames, not an exact estimation of utility."
+     ]
+    },
+    {
+     "h": "Example using today's data: Perception distortion coefficient in a three-asset portfolio",
+     "t": [
+      "Consider a hypothetical $10,000 portfolio: $5000 in the S&P 500 and $2500 each in Bitcoin and gold, held for one year. Step 1, result of each account: stock profit $424, Bitcoin loss $1145, and gold loss $444.5.",
+      "Step 2, net portfolio result: -$1165.5, meaning a total return of -11.655%.",
+      "Step 3, mental value in the broad frame with λ equal to 2.25: the total net loss is multiplied by λ, resulting in -2622.375. In the narrow frame, the stock profit is counted with a weight of 1 and the two separate losses with a weight of 2.25, resulting in -3152.375.",
+      "Step 4, perception distortion coefficient: the ratio of the two numbers is about 1.20; meaning the same portfolio is perceived as about 20% worse than reality in the narrow frame. If this same investor also evaluates Bitcoin monthly, the one-month change of -21.6% alone creates $540 of perceived loss and 1215 units of negative value.",
+      "For comparison with actual market behavior: the unrealized loss of short-term holders is $79.6 billion against a Realized Cap of $339.1 billion, which gives the same approximately 23.47%; this group, with narrow framing and high evaluation frequency, has intensified the selling pressure of losing positions."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The perception distortion coefficient is sensitive to λ and the shape of the value function; the number 2.25 is the median of subjects, not an individual constant. With a non-linear function (power 0.88), the number changes, although the direction of the effect remains the same.",
+      "Mentally integrating the portfolio does not mean ignoring the risk of each asset; position size and correlations must still be monitored separately. Pre-committed tools like automatic stop-loss have causally reduced the disposition effect in experiments, but mere reminders did not have such an effect.",
+      "On-chain data and margin statistics show group behavior, not individual motivation; attributing them directly to mental accounting is an interpretive assumption. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Report performance at both the individual asset level and the total portfolio level using a single time horizon.",
+    "Calculate the perception distortion coefficient (the ratio of the narrow frame's mental value to the broad frame's) at least quarterly.",
+    "Determine the portfolio review frequency in advance and align it with the investment horizon.",
+    "Record exit rules before entry so that the decision to sell is not tied to the mental account of each position.",
+    "Track the ratio of realized gains to realized losses to detect the disposition effect."
+   ],
+   "mistakes": [
+    "Judging the entire year based on the worst account, while the net portfolio return says otherwise.",
+    "Holding a losing position just to \"close the mental account without a loss.\"",
+    "Assuming that being a professional provides immunity from narrow framing.",
+    "Comparing asset returns with different time horizons in a single report."
+   ],
+   "terms": [
+    [
+     "Mental Accounting",
+     "Coding, categorizing, and evaluating financial outcomes in separate mental accounts that violate the fungibility of money."
+    ],
+    [
+     "Narrow Framing",
+     "Evaluating each decision or asset separately instead of evaluating its impact on total wealth or the portfolio."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "Combining higher sensitivity to losses with frequent portfolio evaluation, which reduces risk tolerance."
+    ],
+    [
+     "Loss Aversion Coefficient (λ)",
+     "The ratio of the slope of the value function in the loss domain to its slope in the gain domain; the median estimate by Tversky and Kahneman is 2.25."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی ژمێریاریی زەینی لەسەر هەڵسەنگاندنی کۆی ئەنجامەکان",
+   "dek": "فێربە کە چۆن ژمێریاریی زەینی وێنەی ئەنجامی گشتیی پۆرتفۆلیۆ تێکدەدات و چۆن دەکرێت ئەم تێکچوونە بە هاوکۆلکەیەکی سادە و لەسەر داتاکانی ساڵانەی S&P 500، بیتکۆین و زێڕ بپێورێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: ساڵێک لەگەڵ سێ هەژماری زەینیی جیاوازدا",
+     "t": [
+      "داتاکانی بازاڕ لە کۆتایی ئەم هەفتەیەدا وێنەیەکی ناهاوسەنگ نیشان دەدەن: S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ خاڵ داخرا و لە ماوەی ساڵێکدا ٨.٤٨٪ بەرزبووەتەوە؛ بیتکۆین لە ٢٢ی کانوونی یەکەم لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا بە گۆڕانکاریی ساڵانەی -٤٥.٨٪؛ زێڕیش بە ٣٦٠٧.٣ دۆلار گۆڕانکاریی ساڵانەکەی -١٧.٧٨٪ بووە.",
+      "ڕەفتاری وەبەرهێنەران لەگەڵ ئەم ناهاوسەنگییەدا گونجاوە. بەپێی ڕاپۆرتی کریپتۆ بریفینگ، خاوەنانی بیتکۆین ٤٥ ڕۆژ لەسەریەک بە زیان فرۆشتوویانە کە سێیەم درێژترین زنجیرەی مێژووی تۆڕەکەیە؛ ڕیکۆردەکە ٥٨ ڕۆژە. بەپێی کریپتۆکوانت، خاوەنانی کورتخایەن لە سێ ڕۆژی کانوونی یەکەمدا بە کۆی گشتی ١٤.٤٨ ملیار دۆلار زیانیان تۆمار کردووە و زیانی تۆمارنەکراوی ئەم گروپە نزیکەی ٢٣.٥٪ی تێچووی کۆتاییە.",
+      "لە بازاڕی پشکیشدا قەرزی مارجین لە تشرینی دووەمدا ٨٧.٦ ملیار دۆلار کەمی کرد و گەیشتە ١.٣٦ تریلیۆن دۆلار. پرسیاری ئەم وتارە ڕەفتارییە: ئەو وەبەرهێنەرەی کە هاوکات لە هەرسێ بازاڕەکەدایە، ئەنجامی گشتیی خۆی چۆن دەبینێت و ئەم دیدە چەندە لە ژمارەی ڕاستەقینە دوورە؟"
+     ]
+    },
+    {
+     "h": "چەمک: ژمێریاریی زەینی و چوارچێوەبەندیی سنووردار",
+     "t": [
+      "ژمێریاریی زەینی (Mental Accounting) مۆدێلێکە کە ڕیچارد تالەر بۆ وەسفکردنی شێوازی کۆدکردن، پۆلێنکردن و هەڵسەنگاندنی دەرەنجامە ئابوورییەکان خستیە ڕوو. گریمانەی جێگرەوەیی پارە (Fungibility) لە کرداردا پێشێل دەکرێت: یەک دۆلار قازانج لە «هەژماری پشک» و یەک دۆلار زیان لە «هەژماری کریپتۆ» لە زەیندا یەکسان نین.",
+      "سێ پێکهاتە ئەم کاریگەرییە دروست دەکەن: ئەوەی دەرەنجامەکان چۆن ئەزموون دەکرێن، ئەوەی لە چ پۆلێکدا گرووپبەندی دەکرێن، و ئەوەی هەر هەژمارێک بە چ فرێکوێنسییەک هەڵدەسەنگێندرێت. کاتێک هەر داراییەک هەژمارێکی جیاوازی هەیە، پێی دەڵێن چوارچێوەبەندیی سنووردار (Narrow Framing).",
+      "پەیوەندیی ئەم چەمکە بە تیۆریی ئاسۆ (Prospect Theory) ڕوونە: بەها بە قازانج و زیان بەرامبەر بە خاڵی وەرگرتن دەدرێت، نەک بە سەروەتی کۆتایی، و فانکشنی بەها لە ناوچەی زیاندا تیژترە. کەواتە پارچەکردنی پۆرتفۆلیۆ بۆ چەند هەژمارێک، ژمارەی ئەو جارە زیاد دەکات کە زەین ڕووبەڕووی «زیان» دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە تاقیگەوە تا هەژمارە ڕاستەقینەکانی برۆکەرایەتی",
+     "t": [
+      "دووبارەکردنەوەی تۆمارکراوی ١٧ کێشەی کلاسیکی تاوتوێکراو لە وتارەکەی تالەر (١٩٩٩) بە نزیکەی ١٠٠٧ بەشداربوو، بۆ ١١ کێشە پشتگیریی تاقیکاری، بۆ سێ کێشە پشتگیریی تێکەڵ و بۆ سێ کێشە هیچ پشتگیرییەک نەدۆزرایەوە؛ واتە ناوکی ژمێریاریی زەینی جێگیرە بەڵام هەموو دەرکەوتەکانی نا.",
+      "تڤێرسکی و کاهنەمان (١٩٩٢) ناوەندی هاوکۆلکەی زیان-لێترسان (λ)یان بە ٢.٢٥ و ناوەندی توانای فانکشنی بەهایان بە ٠.٨٨ مەزەندە کرد. بێنارتی و تالەر (١٩٩٥) نیشانیان دا تێکەڵکردنی زیان-لێترسان لەگەڵ هەڵسەنگاندنی دووبارە، واتە «زیان-لێترسانی کورتخایەن»، قازانجی ڕیسکی پشکەکان ڕوون دەکاتەوە ئەگەر وەبەرهێنەران پۆرتفۆلیۆکەیان ساڵانە هەڵسەنگێنن.",
+      "هیگ و لیست (٢٠٠٥) لەگەڵ مامەڵەکارانی پیشەگەری بۆرسەی شیکاگۆ بۆیان دەرکەوت پیشەگەرەکان نەک هەر لەم لادانە پارێزراو نین، بەڵکو زیاتر لە خوێندکاران ڕەفتاری گونجاو لەگەڵی نیشان دەدەن. ئۆدین (١٩٩٨)یش لە تۆمارەکانی ١٠,٠٠٠ هەژماری برۆکەرایەتیدا نیشانی دا وەبەرهێنەران پشکە قازانجدارەکان زووتر لە پشکە زیانبارەکان دەفرۆشن؛ نیشانەی ئەوەی هەر پۆزیشنێک هەژمارێکی زەینیی جیاوازی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوەر بۆ پێوانی کاریگەریی ژمێریاریی زەینی",
+     "t": [
+      "کەلێنی تێکەڵکردن: بەهای زەینیی پۆرتفۆلیۆ جارێک بە کۆی گشتیی قازانج و زیان (چوارچێوەی فراوان) و جارێک بە کۆی بەهای هەر هەژمارێک بە جیا (چوارچێوەی سنووردار) هەژمار بکە. ڕێژەی ئەو دوو ژمارەیە، «هاوکۆلکەی تێکچوونی تێگەیشتن»ە.",
+      "کەلێنی فرێکوێنسی: هەمان پۆرتفۆلیۆ بە ئاسۆی مانگانە و ساڵانە هەڵسەنگێنە؛ هەرچەند فرێکوێنسی بەرزتر بێت، ئەگەری بینینی زیان لە لانیکەم یەک هەژماردا زیاترە.",
+      "کەلێنی بەدیهاتن: ڕێژەی زیانی بەدیهاتوو بۆ زیانی بەدیهاتنەکراو لە گروپە هاورەفتارەکاندا بەدواداچوون بکە؛ ئاماری ناو-زنجیرەیی خاوەنانی کورتخایەن نموونەیەکی ئامادەیە.",
+      "لەو چوارچێوەیەدا، λ لە ئەدەبیاتەکە وەربگرە و بۆ ئاسانکاری فانکشنی بەها بە هێڵی دابنێ؛ ئامانج بەراوردکردنی ڕێژەیی دوو چوارچێوەکەیە نەک مەزەندەکردنی وردی سوودمەندی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هاوکۆلکەی تێکچوونی تێگەیشتن لە پۆرتفۆلیۆیەکی سێ داراییدا",
+     "t": [
+      "پۆرتفۆلیۆیەکی گریمانەیی ١٠٠٠٠ دۆلاری لەبەرچاو بگرە: ٥٠٠٠ دۆلار لە S&P 500 و ٢٥٠٠ دۆلار لە هەر یەک لە بیتکۆین و زێڕ، بە ڕاگرتنی ساڵانە. هەنگاوی ١، ئەنجامی هەر هەژمارێک: قازانجی پشک ٤٢٤ دۆلار، زیانی بیتکۆین ١١٤٥ دۆلار و زیانی زێڕ ٤٤٤.٥ دۆلار.",
+      "هەنگاوی ٢، ئەنجامی گشتیی پۆرتفۆلیۆ: ١١٦٥.٥- دۆلار، واتە کۆی قازانجی -١١.٦٥٥٪.",
+      "هەنگاوی ٣، بەهای زەینی لە چوارچێوەی فراواندا بە λ یەکسان بە ٢.٢٥: کۆی زیانی گشتی لە λ دەدرێت و ٢٦٢٢.٣٧٥- بەدەست دێت. لە چوارچێوەی سنوورداردا، قازانجی پشک بە کێشی یەک و دوو زیانەکەی تر بە جیا بە کێشی ٢.٢٥ دەژمێردرێن و ئەنجامەکە ٣١٥٢.٣٧٥-یە.",
+      "هەنگاوی ٤، هاوکۆلکەی تێکچوونی تێگەیشتن: ڕێژەی دوو ژمارەکە نزیکەی ١.٢٠یە؛ واتە هەمان پۆرتفۆلیۆ لە چوارچێوەی سنوورداردا نزیکەی ٢٠٪ خراپتر لە ڕاستەقینە هەست پێ دەکرێت. ئەگەر هەمان وەبەرهێنەر بیتکۆین مانگانەش هەڵسەنگێنێت، گۆڕانکاریی مانگانەی -٢١.٦٪ بە تەنیا ٥٤٠ دۆلار زیانی بینراو و ١٢١٥ یەکە بەهای نەرێنی دروست دەکات.",
+      "بۆ بەراوردکردن لەگەڵ ڕەفتاری ڕاستەقینەی بازاڕ: زیانی بەدیهاتنەکراوی خاوەنانی کورتخایەن ٧٩.٦ ملیار دۆلارە بەرامبەر بە بەهای بازاڕی بەدیهاتوو (Realized Cap) ٣٣٩.١ ملیار دۆلار کە هەمان نزیکەی ٢٣.٤٧٪ دەدات؛ ئەم گروپە بە چوارچێوەی سنووردار و فرێکوێنسیی بەرزی هەڵسەنگاندن، فشاری فرۆشتنی زیانباریان توندتر کردووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ڕیسک و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هاوکۆلکەی تێکچوونی تێگەیشتن بە λ و شێوەی فانکشنی بەها هەستیارە؛ ژمارەی ٢.٢٥ ناوەندی بەشداربووانە، نەک نەگۆڕێکی تاکەکەسی. بە فانکشنی ناهێڵی (توانای ٠.٨٨) ژمارەکە دەگۆڕێت، هەرچەند ئاڕاستەی کاریگەرییەکە هەر وەک خۆی دەمێنێتەوە.",
+      "تێکەڵکردنی زەینیی پۆرتفۆلیۆ بە واتای پشتگوێخستنی ڕیسکی هەر داراییەک نییە؛ قەبارەی پۆزیشن و پەیوەندییەکان هێشتا دەبێت بە جیا چاودێری بکرێن. ئامرازە پێشوەختە پابەندکراوەکان وەک حد زیان (Stop Loss)ی ئۆتۆماتیکی لە تاقیکردنەوەدا کاریگەریی لادانی تمایلییان بە شێوەی هۆکاری کەم کردووەتەوە، بەڵام بیرخستنەوەی سادە هیچ کاریگەرییەکی نەبوو.",
+      "داتاکانی ناو-زنجیرەیی و ئاماری مارجین ڕەفتاری گروپی نیشان دەدەن، نەک پاڵنەری تاکەکەسی؛ پاڵپێوەنانی ڕاستەوخۆیان بۆ ژمێریاریی زەینی گریمانەیەکی لێکدانەوەییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەنجامەکان هەم لە ئاستی هەر داراییەک و هەم لە ئاستی کۆی پۆرتفۆلیۆ، بە ئاسۆیەکی کاتیی یەکگرتوو ڕاپۆرت بکە.",
+    "هاوکۆلکەی تێکچوونی تێگەیشتن (ڕێژەی بەهای زەینیی چوارچێوەی سنووردار بۆ فراوان) لانیکەم وەرزیانە هەژمار بکە.",
+    "فرێکوێنسیی پێداچوونەوەی پۆرتفۆلیۆ پێشوەختە دیاری بکە و لەگەڵ ئاسۆی وەبەرهێناندا بیگونجێنە.",
+    "یاساکانی دەرچوون پێش چوونەژوورەوە تۆمار بکە تا بڕیاری فرۆشتن بە هەژماری زەینیی هەر پۆزیشنێکەوە نەبەسترێتەوە.",
+    "ڕێژەی قازانجە بەدیهاتووەکان بۆ زیانە بەدیهاتووەکان بۆ دۆزینەوەی کاریگەریی تمایلی بەدواداچوون بکە."
+   ],
+   "mistakes": [
+    "دادگاییکردن لەسەر کۆی ساڵ لەسەر بنەمای خراپترین هەژمار، لە کاتێکدا قازانجی گشتیی پۆرتفۆلیۆ شتێکی تر دەڵێت.",
+    "ڕاگرتنی پۆزیشنی زیانبار تەنیا بۆ «داخستنی هەژماری زەینی بەبێ زیان».",
+    "گریمانەی ئەوەی پیشەگەر بوون پارێزگاری لە چوارچێوەبەندیی سنووردار دەکات.",
+    "بەراوردکردنی قازانجی داراییەکان بە ئاسۆ کاتییە جیاوازەکان لە ڕاپۆرتێکدا."
+   ],
+   "terms": [
+    [
+     "Mental Accounting",
+     "کۆدکردن، پۆلێنکردن و هەڵسەنگاندنی دەرەنجامە داراییەکان لە هەژمارە زەینییە جیاوازەکاندا کە جێگرەوەیی پارە پێشێل دەکات."
+    ],
+    [
+     "Narrow Framing",
+     "هەڵسەنگاندنی هەر بڕیار یان داراییەک بە جیا لە جیاتی هەڵسەنگاندنی کاریگەرییەکەی لەسەر کۆی سەروەت یان پۆرتفۆلیۆ."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵکردنی هەستیاریی زیاتر بەرامبەر بە زیان لەگەڵ هەڵسەنگاندنی دووبارەی پۆرتفۆلیۆ، کە توانای بەرگەگرتنی ڕیسک کەمدەکاتەوە."
+    ],
+    [
+     "Loss Aversion Coefficient (λ)",
+     "ڕێژەی لێژیی فانکشنی بەها لە زیاندا بۆ لێژییەکەی لە قازانجدا؛ ناوەندی مەزەندەی تڤێرسکی و کاهنەمان ٢.٢٥ە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2185,5 +2361,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:29+00:00"
+  }
  }
 }

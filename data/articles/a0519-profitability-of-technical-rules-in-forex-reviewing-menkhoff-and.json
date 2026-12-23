@@ -388,6 +388,174 @@
      "آبشار حد ضرر؛ تشدید حرکت قیمت هنگامی که فعال شدن پیاپی حد ضررها سفارش‌های بازار جدید ایجاد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Profitability of Technical Rules in Forex: A Review of Menkhoff and Taylor's Evidence on Moving Averages",
+   "dek": "Understand what Menkhoff and Taylor's review of technical analysis in the foreign exchange market indicates: why almost all professional FX traders use it, how the profitability of moving average rules has declined over decades, and how to evaluate the gross return of a rule after costs and data-snooping bias.",
+   "sections": [
+    {
+     "h": "Market Context: Euro at Annual Lows and Strong Dollar",
+     "t": [
+      "Euro FX futures declined to 1.0750 on December 10 and settled at 1.0755, the lowest level since March 2025. The euro has fallen by about 4.5 percent since early November, while the CVOL implied volatility index has risen simultaneously.",
+      "According to site data, EUR/USD closed at 1.069 on 2026-12-22, with a one-month change of -2.28 percent and a one-year change of -9.14 percent. The US Dollar Index (DXY) also rose by 7.85 percent over the year.",
+      "The market has priced in an 80 percent probability of a 25 basis point Federal Reserve rate hike for January 27. Amid such persistent trends, this longstanding question resurfaces: Are simple rules like moving averages genuinely profitable in forex?"
+     ]
+    },
+    {
+     "h": "Concept: The Moving Average Rule and Trend-Following Logic",
+     "t": [
+      "The moving average crossover rule takes a long position when the price or short-term average is above the long-term average, and a short position otherwise. The filter rule enters a trend after a movement of a specified percentage from the recent trough or peak.",
+      "Menkhoff and Taylor (2007) outline four explanations for the persistence of these tools: market irrationality, exploitation of central bank interventions, efficient information processing, and exchange rate sensitivity to non-fundamental factors; and they conclude that while each captures part of the reality, the final explanation is the most probable.",
+      "At the microstructure level, the clustering of take-profit orders around round numbers and the concentration of stop-losses just beyond them can explain why trends accelerate after breaking support and resistance levels."
+     ]
+    },
+    {
+     "h": "Research Evidence: Widespread Use, Unsustainable Profits",
+     "t": [
+      "According to the surveys reviewed by Menkhoff and Taylor, approximately 90 percent or more of professional FX traders use technical analysis over some horizon, and its weight in decision-making ranges from about 30 percent to slightly over 50 percent.",
+      "Regarding profitability, their review indicates that the consistent execution of certain rules can yield significant positive excess returns; for instance, LeBaron's moving average rule generated an annualized return of over 5 percent. However, moving average rules that were profitable in the 1970s yielded markedly lower returns in the 1990s, and the performance of these rules is highly unstable over time—a decline that persists even when factoring in reduced transaction costs.",
+      "Osler demonstrated that exchange rate trends are unusually rapid when reaching stop-loss clustering levels, and the reaction to stop-losses is larger and more persistent than the reaction to take-profits. Conversely, Sullivan, Timmermann, and White showed via Reality Check that evaluating technical rules without controlling for data-snooping bias is misleading; this test was performed on the same 26 rules from Brock et al.'s study as well as a broader universe of rules."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Evaluating a Rule Prior to Deployment",
+     "t": [
+      "Separate the gross return from round-trip costs (spread and commission) and position-holding costs (interest rate differential or swap).",
+      "Count the number of rules and parameters tested and calculate the probability of discovering at least one spuriously significant result.",
+      "Assess performance across distinct sub-periods (e.g., decade by decade); evidence shows that the profitability of these rules is unstable over time.",
+      "Monitor the distance of the price from round numbers; crossing these levels can intensify movement due to the triggering of stop-losses."
+     ]
+    },
+    {
+     "h": "Current Data Example: Trend Signal and Cost Budget for EUR/USD",
+     "t": [
+      "Step 1, Reconstructing Past Levels: With a close of 1.069 and a one-month change of -2.28 percent, the rate one month ago was approximately 1.0939; with a one-year change of -9.14 percent, the rate one year ago was approximately 1.1765.",
+      "Step 2, Simple Trend Signal: Because the current rate is below both the one-month-ago level and the one-year-ago level, a trend-following rule based on comparing price to past levels (a simplified version of the moving average rule) is in a short position. The distance from the current rate to the level of one year ago is 0.1075.",
+      "Step 3, Cost Impact: Assume a rule has a gross annual return of 5 percent (matching LeBaron's figure), executes 20 round-trip trades per year (hypothetical), and incurs a cost of 0.02 percent per round-trip (hypothetical). The annual cost is 0.4 percent and the net return is 4.6 percent.",
+      "Step 4, Data-Snooping Bias: If 26 independent rules are tested at a 5 percent significance threshold, the probability of correctness for any single test is 0.95, and the probability that at least one becomes significant purely by chance is 0.7365, meaning approximately 73.65 percent.",
+      "Step 5, Round Level: The distance from the rate of 1.069 to the round number 1.07 (hypothetically designated as the nearest round level) is only 0.001, or 10 pips; according to Osler's findings, crossing such a level can accelerate movement via the activation of stop-loss orders."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The historical profitability of moving average rules in forex has declined over time; a figure such as 5 percent per year should not be expected in the future.",
+      "The above example utilizes reconstructed levels rather than a complete daily moving average; a true test requires the full series of historical prices and spreads. Additionally, interest rate differentials during rate-hike cycles alter the cost of holding positions.",
+      "Optimizing parameters on the same dataset used for evaluation invalidates the test results. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Round-trip transaction costs and position-holding costs have been deducted from the gross return.",
+    "The total number of tested rules and parameters has been recorded.",
+    "The rule's performance has been examined across multiple separate sub-periods.",
+    "Round levels close to the price and the likelihood of stop-loss clustering have been identified.",
+    "The result has been tested on out-of-sample data."
+   ],
+   "mistakes": [
+    "Extrapolating the profitability of 1970s rules to today's market.",
+    "Selecting the best parameter among dozens of variations and reporting it as the final result.",
+    "Ignoring swaps and interest rate differentials in multi-week positions.",
+    "Placing stop-losses directly behind a round number where stop-loss orders are heavily concentrated."
+   ],
+   "terms": [
+    [
+     "Moving Average Rule",
+     "Moving average rule; a trend-following rule that determines position direction by comparing the price or short-term average to a long-term average."
+    ],
+    [
+     "Data Snooping",
+     "Data-snooping bias; the spurious significance of a rule resulting from testing numerous rules on a single dataset."
+    ],
+    [
+     "Stop-loss Cascade",
+     "Stop-loss cascade; the acceleration of price movement when the sequential triggering of stop-losses generates new market orders."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قازانجناییی ڕێساکان تەکنیکال لە فارکس: پێداچوونەوەی بەڵگەکانی Menkhoff و Taylor لەسەر تێکڕا جووڵاوەکان",
+   "dek": "تێبگە کە پێداچوونەوەی Menkhoff و Taylor لەسەر شیکاری تەکنیکال لە بازاڕی دراودا چی دەڵێت: بۆچی نزیکەی هەموو مامەڵەکارە پیشەگەرەکانی دراو بەکاری دەهێنن، قازانجی ڕێساکانی تێکڕای جووڵاو چۆن بە تێپەڕبوونی دەیان ساڵ کەم بووەوە، و چۆن دەکرێت قازانجی بروتۆی ڕێسایەک دوای تێچوو و لێژیی گەڕانی داتا هەڵسەنگێنرێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: یۆرۆ لە بنکەی ساڵانە و دۆلاری بەهێز",
+     "t": [
+      "گرێبەستی داهاتووی یۆرۆ (Euro FX) لە 10ی کانوونی یەکەم تاوەکو 1.0750 دابەزی و لە 1.0755دا پاکسازیکردن کرا؛ نزیکترین ئاست لە ئاداری 2025ەوە. یۆرۆ لە سەرەتای تشرینی دووەمەوە نزیکەی 4.5 درصد دابەزیوە و هاوکات پێوەرەکانی مەلەزانی ناچاری CVOL بەرز بووەتەوە.",
+      "بەپێی داتاکانی ماڵپەڕەکە، EUR/USD لە 2026-12-22دا لەسەر 1.069 داخرا؛ بە گۆڕانکاری مانگانەی -2.28 درصد و ساڵانەی -9.14 درصد. هەروەها پێوەری دۆلار (DXY) لە ماوەی یەک ساڵدا 7.85 درصد گەشەی کردووە.",
+      "بازاڕ بۆ 27ی کانوونی دووەم 80 درصد ئەگەری بەرزکردنەوەی 25 خاڵی بنەمایی لە ڕێژەی سوودی فیدڕال ڕێزێرڤی نرخدانانی کردووە. لەم ڕەوتە بەردەوامانەدا، ئەم پرسیارە کۆنە دووبارە دێتە ئاراوە: ئایا ڕێسا سادەکان وەک تێکڕای جووڵاو لە فارکسدا بەڕاستی قازانج بەخشن؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێسای تێکڕای جووڵاو و لۆژیکی ڕەوت شوێنکەوتن",
+     "t": [
+      "ڕێسای یەکتربڕینی تێکڕای جووڵاو (Moving Average Crossover) کاتێک نرخ یان تێکڕای کورتخایەن لە سەرووی تێکڕای درێژخایەنەوە بێت پێگەی کڕین و ئەگەرنا پێگەی فرۆشتن وەردەگرێت. هەروەها ڕێسای فلتەر (Filter Rule) دوای جووڵەیەک بە قەبارەی لەسەدا دیاریکراو لە دوایین بنکە یان لووتکە، دەچێتە ناو ڕەوتەکەوە.",
+      "Menkhoff و Taylor (2007) چوار ڕوونکردنەوە بۆ مانەوەی ئەم ئامرازانە دەژمێرن: عەقڵانی نەبوونی بازاڕ، سوودوەرگرتن لە دەوەردانەکانی بانکی ناوەندی، پرۆسەکردنی کارای زانیاری، و هەستیاری نرخی دراو بە هۆکارە არა بنەڕەتییەکان؛ و ئەنجام دەدەن کە هەرچەندە هەریەکەیان بەشێک لە ڕاستییەکە پێکهێنەرن، بەڵام ڕوونکردنەوەی کۆتایی ئەگەرناوەڕۆکترە.",
+      "لە ئاستی پێکهاتەی ورددا، کۆبوونەوەی داواکارییەکانی حدی قازانج لەسەر ژمارە خنکاوەکان و کۆبوونەوەی حدی زیان ڕێک لە دوای ئەوان دەتوانێت ڕوون بکاتەوە بۆچی ڕەوتەکان دوای شکاندنی ئاستەکانی پشتگیری و بەرگری خێرایی دەگرن."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بەکارهێنانی بەربڵاو، قازانجی ناسەقامگیر",
+     "t": [
+      "بەپێی ڕاپرسییەکان کە Menkhoff و Taylor پێداچوونەوەیان بۆ کردووە، نزیکەی 90 درصد یان زیاتر لە مامەڵەکارە پیشەگەرەکانی دراو لە ئاسۆیەکی شیکاری تەکنیکالدا بەکار دەهێنن و کێشی ئەو لە بڕیارەکاندا لە نزیکەی 30 درصدەوە تاوەکو کەمێک زیاتر لە 50 درصدە.",
+      "لەبارەی قازانجناییەوە، پێداچوونەوەکەیان دەریدەخات کە جێبەجێکردنی بەردەوامی هەندێک ڕێسا دەتوانێت گەڕانەوەی زیاتری ئەرێنی و مانادار بدات؛ بۆ نموونە ڕێسای تێکڕای جووڵاوی LeBaron گەڕانەوەی زیاتر لە 5 درصد لە ساڵێکدا هەبووە. بەڵام ڕێساکانی تێکڕای جووڵاو کە لە دەیەی 1970دا قازانج بەخش بوون، لە دەیەی 1990دا قازانجی زۆر کەمتریان هەبووە و کارکردنی ئەم ڕێسایانە بە درێژایی کات زۆر ناسەقامگیرە؛ کەمبوونەوەیەک کە تەنانەت بە لەبەرچاوگرتنی کەمبوونەوەی تێچووەکانی مامەڵەش بەردەوام دەبێت.",
+      "Osler دەرخست کە ڕەوتەکانی نرخی دراو لە کاتی گەیشتن بە ئاستەکانی کۆبوونەوەی حدی زیانەوە بەشێوەیەکی نائاسایی خێران و وەڵامدانەوە بۆ حدی زیان گەورەتر و بەردەوامترە لە وەڵامدانەوە بۆ حدی قازانج. لە بەرامبەردا، Sullivan، Timmermann و White بە ڕێبازی Reality Check دەرخست کە هەڵسەنگاندنی ڕێساکانی تەکنیکال بێ کۆنتڕۆڵکردنی لێژیی گەڕانی داتا (Data Snooping) چەواشەکارە؛ تاقیکردنەوەیەک کە لەسەر هەمان 26 ڕێسای توێژینەوەکەی Brock و هاوکاران و جیهانی فراوانتری ڕێساکان ئەنجام درا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی ڕێسایەک پێش بەکارهێنان",
+     "t": [
+      "قازانجی بروتۆ لە تێچووی چوونوکاتەوە (ئیسپرێد و کرێ) و تێچووی ڕاگرتنی پێگە (جیاوازی ڕێژەی سوود یان سوویاپ) جیابکەرەوە.",
+      "ژمارەی ڕێسا و پارامەتەرەکان کە تاقیکردوونەتەوە هەژمار بکە و ئەگەری دۆزینەوەی بەلایەنی کەمەوە یەک ئەنجامی هەڕەمەکی مانادار بژمێرە.",
+      "کارکردن لە ژێرماوە جیاکراوەکاندا (بۆ نموونە دەیە بە دەیە) هەڵسەنگێنە; بەڵگەکان دەریدەخەن کە قازانجی ئەم ڕێسایانە بە درێژایی کات ناسەقامگیرە.",
+      "دووری نرخ لە ژمارە خنکاوەکان چاودێری بکە; تێپەڕبوون لەم ئاستەوان دەتوانێت جووڵەکە بەهۆی چالاکبوونی حدی زیانەکانەوە توندتر بکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نیشاندەری ڕەوت و بودجەی تێچوو بۆ EUR/USD",
+     "t": [
+      "هەنگاوی 1، دروستکردنەوەی ئاستە کۆنەکان: بە پاکسازیکردنی 1.069 و گۆڕانکاری مانگانەی -2.28 درصد، نرخی مانگێک پێشتر نزیکەی 1.0939 بووە؛ بە گۆڕانکاری ساڵانەی -9.14 درصدی وەک نرخێکی ساڵێک پێشتر نزیکەی 1.1765 بووە.",
+      "هەنگاوی 2، نیشاندەری ڕەوتی سادە: چونکە نرخی ئێستا هەم لە ژێر ئاستی مانگێک پێشتر و هەم لە ژێر ئاستی ساڵێک پێشتردایە، ڕێسایەکی ڕەوت شوێنکەوتووی پشتبەستوو بە بەراوردکردنی نرخ لەگەڵ ئاستە کۆنەکان (وەشانی سادەکراوی ڕێسای تێکڕای جووڵاو) لە دۆخی فرۆشتندانایە. دووری نرخی ئێستا تاوەکو ئاستی ساڵێک پێشتر 0.1075ە.",
+      "هەنگاوی 3، کاریگەری تێچوو: دابنێ ڕێسایەک گەڕانەوەی بروتۆی 5 درصد لە ساڵێکدا (هاوتای قەبارەی ژمارەی LeBaron) هەبێت، 20 مامەڵەی چوونوکاتەوە لە ساڵێکدا (خەیاڵی) ئەنجام بدات و هەر چوونوکاتەوەیەک 0.02 درصد (خەیاڵی) تێچووی هەبێت. تێچووی ساڵانە 0.4 درصد و گەڕانەوەی پاک 4.6 درصدە.",
+      "هەنگاوی 4، لێژیی گەڕانی داتا: ئەگەر 26 ڕێسای سەربخۆ بە ئاستانەی ماناداری 5 درصد تاقی بکرێنەوە، ئەگەری دروستبوونی هەر تاقیکردنەوەیەک 0.95 و ئەگەری ئەوەی کە بەلایەنی کەمەوە یەکێکیان تەنها بەشێوەیەکی هەڕەمەکی مانادار بێت بریتییە لە 0.7365؛ واتە نزیکەی 73.65 درصد.",
+      "هەنگاوی 5، ئاستی خنکاو: دووری نرخی 1.069 تاوەکو ژمارەی خنکاوی 1.07 (خەیاڵی وەک نزیکترین ئاستی خنکاو) تەنها 0.001 واتە 10 پیپە؛ بەپێی دۆزینەوەکانی Osler، تێپەڕبوون لە چنین ئاستێکدا دەتوانێت بە چالاکبوونی حدی زیانەکانەوە جووڵەکە خێراتر بکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "قازانجی مێژوویی ڕێساکانی تێکڕای جووڵاو لە فارکسدا بە درێژایی کات کەم بووەوەتەوە؛ ژمارەیەک وەک 5 درصد لە ساڵێکدا نابێت وەک پێشبینی داهاتوو سەیر بکرێت.",
+      "نموونەی سەرەوە لە ئاستە دروستکراوەکان کەڵک وەردەگرێت، نەک لە تێکڕای جووڵاوی تەواوی ڕۆژانە؛ بۆ تاقیکردنەوەی ڕاستەقینە زنجیرەی تەواوی نرخ و ئیسپرێدی مێژوویی پێویستە. لە پاڵ ئەوەدا جیاوازی ڕێژەی سوود لە ماوەکانی بەرزکردنەوەی نرخدا، تێچووی ڕاگرتنی پێگە دەگۆڕێت.",
+      "باشترکردنی پارامەتەرەکان لەسەر هەمان داتای کە بۆ هەڵسەنگاندن بەکار دێت، ئەنجامی تاقیکردنەوەکە بێبایەخ دەکات. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تێچووی چوونوکاتەوە و تێچووی ڕاگرتنی پێگە لە گەڕانەوەی بروتۆ کەم کراوەتەوە.",
+    "ژمارەی گشتی ڕێساکان و پارامەتەرە تاقیکراوەکان تۆمار کراوە.",
+    "کارکردنی ڕێساکە لە چەند ژێرماوەیەکی جیاکراوەدا لێکۆڵینەوەی بۆ کراوە.",
+    "ئاستە خنکاوە نزیکەکان لە نرخ و ئەگەری کۆبوونەوەی حدی زیان دیاری کراوە.",
+    "ئنجامەکە لەسەر داتای دەرەوەی نموونە تاقی کراوەتەوە."
+   ],
+   "mistakes": [
+    "گشتاندنی قازانجی ڕێساکانی دەیەی 1970 بۆ بازاڕی ئەمڕۆ.",
+    "هەڵبژاردنی باشترین پارامەتەر لە نێوان دەیان دۆخدا و ڕاگەیاندنی وەک ئەنجامی کۆتایی.",
+    "پشتگوێخستنی سوویاپ و جیاوازی ڕێژەی سوود لە پێگە چەند هەفتەیییەکاندا.",
+    "دانانی حدی زیان ڕێک لە پشت ژمارەی خنکاوەوە، ئەو شوێنەی کە حدی زیانەکان تێیدا کۆبوونەتەوە."
+   ],
+   "terms": [
+    [
+     "Moving Average Rule",
+     "ڕێسای تێکڕای جووڵاو؛ ڕێسای ڕەوت شوێنکەوتن کە ئاراستەی پێگە بە بەراوردکردنی نرخ یان تێکڕای کورتخایەن لەگەڵ تێکڕای درێژخایەن دیاری دەکات."
+    ],
+    [
+     "Data Snooping",
+     "لێژیی گەڕانی داتا؛ ماناداربوونی هەڕەمەکی ڕێسایەک بەهۆی تاقیکردنەوەی ڕێسا جۆراوجۆرەکان لەسەر کۆمەڵە داتایەک."
+    ],
+    [
+     "Stop-loss Cascade",
+     "باڵکێشی حدی زیان؛ توندبوونی جووڵەی نرخ کاتێک چالاکبوونی بەدوای یەکی حدی زیانەکان داواکاری بازاڕی نوێ دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1575,5 +1743,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:18+00:00"
+  }
  }
 }

@@ -386,6 +386,176 @@
      "بازاری که در شبکهٔ سرریز بیش از آنچه شوک صادر می‌کند، شوک دریافت می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Copper Behavior as a Leading Indicator of Global Industrial Growth",
+   "dek": "Understand under what conditions copper prices provide leading information on global industrial demand, and how to separate the growth signal from noise by isolating demand and supply shocks, comparing the London, New York, and Shanghai markets, and evaluating the copper-to-gold ratio.",
+   "sections": [
+    {
+     "h": "Context: Copper Amid High Global Growth Projections",
+     "t": [
+      "Three-month copper futures on the London Metal Exchange (LME) settled 0.28 percent lower at USD 11,965 per metric ton on December 18, heading into the end of the week with a weekly gain of just 0.3 percent. China's import demand gauge, the Yangshan copper premium, remained elevated at USD 420 per metric ton, while the most actively traded contract on the Shanghai Futures Exchange rose 1.4 percent to CNY 91,000 (USD 13,571.56) per metric ton.",
+      "COMEX copper in New York settled at USD 5.3885 per pound on 2026-12-22; its one-week change is 2.77 percent, one-month change is −1.62 percent, and one-year change is −0.94 percent.",
+      "Meanwhile, the Organisation for Economic Co-operation and Development (OECD) upgraded its 2026 global growth forecast from 2.9 to 3.2 percent and expects 3.3 percent growth for 2027. In China, however, annual industrial production grew by 4.6 percent, falling short of the 4.9 percent consensus and the previous reading of 4.8 percent, while iron ore prices fell to USD 87.6 per metric ton on December 17, down 5 percent from the prior month."
+     ]
+    },
+    {
+     "h": "Concept: Copper as Industrial Demand Pricing, Not a Growth Oracle",
+     "t": [
+      "The \"Dr. Copper\" hypothesis posits that copper is consumed in construction, power grids, automobiles, and electronics, and its price responds to changes in industrial demand ahead of official statistics. However, any commodity price is determined by both demand and supply; Kilian showed that price shocks can stem from supply shocks, a global demand shock for all industrial commodities, or a market-specific demand shock, each having distinct effects on macroeconomic variables.",
+      "Therefore, copper is a leading indicator of growth only when its movement stems from the \"common global demand\" component. Kilian and Zhou also demonstrated that unexpected shifts in global real activity are the primary drivers of commodity demand and prices, and selecting the appropriate measure of global activity is crucial for modeling industrial commodity prices.",
+      "Rule of Thumb: If copper moves in tandem with other industrial metals and iron ore, the common demand component is dominant; if copper surges in isolation, a supply shock or a market-specific demand shock (such as inventory building) is more likely."
+     ]
+    },
+    {
+     "h": "Research Evidence: Metal Cycles and Copper's Role in the Shock Network",
+     "t": [
+      "Kilian emphasized that changing shock compositions explain why the regression of macroeconomic variables on commodity prices is unstable; the same caution applies to the naive use of copper as a growth predictor.",
+      "A study of the real price cycles of 14 metals using monthly data from January 1947 to December 2007 showed that contraction phases are typically longer than expansion phases. Unlike macroeconomic cycles, long-term real prices lack a trend, and the amplitude of fluctuations across phases lacks structural regularity. Consequently, the synchronization between the copper cycle and the business cycle is imperfect.",
+      "In the return and volatility spillover network among six industrial metals from 2009 to 2020, copper and zinc were net receivers of shocks, whereas demand and risk shocks were the primary net transmitters to metal returns; this finding is consistent with interpreting copper as a mirror of macroeconomic demand. Cashin et al. also showed that for roughly two-fifths of commodity-exporting countries, real exchange rates and real export commodity prices share a long-run relationship."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Tests Before Reading the Copper Signal",
+     "t": [
+      "Test 1: Co-movement with other metals and iron ore to identify common demand. Test 2: Price gaps across London, New York, and Shanghai; abnormal gaps often signal regional factors (tariffs, logistics, warehousing) rather than global growth. Test 3: The Yangshan premium to gauge physical Chinese import demand.",
+      "Test 4: The copper-to-gold ratio; the numerator is sensitive to industrial demand while the denominator reflects safe-haven demand, with ratio increases typically accompanying a preference for cyclical assets. The final signal is most reliable when all four tests align and are cross-referenced with official data such as China's industrial production."
+     ]
+    },
+    {
+     "h": "Real-Data Example: Three Markets, One Ratio, and One Discrepancy",
+     "t": [
+      "Step 1, Unit Conversion: Using the conversion factor of 2,204.62 pounds per metric ton, COMEX copper equals 5.3885 × 2,204.62 = USD 11,879.59 per ton; the difference compared to the LME is 11,879.59 − 11,965 = −USD 85.41. Note that the two prices are from different dates.",
+      "Step 2, Shanghai vs. London: (13,571.56 / 11,965 − 1) × 100 = 13.43 percent. This gap incorporates domestic Chinese taxes and costs and does not signal a shortage without adjustment; the USD 420 Yangshan premium provides a cleaner measure of import demand.",
+      "Step 3, Copper-to-Gold Ratio: 5.3885 / 3,607.3 × 1,000 = 1.49. One-year change of the ratio: ((1 − 0.0094) / (1 − 0.1778) − 1) × 100 = 20.48 percent; meaning copper significantly outperformed gold, given a −0.94 percent change versus a −17.78 percent change for gold.",
+      "Step 4, Discrepancy with Equities and Chinese Data: The one-year return gap between copper and the S&P 500 is −0.94 − 8.48 = −9.42 percentage points. China's industrial production surprise of 4.6 − 4.9 = −0.3 percentage points and copper's one-month change of −1.62 percent, alongside a 5 percent monthly drop in iron ore, indicate a weak common component in metal demand, whereas the OECD's forecast upward revision of 3.2 − 2.9 = 0.3 percentage points is backward-looking."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "In recent years, copper has been heavily influenced by non-demand factors such as tariffs and regional warehousing; comparing prices across the three exchanges from different dates or without adjusting for taxes and freight yields misleading results.",
+      "The relationship between commodity prices and macroeconomic variables is unstable and depends on the mix of shocks; a single month of falling copper prices does not independently confirm an industrial recession.",
+      "Metal price contraction phases are typically longer than expansions, so do not assume a rapid recovery based on historical cycles. this is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert copper prices across all three exchanges into a uniform unit and date.",
+    "Examine copper's co-movement with iron ore and other industrial metals.",
+    "Track the Yangshan premium as a gauge of Chinese import demand.",
+    "Evaluate the copper-to-gold ratio alongside equity returns.",
+    "Compare the copper signal against surprises in official industrial production data."
+   ],
+   "mistakes": [
+    "Attributing every copper movement to global growth without separating supply and demand shocks.",
+    "Interpreting Shanghai and London price gaps without adjusting for taxes and costs.",
+    "Using institutional growth forecasts as leading signals; these forecasts are updated with a lag.",
+    "Assuming complete synchronization between metal price cycles and the business cycle."
+   ],
+   "terms": [
+    [
+     "Leading Indicator",
+     "A variable whose changes precede shifts in economic activity."
+    ],
+    [
+     "Global Aggregate Demand Shock",
+     "A global demand shock affecting all industrial commodities that moves metal prices in tandem."
+    ],
+    [
+     "Yangshan Premium",
+     "The premium paid for imported copper at the Port of Yangshan; a primary gauge of China's copper import appetite."
+    ],
+    [
+     "Net Receiver",
+     "A market in a spillover network that receives more shocks than it transmits."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری مس وەک پێوەرێکی پێشوەختەی گەشەی پیشەسازیی جیهانی",
+   "dek": "تێبگە لەوەی کە نرخی مس لە چ بارودۆخێکدا زانیاریی پێشوەختە لەسەر داخوازیی پیشەسازیی جیهانی دەدات و چۆن بە جیاکردنەوەی شۆکەکانی داخوازی و دابینکردن، بەراوردکردنی بازاڕەکانی لەندەن، نیویۆرک و شانگهای و ڕێژەی مس بۆ زێڕ، ئاماژەی گەشە لە دەنگەدەنگ (نۆیز) جیا بکەیتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: مس بێ ئاراستە لە کاتێکدا پێشبینیی گەشەی جیهانی بەرز دەبێتەوە",
+     "t": [
+      "گرێبەستی سێ مانگەی مس لە بۆرسەی کانزاکانی لەندەن (LME) لە ١٨ی کانوونی یەکەم بە ٠.٢٨٪ دابەزینەوە گەیشتە ١١,٩٦٥ دۆلار بۆ هەر تەنێک و لە ڕێگەی کۆتایی هەفتەدا تەنها ٠.٣٪ گەشەی هەبوو. پێوەری داخوازیی هاوردەکراوی چین، واتە پاداشتی یانگشان، لە ٤٢٠ دۆلار بۆ هەر تەنێک بە بەرزی مایەوە و زۆرترین گرێبەستی مامەڵەکراوی بۆرسەی داهاتووی شانگهای ١.٤٪ بەرز بووەوە و گەیشتە ٩١,٠٠٠ یوان (١٣,٥٧١.٥٦ دۆلار) بۆ هەر تەنێک.",
+      "مسی نیویۆرک (کۆمێکس) لە ٢٠٢٦-١٢-٢٢ بە ٥.٣٨٨٥ دۆلار بۆ هەر پاوەندێک داخرا؛ گۆڕانکاریی هەفتانەکەی ٢.٧٧٪، مانگانەکەی ١.٦٢-٪ و ساڵانەکەی ٠.٩٤-٪ بوو.",
+      "لە هەمان کاتدا ڕێکخراوی هاریکاریی ئابووری و گەشەپێدان (OECD) پێشبینیی گەشەی جیهانیی ٢٠٢٦ی لە ٢.٩ بۆ ٣.٢٪ بەرز کردەوە و بۆ ٢٠٢٧ چاوەڕوانیی گەشەی ٣.٣٪ دەکات. لە چین بەڵام بەرهەمهێنانی پیشەسازیی ساڵانە ٤.٦٪ گەشەی کرد کە لە کۆدەنگیی ٤.٩٪ و ژمارەی پێشووی ٤.٨٪ کەمتر بوو و نرخی ئاسنی خاو لە ١٧ی کانوونی یەکەم گەیشتە ٨٧.٦ دۆلار بۆ هەر تەنێک، ٥٪ کەمتر لە مانگی پێشوو."
+     ]
+    },
+    {
+     "h": "چەمک: مس وەک نرخی داخوازیی پیشەسازی، نەک پێشبینیکەری گەشە",
+     "t": [
+      "بیرۆکەی «دکتۆر مس» ئەوەیە کە مس لە بیناسازی، تۆڕی کارەبا، ئۆتۆمبێل و ئەلیکترۆنیدا بەکاردێت و نرخەکەی زووتر لە ئامارە فەرمییەکان کاردانەوە بۆ گۆڕانکارییەکانی داخوازیی پیشەسازی نیشان دەدات. بەڵام نرخی هەر کاڵایەک هەم لە داخوازی و هەم لە دابینکردنەوە دیاری دەکرێت؛ کیلیان نیشانی دا کە شۆکەکانی نرخ دەتوانن شۆکی دابینکردن، شۆکی داخوازیی جیهانی بۆ هەموو کاڵا پیشەسازییەکان یان شۆکی داخوازیی تایبەت بە هەمان بازاڕ بن و هەر کامیان کاریگەریی جیاوازیان لەسەر گۆڕاوە گەورەکان هەیە.",
+      "کەواتە مس تەنها کاتێک پێوەری پێشوەختەی گەشەیە کە جووڵەکەی لە بەشی «داخوازیی جیهانیی هاوبەش»ەوە بێت. کیلیان و ژۆویش نیشانیان دا کە گۆڕانکارییە چاوەڕواننەکراوەکانی چالاکیی ڕاستەقینەی جیهانی پاڵنەری سەرەکیی داخوازی و نرخی کاڵاکانە و هەڵبژاردنی پێوەرێکی گونجاوی چالاکیی جیهانی بۆ مۆدێلکردنی نرخی کاڵا پیشەسازییەکان گرنگە.",
+      "یاسای پراکتیکی: ئەگەر مس هاوکات لەگەڵ کانزا پیشەسازییەکانی تر و ئاسنی خاو بجووڵێت، بەشی هاوبەشی داخوازی زاڵە؛ ئەگەر مس بە تەنیا باز بدات، ئەگەری شۆکی دابینکردن یان داخوازیی تایبەت (وەک کۆگاکردن) زیاترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سووڕەکانی کانزاکان و پێگەی مس لە تۆڕی شۆکەکاندا",
+     "t": [
+      "کیلیان جەختی کردەوە کە گۆڕانی پێکهاتەی شۆکەکان ڕوونی دەکاتەوە بۆچی ڕێگرێسیۆنی گۆڕاوە گەورەکان لەسەر نرخی کاڵا ناجێگیرە؛ هەمان هۆشداری بۆ بەکارهێنانی سادەی مس وەک پێشبینیکەری گەشە ڕاستە.",
+      "لێکۆڵینەوەی سووڕەکانی نرخی ڕاستەقینەی ١٤ کانزا بە داتای مانگانە لە کانوونی دووەمی ١٩٤٧ تا کانوونی یەکەمی ٢٠٠٧ نیشانی دا کە قۆناغەکانی گرژبوون بەزۆری لە قۆناغەکانی فراوانبوون درێژترن، بە پێچەوانەی سووڕەکانی ئابووریی گەورە، نرخە ڕاستەقینە درێژخایەنەکان ڕەوتیان نییە و مەودای گۆڕانکارییەکان لە قۆناغەکاندا ڕێکوپێکییەکی ئەوتۆی نییە. کەواتە هاوکاتیی سووڕی مس و سووڕی بازرگانی تەواو نییە.",
+      "لە تۆڕی لێشاوی بەرهەم و ناجێگیریی نێوان شەش کانزای پیشەسازی لە ماوەی ٢٠٠٩ تا ٢٠٢٠، مس و زینک «وەرگری پوخت»ی شۆک بوون و شۆکەکانی داخوازی و مەترسی، نێرەری سەرەکیی شۆک بوون بۆ بەرهەمی کانزاکان؛ ئەم دۆزینەوەیە لەگەڵ لێکدانەوەی مس وەک ئاوێنەی داخوازیی گەورە گونجاوە. کێشین و هاوکارانیشی نیشانیان دا کە لە نزیکەی دوو لەسەر پێنجی وڵاتانی هەناردەکاری کاڵا، نرخی ئاڵوگۆڕی ڕاستەقینە و نرخی ڕاستەقینەی کاڵا هەناردەکراوەکان پەیوەندیی درێژخایەنیان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار تاقیکردنەوە پێش خوێندنەوەی ئاماژەی مس",
+     "t": [
+      "تاقیکردنەوەی ١، هاوئاراستەیی لەگەڵ کانزاکانی تر و ئاسنی خاو بۆ ناسینەوەی داخوازیی هاوبەش. تاقیکردنەوەی ٢، کەلێنی نرخی لەندەن، نیویۆرک و شانگهای: کەلێنە نائاساییەکان زۆرجار نیشانەی هۆکارە هەرێمییەکانن (باج، لۆجیستیک، کۆگاکردن)، نەک گەشەی جیهانی. تاقیکردنەوەی ٣، پاداشتی یانگشان بۆ پێوانی داخوازیی ڕاستەقینەی هاوردەی چین.",
+      "تاقیکردنەوەی ٤، ڕێژەی مس بۆ زێڕ: کەرتی ڕێژەکە هەستیارە بە داخوازیی پیشەسازی و مەخرجەکەی بە داخوازیی پەناگە؛ بەرزبوونەوەی ڕێژەکە بەزۆری لەگەڵ لەپێشینەدانانی سەرمایە سووڕییەکاندا دێت. ئاماژەی کۆتایی کاتێک متمانەپێکراوترە کە هەموو چوار تاقیکردنەوەکە هاوئاراستە بن و لەگەڵ داتا فەرمییەکان وەک بەرهەمهێنانی پیشەسازیی چین بەراورد بکرێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ بازاڕ، یەک ڕێژە و یەک ناهاوئاهەنگی",
+     "t": [
+      "هەنگاوی ١، گۆڕینی یەکە: بە ڕێژەی گۆڕینی ٢٢٠٤.٦٢ پاوەند بۆ هەر تەنێک، مسی کۆمێکس یەکسانە بە ٥.٣٨٨٥ × ٢٢٠٤.٦٢ = ١١٨٧٩.٥٩ دۆلار بۆ هەر تەنێک؛ جیاوازییەکەی لەگەڵ LME یەکسانە بە ١١٨٧٩.٥٩ - ١١٩٦٥ = ٨٥.٤١- دۆلار. سەرنج بدە دوو نرخەکە لە دوو ڕێکەوتی جیاوازن.",
+      "هەنگاوی ٢، شانگهای بەرامبەر لەندەن: (١٣٥٧١.٥٦ / ١١٩٦٥ - ١) × ١٠٠ = ١٣.٤٣٪. ئەم کەلێنە باج و تێچووە ناوخۆییەکانی چین دەگرێتەوە و بەبێ ڕێکخستنی ئەوان نیشانەی کەمی نییە؛ پاداشتی ٤٢٠ دۆلاریی یانگشان پێوەرێکی پاکترە بۆ داخوازیی هاوردەکراو.",
+      "هەنگاوی ٣، ڕێژەی مس بۆ زێڕ: ٥.٣٨٨٥ / ٣٦٠٧.٣ × ١٠٠٠ = ١.٤٩. گۆڕانکاریی ساڵانەی ڕێژەکە: ((١ - ٠.٠٠٩٤) / (١ - ٠.١٧٧٨) - ١) × ١٠٠ = ٢٠.٤٨٪؛ واتە مس بە گۆڕانکاریی ٠.٩٤-٪ بەرامبەر بە گۆڕانکاریی ١٧.٧٨-٪ی زێڕ، ئەنجامێکی ڕێژەییی زۆر باشتر بەدەستهێناوە.",
+      "هەنگاوی ٤، ناهاوئاهەنگی لەگەڵ پشکەکان و داتاکانی چین: جیاوازیی بەرهەمی ساڵانەی مس و S&P 500 یەکسانە بە ٠.٩٤- - ٨.٤٨ = ٩.٤٢- یەکەی سەدی. سەرسوڕمانی بەرهەمهێنانی پیشەسازیی چین ٤.٦ - ٤.٩ = ٠.٣- یەکەی سەدی و گۆڕانکاریی مانگانەی مس ١.٦٢-٪ لە تەنیشت دابەزینی ٥٪ی مانگانەی ئاسنی خاو، بەشی هاوبەشی لاوازی داخوازیی کانزاکان نیشان دەدات، لە کاتێکدا بەرزکردنەوەی ٣.٢ - ٢.٩ = ٠.٣ یەکەی سەدیی پێشبینیی OECD ڕوانینە بۆ دواوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مس لە ساڵانی ڕابردوودا لەژێر کاریگەریی هۆکارە ناداخوازییەکان وەک باجەکان و کۆگاکردنی هەرێمی بووە؛ بەراوردکردنی نرخی سێ بۆرسەکە لە ڕێکەوتی جیاواز یان بەبێ ڕێکخستنی باج و گواستنەوە، ئەنجامی هەڵە دەدات.",
+      "پەیوەندیی نرخی کاڵا و گۆڕاوە گەورەکان ناجێگیرە و بەندە بە پێکهاتەی شۆکەکانەوە؛ یەک مانگ دابەزینی نرخی مس بە تەنیا شاهیدی قەیرانی پیشەسازی نییە.",
+      "قۆناغەکانی گرژبوونی نرخی کانزاکان بەزۆری لە فراوانبوون درێژترن، کەواتە چاوەڕوانیی گەڕانەوەی خێرا لەسەر بنەمای سووڕەکانی پێشوو مەکە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی مس لە هەر سێ بۆرسەکەدا بۆ یەک یەکە و یەک ڕێکەوت بگۆڕە.",
+    "هاوئاراستەیی مس لەگەڵ ئاسنی خاو و کانزا پیشەسازییەکانی تر بپشکنە.",
+    "پاداشتی یانگشان وەک پێوەری داخوازیی هاوردەکراوی چین بەدواداچوون بکە.",
+    "ڕێژەی مس بۆ زێڕ لە تەنیشت بەرهەمی پشکەکان بخوێنەرەوە.",
+    "ئاماژەی مس لەگەڵ سەرسوڕمانی داتا فەرمییەکانی بەرهەمهێنانی پیشەسازی بەراورد بکە."
+   ],
+   "mistakes": [
+    "پاڵپێوەنانی هەر جووڵەیەکی مس بۆ گەشەی جیهانی بەبێ جیاکردنەوەی شۆکی دابینکردن و داخوازی.",
+    "خوێندنەوەی کەلێنی نرخی شانگهای و لەندەن بەبێ ڕێکخستنی باج و تێچووەکان.",
+    "بەکارهێنانی پێشبینییەکانی گەشەی دامەزراوەکان وەک ئاماژەی پێشوەختە؛ ئەم پێشبینییانە بە دواکەوتنەوە نوێ دەکرێنەوە.",
+    "گریمانەی هاوکاتیی تەواوی سووڕی نرخی کانزاکان لەگەڵ سووڕی بازرگانی."
+   ],
+   "terms": [
+    [
+     "Leading Indicator",
+     "گۆڕاوێک کە گۆڕانکارییەکانی پێش گۆڕانی چالاکیی ئابووری ڕوودەدات."
+    ],
+    [
+     "Global Aggregate Demand Shock",
+     "شۆکی داخوازیی جیهانی بۆ هەموو کاڵا پیشەسازییەکان کە نرخی کانزاکان هاوئاراستە دەجووڵێنێت."
+    ],
+    [
+     "Yangshan Premium",
+     "پاداشتی دراو بۆ مسی هاوردەکراو لە بەندەری یانگشان؛ پێوەری سەرەکیی ئارەزووی هاوردەکردنی مسی چین."
+    ],
+    [
+     "Net Receiver",
+     "بازاڕێک کە لە تۆڕی لێشاوەکاندا زیاتر لەوەی شۆک هەناردە بکات، شۆک وەردەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2112,5 +2282,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:33+00:00"
+  }
  }
 }

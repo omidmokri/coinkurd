@@ -420,6 +420,184 @@
      "نادیده گرفتن احتمال پایه به سود شاهد تازه و چشمگیر؛ از پیامدهای میان‌بُر نمایندگی."
     ]
    ]
+  },
+  "en": {
+   "title": "Bayesian Updating: How to Adjust Market Views with New Data",
+   "dek": "Understand how Bayesian Updating combines prior beliefs with new data using the correct weighting, why a trader's mind deviates from this rule, and how to calculate it step-by-step using the Bank of England surprise and the November 2026 employment report.",
+   "sections": [
+    {
+     "h": "Context: The 80% Belief That Proved Wrong",
+     "t": [
+      "Before the December 18 meeting, the market had priced in an 80% probability of a Bank of England rate hike; however, the committee voted 5 to 4 to hold rates at 4.00%, and GBP/USD fell from approximately 1.2800 to near 1.2714. The reference rate for this currency pair was recorded at 1.2786 on December 22.",
+      "Two weeks earlier, the U.S. November employment report showed a decline of 6,000 jobs, while the Reuters poll expected about 90,000 new jobs, with estimates ranging from 50,000 to 210,000. The Dollar Index moved from 105.14 to 104.86, and the 10-year Treasury yield fell to 5.04%.",
+      "Simultaneously, the September and October figures were revised downward by a combined 78,000 jobs. The 10-year yield was 5.02% and the Dollar Index was 106.16 on December 21. The question of this article is simple: how much should we change our belief given such data?"
+     ]
+    },
+    {
+     "h": "Concept: Prior Probability, Likelihood, and Posterior Probability",
+     "t": [
+      "Bayes' rule states that the posterior probability is proportional to the product of the prior probability and the likelihood of the new evidence. In terms of odds ratios, its practical form is: posterior odds equal prior odds multiplied by the likelihood ratio; the likelihood ratio is the probability of observing the evidence if the hypothesis is true, divided by the probability of observing it if it is false.",
+      "For continuous variables like employment growth, if both the prior belief and data error are assumed to be normal, the posterior mean is a weighted average of the forecast and the published data. The weight of the data is equal to the prior variance divided by the sum of the prior variance and the data error variance; the noisier the data, the less weight it receives.",
+      "The noise in economic data is not small: Aruoba showed that revisions to macroeconomic variables do not have a zero mean, are large relative to the variables themselves, and are predictable using information available at the time of the initial release; therefore, the initial announcement should not be considered an \"absolute truth.\""
+     ]
+    },
+    {
+     "h": "Research Evidence: Why the Mind Deviates from Bayes' Rule",
+     "t": [
+      "Tversky and Kahneman (1974) described three mental heuristics: representativeness, availability, and anchoring and adjustment. These heuristics are economical but lead to systematic and predictable errors, including ignoring base rates and over-weighting salient evidence.",
+      "Barberis, Shleifer, and Vishny (1998), using a model based on psychological evidence, explained both the under-reaction of prices to a single piece of news and the over-reaction to a series of consistent news items; two opposite deviations from Bayesian updating.",
+      "Pujol, Souvagnac, and Vernier (2017) showed that traders who ignore evidence inconsistent with their favored hypothesis create excess volatility, volume, and momentum; beliefs are updated depending on the sign of previous signals and the prior belief. Lord, Ross, and Lepper (1979) also observed that both proponents and opponents evaluated evidence consistent with their beliefs as more credible, and views became more polarized.",
+      "At the level of professional analysts, the bias is also asymmetric: they react less than expected to negative information and more than expected to positive information, which is consistent with systematic optimism. The empirical solution by Lord, Lepper, and Preston (1984) was to \"consider the opposite,\" which had a greater corrective effect than the recommendation to be neutral."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps of Disciplined Updating",
+     "t": [
+      "1) Write down the prior belief numerically and identify its source; market pricing or consensus forecasts are a defensible starting point.",
+      "2) Before the data release, write down the probability of each outcome under each hypothesis so that the likelihood ratio is not manipulated by fresh hindsight after the news.",
+      "3) Estimate the data noise from the history of revisions and determine the weight of the data accordingly.",
+      "4) For each new signal, explicitly consider the opposite case: if my belief were wrong, what would this data look like?",
+      "5) After several consistent signals, recalculate the entire chain to avoid over-extrapolation."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Bank of England and Employment Report",
+     "t": [
+      "1) Prior odds of a rate hike: 80% probability versus 20% probability of a pause, meaning 4 to 1 odds.",
+      "2) Assume that before the meeting, a hypothetical signal (e.g., the dovish tone of a committee member) is observed, which occurs with a probability of 0.30 if a hike is intended and 0.70 if a pause is intended. The likelihood ratio is 0.4286 and the posterior odds are 1.71; meaning the posterior probability of a hike is 63.16% and the probability of a pause is 36.84%.",
+      "3) Employment report: The surprise is 96,000 jobs. The range of estimates had a width of 160,000 jobs; if we assume the standard deviation of the prior belief is hypothetically one-quarter of this width, i.e., 40,000 jobs, and the standard deviation of the data error is equal to the 57,000-job revision in September, the weight of the data in the posterior mean becomes 0.33.",
+      "4) The posterior mean becomes 58,320 jobs: Bayesian updating lowers the estimate of underlying employment growth by 31,680 jobs, but it does not bring it to -6,000; because the initial data is noisy and the 90,000-job forecast also contains information.",
+      "5) Comparison with market reaction: The decline in the Dollar Index was 0.28 units or 0.27%. This figure alone does not show whether the market reacted correctly or incorrectly; it shows that the Bayesian framework provides a benchmark against which to measure the reaction."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The Bayesian output is sensitive to inputs: if the hypothetical likelihoods in step 2 or the hypothetical standard deviation in step 3 change slightly, the posterior probability shifts. One must calculate several scenarios and avoid false precision in decimal figures.",
+      "Another danger is turning Bayes' rule into a cover for confirmation bias: someone who determines likelihoods after seeing the data effectively reproduces the desired result. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written the prior belief numerically and with a specified source.",
+    "I have recorded the likelihoods before the data release.",
+    "I have estimated the data noise from the history of revisions.",
+    "I have explicitly considered the opposite case of my belief.",
+    "I have tested the result with several input scenarios."
+   ],
+   "mistakes": [
+    "Ignoring the base rate and relying entirely on the latest data.",
+    "Under-reacting to negative news and over-reacting to positive news.",
+    "Determining the likelihood after seeing the result.",
+    "Considering the initial announcement of data that will be revised later as definitive."
+   ],
+   "terms": [
+    [
+     "Prior / Posterior",
+     "Prior probability is the belief before seeing evidence, and posterior probability is the belief after combining it with new evidence."
+    ],
+    [
+     "Likelihood Ratio",
+     "The ratio of the probability of seeing evidence under a hypothesis to the probability of seeing it under a rival hypothesis; a coefficient that changes the prior odds."
+    ],
+    [
+     "Confirmatory Bias",
+     "Confirmation bias; ignoring evidence that is inconsistent with a favored hypothesis."
+    ],
+    [
+     "Base-Rate Neglect",
+     "Ignoring the base rate in favor of new and salient evidence; a consequence of the representativeness heuristic."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نوێکردنەوەی بەیزی: چۆن بە داتای نوێ بۆچوونی بازاڕ ڕێکبخەین",
+   "dek": "تێبگە لەوەی کە نوێکردنەوەی بەیزی (Bayesian Updating) چۆن باوەڕی پێشینە لەگەڵ داتای نوێدا بە کێشی گونجاو تێکەڵ دەکات، بۆچی مێشکی مامەڵەکار لەم یاسایە لادەدات و چۆن دەکرێت بە شێوەی هەنگاو بە هەنگاو لەسەر شۆکی بانکی ئینگلتەرا و ڕاپۆرتی کارکردنی مانگی نۆڤەمبەری 2026 حیسابی بۆ بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: باوەڕی 80٪ کە هەڵە دەرچوو",
+     "t": [
+      "پێش دانیشتنەکەی 18ی دیسەمبەر، بازاڕ ئەگەری بەرزکردنەوەی سوودی بانکی ئینگلتەرای بە 80٪ نرخاندبوو؛ بەڵام کۆمیتەکە بە دەنگی 5 بەرامبەر 4 سوودەکەی لە 4.00٪ هێشتەوە و پاوەند/دۆلار لە نزیکەی 1.2800 بۆ نزیکەی 1.2714 دابەزی. نرخی بنچینەیی ئەم جووتە دراوە لە 22ی دیسەمبەر 1.2786 تۆمار کرا.",
+      "دوو هەفتە پێشتر، ڕاپۆرتی کارکردنی مانگی نۆڤەمبەری ئەمریکا کەمبوونەوەی 6000 هەلی کاری نیشان دا، لە کاتێکدا ڕاپرسییەکەی ڕۆیتەرز چاوەڕێی نزیکەی 90000 هەلی کاری نوێی دەکرد و مەودای پێشبینییەکان لە 50000 بۆ 210000 بوو. پێوەرەی دۆلار لە 105.14 بۆ 104.86 دابەزی و سوودی قەواڵە داراییەکانی 10 ساڵە بۆ 5.04٪ دابەزی.",
+      "هاوکات، ژمارەکانی مانگی سێپتەمبەر و ئۆکتۆبەر بە کۆی گشتی 78000 هەلی کار کەمکرانەوە. سوودی 10 ساڵە لە 21ی دیسەمبەر 5.02٪ و پێوەری دۆلار 106.16 بوو. پرسیاری ئەم وتارە سادەیە: بەم داتایانەوە دەبێت چەند باوەڕی خۆمان بگۆڕین؟"
+     ]
+    },
+    {
+     "h": "چەمک: ئەگەری پێشینە، ڕاستی‌نوێنی و ئەگەری پاشینە",
+     "t": [
+      "یاسای بەیز دەڵێت ئەگەری پاشینە (Posterior) دەگونجێت لەگەڵ ئەنجامی لێکدانی ئەگەری پێشینە (Prior) لە ڕاستی‌نوێنی (Likelihood)ی بەڵگەی نوێ. لە چوارچێوەی ڕێژەی ئەگەرەکاندا، شێوەی بەکارهێنانی بەم جۆرەیە: ئەگەری پاشینە یەکسانە بە ئەگەری پێشینە لێکدانی ڕێژەی ڕاستی‌نوێنی؛ ڕێژەی ڕاستی‌نوێنی واتە ئەگەری بینینی بەڵگە ئەگەر گریمانەکە ڕاست بێت، دابەشکردنی بەسەر ئەگەری بینینی ئەو بەڵگەیە ئەگەر هەڵە بێت.",
+      "بۆ گۆڕاوە بەردەوامەکان وەک گەشەی کارکردن، ئەگەر باوەڕی پێشینە و هەڵەی داتا هەردووکیان بە ئاسایی (Normal) دابنرێن، تێکڕای پاشینە تێکڕایەکی کێشدارە لە پێشبینی و داتای بڵاوکراوە. کێشی داتا یەکسانە بە ڤاریانسی پێشینە دابەشکردنی بەسەر کۆی ڤاریانسی پێشینە و ڤاریانسی هەڵەی داتا؛ هەرچەند داتا پڕ لە نۆیز بێت، کێشێکی کەمتر وەردەگرێت.",
+      "نۆیز لە داتا ئابوورییەکاندا کەم نییە: ئاروبا نیشانی دا کە پێداچوونەوەی گۆڕاوە مەزنەکان تێکڕای سفر نییە، بەراورد بە خودی گۆڕاوەکان گەورەن و بە زانیارییەکانی کاتی بڵاوکردنەوەی سەرەتایی پێشبینی دەکرێن؛ کەواتە بڵاوکردنەوەی سەرەتایی نابێت بە \"ڕاستیی یەکلاکەرەوە\" دابنرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بۆچی مێشک لە یاسای بەیز لادەدات",
+     "t": [
+      "تڤێرسکی و کانمان (1974) سێ ڕێگەی کورتی مێشکییان وەسف کرد: نوێنەرایەتی، دەستڕاگەیشتن و لەنگەرگرتن و ڕێکخستن. ئەم ڕێگە کورتانە ئابوورین، بەڵام دەبنە هۆی هەڵەی سیستەماتیک و پێشبینیکراو؛ لەوانە پشتگوێخستنی ئەگەری بنەڕەتی و کێش دانانی زیاد لە پێویست بۆ بەڵگەی بەرچاو.",
+      "بارباریس، شلایفەر و ڤیشنی (1998) بە مۆدێلێکی پشت بەستوو بە بەڵگەی دەروونناسی، هەم کاردانەوەی کەمتر لە پێویستی نرخەکان بەرامبەر بە هەواڵێکی تاک و هەم کاردانەوەی زیاتر لە پێویست بەرامبەر بە زنجیرەیەک هەواڵی هاوئاراستەیان ڕوونکردەوە؛ دوو لادانی پێچەوانە لە نوێکردنەوەی بەیزی.",
+      "پۆژێ، سووانیە و ڤێرنیە (2017) نیشانیان دا ئەو مامەڵەکارانەی بەڵگەی ناکۆک لەگەڵ گریمانە دڵخوازەکەیان پشتگوێ دەخەن، نۆسانی زیادە و قەبارەی زیادە و مۆمێنتەم دروست دەکەن؛ باوەڕەکان بەپێی نیشانەی سیگناڵەکانی پێشوو و باوەڕی پێشینە نوێ دەبنەوە. لۆرد، ڕۆس و لێپەر (1979)یش بینییان هەردوو گرووپی لایەنگر و دژ، ئەو بەڵگانەی لەگەڵ باوەڕی خۆیاندا گونجاو بوون بە متمانەتر هەڵیانسەنگاند و بۆچوونەکان زیاتر جەمسەرگیر بوون.",
+      "لە ئاستی شیکارکارە پیشەییەکانیشدا لادانەکە نایەکسانە: ئەوان بەرامبەر بە زانیاری نەرێنی کەمتر لە پێویست و بەرامبەر بە زانیاری ئەرێنی زیاتر لە پێویست کاردانەوەیان دەبێت کە لەگەڵ گەشبینی سیستەماتیکدا دەگونجێت. چارەسەری تاقیکاریی لۆرد، لێپەر و پرێستۆن (1984) \"لەبەرچاوگرتنی دۆخی پێچەوانە\" بوو کە کاریگەری چاکسازی زیاتری لە ڕاسپاردە بۆ بێلایەنی هەبوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی نوێکردنەوەی ڕێکخراو",
+     "t": [
+      "1) باوەڕی پێشینە بە ژمارە بنووسە و سەرچاوەکەی دیاری بکە؛ نرخاندنی بازاڕ یان کۆدەنگی پێشبینییەکان خاڵی دەستپێکی بەرگریلێکراوە.",
+      "2) پێش بڵاوکردنەوەی داتا، ئەگەری هەر ئەنجامێک لەژێر هەر گریمانەیەکدا بنووسە تاوەکو ڕێژەی ڕاستی‌نوێنی دوای هەواڵەکە بە زەینی نوێوە دەستکاری نەکرێت.",
+      "3) نۆیز یان هەڵەی داتا لە مێژووی پێداچوونەوەکانەوە مەزەندە بکە و کێشی داتاکەی پێ دیاری بکە.",
+      "4) بۆ هەر سیگناڵێکی نوێ، دۆخی پێچەوانە بە ئاشکرا هەڵبسەنگێنە: ئەگەر باوەڕەکەم هەڵە بوایە، ئەم داتایە چ شێوەیەکی دەبوو؟",
+      "5) دوای چەند سیگناڵێکی هاوئاراستە، کۆی زنجیرەکە دووبارە حیساب بکەرەوە تاوەکو لە زیادەڕۆیی لە پێشبینیدا خۆت بپارێزیت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بانکی ئینگلتەرا و ڕاپۆرتی کارکردن",
+     "t": [
+      "1) ئەگەری پێشینەی بەرزکردنەوەی سوود: ئەگەری 80٪ بەرامبەر 20٪ ئەگەری وەستان، واتە ئەگەری 4 بەرامبەر 1.",
+      "2) گریمانە بکە پێش دانیشتنەکە سیگناڵێکی گریمانەیی (بۆ نموونە تۆنی نەرمی ئەندامێکی کۆمیتەکە) ببینرێت کە ئەگەر بڕیار لەسەر بەرزکردنەوە بێت بە ئەگەری 0.30 و ئەگەر بڕیار لەسەر وەستان بێت بە ئەگەری 0.70 ڕوودەدات. ڕێژەی ڕاستی‌نوێنی 0.4286 و ئەگەری پاشینە 1.71ە؛ واتە ئەگەری پاشینەی بەرزکردنەوە 63.16٪ و ئەگەری وەستان 36.84٪.",
+      "3) ڕاپۆرتی کارکردن: شۆکەکە یەکسانە بە 96000 هەلی کار. مەودای پێشبینییەکان 160000 هەلی کاری بەرفراوان بوو؛ ئەگەر لادانی پێوانەیی باوەڕی پێشینە بە گریمانە یەک لەسەر چواری ئەم مەودایە واتە 40000 هەلی کار دابنێین و لادانی پێوانەیی هەڵەی داتا یەکسان بە پێداچوونەوەی 57000 هەلی کاری سێپتەمبەر دابنێین، کێشی داتا لە تێکڕای پاشینەدا دەبێتە 0.33.",
+      "4) تێکڕای پاشینە دەبێتە 58320 هەلی کار: نوێکردنەوەی بەیزی مەزەندەی گەشەی ژێرخانەی کارکردن 31680 هەلی کار دادەبەزێنێت، بەڵام ناگەیەنێتە منفی 6000؛ چونکە داتای سەرەتایی پڕ لە نۆیزە و پێشبینی 90000 هەلی کاریش زانیاری تێدایە.",
+      "5) بەراورد لەگەڵ کاردانەوەی بازاڕ: دابەزینی پێوەری دۆلار 0.28 یەکە یان 0.27٪ بوو. ئەم ژمارەیە بە تەنیا نیشان نادات بازاڕ بە هەڵە یان ڕاست کاردانەوەی هەبووە؛ نیشان دەدات چوارچێوەی بەیزی پێوەرێک دەدات کە کاردانەوەکەی پێ هەڵبسەنگێنین."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان خۆ بەدوور بگرین",
+     "t": [
+      "دەرەنجامی بەیزی هەستیارە بە داتا سەرەتاییەکان: ڕاستی‌نوێنییە گریمانەییەکانی هەنگاوی 2 یان لادانی پێوانەیی گریمانەیی هەنگاوی 3 ئەگەر کەمێک بگۆڕێن، ئەگەری پاشینە دەگۆڕێت. دەبێت چەند سیناریۆیەک حیساب بکرێت و لە وردبینی ساختەی ژمارە دەییەکان خۆ بەدوور بگیرێت.",
+      "مەترسییەکی تر، گۆڕینی یاسای بەیزە بۆ پەردەیەک بۆ لادانی پشتڕاستکردنەوە (Confirmation Bias): کەسێک کە ڕاستی‌نوێنییەکان دوای بینینی داتا دیاری دەکات، بە کردەوە هەمان دەرەنجامی دڵخواز بەرهەم دەهێنێتەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "باوەڕی پێشینەم بە ژمارە و بە سەرچاوەی دیاریکراوەوە نووسیوە.",
+    "ڕاستی‌نوێنییەکانم پێش بڵاوکردنەوەی داتا تۆمار کردووە.",
+    "نۆیز یان هەڵەی داتام لە مێژووی پێداچوونەوەکانەوە مەزەندە کردووە.",
+    "دۆخی پێچەوانەی باوەڕی خۆمم بە ئاشکرا هەڵسەنگاندووە.",
+    "دەرەنجامەکەم بە چەند سیناریۆیەکی داتا سەرەتاییەکان تاقیکردووەتەوە."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی ئەگەری بنەڕەتی و پشت بەستنی تەواو بە دوایین داتا.",
+    "کاردانەوەی کەمتر لە پێویست بەرامبەر بە هەواڵی نەرێنی و زیاتر لە پێویست بەرامبەر بە هەواڵی ئەرێنی.",
+    "دیاریکردنی ڕاستی‌نوێنی دوای بینینی ئەنجام.",
+    "بە یەکلاکەرەوە زانینی بڵاوکردنەوەی سەرەتایی ئەو داتایانەی دواتر پێداچوونەوەیان بۆ دەکرێت."
+   ],
+   "terms": [
+    [
+     "Prior / Posterior",
+     "ئەگەری پێشینە باوەڕی پێش بینینی بەڵگەیە و ئەگەری پاشینە باوەڕی دوای تێکەڵکردنی لەگەڵ بەڵگەی نوێیە."
+    ],
+    [
+     "Likelihood Ratio",
+     "ڕێژەی ئەگەری بینینی بەڵگەیەک لەژێر گریمانەیەک بەرامبەر بە ئەگەری بینینی لەژێر گریمانەی ڕکابەر؛ ئەو لێکدەرەی کە ئەگەری پێشینە دەگۆڕێت."
+    ],
+    [
+     "Confirmatory Bias",
+     "لادانی پشتڕاستکردنەوە؛ پشتگوێخستنی ئەو بەڵگانەی لەگەڵ گریمانە دڵخوازەکەدا ناکۆکن."
+    ],
+    [
+     "Base-Rate Neglect",
+     "پشتگوێخستنی ئەگەری بنەڕەتی لە بەرژەوەندی بەڵگەی نوێ و بەرچاو؛ لە دەرەنجامەکانی ڕێگەی کورتی نوێنەرایەتی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2157,5 +2335,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:01+00:00"
+  }
  }
 }

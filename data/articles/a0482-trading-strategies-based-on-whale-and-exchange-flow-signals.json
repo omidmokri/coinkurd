@@ -352,6 +352,87 @@
      "پیوندزدن نشانی‌های زنجیره به نهادهای واقعی مانند صرافی‌ها، معدن‌کاران و سرمایه‌گذاران."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on whale and exchange flow signals",
+   "dek": "Understand how exchange netflow, large whale transfers, and stablecoin flows are converted into testable signals, what peer-reviewed research says about their price impact, and why the recent heavy outflow from Coinbase is a good example of signal dependency on a single day and a single actor.",
+   "sections": [
+    {
+     "h": "Context: Heavy outflow from Coinbase and net inflow to all exchanges",
+     "t": [
+      "According to CryptoQuant, the seven-day moving average of Bitcoin netflow on Coinbase (deposits minus withdrawals) reached -5251 BTC per day by December 8, the lowest level since November 2022; on December 5 alone, a netflow of -30.6k BTC was recorded. Simultaneously, the seven-day moving average for Binance was +2307 and the average for all exchanges was +2990 BTC; meaning two data sources provided two contrasting pictures.",
+      "Glassnode also reported that long-term holders moved nearly 99,000 BTC to exchanges between December 3 and 5, and subsequently, exchanges saw about 28,000 BTC more leave than they received. In the same weeks, Bitcoin ETFs recorded $570.9 million in weekly net inflows after six weeks of outflows totaling approximately $7.78 billion.",
+      "Bitcoin closed at $48033.77 and Ethereum at $1546.79 on December 22; the weekly change was 8.41% and 11.99% respectively, and the one-year change was -45.8% and -48.6%. The question is: how can these flows be turned into a testable trading rule without assuming every large number is a signal?"
+     ]
+    },
+    {
+     "h": "Concept: Three families of on-chain signals",
+     "t": [
+      "Exchange Netflow is the difference between asset deposits and withdrawals from known exchange wallets. The common logic is that massive deposits increase potential sell-side supply, and massive withdrawals move assets to long-term storage. The importance of this signal stems from the fact that, according to Makarov and Schoar, since 2015, 75% of the actual Bitcoin volume has been associated with exchanges or exchange-like entities.",
+      "The second signal is 'whale transfer': very large transactions classified by origin and destination, i.e., personal wallet or exchange. Ownership concentration makes this signal meaningful: a thousand large investors control about 3 million BTC. The third signal is stablecoin flow to exchanges, which indicates potential purchasing power."
+     ]
+    },
+    {
+     "h": "Research evidence: Size, motive, and origin of flow",
+     "t": [
+      "Ante and Fiedler (2021) in Finance Research Letters examined the impact of 2132 transactions of at least 500 BTC. The result for all transactions was not definitive, but after segmenting by size and the likely motive of the transfer using known exchange addresses, significant price impacts emerged depending on the type of transaction; meaning the market recognizes the nature of the transfer and prices in the new information.",
+      "Griffin and Shams (2020) in the Journal of Finance, by algorithmically analyzing on-chain data, showed that purchases made with Tether during the 2017 boom were timed after market dips and led to significant increases in Bitcoin price; this flow was attributed to a single entity and clustered below round prices. Its methodological lesson: large flow can come from a single actor with a specific motive, not from broad demand.",
+      "Makarov and Schoar, by building a database that links addresses to real entities, showed that volume associated with exchanges and trading desks is about 80% of total volume, and individual investors held a total of 8.5 million BTC by the end of 2020; therefore, the quality of address labeling is a necessary condition for any flow signal."
+     ]
+    },
+    {
+     "h": "Analytical framework: From raw number to testable rule",
+     "t": [
+      "Normalization: Convert netflow to a z-score relative to the mean and standard deviation of the previous period so that the 'abnormal' size is defined, not emotional.",
+      "Segmentation by motive: According to the evidence from Ante and Fiedler, measure transfers to exchanges, from exchanges, and between personal wallets separately; averaging them all dilutes the effect.",
+      "Sensitivity to outliers: Calculate the signal with and without the largest day; if it disappears after removing one day, it is likely an internal transfer of an exchange or a single actor.",
+      "Multi-source verification: Compare one exchange's flow with total exchange flow, ETF flow, and realized loss data of short-term holders; evaluate the rule only with out-of-sample data and transaction costs."
+     ]
+    },
+    {
+     "h": "Example on today's data: Testing the Coinbase signal",
+     "t": [
+      "Step 1, dollar size: The average daily netflow of -5251 BTC at the December 8 closing price of $47288 is equivalent to about -$248.31 million per day, meaning a net outflow.",
+      "Step 2, dependency on a single day: December 5 accounts for about 83% of the seven-day net outflow, and the average of the other six days is -1033 BTC, meaning only 19.67% of the seven-day average. With a hypothetical standard deviation of 2000 BTC per day and a hypothetical mean of zero, the z-score goes from -2.63 including that day to -0.52 without it.",
+      "Step 3, base rate: In the 9 previous periods with similar netflow, Bitcoin was higher 30 days later in 5 cases, i.e., 55.56%. Each observation in this small sample carries 11.11 percentage points of weight; it is enough for one result to be reversed for the rate to reach 44.44%. Such a sample is not sufficient to claim a statistical edge.",
+      "Step 4, whale transfer scale: The 99,000 BTC that long-term holders moved to exchanges was worth about $4.68 billion at a price of $47288; however, the subsequent netflow was negative. This contradiction shows that deposit to an exchange does not necessarily lead to a sale and the motive must be measured separately."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Exchange address labeling is not perfect and exchanges move their internal wallets; the exchange itself also has risk: of 80 Bitcoin exchanges established between 2010 and 2015, nearly half, 38 exchanges, closed and 25 exchanges suffered security breaches. Inflow to a low-volume exchange has a different meaning than to a large exchange.",
+      "Standard deviation and mean numbers in the hypothetical z-score are assumed and the historical base rate is based on a very small sample. Flow signals must be measured with transaction costs, slippage, and out-of-sample testing. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert netflow to a z-score relative to the previous period.",
+    "Segment transfers based on origin and destination, i.e., exchange or personal wallet.",
+    "Recalculate the signal with and without the largest day.",
+    "Compare one exchange's flow with total exchange and ETF flows.",
+    "Test the rule with out-of-sample data and after deducting costs."
+   ],
+   "mistakes": [
+    "Treating every large transaction as a signal without knowing its motive.",
+    "Relying on data from one exchange and ignoring the total market picture.",
+    "Generalizing a base rate derived from a few limited observations.",
+    "Assuming that large flow is always a sign of broad demand."
+   ],
+   "terms": [
+    [
+     "Exchange Netflow",
+     "Deposits minus withdrawals of assets from known exchange wallets over a period of time."
+    ],
+    [
+     "Whale Transfer",
+     "A very large on-chain transaction, such as a transfer of at least 500 BTC in the Ante and Fiedler research."
+    ],
+    [
+     "Address Attribution",
+     "Linking on-chain addresses to real entities such as exchanges, miners, and investors."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1543,5 +1624,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:19+00:00"
+  }
  }
 }

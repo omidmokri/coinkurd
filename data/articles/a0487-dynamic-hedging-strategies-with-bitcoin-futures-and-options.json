@@ -446,6 +446,194 @@
      "اختلاف نوسان ضمنی اختیارهای فروش و خرید در فاصلهٔ برابر از قیمت جاری."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic hedging strategies using Bitcoin futures and options",
+   "dek": "A theoretical and practical guide to dynamic Bitcoin hedging: How the hedge ratio is determined with futures, how the delta of a protective put is neutralized with a perpetual contract, and how implied volatility, skew, and funding rates this week change the cost and precision of this hedge.",
+   "sections": [
+    {
+     "h": "Context: High implied volatility, negative skew, and the major Christmas expiry",
+     "t": [
+      "Bitcoin closed at $48033.77 on December 22; 6.63% higher than the previous day, but with a change of -21.6% in one month and -45.8% in one year. Ethereum also closed at $1546.79 with an 11.99% weekly jump.",
+      "In the options market, the 7-day at-the-money (ATM) implied volatility for Bitcoin on December 23 was 61.12%, the 7-day 25-delta skew was -6.88, and the 30-day BSIV volatility index was 74.84; this is while the average of the similar Deribit DVOL index in 2026 until early November was only 42.4. Simultaneously, the 3-day implied volatility dropped by 11.7 units in one week.",
+      "According to Coinbase Markets, 41% of Bitcoin open interest in options on this exchange is concentrated in the December 25 expiry contracts, and a concentration of positions is seen at strike prices of $45000, $60000, and $80000. Such concentration changes market makers' delta rapidly in the days leading up to expiry, making the subject of dynamic hedging practical and urgent."
+     ]
+    },
+    {
+     "h": "Concept: From static hedge ratio to delta neutralization",
+     "t": [
+      "Static hedging means taking an opposite position in futures at a fixed size and holding it until expiry. Dynamic hedging means the hedge ratio is continuously updated as volatility, correlation, and price change. In futures, the Minimum-Variance Hedge Ratio is the product of the correlation and the ratio of spot to futures standard deviation, and it changes over time with models like GARCH.",
+      "In options, the main metric is Delta: the sensitivity of the option value to a one-dollar change in the underlying price. A \"spot + protective put\" portfolio has a lower delta than pure spot, and as the price changes, the put's delta also changes (gamma effect); therefore, keeping the delta neutral requires frequent trading in futures or a perpetual contract.",
+      "Dated futures instrument: Each CME Bitcoin futures contract is equivalent to 5 Bitcoins and is cash-settled based on the BRR reference rate.",
+      "Perpetual instrument: Without an expiry and with periodic funding rate payments; on Binance, the default payment interval is every 8 hours and the default interest rate is 0.03% daily, equivalent to 0.01% per period.",
+      "Volatility index: DVOL extracts the annualized expectation of the next 30 days of volatility from the implied volatility smile, and dividing it by the square root of 365 provides an estimate of the daily move."
+     ]
+    },
+    {
+     "h": "Research evidence: Is dynamic hedging worth its cost?",
+     "t": [
+      "Kroner and Sultan (1993), using a bivariate error correction model with a GARCH error structure on currency futures, showed that time-varying hedge ratios provide greater risk reduction than conventional models, and this risk reduction for most investors exceeds the transaction cost.",
+      "Alexander et al. (2020), using minute-by-minute data, showed that BitMEX derivatives lead spot exchanges in price discovery and have a positive net spillover effect. Caporale and Olmo (2019) also found that the Bitcoin futures market dominates the price discovery process; meaning the hedging instrument is itself the primary source of price information.",
+      "Alexander and Imeraj, with over 7 million option prices from Deribit, constructed Bitcoin implied volatility indices with maturities from one week to three months and examined the variance risk premium; this premium is the same cost that the buyer of a protective put structurally pays.",
+      "Research on BitMEX perpetual contracts showed that daily forced liquidation relative to open interest is 3.51% for buyers and 1.89% for sellers, the average leverage of liquidated traders was 60x, and to reduce the probability of daily margin calls to 1%, the margin must be 20% for shorts (5x leverage). The message for the hedger: the hedge's futures leg itself can be liquidated."
+     ]
+    },
+    {
+     "h": "Practical framework: Three layers of dynamic hedging",
+     "t": [
+      "First layer, delta hedging with futures: The size of the futures short is equal to the net delta of the portfolio and is updated with every significant change in price or options delta.",
+      "Second layer, tail hedging with puts: A protective put limits severe losses, but its negative skew makes it expensive; at the Christmas expiry, puts at a similar distance from the price had 32 percentage points more implied volatility than calls.",
+      "Third layer, cost of carry management: The funding rate of the perpetual contract and the CME futures basis must be compared with the risk-free rate; on December 1, the simple annualized basis was 0.64%, lower than the SOFR equivalent of 4.03%.",
+      "The adjustment rule must also be predefined: either at fixed time intervals or when the price moves by the amount of the expected daily move. Choosing a threshold that is too small increases transaction costs, and a threshold that is too large makes the hedge incomplete."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hedging 10 Bitcoins with a put and a perpetual contract",
+     "t": [
+      "Step 1, position value: The hypothetical holding of 10 Bitcoins at the $48033.77 close is 10 × 48033.77 = $480337.7. For a full hedge with CME futures, the number of contracts is 10 ÷ 5 = 2 contracts.",
+      "Step 2, expected daily move: With a 7-day implied volatility of 61.12% and the square root of 365 (approximately 19.10), the daily move is 61.12 ÷ 19.10 = 3.20%, and in dollars, 480337.7 × 3.20 ÷ 100 = $15370.81. The rule of thumb of dividing by 20 also gives 61.12 ÷ 20 = 3.06%.",
+      "Step 3, portfolio delta with a put: If an out-of-the-money put with a hypothetical delta of -0.40 is bought on these same 10 Bitcoins, the net delta is 10 + 10 × (-0.40) = 6 Bitcoins; for neutralization, 6 Bitcoins are sold in a perpetual contract (equivalent to 6 ÷ 5 = 1.2 CME contracts, which since there are no fractional contracts, the perpetual instrument is more precise).",
+      "Step 4, adjustment after a move: If the price rises by one expected daily move and the put delta reaches -0.32 (hypothetical), the net delta becomes 10 + 10 × (-0.32) = 6.8; so 6.8 - 6 = 0.8 Bitcoin of additional shorting is needed. This is what \"dynamic\" hedging means.",
+      "Step 5, funding cost or income: The notional value of the perpetual short is 6 × 48033.77 = $288202.62. With a default rate of 0.03% daily, the daily flow is 288202.62 × 0.03 ÷ 100 = $86.46 and the equivalent annual rate is 0.03 × 365 = 10.95%; the actual rate depends on the index premium and may flip its sign.",
+      "Step 6, comparison with CME futures: On December 1, the $24.35 futures premium over the $60490.65 reference price was 24.35 ÷ 60490.65 × 100 = 0.0403% for 23 days until expiry; meaning carrying dated futures at that moment was almost costless, but it required rolling at the December 24 expiry."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The futures or perpetual hedge leg with high leverage may be liquidated in a price spike, and exactly at the moment of need, the hedge disappears; the margin for this leg must be adjusted for tail risk, not based on a normal distribution assumption.",
+      "Basis risk: Futures and spot prices do not move perfectly together, and as the expiry approaches, the 41% concentration of positions in the December 25 expiry can make the basis unstable.",
+      "Skew cost: Continuously buying puts in a negative skew environment structurally transfers the variance risk premium to the seller.",
+      "Over-adjustment: Every delta adjustment has transaction costs and slippage; set the adjustment threshold based on the expected daily move, not every small fluctuation.",
+      "Hedging does not eliminate risk, it changes its type: from price risk to basis, liquidity, and counterparty risk. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the net portfolio delta (spot, options, and futures) daily.",
+    "Set the adjustment threshold based on the implied daily move from implied volatility.",
+    "Compare the funding rate and futures basis with the risk-free rate.",
+    "Stress test the leverage and margin of the hedge leg with an extreme move scenario.",
+    "Check the dates of high-volume expiries and concentrated strike prices before adjusting."
+   ],
+   "mistakes": [
+    "Using a fixed hedge ratio while volatility and correlation are changing.",
+    "Ignoring the change in put delta after a price move (gamma effect).",
+    "Opening the hedge leg with very high leverage and losing it to liquidation.",
+    "Not comparing the cost of a put with the cost of carrying futures before choosing an instrument."
+   ],
+   "terms": [
+    [
+     "Delta Hedging",
+     "Neutralizing a portfolio's sensitivity to underlying price changes by trading in futures or spot."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "A ratio of futures that minimizes the variance of the hedged portfolio and changes over time in GARCH models."
+    ],
+    [
+     "Funding Rate",
+     "Periodic payment between buyers and sellers of a perpetual contract to keep its price close to the spot index."
+    ],
+    [
+     "Volatility Skew",
+     "The difference in implied volatility of put and call options at an equal distance from the current price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی هیدجینی دینامیکی بە بەکارهێنانی گرێبەستەکانی داهاتوو و بژاردەی بیتکۆین",
+   "dek": "ڕێنمایی تیۆری و کرداریی هیدجینی دینامیکی بیتکۆین: چۆنیەتیی دیاریکردنی ڕێژەی پۆشین لەگەڵ گرێبەستی داهاتوو، سفرکردنەوەی دێلتای پوتێکی پارێزەر لەگەڵ گرێبەستی هەمیشەیی، و چۆنیەتیی گۆڕانی ناسەقامگیریی شاراوە، سکێو و ڕێژەی دابینکردنی دارایی لەم هەفتەیەدا لە تێچوون و وردیی ئەم پۆشینە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ناسەقامگیریی شاراوەی بەرز، سکێوی نەرێنی و خاوەندارێتیی گورزەی گەورەی کریسمس",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەمدا لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا؛ کە ٦.٦٣٪ بەرزتر بوو لە ڕۆژی پێشوو، بەڵام لەگەڵ گۆڕانی ٢١.٦٪- لە مانگێکدا و ٤٥.٨٪- لە ساڵێکدا. ئیتیریۆمیش لە ١٥٤٦.٧٩ دۆلار و بە سەرکەوتنی ١١.٩٩٪ی هەفتانە داخرا.",
+      "لە بازاڕی بژاردەدا، ناسەقامگیریی شاراوەی حەوت ڕۆژەی لەناو پارەدا (ATM) بۆ بیتکۆین لە ٢٣ی کانوونی یەکەمدا بریتی بوو لە ٦١.١٢٪، سکێوی ٢٥ دێلتای حەوت ڕۆژە بریتی بوو لە ٦.٨٨- و پێوەرەی ناسەقامگیریی ٣٠ ڕۆژەی BSIV یەکسان بوو بە ٧٤.٨٤؛ ئەمەش لە کاتێکدایە کە تێکڕای پێوەرەی هاوشێوەی DVOL ی دێریبیتی لە ساڵی ٢٠٢٦ تا سەرەتای تشرینی دووەم تەنیا ٤٢.٤ بووە. هاوکات، ناسەقامگیریی شاراوەی سێ ڕۆژە لە هەفتەیەکدا ١١.٧ یەکە دابەزی.",
+      "بەپێی ڕاپۆرتی Coinbase Markets، ٤١٪ی پۆزیشنە کراوەکانی بژاردەی بیتکۆین لەم بۆرسەیەدا لە گرێبەستەکانی خاوەندارێتیی ٢٥ی کانوونی یەکەمدا چڕ بوونەتەوە و کۆبوونەوەی پۆزیشنەکان لەسەر نرخە جێبەجێکراوەکانی ٤٥٠٠٠، ٦٠٠٠٠ و ٨٠٠٠٠ دۆلار دەبینرێت. ئەم جۆرە چڕبوونەوەیە دێلتای بەڕێوەبەرانی بازاڕ لە ڕۆژانی پێش خاوەندارێتی خێرا دەگۆڕێت و هەر ئەمەش، پرسی هیدجینی دینامیکی دەکاتە بابەتێکی کرداری و دەستبەجێ."
+     ]
+    },
+    {
+     "h": "تێگەیشتن: لە ڕێژەی پۆشینی جێگیرەوە تا سفربوونەوەی دێڵتا",
+     "t": [
+      "هیدجینی جێگیر واتە گرتنەبەری پۆزیشنی پێچەوانە لە گرێبەستی داهاتوودا بە قەبارەیەکی جێگیر و هێشتنەوەی تا کاتی خاوەندارێتی. هیدجینی دینامیکی واتە ڕێژەی پۆشین لەگەڵ گۆڕانی ناسەقامگیری، پەیوەندی و نرخ بە شێوەیەکی بەردەوام نوێ بکرێتەوە. لە گرێبەستی داهاتوودا، ڕێژەی پۆشینی کەمترین-ڤاریانس (Minimum-Variance Hedge Ratio) یەکسانە بە ئەنجامی لێکدانی پەیوەندی بە ڕێژەی لادانی پێوەری سپات بۆ داهاتوو و لەگەڵ مۆدێلەکاندا وەکو GARCH لە درێژایی کاتدا دەگۆڕێت.",
+      "لە بژاردەدا، پێوەرەی سەرەکی دێلتا (Delta)یە: هەستیاریی بەهای بژاردە بەرامبەر بە یەک دۆلار گۆڕانی نرخی بنەڕەتی. پۆرتفۆلیۆی «سپات + پوتی پارێزەر» دێلتایەکی کەمتری هەیە لە سپاتی پوخت و لەگەڵ گۆڕانی نرخدا، دێلتای پوتەکەش دەگۆڕێت (کاریگەریی گاما)؛ بۆیە بە پارێزراوی هێشتنەوەی دێلتا پێویستی بە مامەڵەی دووبارە لە گرێبەستی داهاتوو یان گرێبەستی هەمیشەیی هەیە.",
+      "ئامرازی گرێبەستی داهاتووی خاوەندارێتی‌دار: هەر گرێبەستێکی داهاتووی بیتکۆینی CME بەرامبەرە بە ٥ بیتکۆین و بە شێوەی کاش لەسەر بنەمای نرخی ڕێنوێنیی BRR یەکلایی دەکرێتەوە.",
+      "ئامرازی هەمیشەیی (Perpetual): بێ خاوەندارێتی و بە پێدانی خولیی ڕێژەی دابینکردنی دارایی؛ لە باینەنس مەودای پێشوەختەی پێدان هەر ٨ کاتژمێرێکە و سوودی پێشوەختە ٠.٠٣٪ ڕۆژانەیە، کە یەکسانە بە ٠.٠١٪ لە هەر خولێکدا.",
+      "پێوەرەی ناسەقامگیری: DVOL چاوەڕوانیی ساڵانەکراوی ناسەقامگیریی ٣٠ ڕۆژی داهاتوو لە زەردەخەنەی ناسەقامگیریی شاراوە دەردەهێنێت و دابەشکردنی بەسەر ڕەگوجمڵی ٣٦٥ خەمڵاندنێک لە جووڵەی ڕۆژانە دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ئایا پۆشینی پوخت بەهای تێچوونەکەی دەکات؟",
+     "t": [
+      "کرۆنەر و سۆڵتان (١٩٩٣) بە مۆدێلی ڕاستکردنەوەی هەڵەی دووگۆڕە بە پێکهاتەی هەڵەی GARCH لەسەر گرێبەستی داهاتووی دراو نیشانیان دا کە ڕێژەکانی پۆشینی گۆڕاو لە کاتدا، کەمکردنەوەی مەترسیی زیاتر دروست دەکەن بەراورد بە مۆدێلە باوەکان و ئەم کەمکردنەوەی مەترسییە بۆ زۆربەی وەبەرهێنەران زیاترە لە تێچوونی مامەڵە.",
+      "ئەلێکساندەر و هاوکارانی (٢٠٢٠) بە داتای خولەکەبەخولەکە نیشانیان دا کە پاشکۆکانی BitMEX لە دۆزینەوەی نرخدا پێش بۆرسەکانی سپات دەکەون و کاریگەریی سەرڕێژی پوختی ئەرێنیان هەیە. کاپار و ئۆلمۆ (٢٠١٩) بۆیان دەرکەوت کە بازاڕی گرێبەستی داهاتووی بیتکۆین دەسەڵاتی بەسەر پرۆسەی دۆزینەوەی نرخدا هەیە؛ واتە ئامرازی پۆشین، خۆی سەرچاوەی سەرەکیی زانیارییە نرخییەکانە.",
+      "ئەلێکساندەر و ئێمراج بە زیاتر لە ٧ ملیۆن نرخی بژاردە لە درێبیتەوە، پێوەرەکانی ناسەقامگیریی شاراوەی بیتکۆینیان بە خاوەندارێتیی یەک هەفتە تا سێ مانگ دروست کرد و قازانجی مەترسیی ڤاریانسیان لێکۆڵییەوە؛ ئەم قازانجیانە هەمان ئەو تێچوونەیە کە کڕیاری پوتی پارێزەر بە شێوەیەکی پێکهاتەیی دەیدات.",
+      "توێژینەوەیەک لەسەر گرێبەستە هەمیشەیییەکانی BitMEX دەرخەری ئەوە بوو کە هەڵوەشاندنەوەی زۆرەملێی ڕۆژانە بەرامبەر بە پۆزیشنە کراوەکان بۆ کڕیاران ٣.٥١٪ و بۆ فرۆشیاران ١.٨٩٪یە، تەرمی ناوەندیی هەڵوەشاوەکان ٦٠ هێندە بووە و بۆ کەمکردنەوەی ئەگەری کاڵ مارجینی ڕۆژانە بۆ ١٪، بارمتە دەبێت بۆ فرۆشتن ٢٠٪ (تەرمی ٥ هێندە) بێت. پەیام بۆ پۆشەر: قاچی پۆشینی خۆی دەتوانێت هەڵوەشێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کرداری: سێ چین لە پۆشینی دینامیکی",
+     "t": [
+      "چینی یەکەم، پۆشینی دێلتا لەگەڵ گرێبەستی داهاتوو: قەبارەی فرۆشتنی داهاتوو یەکسانە بە دێلتای پوختی پۆرتفۆلیۆ و لەگەڵ هەر گۆڕانێکی گرنگی نرخ یان دێلتای بژاردەکان نوێ دەبێتەوە.",
+      "چینی دووهەم، پۆشینی کلک لەگەڵ پوت: پوتی پارێزەر زەرەرە توندەکان سنووردار دەکات، بەڵام سکێوی نەرێنی دەیکاتە گران؛ لە خاوەندارێتیی کریسمسدا، پوتەکان لە مەودای هاوشێوەی نرخدا ٣٢ یەکەی لە سەدا ناسەقامگیریی شاراوەی زیاتریان لە کالەکان هەبووە.",
+      "چینی سێیەم، بەڕێوەبردنی تێچوونی گواستنەوە: ڕێژەی دابینکردنی دارایی گرێبەستی هەمیشەیی و بیسـی گرێبەستی داهاتووی CME دەبێت لەگەڵ ڕێژەی بێمەترسی بەراورد بکرێت؛ لە ١ی کانوونی یەکەمدا، بیسـی ساڵانەی ئاسایی ٠.٦٤٪ بوو و کەمتر بوو لە SOFR کە یەکسان بوو بە ٤.٠٣٪.",
+      "یاسای ڕاستکردنەوەش دەبێت لە پێشەوە دیاری بکرێت: یان لە مەودای کاتیی جێگیردا، یان کاتێک نرخ بە ئەندازەی جووڵەی ڕۆژانەی چاوەڕوانکراو جێگۆڕکێی کرد. هەڵبژاردنی ئاستانەی زۆر بچووک تێچوونی مامەڵە بەرز دەکاتەوە و ئاستانەی زۆر گەورە، پۆشینەکە ناتەواو دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆشینی ١٠ بیتکۆین بە پوت و گرێبەستی هەمیشەیی",
+     "t": [
+      "گامەی ١، بەهای پۆزیشن: باڵانسی خەیاڵی بۆ ١٠ بیتکۆین بە پاکێجی ٤٨٠٣٣.٧٧ دۆلار یەکسانە بە ١٠ × ٤٨٠٣٣.٧٧ = ٤٨٠٣٣٧.٧ دۆلار. بۆ پۆشینی تەواو لەگەڵ گرێبەستی داهاتووی CME، ژمارەی گرێبەستەکان بریتییە لە ١٠ ÷ ٥ = ٢ گرێبەست.",
+      "گامەی ٢، جووڵەی ڕۆژانەی چاوەڕوانکراو: بە ناسەقامگیریی شاراوەی حەوت ڕۆژەی ٦١.١٢٪ و ڕەگوجمڵی ٣٦٥ (بە نزیکەیی ١٩.١٠)، جووڵەی ڕۆژانە بریتییە لە ٦١.١٢ ÷ ١٩.١٠ = ٣.٢٠٪ و بە دۆلار بریتییە لە ٤٨٠٣٣٧.٧ × ٣.٢٠ ÷ ١٠٠ = ١٥٣٧٠.٨١ دۆلار. یاسای پەنجەمۆر بەسەر ٢٥ دابەشکردنەکەش ٦١.١٢ ÷ ٢٠ = ٣.٠٦٪ دەدات.",
+      "گامەی ٣، دێلتای پۆرتفۆلیۆ لەگەڵ پوت: ئەگەر لەسەر هەمان ١٠ بیتکۆین پوتێکی دەرەوەی پارە بە دێلتای خەیاڵی ٠.٤٠- بکڕدرێت، دێلتای پوخت بریتییە لە ١٠ + ١٠ × (٠.٤٠-) = ٦ بیتکۆین؛ بۆ سفربوونەوە، ٦ بیتکۆین لە گرێبەستی هەمیشەییدا دەفرۆشرێت (بەرامبەرە بە ٦ ÷ ٥ = ١.٢ گرێبەستی CME کە چونکە گرێبەستی کەرتکراوەی نییە، ئامرازی هەمیشەیی وردترە).",
+      "گامەی ٤، ڕاستکردنەوە دوای جووڵە: ئەگەر نرخ بە ئەندازەی جووڵەیەکی ڕۆژانەی چاوەڕوانکراو بەرز ببێتەوە و دێلتای پوت بگاتە ٠.٣٢- (خەیاڵی)، دێلتای پوخت دەبێتە ١٠ + ١٠ × (٠.٣٢-) = ٦.٨؛ کەواتە ٦.٨ - ٦ = ٠.٨ بیتکۆین فرۆشتنی زیاتر پێویستە. ئەمە هەمان «دینامیکی» بوونی پۆشینە.",
+      "گامەی ٥، تێچوون یان داهاتی دابینکردنی دارایی: بەهای ڕواڵەتیی فرۆشتنی هەمیشەیی بریتییە لە ٦ × ٤٨٠٣٣.٧٧ = ٢٨٨٢٠٢.٦٢ دۆلار. بە ڕێژەی پێشوەختەی ٠.٠٣٪ ڕۆژانە، لێشاوی ڕۆژانە بریتییە لە ٢٨٨٢٠٢.٦٢ × ٠.٠٣ ÷ ١٠٠ = ٨٦.٤٦ دۆلار و ڕێژەی ساڵانەی هاوتایە لەگەڵ ٠.٠٣ × ٣٦٥ = ١٠.٩٥٪؛ ڕێژەی ڕاستەقینە بە پێی قازانجی پێوەر دەگۆڕێت و لەوانەیە نیشانەکەی پێچەوانە بێتەوە.",
+      "گامەی ٦، بەراورد لەگەڵ گرێبەستی داهاتووی CME: لە ١ی کانوونی یەکەمدا، قازانجی ٢٤.٣٥ دۆلاریی گرێبەستی داهاتوو لەسەر نرخی ڕێنیشاندەری ٦٠٤٩٠.٦٥ دۆلار یەکسان بوو بە ٢٤.٣٥ ÷ ٦٠٤٩٠.٦٥ × ١٠٠ = ٠.٠٤٠٣٪ بۆ ٢٣ ڕۆژ تا خاوەندارێتی؛ واتە گواستنەوەی گرێبەستی داهاتووی خاوەندارێتی‌دار لەو ساتەدا بە نزیکەیی بێ تێچوون بوو، بەڵام پێویستی بە نوێکردنەوە هەبوو لە خاوەندارێتیی ٢٤ی کانوونی یەکەمدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدور بگیریێت",
+     "t": [
+      "قاچی گرێبەستی داهاتوو یان هەمیشەیی پۆشین بە تەرمی بەرز لەوانەیە لە بازدانێکی نرخدا هەڵوەشێتەوە و ڕێک لە ساتی پێویستدا، پۆشینەکە لەناو بچێت؛ بارمتەی ئەم قاچە دەبێت لەگەڵ مەترسیی کلک ڕێک بخرێت، نەک بە گریمانەی دابەشبوونی ئاسایی.",
+      "مەترسیی بیس: نرخی گرێبەستی داهاتوو و سپات بە تەواوی هاوجووڵە نەن و لەگەڵ نزیکبوونەوە لە خاوەندارێتی، چڕبوونەوەی ٤١٪ی پۆزیشنەکان لە خاوەندارێتیی ٢٥ی کانوونی یەکەمدا دەتوانێت بیس سەقامگیر نەکات.",
+      "تێچوونی سکێو: کڕینی بەردەوامی پوت لە بارودۆخی سکێوی نەرەیدا، قازانجی مەترسیی ڤاریانس بە شێوەیەکی پێکهاتەیی دەگوازێتەوە بۆ فرۆشیار.",
+      "ڕاستکردنەوەی زیاد لە پێویست: هەر ڕاستکردنەوەیەکی دێلتا تێچوونی مامەڵە و خلیسکانی هەیە؛ ئاستانەی ڕاستکردنەوە لەسەر بنەمای جووڵەی ڕۆژانەی چاوەڕوانکراو دیاری بکەن، نەک هەرهەموو ناسەقامگیرییەکی بچووک.",
+      "هیدجین مەترسی لەناوبات، بەڵکو جۆرەکەی دەگۆڕێت: لە مەترسیی نرخەوە بۆ مەترسیی بیس، نەقدبوون و لایەنی بەرامبەر. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دێلتای پوختی پۆرتفۆلیۆ (سپات، بژاردەکان و گرێبەستی داهاتوو) ڕۆژانە هەژمار بکەن.",
+    "ئاستانەی ڕاستکردنەوە لەسەر بنەمای جووڵەی ڕۆژانەی شاراوە لە ناسەقامگیریی شاراوەوە دیاری بکەن.",
+    "ڕێژەی دابینکردنی دارایی و بیسـی گرێبەستی داهاتوو لەگەڵ ڕێژەی بێمەترسی بەراورد بکەن.",
+    "تەرم و بارمتەی قاچی پۆشین بە سیناریۆی جووڵەی توند تاقی بکەنەوە.",
+    "مێژووی خاوەندارێتییە قەرەباڵغەکان و نرخە جێبەجێکراوە چڕەکان پێش ڕاستکردنەوە پشکنیار بکەن."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ڕێژەی پۆشینی جێگیر لە کاتێکدا کە ناسەقامگیری و پەیوەندی لە گۆڕاندان.",
+    "پشتگوێخستنی گۆڕانی دێلتای پوت دوای جووڵەی نرخ (کاریگەریی گاما).",
+    "کردنەوەی قاچی پۆشین بە تەرمی زۆر بەرز و لەدەستدانی لە هەڵوەشاندنەوەدا.",
+    "بەراوردنەکردنی تێچوونی پوت لەگەڵ تێچوونی گواستنەوەی گرێبەستی داهاتوو پێش هەڵبژاردنی ئامراز."
+   ],
+   "terms": [
+    [
+     "Delta Hedging",
+     "سفرکردنەوەی هەستیاریی پۆرتفۆلیۆ بەرامبەر بە گۆڕانی نرخی بنەڕەتی بە مامەڵەکردن لە گرێبەستی داهاتوو یان سپات."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "ڕێژەیەک لە گرێبەستی داهاتوو کە ڤاریانسی پۆرتفۆلیۆی پۆشراو کەم دەکاتەوە و لە مۆدێلەکانی GARCH دا لە کاتدا دەگۆڕێت."
+    ],
+    [
+     "Funding Rate",
+     "پیدانی خولیی نێوان کڕیاران و فرۆشیارانی گرێبەستی هەمیشەیی بۆ نزیک هێشتنەوەی نرخی ئەو لە پێوەرەی سپات."
+    ],
+    [
+     "Volatility Skew",
+     "جیاوازیی ناسەقامگیریی شاراوەی بژاردەکانی فرۆشتن و کڕین لە مەودای یەکساندا لە نرخی ئێستا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1720,5 +1908,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:39+00:00"
+  }
  }
 }

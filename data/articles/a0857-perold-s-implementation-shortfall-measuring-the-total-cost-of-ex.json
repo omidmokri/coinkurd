@@ -444,6 +444,91 @@
      "اثر موقت هزینهٔ فوری نقدشوندگی است که از بین می‌رود؛ اثر دائمی تغییر ماندگار قیمت تعادلی در اثر معامله است."
     ]
    ]
+  },
+  "en": {
+   "title": "Implementation Shortfall from Perold: Measuring the Total Cost of Strategy Execution",
+   "dek": "Educational quantification of the gap between the \"paper portfolio\" and the real portfolio: Decomposing implementation shortfall into delay cost, execution cost, and opportunity cost, and calculating it step-by-step using Christmas low-volume week data.",
+   "sections": [
+    {
+     "h": "Context: Holiday Low-Volume Market and the Hidden Cost of Execution",
+     "t": [
+      "In the final weeks of December, equity market volume and liquidity decline. An educational market report on December 18 reminded that as buyers and sellers diminish, the Bid-Ask Spread widens and market orders are filled further from the price the trader saw; meaning slippage increases.",
+      "Simultaneously, the market has been directional: the S&P 500 closed Friday at 7,301.33 units and gained 3.33 percent over five sessions; according to site data, on 2026-12-21 this index reached 7,349.16 units and its weekly return was 5.22 percent. The VIX volatility index also closed at 17.0 on 2026-12-21 and its one-month change was -52.63 percent.",
+      "The combination of \"low liquidity\" and \"directional market\" is precisely the condition that magnifies the gap between a strategy's paper return and its actual return. Implementation shortfall is the tool for measuring this very gap."
+     ]
+    },
+    {
+     "h": "Concept: Paper Portfolio vs. Real Portfolio",
+     "t": [
+      "Implementation Shortfall is the difference between the decision price and the final execution price. Perold's central idea is to compare the performance of a \"paper portfolio\" traded at the decision price and with zero cost against the real portfolio; any discrepancy is the total cost of strategy execution.",
+      "This cost is decomposed into three components: delay cost, meaning price movement from the moment of decision until the order reaches the market; execution cost, meaning the gap between the average filled price and the order entry price, which encompasses the spread and price impact; and opportunity cost for the portion of the order that was never executed. Explicit commissions are also added to this total.",
+      "The advantage of this metric over comparison with the Volume-Weighted Average Price (VWAP) is that it also accounts for unexecuted orders; a trade not executed due to high cost appears costless from a VWAP perspective, but from an implementation shortfall perspective, it incurs an opportunity cost."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price Impact and Timing Risk Trade-off",
+     "t": [
+      "Almgren and Chriss (2001) formulated order execution as a problem of minimizing a combination of volatility risk and transaction costs arising from permanent and temporary price impact. Their efficient frontier comprises strategies that have the lowest expected execution cost for each level of risk; and they introduced the Liquidity-Adjusted Value-at-Risk (L-VaR) concept to trade off volatility risk and liquidation cost.",
+      "In this model, permanent impact is the lasting effect of the trade on the equilibrium price, and temporary impact is the immediate liquidity cost that does not persist. If risk aversion is zero, the execution schedule is linear in time (TWAP) and as risk aversion approaches infinity, the trader liquidates immediately.",
+      "Almgren, Thum, Hauptmann, and Li (2005), using 29,509 orders from the Citigroup trading desk, rejected the square-root model at a 95 percent confidence level and estimated the temporary cost exponent at 3/5; the estimated coefficients for permanent and temporary impact were 0.314 and 0.142, respectively. Practical result: execution cost grows non-linearly with order size relative to market volume."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Recording Four Prices for Each Order",
+     "t": [
+      "Decision price: The price recorded at the exact moment of signal issuance or investment decision; this is the benchmark for the paper portfolio.",
+      "Entry price: The market price at the moment the order actually reaches the market; its gap from the decision price is the delay cost.",
+      "Average filled price and executed quantity: If an order is filled across multiple trades, the volume-weighted average based on share count replaces the execution price; its gap from the entry price, multiplied by the executed quantity, is the execution cost.",
+      "Horizon end price for the unexecuted portion: Its gap from the decision price, multiplied by the remaining quantity, is the opportunity cost.",
+      "In a shallow market, instead of a fixed volume, reduce the order size; a wider spread and higher volatility mean the exact same share count carries more risk."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Decomposing the Implementation Shortfall of a Buy Order",
+     "t": [
+      "Assumptions (all hypothetical): Decision to buy 10,000 shares at $100; when the order reached the market the price was $100.20; 8,000 shares were filled at an average of $100.45, 2,000 shares were not executed and the horizon end price was $101; commission of $0.005 per share. The paper portfolio value is $1,000,000.",
+      "Step 1, delay cost: 8,000 shares multiplied by $0.20 price movement until order entry equals $1,600. Step 2, execution cost: 8,000 multiplied by $0.25 gap of the average filled price from the entry price equals $2,000.",
+      "Step 3, opportunity cost: 2,000 unexecuted shares multiplied by $1 price increase until the horizon end equals $2,000. Step 4, commission: 8,000 multiplied by 0.005 equals $40. Total implementation shortfall is $5,640, or 0.564 percent or 56.4 basis points of the paper portfolio.",
+      "Step 5, linking to this week's data: If a hypothetical $1,000,000 order is placed to buy the S&P 500 index basket and 20 percent of it remains unexecuted for a week, with the index weekly return at 5.22 percent, the opportunity cost of the unexecuted portion is $10,440, or 104.4 basis points of the total order; exceeding the spread and commission in most standard orders.",
+      "Step 6, interpretation: In this example, the share of delay and opportunity cost out of the total $5,640 is $3,600, or about 63.8 percent. Therefore, in a directional market, being slow or having an unexecuted order can be more expensive than a wide spread."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Implementation shortfall is an ex-post metric and is sensitive to the horizon chosen for evaluating the unexecuted portion; changing the horizon from one day to one week can multiply the opportunity cost. Determine the horizon before trading, not after seeing the result.",
+      "During low-volume holiday days, large market orders face wide spreads and higher slippage; on the other hand, long delays increase timing risk. This is the exact trade-off that the Almgren-Chriss model formulates.",
+      "Do not generalize estimated price impact parameters from one market or period without testing to another market, such as crypto or small-cap equities. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For every order, record the decision time and price prior to submission.",
+    "Keep the entry price, average filled price, and executed quantity separate.",
+    "Determine the evaluation horizon for the unexecuted portion in advance.",
+    "Assess order size relative to trading volume and daily liquidity conditions.",
+    "Decompose implementation shortfall into three components and report each component separately."
+   ],
+   "mistakes": [
+    "Ignoring unexecuted orders and reporting only the cost of filled trades.",
+    "Comparing against daily VWAP instead of the decision price, leaving delay cost hidden.",
+    "Assuming linearity of the price impact cost for large order sizes.",
+    "Executing large market orders during low-volume hours and days without considering the spread."
+   ],
+   "terms": [
+    [
+     "Implementation Shortfall",
+     "Implementation Shortfall: The difference between the paper portfolio return at the decision price and the real portfolio return, including all explicit and implicit costs."
+    ],
+    [
+     "Opportunity Cost",
+     "Opportunity Cost: The loss resulting from the unexecuted portion of the order, equal to the price movement from the decision price to the end of the horizon."
+    ],
+    [
+     "Temporary vs Permanent Impact",
+     "Temporary Impact is the immediate liquidity cost that dissipates; Permanent Impact is the lasting change in the equilibrium price caused by the trade."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1619,5 +1704,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:05+00:00"
+  }
  }
 }

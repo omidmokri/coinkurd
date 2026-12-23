@@ -388,6 +388,89 @@
      "تفاوت بازده اوراق اسمی و اوراق تورم‌محور هم‌سررسید؛ تقریبی از تورم انتظاری به‌علاوهٔ صرف ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Employment and Inflation News on the Yield Curve Structure",
+   "dek": "A tutorial on quantifying the reaction of the U.S. Treasury yield curve to employment and inflation reports: from standardizing news surprises and decomposing curve shifts into level, slope, and curvature, to interpreting the impact of data revisions, based on November 2026 reports.",
+   "sections": [
+    {
+     "h": "Context: Negative employment, sticky inflation, and a nearly flat curve",
+     "t": [
+      "The November 2026 employment report showed non-farm payrolls at -6,000, while the Reuters survey expected approximately +90,000; September and October figures were also revised downward by a combined 78,000. The 10-year yield fell by approximately 4 basis points in the minutes following the release, reaching 5.04%.",
+      "Six days later, consumer inflation complicated the picture: monthly headline inflation was -0.1%, in line with expectations, but annual core inflation came in at 2.9% against an expected 2.8%. On December 18, the 10-year yield closed at 4.98% and the 2-year at 4.81%, with the site recording the latest 10-year yield at 5.02%.",
+      "Site data shows the Dollar Index at 106.16 and the S&P 500 at 7349.16; both are influenced by the rate path. The question of this article: How many basis points does a specific surprise in employment or inflation shift the level of the curve, and how much does it alter its slope?"
+     ]
+    },
+    {
+     "h": "Concept: Standardized surprise and the three factors of the curve",
+     "t": [
+      "The market does not react to the released number, but to its distance from expectations. The Standardized Surprise is equal to the actual number minus the median of forecasts, divided by the historical standard deviation of these same surprises; this makes news with different units comparable.",
+      "Curve shifts can be decomposed into three factors: Level, Slope, and Curvature. As noted by Bliss, Litterman and Scheinkman found that three factors explain most rate movements, with the first factor explaining 89.5% of changes on average; the third factor is interpreted as the \"hump\" or curvature.",
+      "The base model is an event study regression: the change in yield for each maturity in a short window around the release, regressed on the standardized surprise. The coefficient for each maturity is its \"sensitivity,\" and the difference between the 10-year and 2-year coefficients represents the news impact on the slope."
+     ]
+    },
+    {
+     "h": "Research evidence: Long-term rates are also sensitive to news",
+     "t": [
+      "Gürkaynak, Sack, and Swanson (2005), in a paper titled \"The Sensitivity of Long-Term Interest Rates to Economic News,\" showed that the long end of the curve also reacts to macro data, which has implications for macro models that assume long-term expectations are perfectly anchored.",
+      "Faust et al. (2007) used high-frequency data to show that stronger-than-expected releases strengthen the dollar immediately; Andersen et al. (2003) also documented conditional mean jumps following surprises and asymmetric reactions, i.e., the larger impact of bad news.",
+      "Gilbert (2011) showed that the relationship between the yield on the day of the announcement and subsequent revisions of data like non-farm payrolls has a different sign in booms and recessions; investors care about the final revised figure. Ang, Bekaert, and Wei (2008) also showed that the change in nominal rates stems from real rates, expected inflation, or inflation risk premiums, and that an increasing inflation risk premium with maturity explains the typical positive slope."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three-step event model",
+     "t": [
+      "1) For each release, record the main news surprise and the revisions of previous months separately; the revision is part of the news.",
+      "2) Take the change in 2, 5, and 10-year yields in a short window around the release and convert them into level (average of changes), slope (10 minus 2), and curvature.",
+      "3) Decompose the change in nominal rates using inflation-indexed bond (TIPS) yields into real rates and breakeven inflation to determine whether the inflation news shifted inflation expectations or the real rate.",
+      "Alongside this, read the pricing of federal funds futures: before the employment report, the market was pricing in 84 basis points of tightening over the coming year. News that changes this path moves the short end of the curve the most."
+     ]
+    },
+    {
+     "h": "Example using today's data: Employment surprise and the change in curve slope",
+     "t": [
+      "1) Payroll surprise: -6,000 against an expectation of 90,000, meaning -96,000. With a hypothetical standard deviation of 75,000 for historical surprises, the standardized surprise is -1.28. The approximately 4 basis point drop in the 10-year yield implies a sensitivity of about 3.13 basis points per standard deviation.",
+      "2) Decomposition of the week of December 11 to 18: The 10-year yield went from 4.88% to 4.98% (0.10 percentage points) and the 2-year from 4.74% to 4.81% (0.07). The level factor rose by 0.085 percentage points and the slope steepened by 0.03 percentage points; the 10 minus 2 slope went from 0.14 to 0.17.",
+      "3) The monthly core inflation surprise with an unrounded figure of 0.245 against an expectation of 0.2% was 0.045 percentage points. 10-year rate decomposition: nominal rate of 5.01% minus real rate of 2.90% gives a breakeven inflation of 2.11%; most of the curve level comes from the real rate.",
+      "4) Futures contracts imply an average rate of 4.64% through June 2027 against the current 4.14%; this means 0.50 percentage points of increase is priced in, which is the most sensitive part of the curve to subsequent news."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The daily window mixes the news impact with Federal Reserve meetings, bond auctions, and other news; the week of December 11 to 18 contained both inflation and tech stock news. To attribute a change to a single piece of news, keep the window as short as possible.",
+      "Sensitivities are not constant: they depend on the business cycle and monetary policy regime, and even the sign of the relationship between yields and data revisions changes in booms and recessions.",
+      "A single observation, such as a 3.13 basis point sensitivity, is not a statistical estimate; the coefficient must be estimated over dozens of releases and its confidence interval reported. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have the median of forecasts and the historical standard deviation of each news surprise available before the release.",
+    "Record revisions of previous months separately from the main figure.",
+    "Convert the curve shift into level, slope, and curvature.",
+    "Decompose the nominal rate into the real rate and breakeven inflation.",
+    "Compare the priced-in path of the policy rate before and after the news."
+   ],
+   "mistakes": [
+    "Interpreting the raw news number instead of its distance from expectations.",
+    "Assuming a parallel shift of all maturities and using simple duration.",
+    "Attributing the entire movement of a day or a week to a single piece of news.",
+    "Generalizing the sensitivity of one release to all regimes."
+   ],
+   "terms": [
+    [
+     "Standardized Surprise",
+     "The distance of the released number from the median of forecasts divided by the historical standard deviation of surprises."
+    ],
+    [
+     "Level, Slope, Curvature",
+     "The three main factors of yield curve movement: total shift, change in the long-short spread, and change in the middle hump."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between the yield of nominal bonds and inflation-indexed bonds of the same maturity; an approximation of expected inflation plus a risk premium."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2169,5 +2252,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:31+00:00"
+  }
  }
 }

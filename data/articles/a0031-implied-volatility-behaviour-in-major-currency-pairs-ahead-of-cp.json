@@ -453,6 +453,174 @@
      "تفاضل نوسان ضمنی اختیار خرید و اختیار فروش 25 دلتا که جهت پوشش ریسک گران‌تر را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Implied Volatility Behavior in Major Currency Pairs Prior to CPI Data Releases",
+   "dek": "Learn how currency option implied volatility incorporates the risk of US CPI releases before the event and dissipates afterward, and quantify the implied movement of EUR/USD and USD/JPY using today's data by isolating 'event variance' from normal daily variance.",
+   "sections": [
+    {
+     "h": "Context: November CPI, Dollar Rotation, and Rising CVOL",
+     "t": [
+      "The US Consumer Price Index, released on December 10, fell 0.1% in November, while the index excluding food and energy rose 0.2%; annual inflation was 3.7% and annual core inflation was 2.9%. The market expectation was for 0.1% headline growth and 3.8% annual inflation.",
+      "The dollar's reaction was two-way: the Dollar Index fell from 104.90 to approximately 104.44 immediately after the release and reached near 105.29 by about 9:45 AM New York time. Euro futures fell to 1.0750 that same day and settled at 1.0755, while implied volatility, as measured by the CME Group's CVOL index, rose simultaneously.",
+      "Based on data recorded by the site, EUR/USD closed at 1.069 and USD/JPY at 161.684 on December 22, and the Dollar Index was at 106.16 on December 21. In Japan, authorities have also intensified verbal warnings as USD/JPY approaches 161."
+     ]
+    },
+    {
+     "h": "Concept: Pre-event Implied Volatility, the Sum of Normal Variance and Event Variance",
+     "t": [
+      "The implied volatility of any maturity is the expected average volatility over the entire life of the option. If a scheduled event such as CPI falls within this period, the total variance is equal to the variance of normal days plus the additional variance of the event day. Dubinsky et al. constructed such models for corporate earnings announcements to isolate the uncertainty of the announcement day from normal day-to-day volatility, demonstrating that this implied uncertainty is quantitatively large and contains information about future volatility.",
+      "Ederington and Lee tested the same logic for macroeconomic data releases in the Treasury, Eurodollar, and German Mark options markets: implied volatility prior to release incorporates the expected effect of major releases and typically decreases after the release as uncertainty is resolved. This same pattern explained the decline in implied volatility on Fridays and its increase on Mondays.",
+      "A maturity that does not include the release day does not price its risk; therefore, comparing a short maturity before the event with a maturity that includes the event is the simplest tool for extracting event variance."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price Jumps, Asymmetry, and Risk Concentration on Announcement Days",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega, using six years of intraday currency data, showed that announcement surprises (the difference between expectations and the actual figure) create jumps in the conditional mean of exchange rates, and the reaction is asymmetric: bad news has a larger effect than good news.",
+      "Faust et al. found in high-frequency data that a stronger-than-expected release strengthens the dollar on the same day and lowers the relative risk premium of holding foreign currency; meaning the currency's reaction to CPI passes through two channels: expected interest rates and the risk premium.",
+      "Savor and Wilson showed that the average excess return on the day of scheduled announcements from 1958 to 2009 was 11.4 basis points versus 1.1 basis points on other days, and more than 60% of the annual equity risk premium was earned on announcement days; the market provides a separate reward for carrying the risk of these days."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Extracting the CPI Day Implied Move from the Volatility Term Structure",
+     "t": [
+      "Select two maturities: one that does not include the release day (the normal volatility benchmark) and one that does. In the December 22 table, the one-week EUR/USD maturity has a volatility of 5.25 and the one-month maturity has 6.05; for USD/JPY, these figures are 4 and 5.89.",
+      "Calculate the total variance of the longer maturity (volatility squared multiplied by the number of days), subtract the normal variance of the same period, and attribute the remainder to the event day.",
+      "Convert the event variance to a one-day standard deviation and compare it with the normal one-day move and the actual move of the last release.",
+      "Read the risk reversal alongside it: in the same table, the 25-delta one-month risk reversal for USD/JPY is -1.59 and for EUR/USD is -0.87; meaning hedging the risk of a USD/JPY decline and a euro decline is priced more expensively."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Implied Move of EUR/USD and USD/JPY in the Next CPI Window",
+     "t": [
+      "Step 1, EUR/USD: With 21 trading days in a month, the total one-month variance is 768.65 and the normal variance with 5.25 volatility is 578.81; the excess variance is 189.84, and divided by 252 days, it becomes 0.7533. Its square root on a calculator is 0.868%; which is the one-day implied move of the event.",
+      "Step 2, Comparison with a Normal Day: The square root of 252 is about 15.87, and the move of a normal day with 5.25 volatility is 0.331%; so the event day is priced about 2.62 times a normal day. At the 1.069 rate, the implied event move is about 92.79 pips.",
+      "Step 3, USD/JPY: The total one-month variance is 728.53 and the normal variance with 4 volatility is 336; the surplus of 392.53 divided by 252 is 1.5577, and its square root on a calculator is 1.248%. At the 161.684 rate, this is about 2.02 yen. The larger yen surplus is consistent with intervention warnings and a more negative risk reversal, and not all of it should be attributed to CPI.",
+      "Step 4, Testing against the Previous Release: The Dollar Index range from the 104.44 low to 105.29 relative to the pre-release level of 104.90 was 0.81%, which is 0.93 times today's 0.868% implied move for EUR/USD; current pricing is consistent with the last CPI experience.",
+      "Step 5, Position Sizing: In a hypothetical $10,000 account with 1% risk, meaning $100, and a value of $10 per pip for a standard EUR/USD lot, if the stop loss is equal to the 92.79-pip implied move, the allowed size is about 0.108 lots."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The excess variance of the one-month maturity is not just for CPI; every other event in the same period, from employment data to yen intervention risk, contributes to it. Therefore, read the calculated implied move in the example as the ceiling of the CPI implied move, not its exact estimate.",
+      "After the release, according to Ederington and Lee's findings, implied volatility usually falls; buying options right before the release, even with a correct directional forecast, may result in a loss due to this volatility dissipation. The asymmetric reaction to bad news also means a symmetric stop loss is insufficient.",
+      "Liquidity is low in the first minutes after the release and price slippage is high; the stop loss may be executed at a distance. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have identified the maturity including the release day and the one without it.",
+    "I have isolated the event variance from the normal variance and converted it into a pip move.",
+    "I have listed other events within the same maturity.",
+    "I have read the risk reversal to gauge the direction of market fear.",
+    "I have adjusted the position size using the event's implied move, not the normal day's move."
+   ],
+   "mistakes": [
+    "Attributing the entire one-month volatility surplus to CPI.",
+    "Ignoring the dissipation of implied volatility after the release when buying options.",
+    "Reading the initial price jump as the final reaction; in the November CPI, the dollar's direction reversed in less than an hour.",
+    "Using a symmetric stop loss while the reaction to bad news is larger."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "The additional variance of an event day, obtained from the difference between the variance of the maturity including the event and the normal variance of the same period."
+    ],
+    [
+     "Volatility Crush",
+     "The decline in implied volatility after the resolution of uncertainty for a scheduled event."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "The difference between the implied volatility of 25-delta calls and puts, which indicates the direction of more expensive hedging."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری گۆڕانکاریی ناڕاستەوخۆ (Implied Volatility) لە جووتە دراوە سەرەکییەکاندا پێش بڵاوبوونەوەی داتاکانی CPI",
+   "dek": "فێربن کە چۆن گۆڕانکاریی ناڕاستەوخۆی بژاردەکانی دراو (Currency Options)، مەترسیی بڵاوبوونەوەی CPI-ی ئەمریکا پێش ڕووداوەکە لەخۆ دەگرێت و دوای ئەوە دادەبەزێت، هەروەها بە جیاکردنەوەی «شێواویی ڕووداو» (Event Variance) لە شێواویی ڕۆژانی ئاسایی، جووڵەی ناڕاستەوخۆی EUR/USD و USD/JPY بە داتاکانی ئەمڕۆوە بە شێوەی ژمارەیی شی بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: CPI-ی مانگی نۆڤەمبەر، گۆڕانی ئاراستەی دۆلار و بەرزبوونەوەی CVOL",
+     "t": [
+      "شاخصی نرخی بەکاربەر لە ئەمریکا کە لە ١٠ی دیسەمبەر بڵاوکرایەوە، لە مانگی نۆڤەمبەردا ٠.١٪ دابەزی، لە کاتێکدا شاخصی بێ خۆراک و وزە ٠.٢٪ بەرز بووەوە؛ هەڵاوسانی ساڵانە ٣.٧٪ و هەڵاوسانی بنەڕەتیی ساڵانە ٢.٩٪ بوو. چاوەڕوانیی بازاڕ گەشەی ٠.١٪ی گشتی و هەڵاوسانی ساڵانەی ٣.٨٪ بوو.",
+      "کاردانەوەی دۆلار دوولایەنە بوو: شاخصی دۆلار دەستبەجێ دوای بڵاوبوونەوەکە لە ١٠٤.٩٠ بۆ نزیکەی ١٠٤.٤٤ دابەزی و تا نزیکەی کاتژمێر ٩:٤٥ی بەیانی بە کاتی نیویۆرک گەیشتە نزیکەی ١٠٥.٢٩. گرێبەستی داهاتووی یۆرۆ لە هەمان ڕۆژدا تا ١.٠٧٥٠ دابەزی و لە ١.٠٧٥٥ یەکلایی بووەوە و گۆڕانکاریی ناڕاستەوخۆ کە شاخصی CVOL-ی گرووپی CME دەیپێوێت، هاوکات بەرز بووەوە.",
+      "بەپێی ئەو داتایەی ماڵپەڕەکە تۆماری کردووە، EUR/USD لە ٢٢ی دیسەمبەر لە ١.٠٦٩ و USD/JPY لە ١٦١.٦٨٤ داخراون و شاخصی دۆلار لە ٢١ی دیسەمبەر ١٠٦.١٦ بوو. لە ژاپۆنیش بەرپرسان لەگەڵ نزیکبوونەوەی USD/JPY لە ١٦١، هۆشدارییە زارەکییەکانیان توندتر کردووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: گۆڕانکاریی ناڕاستەوخۆ پێش ڕووداو، کۆی شێواویی ئاسایی و شێواویی ڕووداو",
+     "t": [
+      "گۆڕانکاریی ناڕاستەوخۆ (Implied Volatility) بۆ هەر وادەیەک، تێکڕای چاوەڕوانکراوی گۆڕانکارییە لە تەواوی تەمەنی بژاردەی مامەڵەکەدا. ئەگەر ڕووداوێکی دیاریکراو وەک CPI لەم تەمەنەدا هەبێت، کۆی شێواوییەکە یەکسانە بە شێواویی ڕۆژانی ئاسایی لەگەڵ شێواویی زیادەی ڕۆژی ڕووداوەکە. دابینسکی و هاوکارانی بۆ ڕاگەیاندنی قازانجی کۆمپانیاکان مۆدێلی وایان دروست کرد بۆ ئەوەی نادڵنیایی ڕۆژی ڕاگەیاندن لە گۆڕانکاریی ئاسایی ڕۆژانە جیا بکەنەوە و نیشانیان دا کە ئەم نادڵنیاییە ناڕاستەوخۆیە لە ڕووی ژمارەییەوە گەورەیە و زانیاریی لەسەر گۆڕانکاریی داهاتوو هەیە.",
+      "ئەدرینگتۆن و لی هەمان لۆژیکیان بۆ بڵاوبوونەوەی داتاکانی ماکرۆ لە بازاڕی بژاردەکانی ئۆبلاگاسیۆنی خەزێنە، یۆرۆدۆلار و مارکی ئەڵمانی تاقی کردەوە: گۆڕانکاریی ناڕاستەوخۆ پێش بڵاوبوونەوە، کاریگەریی چاوەڕوانکراوی بڵاوکراوە گرنگەکان لەخۆ دەگرێت و بەزۆری دوای بڵاوبوونەوە، بە نەمانەوەی نادڵنیایی، کەمدەبێتەوە. هەمان ئەم نەخشەیە دابەزینی گۆڕانکاریی ناڕاستەوخۆ لە ڕۆژی هەینی و بەرزبوونەوەی لە ڕۆژی دووشەممە ڕوون دەکاتەوە.",
+      "ئەو وادەیەی ڕۆژی بڵاوبوونەوەکە لەخۆ ناگرێت، مەترسییەکەشی نرخ بۆ دانانێت؛ بۆیە بەراوردکردنی وادەی کورت پێش ڕووداوەکە لەگەڵ وادەیەک کە ڕووداوەکە لەخۆ دەگرێت، سادەترین ئامرازە بۆ دەرهێنانی شێواویی ڕووداو."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بازدانی نرخ، نایەکسانی و چڕبوونەوەی مەترسی لە ڕۆژانی ڕاگەیاندندا",
+     "t": [
+      "ئەندەرسن، بۆلێرسێلف، دیبۆڵد و ڤێگا بە شەش ساڵ داتای سات بە ساتی دراو نیشانیان دا کە سەرسوڕمانەکانی ڕاگەیاندن (جیاوازیی چاوەڕوانی و ژمارەی ڕاستەقینە) بازدان لە تێکڕای مەرجدار (Conditional Mean)-ی نرخی دراو دروست دەکات و کاردانەوەکە نایەکسانە: هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە.",
+      "فاوست و هاوکارانی لە داتاکانی زۆر دووبارەبووەوەدا بۆیان دەرکەوت کە بڵاوبوونەوەی بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات و قازانجی مەترسیی (Risk Premium) هەڵگرتنی دراوی بیانی کەمدەکاتەوە؛ واتە کاردانەوەی دراو بەرامبەر CPI لە دوو کەناڵی نرخی سوودی چاوەڕوانکراو و قازانجی مەترسییەوە تێدەپەڕێت.",
+      "ساوەر و ویڵسن نیشانیان دا کە تێکڕای قازانجی زیادەی ڕۆژی ڕاگەیاندنە دیاریکراوەکان لە ١٩٥٨ تا ٢٠٠٩ یەکسان بووە بە ١١.٤ یەکەی بنەڕەتی (bp) بەرامبەر ١.١ یەکەی بنەڕەتی لە ڕۆژانی تردا و زیاتر لە ٦٠٪ی قازانجی مەترسیی ساڵانەی پشکەکان لە ڕۆژانی ڕاگەیاندندا بەدەست هاتووە؛ بازاڕ بۆ هەڵگرتنی مەترسیی ئەم ڕۆژانە پاداشتی جیاواز دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەرهێنانی جووڵەی ناڕاستەوخۆی ڕۆژی CPI لە پێکهاتەی وادەی گۆڕانکاری",
+     "t": [
+      "دوو وادە هەڵبژێرن: یەکێکیان کە ڕۆژی بڵاوبوونەوەکە لەخۆ ناگرێت (پێوەری گۆڕانکاریی ئاسایی) و یەکێکیان کە لەخۆی دەگرێت. لە خشتەی ٢٢ی دیسەمبەردا، وادەی یەک هەفتەیی EUR/USD گۆڕانکاریی ٥.٢٥ و وادەی یەک مانگەی ٦.٠٥ی هەیە؛ بۆ USD/JPY ئەم ژمارانە ٤ و ٥.٨٩ن.",
+      "شێواویی کۆی وادە درێژترەکە حیساب بکەن (گۆڕانکاری بە توان دوو لێکدانی ژمارەی ڕۆژەکان)، شێواویی ئاسایی هەمان ماوە کەم بکەنەوە و پاشماوەکە بۆ ڕۆژی ڕووداوەکە دابنێن.",
+      "شێواویی ڕووداوەکە بگۆڕن بۆ لادانی پێوانەیی (Standard Deviation)-ی یەک ڕۆژە و لەگەڵ جووڵەی ئاسایی یەک ڕۆژ و جووڵەی ڕاستەقینەی دوایین بڵاوبوونەوە بەراوردی بکەن.",
+      "مەترسیی ڕیڤێرسال (Risk Reversal) لە تەنیشتیەوە بخوێننەوە: لە هەمان خشتەدا، مەترسیی ڕیڤێرسالی ٢٥ دێلتای یەک مانگەی USD/JPY یەکسانە بە ١.٥٩- و EUR/USD یەکسانە بە ٠.٨٧-؛ واتە پاراستنی مەترسیی دابەزینی USD/JPY و دابەزینی یۆرۆ بە نرخێکی گرانتر دانراوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جووڵەی ناڕاستەوخۆی EUR/USD و USD/JPY لە پەنجەرەی CPIی داهاتوودا",
+     "t": [
+      "هەنگاوی ١، EUR/USD: بە ٢١ ڕۆژی مامەڵەکردن لە یەک مانگدا، شێواویی کۆی یەک مانگە ٧٦٨.٦٥ و شێواویی ئاسایی بە گۆڕانکاریی ٥.٢٥ یەکسانە بە ٥٧٨.٨١؛ شێواویی زیادە ١٨٩.٨٤ و دابەشکردنی بەسەر ٢٥٢ ڕۆژدا، دەکاتە ٠.٧٥٣٣. ڕەگەکەی بە ژمێرەر ٠.٨٦٨٪ە؛ واتە جووڵەی ناڕاستەوخۆی یەک ڕۆژەی ڕووداوەکە.",
+      "هەنگاوی ٢، بەراورد لەگەڵ ڕۆژی ئاسایی: ڕەگی ٢٥٢ نزیکەی ١٥.٨٧ە و جووڵەی یەک ڕۆژی ئاسایی بە گۆڕانکاریی ٥.٢٥ یەکسانە بە ٠.٣٣١٪؛ کەواتە ڕۆژی ڕووداوەکە نزیکەی ٢.٦٢ هێندەی ڕۆژی ئاسایی نرخ بۆ دانراوە. لەسەر نرخی ١.٠٦٩، جووڵەی ناڕاستەوخۆی ڕووداوەکە نزیکەی ٩٢.٧٩ پیپە.",
+      "هەنگاوی ٣، USD/JPY: شێواویی کۆی یەک مانگە ٧٢٨.٥٣ و شێواویی ئاسایی بە گۆڕانکاریی ٤ یەکسانە بە ٣٣٦؛ زیادەی ٣٩٢.٥٣ دابەش بەسەر ٢٥٢ یەکسانە بە ١.٥٥٧٧ و ڕەگەکەی بە ژمێرەر ١.٢٤٨٪ە. لەسەر نرخی ١٦١.٦٨٤ واتە نزیکەی ٢.٠٢ یەن. زیادە گەورەکەی یەن لەگەڵ هۆشدارییەکانی دەستێوەردان و مەترسیی ڕیڤێرسالی نەرێنیتردا گونجاوە و نابێت هەمووی بۆ CPI دابنرێت.",
+      "هەنگاوی ٤، تاقیکردنەوە بە بڵاوبوونەوەی پێشوو: مەودای شاخصی دۆلار لە نزمترین ئاستی ١٠٤.٤٤ تا ١٠٥.٢٩ بەرامبەر ئاستی پێش بڵاوبوونەوەی ١٠٤.٩٠ یەکسان بوو بە ٠.٨١٪، واتە ٠.٩٣ هێندەی جووڵەی ناڕاستەوخۆی ٠.٨٦٨٪ی ئەمڕۆی EUR/USD؛ نرخ دانانی ئێستا لەگەڵ ئەزموونی دوایین CPI هاوئاهەنگە.",
+      "هەنگاوی ٥، قەبارەی پۆزیسیۆن: لە حیسابی گریمانەیی ١٠٠٠٠ دۆلاری بە مەترسیی ١٪ واتە ١٠٠ دۆلار، و نرخی هەر پیپ ١٠ دۆلار بۆ یەک لۆتی ستانداردی EUR/USD، ئەگەر سنووری زیان (Stop Loss) یەکسان بێت بە جووڵەی ناڕاستەوخۆی ٩٢.٧٩ پیپی، قەبارەی ڕێگەپێدراو نزیکەی ٠.١٠٨ لۆتە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "شێواویی زیادەی وادەی یەک مانگە تەنها هی CPI نییە؛ هەر ڕووداوێکی تر لە هەمان ماوەدا، لە داتاکانی کارەوە تا مەترسیی دەستێوەردان لە یەن، پشکی تێدا هەیە. بۆیە جووڵەی ناڕاستەوخۆی حیسابکراو لە نموونەکەدا وەک سەقفی جووڵەی ناڕاستەوخۆی CPI بخوێننەوە، نەک مەزەندەیەکی وردی ئەو.",
+      "دوای بڵاوبوونەوە، بەپێی دۆزینەوەی ئەدرینگتۆن و لی، گۆڕانکاریی ناڕاستەوخۆ بەزۆری دادەبەزێت؛ کڕینی بژاردەی مامەڵە ڕاست پێش بڵاوبوونەوە، تەنانەت بە پێشبینیی دروستی ئاراستەکەشەوە، لەوانەیە بەهۆی هەمان دابەزینی گۆڕانکارییەوە زیانی هەبێت. کاردانەوەی نایەکسان بەرامبەر هەواڵی خراپیش دەبێتە هۆی ئەوەی سنووری زیانی یەکسان بەس نەبێت.",
+      "نەقدینەیی (Liquidity) لە خولەکەکانی سەرەتای دوای بڵاوبوونەوە کەمە و خلیسکانی نرخ (Slippage) زۆرە؛ سنووری زیان لەوانەیە بە مەودایەک جێبەجێ بکرێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "وادەی لەخۆگری ڕۆژی بڵاوبوونەوە و وادەی بێ ئەو ڕۆژەم دیاری کردووە.",
+    "شێواویی ڕووداوم لە شێواویی ئاسایی جیا کردووەتەوە و کردوومە بە جووڵەی پیپی.",
+    "ڕووداوەکانی تری ناو هەمان وادەم لیست کردووە.",
+    "مەترسیی ڕیڤێرسالم بۆ پێوانی ئاراستەی ترسی بازاڕ خوێندووەتەوە.",
+    "قەبارەی پۆزیسیۆنم بە جووڵەی ناڕاستەوخۆی ڕووداوەکە، نەک جووڵەی ڕۆژی ئاسایی، ڕێکخستووە."
+   ],
+   "mistakes": [
+    "پاڵپێوەنانی کۆی زیادەی گۆڕانکاریی یەک مانگە بۆ CPI.",
+    "پشتگوێخستنی دابەزینی گۆڕانکاریی ناڕاستەوخۆ دوای بڵاوبوونەوە لە کاتی کڕینی بژاردەی مامەڵە.",
+    "خوێندنەوەی بازدانی سەرەتایی نرخ وەک کاردانەوەی کۆتایی؛ لە CPIی نۆڤەمبەردا ئاراستەی دۆلار لە کەمتر لە کاتژمێرێکدا گەڕایەوە.",
+    "بەکارهێنانی سنووری زیانی یەکسان لە کاتێکدا کاردانەوە بەرامبەر هەواڵی خراپ گەورەترە."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "شێواویی زیادەی یەک ڕۆژی ڕووداو کە لە جیاوازیی شێواویی وادەی لەخۆگری ڕووداو و شێواویی ئاسایی هەمان ماوە بەدەست دێت."
+    ],
+    [
+     "Volatility Crush",
+     "دابەزینی گۆڕانکاریی ناڕاستەوخۆ دوای نەمانەوەی نادڵنیایی ڕووداوێکی دیاریکراو."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "جیاوازیی گۆڕانکاریی ناڕاستەوخۆی بژاردەی کڕین (Call) و بژاردەی فرۆشتن (Put)ی ٢٥ دێلتا کە ئاراستەی پاراستنی مەترسیی گرانتر نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2193,5 +2361,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:44+00:00"
+  }
  }
 }

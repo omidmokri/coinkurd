@@ -400,6 +400,174 @@
      "وضعیتی که متغیری بیرونی و بی‌ارتباط با اطلاعات بنیادی، مانند پوشش ابر، امکان آزمون علّی یک فرضیه را فراهم می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Mood and the Market: Hirshleifer and Shumway's Evidence on Sunshine and Returns",
+   "dek": "Learn exactly what Hirshleifer and Shumway's research on the relationship between morning sunshine and index returns shows and what it does not, and use this week's data to calculate why mood effects are so small compared to daily volatility and transaction costs.",
+   "sections": [
+    {
+     "h": "Context: The shortest days of the year and rapid shifts in sentiment",
+     "t": [
+      "The week of the winter solstice, the shortest days of the year in the Northern Hemisphere, was accompanied by a sharp turn in market sentiment. According to site data, the S&P 500 closed at 7349.16 on December 21, rising 5.22% in one week; the Nikkei 225 also stood at 61438.76 with a weekly gain of 4.7%.",
+      "The VIX fear index, which had recently reached near 36 and was closing in the 25 to 30 range a few days earlier, is now at 17.0, with a weekly change of -30.92%. Meanwhile, year-end holidays lower volume and widen the bid-ask spread.",
+      "In such weeks, the old question arises again: Can collective mood, even something as simple as sunshine or darkness, move prices?"
+     ]
+    },
+    {
+     "h": "Concept: Mood Effect and the natural experiment of weather",
+     "t": [
+      "In behavioral finance, mood is an emotional and diffuse state that, unrelated to fundamental information, colors risk assessment and probability. The problem with testing it is that mood usually changes with simultaneous news, making it impossible to isolate the cause.",
+      "Weather is a \"natural experiment\": Morning cloud cover in the city where the stock exchange is located contains no information about corporate earnings. If returns are correlated with it, pricing is not entirely rational; this is the same conclusion reached by Hirshleifer and Shumway.",
+      "Important distinction: The sunshine effect is daily and short-term, but the Seasonal Affective Disorder (SAD) hypothesis relates to the amount of daylight during autumn and winter and creates a seasonal cycle."
+     ]
+    },
+    {
+     "h": "Research evidence: From 26 stock exchanges to the behavior of market makers",
+     "t": [
+      "Hirshleifer and Shumway examined morning sunshine and daily index returns in 26 global stock exchanges from 1982 to 1997. The relationship between cloud cover and returns in the aggregate test was highly significant with a t-statistic of -4.42; however, after controlling for sunshine, rain and snow had no relationship with returns.",
+      "The practical takeaway of the paper is that the profitability of a weather-based strategy holds only under the assumption of negligible transaction costs, as this strategy requires frequent trading.",
+      "Kamstra, Kramer, and Levi showed that returns have a significant relationship with the amount of daylight in autumn and winter, which is stronger at higher latitudes and shifts by six months in the Southern Hemisphere. The same group had previously shown that the weekend effect is more intense during the two weekends of daylight saving time changes.",
+      "In contrast, Goetzmann and Zhu, by examining the trades of individual investors in five major US cities over six years, found almost no difference in the propensity to buy or sell on cloudy days and suggested that the behavior of market makers, not individual investors, might be the primary mechanism."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three tests before taking a behavioral effect seriously",
+     "t": [
+      "Size test: Express the effect in terms of daily standard deviation of returns, not as a raw percentage. An effect that is a small fraction of daily volatility is only visible in very large samples.",
+      "Cost test: Compare the gross profit of each trade with the round-trip cost, especially on low-volume days.",
+      "Mechanism test: Determine whose behavior changes; the individual investor or the liquidity provider. The answer to this question shows in which market and at what time the effect should be observed.",
+      "Common factors test: When indices of distant cities with different weather move in the same direction, the global factor dominates the local effect."
+     ]
+    },
+    {
+     "h": "Example using today's data: Sunshine effect versus one-day volatility",
+     "t": [
+      "Step 1, daily implied volatility: A VIX of 17.0 is the annualized implied volatility of the S&P 500. By dividing by the square root of 252 trading days (about 15.87), the daily standard deviation becomes about 1.071%.",
+      "Step 2, relative size of the effect: If we assume the difference in returns between a sunny and a cloudy day is 0.05% per day, this effect is only 0.0467 of a daily standard deviation.",
+      "Step 3, required sample size: For an effect of this size to be seen with a t-statistic of about 2, the number of days must be about the square of 2 divided by 0.0467: 42.83 squared, which is about 1834 days or 7.28 trading years in one stock exchange. This is why a sample of 26 exchanges and several decades of data is necessary.",
+      "Step 4, cost and common factor: With a hypothetical round-trip cost of 0.10%, the 0.05% effect turns into a net -0.05% per trade. This week, the difference in weekly growth between the S&P 500 and the Nikkei was only 0.52 percentage points; meaning the common global movement, not the sunshine in New York or Tokyo, shaped the picture."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Statistical significance is not the same as profitability. The authors themselves emphasize that the profit of a weather strategy depends on the assumption of negligible transaction costs, and in low-volume holiday markets, the spread is wider and price slippage is greater.",
+      "Mechanism evidence is also not uniform: Data from individual accounts show no change in behavior on cloudy days. Therefore, using this finding to judge the \"mood\" of retail traders goes beyond the evidence.",
+      "The value of these studies lies more in recognizing the trader's own biases: recording mental states before making decisions and examining their impact on position sizing. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure the behavioral effect in terms of the daily standard deviation of returns.",
+    "Subtract the round-trip cost from the gross profit before drawing any conclusions.",
+    "In low-volume holiday days, include higher spreads and slippage in your calculation.",
+    "Check whether the movement of indices is common and global or local.",
+    "Record your mental state in a trading journal and compare it with the results."
+   ],
+   "mistakes": [
+    "Converting a significant correlation into a trading rule without considering costs.",
+    "Equating the daily sunshine effect with the seasonal cycle of daylight.",
+    "Attributing the effect to individual investors without behavioral evidence.",
+    "Drawing conclusions from a few days of data for an effect that requires years of data."
+   ],
+   "terms": [
+    [
+     "Mood Effect",
+     "The effect of a diffuse emotional state, unrelated to fundamental information, on risk assessment and asset pricing."
+    ],
+    [
+     "Seasonal Affective Disorder (SAD)",
+     "Seasonal Affective Disorder, which is associated with the decrease in daylight in autumn and winter and upon which the seasonal return cycle hypothesis is built."
+    ],
+    [
+     "Natural Experiment",
+     "A situation where an external variable unrelated to fundamental information, such as cloud cover, allows for the causal testing of a hypothesis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "خلق‌وخو و بازار: شواهد Hirshleifer و Shumway درباره آفتاب و بازده",
+   "dek": "بیاموزید که پژوهش Hirshleifer و Shumway دربارهٔ رابطهٔ آفتاب صبحگاهی و بازده شاخص‌ها دقیقاً چه چیزی را نشان می‌دهد و چه چیزی را نه، و با دادهٔ همین هفته محاسبه کنید که چرا اثرهای خلق‌وخو در برابر نوسان روزانه و هزینهٔ معامله این‌قدر کوچک‌اند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: کوتاەترین روزهای سال و چرخش سریع احساسات",
+     "t": [
+      "هفتهٔ انقلاب زمستانی، کوتاەترین روزهای سال در نیمکرهٔ شمالی، با چرخشی تند در احساسات بازار همراه شد. طبق دادهٔ سایت، S&P 500 در 21 دسامبر روی 7349.16 بسته شد و در یک هفته 5.22 درصد بالا رفت؛ نیکی 225 هم با رشد هفتگی 4.7 درصد روی 61438.76 ایستاد.",
+      "شاخص ترس VIX که در اوج اخیر به نزدیک 36 رسیده بود و چند روز پیش‌تر در محدودهٔ 25 تا 30 بسته می‌شد، اکنون روی 17.0 است و تغییر هفتگی آن -30.92 درصد بوده است. هم‌زمان، تعطیلات پایان سال حجم را پایین و فاصلهٔ خرید و فروش را بازتر می‌کند.",
+      "در چنین هفتەهایی این پرسش قدیمی دوباره مطرح می‌شود: آیا خلق‌وخوی جمعی، حتی چیزی به سادگی آفتاب یا تاریکی، می‌تواند قیمت‌ها را جابەجا کند؟"
+     ]
+    },
+    {
+     "h": "مفهوم: اثر خلق‌وخو (Mood Effect) و آزمون طبیعی آب‌وهوا",
+     "t": [
+      "در مالی رفتاری، خلق‌وخو حالتی هیجانی و منتشر است که بی‌ارتباط با اطلاعات بنیادی، ارزیابی ریسک و احتمال را رنگ می‌دهد. مشکل آزمون آن این است که خلق‌وخو معمولاً با اخبار هم‌زمان تغییر می‌کند و نمی‌توان علت را جدا کرد.",
+      "آب‌وهوا یک «آزمایش طبیعی» است: پوشش ابر صبحگاهی در شهر محل بورس هیچ اطلاعاتی دربارهٔ سود شرکت‌ها ندارد. اگر بازده با آن هم‌بستگی داشته باشد، قیمت‌گذاری کاملاً عقلانی نیست؛ همان نتیجەای که Hirshleifer و Shumway گرفتند.",
+      "تفاوت مهم: اثر آفتاب روزانه و کوتاەمدت است، اما فرضیهٔ اختلال عاطفی فصلی (SAD) به مقدار روشنایی روز در طول پاییز و زمستان مربوط است و چرخهٔ فصلی می‌سازد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از 26 بورس تا رفتار بازارگردان‌ها",
+     "t": [
+      "Hirshleifer و Shumway آفتاب صبحگاهی و بازده روزانهٔ شاخص را در 26 بورس جهان از 1982 تا 1997 بررسی کردند. رابطهٔ پوشش ابر و بازده در آزمون تجمیعی با آمارهٔ t برابر -4.42 بەشدت معنادار بود؛ اما پس از کنترل آفتاب، باران و برف رابطەای با بازده نداشتند.",
+      "نکتهٔ اجرایی مقاله این است که سودآوری استراتژی مبتنی بر آب‌وهوا فقط با فرض هزینهٔ معاملهٔ بسیار ناچیز برقرار است؛ چون این استراتژی معاملات مکرر می‌خواهد.",
+      "Kamstra، Kramer و Levi نشان دادند بازده با مقدار روشنایی روز در پاییز و زمستان رابطهٔ معنادار دارد، در عرض‌های جغرافیایی بالاتر قوی‌تر است و در نیمکرهٔ جنوبی شش ماه جابەجا می‌شود. همین گروه پیش‌تر نشان داده بود که اثر آخر هفته در دو آخر هفتهٔ تغییر ساعت رسمی شدیدتر است.",
+      "در مقابل، Goetzmann و Zhu با بررسی معاملات سرمایەگذاران فردی در پنج شهر بزرگ آمریکا طی شش سال، تقریباً هیچ تفاوتی در تمایل به خرید یا فروش در روزهای ابری نیافتند و احتمال دادند که رفتار بازارگردان‌ها، نه سرمایەگذاران فردی، سازوکار اصلی باشد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه آزمون پیش از جدی گرفتن یک اثر رفتاری",
+     "t": [
+      "آزمون اندازه: اثر را برحسب انحراف معیار روزانهٔ بازده بیان کنید، نه به درصد خام. اثری که کسر کوچکی از نوسان روزانه است، فقط در نمونەهای بسیار بزرگ دیده می‌شود.",
+      "آزمون هزینه: سود ناخالص هر معامله را با هزینهٔ رفت‌وبرگشت، بەویژه در روزهای کم‌حجم، مقایسه کنید.",
+      "آزمون سازوکار: مشخص کنید چه کسی رفتارش تغییر می‌کند؛ سرمایەگذار فردی یا تأمین‌کنندهٔ نقدشوندگی. پاسخ این پرسش نشان می‌دهد اثر در کدام بازار و ساعت باید دیده شود.",
+      "آزمون عوامل مشترک: وقتی شاخص‌های شهرهای دور با آب‌وهوای متفاوت هم‌جهت حرکت می‌کنند، عامل جهانی بر اثر محلی غالب است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: اثر آفتاب در برابر نوسان یک روز",
+     "t": [
+      "گام 1، نوسان روزانهٔ ضمنی: VIX برابر 17.0 نوسان سالانهٔ ضمنی S&P 500 است. با تقسیم بر ریشهٔ 252 روز معاملاتی (حدود 15.87)، انحراف معیار روزانه حدود 1.071 درصد می‌شود.",
+      "گام 2، اندازهٔ نسبی اثر: اگر تفاوت بازده روز آفتابی و ابری را فرضی 0.05 درصد در روز بگیریم، این اثر فقط 0.0467 انحراف معیار روزانه است.",
+      "گام 3، حجم نمونهٔ لازم: برای آنکه اثری به این اندازه با آمارهٔ t حدود 2 دیده شود، تعداد روزها باید حدود مجذور 2 تقسیم بر 0.0467 باشد: 42.83 به توان دو، یعنی حدود 1834 روز یا 7.28 سال معاملاتی در یک بورس. به همین دلیل نمونهٔ 26 بورس و چند دهه داده لازم است.",
+      "گام 4، هزینه و عامل مشترک: با هزینهٔ رفت‌وبرگشت فرضی 0.10 درصد، اثر 0.05 درصدی به خالص -0.05 درصد در هر معامله تبدیل می‌شود. در همین هفته اختلاف رشد هفتگی S&P 500 و نیکی فقط 0.52 واحد درصد بود؛ یعنی حرکت مشترک جهانی، نه آفتاب نیویورک یا توکیو، تصویر را ساخته است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "معناداری آماری با سودآوری یکی نیست. خود نویسندگان تأکید می‌کنند سود استراتژی آب‌وهوایی به فرض هزینهٔ معاملهٔ ناچیز وابسته است و در بازارهای کم‌حجم تعطیلات، اسپرد بازتر و لغزش قیمت بیشتر است.",
+      "شواهد سازوکار هم یکدست نیست: دادەهای حساب‌های فردی تغییری در رفتار روزهای ابری نشان نمی‌دهند. پس استفاده از این یافته برای قضاوت دربارهٔ «حال‌وهوای» معاملەگران خرد، فراتر از شواهد است.",
+      "ارزش این پژوهش‌ها بیشتر در شناخت سوگیری‌های خود معاملەگر است: ثبت شرایط روحی پیش از تصمیم و بررسی تأثیر آن بر اندازهٔ موقعیت. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "اثر رفتاری را برحسب انحراف معیار روزانهٔ بازده بسنجید.",
+    "هزینهٔ رفت‌وبرگشت را پیش از هر نتیجەگیری از سود ناخالص کم کنید.",
+    "در روزهای کم‌حجم تعطیلات، اسپرد و لغزش بالاتر را در محاسبه بیاورید.",
+    "بررسی کنید که آیا حرکت شاخص‌ها مشترک و جهانی است یا محلی.",
+    "وضعیت روحی خود را در دفتر معاملات ثبت و با نتایج مقایسه کنید."
+   ],
+   "mistakes": [
+    "تبدیل یک هم‌بستگی معنادار به قاعدهٔ معاملاتی بدون لحاظ هزینه.",
+    "یکی گرفتن اثر آفتاب روزانه با چرخهٔ فصلی روشنایی.",
+    "نسبت دادن اثر به سرمایەگذاران فردی بدون شواهد رفتاری.",
+    "نتیجەگیری از چند روز داده برای اثری که به سال‌ها داده نیاز دارد."
+   ],
+   "terms": [
+    [
+     "Mood Effect",
+     "اثر حالت هیجانی منتشر و بی‌ارتباط با اطلاعات بنیادی بر ارزیابی ریسک و قیمت دارایی‌ها."
+    ],
+    [
+     "Seasonal Affective Disorder (SAD)",
+     "اختلال عاطفی فصلی که با کاهش روشنایی روز در پاییز و زمستان مرتبط است و فرضیهٔ چرخهٔ فصلی بازده بر آن بنا شده است."
+    ],
+    [
+     "Natural Experiment",
+     "وضعیتی که متغیری بیرونی و بی‌ارتباط با اطلاعات بنیادی، مانند پوشش ابر، امکان آزمون علّی یک فرضیه را فراهم می‌کند."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2104,5 +2272,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:58+00:00"
+  }
  }
 }

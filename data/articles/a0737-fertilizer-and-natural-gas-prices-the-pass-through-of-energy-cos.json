@@ -383,6 +383,168 @@
      "دو قیمت مرجع گاز طبیعی؛ اولی در آمریکا و دومی در اروپا."
     ]
    ]
+  },
+  "en": {
+   "title": "Natural Gas and Fertilizer Prices: Passing Energy Costs to Agricultural Commodities",
+   "dek": "An educational guide on quantifying the transmission of natural gas prices to nitrogen fertilizer and subsequently to corn production costs, utilizing the University of Illinois regression model, fertilizer price data from the second week of December 2026, and evidence indicating that the gas-fertilizer link has weakened since 2008.",
+   "sections": [
+    {
+     "h": "Context: Cheaper Gas, More Expensive Fertilizer Than Last Year",
+     "t": [
+      "US natural gas closed at $3.579 per MMBtu on December 22, 2026, registering a weekly change of -7.09% and a one-year change of -10.17%. However, based on the December 16 DTN report, the average retail price of anhydrous ammonia is $1,013 and urea is $637 per ton; ammonia is 17% and urea is 9% higher than last year.",
+      "In Europe, the picture is different: TTF gas prices were reported at $21.9 and Henry Hub at $3.6 per MMBtu on December 18 and December 17, respectively. Meanwhile, Brent crude stood at $93.9, having risen 55.28% over the past year; thus, energy pressure on the agricultural supply chain is not limited to gas. The question is: what share of fertilizer prices is explained by gas and what share by agricultural demand?"
+     ]
+    },
+    {
+     "h": "Concept: The Gas $\\rightarrow$ Ammonia $\\rightarrow$ Corn Chain",
+     "t": [
+      "Natural gas is the dominant feedstock for ammonia production in the US, and ammonia serves as the basis for urea, UAN, and other nitrogen fertilizers. Therefore, an energy cost shock is transmitted through fertilizer producers to the cost of planting crops such as corn. This is the \"cost-push\" channel.",
+      "The second channel is \"demand-pull\": when corn prices rise, farmers buy more fertilizer, and fertilizer producers gain pricing power. A proper analysis must consider both channels simultaneously, as their relative importance has shifted over time."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Gas-Fertilizer Link Weakened Since 2008",
+     "t": [
+      "Historical data shows that the correlation coefficient between gas and ammonia was .92 during the 1984–2006 period, but this tight relationship is no longer observed post-2008; conversely, the correlation between ammonia and corn stood at .86 for the 1960–2016 period.",
+      "Etienne, Trujillo-Barrera, and Wiggins found a significant interaction between the fertilizer and corn markets, but assessed their link with natural gas as \"mild,\" observing virtually no link to gas prices for the 2006–2014 period. Beckman and Richie also demonstrated that declining gas prices weakened the fertilizer-gas relationship, and post-2008 the fertilizer-corn relationship grew stronger; they also found evidence of market power in the ammonia sector.",
+      "The updated University of Illinois model combines these two channels with price lags: the predicted ammonia price equals -3.65 plus 6.74 times the gas price, 7.62 times the corn price, and 0.92 times the previous month's ammonia price, explaining 95% of monthly price variations in Illinois."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Short-Term and Long-Term Effects of a Gas Shock",
+     "t": [
+      "Short-term effect: The gas coefficient in the model, representing the change in ammonia price in the same month for a one-dollar change in the gas price.",
+      "Long-term effect: Because the previous month's price is included in the model with a coefficient of 0.92, the sustained effect equals the gas coefficient divided by (1 minus 0.92).",
+      "Cost per bushel: Multiply the price of each pound of nitrogen by the application rate per acre and divide by the yield per acre, then compare it with the corn futures price.",
+      "The model coefficients are estimated for the Illinois market and monthly data; using them for the national average or Europe yields only approximations."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Share of Gas in Ammonia Prices and Corn Costs",
+     "t": [
+      "Step 1, Model Components: The gas share is $24.12 (6.74 $\\times$ 3.579), the March corn futures share at $4.4650 is $34.02, and the previous ammonia price share is $931.96; the predicted price comes to $986.45 per ton, close to the national average of $1,013.",
+      "Step 2, Recent Week's Shock: With a -7.09% drop, gas a week ago was approximately $3.8521, and its change is -$0.2731. The short-term effect on ammonia is -$1.84 per ton and the long-term effect, using a persistence coefficient of 84.25, is about -$23.01; meaning less than 3% of the current price.",
+      "Step 3, Nitrogen Cost per Bushel of Corn: At $0.62 per pound of ammonia nitrogen and an assumed application rate of 180 pounds per acre, the cost is $111.6 per acre; with a yield of 179.6 bushels, it is $0.6214 per bushel, representing 13.92% of the $4.4650 corn futures price.",
+      "Step 4, US-Europe Energy Gap: The spread between TTF and Henry Hub is $18.3 per MMBtu; this gap explains why European ammonia producers face cost pressures in competition with US rivals, even if global fertilizer prices are identical."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Assuming a one-to-one transmission of gas prices to fertilizer is a mistake: post-2006 to 2008 research has found a weak link between gas and fertilizer, while the role of corn demand and producer market power has become more prominent.",
+      "Regression models rely on past data and may fail under geopolitical shocks, tariffs, or supply chain disruptions; for instance, following the Iran conflict, urea prices in Illinois spiked by nearly 42%. Additionally, comparing national DTN prices with the Illinois model introduces geographical heterogeneity.",
+      "The impact of fertilizer prices on production costs manifests with a time lag and through next season's planting decisions; do not confuse it with the daily reaction of commodity futures markets. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor Henry Hub and TTF gas prices simultaneously.",
+    "Track weekly nitrogen fertilizer prices from retail reports.",
+    "Calculate the long-term effect of a gas shock using the lag coefficient, not just the contemporaneous coefficient.",
+    "Calculate nitrogen cost per bushel and compare it with the crop futures price.",
+    "Review WASDE reports for yield and ending stocks changes."
+   ],
+   "mistakes": [
+    "Extrapolating the high correlation between gas and ammonia from the 1990s to the present day.",
+    "Ignoring the corn demand channel and fertilizer producer market power.",
+    "Using a single state's model coefficients for the entire global market without caution.",
+    "Conflating European energy costs with US costs in competitiveness analysis."
+   ],
+   "terms": [
+    [
+     "Anhydrous Ammonia",
+     "A foundational nitrogen fertilizer produced primarily from natural gas and serving as the raw material for urea and UAN."
+    ],
+    [
+     "Cost Pass-Through",
+     "The extent to which input cost changes, such as gas, are passed on to the final product price, such as fertilizer."
+    ],
+    [
+     "Henry Hub / TTF",
+     "Two benchmark natural gas prices; the first in the US and the second in Europe."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نرخی پەین و گازی سروشتی: گواستنەوەی تێچووی وزە بۆ بەرھەمە کشتوکاڵییەکان",
+   "dek": "فێرکاریی پێوانەکردنی گواستنەوەی نرخی گازی سروشتی بۆ پەینی نایترۆجینی و لەوێشەوە بۆ تێچووی بەرھەمھێنانی گەنمەشامی؛ بە بەکارھێنانی مۆدێلی ڕێگرێسیۆنی زانکۆی ئیلینۆی، داتای نرخی پەین لە ھەفتەی دووەمی کانوونی یەکەمی 2026 و ئەو بەڵگانەی نیشانی دەدەن پەیوەندی نێوان گاز و پەین لە ساڵی 2008ەوە لاوازتر بووە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گازی ھەرزانتر، پەینی گرانتر لە ساڵی ڕابردوو",
+     "t": [
+      "گازی سروشتی ئەمریکا لە 22ی کانوونی یەکەمی 2026 بە 3.579 دۆلار بۆ ھەر ملیۆن بی تی یو داخرا؛ گۆڕانکاری ھەفتانە -7.09٪ و گۆڕانکاری ساڵانە -10.17٪ بوو. لەگەڵ ئەوەشدا، بەپێی ڕاپۆرتی 16ی کانوونی یەکەمی DTN، تێکڕای نرخی فرۆشتنی تاکەکەسی ئەمۆنیاکی بێ ئاو (Anhydrous Ammonia) 1,013 دۆلار و یوریا 637 دۆلارە بۆ ھەر تەنێک؛ ئەمۆنیاک 17٪ و یوریا 9٪ گرانترن لە ساڵی ڕابردوو.",
+      "لە ئەوروپا دیمەنەکە جیاوازە: نرخی گازی TTF لە 17ی کانوونی یەکەم 21.9 دۆلار و ھێنری ھاب لە 18ی کانوونی یەکەم 3.6 دۆلار بۆ ھەر ملیۆن بی تی یو ڕاگەیەندرا. ھاوکات نەوتی برێنت لە 93.9 دۆلار وەستاوە و لە ماوەی ساڵێکدا 55.28٪ گەشەی کردووە؛ کەواتە فشاری وزە لەسەر زنجیرەی کشتوکاڵی تەنھا بە گاز سنووردار نییە. پرسیارەکە ئەوەیە: چ بەشێکی نرخی پەین بەھۆی گازەوەیە و چ بەشێکی بەھۆی داواکاری بۆ بەرھەمە کشتوکاڵییەکانە؟"
+     ]
+    },
+    {
+     "h": "چەمک: زنجیرەی گاز ← ئەمۆنیاک ← گەنمەشامی",
+     "t": [
+      "گازی سروشتی مادەی خاوی سەرەکی بەرھەمھێنانی ئەمۆنیاکە لە ئەمریکا و ئەمۆنیاکیش بنەمای یوریا، UAN و پەینە نایترۆجینییەکانی دیکەیە. بۆیە شۆکی تێچووی وزە لە ڕێگەی بەرھەمھێنەرانی پەینەوە دەگوازرێتەوە بۆ تێچووی چاندنی بەرھەمەکانی وەک گەنمەشامی. ئەمە کەناڵی «فشاری تێچوو» (Cost-Push)ە.",
+      "کەناڵی دووەم «کێشانی داواکاری» (Demand-Pull)ە: کاتێک نرخی گەنمەشامی بەرز دەبێتەوە، جووتیار پەینی زیاتر دەکڕێت و بەرھەمھێنەری پەین دەسەڵاتی دیاریکردنی نرخی دەست دەکەوێت. شیکاری دروست دەبێت ھەردوو کەناڵەکە پێکەوە لەبەرچاو بگرێت، چونکە گرنگی ڕێژەییان لە تێپەڕبوونی کاتدا گۆڕاوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پەیوەندی گاز و پەین لە 2008ەوە لاواز بوو",
+     "t": [
+      "داتای مێژوویی نیشانی دەدات کۆیفیێنت (ضریب)ی ھاوڕێژی گاز و ئەمۆنیاک لە ماوەی 1984 تا 2006 یەکسان بوو بە .92، بەڵام ئەم پەیوەندییە توندوتۆڵە لە 2008ەوە بەدواوە نابینرێت؛ لە بەرامبەردا، ھاوڕێژی ئەمۆنیاک و گەنمەشامی لە ماوەی 1960 تا 2016 یەکسان بووە بە .86.",
+      "ئیتین، تروخیۆ-بارێرا و ویگینز کارلێکی ماناداری بازاڕی پەین و گەنمەشامییان دۆزییەوە، بەڵام پەیوەندی ئەم دووانەیان بە گازی سروشتی بە «لاواز» ھەڵسەنگاند و بۆ ماوەی 2006 تا 2014 نزیکەی ھیچ پەیوەندییەکیان بە نرخی گازەوە نەبینی. بێکمەن و ڕیچی-ش نیشانیان دا کە دابەزینی نرخی گاز پەیوەندی پەین و گازی لاواز کردووە و دوای 2008 پەیوەندی پەین و گەنمەشامی بەھێزتر بووە؛ ئەوان بەڵگەی دەسەڵاتی بازاڕیشیان لە کەرتی ئەمۆنیاکدا دۆزییەوە.",
+      "مۆدێلی نوێکراوەی زانکۆی ئیلینۆی ئەم دوو کەناڵە لەگەڵ دواکەوتنی نرخ تێکەڵ دەکات: نرخی پێشبینیکراوی ئەمۆنیاک یەکسانە بە -3.65 لەگەڵ 6.74 ئەوەندەی نرخی گاز، 7.62 ئەوەندەی نرخی گەنمەشامی و 0.92 ئەوەندەی نرخی ئەمۆنیاکی مانگی پێشوو و 95٪ی گۆڕانکارییە مانگانەکانی نرخ لە ئیلینۆی ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کاریگەری کورتخایەن و درێژخایەنی شۆکێکی گازی",
+     "t": [
+      "کاریگەری کورتخایەن: کۆیفیێنتی گاز لە مۆدێلەکەدا، واتە گۆڕانی نرخی ئەمۆنیاک لە ھەمان مانگدا بەرامبەر بە یەک دۆلار گۆڕان لە نرخی گازدا.",
+      "کاریگەری درێژخایەن: چونکە نرخی مانگی پێشوو بە کۆیفیێنتی 0.92 لە مۆدێلەکەدا بوونی ھەیە، کاریگەری بەردەوام یەکسانە بە کۆیفیێنتی گاز دابەش بە (1 کەمکردنەوەی 0.92).",
+      "تێچوو بۆ ھەر بۆشڵێک: نرخی ھەر پاوەندێک نایترۆجین لە بڕی بەکارھاتوو لە ھەر جەریبێکدا لێکبدە و دابەشی بەرھەمھێنان لە جەریبێکدا بکە، پاشان لەگەڵ نرخی داھاتووی گەنمەشامی بەراوردی بکە.",
+      "کۆیفیێنتەکانی مۆدێلەکە بۆ بازاڕی ئیلینۆی و داتای مانگانە مەزەندە کراون؛ بەکارھێنانیان بۆ تێکڕای نیشتمانی یان ئەوروپا تەنھا بە نزیکەیی دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکی گاز لە نرخی ئەمۆنیاک و تێچووی گەنمەشامی",
+     "t": [
+      "ھەنگاوی 1، پێکھاتەکانی مۆدێل: پشکی گاز 24.12 دۆلار (6.74 × 3.579)، پشکی گەنمەشامی داھاتووی مارس بە 4.4650 دۆلار یەکسانە بە 34.02 دۆلار و پشکی نرخی پێشووی ئەمۆنیاک 931.96 دۆلارە؛ نرخی پێشبینیکراو دەبێتە 986.45 دۆلار بۆ ھەر تەنێک، نزیک لە تێکڕای نیشتمانی 1,013 دۆلار.",
+      "ھەنگاوی 2، شۆکی ھەفتەی ڕابردوو: بە دابەزینی -7.09٪، گاز ھەفتەیەک پێشتر نزیکەی 3.8521 دۆلار بووە و گۆڕانکارییەکەی -0.2731 دۆلارە. کاریگەری کورتخایەن لەسەر ئەمۆنیاک -1.84 دۆلار بۆ ھەر تەنێک و کاریگەری درێژخایەن بە کۆیفیێنتی بەردەوامی 84.25، نزیکەی -23.01 دۆلارە؛ واتە کەمتر لە 3٪ی نرخی ئێستا.",
+      "ھەنگاوی 3، تێچووی نایترۆجین بۆ ھەر بۆشڵێک گەنمەشامی: بە 0.62 دۆلار بۆ ھەر پاوەندێک نایترۆجینی ئەمۆنیاک و بەکارھێنانی گریمانەیی 180 پاوەند لە جەریبێکدا، تێچوو 111.6 دۆلارە لە جەریبێکدا؛ بە بەرھەمھێنانی 179.6 بۆشڵ، 0.6214 دۆلار بۆ ھەر بۆشڵێک، واتە 13.92٪ی نرخی داھاتووی 4.4650 دۆلاری گەنمەشامی.",
+      "ھەنگاوی 4، کەلێنی وزەی ئەمریکا و ئەوروپا: مەودای نێوان TTF و ھێنری ھاب 18.3 دۆلارە بۆ ھەر ملیۆن بی تی یو؛ ئەم کەلێنە ڕوون دەکاتەوە بۆچی بەرھەمھێنەری ئەوروپی ئەمۆنیاک لە کێبڕکێ لەگەڵ ڕکابەری ئەمریکی لەژێر فشاری تێچوودایە، تەنانەت ئەگەر نرخی جیھانی پەین یەکسان بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو ھەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی گواستنەوەی یەک-بۆ-یەک-ی نرخی گاز بۆ پەین ھەڵەیە: توێژینەوەکان دوای 2006 تا 2008 پەیوەندییەکی لاوازیان لە نێوان گاز و پەین دۆزیوەتەوە و ڕۆڵی داواکاری گەنمەشامی و دەسەڵاتی بازاڕی بەرھەمھێنەران بەرچاوتر بووە.",
+      "مۆدێلە ڕێگرێسیۆنییەکان پشت بە داتای ڕابردوو دەبەستن و بە شۆکە جیۆپۆلیتیکییەکان، گومرگ یان تێکچوونی گواستنەوە لەوانەیە لەکار بکەون؛ بۆ نموونە دوای ململانێی ئێران، نرخی یوریا لە ئیلینۆی نزیکەی 42٪ بازیدا. ھەروەھا بەراوردکردنی نرخی نیشتمانی DTN لەگەڵ مۆدێلی ئیلینۆی، نایەکسانی جوگرافی ھەیە.",
+      "کاریگەری نرخی پەین لەسەر تێچووی بەرھەمھێنان بە مەودای کاتی و لە ڕێگەی بڕیارەکانی چاندنی وەرزی داھاتوو دەردەکەوێت؛ بە کاردانەوەی ڕۆژانەی بازاڕی داھاتووی بەرھەمەکان ھەڵەی مەکەن. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی گازی ھێنری ھاب و TTF ھاوکات چاودێری بکەن.",
+    "نرخی ھەفتانەی پەینە نایترۆجینییەکان لە ڕاپۆرتەکانی فرۆشتنی تاکەکەسی بەدواداچوون بکەن.",
+    "کاریگەری درێژخایەنی شۆکی گاز بە کۆیفیێنتی دواکەوتن حیساب بکەن، نەک تەنھا کۆیفیێنتی ھاوکات.",
+    "تێچووی نایترۆجین بۆ ھەر بۆشڵێک حیساب بکەن و لەگەڵ نرخی داھاتووی بەرھەمەکە بەراوردی بکەن.",
+    "ڕاپۆرتەکانی WASDE بۆ گۆڕانی بەرھەمھێنان و کۆگاکانی کۆتایی بپشکنن."
+   ],
+   "mistakes": [
+    "گشتاندنی ھاوڕێژی بەرزی دەیەی 1990ی گاز و ئەمۆنیاک بۆ ئەمڕۆ.",
+    "پشتگوێخستنی کەناڵی داواکاری گەنمەشامی و دەسەڵاتی بازاڕی بەرھەمھێنەری پەین.",
+    "بەکارھێنانی کۆیفیێنتەکانی مۆدێلی ویلایەتێک بۆ تەواوی بازاڕی جیھانی بەبێ وریایی.",
+    "تێکەڵکردنی تێچووی وزەی ئەوروپا لەگەڵ ئەمریکا لە شیکاری کێبڕکێکاریدا."
+   ],
+   "terms": [
+    [
+     "Anhydrous Ammonia",
+     "پەینی نایترۆجینی بنەڕەتی کە بەشێوەیەکی سەرەکی لە گازی سروشتی بەرھەم دەھێنرێت و مادەی خاوی یوریا و UANە."
+    ],
+    [
+     "Cost Pass-Through",
+     "ڕێژەی گواستنەوەی گۆڕانی تێچووی مادەی خاو، وەک گاز، بۆ نرخی بەرھەمی کۆتایی، وەک پەین."
+    ],
+    [
+     "Henry Hub / TTF",
+     "دوو نرخی پێوانەیی گازی سروشتی؛ یەکەمیان لە ئەمریکا و دووەمیان لە ئەوروپا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1588,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:12+00:00"
+  }
  }
 }

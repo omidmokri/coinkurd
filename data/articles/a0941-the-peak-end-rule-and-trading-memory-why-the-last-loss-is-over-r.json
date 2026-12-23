@@ -403,6 +403,176 @@
      "تمایل به فروش زودهنگام برنده‌ها و نگه داشتن طولانی بازنده‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "The Peak-End Rule and Trading Memory: Why the Last Loss Is Over-Remembered",
+   "dek": "Understand why a trader's memory records the most intense moment and the end of a period rather than the true average of results, and how to measure this perceptual bias with the peak-end score on a hypothetical ledger and this week's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: The Volatile Fish and a Memory Built on the Last Candle",
+     "t": [
+      "Bitcoin closed at 48,033.77 USD on December 22, 2026. That same day it rose 6.63 percent and over the week 8.41 percent, but its 1-month return is −21.6 percent and its 1-year return is −45.8 percent. A month of heavy losses has ended with a green final week.",
+      "An analyst cited by Crypto Briefing on December 17 recalls that the bottoms of previous Bitcoin bear markets formed between 363 and 406 days after the peak, and the drops of prior cycles ranged from 76 to over 85 percent. In the US stock market, margin debt in November fell by 88 billion USD, or 6.1 percent, to 1.36 trillion USD.",
+      "The S&P 500 closed at 7,349.16 on December 21 and grew 5.22 percent in a week. In such a period, the behavioral question is: will the trader remember this month by their true average profit and loss, or by their bitterest day and last trade?"
+     ]
+    },
+    {
+     "h": "Concept: The Peak-End Rule and Duration Neglect",
+     "t": [
+      "The Peak-End Rule states that the retrospective evaluation of an unpleasant experience is shaped primarily by its most intense moment and its final moment, while the duration of the experience receives little weight; the latter is called \"Duration Neglect\". The experiment by Kahneman and colleagues precisely demonstrated that adding a milder end improves a longer, more painful experience in memory.",
+      "In trading, an \"experience\" can be a position, a trading month, or a drawdown period. What actually happened is recorded in the trading ledger, but the next decision (reducing size, changing the system, abandoning a symbol) is made by memory, not the ledger. If the last trade is losing, the entire period is remembered as worse than reality.",
+      "This error is reinforced by loss aversion: in cumulative prospect theory, the median loss-aversion coefficient λ was estimated at 2.25; meaning a loss is felt roughly twice as intensely as an equivalent gain. Thus, the negative peak of a period carries double weight in memory."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Cold Water and Colonoscopies to the Brokerage Office",
+     "t": [
+      "Kahneman, Fredrickson, Schreiber, and Redelmeier (1993) asked participants to keep one hand in 14-degree water for 60 seconds. In the long trial, after those exact 60 seconds, the hand remained in the water for another 30 seconds as the temperature slowly rose to 15 degrees. Nevertheless, 22 out of 32 participants, or 69 percent, chose to repeat the long trial.",
+      "Redelmeier, Katz, and Kahneman (2003), in a randomized trial on 682 patients, made the end of the colonoscopy slightly longer and milder for one group. This group reported the pain of the final moment as 1.7 versus 2.5 and the unpleasantness of the entire experience as 4.4 versus 4.9. The return rate for the subsequent colonoscopy averaged 50.4 percent and was higher in the longer-procedure group (odds ratio 1.41). In other words, memory of the end altered future behavior.",
+      "In the market, Odean (1998), by examining 10,000 brokerage accounts, showed that investors sell winners sooner and losers later, and this behavior is not justified by subsequent performance. Strahilevitz, Odean, and Barber (2011), using data from 66,465 investors, found that the repurchase ratio of stocks sold at a gain (0.0354) to stocks sold at a loss (0.0155) is 2.28; the memory of a bitter ending to a trade makes returning to that same stock difficult.",
+      "Frydman and Camerer (2016), in brain imaging data, recorded a regret signal upon seeing the positive return of a stock that was not purchased, and showed that subjects with greater repurchase error also exhibit a larger disposition effect."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating Memory from the Trading Ledger",
+     "t": [
+      "Record three numbers for each period: the arithmetic mean of results, the worst result (negative peak), and the final result (end). The peak-end score equals the average of the worst and final results.",
+      "Calculate the \"memory gap\": the true average minus the peak-end score. The larger this gap, the less reliable your subjective impression of the period, and every decision based on it must be weighed against the entire sample.",
+      "View the negative peak adjusted by the loss-aversion coefficient: a loss felt 2.25 times as intensely is not necessarily 2.25 times as important.",
+      "Make structural decisions (changing entry rules, reducing position size, eliminating a market) only after reviewing the entire ledger, not immediately after the last loss.",
+      "Do not manufacture the end of the period artificially; closing winners early to \"finish the month well\" is the same disposition effect that Odean showed to be costly."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Peak-End Score of a Hypothetical Ledger and the Bitcoin Month",
+     "t": [
+      "A hypothetical ledger of ten trades (in account percentage): +1.2, +0.8, −0.5, +1.5, +0.6, −2.0, +0.9, +0.7, +1.1, and −1.4. Step 1: The sum of results is 2.9 percent. Step 2: The average per trade is 0.29 percent. Step 3: The win rate is 7 out of 10, or 0.7 or 70 percent.",
+      "Step 4: The worst result is −2.0 and the final result is −1.4; the peak-end score becomes −1.7 percent. Step 5: The memory gap, which is 0.29 minus −1.7, equals 1.99 percentage points. A period closed with a 2.9 percent profit is remembered as a losing period.",
+      "Step 6: With a loss-aversion coefficient of 2.25, the 2.0 percent loss feels like 4.5 percent and the ending loss of 1.4 percent feels like 3.15 percent. The sum of the emotional weights of these two, 7.65, exceeds the total nominal profit of the period.",
+      "Step 7, on Bitcoin data: With a close of 48,033.77 and a 1-month return of −21.6 percent, the implied price one month ago was approximately 61,267.56 USD, and with a daily return of 6.63 percent, the previous day's close was approximately 45,047.14 USD. A holder who remembers the month with the green end of December 22 perceives the loss of about 13,233.79 USD per unit as smaller than reality in their mind; the exact same rule in reverse."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "System modification after the last loss: A bad ending trade is not a statistical sample. Before any change, calculate the memory gap and look at the entire ledger.",
+      "Revenge trading: Increasing size to \"wipe out\" the memory of the final loss increases risk precisely when judgment is least reliable. This is consistent with risk-seeking tendencies in the domain of losses in prospect theory.",
+      "Avoiding losing symbols: Refraining from returning to a stock or cryptocurrency that you sold at a loss, according to repurchase evidence, shifts the decision from analysis to memory. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the average, worst, and final results separately for each period.",
+    "Calculate the peak-end score and memory gap prior to any review.",
+    "Make structural decisions at least one day after the final loss and using the entire ledger.",
+    "Adjust the emotional weight of the loss with the loss-aversion coefficient, not the trade size.",
+    "Evaluate returning to a losing symbol with fresh analysis, not with the memory of the previous trade."
+   ],
+   "mistakes": [
+    "Judging the entire month based on the last trade.",
+    "Closing profitable trades early for a happy ending to the period.",
+    "Enlarging the next position to recover the final loss.",
+    "Ignoring the duration of the period and the number of trades in performance evaluation."
+   ],
+   "terms": [
+    [
+     "Peak-End Rule",
+     "Retrospective evaluation of an experience based on its most intense moment and its final moment."
+    ],
+    [
+     "Duration Neglect",
+     "Underweighting the duration of the experience in its retrospective evaluation."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell winners early and hold losers for too long."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێسای لووتکە-کۆتایی و بیرگەی مامەڵەکان: بۆچی کۆتا زیان لە حد زیاتر لە یاد دەمێنێتەوە",
+   "dek": "تێبگەن کە بۆچی بیرگەی مامەڵەکەار لە جێگەی تێکڕای ڕاستەقینەی ئەنجامەکان، توندترین سات و کۆتایی ماوەیەک تۆمار دەکات و چۆن بە «نمرەی لووتکە-کۆتایی» لەسەر دەفتەرێکی خەیاڵی و داتای ئەم هەفتەیەی بیتکۆین، ئەم هەڵەی تێگەیشتنە پێوانە بکەن.",
+   "sections": [
+    {
+     "h": "چوارچێوەی بابەتی: ماسیی پرنووسان و بیرگەیەک کە بە کۆتا مۆم دروست دەبێت",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا. هەر لەو ڕۆژەدا ٦.٦٣ درصد و لە هەفتەیەکدا ٨.٤١ درصد بەرز بووەوە، بەڵام قازانجی مانگانەی −٢١.٦ درصد و قازانجی ساڵانەی −٤٥.٨ درصدە. مانگێک لەگەڵ زیانی قورس، بە هەفتەیەکی کۆتایی سەوز کۆتایی پێ هاتووە.",
+      "ئەو شیکارەی کە کریپتۆ بریفینگ لە ١٧ی کانوونی یەکەمدا گواستیەوە بیر دەهێنێتەوە کە بنی بازاڕە دابەزیوەکانی پێشووی بیتکۆین لە نێوان ٣٦٣ تا ٤٠٦ ڕۆژ دوای لووتکە دروست بووە و دابەزینی خولەکانی پێشوو لە ٧٦ تا زیاتر لە ٨٥ درصد بووە. لە بازاڕی پشکی ئەمریکاشدا قەرز مارجین لە تشرینی دووەمدا ٨٨ ملیار دۆلار، واتە ٦.١ درصد، کەم بووەوە و گەیشتە ١.٣٦ تریلیۆن دۆلار.",
+      "پێوەرەی S&P 500 لە ٢١ی کانوونی یەکەمدا لەسەر ٧٣٤٩.١٦ داخرا و لە هەفتەیەکدا ٥.٢٢ درصد گەشەی کرد. لە چوارچێوەیەکی لەو شێوەیەدا پرسیاری ڕەفتاری ئەوەیە: ئایا مامەڵەکار ئەم مانگەی بە تێکڕای ڕاستەقینەی قازانج و زیانەکەیەوە لە یاد دەهێنێتەوە، یان بە تاڵترین ڕۆژ و کۆتا مامەڵەکەیەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێسای لووتکە-کۆتایی و پشتگوێخستنی ماوە",
+     "t": [
+      "ڕێسای لووتکە-کۆتایی (Peak-End Rule) دەڵێت هەسەنگاندنی دواخستووی ئەزموونێکی نەخوازراو پێش هەر شتێک لە توندترین سات و ساتی کۆتایی ئەو دروست دەبێت و درێژیی ئەزموون کێشی کەم وەردەگرێت؛ ئەمەی دووەمیان «پشتگوێخستنی ماوە» (Duration Neglect) ناودەبرێت. تاقیکردنەوەی کانمن و هاوکارانی بە ڕوونی پیشانی دا کە زیادکردنی کۆتاییەکی نەرمتر، ئەزموونی درێژخایەنتر و ژانپێگەیەنەرتر لە بیرگەدا باشتر دەکات.",
+      "لە مامەڵەکاریدا «ئەزموون» دەکرێت پۆزیشنێک، مانگێک مامەڵە یان ماوەیەکی داڕمانی سەرمایە بێت. ئەوەی بە ڕاستی ڕووی داوە لە دەفتەری مامەڵەکاندا تۆمار کراوە، بەڵام بڕیاری داهاتوو (کەمکردنەوەی قەبارە، گۆڕینی سیستەم، وازهێنان لە هێمایەک) بیرگە دەیگرێت، نە دەفتەر. ئەگەر کۆتا مامەڵە زیانبەخش بێت، تەواوی ماوەکە خراپتر لە ڕاستی لە یاد دەمێنێتەوە.",
+      "ئەم هەڵەیە بە زیانگریزی بەهێزتر دەبێت: لە تیۆریی چشم‌اندازی کۆکراوەدا، ناوەڕاستی ضریبی زیانگریزی λ یەکسان بە ٢.٢٥ برآورد کرا؛ واتە زیان نزیکەی دوو ئەوەندەی قازانجی هاوێندازە هەستی پێ دەکرێت. کەواتە لووتکەی نەرێنیی ماوەیەک لە بیرگەدا کێشی دوو هێندەی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە ئاوی سارد و کۆلۆنۆسکۆپیەوە تا دەفتەری کارگوزاری",
+     "t": [
+      "کانمن، فردریکسون، شرایبر و ردلمایر (١٩٩٣) لە بەشداربووان داوا کرد کە دەستێک بۆ ماوەی ٦٠ چرکە لە ئاوی ١٤ پلەدا ڕابگرن. لە تاقیکردنەوە درێژەکەدا، دوای هەمان ٦٠ چرکە، دەستەکە بۆ ماوەی ٣٠ چرکەی تر لە ئاوەکەدا ماوە و پلەی گەرمی بە هێواشی تا ١٥ پلە بەرز بووەوە. لەگەڵ ئەوەشدا ٢٢ کەس لە ٣٢ کەس، واتە ٦٩ درصد، دووبارەکردنەوەی تاقیکردنەوە درێژەکەیان هەڵبژارد.",
+      "ردلمایر، کاتز و کانمن (٢٠٠٣) لە تاقیکردنەوەیەکی هەڕەمەکی لەسەر ٦٨٢ نەخۆش، کۆتایی کۆلۆنۆسکۆپیان بۆ گرووپێک کەمێک درێژتر و نەرمتر کرد. ئەم گرووپە ئازاری ساتی کۆتایی بە ١.٧ لە بەرانبەر ٢.٥ و نەخوازراوی تەواوی ئەزموونەکەی بە ٤.٤ لە بەرانبەر ٤.٩ ڕاگەیاند. ڕێژەی گەڕانەوە بۆ کۆلۆنۆسکۆپی داهاتوو بە تێکڕا ٥٠.٤ درصد بوو و لە گرووپە ڕێسای درێژتردا بەرزتر بوو (ڕێژەی شانسی ١.٤١). واتە بیرگەی کۆتایی، ڕەفتاری داهاتووی گۆڕی.",
+      "لە بازاڕدا، ادئن (١٩٩٨) بە لێکۆڵینەوە لە ١٠,٠٠٠ هەژماری کارگوزاری پیشانی دا سەرمایەداران براوەکان زووتر و دۆڕاوەکان درەنگتر دەفرۆشن و ئەم ڕەفتارە بە کارکردی داهاتوو پاساو بۆ نایەتەوە. استراهیلویتز، ادئن و باربر (٢٠١١) بە داتای ٦٦,٤٦٥ سەرمایەدار بۆیان دەرکەوت ڕێژەی کڕینەوەی ئەو پشکانەی بە قازانج فرۆشرا بوون (٠.٠٣٥٤) بۆ ئەو پشکانەی بە زیان فرۆشرا بوون (٠.٠١٥٥) یەکسان بە ٢.٢٨؛ یادوەریی کۆتایی تاڵی مامەڵەیەک، گەڕانەوە بۆ هەمان پشک قورس دەکات.",
+      "فرایدمن و کامرر (٢٠١٦) لە داتای وێنەگرتنی مێشکدا ئاماژەی پەشیمانبوونەوەیان لە کاتی بینینی بازدەی ئەرێنیی پشکێک کە نەکرابوو تۆمار کرد و پیشانی دا ئەو تاقیکراوانەی هەڵەی کڕینەوەی زیاتریان هەیە کاریگەریی ئاراستەیی گەورەتریش پیشان دەدەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی بیرگە لە دەفتەری مامەڵەکان",
+     "t": [
+      "بۆ هەر ماوەیەک سێ ژمارە تۆمار بکەن: تێکڕای ژمێرەیی ئەنجامەکان، خراپترین ئەنجام (لووتکەی نەرێنی) و کۆتا ئەنجام (کۆتایی). نمرەی لووتکە-کۆتایی یەکسانە بە تێکڕای خراپترین و کۆتا ئەنجام.",
+      "«درزی بیرگە» بژمێرن: تێکڕای ڕاستەقینە کەمکردنەوەی نمرەی لووتکە-کۆتایی. هەرچەندە ئەم درزە گەورەتر بێت، تێگەیشتنی زەینیی ئێوە لە ماوەکە متمانەپێکراوتر نین و هەر بڕیارێکی پشتبەستوو بەو دەبێت لەگەڵ تەواوی نموونەکە هەڵسەنگێنرێت.",
+      "لووتکەی نەرێنی بە ضریبی زیانگریزیی ڕێکخراو ببینن: ئەو زیانەی ٢.٢٥ ئەوەندە هەستی پێ دەکرێت، مەرج نییە ٢.٢٥ ئەوەندە گرنگ بێت.",
+      "بڕیارە پێکهاتەییەکان (گۆڕینی یاساکانی چوونەژوورەوە، کەمکردنەوەی قەبارەی پۆزیشن، لابردنی بازاڕێک) تەنها دوای پێداچوونەوەی تەواوی دەفتەر و نەک دەستبەجێ دوای کۆتا زیان وەربگرن.",
+      "کۆتایی ماوە بە دەستکرد دروست مەبن؛ داخستنی زووی براوەکان بۆ «کۆتاییپێهێنانی باش»ی مانگ هەمان کاریگەریی ئاراستەییە کە ادئن تێچووەکەی پیشان دا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نمرەی لووتکە-کۆتایی دەفتەرێکی خەیاڵی و مانگی بیتکۆین",
+     "t": [
+      "دەفتەری خەیاڵی دە مامەڵە (بە پێی درصدی هەژمار): ١.٢+، ٠.٨+، ٠.٥−، ١.٥+، ٠.٦+، ٢.٠−، ٠.٩+، ٠.٧+، ١.١+ و ١.٤−. هەنگاو ١: کۆی ئەنجامەکان ٢.٩ درصدە. هەنگاو ٢: تێکڕای هەر مامەڵەیەک ٠.٢٩ درصدە. هەنگاو ٣: ڕێژەی بردنی ٧ لە ١٠، واتە ٠.٧ یان ٧٠ درصد.",
+      "هەنگاو ٤: خراپترین ئەنجام ٢.٠− و کۆتا ئەنجام ١.٤−ە؛ نمرەی لووتکە-کۆتایی دەبێتە ١.٧− درصد. هەنگاو ٥: درزی بیرگە، واتە ٠.٢٩ کەمکردنەوەی ١.٧−، یەکسانە بە ١.٩٩ یەکەی درصد. ئەو ماوەیەی کە بە ٢.٩ درصد قازانج داخراوە، لە بیرگەدا وەک ماوەیەکی زیانبەخش تۆمار دەبێت.",
+      "هەنگاو ٦: بە ضریبی زیانگریزیی ٢.٢٥، زیانی ٢.٠ درصدی وەک ٤.٥ درصد و زیانی کۆتایی ١.٤ درصدی وەک ٣.١٥ درصد هەستی پێ دەکرێت. کۆی کێشی سۆزداریی ئەم دووانە، ٧.٦٥، لە تەواوی قازانجی اسمیی ماوەکە زیاترە.",
+      "هەنگاو ٧، لەسەر داتای بیتکۆین: بە پاکێجی ٤٨٠٣٣.٧٧ و بازدەی مانگانەی −٢١.٦ درصد، نرخی تێنووسراوی مانگێک پێشتر نزیکەی ٦١٢٦٧.٥٦ دۆلار و بە بازدەی ڕۆژانەی ٦.٦٣ درصد، پاکێجی ڕۆژی پێشوو نزیکەی ٤٥٠٤٧.١٤ دۆلار بووە. خاوەنێک کە مانگەکە بە کۆتایی سەوزی ٢٢ی کانوونی یەکەم لە یاد بهێنێتەوە، زیانی نزیکەی ١٣٢٣٣.٧٩ دۆلاری هەر یەکە لە مێشکدا بچووکتر لە ڕاستی دەبینێت؛ هەمان ڕێسا بە ئاڕاستەی پێچەوانە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بە دوور بگرن",
+     "t": [
+      "گۆڕینی سیستەم دوای کۆتا زیان: مامەڵەیەکی کۆتایی خراپ، نموونەی ئاماری نییە. پێش هەر گۆڕانکارییەک، درزی بیرگە بژمێرن و تەواوی دەفتەر ببینن.",
+      "مامەڵەی قەرەبووکردنەوە: زیادکردنی قەبارە بۆ «پاککردنەوەی» یادوەریی زیانی کۆتایی، مەترسی بە د دقیقی لەو کاتەدا بەرز دەکاتەوە کە دادوەریکردن لە هەموو کاتێک کەمتر متمانەپێکراوە. ئەمە لەگەڵ ئاراستەبوون بۆ مەترسیپەژری لە ناوچەی زیاندا لە تیۆریی چشم‌اندازدا گونجاوە.",
+      "خۆپاراستن لە هێمای زیانبەخش: دوورکەوتنەوە لە گەڕانەوە بۆ ئەو پشک یان دراوە دیجیتاڵەی کە بە زیان فرۆشتووتە، بە پێی بەڵگەکانی کڕینەوە، بڕیار لە شیکارییەوە بۆ یادەوەری دەگوازێتەوە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر ماوەیەک تێکڕا، خراپترین و کۆتا ئەنجام بە جیا تۆمار بکەن.",
+    "نمرەی لووتکە-کۆتایی و درزی بیرگە پێش هەر پێداچوونەوەیەک هەژمار بکەن.",
+    "بڕیاری پێکهاتەیی بە کەمترین یەک ڕۆژ دوای زیانی کۆتایی و بە تەواوی دەفتەرەوە وەربگرن.",
+    "کێشی سۆزداریی زیان بە ضریبی زیانگریزی ڕێکخەن، نەک قەبارەی مامەڵە.",
+    "گەڕانەوە بۆ هێمای زیانبەخش بە شیکاریی تازە هەڵسەنگێنن، نەک بە یادوەریی مامەڵەی پێشوو."
+   ],
+   "mistakes": [
+    "دادوەریکردن لەسەر تەواوی مانگ لەسەر بنەمای کۆتا مامەڵە.",
+    "داخستنی زووی مامەڵە سودبەخشەکان بۆ کۆتاییەکی خۆشی ماوەکە.",
+    "گەورەکردنی پۆزیشنی داهاتوو بۆ قەرەبووکردنەوەی زیانی کۆتایی.",
+    "پشتگوێخستنی درێژیی ماوە و ژمارەی مامەڵەکان لە هەسەنگاندنی کارکرددا."
+   ],
+   "terms": [
+    [
+     "Peak-End Rule",
+     "هەسەنگاندنی دواخستووی ئەزموونێک لەسەر بنەمای توندترین سات و ساتی کۆتایی ئەو."
+    ],
+    [
+     "Duration Neglect",
+     "کەمکێشبوونی درێژیی ئەزموون لە هەسەنگاندنی دواخستووی ئەودا."
+    ],
+    [
+     "Disposition Effect",
+     "ئاراستەبوون بۆ فرۆشتنی زووی براوەکان و ڕاگرتنی درێژخایەنی دۆڕاوەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1598,5 +1768,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:20+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:28+00:00"
+  }
  }
 }

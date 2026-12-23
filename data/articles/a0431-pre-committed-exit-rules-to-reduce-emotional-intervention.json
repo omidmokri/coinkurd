@@ -443,6 +443,103 @@
      "خروج زمانی؛ بستن موقعیت پس از مدت مشخص در صورت فعال‌نشدن سایر شرط‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Pre-committed Exit Rule Strategies for Mitigating Emotional Intervention",
+   "dek": "Learn how to establish a structural stop-loss, take-profit, time-based exit, and OCO order before entry so that under pressure, the exit decision remains uninfluenced by emotion; supported by laboratory evidence, psychophysiological data, and calculations based on today's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Market Context: The Longest Period of Severe Fear and Large Single-Day Volatility",
+     "t": [
+      "According to Crypto Briefing, the Crypto Fear & Greed Index has remained below 10 for 14 consecutive days, the longest period of extreme fear since the index's inception. Amid this environment, Bitcoin gained nearly 8 percent in a single day, after dropping to around 42,450 USD the day prior.",
+      "Leverage pressure has also been high: according to ForkLog, forced liquidation of long positions in Bitcoin futures reached 9.97 billion USD in Q4 2026. Bitcoin closed at 48,033.77 USD on December 22, with a 1-day change of 6.63 percent and a 1-month change of -21.6 percent.",
+      "In the equity market, the VIX index closed at 17.0 units, with a 1-month change of -52.63 percent. Such rapid rotation from fear to calm is precisely the condition under which a trader is tempted to alter a planned exit in the heat of the moment."
+     ]
+    },
+    {
+     "h": "Concept: The Pre-Committed Exit Rule and Its Four Components",
+     "t": [
+      "A Pre-committed Exit Rule is a set of measurable conditions written and entered as orders prior to entry, such that no new exit decision is required post-entry. Its objective is to reduce \"emotional intervention\": altering the stop-loss or take-profit mid-trade without new data.",
+      "Structural Stop-Loss: The level at which, if the price is reached, the trade thesis is invalidated; for instance, below a recent price floor.",
+      "Volatility Stop-Loss: The stop-loss distance measured in terms of the Average True Range (ATR) proposed by Wilder with a 14-period smoothing; this indicator reflects only the degree of volatility, not the trend direction.",
+      "Take-Profit and OCO Order: Two counter-orders where the execution of one cancels the other; thus, the exit in both directions is predetermined.",
+      "Time-Based Exit: If after a specified number of days neither order has triggered, the position is closed; this component prevents a short-term trade from turning into a \"forced investment\"."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why Pre-Commitment Outperforms Recall",
+     "t": [
+      "Fischbacher, Hoffmann, and Schudy (Review of Financial Studies, 2017) demonstrated in a controlled experiment that automated stop-loss and take-profit selling tools significantly reduce the disposition effect, whereas the group that merely received a \"reminder\" of the selling plan showed no such improvement. Takeaway: writing a rule is not enough; the rule must decouple execution from instantaneous willpower.",
+      "Lo, Repin, and Steinberger in a study of 80 day traders over five weeks showed that individuals exhibiting a stronger emotional reaction to profits and losses, on both positive and negative sides, recorded markedly poorer trading performance.",
+      "Kandasamy et al. (Scientific Reports, 2015) found in an experimental market with 142 participants that cortisol levels, the stress-response hormone, predict subsequent risk-taking and price instability; administration of cortisol also shifted investment toward riskier assets. This means that in high-stress periods, risk preference itself shifts, making real-time judgment less reliable.",
+      "Tversky and Kahneman (1992) estimated the median loss-aversion coefficient at 2.25 and confirmed the fourfold pattern of risk: risk-seeking in high-probability losses. This is the mechanism that drives a trader to lower their stop-loss.",
+      "Kaminski and Lo showed that in a random walk process, a stop-loss rule always reduces expected return, but in processes with momentum or regime shifts, it can generate a positive \"stopping premium\". Therefore, rule design must depend on the market regime, not the mood of the day."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Designing the Exit in Six Steps Prior to Entry",
+     "t": [
+      "Write the trade thesis in a single sentence and define the level that invalidates it; the structural stop-loss is placed slightly beyond this level.",
+      "Compare the stop-loss distance with actual volatility; if it is smaller than a normal daily move, the stop-loss is essentially trading noise.",
+      "Calculate position size based on fixed risk and stop-loss distance, not the reverse.",
+      "Keep orders away from crowded levels and round numbers; Osler showed that when the exchange rate reaches stop-loss order clustering levels, trends accelerate abnormally and these orders sometimes trigger in waves.",
+      "Place the take-profit and stop-loss as an OCO order and write a time-based exit in the trading journal.",
+      "The rule of \"non-manipulation\": any rule modification is permitted only outside trading hours and with a recorded rationale; the experiment by Fischbacher et al. shows that the execution mechanism is more important than the rule content."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Complete Exit Blueprint for Bitcoin",
+     "t": [
+      "Step 1: Assume a hypothetical entry at the December 22 closing price of 48,033.77 USD. The recent floor is around 42,450 USD; with a hypothetical 1 percent margin below it, the structural stop-loss becomes 42,025.5 USD.",
+      "Step 2: The stop-loss distance is 6,008.27 USD or 12.51 percent of the entry price. This distance is approximately 1.89 times the recent 1-day move of 6.63 percent; meaning the stop-loss is not triggered by a normal volatile day.",
+      "Step 3: Assuming a 10,000 USD account and a 1 percent risk, i.e., 100 USD, the allowable volume is 0.01664 BTC valued at approximately 799.28 USD.",
+      "Step 4: The take-profit at a distance of twice the risk (2R) reaches 60,050.31 USD; right beside the round number 60,000 which, according to Crypto Briefing, was the previous peak prior to the early December drop. Per Osler's findings, the rule dictates that orders should not be placed at such a crowded level and should be moved slightly lower prior to entry.",
+      "Step 5: Why do we intervene without a rule? With a hypothetical win rate of 40 percent and a 2R ratio, the monetary mathematical expectation of each trade with a 100 USD risk is +20 USD; however, if each loss is felt with a loss-aversion coefficient of 2.25, i.e., 225 units, the \"perceived value\" reaches -55. A trade that is monetarily positive is experienced negatively psychologically, and this gap creates the incentive to manipulate the stop-loss.",
+      "Step 6: A hypothetical time-based exit of 10 trading days is set; if neither the take-profit nor the stop-loss is triggered by then, the position is closed and the result is logged in the journal without real-time re-evaluation."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Stop-loss orders in a 24/7 high-leverage market may execute with slippage; Q4 liquidations of 9.97 billion USD show that wave-like order triggers are real and execution prices can be worse than the order price.",
+      "An exit rule set to the wrong regime is self-defeating; according to Kaminski and Lo, in a pseudo-random-walk market, a tight stop-loss reduces returns.",
+      "Logging a rule without an actual order is merely a \"reminder\", which had no effect in the experiment by Fischbacher et al.",
+      "All percentages, account figures, win rates, and time exits in the hypothetical example are illustrative and demonstrate the mechanism only. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the thesis invalidation level written prior to entry?",
+    "Is the stop-loss distance compared against actual daily volatility?",
+    "Is position size calculated from fixed risk and stop-loss distance?",
+    "Are take-profit and stop-loss placed as an OCO order rather than just a note?",
+    "Are orders distanced from round numbers and crowded levels?",
+    "Are the time-based exit and rule-modification policy documented in writing?"
+   ],
+   "mistakes": [
+    "Lowering the stop-loss as the price approaches it; risk-seeking behavior in the domain of losses predicted by Prospect Theory.",
+    "Prematurely closing profits after a single-day surge instead of waiting for the placed order.",
+    "Making exit decisions at the height of stress, when risk preference itself has shifted.",
+    "Placing the stop-loss precisely on a round number or an obvious floor visible to everyone."
+   ],
+   "terms": [
+    [
+     "Precommitment",
+     "Pre-commitment; recording a future decision in a format whose execution does not depend on instantaneous willpower."
+    ],
+    [
+     "OCO (One-Cancels-the-Other)",
+     "A paired order set where the execution of one cancels the other."
+    ],
+    [
+     "Loss Aversion",
+     "Loss aversion; heightened sensitivity to losses compared to equivalent gains."
+    ],
+    [
+     "Time Stop",
+     "Time-based exit; closing a position after a specified duration if other conditions have not triggered."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1652,5 +1749,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:41+00:00"
+  }
  }
 }

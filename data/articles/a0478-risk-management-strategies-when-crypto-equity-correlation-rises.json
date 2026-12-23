@@ -450,6 +450,176 @@
      "هم‌حرکتی عادی بازارها که با افزایش نوسان پررنگ‌تر دیده می‌شود ولی تغییر ساختاری در رابطه نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk management strategies in conditions of increasing crypto-equity correlation",
+   "dek": "Learn why the correlation between Bitcoin and tech stocks is not constant, how it rises in a bear market, and how it can be accounted for in position sizing, stress testing, and the effective number of bets in a portfolio.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's decline of over 65% in a year where the Nasdaq remained positive",
+     "t": [
+      "Bitcoin reached an all-time high of 126,199 USD in October 2025 and fell to an annual low of 40,832 USD on December 5, 2026; that is a drop of more than 65% from the peak. In the same year, net flows for exchange-traded funds saw an outflow of 6.93 billion USD through mid-December.",
+      "Site data completes the picture of divergence: Bitcoin closed at 48,033.77 USD on December 22, with a one-month return of -21.6% and a one-year return of -45.8%; in contrast, the Nasdaq 100, at 27,897.92 points, grew by 5.21% in one month and 11.51% in one year, and the S&P 500 also rose by 8.48% over the year.",
+      "However, this divergence does not mean independence. Bitwise research shows that most of Bitcoin's returns from January 2020 to late November 2026 were earned on days when the Nasdaq 100 moved less than 1%, and an investor who held Bitcoin only on the 98 days when the Nasdaq moved at least 3% would have lost 59%. On December 14, Bitcoin also fell 1.4% to 46,824 USD, while the Nasdaq rose about 0.7% and the S&P 500 rose about 0.3%."
+     ]
+    },
+    {
+     "h": "Concept: Conditional correlation, tail correlation, and the effective number of bets",
+     "t": [
+      "The correlation coefficient measures the degree of linear co-movement of two assets' returns between negative one and positive one. The IMF reported that this coefficient between Bitcoin and S&P 500 returns was 0.01 in the 2017–2019 period and reached 0.36 in the 2020–2021 period; meaning the two assets moved together much more.",
+      "This number is not constant. Dynamic Conditional Correlation (DCC) models, introduced by Engle, combine the flexibility of univariate GARCH models with a parsimonious model for correlation so that the correlation is re-estimated every day.",
+      "A key point for risk management is tail correlation. Longin and Solnik showed that correlation does not depend on volatility itself but on the direction of the trend: it increases in a bear market and not in a bull market. Therefore, the average correlation for the entire period underestimates risk precisely on the days that matter most.",
+      "For two assets with equal risk contribution, the portfolio variance is proportional to the factor (1 + ρ) divided by two; thus, the \"effective number of independent bets\" becomes 2 divided by (1 + ρ). The higher the ρ, the more the two-asset portfolio behaves like a single bet."
+     ]
+    },
+    {
+     "h": "Research evidence: From relative separation to co-movement on down days",
+     "t": [
+      "Liu and Tsyvinski (Review of Financial Studies, 2021) showed that the risk-return relationship of cryptocurrencies is distinct from stocks, currencies, and precious metals, and in their sample, these assets were not sensitive to most common stock market and macroeconomic factors; their returns are better predicted by crypto-specific factors such as time-series momentum and investor attention.",
+      "Bouri et al. (Finance Research Letters, 2017), using a DCC model on 2011–2015 data, found that Bitcoin is a poor hedge and is only suitable for diversification.",
+      "Klein, Pham Thu, and Walther (2018), using a BEKK-GARCH model, showed that unlike gold, Bitcoin has a positive correlation with bear markets and found no evidence of its sustained hedging capability.",
+      "Forbes and Rigobon (2002) warned that heteroskedasticity biases correlation-based contagion tests; part of the jump in correlation during volatile periods is normal \"interdependence,\" not contagion."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four layers of risk management when correlation rises",
+     "t": [
+      "Measurement layer: Estimate correlation both as rolling and conditional (DCC) and separately for negative stock market days so that the downside asymmetry reported by Longin and Solnik is visible in the figures.",
+      "Sizing layer: Determine the share of each asset based on its contribution to portfolio variance, not based on allocated capital; a volatile asset with little capital can carry a large portion of the risk.",
+      "Stress testing layer: Test historical scenarios such as the 98 days of extreme Nasdaq movement separately, because Bitcoin's behavior on these days differs from the annual average.",
+      "Interpretation layer: Before reacting to a correlation jump, adjust for the effect of increased volatility so that interdependence is not mistaken for structural change."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical 10,000 USD portfolio of Nasdaq and Bitcoin",
+     "t": [
+      "Assume a portfolio is 80% in Nasdaq and 20% in Bitcoin, and assume their annual volatility is 20% and 60%, respectively (hypothetical figures). With a correlation of 0.01, the annual portfolio variance becomes 0.040384.",
+      "With a correlation of 0.36, the same portfolio reaches a variance of 0.053824; the ratio of the two variances is 1.333, meaning that without any change in weights, the variance has increased by about 33.3%.",
+      "Bitcoin's share in this variance is 0.021312; meaning 20% of the capital carries about 39.6% of the portfolio risk. The effective number of bets also decreases from 1.98 at a correlation of 0.01 to 1.47 at a correlation of 0.36.",
+      "Stress test with actual site figures: With 8,000 USD in Nasdaq and 2,000 USD in Bitcoin (hypothetical), the one-month return creates a 416.8 USD profit in Nasdaq and a 432 USD loss in Bitcoin, resulting in a net loss of 15.2 USD. With the one-year return, the Nasdaq profit is 920.8 USD and the Bitcoin loss is 916 USD, leaving a net of only 4.8 USD.",
+      "If the Bitcoin portion repeats a decline of more than 65% from the peak, 1,300 USD, or 13% of the total portfolio, is lost; this figure represents the maximum loss that must be acceptable before entering."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlation estimated over the entire period is underestimated on down days; both stock market evidence and Bitcoin evidence show that co-movement is higher in a bear market.",
+      "Low correlation in the last month is also no guarantee of diversification; negative divergence, like in the last month, can completely neutralize the gains of the stock portion. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the correlation separately for positive and negative stock market days.",
+    "I consider the share of each asset in the portfolio variance, not just the capital share.",
+    "I have tested the scenario of repeating the largest historical decline of each asset on the entire portfolio.",
+    "Before changing weights, I have adjusted for the effect of increased volatility on correlation.",
+    "I have recalculated the effective number of independent bets for the portfolio with the current correlation."
+   ],
+   "mistakes": [
+    "Relying on multi-year average correlation instead of conditional and tail correlation.",
+    "Allocating equal capital to assets with very different volatility.",
+    "Inferring sustained diversification from a short period of price divergence.",
+    "Equating a jump in correlation during a volatile period with a permanent change in the relationship between two markets."
+   ],
+   "terms": [
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A model that estimates the correlation between assets over time and conditionally on past information."
+    ],
+    [
+     "Tail Correlation",
+     "The correlation of returns on days of extreme movement, especially in the lower tail of the distribution."
+    ],
+    [
+     "Interdependence",
+     "Normal market co-movement that appears more pronounced with increased volatility but is not a structural change in the relationship."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێبازەکانی بەڕێوەبردنی مەترسی لە بارودۆخی بەرزبوونەوەی هاوکاتیی کریپتۆ لەگەڵ پشکەکاندا",
+   "dek": "فێربە کە بۆچی هاوکاتیی بیدکۆین لەگەڵ پشکە تەکنەلۆژییەکان جێگیر نییە، لە بازاڕی دابەزیندا چۆن بەرز دەبێتەوە و چۆن دەکرێت لە قەبارەی پێگەکە، تاقیکردنەوەی گوشار و ژمارەی کاریگەری مەرجەکانی سەبەتەکەدا ڕەچاو بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی زیاتر لە 65 لەسەدی بیتکۆین لەو ساڵەی کە نادزاک بە ئەرکی مایەوە",
+     "t": [
+      "بیتکۆین لە تشرینی یەکەمی 2025 گەیشتە لووتکەی مێژوویی 126199 دۆلار و لە 5ی کانوونی یەکەمی 2026دا تاوەکوو نزمترین ئاستی ساڵانەی 40832 دۆلار دابەزی؛ واتە زیاتر لە 65 لەسەد دابەزین لە لووتکە. لە هەمان ساڵدا، خاوێنترین دەرچوونی پارە لە سندوقە ئاڵوگۆڕکراوەکانی بازاڕدا تاوەکوو ناوەڕاستی کانوونی یەکەم 6.93 ملیار دۆلار بووە.",
+      "داتاکانی ماڵپەڕەکە وێنەی ناکۆکییەکە تەواو دەکەن: بیتکۆین لە 22ی کانوونی یەکەمدا بە نرخی 48033.77 دۆلار داخرا، قازانجی یەک مانگی -21.6 لەسەد و قازانجی یەک ساڵی -45.8 لەسەد و لە بەرامبەردا نادزاک 100 بە 27897.92 یەکە لە ماوەی یەک مانگدا 5.21 لەسەد و لە ماوەی یەک ساڵدا 11.51 لەسەد گەشەی کردووە و ئێس ئەند پی 500ـش لە ماوەی یەک ساڵدا 8.48 لەسەد بەرز بووەتەوە.",
+      "بەڵام ئەم ناکۆکییە بە مانای سەربەخۆیی نییە. توێژینەوەی Bitwise دەردەخات کە زۆرینەی قازانجی بیتکۆین لە کانوونی دووەمی 2020 تاوەکوو کۆتایی تشرینی دووەمی 2026 لەو ڕۆژانەدا بەدەست هاتووە کە نادزاک 100 کەمتر لە 1 لەسەد جووڵاوە، و وەبەرهێنەرێک کە تەنها لە 98 ڕۆژی جووڵەی بەلای کەمەوە 3 لەسەدی نادزاکدا بیتکۆینی ڕاگرتبا، 59 لەسەد زیانی دەکرد. لە 14ی کانوونی یەکەمیشدا بیتکۆین بە دابەزینی 1.4 لەسەد گەیشتە 46824 دۆلار، لە کاتێکدا نادزاک نزیکەی 0.7 لەسەد و ئێس ئەند پی 500 نزیکەی 0.3 لەسەد گەشەیان کردبوو."
+     ]
+    },
+    {
+     "h": "موشتەق: هاوکاتی مەرجدار، هاوکاتی پاشکۆیی و ژمارەی کاریگەری مەرجەکان",
+     "t": [
+      "ڕێژەی هاوکاتی (Correlation) ئاستی هاوڕاستایی هێڵیی قازانجی دوو دارایی لەنێوان نەرێنی یەک و ئەرێنی یەکدا هەڵدەسەنگێنێت. سندوقی نێودەوڵەتیی پارە ڕاگەیاندووە کە ئەم ڕێژەیە لەنێوان قازانجی بیتکۆین و ئێس ئەند پی 500 لە ماوەی 2017 تاوەکوو 2019 یەکسان بوو بە 0.01 و لە ماوەی 2020 تاوەکوو 2021 گەیشتە 0.36؛ واتە دوو داراییەکە زۆر زیاتر بەیەکەوە جووڵان.",
+      "ئەم ژمارەیە جێگیر نییە. مۆدێلەکانی هاوکاتی مەرجداری پویا (DCC) کە ئینگڵ پێشکەشی کرد، نەرمونیانی مۆدێلە یەکە تاکەکەسییەکانی GARCH لەگەڵ مۆدێلێکی پاشەکەوتکەر بۆ هاوکاتی تێکەڵ دەکات تاوەکوو هاوکاتی بۆ هەر ڕۆژێک لە سەرەتاوە مەزنەخەمینی بۆ بکرێت.",
+      "خاڵی سەرەکی بۆ بەڕێوەبردنی مەترسی، هاوکاتی پاشکۆیی (Tail Correlation)یە. لونگین و سۆلنیک پیشانیان دا کە هاوکاتی بە خودی نوسانەوە بەستراو نییە بەڵکو بە ئاڕاستەی ڕەوتەکەوە بەستراوە: لە بازاڕی دابەزیندا بەرز دەبێتەوە و لە بازاڕی بەرزبوونەوەدا نا. کەواتە تێکڕای هاوکاتی هەموو ماوەکە، სწۆم لەو ڕۆژانەی کە لە هەموو شتێک زیاتر گرنگن، مەترسییەکە کەمتر لە راستی پیشان دەدات.",
+      "بۆ دوو دارایی بە پشکی مەترسی یەکسان، ڤاریانسی سەبەتەکە بە فاکتەری (1 + ρ) دابەش کراو لەسەر دوو دەگونجێت؛ کەواتە «ژمارەی کاریگەری مەرجە سەربەخۆکان» یەکسانە بە 2 دابەش کراو لەسەر (1 + ρ). هەرچەندە ρ بەرزتر بێت، سەبەتەی دوو داراییەکە زیاتر وەک مەرجێکی تاک هەڵسوکەوت دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە دابڕانی ڕێژەییەوە تاوەکوو هاو-جووڵەیی لە ڕۆژانی دابەزیندا",
+     "t": [
+      "لیو و تسێڤینۆڤسکی (Review of Financial Studies، 2021) پیشانیان دا کە پەیوەندی مەترسی و قازانجی دراوە کریپتۆیەکان لە پشک، دراو و فلزە گرانبەهاکان جیاوازە و ئەم داراییانە لە نموونەکەیانا هەستیار نیین بە زۆرینەی فاکتەری باوی بازاڕی پشک و ئابووری گشتی؛ قازانجیان زیاتر بە فاکتەری تایبەتی بازاڕی دراوی کریپتۆ وەک مۆمێنتۆمی ڕستەی کات و سەرنجی وەبەرهێنەران پێشبینی دەکرێت.",
+      "بۆری و هاوکارانی (Finance Research Letters، 2017) بە مۆدێلی DCC لەسەر داتاکانی 2011 تاوەکوو 2015 بۆیان دەرکەوت کە بیتکۆین پارێزەرێکی لاوازی مەترسییە و تەنها بۆ فرەچەشنکردن گونجاوە.",
+      "کلاین، فام تۆ و ڤاڵتەر (2018) بە مۆدێلی BEKK-GARCH پیشانیان دا کە بیتکۆین پێچەوانەی طلا لەگەڵ بازاڕە دابەزینەکاندا هاوکاتی ئەرێنی هەیە و هیچ بەڵگەیەک لەسەر توانای پاراستنی مەترسی پایەداری ئەو نەدۆزییەوە.",
+      "فۆربێز و ڕیگۆبۆن (2002) هۆشدار بوون کە نایەکسانی ڤاریانس، تاقیکردنەوەکانی گوزارەی پشتبەستوو بە ڕێژەی هاوکاتی هەڵە دەکات؛ بەشێک لە بازدانی هاوکاتی لە ماوە پڕنوسانەکاندا، «پەیوەندی دوولایەنە»ی ئاساییە نەک گوزارە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چینی بەڕێوەبردنی مەترسی لە کاتی بەرزبوونەوەی هاوکاتیدا",
+     "t": [
+      "چینی پێوانە: هاوکاتی هەم بە شێوەی خولاوە و مەرجدار (DCC) و هەم بە جیا بۆ ڕۆژانی نەرێنی بازاڕی پشک مەزنەخەمین بکەن تاوەکوو لایەنگری نەرێنی کە لونگین و سۆلنیک باسیان کرد لە ژمارەکاندا دیار بێت.",
+      "چینی قەبارە: پشکی هەر داراییەک لەسەر بنەمای پشکی ئەو لە ڤاریانسی سەبەتەکەدا دیاری بکەن، نەک لەسەر بنەمای سەرمایەی تەرخانکراو؛ دارایی پڕنوسان بە سەرمایەی کەمەوە دەکرێت بەشێکی گەورەی مەترسی هەڵبگرێت.",
+      "چینی تاقیکردنەوەی گوشار: دیمەنە مێژووییەکان وەک 98 ڕۆژی جووڵەی توندی نادزاک بە جیا تاقی بکەنەوە، چونکە هەڵسوکەوتی بیتکۆین لەم ڕۆژانەدا لەگەڵ تێکڕای ساڵ جیاوازە.",
+      "چینی لێکدانەوە: پێش کاردانەوە بەرامبەر بە بازدانی هاوکاتی، کاریگەری بەرزبوونەوەی نوسان ڕاست بکەنەوە تاوەکوو پەیوەندی دوولایەنە لەگەڵ گۆڕانی پێکهاتەییدا تێکەڵ نەکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەبەتەی خەیاڵی 10000 دۆلاری لە نادزاک و بیتکۆین",
+     "t": [
+      "بۆ نموونە سەبەتەیەک کە 80 لەسەد لە نادزاک و 20 لەسەد لە بیتکۆیندا بێت و نوسانی ساڵانەیان بە ترتیب 20 و 60 لەسەد دانرێت (ژمارەی خەیاڵی). بە هاوکاتی 0.01، ڤاریانسی ساڵانەی سەبەتەکە دەبێتە 0.040384.",
+      "بە هاوکاتی 0.36 هەمان سەبەتە دەگاتە ڤاریانسی 0.053824؛ ڕێژەی دوو ڤاریانسەکە 1.333یە، واتە بێ هیچ گۆڕانکارییەک لە کێشەکاندا، ڤاریانس نزیکەی 33.3 لەسەد زیاتر بووە.",
+      "پشکی بیتکۆین لەم ڤاریانسەدا یەکسانە بە 0.021312؛ واتە 20 لەسەدی سەرمایە نزیکەی 39.6 لەسەدی مەترسی سەبەتەکە هەڵدەگرێت. ژمارەی کاریگەری مەرجەکانیش لە 1.98 لە هاوکاتی 0.01ـدا بۆ 1.47 لە هاوکاتی 0.36ـدا کەم دەبێتەوە.",
+      "تاقیکردنەوەی گوشار بە ژمارە ڕاستەقینەکانی ماڵپەڕەکە: بە 8000 دۆلاری نادزاک و 2000 دۆلاری بیتکۆین (خەیاڵی)، قازانجی یەک مانگ 416.8 دۆلار قازانج لە نادزاک و 432 دۆلار زیان لە بیتکۆیندا دروست دەکات کە خاوێنەکەی 15.2 دۆلار زیانە. بە قازانجی یەک ساڵ، قازانجی نادزاک 920.8 دۆلار و زیانی بیتکۆین 916 دۆلارە و خاوێنەکەی تەنها 4.8 دۆلار دەمێنێتەوە.",
+      "ئەگەر بەشی بیتکۆین دابەزینی زیاتر لە 65 لەسەد لە لووتکە دووبارە بکاتەوە، 1300 دۆلار واتە 13 لەسەدی کۆی سەبەتەکە لەدەست دەچێت؛ ئەم ژمارەیە دەربڕی لوتکەی زیانە کە دەبێت پێش چوونەژوورەوە قبوڵ کراو بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "هاوکاتی مەزنەخەمینکراو لەسەر هەموو ماوەکە، لە ڕۆژانی دابەزیندا کەمتر لە ڕاستی مەزنەخەمین کراوە؛ هەم بەڵگەی بازاڕەکانی پشک و هەم بەڵگەی بیتکۆین پیشان دەدەن کە هاو-جووڵەیی لە بازاڕی دابەزیندا زیاترە.",
+      "نزم بوونی هاوکاتی لە مانگی ڕابردووشدا گەرەنتی فرەچەشنکردن نییە؛ ناکۆکی نەرێنی، وەک مانگی ڕابردوو، دەتوانێت قازانجی بەشی پشک بە تەواوی پووچەڵ بکاتەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوکاتیم بە جیا بۆ ڕۆژانی ئەرێنی و نەرێنی بازاڕی پشک ژماردووە.",
+    "پشکی هەر داراییەک لە ڤاریانسی سەبەتەکەدا، نەک تەنها پشکی سەرمایە، دەزانم.",
+    "دیمەنی دووبارەکردنەوەی زۆرترین دابەزینی مێژوویی هەر داراییەکم لەسەر کۆی سەبەتەکە تاقی کردووەتەوە.",
+    "پێش گۆڕینی کێشەکان، کاریگەری بەرزبوونەوەی نوسان لەسەر هاوکاتی ڕاست کردمەوە.",
+    "ژمارەی کاریگەری مەرجە سەربەخۆکانی سەبەتەکەم بە هاوکاتی ئێستا سەرلەنوێ هەژمار کردووە."
+   ],
+   "mistakes": [
+    "پشتبەستن بە تێکڕای هاوکاتی چەند ساڵە لە جێگەی هاوکاتی مەرجدار و پاشکۆیی.",
+    "تەرخانکردنی سەرمایەی یەکسان بۆ داراییەکان بە نوسانی زۆر جیاواز.",
+    "وەرگرتنی فرەچەشنکردنی پایەدار لە ماوەیەکی کورت لە ناکۆکی نرخ.",
+    "یەک گرتنی بازدانی هاوکاتی لە ماوەی پڕنوساندا لەگەڵ گۆڕانی هەمیشەیی پەیوەندی دوو بازاڕەکەدا."
+   ],
+   "terms": [
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلێک کە هاوکاتی لەنێوان داراییەکاندا لە درێژەی کاتدا و بە شێوەی مەرجدار لەسەر زانیاری ڕابردوو مەزنەخەمین دەکات."
+    ],
+    [
+     "Tail Correlation",
+     "هاوکاتی قازانجی داراییەکان لە ڕۆژانی جووڵەی تونددا، بە تایبەت لە پاشکۆی نەرێنی دابەشکردندا."
+    ],
+    [
+     "Interdependence",
+     "هاو-جووڵەیی ئاسایی بازاڕەکان کە بە بەرزبوونەوەی نوسان بەرچاوتر دەردەکەوێت بەڵام گۆڕانی پێکهاتەیی لە پەیوەندیدا نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2200,5 +2370,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:47+00:00"
+  }
  }
 }

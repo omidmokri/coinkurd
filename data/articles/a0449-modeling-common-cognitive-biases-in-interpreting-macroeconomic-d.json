@@ -449,6 +449,178 @@
      "تفاضل رقم منتشرشده و پیش‌بینی اجماع؛ جزء غیرمنتظرهٔ آن قیمت‌ها را حرکت می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling cognitive biases in the interpretation of macroeconomic data",
+   "dek": "Understand how anchoring, representativeness, and confirmation bias distorted the interpretation of November 2026 inflation and employment data, and how to isolate the truly unexpected component of any release using a simple anchoring model and step-by-step calculations.",
+   "sections": [
+    {
+     "h": "Context: A month of macro data with conflicting narratives",
+     "t": [
+      "In the December 10 report by the U.S. Bureau of Labor Statistics, the Consumer Price Index for November fell by 0.1%, annual inflation remained at 3.7%, and the core index grew by 0.2% month-over-month and 2.9% year-over-year. The same data presented two images in two media outlets: BabyPips reported a market expectation of 0.1% growth, while investingLive reported an expectation of a 0.1% decline and an unrounded core figure of 0.245% versus 0.297% the previous month.",
+      "The November employment report showed a decline of 6,000 jobs, while a Reuters survey expected about 90,000 jobs and the revision for the previous two months was -78,000; however, the unemployment rate fell to 4.0%. Fortune wrote on December 19 that with net migration turning negative, the breakeven pace of employment is about 20,000 jobs per month and may reach -12,000. Michigan inflation expectations were also recorded at 3.5% versus the previous 3.7%.",
+      "According to the site's data, the 10-year Treasury yield closed at 5.02% on December 21, the dollar index at 106.16, and gold at $3607.3. This month is a perfect example to see how an analyst's mind turns raw numbers into a narrative and where this conversion is biased."
+     ]
+    },
+    {
+     "h": "Concept: Three biases and their mathematical formulation",
+     "t": [
+      "Tversky and Kahneman (1974) described three mental shortcuts in judgment under uncertainty: representativeness, availability, and adjustment from an anchor (anchoring); shortcuts that are usually efficient but lead to systematic and predictable errors.",
+      "Anchoring model: If the consensus forecast F is a combination of the previous month's value P and an unbiased forecast U, meaning F equals λ multiplied by P plus (1 minus λ) multiplied by U, then U is recovered from the relation (F minus λP) divided by (1 minus λ). The forecast error A minus F is divided into two components: the predictable component U minus F and the unexpected component A minus U.",
+      "Confirmation bias refers to searching for or interpreting evidence in favor of existing beliefs. In macro data, this means selecting the consensus or the sub-index that is consistent with the analyst's previous narrative.",
+      "“More data does not bring more certainty; it only builds new ways to be confidently wrong.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Anchoring in consensus and selective market response",
+     "t": [
+      "Campbell and Sharpe in JFQA (2009) showed that expert consensus forecasts for monthly economic releases are systematically biased toward the previous month's values, and this bias sometimes creates large and predictable forecast errors. Key point: Bond yields react only to the residual and unpredictable component of the error, not to the component resulting from anchoring.",
+      "Lord, Ross, and Lepper (1979) observed that proponents and opponents of the death penalty, after reading two equivalent studies, each evaluated the study supporting their own belief as more valid, and the result was more polarized attitudes. Pouget, Sauvagnat, and Villeneuve (2017) built a model in which some traders ignore evidence inconsistent with their favorite hypothesis, and this bias explains excess volatility, excess volume, and momentum.",
+      "Greenwood and Shleifer (2014), using data from six investor expectation sources, found that these expectations have a strong positive correlation with past returns and a strong negative correlation with model-expected returns; that is, interpreting data through the lens of recent events, not through the lens of a model."
+     ]
+    },
+    {
+     "h": "Analytical framework: A neutralization protocol before any release",
+     "t": [
+      "Before the release, record the consensus from at least two sources and consider their discrepancy as data in itself.",
+      "Read the unrounded number alongside the rounded number so that the magnitude of change is not perceived as greater than it is.",
+      "With a hypothetical λ, isolate the anchoring component of the consensus and measure the surprise relative to U, not relative to F.",
+      "Compare the headline number with a structural benchmark; for employment, the breakeven pace and the unemployment rate.",
+      "Before concluding, explicitly list evidence contrary to your narrative."
+     ]
+    },
+    {
+     "h": "Example on today's data: Four calculations on November inflation and employment",
+     "t": [
+      "Step 1, consensus discrepancy: With the BabyPips consensus, the inflation surprise is -0.1 minus 0.1, which is -0.2 percentage points; with the investingLive consensus, -0.1 minus -0.1, which is zero. A single number, depending on the consensus source, is both a \"large downside surprise\" and \"no surprise.\"",
+      "Step 2, rounding effect: The rounded core has moved from 0.3 to 0.2, but the unrounded change is 0.245 minus 0.297, which is -0.052 percentage points. The apparent 0.1 percentage point decline is 1.92 times the actual decline.",
+      "Step 3, anchoring model: With λ equal to 0.3 (hypothetical), consensus 0.2, and previous value 0.297, the unbiased forecast (0.2 minus 0.0891) divided by 0.7 is 0.1584. The simple surprise 0.245 minus 0.2 is 0.045, but the unexpected component 0.245 minus 0.1584 is 0.0866; according to Campbell and Sharpe, the market reacts to this component.",
+      "Step 4, representativeness in employment: The headline surprise is -6,000 minus 90,000, which is -96,000, and with the -78,000 job revision, it reaches -174,000; a number that evokes \"recession.\" But its distance from the 20,000-job breakeven pace is only -26,000, and relative to the -12,000 breakeven scenario, it is even 6,000 jobs higher; at the same time, unemployment became 4.0%.",
+      "Step 5, reversal of initial reaction: After the employment report, the dollar index fell from 105.14 to 104.86 and gold reached $3,729. Now the dollar is at 106.16, which is 1.24% higher than that floor, and gold is at $3607.3, which is 3.26% lower. The instantaneous reaction to the headline did not determine the direction of the following few weeks."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The coefficient λ in this example is hypothetical; its actual estimation requires regressing forecast errors on the distance of the consensus from the previous value for each index separately.",
+      "Awareness of bias does not eliminate bias; a written rule before the data release is more effective than judgment after seeing the number, because after seeing the number, inconsistent evidence is weighted less.",
+      "Interpreting one month of data, even with the removal of biases, is not sufficient to draw conclusions about the economic cycle. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the consensus from two independent sources and report their discrepancy.",
+    "Read the unrounded figure and revisions alongside the headline.",
+    "Isolate the anchoring component of the consensus with a simple model.",
+    "Compare the employment headline with the breakeven pace and the unemployment rate.",
+    "Write down evidence contrary to your narrative before concluding."
+   ],
+   "mistakes": [
+    "Measuring surprise only relative to one consensus, without examining its source.",
+    "Reacting to the change in the rounded figure instead of the actual change.",
+    "Generalizing the instantaneous market reaction to a multi-week trend.",
+    "Reading data through the lens of recent returns instead of a model."
+   ],
+   "terms": [
+    [
+     "Anchoring",
+     "Insufficient adjustment of an estimate from a starting point, such as the previous month's value."
+    ],
+    [
+     "Confirmation Bias",
+     "Searching for or interpreting evidence in favor of existing beliefs."
+    ],
+    [
+     "Economic Surprise",
+     "The difference between the released figure and the consensus forecast; its unexpected component moves prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنیلاری شناختییە باوەکان لە ڕاگۆڕینەوەی داتاکانی ئابووریی گشتیدا",
+   "dek": "تێبگەن کە چۆن لنگر، نوێنەرایەتی و لاریی پشتڕاستکردنەوە ڕاگۆڕینەوەی داتاکانی هەاوسانی و بێکاریی تشرینی دووەمی 2026ـی چەوت کرد و چۆن بە مۆدێلێکی سادەی لنگر و چەند ژمێرکارییەکی هەنگاو بە هەنگاو، بەشە ڕاستەقینە چاوەڕواننەکراوەکەی هەموو بڵاوکردنەوەیەک جیا بکەنەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: مانگێک لە داتای گشتی لەگەڵ گێڕانەوە دژبەرەکاندا",
+     "t": [
+      "لە ڕاپۆرتی ١٠ی کانوونی یەکەمی دەستەی ئاماری کار لە ویلایەتە یەکگرتووەکان، پێوەرەی نرخی بەکاربرە لە تشرینی دووەمدا 0.1 لەسەد دابەزی، هەاوسانی ساڵانە لەسەر 3.7 لەسەد مۆڵییەوە و پێوەرەی بنکەیی 0.2 لەسەد لە مانگێکدا و 2.9 لەسەد لە ساڵێکدا گەشەی کرد. هەمان داتا لە دوو دەزگای ڕاگەیاندندا دوو وێنەیان دایە دەستەوە: BabyPips چاوەڕوانیی بازاڕی بە گەشەی 0.1 لەسەد نووسی، بەڵام investingLive چاوەڕوانییەکەی بە دابەزینی 0.1 لەسەد و بنکەیی گۆڕاننەکراوی بە 0.245 لەسەد بەرامبەر بە 0.297 لەسەدی مانگی پێشوو ڕاگەیاند.",
+      "ڕاپۆرتی بێکاریی تشرینی دووەم دابەزینی 6,000 هەلی کار پیشان دا، لە کاتێکدا ڕاپرسیی رویبەرز نزیکەی 90,000 هەلی کاری چاوەڕوان دەکرد و پێداچوونەوەی دوو مانگی پێشوو -78,000 بوو؛ لەگەڵ ئەوەشدا ڕێژەی بێکاری دابەزی بۆ 4.0 لەسەد. Fortune لە ١٩ی کانوونی یەکەمدا نووسی کە بە نەرێنیبوونی کۆچبەریی ڕووت، خێراییی سەر-بە-سەری بێکاری نزیکەی 20,000 هەلی کارە لە مانگێکدا و دەکرێت دابەزێت بۆ -12,000. چاوەڕوانییە هەاوسانییەکانی میشیگانیش بە 3.5 لەسەد بەرامبەر بە 3.7 لەسەدی پێشوو تۆمار کرا.",
+      "بە پێی داتای ماڵپەڕەکە، قازانجی ١٠ ساڵەی خەزێنە لە ٢١ی کانوونی یەکەمدا لەسەر 5.02 لەسەد، پێوەرەی دۆلار لەسەر 106.16 و زێڕ لەسەر 3607.3 دلار داخرا. ئەمە مانگێکی نموونەیی تەواوە بۆ ئەوەی ببینین مێشکی شیکەرەوە چۆن ژمارەی خاو دەگۆڕێت بۆ گێڕانەوە و ئەم گۆڕانکارییە لە کوێدا لاریی تێدایە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ لاری و شێوەبەندکردنی بیرکارییانەیان",
+     "t": [
+      "Tversky و Kahneman (1974) سێ کورتەبڕی مێشکییان لە دادوەریدا لەژێر نەبوونی دڵنیاییدا وەسف کرد: نوێنەرایەتی (Representativeness)، دەستکەوتوویی و ڕاستکردنەوە لە لنگر (Anchoring)؛ کورتەبڕگەلێک کە بە شێوەیەکی گشتی کاران بەڵام دەبنە هۆی هەڵە سیستماتیک و پێشبینیکراوەکان.",
+      "مۆدێلی لنگر: ئەگەر پێشبینیی کۆمەڵە F تێکەڵەیەک بێت لە بڕی مانگی پێشوو P و پێشبینیی بێلایەنانەی U، واتە F یەکسان بێت بە λ لێکدراوی P کۆی (١ کەمکردنەوەی λ) لێکدراوی U، ئەوا U لە ڕستەی (F کەمکردنەوەی λP) دابەشکردنی سەر (١ کەمکردنەوەی λ) دەهێنرێتەوە گۆڕێ. هەڵەی پێشبینیی A کەمکردنەوەی F دەبێتە دوو بەش: بەشی پێشبینیکراوی U کەمکردنەوەی F و بەشی چاوەڕواننەکراوی A کەمکردنەوەی U.",
+      "لاریی پشتڕاستکردنەوە (Confirmation Bias) ئاماژەیە بۆ گەڕان یان ڕاگۆڕینەوەی بەڵگەکان بۆ بەرژەوەندیی باوەڕە هەنووکەیییەکان. لە داتای گشتیدا، واتە هەڵبژاردنی ئەو کۆمەڵە یان ئەو ژێرپێوەرەیەی کە لەگەڵ گێڕانەوە پێشووەکەی شیکەرەوەدا گونجاوە.",
+      "«داتای زیاتر دڵنیاییی زیاتر ناهێنێت؛ تەنها ڕێگای تازە بۆ هەڵەی دڵنیا دروست دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لنگر لە کۆمەڵە و وەڵامی هەڵبژێردراوی بازاڕدا",
+     "t": [
+      "Campbell و Sharpe لە JFQA (2009) خستیانە ڕوو کە پێشبینییەکانی کۆمەڵەی شارەزایان بۆ بڵاوکردنەوە مانگانەییە ئابوورییەکان بە شێوەیەکی سیستماتیک بەرەو بڕە مانگەکانی پێشوو لارییان هەەیە و ئەم لارییە هەندێک جار هەڵەی پێشبینیی گەورە و پێشبینیکراو دروست دەکات. خاڵی سەرەکی: قازانجی کاغەزەکان تەنها کاردانەوەی هەیە بەرامبەر بە بەشە ماوەوە و پێشبینینەکراوەکەی هەڵە، نه بەرامبەر بە بەشی سەرچاوەگرتوو لە لنگر.",
+      "Lord، Ross و Lepper (1979) بینییان لایەنگران و نەیارانی سزادانی لەسێدارەدان، پاش خوێندنەوەی دوو لێکۆڵینەوەی هاوتای هاوسەنگ، هەریەکەیان لێکۆڵینەوە لایەنگرەکەی باوەڕی خۆی بە شایستەتر هەڵسەنگاند و ئەنجامەکە بوو بە جەمسەریتربوونی هەڵوێستەکان. Pouget، Sauvagnat و Villeneuve (2017) مۆدێلێکیان دروست کرد کە تێیدا هەندێک لە مامەڵەکاران بەڵگە دژبەرەکانی هۆکارە دڵخوازەکەیان پشتگوێ دەخەن و ئەم لارییە جیاوازیی نوسانی زیادە، قەبارەی زیادە و مۆمێنتۆم ڕوون دەکاتەوە.",
+      "Greenwood و Shleifer (2014) بە داتای شەش سەرچاوەی چاوەڕوانیی وەبەرهێنەران بۆیان دەرکەوت کە ئەم چاوەڕوانییانە پەیوەندییەکی ئەرێنیی بەهێزیان لەگەڵ قازانجەکانی ڕابردوودا هەیە و پەیوەندییەکی نەرێنیی بەهێزیان لەگەڵ قازانجە چاوەڕوانکراوەکانی مۆدێلەکاندا هەیە؛ واتە ڕاگۆڕینەوەی داتا لە کونچەنی ڕووداوە هۆنووکەیییەکانەوە، نەک لە کونچەنی مۆدێلەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: ڕێوڕەسمی بێلایەنکردنەوە پێش هەر بڵاوکردنەوەیەک",
+     "t": [
+      "پێش بڵاوکردنەوە، کۆمەڵە لە کەمی دوو سەرچاوەوە تۆمار بکەن و جیاوازییەکەیان خۆی بکەن بە داتا.",
+      "ژمارەی گۆڕاننەکراو لە تەنیشت ژمارەی گۆڕدراو بخوێننەوە بۆ ئەوەی توندیی گۆڕانکارییەکە زیاتر لە ڕاستی خۆی نەبینرێت.",
+      "بە λـیەکی مەزەندەکراو بەشی لنگریی کۆمەڵە جیا بکەنەوە و سەرسوڕمانەکە بەرامبەر بە U هەڵسەنگێنن، نەک بەرامبەر بە F.",
+      "ژمارەی سەرڕیز لەگەڵ پێوەرەی پێکهاتەییدا بەراورد بکەن؛ بۆ بێکاری، خێراییی سەر-بە-سەر و ڕێژەی بێکاری.",
+      "پێش گەیشتن بە ئەنجام، بەڵگە دژبەرەکانی گێڕانەوەکەی خۆتان بە ڕوونی ڕیز بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چوار ژمێرکاری لەسەر هەاوسانی و بێکاریی تشرینی دووەم",
+     "t": [
+      "هەنگاوی ١، جیاوازیی کۆمەڵە: بە کۆمەڵەی BabyPips، سەرسوڕمانی هەاوسانیی گشتی -0.1 کەمکردنەوەی 0.1 واتە -0.2 یەکەی لەسەد؛ بە کۆمەڵەی investingLive، -0.1 کەمکردنەوەی -0.1 واتە سفڕ. ژمارەیەکی تاک، بە پێی سەرچاوەی کۆمەڵە، هەم «سەرسوڕمانێکی گەورەی دابەزین»ە و هەم «بێسەرسوڕمان»ە.",
+      "هەنگاوی ٢، کاریگەریی گۆڕان: بنکەیی گۆڕدراو لە 0.3 گەیشتووەتە 0.2، بەڵام گۆڕانکاریی گۆڕاننەکراو 0.245 کەمکردنەوەی 0.297 واتە -0.052 یەکەی لەسەد. دابەزینی ڕواڵەتیی 0.1ـی 1.92 بەرامبەری دابەزینی ڕاستەقینەیە.",
+      "هەنگاوی ٣، مۆدێلی لنگر: بە λ یەکسان بە 0.3 (مەزەندەکراو)، کۆمەڵەی 0.2 و بڕی پێشووی 0.297، پێشبینیی بێلایەنکارانە (0.2 کەمکردنەوەی 0.0891) دابەشکردنی سەر 0.7 واتە 0.1584. سەرسوڕمانی سادە 0.245 کەمکردنەوەی 0.2 یەکسانە بە 0.045، بەڵام بەشی چاوەڕواننەکراو 0.245 کەمکردنەوەی 0.1584 واتە 0.0866؛ بە پێی Campbell و Sharpe، بازاڕ کاردانەوەی دەبێت بەرامبەر بەم بەشە.",
+      "هەنگاوی ٤، نوێنەرایەتی لە بێکاریدا: سەرسوڕمانی سەرڕیز -6,000 کەمکردنەوەی 90,000 واتە -96,000ـە و بە پێداچوونەوەی -78,000 هەلی کار دەگاتە -174,000؛ ژمارەیەک کە «پاشەکشە» بهۆش دەهێنێتەوە. بەڵام دوورییەکەی لە خێراییی سەر-بە-سەری 20,000 هەلی کار تەنها -26,000ـە و بەرامبەر بە سیناریۆی سەر-بە-سەری -12,000، تەنانەت 6,000 هەلی کاریش بەرزترە؛ هاوکات بێکاری بوو بە 4.0 لەسەد.",
+      "هەنگاوی ٥، گەڕانەوەی کاردانەوەی سەرەتایی: پاش ڕاپۆرتی بێکاری، پێوەرەی دۆلار لە 105.14ـەوە دابەزی بۆ 104.86 و زێڕ گەیشتە 3,729 دلار. ئێستا دۆلار لەسەر 106.16ـە، واتە 1.24 لەسەد بەرزتر لەو بنی، و زێڕ لەسەر 3607.3 دلارە، واتە 3.26 لەسەد نزمتر. کاردانەوەی لەسەرخۆ بۆ سەرڕیز، ئاڕاستەی چەند هەفتەی داهاتووی دیاری نەکرد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بپارێزین",
+     "t": [
+      "ڕێژەی λ لەم نموونە مەزەندەکراوەدا گریمانەیییە؛ مەزەندەکردنی ڕاستەقینەی پێویستی بە ڕەگرێشنی هەڵەکانی پێشبینی لەسەر دووریی کۆمەڵە لە بڕی پێشوو بۆ هەر پێوەرێک بە جیا هەیە.",
+      "ئاگابوون لە لاری، لاری نافەوتێنێت؛ ڕێسای نووسراو پێش بڵاوکردنەوەی داتا کاریگەرترە لە دادوەری پاش بینینی ژمارە، چونکە پاش بینینی ژمارە، بەڵگە دژبەرەکان کێشی کەمتریان دەبێت.",
+      "ڕاگۆڕینەوەی مانگێک لە داتا، تەنانەت لەگەڵ سڕینەوەی لارییەکانیشدا، بۆ گەیشتن بە ئەنجام لەسەر سووڕی ئابووری بەس نییە. ئەم بابەتە پەروەردەیییە، ڕێنماییی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆمەڵە لە دوو سەرچاوەی سەربەخۆ تۆمار بکەن و جیاوازییەکەی ڕاگەیەنن.",
+    "ژمارەی گۆڕاننەکراو و پێداچوونەوەکان لە تەنیشت سەرڕیز بخوێننەوە.",
+    "بەشی لنگریی کۆمەڵە بە مۆدێلی سادە جیا بکەنەوە.",
+    "سەرڕیزی بێکاری لەگەڵ خێراییی سەر-بە-سەر و ڕێژەی بێکاریدا بەراورد بکەن.",
+    "بەڵگە دژبەرەکانی گێڕانەوەکەی خۆتان پێش گەیشتن بە ئەنجام بنووسن."
+   ],
+   "mistakes": [
+    "هەڵسەنگاندنی سەرسوڕمان تەنها بەرامبەر بە کۆمەڵەیەک، بێ پشکنینی سەرچاوەکەی.",
+    "کاردانەوە بەرامبەر بە گۆڕانی ژمارەی گۆڕدراو لە جیاتی گۆڕانی ڕاستەقینە.",
+    "فراوانکردنی کاردانەوەی لەسەرخۆی بازاڕ بۆ ڕەوتی چەند هەفتەیەک.",
+    "خوێندنەوەی داتاکان لە کونچەنی قازانجە هەنووکەیییەکانەوە لە جیاتی مۆدێل."
+   ],
+   "terms": [
+    [
+     "Anchoring",
+     "ڕاستکردنەوەی ناتەواوی مەزەندە لە خاڵێکی دەستپێکەوە، وەک بڕی مانگی پێشوو."
+    ],
+    [
+     "Confirmation Bias",
+     "گەڕان یان ڕاگۆڕینەوەی بەڵگەکان بۆ بەرژەوەندیی باوەڕە هەنووکەیییەکان."
+    ],
+    [
+     "Economic Surprise",
+     "جیاوازیی ژمارەی بڵاوکراوە و پێشبینیی کۆمەڵە؛ بەشی چاوەڕواننەکراوەکەی نرخەکان دەجووڵێنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2215,5 +2387,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:45+00:00"
+  }
  }
 }

@@ -460,6 +460,186 @@
      "هزینهٔ فوری نقدینگی که ماندگار نیست، در برابر اثر پایدار معامله بر قیمت تعادلی."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquidity Risk Modeling in Thin Markets and Low-Volume Hours",
+   "dek": "Educational Guide to Liquidity Risk Quantification: Learn how to combine the spread, order book depth, and trading calendar into a three-layer model, and step-by-step estimate the true cost of position exit using Christmas week 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Christmas Week, Short Session, and Large Option Expiry",
+     "t": [
+      "The final week of December 2026 serves as a classic example of a thin market. The NYSE and Nasdaq close on Christmas Eve at 1:00 PM EST, three hours earlier than usual; they are closed on December 25, and normal trading resumes on Monday, December 28. In the interim, the cryptocurrency market remains open continuously.",
+      "Simultaneously, according to Coinbase Markets reports, about 41 percent of open Bitcoin option positions on the exchange are in contracts expiring on December 25, with position concentration at the $45,000, $60,000, and $80,000 strikes. A large expiry on a holiday means that part of the hedging must be adjusted during hours when order book depth is lower than normal.",
+      "Site data also show that Bitcoin closed at 48033.77 on December 22, rising 6.63 percent in a single day, while its one-month change is -21.6 percent. Concurrently, VIX closed at 17.0 on December 21, and its one-month change was -52.63 percent. The apparent calm of the volatility index does not equate to the true market depth during low-volume hours."
+     ]
+    },
+    {
+     "h": "Concept: Market Liquidity Risk and Its Two Components",
+     "t": [
+      "Market liquidity risk is the probability that converting a position to cash when needed will be executed at a cost far exceeding estimates. This cost has two components: the temporary component, which is the bid-ask spread and order execution slippage, and the permanent component, which is the order's impact on the equilibrium price. The Almgren–Chriss model terms these \"temporary impact\" and \"permanent impact\" and frames selling as a mean-variance trade-off between market impact cost and timing risk.",
+      "In a thin market, the apparent spread can be misleading. In a recorded sample in Kraken's Canadian Dollar market, selling about 10.42 Bitcoins on the final weekend night was filled across 104 trades; the first trade was CAD 31,000 and the overall average was CAD 25,505, meaning nearly 18 percent lower. The narrow spread had concealed the cost of selling a large volume.",
+      "The Amihud illiquidity measure approximates this permanent component with a simple ratio: the absolute daily return divided by the dollar trading volume. The less money required to drive a one percent price movement, the thinner the market."
+     ]
+    },
+    {
+     "h": "Research Evidence: Information Arrives During Trading Hours, Liquidity Evaporates in Crises",
+     "t": [
+      "French and Roll demonstrated that prices are far more volatile during trading hours than closed hours: the return variance of a three-day weekend is only 10.7 percent higher than the variance of a normal day, and the variance of each trading hour is about 70 times that of a closed weekend hour. Practical takeaway: volatility does not accumulate during closures, but is instead unloaded during the opening hours with limited liquidity.",
+      "Amihud showed that expected illiquidity increases prior excess returns and that returns contemporaneous with unexpected illiquidity have a negative relationship; this effect is stronger in small-cap stocks. In other words, a sudden surge in thinness is itself a source of loss.",
+      "Brunnermeier and Pedersen showed that margin requirements can be destabilizing, and market liquidity and funding liquidity reinforce one another; the result is a liquidity spiral and sudden market dry-up. Nagel also showed that liquidity provision returns are predictable by VIX and spike during turmoil; liquidity providers draw back.",
+      "In crypto, a study of over 15 million observations from seven exchanges recorded lower activity during local evening hours and weekends. The CME report also estimates Bitcoin weekend volatility at about 75 percent of business days: 2.33 percent versus 3.10 percent."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Layer Liquidity Cost Model",
+     "t": [
+      "First layer, spread: half of the spread is the entry cost and the other half is the exit cost. In a low-volume market, the spread widens and market order slippage increases.",
+      "Second layer, depth: compare the order size with the order book depth, not with the daily volume. The Kraken sample showed that the total volume of the weekend night and morning was 592.24 Bitcoins, but a sale of less than 2 percent of that pushed the price down by about 18 percent.",
+      "Third layer, time: gauge timing risk with the calendar; mark short sessions, holidays, and expiries separately.",
+      "Conversion to position size: divide allowable loss by the sum of the stop-loss distance and the estimated liquidity cost, rather than just the stop-loss distance.",
+      "The ratio of business day volume to weekend volume in Bitcoin has been reported at roughly 2x; this ratio provides a simple baseline for adjusting depth assumptions over the weekend."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Liquidity Cost of a Hypothetical Bitcoin Position During Holiday Week",
+     "t": [
+      "Step 1, actual Kraken sample slippage: the difference between the average selling price and the first trade is CAD 5,495 per coin, or 17.73 percent; for 10.42 coins, the total cost is approximately CAD 57,257.9.",
+      "Step 2, Amihud measure with hypothetical volume: consider the 6.63 percent return of December 22. Assuming a normal dollar volume of USD 20 billion, the Amihud ratio is 0.3315 percent per billion dollars. If the weekend volume is halved according to the reported ratio, i.e., USD 10 billion, the same price movement yields a ratio of 0.663: twice as thin.",
+      "Step 3, spread: for a hypothetical USD 100,000 position with a hypothetical 0.02 percent spread, the round-trip cost is USD 20. If the trading cost increases by 230 percent like the February 1 drop, the spread reaches 0.066 percent and the cost rises to USD 66.",
+      "Step 4, adjusted position size: with a hypothetical USD 10,000 account and a hypothetical 1 percent risk, the allowable loss is USD 100. A stop-loss equal to 2 times the weekend daily volatility, which is 4.66 percent, plus a hypothetical 1 percent slippage in stop-loss execution, makes the effective distance 5.66 percent. The position size comes to USD 1,766.78, whereas without factoring in slippage it would have been USD 2,145.92: about 17.67 percent smaller.",
+      "Step 5, short equity session: while the S&P 500 closed at 7349.16 on December 21, the Christmas Eve session, assuming a normal 6.5-hour session, is 3.5 hours, or about 53.8 percent of a normal session. A large order normally distributed throughout the day must be executed in roughly half the time."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "A market stop-loss in low-volume hours is not a price guarantee; in low depth, a stop-loss order can be filled several levels lower, and the actual loss can exceed the plan.",
+      "Do not take low VIX as a sign of sufficient depth. VIX measures US equity volatility expectations, not the depth of the crypto order book on a holiday night; Nagel's research shows that liquidity provider withdrawal occurs rapidly during turmoil.",
+      "High leverage in a thin market magnifies the danger of a liquidity spiral: price drop, margin call, forced liquidation, and further decline. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Mark short hours, holidays, and major weekly expiries on the calendar prior to entry.",
+    "Compare order size with the depth near the mid-price, not with daily volume.",
+    "Add the estimated slippage cost to the stop-loss distance and then calculate the position size.",
+    "For large orders, prefer gradual execution over a single market order.",
+    "Keep leverage lower during nights and weekends than on business days."
+   ],
+   "mistakes": [
+    "Judging liquidity solely based on the top-of-book spread.",
+    "Equating lower weekend volatility with lower risk.",
+    "Using a market order during a short session or at the moment of market reopening after a closure.",
+    "Ignoring the impact of a major option expiry on a holiday."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity Ratio",
+     "Absolute daily return divided by dollar trading volume; a metric of price movement per unit of traded money."
+    ],
+    [
+     "Market Depth",
+     "The sum of bid and ask orders within a specified distance from the mid-price; market capacity to absorb orders without large price displacement."
+    ],
+    [
+     "Liquidity Spiral",
+     "The self-reinforcing cycle among price drops, rising margin requirements, and forced liquidations."
+    ],
+    [
+     "Temporary vs Permanent Impact",
+     "The immediate, non-permanent liquidity cost versus the persistent impact of a trade on the equilibrium price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی شلەیی (نەقدینە) لە بازاڕە تەنکەکان و کاتژمێرە کەمماملەکەکاندا",
+   "dek": "پەروەردەی پێوانەکردنی مەترسیی شلەیی: فێر دەبن کە چۆن سپڕێد، قووڵایی دۆفەری داواکاری و ڕۆژژمێری معاملاتی لە مۆدێلێکی سێ چینی پێکەوە دابنێن و بە داتاکانی هەفتەی کریسمسی ٢٠٢٦ تێچووی راستەقینەی دەرچوون لە پۆزیشن هەنگاو بە هەنگاو مەزەندە بکەن.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: هەفتەی کریسمس، دانیشتنی کورت و سەرڕێزی گەورەی ئیختیاری معاملاتی",
+     "t": [
+      "هەفتەی کۆتایی کانوونی یەکەمی ٢٠٢٦ نموونەیەکی کلاسیکی بازاڕی تەنکە. بۆرسەی نیویۆرک و ناسداک لە شەوی کریسمسدا لە کاتژمێر ١ی پاشنیوەڕۆ بە کاتی خۆرهەڵاتی ئەمەریکا، واتە ٣ کاتژمێر زووتر لە کاتی ئاسایی دادەخرێن؛ لە ٢٥ی کانوونی یەکەمدا پشوون و معاملاتی ئاسایی لە ڕۆژی دووشەممە ٢٨ی کانوونی یەکەمەوە دەست پێدەکاتەوە. لەم مەودایەدا بازاڕی دراوی مژاری (کریپتۆ) بێپچڕان کراوەیە.",
+      "هاوکات، بە پێی ڕاپۆرتی Coinbase Markets نزیکەی ٤١ لەسەدی پۆزیشنە کراوەکانی ئیختیاری معاملاتی بیتکۆین لەم صرافەدا لەو گرێبەستانەدایە کە لە ٢٥ی کانوونی یەکەمدا سەرڕێز دەبن و تریدی پۆزیشن لە ئاستەکانی ٤٥,٠٠٠، ٦٠,٠٠٠ و ٨٠,٠٠٠ دۆلاردایە. سەرڕێزی گەورە لە ڕۆژی پشوودا واتە بەشێک لە پۆششی مەترسی (Hedging) دەبێت لەو کاتژمێرانەدا ڕێکبخرێت کە قووڵایی دۆفەری داواکاری لە دۆخی ئاسایی کەمترە.",
+      "داتاکانی ماڵپەڕەکەش پیشان دەدەن کە بیتکۆین لە ٢٢ی کانوونی یەکەمدا لەسەر ٤٨٠٣٣.٧٧ داخرا و تەنها لە یەک ڕۆژدا ٦.٦٣ لەسەد بەرز بووەوە، لە کاتێکدا گۆڕانی مانگانەکەی -٢١.٦ لەسەد است. هاوکات VIX لە ٢١ی کانوونی یەکەمدا لەسەر ١٧.٠ داخرا و گۆڕانی مانگانەکەی -٥٢.٦٣ لەسەد بوو. ئارامیی ڕواڵەتیی نیشاندەری نوسان لەگەڵ قووڵایی ڕاستەقینەی بازاڕ لە کاتژمێرە کەمماملەکەکاندا یەک نییە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی شلەیی بازاڕ و دوو پێکهاتەکەی",
+     "t": [
+      "مەترسیی شلەیی بازاڕ (Market Liquidity Risk) ئەگەرێتی کە گۆڕینی پۆزیشنێک بۆ پارەی نەقد، لەو کاتەی کە پێویستە، بە تێچوویەک زۆر زیاتر لە مەزەندەکردن ئەنجام بدرێت. ئەم تێچووە دوو پێکهاتەی هەیە: پێکهاتەی کاتی کە هەمان سپڕێدی کڕین و فرۆشتن و خلیسکانی جێبەجێکردنی هاوکێشەکەیە، و پێکهاتەی هەمیشەیی کە کاریگەریی فەرمانە لەسەر نرخی هاوسەنگ. مۆدێلی Almgren–Chriss ئەم دووانە بە «کاریگەریی کاتی» و «کاریگەریی هەمیشەیی» ناودەبات و فرۆشتن بە ئاڵوگۆڕێکی ناوەند-ڤاریانس لە نێوان تێچووی کاریگەریی بازاڕ و مەترسیی کاتداندان دادەنێت.",
+      "لە بازاڕی تەنکدا، سپڕێدی ڕواڵەتی دەکرێت چەواشەکار بێت. لە نموونەیەکی تۆمارکراودا لە بازاڕی دۆلاری کەنەدای Kraken، فرۆشتنی نزیکەی ١٠.٤٢ بیتکۆین لە شەوی کۆتایی هەفتەدا لە ١٠٤ معاملەدا پڕ بووەوە؛ یەکەم معاملە ٣١,٠٠٠ دۆلاری کەنەدا و ناوەندی گشتی ٢٥,٥٠٥ دۆلاری کەنەدا بوو، واتە نزیکەی ١٨ لەسەد نزمتر. سپڕێدی تەسک، تێچووی فرۆشتنی قەبارەی گەورەی شاربووەوە.",
+      "نیشاندەری نەناسینەوەی شلەیی Amihud ئەم پێکهاتە هەمیشەیییە بە ڕێژەیەکی سادە نزیک دەکاتەوە: بەهای ڕەهای بازدەڕۆژانە دابەش بە قەبارەی دۆلاری معاملەکان. هەرچەندە جووڵەیەکی نرخی ١ لەسەد بە پارەیەکی کەمتر ڕوو بدات، بازاڕەکە تەنک‌ترە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: زانیاری لە کاتژمێرەکانی معاملەدا دەگات، شلەیی لە قەیراندا دەتهووێتەوە",
+     "t": [
+      "French و Roll پیشانیان دا کە نرخەکان لە کاتژمێرەکانی معاملەدا زۆر پرنوسان‌ترن لە کاتژمێرە پشووەکان: ڤاریانسی بازدەی کۆتایی هەفتەیەکی سێ ڕۆژە تەنها ١٠.٧ لەسەد زیاترە لە ڤاریانسی ڕۆژێکی ئاسایی و ڤاریانسی هەر کاتژمێرێکی معاملە نزیکەی ٧٠ بەرابەری کاتژمێرێکی پشووی کۆتایی هەفتەیە. ئەنجامی پراکتیکی: نوسان لە کاتی پشوودا کۆنابتەوە، بەڵکو لە یەکەم کاتژمێرەکانی کرانەوەدا بە شلەیی سنووردارەوە بەتاڵ دەبێتەوە.",
+      "Amihud پیشانی دا کە نەناسینەوەی شلەیی چاوەڕوانکراو بازدەی زیادەی پێشوو زیاد دەکات و بازدە هاوکات لەگەڵ نەناسینەوەی شلەیی نەچاوەڕوانکراو پەیوەندییەکی نەرێنی هەیە; ئەم کاریگەرییە لە پشکە بچووکەکاندا بەهێزترە. واتە سەرکێشی لەناکاوی تەنکی، خۆی سەرچاوەی زیانە.",
+      "Brunnermeier و Pedersen پیشانیان دا کە دەستەبەری (Margin) دەکرێت ناسەقامگیربەر بێت و شلەیی بازاڕ و شلەیی دابینکردنی دارایی یەکدی بەهێز دەکەن؛ ئەنجام، مارپیچی شلەیی و وشکبوونەوەی لەناکاوی بازاڕە. Nagelـیش پیشانی دا کە بازدەی دابینکردنی شلەیی بە VIX پێشبینیکراوە و لە شێواویدا سەرکێشی دەکات؛ دابینکەرانی شلەیی سنووردار پاشەکشە دەکەن.",
+      "لە دراوی مژاریدا، لێکۆڵینەوەیەک لەسەر زیاتر لە ١٥ ملیۆن بینین لە حەفت صرافەوە چالاکیی کەمتر لە کاتژمێرەکانی ئێوارەی خۆی و کۆتایی هەفتەی تۆمار کرد. ڕاپۆرتی CMEـش نوسانی کۆتایی هەفتەی بیتکۆینی بە نزیکەی ٧٥ لەسەدی ڕۆژە کارییەکان مەزەندە کردووە: ٢.٣٣ لەسەد بەرامبەر ٣.١٠ لەسەد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی سێ چینی تێچووی شلەیی",
+     "t": [
+      "چینی یەکەم، سپڕێد: نیوەی سپڕێد تێچووی چوونەژوورەوە و نیوەکەی تری تێچووی دەرچوونە. لە بازاڕی کەمماملەکەدا سپڕێد فراوانتر و خلیسکانی فەرمانی بازاڕ زیاتر دەبێت.",
+      "چینی دووەم، قووڵایی: قەبارەی فەرمان لەگەڵ قووڵایی دۆفەری داواکاری بەراورد بکەن، نەک لەگەڵ قەبارەی ڕۆژانە. نموونەی Kraken پیشانی دا کە قەبارەی گشتی شەو و بەیانی کۆتایی هەفتە ٥٩٢.٢٤ بیتکۆین بوو، بەڵام فرۆشتنی کەمتر لە ٢ لەسەدی ئەوە نرخەکەی نزیکەی ١٨ لەسەد نزم کردەوە.",
+      "چینی سێیەم، کات: مەترسیی کاتداندان بە ڕۆژژمێر بپێون; دانیشتنە کورتەکان، پشووەکان و سەرڕێزەکان جیا علامت بکەن.",
+      "گۆڕین بۆ قەبارەی پۆزیشن: زیانی ڕێگەپێدراو دابەش بە کۆی دووریی حدضرر و تێچووی شلەیی مەزەندەکراو بکەن، نەک تەنها لەسەر دووریی حدضرر.",
+      "ڕێژەی قەبارەی ڕۆژە کارییەکان بۆ کۆتایی هەفتە لە بیتکۆیندا نزیکەی ٢ بەرابەر ڕاگەیەندراوە؛ ئەم ڕێژەیە بنەمایەکی سادەیە بۆ ڕێکخستنی خەیاڵەکانی قووڵایی لە کۆتایی هەفتەدا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی شلەیی پۆزیشنێکی خەیاڵی بیتکۆین لە هەفتەی پشووەکاندا",
+     "t": [
+      "هەنگاوی ١، خلیسکانی ڕاستەقینەی نموونەی Kraken: جیاوازیی ناوەندی فرۆشتن لەگەڵ یەکەم معاملە یەکسانە بە ٥,٤٩٥ دۆلاری کەنەدا بۆ هەر کۆینێک، واتە ١٧.٧٣ لەسەد؛ بۆ ١٠.٤٢ کۆین، تێچووی گشتی نزیکەی ٥٧,٢٥٧.٩ دۆلاری کەنەدا دەبێت.",
+      "هەنگاوی ٢، نیشاندەری Amihud بە قەبارەی خەیاڵی: بازدەی ٦.٦٣ لەسەدی ٢٢ی کانوونی یەکەم لەبەرچاو بگرن. ئەگەر قەبارەی دۆلاری ئاسایی بە خەیاڵی ٢٠ ملیار دۆلار بگرین، ڕێژەی Amihud یەکسانە بە ٠.٣٣١٥ لەسەد بۆ هەر ملیار دۆلارێک. ئەگەر قەبارەی کۆتایی هەفتە بەپێی ڕێژەی ڕاگەیەندراو نیوە بێت، واتە ١٠ ملیار دۆلار، هەمان جووڵەی نرخ ڕێژەی ٠.٦٦٣ دەدات: دوو بەرابەر تەنک‌تر.",
+      "هەنگاوی ٣، سپڕێد: بۆ پۆزیشنی خەیاڵی ١٠٠,٠٠٠ دۆلاری بە سپڕێدی خەیاڵی ٠.٠٢ لەسەد، تێچووی ڕۆیشتن و گەڕانەوە ٢٠ دۆلارە. ئەگەر تێچووی معاملە وەک داڕمانی ١ی شوبات ٢٣٠ لەسەد زیاد بکات، سپڕێد دەگاتە ٠.٠٦٦ لەسەد و تێچووی دەگاتە ٦٦ دۆلار.",
+      "هەنگاوی ٤، قەبارەی پۆزیشنی ڕێکخراو: بە حیسابی خەیاڵی ١٠,٠٠٠ دۆلاری و مەترسیی خەیاڵی ١ لەسەد، زیانی ڕێگەپێدراو ١٠٠ دۆلارە. حدضررێک یەکسان بە ٢ بەرابەری نوسانی ڕۆژانەی کۆتایی هەفتە واتە ٤.٦٦ لەسەد، سەرەڕای خلیسکانی خەیاڵی ١ لەسەد لە جێبەجێکردنی حدضرردا، دووریی کاریگەر دەکاتە ٥.٦٦ لەسەد. قەبارەی پۆزیشن دەبێتە ١,٧٦٦.٧٨ دۆلار، لە کاتێکدا بێ لەبەرچاوگرتنی خلیسکانی ٢,١٤٥.٩٢ دۆلار بوو: نزیکەی ١٧.٦٧ لەسەد بچووکتر.",
+      "هەنگاوی ٥، دانیشتنی کورتی پشکەکان: لە کاتێکدا S&P 500 لە ٢١ی کانوونی یەکەمدا لەسەر ٧٣٤٩.١٦ داخرا، دانیشتنی شەوی کریسمس بە مەزەندەی دانیشتنی ئاسایی ٦.٥ کاتژمێری، ٣.٥ کاتژمێر واتە نزیکەی ٥٣.٨ لەسەدی دانیشتنی ئاساییە. فەرمانێکی گەورە کە بە شێوەیەکی گشتی لە ماوەی ڕۆژدا بڵاو دەبێتەوە، دەبێت لە کاتێکدا کە نزیکەی نیوەیە جێبەجێ بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لەوان خۆ بە دوور بگرین",
+     "t": [
+      "حدضرری بازاڕ لە کاتژمێرە کەمماملەکەکاندا زەمانەتی نرخ نییە؛ لە قووڵایی کەمدا، فەرمانی حدضرر دەکرێت چەند ئاستێک نزمتر پڕ ببێتەوە و زیانی ڕاستەقینە لە بەرنامە تێپەڕ بکات.",
+      "VIXـی نزم وەک نیشانەی قووڵایی بەس مەمەنە. VIX چاوەڕوانیی نوسانی پشکی ئەمەریکایە، نەک قەبارەی دۆفەری داواکاریی دراوی مژاری لە شەوی پشوودا; توێژینەوەی Nagel پیشان دەدات پاشەکشەی دابینکەرانی شلەیی لە کاتی شێواوی خێرا ڕوو دەدات.",
+      "ئێڤرۆجی بەرز لە بازاڕی تەنکدا مەترسیی مارپیچی شلەیی گەورە دەکات: داڕمانی نرخ، بانگهێشتی دەستەبەری، فرۆشتنی ناچاری و داڕمانی زیاتر. ئەم بابەتە پەروەردەییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتژمێرە کورتەکان، پشووەکان و سەرڕێزە گەورەکانی هەفتە پێش چوونەژوورەوە لە ڕۆژژمێردا علامت بکەن.",
+    "قەبارەی فەرمان لەگەڵ قووڵایی نزیکەی نرخی ناوەند بەراورد بکەن، نەک لەگەڵ قەبارەی ڕۆژانە.",
+    "تێچووی خلیسکانی مەزەندەکراو بۆ دووریی حدضرر زیاد بکەن و پاشان قەبارەی پۆزیشن حیساب بکەن.",
+    "بۆ فەرمانە گەورەکان، جێبەجێکردنی پلەبەپلە بەسەر فەرمانی بازاڕی پێکەوە پەسەند بکەن.",
+    "ئێڤرۆج لە شەواندا و کۆتایی هەفتەکاندا نزمتر لە ڕۆژە کارییەکان بهێڵنەوە."
+   ],
+   "mistakes": [
+    "دادوەری دەربارەی شلەیی تەنها لەسەر سپڕێدی یەکەم ئاستی دۆفەری داواکاری.",
+    "یەکگرتنەوەی نوسانی کەمتر لە کۆتایی هەفتە لەگەڵ مەترسیی کەمتر.",
+    "بەکارهێنانی فەرمانی بازاڕ لە دانیشتنی کورت یان چرکەی کرانەوە پاش پشوو.",
+    "پشتگوێخستنی کاریگەریی سەرڕێزی گەورەی ئیختیاری معاملاتی لە ڕۆژی پشوودا."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity Ratio",
+     "بەهای ڕەهای بازدەڕۆژانە دابەش بە قەبارەی دۆلاری معاملەکان؛ پێوەری جووڵەی نرخ بۆ هەر یەکەیەک پارەی معاملەکراو."
+    ],
+    [
+     "Market Depth",
+     "کۆی فەرمانەکانی کڕین و فرۆشتن لە مەودایەکی دیاریکراوی نرخی ناوەنددا; توانای بازاڕ بۆ هەڵمژینی فەرمان بێ گواستنەوەی گەورەی نرخ."
+    ],
+    [
+     "Liquidity Spiral",
+     "سوڕی خۆبەهێزکەر لە نێوان داڕمانی نرخ، زیادبوونی دەستەبەری و فرۆشتنی ناچاری."
+    ],
+    [
+     "Temporary vs Permanent Impact",
+     "تێچووی دەستبەجێی شلەیی کە هەمیشەیی نییە، بەرامبەر کاریگەریی پایەداری معاملە لەسەر نرخی هاوسەنگ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2236,5 +2416,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:25+00:00"
+  }
  }
 }

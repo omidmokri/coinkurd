@@ -415,6 +415,172 @@
      "خانواده‌ای از مدل‌های GARCH چندمتغیره که همبستگی متغیر در زمان را با روشی ساده برآورد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of correlation changes on true portfolio diversification",
+   "dek": "An educational guide to quantifying true diversification: Learn how rising correlations reduce the effective number of independent portfolio assets, and use the portfolio volatility formula, diversification ratio, and effective number of bets to measure the gap between apparent and true diversification using this week's stock, gold, and Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: A week where assets each went their own way",
+     "t": [
+      "Site data shows that in the week ending December 21 and 22, the S&P 500 index changed by 5.22%, gold by -3.5%, and Bitcoin by 8.41%; however, the one-year horizon presents a different picture: the S&P 500 at 8.48%, gold at -17.78%, and Bitcoin at -45.8%.",
+      "In the bond market, the 10-year US Treasury yield rose 6 bp in the week ending December 18 to reach 4.98%, while the S&P 500 grew by about 3.3% and the Nasdaq 100 by about 5.8%. Previously, Margin Debt had decreased by $119.3 billion over two months and the PHLX Semiconductor Sector index fell 17.1%; a sign that seemingly different assets within an investment theme move together during forced liquidations.",
+      "T. Rowe Price writes in its 2027 outlook that the correlation between stocks and bonds has risen significantly in recent years and that relatively small changes in inflation can determine whether these two assets move together or not; with US core inflation at 2.6% in September, inflation is near this sensitive range."
+     ]
+    },
+    {
+     "h": "Concept: Apparent diversification versus the effective number of independent bets",
+     "t": [
+      "In an equal-weighted portfolio with N assets that have identical volatility σ and identical pairwise correlation ρ, the portfolio variance is equal to σ² multiplied by the sum of 1/N and (1-1/N)ρ. As N becomes large, the first term approaches zero and the variance tends toward σ²ρ; meaning correlation is the risk floor that cannot be eliminated by adding assets.",
+      "Two metrics summarize true diversification: the Diversification Ratio, which is the weighted average of asset volatilities divided by portfolio volatility, and the Effective Number of Bets, which in the case of identical correlation equals N divided by 1+(N-1)ρ. Both decrease as correlation increases, even if the list of assets remains unchanged.",
+      "Correlation is not constant; Engle's Dynamic Conditional Correlation (DCC) model combines the flexibility of univariate GARCH models with a simple parametric model for correlations, and its estimation via two-step methods is simple; it is a suitable tool for daily monitoring of these same metrics."
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation rises in a bear market",
+     "t": [
+      "Longin and Solnik in the Journal of Finance (2001) rejected the multivariate normality assumption for the negative tail of international stock markets, but not for the positive tail. Their key finding: correlation depends not on market volatility, but on market trend, and it increases in bear markets, not in bull markets.",
+      "Forbes and Rigobon in the Journal of Finance (2002) showed that correlation coefficients are conditional on market volatility and that heteroskedasticity biases contagion tests; after adjustment, no increase in unconditional correlation was observed, but market co-movement was high in all periods. The message for the risk manager: the correlation observed on high-volatility days must be interpreted in the context of that period's volatility.",
+      "Klein et al. in the International Review of Financial Analysis (2018) used a BEKK-GARCH model to show that gold acts as a safe haven during stress periods, but Bitcoin behaves in the exact opposite manner, finding positive correlation with bear markets and lacking stable hedging capability. DeMiguel et al. in the Review of Financial Studies (2009) also showed that out of 14 optimization models, none consistently outperformed the simple 1/N rule, because estimation error destroys the benefits of optimization."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three numbers for monitoring true diversification",
+     "t": [
+      "Estimate correlations in two separate regimes: bear market days and bull market days; the bear regime figure is the basis for risk assessment.",
+      "Calculate the diversification ratio and the effective number of bets every month and consider their decline as a warning of hidden concentration.",
+      "Count assets that depend on a single theme, such as semiconductor stocks and AI stocks, as one bet in practice.",
+      "Do not over-rely on complex models for weighting; correlation and return estimation error can destroy the benefits of optimization."
+     ]
+    },
+    {
+     "h": "Example using today's data: Diversification of five assets in two correlation regimes",
+     "t": [
+      "Step 1, the offsetting effect of the recent week: A hypothetical equal-weighted portfolio of S&P 500, gold, and Bitcoin had a 3.38% return in the recent week, while the average absolute movement of the components was 5.71%; gold's contrary movement offset part of the volatility. Over a one-year horizon, this same portfolio had a -18.37% return; diversification does not eliminate directional losses.",
+      "Step 2, calm regime: Five hypothetical assets with 20% annual volatility and 0.2 correlation. The equal-weighted portfolio variance is 144 and its volatility is 12%.",
+      "Step 3, bear regime: If correlation, according to the findings of Longin and Solnik, reaches 0.7 (hypothetical) in a bear market, the variance reaches 304 and volatility reaches 17.44%; meaning 45.33% more risk, without a single asset having changed.",
+      "Step 4, effective number of bets and diversification ratio: In the calm regime, five assets are equivalent to 2.78 independent bets and the diversification ratio is 1.67; in the bear regime, the effective number decreases to 1.32 and the diversification ratio to 1.15. The five-asset portfolio has in practice turned into almost one bet.",
+      "Step 5, translation to USD: For a hypothetical $100,000 portfolio, the loss of two annual standard deviations is $24,000 in the calm regime and $34,880 in the bear regime; the $10,880 difference is the hidden cost of correlation change."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlation estimated in a calm period overstates diversification; the negative tail of the market does not follow a normal distribution and correlation rises precisely when prices fall.",
+      "Volatilities, correlations, and portfolio size in this hypothetical example are illustrative, and the assumption of equal correlation between all pairs is a simplification. Furthermore, part of the increase in correlation on high-volatility days can be the effect of volatility itself and should be measured using adjusted methods. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Estimate the correlation matrix separately for bull and bear days.",
+    "Calculate the portfolio's effective number of independent bets every month.",
+    "Report the diversification ratio alongside portfolio volatility.",
+    "Count assets dependent on a single theme as one bet.",
+    "Adjust the increase in correlation during a high-volatility period by the volatility of that same period."
+   ],
+   "mistakes": [
+    "Equating the number of assets with the level of diversification.",
+    "Using calm-period correlation to measure crisis-period risk.",
+    "Assuming Bitcoin behaves like gold during stock market drops.",
+    "Complete reliance on optimized weights with high-error estimated parameters."
+   ],
+   "terms": [
+    [
+     "Effective Number of Bets",
+     "The number of equivalent perfectly independent assets that would create the same portfolio risk reduction; it decreases as correlation increases."
+    ],
+    [
+     "Diversification Ratio",
+     "The weighted average of asset volatilities divided by portfolio volatility; a figure of 1 means no diversification exists."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "A family of multivariate GARCH models that estimates time-varying correlation using a simple method."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی هاوبەستەیی لەسەر هەمەجۆرکردنی ڕاستەقینەی پۆرتفۆلیۆ",
+   "dek": "فێرکاریی کەمکردنەوەی هەمەجۆرکردنی ڕاستەقینە: فێربن چۆن بەرزبوونەوەی هاوبەستەیی، ژمارەی کاریگەری داراییە سەربەخۆکانی پۆرتفۆلیۆ کەم دەکاتەوە و بە بەکارهێنانی هاوکێشەی لەرەلەری پۆرتفۆلیۆ، ڕێژەی هەمەجۆرکردن و ژمارەی کاریگەری مەرجەکان، مەودای نێوان هەمەجۆرکردنی ڕواڵەتی و ڕاستەقینە لەسەر داتاکانی ئەم هەفتەیەی پشک، زێڕ و بیتکۆین هەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو هەفتەیەی داراییەکان هەر کامیان بە ڕێگای خۆیاندا چوون",
+     "t": [
+      "داتاکانی ماڵپەڕەکە نیشانی دەدەن لەو هەفتەیەی کۆتایی هات بە ٢١ و ٢٢ی دیسەمبەر، پێنوێنی S&P 500 گۆڕانکارییەکی ٥.٢٢ لەسەدی هەبوو، زێڕ -٣.٥ لەسەد و بیتکۆین ٨.٤١ لەسەد؛ بەڵام لە ئاسۆی ساڵێکدا وێنەکە جیاوازە: S&P 500 بە ٨.٤٨ لەسەد، زێڕ بە -١٧.٧٨ لەسەد و بیتکۆین بە -٤٥.٨ لەسەد.",
+      "لە بازاڕی قەرزدا، قازانجی ١٠ ساڵەی ئەمریکا لە هەفتەی کۆتایی هاتوو بە ١٨ی دیسەمبەر ٦ خاڵی بنەڕەتی بەرز بووەوە و گەیشتە ٤.٩٨ لەسەد، لە کاتێکدا S&P 500 نزیکەی ٣.٣ لەسەد و ناسداک ١٠٠ نزیکەی ٥.٨ لەسەد گەشەی کرد. پێش ئەوە، قەرزی پەراوێزی (Margin Debt) لە دوو مانگدا ١١٩.٣ ملیار دۆلار کەمی کرد و پێنوێنی نیوەگەیاندنەکان (Semiconductor) PHLX ١٧.١ لەسەد دابەزی؛ نیشانەیەک لەوەی کە داراییە بە ڕواڵەت جیاوازەکانی بابەتێکی وەبەرهێنان، لە فرۆشتنی ناچاریدا پێکەوە دەجوڵێن.",
+      "کۆمپانیای T. Rowe Price لە دیدگای ٢٠٢٧ی خۆیدا دەنووسێت هاوبەستەیی پشک و قەرز لە ساڵانی ڕابردوودا بە شێوەیەکی بەرچاو بەرز بووەتەوە و گۆڕانکارییە کەمەکانی هەڵاوسان دەتوانێت دیاری بکات کە ئایا ئەم دوو داراییە پێکەوە دەجوڵێن یان نا؛ بە هەڵاوسانی بنەڕەتی ٢.٦ لەسەدی ئەمریکا لە سێپتەمبەردا، هەڵاوسان نزیکەی هەمان مەودای هەستیارە."
+     ]
+    },
+    {
+     "h": "چەمک: هەمەجۆرکردنی ڕواڵەتی بەرامبەر بە ژمارەی کاریگەری مەرجە سەربەخۆکان",
+     "t": [
+      "لە پۆرتفۆلیۆی هاوکێشدا لەگەڵ N دارایی کە لەرەلەری یەکسانی σ و هاوبەستەیی دووانەی یەکسانی ρ هەن، ڤاریانسی پۆرتفۆلیۆ یەکسانە بە σ² لێکدانی کۆی 1/N و (1-1/N)ρ. کاتێک N گەورە دەبێت، بڕگەی یەکەم بەرەو سفر دەچێت و ڤاریانس بەرەو σ²ρ دەچێت؛ واتە هاوبەستەیی ئەو بنمیچەی مەترسییە کە بە زیادکردنی دارایی لەناو ناچێت.",
+      "دوو پێوەر، هەمەجۆرکردنی ڕاستەقینە کورت دەکەنەوە: ڕێژەی هەمەجۆرکردن (Diversification Ratio)، واتە تێکڕای کێشی لەرەلەری داراییەکان دابەشی لەرەلەری پۆرتفۆلیۆ، و ژمارەی کاریگەری مەرجە سەربەخۆکان (Effective Number of Bets) کە لە دۆخی هاوبەستەیی یەکساندا یەکسانە بە N دابەشی 1+(N-1)ρ. هەردووکیان بە بەرزبوونەوەی هاوبەستەیی بچووک دەبنەوە، تەنانەت ئەگەر لیستی داراییەکان گۆڕانکارییان بەسەردا نەیەت.",
+      "هاوبەستەیی جێگیر نییە؛ مۆدێلی هاوبەستەیی مەرجدار و دینامیکی (DCC) لە Engle نەرمی مۆدێلە تاک-گۆڕەکییەکانی GARCH لەگەڵ مۆدێلێکی پارامێتری سادە بۆ هاوبەستەییەکان تێکەڵ دەکات و مەزەندەکردنی بە ڕێگاکانی دوو قۆناغی سادەیە؛ ئامرازێکی گونجاو بۆ چاودێریکردنی ڕۆژانەی هەمان پێوەرەکان."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هاوبەستەیی لە بازاڕی دابەزیندا بەرز دەبێتەوە",
+     "t": [
+      "Longin و Solnik لە Journal of Finance (٢٠٠١) گریمانەی ئاساییبوونی فرەگۆڕەکییان بۆ زنجیرەی نەرێنی بازاڕەکانی پشکی نێودەوڵەتی ڕەت کردەوە، بەڵام نەک بۆ زنجیرەی ئەرێنی. دۆزینەوە سەرەکییەکەیان: هاوبەستەیی نەک بە لەرەلەری بازاڕ، بەڵکو بە ڕەوتی بازاڕەوە بەندە و لە بازاڕە دابەزینەکاندا بەرز دەبێتەوە، نەک لە بازاڕە گەشەسەندووەکاندا.",
+      "Forbes و Rigobon لە Journal of Finance (٢٠٠٢) نیشانیان دا کە هاوکۆلکەکانی هاوبەستەیی بە لەرەلەری بازاڕەوە مەرجدارن و نایەکسانی ڤاریانس تاقیکردنەوەکانی گواستنەوە (Contagion) تووشی هەڵە دەکات؛ دوای ڕێکخستن، بەرزبوونەوەیەک لە هاوبەستەیی بێ-مەرج نەبینرا، بەڵام پێکەوەجوڵانی بازاڕەکان لە هەموو خولەکاندا بەرز بوو. پەیام بۆ بەڕێوەبەری مەترسی: ئەو هاوبەستەییەی لە ڕۆژە پڕلەرەلەرەکاندا دەبینرێت دەبێت بە لەرەلەری هەمان خول لێک بدرێتەوە.",
+      "Klein و هاوکارانی لە International Review of Financial Analysis (٢٠١٨) بە مۆدێلی BEKK-GARCH نیشانیان دا زێڕ لە خولەکانی گوشاردا ڕۆڵی پەناگەی هەیە، بەڵام بیتکۆین ڕەفتارێکی تەواو پێچەوانەی هەیە و لەگەڵ بازاڕە دابەزینەکاندا هاوبەستەیی ئەرێنی پەیدا دەکات و توانای داپۆشینی مەترسی بەردەوامی نییە. DeMiguel و هاوکارانی لە Review of Financial Studies (٢٠٠٩)یش نیشانیان دا لە ١٤ مۆدێلی باشترکردن (Optimization)، هیچ کامیان بە شێوەیەکی بەردەوام لە یاسای سادەی 1/N باشتر نەبوو، چونکە هەڵەی مەزەندەکردن قازانجی باشترکردنەکە لەناو دەبات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە بۆ چاودێریکردنی هەمەجۆرکردنی ڕاستەقینە",
+     "t": [
+      "هاوبەستەییەکان لە دوو ڕژێمی جیاوازدا مەزەندە بکەن: ڕۆژانی بازاڕی دابەزین و ڕۆژانی بازاڕی گەشەسەندن؛ ژمارەی ڕژێمی دابەزین بنەمای هەڵسەنگاندنی مەترسییە.",
+      "ڕێژەی هەمەجۆرکردن و ژمارەی کاریگەری مەرجەکان هەر مانگێک حیساب بکەن و کەمبوونەوەیان بە ئاگاداریی چڕبوونەوەی شاراوە بزانن.",
+      "ئەو داراییانەی کە بە بابەتێکی تاک بەندەن، وەک پشکی نیوەگەیاندنەکان و پشکی زیرەکی دەستکرد، لە کرداردا وەک یەک مەرج هەژماریان بکەن.",
+      "بۆ کێشکردن (Weighting) بە مۆدێلە ئاڵۆزەکان متمانەی زۆر مەکەن؛ هەڵەی مەزەندەکردنی هاوبەستەیی و قازانج دەتوانێت قازانجی باشترکردنەکە لەناو ببات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەمەجۆرکردنی پێنج دارایی لە دوو ڕژێمی هاوبەستەییدا",
+     "t": [
+      "هەنگاوی ١، کاریگەری قەرەبووکەرەوەی هەفتەی ڕابردوو: پۆرتفۆلیۆی گریمانەیی هاوکێش لە S&P 500، زێڕ و بیتکۆین لە هەفتەی ڕابردوودا ٣.٣٨ لەسەد قازانجی هەبوو، لە کاتێکدا تێکڕای بەهای ڕەهای جوڵەی پێکهاتەکان ٥.٧١ لەسەد بوو؛ جوڵەی پێچەوانەی زێڕ بەشێک لە لەرەلەرەکەی پوچەڵ کردەوە. لە ئاسۆی ساڵێکدا هەمان پۆرتفۆلیۆ -١٨.٣٧ لەسەد قازانجی هەبوو؛ هەمەجۆرکردن، زیانی هاو-ئاراستە لەناو نابات.",
+      "هەنگاوی ٢، ڕژێمی ئارام: پێنج دارایی گریمانەیی بە لەرەلەری ساڵانەی ٢٠ لەسەد و هاوبەستەیی ٠.٢. ڤاریانسی پۆرتفۆلیۆی هاوکێش ١٤٤ و لەرەلەرەکەی ١٢ لەسەدە.",
+      "هەنگاوی ٣، ڕژێمی دابەزین: ئەگەر هاوبەستەیی، بەپێی دۆزینەوەکەی Longin و Solnik، لە بازاڕی دابەزیندا بگاتە ٠.٧ (گریمانەیی)، ڤاریانس دەگاتە ٣٠٤ و لەرەلەر دەگاتە ١٧.٤٤ لەسەد؛ واتە ٤٥.٣٣ لەسەد مەترسی زیاتر، بەبێ ئەوەی تەنانەت یەک دارایی گۆڕابێت.",
+      "هەنگاوی ٤، ژمارەی کاریگەری مەرجەکان و ڕێژەی هەمەجۆرکردن: لە ڕژێمی ئارامدا، پێنج دارایی هاوتای ٢.٧٨ مەرجی سەربەخۆن و ڕێژەی هەمەجۆرکردن ١.٦٧ە؛ لە ڕژێمی دابەزیندا، ژمارەی کاریگەر بۆ ١.٣٢ و ڕێژەی هەمەجۆرکردن بۆ ١.١٥ کەم دەبێتەوە. پۆرتفۆلیۆی پێنج دارایی لە کرداردا نزیکەی بووەتە یەک مەرج.",
+      "هەنگاوی ٥، وەرگێڕان بۆ دۆلار: بۆ پۆرتفۆلیۆی گریمانەیی ١٠٠,٠٠٠ دۆلاری، زیانی دوو لادانی پێوانەیی ساڵانە لە ڕژێمی ئارامدا ٢٤,٠٠٠ دۆلار و لە ڕژێمی دابەزیندا ٣٤,٨٨٠ دۆلارە؛ جیاوازی ١٠,٨٨٠ دۆلاری، تێچووی شاراوەی گۆڕانی هاوبەستەیییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "هاوبەستەیی مەزەندەکراو لە خولی ئارامدا، هەمەجۆرکردن زیاتر لە ڕاستی نیشان دەدات؛ زنجیرەی نەرێنی بازاڕ لە دابەشبوونی ئاسایی (Normal Distribution) پەیڕەوی ناکات و هاوبەستەیی بە وردی لە کاتی دابەزیندا بەرز دەبێتەوە.",
+      "لەرەلەرەکان، هاوبەستەییەکان و قەبارەی پۆرتفۆلیۆ لەم نموونە گریمانەییەدان و گریمانەی هاوبەستەیی یەکسان لەنێوان هەموو جووتەکاندا ئاسانکارییە. سەرەڕای ئەوە، بەشێک لە بەرزبوونەوەی هاوبەستەیی لە ڕۆژە پڕلەرەلەرەکاندا دەتوانێت کاریگەری خودی لەرەلەرەکە بێت و دەبێت بە ڕێگاکانی ڕێکخراو هەڵبسەنگێنرێت. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماتریکسی هاوبەستەیی بە جیا بۆ ڕۆژانی گەشەسەندن و دابەزین مەزەندە بکەن.",
+    "ژمارەی کاریگەری مەرجە سەربەخۆکانی پۆرتفۆلیۆ هەر مانگێک حیساب بکەن.",
+    "ڕێژەی هەمەجۆرکردن لە تەنیشت لەرەلەری پۆرتفۆلیۆ ڕاپۆرت بکەن.",
+    "داراییە بەندەکان بە بابەتێکی تاک وەک یەک مەرج هەژمار بکەن.",
+    "بەرزبوونەوەی هاوبەستەیی لە خولی پڕلەرەلەردا لەگەڵ لەرەلەری هەمان خول ڕێک بخەن."
+   ],
+   "mistakes": [
+    "یەک زانینی ژمارەی داراییەکان لەگەڵ بڕی هەمەجۆرکردن.",
+    "بەکارهێنانی هاوبەستەیی خولی ئارام بۆ هەڵسەنگاندنی مەترسی خولی قەیران.",
+    "گریمانەی ئەوەی کە بیتکۆین لە دابەزینی پشکدا وەک زێڕ ڕەفتار دەکات.",
+    "متمانەی تەواو بە کێشە باشترکراوەکان بە پارامێترە مەزەندەکراوە پڕ هەڵەکان."
+   ],
+   "terms": [
+    [
+     "Effective Number of Bets",
+     "ژمارەی هاوتای داراییە تەواو سەربەخۆکان کە هەمان کەمبوونەوەی مەترسی پۆرتفۆلیۆ دروست دەکەن؛ بە بەرزبوونەوەی هاوبەستەیی کەم دەبێتەوە."
+    ],
+    [
+     "Diversification Ratio",
+     "تێکڕای کێشی لەرەلەری داراییەکان دابەشی لەرەلەری پۆرتفۆلیۆ؛ ژمارەی ١ واتە هیچ هەمەجۆرکردنێک بوونی نییە."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "خێزانێک لە مۆدێلەکانی GARCHی فرەگۆڕەکی کە هاوبەستەیی گۆڕاو لە کاتدا بە ڕێگایەکی سادە مەزەندە دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2125,5 +2291,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:55+00:00"
+  }
  }
 }

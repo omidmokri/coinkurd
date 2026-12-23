@@ -401,6 +401,176 @@
      "معامله‌ای که محرک آن جلب توجه است، نه تحلیل؛ مانند خرید پرطرفدارترین نمادهای روز."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Peer Pressure and Social Networks on Decisions",
+   "dek": "Educational guide on quantifying the effect of others' behavior and social media space on trader decision-making; from the information cascade model and its Bayesian calculation to the Cross-Sectional Absolute Deviation (CSAD) index, using this week's data for Bitcoin, Ethereum, and the Fear & Greed Index.",
+   "sections": [
+    {
+     "h": "Context: The Longest Period of Extreme Fear in the Index's History",
+     "t": [
+      "The Crypto Fear & Greed Index, which fluctuates from 0 to 100, hit 5 on December 9; it was 7 the day before, 12 a week prior, and between 29 and 32 a month earlier.",
+      "According to another report, this index has registered below 10 every day from December 4 to December 17, while the previous longest single-digit streak was 8 days, from June 14 to June 21, 2022. In the same report, outflows from Bitcoin funds in the past five trading sessions have exceeded 1 billion USD.",
+      "According to the site's data, Bitcoin closed at 48033.77 USD on December 22, with a 1-week change of 8.41 percent and a 1-month change of −21.6 percent. Ethereum closed at 1546.79 USD with a weekly change of 11.99 percent and a monthly change of −10.3 percent.",
+      "Such indices derive part of their inputs from the media and social sphere and are themselves reshared on social networks; therefore, the scientific question is how the effect of \"seeing others' decisions\" can be isolated and measured."
+     ]
+    },
+    {
+     "h": "Concept: Information Cascade, Attention, and Behavioral Convergence",
+     "t": [
+      "Peer pressure in the financial market has two rational and irrational mechanisms. In the rational mechanism, an individual reads others' behavior as information; Bikhchandani, Hirshleifer, and Welch called this an Information Cascade: a situation where following the behavior of predecessors, while discarding one's private information, becomes optimal.",
+      "In the second mechanism, social networks and applications shape the \"choice set.\" Barber and Odean argued that individual investors only consider stocks to buy that have first caught their attention; meaning attention determines the choice set, and preferences operate only within that set.",
+      "The key characteristic of a cascade is its fragility: because decisions no longer transmit private information, a small public news item can suddenly reverse the direction of collective behavior."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Robinhood to eToro",
+     "t": [
+      "Barber, Huang, Odean, and Schwartz (2022), analyzing Robinhood user data, found that the average 20-day abnormal return for each day's most-purchased stocks is −4.7 percent, and app outages disproportionately reduce trading in high-attention stocks; meaning the platform itself and its trending lists homogenize behavior.",
+      "Kogan et al. (2024), using data from 200,000 retail traders on the eToro platform, showed that those same traders behave as contrarians in stocks and gold but follow a momentum-like strategy in cryptocurrencies; meaning the intensity of following the crowd depends on the asset type.",
+      "Chiang and Zheng (2010), using daily data from 18 countries from 1988 to 2009 and the return dispersion measure, found that in Latin American markets under normal conditions there is no evidence of herding, but in crisis periods there is supportive evidence for the formation of herd behavior in the US and Latin America; furthermore, return dispersion in the US plays a significant role in explaining herding in other markets.",
+      "Da, Engelberg, and Gao (2015), using the internet search volume of millions of households, constructed the FEARS index and found that this index predicts short-term return reversals and temporary increases in volatility; an example that \"collective mood\" is measurable and has a price effect."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Metrics for the Crowd's Effect on Your Decision",
+     "t": [
+      "The first metric, Bayesian posterior probability: Before making any decision influenced by observing others' behavior, separate your private information share from the public information share and see whether your personal signal has practically been ignored.",
+      "The second metric, Cross-Sectional Absolute Deviation of returns (CSAD): The average of the absolute values of each asset's return deviation from the mean return; if dispersion drops relatively during large market movements, it is a sign of collective co-movement.",
+      "The third metric, the root of attention: Record where the trading idea came from: trending list, social channel, or independent analysis. Robinhood evidence shows that attention-driven purchases have had negative average abnormal returns."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Bayesian Cascade and Dispersion of Bitcoin and Ethereum",
+     "t": [
+      "Step 1, Cascade: Assume each trader has a private signal with a hypothetical accuracy of 0.7, and the prior probabilities of a good or bad state are equal. The preceding two individuals have bought (two revealed positive signals) and the third individual's private signal is negative. The likelihood of a good state is 0.147 and of a bad state is 0.063, and the posterior probability of a good state becomes 0.7.",
+      "Result of Step 1: Despite a negative signal, the third individual views the state as good with a probability of 0.7 and buys; from this point onward, their purchase transmits no information and a cascade has formed.",
+      "Step 2, Weekly Dispersion: The average weekly return of the two assets is 10.2 percent and the CSAD is 1.79 percentage points; the ratio of dispersion to the magnitude of market movement is 0.175.",
+      "Step 3, Monthly Dispersion: The average monthly return is −15.95 percent and the CSAD is 5.65 percentage points; its ratio to the movement magnitude is 0.354. In the past week's surge, the two assets were more aligned relative to the movement magnitude. With only two assets, this is merely an educational demonstration, not a formal test of herding.",
+      "Step 4, Attention Effect: If a trader hypothetically places 10,000 USD in the day's most-purchased stock, the average abnormal return of −4.7 percent over 20 days equals −470 USD. Also, the 14-day single-digit streak of the fear index is 1.75 times the previous record of 8 days."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The cascade model is simple and the signal accuracy of 0.7 is hypothetical; in reality, signal accuracy is unknown and heterogeneous, and this exact uncertainty increases the fragility of the cascade.",
+      "The Fear & Greed Index is a composite index and its low level alone does not determine the next price direction; it should not be equated with a trading signal.",
+      "Robinhood and eToro results belong to a specific sample and period, and directly generalizing them to every market and time is an error. This article is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before any trade, write down where the idea came from: independent analysis, trending list, or social channel.",
+    "Record your private signal separately from the crowd's behavior and evaluate its accuracy later.",
+    "Read sentiment indices as background data, not as entry or exit commands.",
+    "During periods of extreme fear or greed, predetermine your position size and leverage.",
+    "Monitor the return dispersion of peer assets to observe collective co-movement."
+   ],
+   "mistakes": [
+    "Interpreting crowd behavior as independent information while it may merely be a cascade.",
+    "Buying a stock or cryptocurrency simply because it has been seen on a trending list or social networks.",
+    "Using two or three assets to draw definitive conclusions about the herd behavior of the entire market.",
+    "Assuming that collective behavior is identical across all assets, whereas eToro demonstrated the difference between stocks and cryptocurrencies."
+   ],
+   "terms": [
+    [
+     "Informational Cascade",
+     "Information cascade; a situation where following predecessors and discarding private information becomes optimal."
+    ],
+    [
+     "CSAD (Cross-Sectional Absolute Deviation)",
+     "The average of the absolute values of asset return deviations from the mean return; a metric for measuring herd behavior."
+    ],
+    [
+     "Attention-Induced Trading",
+     "A trade driven by capturing attention rather than analysis; such as buying the most trending symbols of the day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی فشاری هاوڕێیان و تۆڕە کۆمەڵایەتییەکان لەسەر بڕیارەکان",
+   "dek": "فێرکاریی کەمکردنەوەی کاریگەریی ڕەفتاری کەسانی دیکە و ژینگەی تۆڕە کۆمەڵایەتییەکان لەسەر بڕیاری مامەڵەکار؛ لە مۆدێلی ئاوەڵەی زانیاری و ژمێرکاریی بەیزییەوە تا پێوەرەکانی پەرتەوازەیی گەڕانەوە (CSAD)، بە بەکارهێنانی داتاکانی ئەم هەفتەیەی بیتکۆین، ئیثریەم و پێوەری ترس و تەمەع.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: درێژترین ماوەی ترسی توند لە مێژووی پێوەرەکەدا",
+     "t": [
+      "پێوەری ترس و تەمەعی دراوە دیجیتاڵییەکان (Crypto Fear & Greed Index) کە لە 0 تا 100 دەگۆڕێت، لە 9ی دیسەمبەر گەیشتە 5؛ ڕۆژێک پێشتر 7 و هەفتەیەک پێشتر 12 بوو و مانگێک لەمەوبەر لە نێوان 29 و 32دا بوو.",
+      "بەپێی ڕاپۆرتێکی دیکە، ئەم پێوەرە لە 4 تا 17ی دیسەمبەر هەموو ڕۆژێک لە خوار 10 تۆمار کراوە؛ لە کاتێکدا درێژترین ماوەی تاک-ژمارەی پێشوو 8 ڕۆژ بوو، لە 14 تا 21ی ژوئەنی 2022. لە هەمان ڕاپۆرتدا، دەرچوونی سەرمایە لە سندوقەکانی بیتکۆین لە پێنج دانیشتنی مامەڵەی ڕابردوودا لە 1 ملیار دۆلار تێپەڕیوە.",
+      "لە داتای ماڵپەڕەکەدا، بیتکۆین لە 22ی دیسەمبەر لە 48033.77 دۆلار داخرا؛ بە گۆڕانکاریی 8.41٪ لە هەفتەیەکدا و 21.6-٪ لە مانگێکدا. ئیثریەم لە 1546.79 دۆلار بە گۆڕانکاریی 11.99٪ی هەفتانە و 10.3-٪ی مانگانە داخرا.",
+      "ئەم جۆرە پێوەرانە بەشێک لە زانیارییەکانیان لە ژینگەی میدیایی و کۆمەڵایەتییەوە وەردەگرن و خۆشیان لە تۆڕە کۆمەڵایەتییەکاندا بڵاو دەکرێنەوە؛ بۆیە پرسیارە زانستییەکە ئەوەیە کە کاریگەریی «بینینی بڕیاری کەسانی دیکە» چۆن دەکرێت جیا بکرێتەوە و پێوانە بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: ئاوەڵەی زانیاری، سەرنج و یەکگرتنی ڕەفتار",
+     "t": [
+      "فشاری هاوڕێیان (Peer Pressure) لە بازاڕی داراییدا دوو میکانیزمی عەقڵانی و ناعەقڵانی هەیە. لە میکانیزمی عەقڵانیدا، تاک ڕەفتاری کەسانی دیکە وەک زانیاری دەخوێنێتەوە؛ بیکچەندانی، هیرشلایفەر و وێڵش ئەمەیان ناونا ئاوەڵەی زانیاری (Informational Cascade): دۆخێک کە تێیدا شوێنکەوتنی ڕەفتاری کەسانی پێشوو، بە پشتگوێخستنی زانیارییە تایبەتەکانی خۆی، دەبێتە بژاردەی باشترین.",
+      "لە میکانیزمی دووەمدا، تۆڕە کۆمەڵایەتییەکان و ئەپڵیکەیشنەکان «کۆمەڵەی هەڵبژاردن» پێکدەهێنن. باربەر و ئۆدین مشتومڕیان کرد کە وەبەرهێنەرانی تاک تەنها ئەو پشکانە بۆ کڕین تاوتوێ دەکەن کە سەرەتا سەرنجیان ڕاکێشاوە؛ واتە سەرنج، کۆمەڵەی هەڵبژاردن دیاری دەکات و ئارەزووەکان تەنها لەو کۆمەڵەیەدا کار دەکەن.",
+      "تایبەتمەندیی سەرەکیی ئاوەڵە، ناسکبوون و شکانە: چونکە بڕیارەکان چیتر زانیارییە تایبەتەکان ناگوازنەوە، هەواڵێکی گشتیی بچووک دەتوانێت ئاراستەی ڕەفتاری کۆمەڵگا بە لەناکاو بگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە ڕۆبن‌هودەوە تا eToro",
+     "t": [
+      "باربەر، هوانگ، ئۆدین و شوارتز (2022) لە داتای بەکارهێنەرانی ڕۆبن‌هوددا بۆیان دەرکەوت کە تێکڕای گەڕانەوەی نائاسایی 20 ڕۆژە بۆ پشکە زۆر کڕدراوەکانی هەر ڕۆژێک 4.7-٪ە و پچڕانی خزمەتگوزارییەکانی ئەم ئەپڵیکەیشنە، مامەڵەی پشکە پڕسەرنجەکان بە ڕێژەیەکی نایەکسان کەمدەکاتەوە؛ واتە خودی پلاتفۆرمەکە و لیستە پڕبینەرەکانی، ڕەفتارەکان هاوئاراستە دەکەن.",
+      "کۆگان و هاوکارانی (2024) بە داتای 200,000 مامەڵەکاری تاک لە پلاتفۆرمی eToro نیشانیان دا کە هەمان مامەڵەکاران لە پشک و زێڕدا بە پێچەوانەی ڕەوتی بازاڕ (Contrarian) ڕەفتار دەکەن، بەڵام لە دراوە دیجیتاڵییەکاندا ستراتیژییەکی نزیک لە مۆمێنتۆمیان هەیە؛ واتە چڕیی شوێنکەوتنی کۆمەڵگا بەندە بە جۆری داراییەکە.",
+      "چیانگ و ژێنگ (2010) بە داتای ڕۆژانەی 18 وڵات لە 1988 تا 2009 و پێوەری پەرتەوازەیی گەڕانەوە بۆیان دەرکەوت کە لە بازاڕەکانی ئەمریکای لاتین لە دۆخی ئاساییدا بەڵگەیەک بۆ ڕەفتاری مێگەلی نابینرێت، بەڵام لە قۆناغەکانی قەیراندا بەڵگەی پشتگیریکەر بۆ دروستبوونی ڕەفتاری مێگەلی لە ئەمریکا و ئەمریکای لاتیندا هەیە؛ هەروەها پەرتەوازەیی گەڕانەوە لە ئەمریکادا ڕۆڵی بەرچاوی هەیە لە ڕوونکردنەوەی مێگەلیبوونی بازاڕەکانی دیکە.",
+      "دا، ئینگلبێرگ و گاو (2015) بە قەبارەی گەڕانی ئینتەرنێتی ملیۆنان خێزان، پێوەری FEARS-یان دروست کرد و بۆیان دەرکەوت کە ئەم پێوەرە گەڕانەوە کورتخایەنەکانی قازانج و بەرزبوونەوەی کاتیی نائارامی پێشبینی دەکات؛ نموونەیەک لەوەی کە «کەشوهەوای کۆمەڵگا» پێوانەکراوە و کاریگەریی نرخی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوەر بۆ کاریگەریی کۆمەڵگا لەسەر بڕیاری تۆ",
+     "t": [
+      "پێوەری یەکەم، ئەگەری پاشینی بەیزی: پێش هەر بڕیارێک کە بە بینینی ڕەفتاری کەسانی دیکە دەدرێت، پشکی زانیارییە تایبەتەکانی خۆت لە پشکی زانیارییە گشتییەکان جیا بکەرەوە و بزانە ئایا سیگناڵی کەسیی خۆت بە کردەوە پشتگوێ خراوە.",
+      "پێوەری دووەم، پەرتەوازەیی مەقتاعیی گەڕانەوە (CSAD): تێکڕای بەهای ڕەهای لادانی گەڕانەوەی هەر داراییەک لە تێکڕای گەڕانەوە؛ ئەگەر بە جوڵە گەورەکانی بازاڕ، پەرتەوازەییەکە بە ڕێژەیی کەم بووەوە، نیشانەی هاوجوڵیی کۆمەڵگایە.",
+      "پێوەری سێیەم، ڕەگی سەرنج: تۆماری بکە کە بیرۆکەی مامەڵەکە لە کوێوە هاتووە؛ لیستی پڕبینەر، کەناڵی کۆمەڵایەتی یان شیکاریی سەربەخۆ. بەڵگەکانی ڕۆبن‌هود نیشانی دەدەن کڕینەکانی سەرچاوەگرتوو لە سەرنج، بە تێکڕا گەڕانەوەی نائاسایی نەرێنییان هەبووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاوەڵەی بەیزی و پەرتەوازەیی بیتکۆین و ئیثریەم",
+     "t": [
+      "هەنگاوی 1، ئاوەڵە: گریمانە بکە هەر مامەڵەکارێک سیگناڵێکی تایبەتی بە وردیی گریمانەیی 0.7 هەیە و ئەگەری پێشینی باش یان خراپبوونی دۆخەکە یەکسانە. دوو کەسی پێشوو کڕیویانە (دوو سیگناڵی ئەرێنی ئاشکرا بووە) و سیگناڵی تایبەتی کەسی سێیەم نەرێنییە. ڕاستنیشانکردنی دۆخی باش 0.147 و دۆخی خراپ 0.063ە و ئەگەری پاشینی دۆخی باش دەبێتە 0.7.",
+      "ئەنجامی هەنگاوی 1: کەسی سێیەم سەرەڕای سیگناڵی نەرێنی، بە ئەگەری 0.7 دۆخەکە بە باش دەبینێت و دەکڕێت؛ لەم خاڵەوە بەدواوە کڕینەکەی هیچ زانیارییەک ناگوازێتەوە و ئاوەڵەکە دروست بووە.",
+      "هەنگاوی 2، پەرتەوازەیی هەفتانە: تێکڕای گەڕانەوەی هەفتانەی دوو داراییەکە 10.2٪ە و CSAD یەکسانە بە 1.79 یەکەی سەدی؛ ڕێژەی پەرتەوازەیی بۆ قەبارەی جوڵەی بازاڕ 0.175ە.",
+      "هەنگاوی 3، پەرتەوازەیی مانگانە: تێکڕای گەڕانەوەی مانگانە 15.95-٪ و CSAD یەکسانە بە 5.65 یەکەی سەدی؛ ڕێژەکەی بۆ قەبارەی جوڵەکە 0.354ە. لە بازدانی هەفتەی ڕابردوودا، دوو داراییەکە بەرامبەر بە قەبارەی جوڵەکە هاوئاراستەتر بوون. بە تەنها دوو دارایی ئەمە تەنها نمایشێکی فێرکارییە، نەک تاقیکردنەوەیەکی فەرمیی مێگەلیبوون.",
+      "هەنگاوی 4، کاریگەریی سەرنج: ئەگەر مامەڵەکارێک بە گریمانە 10,000 دۆلار لە پڕکڕدراوترین پشکی ڕۆژ دابنێت، تێکڕای گەڕانەوەی نائاسایی 4.7-٪ لە 20 ڕۆژدا بەرامبەرە بە 470- دۆلار. هەروەها ماوەی 14 ڕۆژەی تاک-ژمارەی پێوەری ترس، 1.75 هێندەی ڕیکۆردی پێشووی 8 ڕۆژەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی ئاوەڵە سادەیە و وردیی سیگناڵی 0.7 گریمانەییە؛ لە ڕاستیدا وردیی سیگناڵەکان نادیار و نایەکسانە و هەر ئەم نادیارییە ناسکبوونی ئاوەڵەکە زیاتر دەکات.",
+      "پێوەری ترس و تەمەع پێوەرێکی تێکەڵاوە و نزمبوونی بە تەنها ئاراستەی داهاتووی نرخ دیاری ناکات؛ نابێت وەک نیشانەیەکی مامەڵەکردن سەیر بکرێت.",
+      "ئەنجامەکانی ڕۆبن‌هود و eToro پەیوەستن بە نموونە و قۆناغێکی دیاریکراوەوە و گشتاندنی ڕاستەوخۆیان بۆ هەر بازاڕ و هەر کاتێک هەڵەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەر مامەڵەیەک بنووسە بیرۆکەکە لە کوێوە هاتووە: شیکاریی سەربەخۆ، لیستی پڕبینەر یان کەناڵی کۆمەڵایەتی.",
+    "سیگناڵی تایبەتی خۆت جیا لە ڕەفتاری کۆمەڵگا تۆمار بکە و دواتر وردییەکەی هەڵسەنگێنە.",
+    "پێوەرەکانی هەست و سۆز وەک داتای بنەما بخوێنەرەوە، نەک وەک فەرمانی چوونەژوورەوە یان دەرچوون.",
+    "لە قۆناغەکانی ترس یان تەمەعی تونددا، قەبارەی پۆزیسیۆن و ئەستۆ (Leverage) لە پێشەوە دیاری بکە.",
+    "پەرتەوازەیی گەڕانەوەی داراییە هاوپۆلەکان چاودێری بکە تا هاوجوڵیی کۆمەڵگا ببینیت."
+   ],
+   "mistakes": [
+    "تەفسیرکردنی ڕەفتاری کۆمەڵگا وەک زانیاریی سەربەخۆ، لە کاتێکدا ڕەنگە تەنها ئاوەڵە بێت.",
+    "کڕینی پشک یان دراوێکی دیجیتاڵی تەنها لەبەر ئەوەی لە لیستی پڕبینەر یان تۆڕە کۆمەڵایەتییەکاندا بینراوە.",
+    "بەکارهێنانی دوو یان سێ دارایی بۆ گەیشتن بە ئەنجامی یەکلاکەرەوە دەربارەی ڕەفتاری مێگەلیی تەواوی بازاڕ.",
+    "گریمانەی ئەوەی کە ڕەفتاری کۆمەڵگا لە هەموو داراییەکاندا یەکسانە، لە کاتێکدا eToro جیاوازیی پشک و دراوی دیجیتاڵی نیشان دا."
+   ],
+   "terms": [
+    [
+     "Informational Cascade",
+     "ئاوەڵەی زانیاری؛ دۆخێک کە تێیدا شوێنکەوتنی کەسانی پێشوو و پشتگوێخستنی زانیارییە تایبەتەکان دەبێتە بژاردەی باشترین."
+    ],
+    [
+     "CSAD (Cross-Sectional Absolute Deviation)",
+     "تێکڕای بەهای ڕەهای لادانی گەڕانەوەی داراییەکان لە تێکڕای گەڕانەوە؛ پێوەرێک بۆ پێوانەکردنی ڕەفتاری مێگەلی."
+    ],
+    [
+     "Attention-Induced Trading",
+     "مامەڵەیەک کە پاڵنەرەکەی ڕاکێشانی سەرنجە، نەک شیکاری؛ وەک کڕینی پڕبینەرترین هێماکانی ڕۆژ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1596,5 +1766,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:04+00:00"
+  }
  }
 }

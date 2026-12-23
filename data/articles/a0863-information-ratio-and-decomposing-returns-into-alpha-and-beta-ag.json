@@ -414,6 +414,182 @@
      "انحراف معیار تفاوت بازده پرتفوی و شاخص مرجع."
     ]
    ]
+  },
+  "en": {
+   "title": "Information Ratio and Return Decomposition to Alpha and Beta Against the Benchmark Index",
+   "dek": "Learn how to decompose a portfolio's return against a benchmark index into its beta component and alpha component, and use the Information Ratio to assess whether excess return represents repeatable skill or merely higher market risk.",
+   "sections": [
+    {
+     "h": "Contextual Background: A Year Where Outperformance Against the Index Was Predominantly Driven by Beta",
+     "t": [
+      "According to recorded site data up to December 21, 2026, the S&P 500 closed at 7349.16 with a one-year return of 8.48%; over the same period, the Nasdaq 100 outperformed with 11.51%. Any portfolio heavily weighted in technology stocks appeared \"better than the market\" on paper, but the core question is what portion of this outperformance stemmed from astute stock selection versus simply taking on higher systematic risk.",
+      "Capital flows reflect this same concentration: in 2026, approximately 2 trillion USD flowed into US exchange-traded funds, with 41 USD flowing to large-cap companies for every 1 USD allocated to small-cap firms. In such a market, comparing raw returns directly against the benchmark index easily leads to misinterpretation.",
+      "The SPIVA report for the first half of 2026 also recalls that 67% of US large-cap active equity funds lagged behind the S&P 500 in the first six months of the year; this ratio reaches 92.61% over a twenty-year horizon."
+     ]
+    },
+    {
+     "h": "Concept: Jensen's Alpha, Active Return, and the Information Ratio",
+     "t": [
+      "In the single-factor model, the portfolio's excess return (return minus the risk-free rate) is decomposed into two components: beta multiplied by the benchmark's excess return, and an intercept which Jensen defined as the \"average incremental return per unit of time\" resulting \"purely from the manager's ability to forecast prices\"—namely, Jensen's alpha.",
+      "Active return is the simple difference between the portfolio return and the benchmark return, while tracking error is the standard deviation of this difference. The Information Ratio is active return divided by tracking error. Goodwin demonstrated that the simplest definition of this ratio is most useful for investors and linked it to the t-statistic: the annualized Information Ratio multiplied by the square root of the number of years yields approximately the t-statistic for the significance of active return.",
+      "If a portfolio's beta exceeds one, a portion of the active return is merely compensation for additional beta. To isolate skill, calculate the Information Ratio once on raw active return and once on beta-adjusted alpha."
+     ]
+    },
+    {
+     "h": "Research Evidence: Scarce Skill, Heavy Constraints, Error-Prone Statistics",
+     "t": [
+      "By examining 115 mutual funds over the 1945 to 1964 period, Jensen concluded that these funds on average failed to forecast prices well enough to outperform a \"buy-and-hold\" market strategy.",
+      "Clarke, De Silva, and Thorley generalized Grinold's Fundamental Law of Active Management using the \"Transfer Coefficient\": in an unconstrained world this coefficient is 1.0, but practical constraints reduce it to a range of 0.3 to 0.8, meaning a large portion of the manager's insight is never transferred to portfolio weights.",
+      "Berk and Green explain that even in the presence of skill, competition for capital capture and diminishing returns to scale eliminate outperformance, a finding consistent with their calibration showing that 80% of managers at least cover their costs. Pástor, Stambaugh, and Taylor also confirm diminishing returns at the industry level.",
+      "Baker, Bradley, and Wurgler demonstrate that the mandate to beat a fixed benchmark steers managers away from low-beta stocks with high alpha; and Lo warns that serial correlation in monthly returns can overestimate the annualized Sharpe ratio by up to 65 percent—the exact same risk applies to the annualized Information Ratio."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Separate Skill from Risk",
+     "t": [
+      "Step One: Select the correct benchmark index; evaluating a technology-focused portfolio against the S&P 500 incorrectly attributes a portion of beta and style to alpha.",
+      "Step Two: Estimate beta and Jensen's alpha using a regression of monthly excess returns, and decompose active return into the \"additional beta share\" and the \"alpha share\".",
+      "Step Three: Calculate the Information Ratio on both active return and alpha, converting it to a t-statistic to determine how many years of data are required.",
+      "Step Four: Ground your expectations realistically using the Fundamental Law: the Information Ratio is approximately equal to the Transfer Coefficient multiplied by the Information Coefficient (IC) multiplied by the square root of breadth (the number of independent decisions)."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Nasdaq 100 as an \"Active Portfolio\" Against the S&P 500",
+     "t": [
+      "Assume a portfolio achieved exactly the one-year return of the Nasdaq 100, which is 11.51%, and its benchmark index is the S&P 500 at 8.48%. The raw active return equals 3.03 percentage points.",
+      "Assuming a 4% risk-free rate and an assumed beta of 1.15, the portfolio's excess return is 7.51% and the benchmark's excess return is 4.48%. The beta component is 5.152% and Jensen's alpha is 2.358%. The additional beta share (0.15 multiplied by 4.48) equals 0.672%, and its sum with alpha precisely equals 3.03; meaning roughly 22% of the apparent outperformance was merely reward for higher beta.",
+      "With an assumed tracking error of 6%, the Information Ratio on active return is 0.505 and on alpha is 0.393. Because the t-statistic is roughly the Information Ratio multiplied by the square root of years, achieving a t-statistic of 2 with a ratio of 0.505 requires approximately 15.68 years of data.",
+      "In the Fundamental Law, assuming an Information Coefficient of 0.05 and a breadth of 100 independent decisions per year (with a square root of 10), the theoretical Information Ratio is 0.5; with an assumed Transfer Coefficient of 0.6, which falls within the reported 0.3 to 0.8 range, it drops to 0.3."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "A high Information Ratio in a single year, given estimation error and return autocorrelation, is insufficient proof of skill; if only 7.39% of large-cap funds outperformed the index over a twenty-year horizon, the prior probability of persistent skill is low.",
+      "Omid Dabbaghchi Mokri has expressed this point as follows: “Professional traders don't make money by predicting; they survive by being ready for their predictions to be wrong.” In performance measurement as well, tracking error is equal in magnitude to forecasting error and must be accounted for prior to drawing conclusions.",
+      "An inappropriate benchmark index, unstable beta in volatile markets, and ignoring fees are three primary sources of illusory alpha. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The benchmark index is consistent with the portfolio's style and beta.",
+    "Active return has been decomposed into the additional beta share and Jensen's alpha.",
+    "The Information Ratio has been calculated for both active return and alpha.",
+    "The t-statistic and the required period length for statistical significance have been estimated.",
+    "Return autocorrelation has been examined prior to annualization."
+   ],
+   "mistakes": [
+    "Attributing outperformance driven by higher market beta in a bull market to manager skill.",
+    "Judging skill based on a single year of a favorable Information Ratio.",
+    "Ignoring portfolio constraints that depress the Transfer Coefficient.",
+    "Extrapolating past performance into the future without accounting for diminishing returns to scale."
+   ],
+   "terms": [
+    [
+     "Information Ratio",
+     "Active return divided by tracking error; a measure of active risk efficiency relative to the benchmark index."
+    ],
+    [
+     "Jensen's Alpha",
+     "The intercept from the regression of portfolio excess return on market excess return; the portion of return not explained by beta."
+    ],
+    [
+     "Transfer Coefficient",
+     "The degree to which manager forecasts are translated into actual portfolio weights in the generalized Fundamental Law."
+    ],
+    [
+     "Tracking Error",
+     "The standard deviation of the difference between portfolio return and the benchmark index return."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی زانیاری و شیکردنەوەی قازانج بۆ ئەلفا و بتا لە بەرانبەر پاوانی پێوەردا",
+   "dek": "فێربە کە چۆن قازانجی پۆرتفۆلیۆیەک لە بەرانبەر پاوانی پێوەردا بۆ پشکی بتا و پشکی ئەلفا لێک جیادەکەیتەوە و بە ڕێژەی زانیاری (Information Ratio) دەپێویت کە ئایا قازانجی زیادە، شارەزایی دووبارەبووەوەیە یان تەنها مەترسییەکی زیاتری بازاڕە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو ساڵەی کە سەرکەوتن بەسەر پاواندا زیاتر لە ڕەگەزی بتا بوو",
+     "t": [
+      "لە داتای تۆمارکراوی ماڵپەڕەکەدا تا ٢١ی کانوونی یەکەمی ٢٠٢٦، پاوانی S&P 500 لەسەر ٧٣٤٩.١٦ یەکە داخراوە و قازانجی یەک ساڵی ٨.٤٨% بووە؛ لە هەمان ماوەدا ناسداک ١٠٠ بە ١١.٥١% پێش کەوتووە. هەر سەبەتەیەک کە کێشی زیاتری لە پشکەکانی تەکنەلۆجیادا هەبووە، لەسەر کاغذ «لە بازاڕ باشتر» بووە، بەڵام پرسیاری سەرەکی ئەوەیە کە چ بەشێک لەم سەرکەوتنە لە هەڵبژاردنی هۆشیارانەوە هاتووە و چ بەشێک تەنها لە قبووڵکردنی مەترسی سیستماتیکی زیاتر.",
+      "ڕێڕەوی سەرمایەش هەمان تەرکیز نیشان دەدات: لە ساڵی ٢٠٢٦دا نزیکەی ٢ تریلیۆن دۆلار هاتە ناو سندووقە ئاڵوگۆڕکراوەکانی ئەمریکاوە و لە بەرانبەر هەر ١ دۆلارێک کە بۆ سندووقی کۆمپانیا بچووکەکان ڕۆیشتووە، ٤١ دۆلار بۆ کۆمپانیا گەورەکان گەیشتووە. لە چنین بازاڕێکدا، بەراوردکردنی قازانجی خام لەگەڵ پاوانی پێوەردا بە ئاسانی هەڵخەڵەتێنەر دەبێت.",
+      "ڕاپۆرتی SPIVAی نیوەی ساڵی ٢٠٢٦یش بیرخستنەوەیە کە ٦٧%ی سندووقە چالاکەکانی پشکی گەورەی ئەمریکا لە شەش مانگی یەکەمی ساڵدا لە S&P 500 دواکەوتوون؛ ئەم ڕێژەیە لە ئاسۆی بیست ساڵیدا دەگاتە ٩٢.٦١%."
+     ]
+    },
+    {
+     "h": "چەمک: ئەلفای جنسن، قازانجی چالاک و ڕێژەی زانیاری",
+     "t": [
+      "لە مۆدێلی تاک-عاملی، قازانجی زیادەی پۆرتفۆلیۆ (قازانج کەمکردنەوەی ڕێژەی بێ مەترسی) دابەش دەبێت بۆ دوو بەش: بتا ضربدر قازانجی زیادەی پاوانی پێوەر، و پانییەک لە خاڵی سەرەتاوە کە جنسن بە «قازانجی زیادبوونی ناونجی لە یەکە کاتدا» پێناسەی کرد کە «تەنها دەگەڕێتەوە بۆ توانای بەڕێوەبەر لە پێشبینیکردنی نرخەکاندا»؛ هەمان ئەلفای جنسن.",
+      "قازانجی چالاک (Active Return) جیاوازی سادەی قازانجی پۆرتفۆلیۆ و پاوانە و ڕێڕەوی هەڵە (Tracking Error) لادانی پێوانەیی همین جیاوازییە. ڕێژەی زانیاری، قازانجی چالاک دابەش بە ڕێڕەوی هەڵەیە. گۆدوین پیشانی دا کە سادەترین پێناسەی ئەم ڕێژەیە بۆ سەرمایەگوزار بەسوودترە و پەیوەندی بە ئاماری t کرد: ڕێژەی زانیاری ساڵانە ضربدر ڕەگی ژمارەی ساڵەکان نزیکەی هەمان ئاماری tیە بۆ ماناداربوونی قازانجی چالاک.",
+      "ئگەر بتای پۆرتفۆلیۆ زیاتر لە یەک بێت، بەشێک لە قازانجی چالاک تەنها پاداشتی بتای زیادەیە. بۆ جیابردنەوەی شارەزایی، ڕێژەی زانیاری جارێک لەسەر قازانجی چالاکی خام و جارێک لەسەر ئەلفای ڕێکخراو بە بتا حساب بکە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: شارەزایی دەگمەن، مەرجی زۆر، ئاماری پرهەڵە",
+     "t": [
+      "جنسن بە لێکۆڵینەوە لە ١١٥ سندووقی سەرمایەگوزاری لە ماوەی ١٩٤٥ تا ١٩٦٤ گەیشتە ئەو ئەنجامەی کە ئەم سندووقە بە شێوەی ناونجی نەیانتوانیوە نرخەکان بە شێوازێک پێشبینی بکەن کە لە سیاسەتی «کڕینی بازاڕ و ڕاگرتن» باشتر کار بکەن.",
+      "کلارک، دێسیلوا و تورلی یاسای بنیادی بەڕێوەبەری چالاکی گرینۆڵیان بە «ضریبی گواستنەوە» (Transfer Coefficient) فراوان کرد: لە جیهانی بێ مەرجدا ئەم ضریبە ١.٠یە، بەڵام مەرجە کردارییەکان دەیبەنە بازنەی ٠.٣ تا ٠.٨؛ واتە بەشێکی گەورەی زانیاری بەڕێوەبەر هەرگیز بۆ کێشەکانی پۆرتفۆلیۆ نگواسترێتەوە.",
+      "بەرک و گرین ڕوون دەکەنەوە کە تەنانەت لەگەڵ بوونی شارەزاییشدا، ڕکابەری لە ڕکێشکردنی سەرمایە و قازانجی کەمبووەوەی قەبارە، سەرکەوتن لەناو دەبات؛ بە شێوازێک کە کالیبراسیۆنیان لەگەڵ زۆرینەی ٨٠ درەدی بەڕێوەبەرەکان کە کەمتر تێچوویان دەردێنن سازگارە. پۆستۆر، ئێستامبا و تیلوڕیش قازانجی کەمبووەوە لە ئاستی پیشەسازیدا پشتڕاست دەکەنەوە.",
+      "باکەر، برادلی و ڤێرگۆلەر پیشانی دەن خۆ ناچارکردن بە تێکشکاندنی پاوانی جێگیر، بەڕێوەبەرەکان لە پشکە کەم-بتاکان بە ئەلفای بەرز دوور دەخاتەوە؛ و لۆ هۆشداری دەدات کە خۆهەمبەستەی قازانجە مانگانەکان دەتوانێت ڕێژەی شارپی ساڵانە تا ٦٥ درصد زیادتر پێشبینی بکات؛ همین مەترسییە بۆ ڕێژەی زانیاری ساڵانەکراویش بەرقەرارە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو لە لێکجیاکردنەوەی شارەزایی لە مەترسی",
+     "t": [
+      "هەنگاوی یەکەم: پاوانی پێوەری ڕاست هەڵبژێرە؛ پۆرتفۆلیۆی تەکنەلۆجیا-محوەر لەگەڵ S&P 500 پێوانەکردن، بەشێک لە بتا و شێواز بە هەڵە وەک ئەلفا پیشان دەدات.",
+      "هەنگاوی دووەم: بە ڕەگرسیۆنی قازانجە زیادە مانگانەکان، بتا و ئەلفای جنسن خەمڵێنە و قازانجی چالاک بۆ «پشکی بتای زیادە» و «پشکی ئەلفا» لێک جیابکەرەوە.",
+      "هەنگاوی سێیەم: ڕێژەی زانیاری هەم لەسەر قازانجی چالاک و هەم لەسەر ئەلفا حساب بکە و بیوەڕێنە بۆ ئاماری t تا دیار بێت چەند ساڵ داتا پێویستە.",
+      "هەنگاوی چوارەم: بە یاسای بنیادی، چاوەڕوانی خۆت ڕاستەقینە بکە: ڕێژەی زانیاری نزیکەی یەکسانە بە ضریبی گواستنەوە ضربدر ضریبی زانیاری (IC) ضربدر ڕەگی پانی (ژمارەی بڕیارە سەربەخۆکان)."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ناسداک ١٠٠ وەک «پۆرتفۆلیۆیەکی چالاک» لە بەرانبەر S&P 500",
+     "t": [
+      "دابنێ پۆرتفۆلیۆیەک بە وردی قازانجی یەک ساڵی ناسداک ١٠٠ واتە ١١.٥١%ی هەبووبێت و پاوانی پێوەرەکەی S&P 500 بێت بە ٨.٤٨%. قازانجی چالاکی خام یەکسانە بە ٣.٠٣ یەکەی درصد.",
+      "بە ڕێژەی بێ مەترسی خەیاڵی ٤% و بتای خەیاڵی ١.١٥، قازانجی زیادەی پۆرتفۆلیۆ ٧.٥١% و قازانجی زیادەی پاوان ٤.٤٨%ە. پشکی بتا ٥.١٥٢% و ئەلفای جنسن ٢.٣٥٨% دەبێت. پشکی بتای زیادە (٠.١٥ ضربدر ٤.٤٨) یەکسانە بە ٠.٦٧٢% و کۆکردنەوەی لەگەڵ ئەلفادا بە وردی هەمان ٣.٠٣ دروست دەکات؛ واتە نزیکەی ٢٢% لە سەرکەوتنی ڕواڵەتی تەنها پاداشتی بتای زیاتر بووە.",
+      "بە ڕێڕەوی هەڵەی خەیاڵی ٦%، ڕێژەی زانیاری لەسەر قازانجی چالاک ٠.٥٠٥ و لەسەر ئەلفا ٠.٣٩٣یە. لەبەر ئەوەی ئاماری t نزیکەی ڕێژەی زانیاری ضربدر ڕەگی ساڵەکانە، بۆ گەیشتن بە tی یەکسان بە ٢ بە ڕێژەی ٠.٥٠٥ نزیکەی ١٥.٦٨ ساڵ داتا پێویستە.",
+      "لە یاسای بنیادیدا، ئەگەر ضریبی زانیاری خەیاڵی ٠.٠٥ و پانیی خەیاڵی ١٠٠ بڕیاری سەربەخۆ لە ساڵێکدا بێت (ڕەگەکەی ١٠)، ڕێژەی زانیاری تێریۆتیکی ٠.٥ە؛ بە ضریبی گواستنەوەی خەیاڵی ٠.٦ کە لە بازنەی ڕاپۆرتکراوی ٠.٣ تا ٠.٨دایە، بۆ ٠.٣ کەم دەبێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆتیان لێ بپارێزیت",
+     "t": [
+      "ڕێژەی زانیاری بەرز لە ساڵێکدا، بە ڕەچاوکردنی هەڵەی خەمڵاندن و خۆهەمبەستەی قازانجەکان، گەواهیی بەشەس بۆ شارەزایی نییە؛ ئەگەر لە ئاسۆی بیست ساڵیدا تەنها ٧.٣٩%ی سندووقە گەورەکان لە پاوان پێش کەوتوون، ئەگەری پێشینەی شارەزایی بەردەوام نزمە.",
+      "ئومێد دەباغچی مکری ئەم خاڵەی بەم شێوەیە دەربڕیوە: «تریدەری پرۆفیشناڵ بە پێشبینی پارە پەیدا ناکات؛ بە ئامادەبوون بۆ هەڵەدەرچوونی پێشبینییەکەی زیندوو دەمێنێتەوە.» لە پێوانەکردنی کارکردنیشدا، ڕێڕەوی هەڵە هەمان ئەندازەی هەڵەی پێشبینییە و دەبێت پێش ئەنجام ببینرێت.",
+      "پاوانی پێوەری نەگونجاو، بتای نەگیر لە بازاڕە پڕ لە نۆسەکاندا و فەرامۆشکردنی کرێ، سەرچاوە سەرەکییەکانی ئەلفای درۆزنن. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پاوانی پێوەر لەگەڵ شێواز و بتای پۆرتفۆلیۆدا هاوئاهەنگە.",
+    "قازانجی چالاک بۆ پشکی بتای زیادە و ئەلفای جنسن لێک جیابووەوە.",
+    "ڕێژەی زانیاری هەم لەسەر قازانجی چالاک و هەم لەسەر ئەلفا هەژمار کراوە.",
+    "ئاماری t و درێژایی ماوەی پێویست بۆ ماناداربوون خەمڵێنراوە.",
+    "خۆهەمبەستەی قازانجەکان پێش ساڵانەکردن لێکۆڵینەوەی بۆ کراوە."
+   ],
+   "mistakes": [
+    "سەرکەوتنی بەرهەم هاتوو لە بتای زیاتر لە بازاڕی بەرزبووەوەدا بە شارەزایی بەڕێوەبەر دابنێیت.",
+    "دادگاییکردن لەسەر شارەزایی لەسەر بنەمای یەک ساڵ ڕێژەی زانیاری باش.",
+    "فەرامۆشکردنی مەرجەکانی پۆرتفۆلیۆ کە ضریبی گواستنەوە دابەزێنێت.",
+    "گواستنەوەی کارکردنی ڕابردوو بۆ داهاتوو بێ ڕەچاوکردنی قازانجی کەمبووەوەی قەبارە."
+   ],
+   "terms": [
+    [
+     "Information Ratio",
+     "قازانجی چالاک دابەش بە ڕێڕەوی هەڵە؛ پێوەری کارایی مەترسی چالاک لە بەرانبەر پاوانی پێوەردا."
+    ],
+    [
+     "Jensen's Alpha",
+     "پانی لە خاڵی سەرەتای ڕەگرسیۆنی قازانجی زیادەی پۆرتفۆلیۆ لەسەر قازانجی زیادەی بازاڕ؛ بەشێک لە قازانج کە بتا ڕوونی ناکاتەوە."
+    ],
+    [
+     "Transfer Coefficient",
+     "ڕێژەی گواستنەوەی پێشبینییەکانی بەڕێوەبەر بۆ کێشە ڕاستەقینەکانی پۆرتفۆلیۆ لە یاسای بنیادی فراوانکراودا."
+    ],
+    [
+     "Tracking Error",
+     "لادانی پێوانەیی جیاوازی قازانجی پۆرتفۆلیۆ و پاوانی پێوەر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1613,5 +1789,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:12+00:00"
+  }
  }
 }

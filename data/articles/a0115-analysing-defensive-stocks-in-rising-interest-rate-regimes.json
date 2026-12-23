@@ -385,6 +385,178 @@
      "سهامی با جریان نقدی پایدار و تقسیم سود بالا که قیمتش مانند اوراق قرضه به نرخ تنزیل حساس است."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of defensive stocks in interest rate hike regimes",
+   "dek": "Understand that defensive stocks face two opposing forces during periods of rising interest rates: low beta versus growth and high sensitivity to the discount rate; and learn how to quantify their impact using the surprise component of the Federal Reserve's decision.",
+   "sections": [
+    {
+     "h": "Context: December rate hike and the lag of consumer staples",
+     "t": [
+      "On December 9, the Federal Reserve raised rates by a quarter of a percentage point and signaled it might raise rates twice more in 2027; the estimate for the neutral rate also rose from 3.2 to 3.4 percent. However, the S&P 500 index changed by only 0.37 points, or 0.01 percent, that day and closed at 7,257.45.",
+      "The median projection of committee members for the federal funds rate is 4.1 percent at the end of 2026 and 4.6 percent at the end of 2027, while the long-term rate is estimated at 3.4 percent. The 10-year Treasury yield was 5.02 percent on December 21, and the market was pricing in an 85 percent probability of another 25-basis-point hike in January.",
+      "In the week ending December 18, the technology fund (XLK) rose 7.32 percent and the S&P 500 fund (SPY) rose 2.22 percent, but the consumer staples fund (XLP) fell 2.10 percent. The S&P 500 index reached 7,349.16 on December 21, and the VIX volatility index closed at 17.0 with a -52.63 percent change over one month; meaning the market had moved out of a defensive state."
+     ]
+    },
+    {
+     "h": "Concept: Low beta versus high duration",
+     "t": [
+      "Defensive stocks, namely consumer staples, utilities, and healthcare, have inelastic demand and stable cash flows, and therefore exhibit a low beta relative to the economic cycle. The SPLV fund, which selects the 100 low-volatility stocks of the S&P 500, has allocated about 27 percent of its weight to utilities.",
+      "But this same cash flow stability makes these stocks \"bond proxies\": their value is more dependent on the discount rate than on earnings growth. In a rate-hike regime, two forces compete: low beta protects defensive stocks against growth shocks, but the high duration of their cash flows makes them vulnerable to rising yields.",
+      "The right question is not \"whether rates will rise,\" but rather what portion of the rate hike was already priced in and which force, growth or discount rate, is the primary driver of the surprise."
+     ]
+    },
+    {
+     "h": "Research evidence: The surprise matters, not the decision itself",
+     "t": [
+      "Kuttner, using federal funds futures data, decomposed the target rate change into an expected and a surprise component: the bond rate reaction to the expected component is effectively zero, while it is large and significant to the surprise component.",
+      "Bernanke and Kuttner applied the same method to the stock market: an unexpected 25-basis-point reduction in the target rate is associated with about a 1 percent increase in broad stock indices, and the largest share of this reaction comes from changes in expected excess returns, i.e., the risk premium, not from changes in expected earnings.",
+      "Frazzini and Pedersen showed that low-beta stocks have higher risk-adjusted returns, but when financing constraints tighten, the return of the \"Betting Against Beta\" (BAB) factor is low and betas compress toward 1. Baker, Bradley, and Wurgler also explained the outperformance of low-beta and low-volatility stocks through the benchmark-driven constraints of institutional managers.",
+      "Practical implication: In the tightening phase of financial conditions, the historical advantage of low-beta stocks may temporarily weaken; thus, being \"defensive\" is not a guarantee of outperformance in every rate-hike regime."
+     ]
+    },
+    {
+     "h": "Analytical framework / Application: Decomposing the growth effect and the rate effect",
+     "t": [
+      "Construct the surprise component: Read the priced-in probability of a rate hike from the futures market and take the surprise as the difference between the actual decision and the weighted expectation.",
+      "Measure the reaction of each sector in the event window (announcement day) relative to the surprise, not the decision itself.",
+      "Estimate the beta of each sector separately relative to the market and relative to the change in the 10-year yield to determine whether the dominant risk is growth or the discount rate.",
+      "Separate utilities from staples and healthcare; the financial leverage and high dividend payout of utilities increase their rate sensitivity.",
+      "Monitor the regime with three indicators: the rate path in committee projections, the gap of the long-term yield from the neutral rate, and the VIX level."
+     ]
+    },
+    {
+     "h": "Example based on today's data: December surprise and January scenario",
+     "t": [
+      "Before the December meeting, the probability of a 25-basis-point hike was priced at 96.3 percent; thus, the weighted expectation was 24.075 basis points and the surprise component was only 0.925 basis points.",
+      "With the Bernanke and Kuttner coefficient (about 1 percent per 25 basis points of surprise), the expected impact on the index was about -0.037 percent; the actual change in the S&P 500 that day was 0.01 percent. This means the decision was almost entirely priced in.",
+      "January scenario with an 85 percent probability: If the hike occurs, the surprise is 3.75 basis points and the approximate impact is -0.15 percent; if it does not occur, the surprise is -21.25 basis points and the approximate impact is +0.85 percent. The reaction is asymmetric and the larger part of the risk is in the less probable scenario.",
+      "For a hypothetical portfolio with a beta of 0.6 relative to the market, the impact of the second scenario would be about 0.51 percent, provided that the beta remains constant; which, according to Frazzini and Pedersen's findings, is not guaranteed in a tightening financing phase.",
+      "Weekly relative performance: XLP lagged SPY by about -4.32 percentage points and XLK by 9.42 percentage points. The gap of the 10-year yield (5.02 percent) from the committee's long-term rate (3.4 percent) is also 1.62 percentage points; a pressure that directly affects bond-proxy stocks."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The largest stock reaction comes from changes in the risk premium, not earnings; therefore, even stocks with stable earnings are repriced during contractionary surprises.",
+      "Low-volatility stocks fell much less than the index in the 2022 downturn, but this is the result of a specific regime; the sectoral composition of funds also changes and the weight of technology in them may rise.",
+      "Sector labels do not replace measuring actual sensitivity to rates and growth; re-estimate betas with fresh data and also model the less probable scenario. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have read the priced-in probability of the next decision before the meeting.",
+    "I have measured reactions relative to the surprise component, not the decision itself.",
+    "I have estimated market beta and sensitivity to the 10-year yield separately for each sector.",
+    "I have analyzed utilities separately from other defensive sectors.",
+    "I have also calculated the less probable and asymmetric scenario."
+   ],
+   "mistakes": [
+    "Assuming that defensive stocks outperform the market in every rate hike.",
+    "Ignoring the bond-proxy nature of utilities and their sensitivity to long-term yields.",
+    "Using a constant historical beta in a period when financing conditions are tightening.",
+    "Interpreting the announcement day reaction without considering prior market expectations."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "The difference between the central bank's actual decision and the expectation that was already priced into futures contracts."
+    ],
+    [
+     "Betting Against Beta (BAB)",
+     "A factor that buys leveraged low-beta stocks and sells high-beta stocks; its return is weak in a financing crunch."
+    ],
+    [
+     "Bond Proxy",
+     "Stocks with stable cash flows and high dividend payouts whose price is sensitive to the discount rate like a bond."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێداچوونەوەی ڕەفتاری پشکە بەرگریکارەکان لە مەرجەکانی بەرزکردنەوەی ڕێژەی سووددا",
+   "dek": "تێبگە لەوەی کە پشکە بەرگریکارەکان لە ماوەی بەرزکردنەوەی ڕێژەی سووددا دەکەونە ژێر کاریگەری دوو هێزی دژبەکترەوە: بێتاکی نزم لە بەرامبەر گەشەدا و هەستیاریی بەرزی بۆ ڕێژەی داشکاندن؛ و فێربە کە بە بەشی سەرسووڕهێنەری بڕیارەکەی فیدراڵ ڕێزێڤ کاریگەرییەکەی بە شێوەی ژمارەیی دیاری بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی ڕێژەی مانگی کانوونی یەکەم و دواکەوتنی کاڵا بنەڕەتییەکان",
+     "t": [
+      "فیدراڵ ڕێزێڤ لە 9ی کانوونی یەکەمدا ڕێژەی سوودی بە یەک لەسەر چواری یەکەی لە سەدا بەرزکردەوە و ئاماژەی بەوە دا کە ڕەنگە لە 2027دا دوو جار تر ڕێژەی سوود بەرز بکاتەوە؛ خەمڵاندنی ڕێژەی بێلایەنیش گەیشتە 3.2 بۆ 3.4 لە سەدا. لەگەڵ ئەوەشدا، پێوەرەی S&P 500 لەو ڕۆژەدا تەنها 0.37 یەکە، واتە 0.01 لە سەدا، گۆڕانکاری بەسەردا هات و لەسەر 7,257.45 داخرا.",
+      "ناوەندی پێشبینیی ئەندامانی کۆمیتە بۆ ڕێژەی سوودی فیدراڵی 4.1 لە سەدا لە کۆتایی 2026 و 4.6 لە سەدا لە کۆتایی 2027 دایە، لە کاتێکدا ڕێژەی درێژخایەن بە 3.4 لە سەدا خەمڵێنراوە. قازانجی گەنجینەی 10 ساڵە لە 21ی کانوونی یەکەمدا 5.02 لە سەدا بوو و بازار ئەگەری 85 لە سەدایی بۆ بەرزکردنەوەیەکی تری 25 خاڵی بنەمایی لە مانگی کانوونی دووەمدا نرخدان بۆ دەکرد.",
+      "لەو هەفتەیەی کە لە 18ی کانوونی یەکەم کۆتایی هات، سندوقی تەکنەلۆژیا (XLK) 7.32 لە سەدا و سندوقی S&P 500 (SPY) 2.22 لە سەدا بەرزبوونەوە، بەڵام سندوقی کاڵا بنەڕەتییەکانی بەکاربەر (XLP) 2.10 لە سەدا دابەزی. پێوەرەی S&P 500 لە 21ی کانوونی یەکەمدا گەیشتە 7,349.16 و پێوەرەی نوسانی VIX بە گۆڕانکارییەکی -52.63 لە سەدایی لە ماوەی مانگێکدا لەسەر 17.0 داخرا؛ واتە بازار لە دۆخی بەرگریکاری دەرچووبوو."
+     ]
+    },
+    {
+     "h": "موشتەقەکان و چەمک: بێتاکی نزم لە بەرامبەر ماوەی درێژی بەرزدا",
+     "t": [
+      "پشکە بەرگریکارەکان، واتە کاڵا بنەڕەتییەکانی بەکاربەر، خزمەتگوزارییە گشتییەکان (Utilities) و تەندروستی و دەرمان، داواکاریی کەم-کشاو و نەختی سەقامگیریان هەیە و بۆیە بێتاکێکی نزم بەرامبەر سووڕی ئابووری دەردەخەن. سندوقی SPLV کە 100 پشکی کەم-نوسانی S&P 500 هەڵبژاردە دەکات، نزیکەی 27 لە سەدای کێشی داوە بە خزمەتگوزارییە گشتییەکان.",
+      "بەڵام هەمان سەقامگیری نەختینە، ئەم پشکانە دەکاتە «جێگرەوەی قەواڵەکان»: بەهای ئەوان زیاتر بە ڕێژەی داشکاندنەوە بەستراوەتەوە وەک لە گەشەی قازانج. لە ڕێژیمی بەرزکردنەوەی ڕێژەی سووددا، دوو هێز کێبڕکێ لەگەڵ یەک دەکەن: بێتاکی نزم پشکە بەرگریکارەکان لە شۆکی گەشە دەپارێزێت، بەڵام ماوەی درێژی (Duration) نەختی ئەوان لە بەرامبەر بەرزبوونەوەی قازانجدا لاواز دەکات.",
+      "پرسیاری ڕاست ئەوە نییە کە «ڕێژەی سوود بەرز دەبێتەوە یان نا»، بەڵکو ئەوەیە کە چ بەشێک لە بەرزبوونەوەی ڕێژەی سوود لە پێشەوە لە نرخەکاندا بووە و کام هێز، گەشە یان ڕێژەی داشکاندن، بزوێنەری سەرەکی سەرسوڕمانەکەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: سەرسوڕمان گرنگە، نه خۆی بڕیارەکە",
+     "t": [
+      "کاتنەر بە داتای گرێبەستە ئایندەییەکانی نەختی فیدراڵی، گۆڕانی ڕێژەی ئامانجی بۆ بەشی پێشبینیکراو و سەرسووڕهێنەر دابەش کرد: کاردانەوەی ڕێژەی قەواڵەکان بۆ بەشی پێشبینیکراو بە شێوەیەکی پراکتیکی سفڕە و بۆ بەشی سەرسووڕهێنەر گەورە و مانادارە.",
+      "برنانکی و کاتنەر هەمان ڕێگەیان بۆ بازاری پشکەکان گواستەوە: کەمکردنەوەی چاوەڕواننەکراوی گریمانەیی 25 خاڵی بنەمایی لە ڕێژەی ئامانجدا، لەگەڵ نزیکەی 1 لە سەدا بەرزبوونەوە لە پێوەرە فراوانەکانی پشکدا دێت، و زۆرترین پشکی ئەم کاردانەوەیە لە گۆڕانی قازانجی زیادەی چاوەڕوانکراو، واتە سەرچاوەی مەترسی، دێت نەک لە گۆڕانی قازانجی چاوەڕوانکراو.",
+      "فرازینی و پێدەرسن دەرخست کە پشکە کەم-بێتاکان قازانجی ڕێکخراو بە مەترسی بەرزتریان هەیە، بەڵام کاتێک سنووردارکردنەکانی دابینکردنی دارایی قورس دەبن قازانجی فاکتەری «مەرج دژی بێتا» (BAB) نزمە و بێتاکان بەرەو 1 پەستەو دەبنەوە. بەیکەر، برادلی و ڤێرگۆلریش کارکردی باشتر پشکە کەم-بێتاکان و کەم-نوسانیان بە سنووردارکردنەکانی پێوەر-تەوەرەی بەڕێوەبەرە دامەزراوەییەکان روونکردەوە.",
+      "لێکەوتەی کرداری: لە قۆناغی قورسبوونی مەرجە داراییەکاندا، سوودی مێژوویی پشکە کەم-بێتاکان ڕەنگە بە شێوەیەکی کاتی لاواز ببێت؛ بۆیە «بەرگریکار» بوون گەرەنتییەک نییە بۆ کارکردی باشتر لە هەموو ڕێژیمێکی بەرزکردنەوەی ڕێژەی سووددا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری / بەکارهێنان: جیاکردنەوەی کاریگەری گەشە و کاریگەری ڕێژەی سوود",
+     "t": [
+      "بەشی سەرسووڕهێنەر دروست بکە: ئەگەری نرخ بۆدراوی بەرزکردنەوەی ڕێژەی سوود لە بازارە ئایندەیییەکان بخوێنەوە و سەرسوڕمانەکە بە جیاوازی بڕیاری ڕاستەقینە لەگەڵ چاوەڕوانی کێشکراو دابنێ.",
+      "کاردانەوەی هەر بەشێک لە پەنجەرەی ڕووداوەکەدا (ڕۆژی ڕاگەیاندن) بەرامبەر بە سەرسوڕمانەکە پێوانە بکە، نەک بەرامبەر بە خودی بڕیارەکە.",
+      "بێتاکی هەر بەشێک بە جیا بەرامبەر بە بازار و بەرامبەر بە گۆڕانی قازانجی 10 ساڵە هەڵبسەنگێنە بۆ ئەوەی دیار بێت مەترسی غالب گەشەیە یان ڕێژەی داشکاندن.",
+      "خزمەتگوزارییە گشتییەکان لە کاڵا بنەڕەتییەکان و تەندروستی جیا بکەرەوە؛ کاریگەری دارایی و دابەشکردنی قازانجی بەرزی خزمەتگوزارییە گشتییەکان هەستیاریی ڕێژەییەکەی زیاتر دەکات.",
+      "ڕێژیمەکە بە سێ نیشاندەر چاودێری بکە: ڕێڕەوی ڕێژەی سوود لە پێشبینییەکانی کۆمیتەدا، دووری قازانجی درێژخایەن لە ڕێژەی بێلایەن، و ئاستی VIX."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەرسوڕمانی کانوونی یەکەم و سیناریۆی کانوونی دووەم",
+     "t": [
+      "پێش کۆبوونەوەی کانوونی یەکەم، ئەگەری بەرزکردنەوەی 25 خاڵی بنەمایی 96.3 لە سەدا نرخدان بۆ کرابوو؛ بۆیە چاوەڕوانی کێشکراو 24.075 خاڵی بنەمایی بوو و بەشی سەرسووڕهێنەر تەنها 0.925 خاڵی بنەمایی بوو.",
+      "بە پۆتانی برنانکی و کاتنەر (نزیکەی 1 لە سەدا بۆ هەر 25 خاڵی بنەمایی سەرسوڕمان)، کاریگەری چاوەڕوانکراو لەسەر پێوەرەکە نزیکەی 0.037 لە سەدا نێگەتیڤ بوو؛ گۆڕانی ڕاستەقینەی S&P 500 لەو ڕۆژەدا 0.01 لە سەدا بوو. واتە بڕیارەکە نزیکەی بە تەواوی لە نرخدا بوو.",
+      "سیناریۆی کانوونی دووەم بە ئەگەری 85 لە سەدا: ئەگەر بەرزکردنەوەکە ئەنجام بدرێت، سەرسوڕمانەکە 3.75 خاڵی بنەمایی و کاریگەری مەزەندەکراو 0.15 لە سەدا نێگەتیڤە؛ ئەگەر ئەنجام نەدرێت، سەرسوڕمانەکە -21.25 خاڵی بنەمایی و کاریگەری مەزەندەکراو 0.85 لە سەدا پۆزەتیڤە. کاردانەوەکە نایەکسانە و بەشە گەورەکەی مەترسی لە سیناریۆ کەم-ئەگەرەکەدایە.",
+      "بۆ سەبەتەیەکی گریمانەیی بە بێتاکی 0.6 بەرامبەر بازار، کاریگەری سیناریۆی دووەم نزیکەی 0.51 لە سەدا دەبێت، بە مەرجێک بێتاکە بە جێگیری بمێنێت؛ کە بە پێی دۆزینەوەی فرازینی و پێدەرسن لە قۆناغی قورسبوونی دابینکردنی دارایی گەرەنتی کراو نییە.",
+      "کارکردی ڕێژەیی هەفتانە: XLP بەرامبەر SPY نزیکەی -4.32 یەکەی لە سەدا و بەرامبەر XLK نزیکەی 9.42 یەکەی لە سەدا دواکەوت. دووری قازانجی 10 ساڵە (5.02 لە سەدا) لە ڕێژەی درێژخایەنی کۆمیتە (3.4 لە سەدا) هەروەها 1.62 یەکەی لە سەدایە؛ ئەو فشارەی کە بە ڕاستەوخۆ دەخرێتە سەر پشکە هاوشێوەی قەواڵەکان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "زۆرترین کاردانەوەی پشکەکان لە گۆڕانی سەرچاوەی مەترسییەوە دێت، نەک قازانج؛ بۆیە تەنانەت پشکەکانیش بە قازانجی سەقامگیرەوە لە سەرسوڕمانە تەنگژەیییەکاندا بەهایان بۆ جارێکی تر دیاری دەکرێتەوە.",
+      "پشکە کەم-نوسانەکان لە داڕمانی ساڵی 2022دا زۆر کەمتر لە پێوەرەکە دابەزین، بەڵام ئەمە ئەنجامی ڕێژیمێکە؛ تێکەڵەی بەشی سندوقەکانیش دەگۆڕێت و ڕەنگە کێشی تەکنەلۆژیا لەناویاندا بەرز ببێتەوە.",
+      "تاگی بەش جێگەی پێوانەکردنی هەستیاری ڕاستەقینە بۆ ڕێژەی سوود و گەشە ناگرێتەوە؛ بێتاکان بە داتای تازە جارێکی تر هەڵبسەنگێنە و سیناریۆ کەم-ئەگەرەکەش بسەنگێنە. ئەم بابەتە پەروەردەییە، ئامۆژگاری مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری نرخ بۆدراوی بڕیاری داهاتووم پێش کۆبوونەوەکە خوێندۆەتەوە.",
+    "کاردانەوەکانم بەرامبەر بە بەشی سەرسووڕهێنەر هەڵسەنگاندووە، نەک خودی بڕیارەکە.",
+    "بێتاکی بازار و هەستیاری بۆ قازانجی 10 ساڵە بۆ هەر بەشێک بە جیا هەڵسەنگاندووە.",
+    "خزمەتگوزارییە گشتییەکانم لە بەشە بەرگریکارەکانی تر بە جیا شیکردۆەتەوە.",
+    "سیناریۆ کەم-ئەگەر و نایەکسانەکەش ژمێریاری کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە پشکە بەرگریکارەکان لە هەموو بەرزکردنەوەیەکی ڕێژەی سووددا باشتر لە بازار کار دەکەن.",
+    "گوێپێنەدانی سروشتی هاوشێوەی قەواڵەی خزمەتگوزارییە گشتییەکان و هەستیارییەکەی بۆ قازانجی درێژخایەن.",
+    "بەکارهێنانی بێتاکی مێژوویی جێگیر لە ماوەیەکدا کە مەرجەکانی دابینکردنی دارایی قورس دەبن.",
+    "شیکردنەوەی کاردانەوەی ڕۆژی ڕاگەیاندن بێ ڕەچاوکردنی چاوەڕوانییەکانی پێشووی بازار."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "جیاوازی بڕیاری ڕاستەقینەی بانکی ناوەندی لەگەڵ ئەو چاوەڕوانییەی کە پێشتر لە گربەستە ئایندەیییەکاندا نرخدان بۆ کرابوو."
+    ],
+    [
+     "Betting Against Beta (BAB)",
+     "ئەو فاکتەرەی کە پشکە کەم-بێتا و قەرزدارەکان دەخوێنێت و پشکە پر-بێتاکان دەفرۆشێت؛ قازانجی لە تەنگژەی دابینکردنی داراییدا لاوازە."
+    ],
+    [
+     "Bond Proxy",
+     "پشکگەلێک بە نەختی سەقامگیر و دابەشکردنی قازانجی بەرزەوە کە نرخەکەی وەک قەواڵەکان بۆ ڕێژەی داشکاندن هەستیارە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2131,5 +2303,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:01+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:30+00:00"
+  }
  }
 }

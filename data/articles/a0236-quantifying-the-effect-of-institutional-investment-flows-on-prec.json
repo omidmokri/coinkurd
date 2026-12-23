@@ -428,6 +428,176 @@
      "فرایندی که اطلاعات جدید از طریق آن وارد قیمت می‌شود؛ در طلا، قراردادهای آتی نیویورک سهم بزرگ‌تری دارند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Institutional Investment Flows on Precious Metals Prices",
+   "dek": "A guide to quantifying three institutional flows in gold and silver: Exchange Traded Funds (ETFs), central banks, and money managers on the COMEX exchange. Learn to convert each flow into tons and dollars, measure its share of supply, and understand what research says about its impact on price and volatility.",
+   "sections": [
+    {
+     "h": "Context: Rate hikes, gold's retreat, and money managers' bearishness on silver",
+     "t": [
+      "Following the Federal Reserve's 25 basis point rate hike to the 4.00 to 4.25 percent range, spot gold fell 3.9 percent on December 10 to approximately $3682, and silver fell 8.0 percent to approximately $43.14; mining stocks (GDX) dropped 6.9 percent and the SPDR Gold Shares (GLD) ETF fell 4.1 percent. On December 21, gold reached $3625.57, while the 10-year yield was above 5 percent and traders were pricing in an 85 percent probability of a rate hike in January.",
+      "Based on site data, COMEX gold futures closed at $3607.3 on December 22 with a weekly change of -3.5 percent and a one-year change of -17.78 percent, and silver closed at $40.977 with a one-year change of -38.7 percent.",
+      "Regarding flows, the December 18 report from the Commodity Futures Trading Commission (CFTC) shows that money managers held 107629 net long contracts in COMEX gold, but 4428 net short contracts in silver. BullionVault had previously written that this is the largest net short position for money managers in silver since February 2024, while this group has been net long on silver 90 percent of the time over the past 20 years."
+     ]
+    },
+    {
+     "h": "Concept: Three institutional flow channels with three impact mechanisms",
+     "t": [
+      "The first channel is physically-backed gold funds: capital inflow means physical purchase and an increase in fund holdings. According to the World Gold Council, funds attracted 211 tons of inflows in the third quarter, and their holdings reached a record 4256 tons, while demand for bars and coins fell to 268 tons.",
+      "The second channel is central banks, whose third-quarter purchases jumped to 321 tons. Eichengreen and Inoue showed that central banks held gold reserves passively and independently of the real price between 1979 and 2010, except for a few step adjustments, and their sales were simultaneous; meaning this flow is slow and price-insensitive.",
+      "The third channel is leveraged positions in the futures market. Each COMEX gold contract is 100 troy ounces and each silver contract is 5000 troy ounces; therefore, the number of contracts can be converted to physical weight and compared with fund and central bank flows."
+     ]
+    },
+    {
+     "h": "Research evidence: Price discovery in the futures market and volatility resulting from fund ownership",
+     "t": [
+      "Hauptfleisch, Putnins, and Lucey found that both the London and New York markets contribute to gold price discovery, but New York futures contracts play a larger role on average, even though the volume of gold traded in New York is less than one-tenth of the London spot volume. This means that money managers' positions on COMEX, despite lower physical volume, have a disproportionate price impact.",
+      "Ben-David, Franzoni, and Moussawi showed in the stock market that assets with higher ETF ownership have significantly higher volatility and increased negative price autocorrelation. Although this evidence is from stocks, its mechanism—the transmission of liquidity shocks through unit creation and redemption—is also testable for gold ETFs.",
+      "Erb and Harvey warn that while gold may be a good inflation hedge over centuries, it is a poor hedge over horizons of up to 20 years and an unreliable currency hedge; and high real prices in the past have been associated with low subsequent returns. Thus, part of the impact of flows on price may be temporary."
+     ]
+    },
+    {
+     "h": "Analytical framework: Institutional flow balance sheet in tons",
+     "t": [
+      "Convert each flow into a single unit: tons. Fund inflows and central bank purchases are reported directly in tons; convert futures contracts to tons using contract size and the ounce coefficient.",
+      "Measure the institutional flow's share of total quarterly supply; total third-quarter supply was 1369 tons and mine production was 1071 tons.",
+      "Separate slow flow (central bank) from fast and leveraged flow (money managers); the latter has a greater impact on short-term volatility.",
+      "Measure each asset's sensitivity to a common shock: the ratio of the decline in silver, funds, and mining stocks to the decline in gold on the day of the news."
+     ]
+    },
+    {
+     "h": "Example using today's data: Converting flows to tons, dollars, and sensitivity",
+     "t": [
+      "Step 1, intensity of fund inflows: The 211-ton third-quarter inflow is equal to 4.96 percent of the funds' 4256-ton holdings. Chinese fund holdings at 302 tons are about 7.10 percent of global holdings.",
+      "Step 2, institutional flow's share of supply: Funds and central banks together absorbed 532 tons, which is 38.86 percent of the 1369-ton total quarterly supply; central bank purchases were 1.52 times fund inflows.",
+      "Step 3, dollar value at today's price: 532 tons multiplied by 32150.7 ounces per ton and a price of $3607.3 is approximately $61.70 billion (the average third-quarter price was different).",
+      "Step 4, money managers' position in gold: 132002 long contracts minus 24373 short contracts equals 107629 net contracts; at 100 ounces per contract, about 334.76 tons, which is more than the total third-quarter fund inflows. The long-to-short ratio is 5.42.",
+      "Step 5, silver: 18506 shorts minus 14078 longs equals 4428 net short contracts, which is about 688.63 tons. The net short position grew by 1028 contracts because longs decreased by 1589 and shorts by 561 contracts.",
+      "Step 6, sensitivity to the December 10 shock: The decline in silver was 2.05 times and the decline in mining stocks was 1.77 times the decline in gold; the GLD ETF also fell 0.2 percentage points more than spot gold."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Flow data are released with different delays and frequencies: World Gold Council quarterly, CFTC weekly. Aggregating them into a balance sheet creates asynchronicity, and futures positions, unlike fund holdings, are not necessarily physical metal.",
+      "The simultaneity of capital inflow and price growth does not prove a causal relationship; flows can follow price. Also, central bank buying is price-insensitive and not suitable for short-term forecasting.",
+      "A large net short position in silver can create a price jump in the event of a sudden cover, and vice versa; leverage has two sides. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted all flows to tons and then to dollars.",
+    "I have calculated the institutional flow's share of total quarterly supply.",
+    "I have separated the slow central bank flow from the leveraged money manager flow.",
+    "I have recorded the date and frequency of each data source in the calculation.",
+    "I have measured the sensitivity of silver and mining stocks to the gold shock separately."
+   ],
+   "mistakes": [
+    "Equating futures contracts with physical metal.",
+    "Causal interpretation of flow and price simultaneity.",
+    "Ignoring the larger role of the New York futures market in price discovery.",
+    "Assuming that gold and silver react to the same flow."
+   ],
+   "terms": [
+    [
+     "Managed Money",
+     "A category of traders in the CFTC report that includes funds and commodity trading advisors who take speculative positions."
+    ],
+    [
+     "Gold ETF Holdings",
+     "Physical gold holdings of ETFs that change through the creation and redemption of units."
+    ],
+    [
+     "Price Discovery",
+     "The process through which new information enters the price; in gold, New York futures contracts have a larger share."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی کاریگەریی تەوژمی وەبەرھێنانی دامەزراوەیی لەسەر نرخی کانزا گرانبەهاکان",
+   "dek": "فێرکاریی کەمیکردنی سێ تەوژمی دامەزراوەیی لە زێڕ و زیودا، کە بریتین لە سندوقە ئاڵوگۆڕپێکراوەکان (ETF)، بانکە ناوەندییەکان و بەڕێوەبەرانی پارە لە بۆرسەی کامێکس: فێربن چۆن ھەر تەوژمێک بۆ تەن و دۆلار بگۆڕن، پشکی ئەو لە خستنەڕوو هەڵبسەنگێنن و بزانن توێژینەوەکان سەبارەت بە کاریگەرییەکەی لەسەر نرخ و ناجێگیری چی دەڵێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی سوود، پاشەکشەی زێڕ و گەشبینیی بەڕێوەبەرانی پارە بەرامبەر بە زیو",
+     "t": [
+      "دوای بەرزکردنەوەی 25 خاڵی بنەڕەتیی سوود لەلایەن فیدراڵ ڕیزێڤ بۆ مەودای 4.00 تا 4.25 لەسەد، زێڕی نەخت لە 10ی کانوونی یەکەم 3.9 لەسەد دابەزی و گەیشتە نزیکەی 3682 دۆلار و زیو 8.0 لەسەد دابەزی و گەیشتە نزیکەی 43.14 دۆلار؛ پشکەکانی کانگاکاران (GDX) 6.9 لەسەد و سندوقی SPDR Gold Shares (GLD) 4.1 لەسەد دابەزین. لە 21ی کانوونی یەکەمیشدا زێڕ گەیشتە 3625.57 دۆلار، لە کاتێکدا سوودی 10 ساڵە سەرووی 5 لەسەد بوو و بازرگانان ئەگەری 85 لەسەدیان بۆ بەرزکردنەوەی سوود لە کانوونی دووەمدا نرخاندبوو.",
+      "بەپێی داتاکانی ماڵپەڕەکە، زێڕی ئایندەیی کامێکس لە 22ی کانوونی یەکەمدا لە 3607.3 دۆلار داخرا بە گۆڕانکاریی هەفتانەی -3.5 لەسەد و ساڵانەی -17.78 لەسەد، و زیو لە 40.977 دۆلار بە گۆڕانکاریی ساڵانەی -38.7 لەسەد.",
+      "لە لایەنی تەوژمەکانەوە، ڕاپۆرتی 18ی کانوونی یەکەمی کۆمیسیۆنی بازرگانیی کاڵا ئایندەییەکان (CFTC) نیشانی دەدات بەڕێوەبەرانی پارە لە زێڕی کامێکس 107629 گرێبەستی کڕینی پوختیان هەبوو، بەڵام لە زیودا 4428 گرێبەستی فرۆشتنی پوخت. بۆلیۆن‌واڵت پێشتر نووسیبووی ئەمە گەورەترین پێگەی پوختی دابەزینی بەڕێوەبەرانی پارەیە لە زیودا لە شوباتی 2024ەوە، لە کاتێکدا ئەم گروپە لە 20 ساڵی ڕابردوودا 90 لەسەدی کاتەکان کڕیاری پوختی زیو بوون."
+     ]
+    },
+    {
+     "h": "چەمک: سێ کەناڵی تەوژمی دامەزراوەیی لەگەڵ سێ میکانیزمی کاریگەری",
+     "t": [
+      "کەناڵی یەکەم سندوقەکانی زێڕی پشتگیریکراون: هاتنی سەرمایە واتە کڕینی فیزیکی و زیادکردنی کۆگای سندوق. بەپێی ئەنجومەنی جیهانیی زێڕ، سندوقەکان لە وەرزی سێیەمدا 211 تەن هاتنی سەرمایەیان ڕاکێشا و کۆگاکەیان گەیشتە ڕیکۆردی 4256 تەن، لە کاتێکدا داواکاری بۆ شیش و سکە بۆ 268 تەن دابەزی.",
+      "کەناڵی دووەم بانکە ناوەندییەکانن کە کڕینی وەرزی سێیەمیان بۆ 321 تەن بەرزبووەوە. ئایزنمەن و ئینۆیە نیشانیان دا بانکە ناوەندییەکان لە 1979 تا 2010 جگە لە چەند ڕێکخستنێکی پلیکانەیی، کۆگای زێڕیان بە شێوەیەکی پاسیڤ و سەربەخۆ لە نرخی ڕاستەقینە هێشتووەتەوە و فرۆشتنەکانیشیان هاوکات بووە؛ واتە ئەم تەوژمە خاوە و کەم‌هەستیارە بە نرخ.",
+      "کەناڵی سێیەم پێگە قەرزکراوەکانە (leverage) لە بازاڕی ئایندەییدا. هەر گرێبەستێکی زێڕی کامێکس 100 ئۆنسی ترۆوا و هەر گرێبەستێکی زیو 5000 ئۆنسی ترۆوایە؛ کەواتە ژمارەی گرێبەستەکان دەکرێت بۆ کێشی فیزیکی بگۆڕدرێن و لەگەڵ تەوژمی سندوقەکان و بانکە ناوەندییەکان بەراورد بکرێن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: دۆزینەوەی نرخ لە بازاڕی ئایندەیی و ناجێگیریی بەهۆی خاوەندارێتیی سندوقەکان",
+     "t": [
+      "هاپتفڵایش، پوتنینش و لوسی بۆیان دەرکەوت هەردوو بازاڕی لەندەن و نیویۆرک لە دۆزینەوەی نرخی زێڕدا پشکیان هەیە، بەڵام گرێبەستە ئایندەییەکانی نیویۆرک بە تێکڕا ڕۆڵێکی گەورەتریان هەیە، سەرەڕای ئەوەی قەبارەی زێڕی مامەڵەکراو لە نیویۆرک کەمترە لە یەک لە دەی قەبارەی نەختی لەندەن. ئەمە واتە پێگەی بەڕێوەبەرانی پارە لە کامێکس، سەرەڕای قەبارەی فیزیکیی کەمتر، کاریگەریی نرخی نایەکسانیان هەیە.",
+      "بێن-دەیڤید، فرانزۆنی و مووسەوی لە بازاڕی پشکدا نیشانیان دا ئەو داراییانەی خاوەندارێتیی سندوقە ئاڵوگۆڕپێکراوەکان تێیاندا زیاترە، ناجێگیرییەکی بە مانای زیاتریان هەیە و خۆبەستنەوەی نەرێنیی نرخ تێیاندا زیاد دەکات. ئەگەرچی ئەم بەڵگانە لەسەر پشکە، میکانیزمەکەی، واتە گواستنەوەی شۆکی نەختینەیی لە ڕێگەی دروستکردن و هەڵوەشاندنەوەی یەکەکان، بۆ سندوقەکانی زێڕیش تاقیکردنەوەی دەکرێت.",
+      "ئەرب و هارڤی هۆشداری دەدەن کە زێڕ ڕەنگە لە درێژایی سەدەکاندا پارێزەرێکی باشی هەڵاوسان بێت، بەڵام لە ئاسۆکانی تا 20 ساڵ پارێزەرێکی لاوازە و پارێزەرێکی دراویی متمانەپێنەکراوە؛ و نرخی ڕاستەقینەی بەرز لە ڕابردوودا لەگەڵ قازانجی کەم لە داهاتوودا هاوڕێ بووە. کەواتە بەشێک لە کاریگەریی تەوژمەکان لەسەر نرخ دەکرێت کاتی بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هاوسەنگیی تەوژمی دامەزراوەیی بەپێی تەن",
+     "t": [
+      "هەر تەوژمێک بۆ یەکەیەک بگۆڕن: تەن. هاتنی سندوقەکان و کڕینی بانکە ناوەندییەکان ڕاستەوخۆ بە تەن ڕادەگەیەنرێن؛ گرێبەستە ئایندەییەکان بە قەبارەی گرێبەست و ضریبی ئۆنس بۆ تەن بگۆڕن.",
+      "پشکی تەوژمی دامەزراوەیی لە کۆی خستنەڕووی وەرزی هەڵبسەنگێنن؛ کۆی خستنەڕووی وەرزی سێیەم 1369 تەن و بەرهەمهێنانی کانگا 1071 تەن بوو.",
+      "تەوژمی خاو (بانکی ناوەندی) لە تەوژمی خێرا و قەرزکراو (بەڕێوەبەرانی پارە) جیا بکەنەوە؛ ئەوەی دووەمیان زیاتر کاریگەری لەسەر ناجێگیریی کورتخایەن هەیە.",
+      "هەستیاریی هەر داراییەک بەرامبەر بە شۆکێکی هاوبەش هەڵبسەنگێنن: ڕێژەی دابەزینی زیو، سندوق و پشکە کانگاییەکان بەرامبەر بە دابەزینی زێڕ لە ڕۆژی هەواڵەکەدا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گۆڕینی تەوژمەکان بۆ تەن، دۆلار و هەستیاری",
+     "t": [
+      "هەنگاوی 1، چڕیی هاتنی سندوقەکان: هاتنی 211 تەن لە وەرزی سێیەم یەکسانە بە 4.96 لەسەدی کۆگای 4256 تەنەی سندوقەکان. کۆگای سندوقە چینییەکان بە 302 تەن نزیکەی 7.10 لەسەدی کۆگای جیهانییە.",
+      "هەنگاوی 2، پشکی تەوژمی دامەزراوەیی لە خستنەڕوو: سندوقەکان و بانکە ناوەندییەکان پێکەوە 532 تەن ڕایانکێشا کە 38.86 لەسەدی کۆی خستنەڕووی 1369 تەنەی وەرزەکەیە؛ کڕینی بانکە ناوەندییەکان 1.52 هێندەی هاتنی سندوقەکان بوو.",
+      "هەنگاوی 3، بەهای دۆلاری بە نرخی ئەمڕۆ: 532 تەن لێکدانی 32150.7 ئۆنس لە هەر تەنێک و نرخی 3607.3 دۆلار یەکسانە بە نزیکەی 61.70 ملیار دۆلار (نرخی تێکڕای وەرزی سێیەم جیاواز بووە).",
+      "هەنگاوی 4، پێگەی بەڕێوەبەرانی پارە لە زێڕ: 132002 گرێبەستی کڕین کەمکردنی 24373 گرێبەستی فرۆشتن یەکسانە بە 107629 گرێبەستی پوخت؛ بە 100 ئۆنس لە هەر گرێبەستێک، نزیکەی 334.76 تەن، واتە زیاتر لە هاتنی کۆی وەرزی سێیەمی سندوقەکان. ڕێژەی کڕین بۆ فرۆشتن 5.42یە.",
+      "هەنگاوی 5، زیو: 18506 فرۆشتن کەمکردنی 14078 کڕین یەکسانە بە 4428 گرێبەستی فرۆشتنی پوخت، واتە نزیکەی 688.63 تەن. فرۆشتنی پوخت 1028 گرێبەست گەورەتر بوو چونکە کڕینەکان 1589 و فرۆشتنەکان 561 گرێبەست کەم بوونەوە.",
+      "هەنگاوی 6، هەستیاری بەرامبەر بە شۆکی 10ی کانوونی یەکەم: دابەزینی زیو 2.05 هێندە و دابەزینی پشکە کانگاییەکان 1.77 هێندەی دابەزینی زێڕ بوو؛ سندوقی GLDیش 0.2 یەکەی لەسەدی زیاتر لە زێڕی نەخت دابەزی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "داتاکانی تەوژم بە دواکەوتن و فرێکوێنسیی جیاواز بڵاو دەکرێنەوە: ئەنجومەنی جیهانیی زێڕ وەرزی، CFTC هەفتانە. کۆکردنەوەیان لە هاوسەنگییەکدا ناهاوکاتبوون دروست دەکات و پێگەی ئایندەیی، پێچەوانەی کۆگای سندوق، بە زۆر کانزای فیزیکی نییە.",
+      "هاوکاتبوونی هاتنی سەرمایە و گەشەی نرخ پەیوەندیی هۆکاری (causal) نەسەلمێنێت؛ تەوژمەکان دەتوانن شوێنکەوتووی نرخ بن. هەروەها کڕینی بانکە ناوەندییەکان بە نرخ کەم‌هەستیارە و بۆ پێشبینیی کورتخایەن گونجاو نییە.",
+      "پێگەی پوختی فرۆشتنی گەورە لە زیودا لە حاڵەتی داپۆشینی لەناکاو دەتوانێت بازدانی نرخ دروست بکات و بەپێچەوانەوە؛ قەرزکردن دوو لای هەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو تەوژمەکانم بۆ تەن و پاشان بۆ دۆلار گۆڕیوە.",
+    "پشکی تەوژمی دامەزراوەیی لە کۆی خستنەڕووی وەرزەکەم ژماردووە.",
+    "تەوژمی خاوی بانکی ناوەندیم لە تەوژمی قەرزکراوی بەڕێوەبەرانی پارە جیا کردووەتەوە.",
+    "مێژوو و فرێکوێنسیی هەر سەرچاوەیەکی داتام لە ژماردنەکەدا تۆمار کردووە.",
+    "هەستیاریی زیو و پشکە کانگاییەکان بەرامبەر بە شۆکی زێڕم بە جیا هەڵسەنگاندووە."
+   ],
+   "mistakes": [
+    "یەکگرتنی گرێبەستی ئایندەیی لەگەڵ کانزای فیزیکی.",
+    "لێکدانەوەی هۆکاریی هاوکاتبوونی تەوژم و نرخ.",
+    "پشتگوێخستنی ڕۆڵی گەورەتری بازاڕی ئایندەییی نیویۆرک لە دۆزینەوەی نرخ.",
+    "گریمانەی ئەوەی زێڕ و زیو کاردانەوەیان بۆ تەوژمێکی یەکسان هەیە."
+   ],
+   "terms": [
+    [
+     "Managed Money",
+     "دەستەیەک لە بازرگانان لە ڕاپۆرتی CFTCدا سندوقەکان و ڕاوێژکارانی مامەڵەی کاڵا دەگرێتەوە کە پێگەی سپێکولاتیڤ وەردەگرن."
+    ],
+    [
+     "Gold ETF Holdings",
+     "کۆگای فیزیکیی زێڕی سندوقە ئاڵوگۆڕپێکراوەکان کە بە دروستکردن و هەڵوەشاندنەوەی یەکەکان دەگۆڕێت."
+    ],
+    [
+     "Price Discovery",
+     "پرۆسەیەک کە زانیاریی نوێ لە ڕێگەیەوە دەچێتە ناو نرخ؛ لە زێڕدا، گرێبەستە ئایندەییەکانی نیویۆرک پشکی گەورەتریان هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1689,5 +1859,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:35+00:00"
+  }
  }
 }

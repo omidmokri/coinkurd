@@ -406,6 +406,178 @@
      "محدودیت قراردادی فروش دارایی توسط افراد داخلی برای دورهٔ معین که پایان آن با افزایش عرضه و حجم همراه است."
     ]
    ]
+  },
+  "en": {
+   "title": "Token Unlock and Vesting Schedule: Altcoin Supply Pressure",
+   "dek": "Learn how vesting schedules and cliff unlocks incrementally increase the circulating supply of altcoins, what research on IPO lockups says about price impact, and how to quantify the supply pressure of an unlock using data from the week of Christmas 2026.",
+   "sections": [
+    {
+     "h": "Context: $44 Million in Unlocks in a Fearful Market",
+     "t": [
+      "According to Tokenomist, cliff unlocks scheduled for the week of December 21–27, 2026, total just over $44 million. The largest is the $5.97 million unlock of the Plasma project's XPL token on December 25, accounting for 4.57% of the unlocked supply; and 992.42 million MON tokens worth $8.56 million will be released on December 24, representing only 1.46% of the unlocked supply.",
+      "These unlocks occur in a market where Ethereum, at $1546.79, has a one-year return of -48.6%, and Solana, at $60.41, has a one-year return of -52.03%, although both have returned 11.99% and 10.06% respectively in the last week. Bitcoin also closed at $48033.77 with a one-year return of -45.8%.",
+      "During these same weeks, Eigen Labs proposed ending the inflation of the EIGEN token; its annual issuance is 122.9 million tokens, about 6.6% of the supply, but only 17.6 million of that reaches stakers and operators. This shows that new supply does not come solely from cliff unlocks, but that continuous issuance is also a part of it."
+     ]
+    },
+    {
+     "h": "Concept: Vesting Schedule, Cliff, and Linear Issuance",
+     "t": [
+      "A vesting schedule determines when tokens allocated to the team, investors, ecosystem fund, and community become transferable. A cliff unlock means a large portion is released all at once on a specific date, while linear unlocking means supply enters the market daily or monthly and gradually.",
+      "The mechanism of price impact has three components: dilution of existing holders' share of the circulating supply, selling pressure from recipients with a very low cost basis, and a downward-sloping demand curve that makes absorbing excess supply possible only at a lower price. Because the unlock date is known in advance, part of the effect is priced in before the event.",
+      "In analysis, one must distinguish between \"total supply,\" \"unlocked supply,\" and \"circulating supply.\" Tokenomist reports percentages relative to the unlocked supply; for XPL, this unlock brings the unlocked supply from about 4.99 to about 5.22 billion tokens, just over half of the total supply."
+     ]
+    },
+    {
+     "h": "Research Evidence: Lessons from IPO Lockups for Tokens",
+     "t": [
+      "Field and Hanka (2001, Journal of Finance), by examining 1,948 IPO lockup agreements, showed that at the end of the lockup period, a three-day abnormal return of -1.5% and a permanent 40% increase in trading volume occur; this effect is much larger in venture-backed companies, as they sell more aggressively than managers.",
+      "Brau and Gompers (2003, Review of Financial Studies), in a sample of 2,794 IPOs, showed that a lockup is primarily a \"commitment device\" to reduce moral hazard: companies with higher moral hazard potential lock up insider shares for a longer period. In tokens, the length and shape of the team's vesting schedule serve the same commitment role.",
+      "In the cryptocurrency market, industry research by Keyrock on over 16,000 unlock events reported that 90% of unlocks, regardless of size and type, create negative price pressure; the price impact often begins 30 days before the event and neutralizes about 14 days after it; team unlocks had the worst decline (-25%) and ecosystem development unlocks had an average positive return of 1.18%.",
+      "Important distinction: Keyrock's evidence is industry research and is not peer-reviewed; however, the direction of the findings is consistent with peer-reviewed evidence on lockups: small to moderate negative impact, increased volume, and the decisive role of the recipient type."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Unlock Supply Pressure",
+     "t": [
+      "The first metric, the ratio of the unlock to the unlocked or circulating supply: the larger it is, the greater the dilution. Common classification considers unlocks above 5% as \"large.\"",
+      "The second metric, recipient type: the team and early investors with a low cost basis have more incentive to sell than the ecosystem fund.",
+      "The third metric, the ratio of the unlock value to daily trading volume: shows how many days it takes for the market to absorb the new supply.",
+      "The fourth metric, continuous issuance: view the token's annual inflation rate alongside cliff unlocks to see the total supply pressure.",
+      "These four metrics are not price predictions; they only measure the amount of supply the market must absorb. Concurrent demand, project news, and macroeconomic market conditions can neutralize or exacerbate the effect. This is educational, not financial advice."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Supply Pressure of XPL and MON Unlocks",
+     "t": [
+      "Step 1, number of XPL tokens unlocked: 4.57% of 4.99 billion is 0.228 billion tokens, bringing the unlocked supply to 5.218 billion, which is consistent with the reported figure of about 5.22 billion.",
+      "Step 2, implied price: The value of $5.97 million divided by 228 million tokens gives an implied price of about $0.02618 per XPL. For MON, $8.56 million divided by 992.42 million tokens equals $0.008625, and the implied unlocked supply of MON is about 67974 million tokens.",
+      "Step 3, dilution: A fixed holder's share of the unlocked XPL supply decreases by 4.41%. If the market cap remains constant, the price per token also drops by the same amount; this figure is close to three times the -1.5% abnormal return at the end of the lockup in the Field and Hanka study.",
+      "Step 4, ratio to volume: Assume 40% of the unlocked tokens are sold and the daily trading volume is $20 million (both are assumptions). The sell supply is $2.388 million, equivalent to 11.94% of one day's volume; if the volume is $5 million instead of $20 million, this same sale becomes 47.76% of the daily volume.",
+      "Step 5, continuous issuance alongside the cliff: The 6.6% annual inflation of EIGEN is equivalent to about 0.55% per month, and only 14.32% of the annual issuance reaches stakers and operators."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Unlock numbers are usually reported relative to the unlocked supply, not the actual circulating supply; some of the unlocked tokens may remain in treasury wallets or staking contracts, and some may have been sold previously through over-the-counter markets.",
+      "Because the unlock date is public, the price impact often occurs before the event; reacting on the day of the unlock may be after the effect has been fully priced in. Short positions taken before an unlock also carry the risk of a sudden reversal and financing costs.",
+      "A small unlock is not necessarily safe, and a large unlock does not necessarily bring a crash; weigh the recipient type, market depth, and concurrent demand as much as the size of the unlock. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have I checked the date, amount, and recipient type of the next unlock from the data source?",
+    "Have I calculated the unlock percentage relative to the actual circulating supply, not just the total supply?",
+    "Have I compared the unlock value with the daily trading volume?",
+    "Have I viewed the continuous token issuance alongside the cliff unlocks?",
+    "Have I considered the pre-priced portion of the effect in the analysis?"
+   ],
+   "mistakes": [
+    "Ignoring the difference between total, unlocked, and circulating supply.",
+    "Treating team unlocks and ecosystem fund unlocks as identical.",
+    "Assuming the price impact only occurs on the day of the unlock.",
+    "Neglecting continuous token inflation when measuring supply pressure."
+   ],
+   "terms": [
+    [
+     "Vesting Schedule",
+     "A schedule that determines when tokens allocated to each group become transferable."
+    ],
+    [
+     "Cliff Unlock",
+     "The one-time release of a large portion of tokens on a specific date, versus linear and gradual unlocking."
+    ],
+    [
+     "Lockup",
+     "A contractual restriction on the sale of assets by insiders for a specific period, the end of which is accompanied by an increase in supply and volume."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئازادکردنی تۆکن (Token Unlock) و بەرنامەی دابەشکردن: پەستانی خستنەڕووی ئالتکۆینەکان",
+   "dek": "فێر دەبن کە بەرنامەی دابەشکردن (Vesting) و ئازادکردنە تاشەبەردییەکان چۆن خستنەڕووی لەسووڕانی ئالتکۆینەکان بە پلەکان زیاد دەکەن، بەڵگەی توێژینەوەی قفڵکردنی پشکی سەرەتایی سەبارەت بە کاریگەریی نرخ چی دەڵێت و چۆن پەستانی خستنەڕووی ئازادکردنێک بە داتای هەفتەی کریسمەسی 2026 بپێون.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئازادکردنە 44 ملیۆن دۆلارییەکان لە بازاڕی ترسدا",
+     "t": [
+      "بەپێی ڕاپۆرتی Tokenomist، ئەو ئازادکردنە تاشەبەردییانەی (Cliff Unlock) بۆ هەفتەی 21 تا 27ی کانوونی یەکەمی 2026 دانراون، بە کۆمەڵ کەمێک زیاتر لە 44 ملیۆن دۆلارن. گەورەترین حاڵەت، ئازادکردنی 5.97 ملیۆن دۆلاریی تۆکنی XPLی پڕۆژەی Plasma لە 25ی کانوونی یەکەمدایە کە 4.57 کەرتی سەدیی خستنەڕووی ئازادکراو پێکدێنێت؛ و 992.42 ملیۆن تۆکنی MON بە بەهای 8.56 ملیۆن دۆلار لە 24ی کانوونی یەکەمدا ئازاد دەبێت کە تەنها 1.46 کەرتی سەدیی خستنەڕووی ئازادکراوە.",
+      "ئەم ئازادکردنانە لە بازاڕێکدا ڕوەدەن کە تیاییدا ئێتیریۆم بە نرخی 1546.79 دۆلار قازانجی ساڵانەی -48.6 کەرتی سەد و سۆلانا بە 60.41 دۆلار قازانجی ساڵانەی -52.03 کەرتی سەدی هەیە، هەرچەندە هەردووکیان لە هەفتەی ڕابردوودا بە ترتیب 11.99 و 10.06 کەرتی سەد گەڕاونەتەوە. بیتکۆینیش لە 48033.77 دۆلاردا بە قازانجی ساڵانەی -45.8 کەرتی سەد داخرا.",
+      "لە هەمان ئەم هەفتانەدا Eigen Labs پێشنیاری کۆتاییهێنان بە هەاوسانی تۆکنی EIGENی خستە ڕوو؛ بڵاوکردنەوەی ساڵانەی 122.9 ملیۆن تۆکنە، کە نزیکەی 6.6 کەرتی سەدی خستنەڕوو دەکات، بەڵام تەنها 17.6 ملیۆنی دەگاتە دەست خاوەنپشکەکان و بەڕێوەبەران. ئەمە دەردەخات کە خستنەڕووی نوێ تەنها لە ئازادکردنی تاشەبەردییەوە نایێت، بەڵکو بڵاوکردنەوەی بەردەوامیش بەشێکە لەو."
+     ]
+    },
+    {
+     "h": "مۆفۆم: بەرنامەی دابەشکردن، تاشەبەردە و بڵاوکردنەوەی هێڵی",
+     "t": [
+      "بەرنامەی دابەشکردن (Vesting Schedule) دیاری دەکات کە ئەو تۆکنە تەرخانکراوانەی بۆ تیم، وەبەرهێنەران، سندوقی ئۆکۆسیستم و کۆمەڵگە کەی شایەنی گواستنەوە دەبن. ئازادکردنی تاشەبەردەیی واتە بەشێکی گەورە بەیەکجار لە ڕێککەوتێکی دیاریکراودا ئازاد بکرێت و ئازادکردنی هێڵی واتە خستنەڕوو بە شێوەی ڕۆژانە یان مانگانە و قۆناغ بە قۆناغ بچێتە ناو بازاڕەوە.",
+      "کردکارەی کاریگەریی نرخ سێ پێکهاتەی هەیە: توانەوەی پشکی خاوەنە ئێستاکان لە خستنەڕووی لەسووڕاندا، پەستانی فرۆشتنی ئەو وەرگرانەی کە نرخی تێچووی زۆر نزمیان هەیە، و چەماوەی داواکاریی دابەزین کە وەرگرتنی خستنەڕووی زیادە تەنها بە نرخی نزمتر دەگونجێنێت. چونکە ڕێککەوتی ئازادکردن پێشوەختە دیارە، بەشێک لە کاریگەرییەکە پێش ڕووداوەکە نرخ بۆ دانراوە.",
+      "لە شیکاریدا، دەبێت جیاوازی بکرێت لە نێوان «خستنەڕووی گشتی»، «خستنەڕووی ئازادکراو» و «خستنەڕووی لەسووڕاندا». Tokenomist ڕێژە سەدییەکان بەراورد بە خستنەڕووی ئازادکراو ڕادەگەیەنێت؛ بۆ XPL ئەم ئازادکردنە خستنەڕووی ئازادکراو لە نزیکەی 4.99 بۆ نزیکەی 5.22 ملیار تۆکن بەرز دەکاتەوە، کە کەمێک زیاترە لە نیوەی خستنەڕووی گشتی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: دەرسەکانی قفڵکردنی پشکی سەرەتایی بۆ تۆکنەکان",
+     "t": [
+      "فیلد و هانکا (2001، Journal of Finance) بە لێکۆڵینەوە لە 1,948 گرێبەستی قفڵکردنی پشکی سەرەتایی نیشانیان دا کە لە کۆتایی ماوەی قفڵکردندا، قازانجی نامۆیی سێ ڕۆژەی -1.5 کەرتی سەد و زیادبوونێکی هەمیشەیی بە ڕێژەی 40 کەرتی سەد لە قەبارەی مامەڵەکاندا ڕوودەدات؛ ئەم کاریگەرییە لەو کۆمپانیایانەی لەلایەن وەبەرهێنەرانی مەترسییەوە پاڵپشتی دەکرێن زۆر گەورەترە، چونکە ئەوان بە شێوازێکی هێرشبەرانەتر لە بەڕێوەبەران دەفرۆشن.",
+      "براو و گامپرز (2003، Review of Financial Studies) لە نموونەی 2,794 پشکی سەرەتاییدا نیشانیان دا کە قفڵکردنی پشک زیاتر لە هەر شتێک «ئامرازی پابەندبوون»ە بۆ کەمکردنەوەی مەترسیی ڕەوشتی: ئەو کۆمپانیایانەی پۆتانسێلی مەترسیی ڕەوشتییان زیاترە، پشکی ناوخۆیی بۆ ماوەیەکی درێژتر قفڵ دەکەن. لە تۆکنەکاندا، درێژی و شێوەی بەرنامەی دابەشکردنی تیم هەمان ڕۆڵی پابەندبوونی هەیە.",
+      "لە بازاڕی دراوی ئەلیکترۆنیدا، توێژینەوەی پیشەسازیی Keyrock لەسەر زیاتر لە 16,000 ڕووداوی ئازادکردن ڕایگەیاند کە 90 کەرتی سەدی ئازادکردنەکان، بێگوێدانە قەبارە و جۆر، پەستانی نەرێنیی نرخ دروست دەکەن؛ کاریگەریی نرخ زۆرجار لە 30 ڕۆژ پێش ڕووداوەکەوە دەست پێ دەکات و نزیکەی 14 ڕۆژ پاش ئەوە بێلایەن دەبێت؛ ئازادکردنەکانی تیم خراپترین دابەزین (-25 کەرتی سەد) و ئازادکردنەکانی گەشەپێدانی ئۆکۆسیستم ناونجی ئەرێنیی 1.18 کەرتی سەدیان هەبووە.",
+      "جیاوازیی گرنگ: بەڵگەی Keyrock توێژینەوەیەکی پیشەسازییە و دادوەریی بۆ نەکراوە؛ بەڵام ئاراستەی دۆزراوەکان هاوتەریبە لەگەڵ بەڵگە دادوەرییەکانی قفڵکردنی پشک: کاریگەریی نەرێنیی بچووک تا مامناوەند، زیادبوونی قەبارە و ڕۆڵی یەکلاکەرەوەی جۆری وەرگر."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ پەستانی خستنەڕووی ئازادکردنێک",
+     "t": [
+      "پێوەری یەکەم، ڕێژەی ئازادکردن بە خستنەڕووی ئازادکراو یان لەسووڕاندا: هەرچەندە گەورەتربێت، توانەوەکە زیاترە. پۆلێنکردنی باو ئازادکردنەکانی سەروو 5 کەرتی سەد بە «گەورە» دەناسێنێت.",
+      "پێوەری دووەم، جۆری وەرگر: تیم و وەبەرهێنەرانی سەرەتایی بە نرخی تێچووی نزمەوە، هانەری فرۆشتنی زیاتریان هەیە بەراورد بە سندوقی ئۆکۆسیستم.",
+      "پێوەری سێیەم، ڕێژەی بەهای ئازادکردن بە قەبارەی مامەڵەی ڕۆژانە: نیشانی دەدات بازاڕ لە چەند ڕۆژدا دەتوانێت خستنەڕووی نوێ هەڵبمژێت.",
+      "پێوەری چوارەم، بڵاوکردنەوەی بەردەوام: ڕێژەی هەاوسانی ساڵانەی تۆکن لە تەنیشت ئازادکردنە تاشەبەردییەکانەوە ببینن بۆ ئەوەی پەستانی خستنەڕووی گشتی ببینرێت.",
+      "ئەم چوار پێوەرە پێشبینیی نرخ نیین؛ تەنها قەبارەی ئەو خستنەڕووە دەپێون کە بازاڕ دەبێت هەڵیبمژێت. داواکاریی هاوکات، هەواڵەکانی پڕۆژە و دۆخی گشتیی بازاڕ دەتوانن کاریگەرییەکە بێلایەن بکەن یان توندتر بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پەستانی خستنەڕووی ئازادکردنی XPL و MON",
+     "t": [
+      "هەنگاوی 1، ژمارەی تۆکنە ئازادکراوەکانی XPL: 4.57 کەرتی سەد لە 4.99 ملیار یەکسانە بە 0.228 ملیار تۆکن و خستنەڕووی ئازادکراو دەگەیەنێتە 5.218 ملیار کە لەگەڵ ژمارەی نزیکەی 5.22 ملیاری ڕاگەیەندراودا هاوتەریبە.",
+      "هەنگاوی 2، نرخی نالیی: بەهای 5.97 ملیۆن دۆلار دابەش بە 228 ملیۆن تۆکن، نرخی نالیی نزیکەی 0.02618 دۆلار بۆ هەر XPLێک دەدات. بۆ MON، 8.56 ملیۆن دۆلار دابەش بە 992.42 ملیۆن تۆکن یەکسانە بە 0.008625 دۆلار و خستنەڕووی ئازادکراوی نالیی MON نزیکەی 67974 ملیۆن تۆکنە.",
+      "هەنگاوی 3، توانەوە: پشکی خاوەنپشکێکی جێگیر لە خستنەڕووی ئازادکراوی XPL بە ڕێژەی 4.41 کەرتی سەد کەم دەبێتەوە. ئەگەر بەهای بازاڕ بە جێگیری بمێنێتەوە، نرخی هەر تۆکنێکیش هەم سەد دەدابەزێت; ئەم ژمارەیە نزیکە لە سێ قات لە قازانجی نامۆیی -1.5 کەرتی سەدی کۆتایی قفڵکردنی پشک لە لێکۆڵینەوەی فیلد و هانکادا.",
+      "هەنگاوی 4، ڕێژە بە قەبارە: خەیاڵ بکەن 40 کەرتی سەدی تۆکنە ئازادکراوەکان بفرۆشرێن و قەبارەی مامەڵەی ڕۆژانە 20 ملیۆن دۆلار بێت (هەردووکیان خەیاڵین). خستنەڕووی فرۆشتن 2.388 ملیۆن دۆلارە، بەرامبەر بە 11.94 کەرتی سەدی قەبارەی یەک ڕۆژە؛ ئەگەر قەبارەکە لە جیاتی 20 ملیۆن، 5 ملیۆن دۆلار بێت، هەمان فرۆشتن دەبێتە 47.76 کەرتی سەدی قەبارەی ڕۆژانە.",
+      "هەنگاوی 5، بڵاوکردنەوەی بەردەوام لە تەنیشت تاشەبەردەوە: هەاوسانی ساڵانەی 6.6 کەرتی سەدی EIGEN یەکسانە بە نزیکەی 0.55 کەرتی سەد لە مانگێکدا و تەنها 14.32 کەرتی سەدی بڵاوکردنەوەی ساڵانە دەگاتە دەست خاوەنپشکەکان و بەڕێوەبەران."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگرن",
+     "t": [
+      "ژمارەکانی ئازادکردن بە شێوەیەکی گشتی بەراورد بە خستنەڕووی ئازادکراو ڕادەگەیەنرێن، نەک خستنەڕووی ڕاستەقینەی لەسووڕاندا؛ بەشێک لە تۆکنە ئازادکراوەکان ڕەنگە لە جزدانەکانی خەزێنە یان گرێبەستی پشکداناندا بمێننەوە و بەشێکیش ڕەنگە پێشتر لە ڕێگەی بازاڕەکانی دەرەوەی بۆرسەوە فرۆشرا بن.",
+      "چونکە ڕێککەوتی ئازادکردن گشتییە، کاریگەریی نرخ زۆرجار پێش ڕووداوەکە ڕوودەدات؛ کاردانەوە نیشاندان لە ڕۆژی ئازادکردندا ڕەنگە دوای نرخ بۆ دانانی تەواوی کاریگەرییەکە بێت. پێگەکانی فرۆشتنی قەرزی پێش ئازادکردنیش لەگەڵ مەترسیی گەڕانەوەی لەناکا و تێچووی دابینکیرنی دارایی دەبێت.",
+      "ئازادکردنی بچووک مەرج نییە بێمترسی بێت و ئازادکردنی گەورە مەرج نییە ڕووخان بهێنێت؛ جۆری وەرگر، قوڵایی بازاڕ و داواکاریی هاوکات هاوکێشی قەبارەی ئازادکردنەکە ببینن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا ڕێککەوت، بڕ و جۆری وەرگری ئازادکردنی داهاتووم لە سەرچاوەی داتاکەدا پشکنیوە؟",
+    "ئایا ڕێژەی سەدیی ئازادکردنم بەراورد بە خستنەڕووی ڕاستەقینەی لەسووڕاندا، نەک تەنها خستنەڕووی گشتی، هەژمار کردووە؟",
+    "ئایا بەهای ئازادکردنم لەگەڵ قەبارەی مامەڵەی ڕۆژانەدا بەراورد کردووە؟",
+    "ئایا بڵاوکردنەوەی بەردوامی تۆکنم لە تەنیشت ئازادکردنە تاشەبەردییەکانەوە بینیوە؟",
+    "ئایا بەشی پێشوەختە نرخ بۆدراوی کاریگەرییەکەم لە شیکاریدا لە بەر چاو گرتووە؟"
+   ],
+   "mistakes": [
+    "پشتگوێخستنی جیاوازیی خستنەڕووی گشتی، ئازادکراو و لەسووڕاندا.",
+    "بەیەکزانیینی ئازادکردنی تیم و سندوقی ئۆکۆسیستم.",
+    "خەیاڵی ئەوەی کە کاریگەریی نرخ تەنها لە ڕۆژی ئازادکردندا ڕوودەدات.",
+    "غافڵبوون لە هەاوسانی بەردوامی تۆکن لە کاتی پێوانەکردنی پەستانی خستنەڕوو."
+   ],
+   "terms": [
+    [
+     "Vesting Schedule",
+     "بەرنامەی کاتیی کە دیاری دەکات ئەو تۆکنە تەرخانکراوانەی بۆ هەر گرووپێک کەی شایەنی گواستنەوە دەبن."
+    ],
+    [
+     "Cliff Unlock",
+     "ئازادکردنی بەیەکجاریی بەشێکی گەورەی تۆکنەکان لە ڕێککەوتێکی دیاریکراودا، بەرامبەر بە ئازادکردنی هێڵی و قۆناغ بە قۆناغ."
+    ],
+    [
+     "Lockup",
+     "مەحسودی گرێبەستیی فرۆشتنی سامان لەلایەن کەسانی ناوخۆییەوە بۆ ماوەی دیاریکراو کە کۆتاییەکەی لەگەڵ زیادبوونی خستنەڕوو و قەبارەدا دەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2078,5 +2250,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:25+00:00"
+  }
  }
 }

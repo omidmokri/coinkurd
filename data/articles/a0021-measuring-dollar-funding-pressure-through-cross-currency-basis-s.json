@@ -401,6 +401,92 @@
      "دلاری که با قرض گرفتن ارز دیگر، تبدیل در بازار نقد و فروش آتی ساخته می‌شود؛ هزینهٔ آن معیار مستقیم فشار تأمین مالی دلاری است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Dollar Liquidity Pressure via Cross-Currency Basis Swaps in Major Currency Pairs",
+   "dek": "A theoretical and practical guide on how to derive the cost of \"synthetic dollars\" and deviations from Covered Interest Parity step by step from the spot rate, forward rate, and interest rates of two currencies, and to measure it in EUR/USD and USD/JPY using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Three Central Banks, a Strong Dollar, and Year-End",
+     "t": [
+      "December 2026 has been a high-pressure month for the dollar funding market. The Federal Reserve lowered the rate to the 4.00 to 4.25 percent range with a unanimous vote at its December 9 meeting, the European Central Bank raised the deposit rate from 2.50 to 2.75 percent on December 17, and the Bank of Japan raised the policy rate to 1.5 percent with a 7-to-2 vote a day later.",
+      "Despite these three hikes, the Dollar Index (DXY) reached a 21-month high of 106.25 on December 16 and closed at 106.16 in the site's latest record; its one-year growth is 7.85 percent. Concurrently, the year-end turn repo rate was priced at approximately 4.34 percent, which is 9 basis points above the upper bound of the Fed's target range, and banks drew nearly 99 billion dollars from the Standing Repo Facility (SRF) across three trading sessions.",
+      "The question of this article is simple: Is this tension confined only to the domestic U.S. repo market, or has it also spilled over into the global dollar market, namely foreign exchange swaps? The instrument for measuring this spillover is the Cross-Currency Basis."
+     ]
+    },
+    {
+     "h": "Concept: Basis as the Premium on Dollar Creation via Swaps",
+     "t": [
+      "According to Covered Interest Parity (CIP), the EUR/USD forward rate must equal the spot rate multiplied by the ratio of (1 + dollar rate × fraction of the year) to (1 + euro rate × fraction of the year). In this case, it makes no difference whether you borrow dollars directly or borrow euros, convert them to dollars, and lock in the return rate with a forward contract.",
+      "The basis (x) is the market's actual deviation from this parity: if the market forward rate is higher than the theoretical forward rate, the synthetic dollar is more expensive than the spot dollar, and the basis becomes negative. The more negative the basis, the stronger the demand for dollars via swaps and the lower banks' balance sheet capacity for arbitrage.",
+      "The sign of the basis depends on the quotation convention. In this article, the basis is defined on the non-dollar currency base, so a negative number always means \"dollars are expensive.\""
+     ]
+    },
+    {
+     "h": "Empirical Research: Persistent Deviation, Not Measurement Error",
+     "t": [
+      "Du, Tepper, and Verdelhan (2018, Journal of Finance) showed that deviations from CIP following the financial crisis are \"large, persistent, and systematic\" and are not explained by credit risk or transaction costs; these deviations are more severe for contracts sitting on banks' balance sheets at quarter-end, demonstrating the causal effect of banking regulations.",
+      "Avdjiev, Du, Koch, and Shin (2019, AER: Insights) found a triangular relationship: a stronger dollar occurs concurrently with larger deviations from CIP and a contraction in cross-border dollar lending by banks; meaning the dollar itself is a thermometer of global risk-taking capacity.",
+      "Borio et al. at the Bank for International Settlements (2016) attributed the basis to the combination of hedging demand and arbitrage constraints: \"Balance sheet space is rented, not free.\" In their estimation, a 1 percentage point increase in the Libor-OIS spread coupled with 1 percent higher hedging demand was associated with about a 45 basis point wider three-month yen/dollar basis, and the foreign exchange hedging ratio of Japanese life insurers on dollar bonds was around 60 to 70 percent."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Monitor Dollar Pressure",
+     "t": [
+      "Step One: Calculate the theoretical forward rate from the spot rate and short-term risk-free rates of both currencies (preferably overnight benchmark rates) for a three-month maturity.",
+      "Step Two: Obtain the actual market forward rate (or swap points) from a reputable platform and extract the implied non-dollar currency rate from it; the difference between this implied rate and the actual rate is the basis.",
+      "Step Three: Monitor the basis in both the euro and the yen simultaneously. If both become more negative in the same direction, it signals a general dollar shortage; if only the yen moves, Japanese investors' hedging demand is likely the primary driver.",
+      "Step Four: Read the basis alongside the Dollar Index and the year-end repo rate; following the findings of Avdjiev et al., a strong dollar and a more negative basis typically appear together."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: EUR/USD and the Hedging Cost for a Japanese Investor",
+     "t": [
+      "Step 1, Dollar Rate: We take the midpoint of the Fed's target range as the baseline: (4.00 + 4.25) ÷ 2 equals 4.125 percent. We assume a year fraction of 0.25 for a three-month maturity.",
+      "Step 2, Theoretical EUR/USD Forward Rate: With a spot rate of 1.069 and the ECB's deposit rate of 2.75 percent, the three-month forward rate is 1.069 × (1 + 4.125% × 0.25) ÷ (1 + 2.75% × 0.25), which is approximately 1.07265; meaning about 36.5 pips of positive forward points.",
+      "Step 3, Hypothesized Market Forward Rate: Assume your platform shows the three-month forward rate at 1.0730 (a hypothetical number, to demonstrate the method). The cost of the synthetic dollar for a euro holder is ((1.0730 ÷ 1.069) × (1 + 2.75% × 0.25) − 1) ÷ 0.25, which is approximately 4.257 percent annualized.",
+      "Step 4, Basis: The difference between 4.257 and 4.125 percent means the synthetic dollar is about 13.2 basis points more expensive than the spot dollar; thus, in this hypothetical scenario, the euro basis is approximately minus 13.2 basis points.",
+      "Step 5, Yen: For a Japanese investor, the approximate cost of a three-month dollar hedge without the basis equals the rate differential: 4.125 minus 1.5, which is 2.625 percent annualized. If we assume the yen basis is minus 0.30 percentage points (hypothetical), the hedging cost reaches 2.925 percent.",
+      "For verification, the theoretical three-month USD/JPY forward rate with a spot rate of 161.684 is 161.684 × (1 + 1.5% × 0.25) ÷ (1 + 4.125% × 0.25), which is approximately 160.634; meaning that under pure CIP, the dollar trades in the forward market about 1.05 yen cheaper than in the spot market. Any figure lower than this in the market indicates a negative yen basis.",
+      "Step 6, Comparison: The nominal yield on 10-year U.S. Treasuries is 5.02 percent in the site's latest record. After deducting the hedging cost, 5.02 minus 2.925 leaves 2.095 percent, which is lower than the 2.6939 percent yield on 10-year Japanese government bonds following the Bank of Japan's decision. This difference illustrates why a more negative basis can reduce Japanese hedged demand for dollar bonds."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Policy rates are imperfect substitutes for money market rates. Precise calculation of the basis requires overnight benchmark rates (SOFR and €STR) and swap contracts with the exact same maturity; the example number above is solely for demonstrating the method.",
+      "The basis mechanically worsens at quarter-ends and year-ends because contracts sit on banks' reported balance sheets. Do not mistake its jump on these days for a general dollar crisis.",
+      "A negative basis is not a \"free lunch\" for retail traders; exploiting it requires balance sheet capacity, credit lines, and regulatory capital costs that are inaccessible to most market participants. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have recorded the spot rate, forward rate, and rates of both currencies for the same maturity and the same date.",
+    "You have defined the sign of the basis with a consistent convention (negative means expensive dollars).",
+    "You have compared the euro and yen basis simultaneously and alongside the Dollar Index.",
+    "You have viewed the quarter-end and year-end effects separately from the underlying trend.",
+    "You have clearly labeled hypothetical numbers in your report."
+   ],
+   "mistakes": [
+    "Using the policy rate instead of the money market rate and drawing definitive conclusions from a few basis points of difference.",
+    "Interpreting a jump in the basis during the final days of the year as a sign of structural crisis.",
+    "Ignoring the hedging cost when comparing the bond yields of two countries.",
+    "Assuming that deviations from CIP are always closed by arbitrage."
+   ],
+   "terms": [
+    [
+     "Cross-Currency Basis",
+     "The difference between the implied non-dollar currency rate in an FX swap and the money market rate of that currency; a negative number means obtaining dollars via the swap route is more expensive."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "The parity that determines the forward rate from the spot rate and the interest rate differential of two currencies, and deviation from which constitutes the basis."
+    ],
+    [
+     "Synthetic Dollar",
+     "Dollars created by borrowing another currency, converting it in the spot market, and selling it forward; its cost is a direct gauge of dollar funding pressure."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2145,5 +2231,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:59+00:00"
+  }
  }
 }

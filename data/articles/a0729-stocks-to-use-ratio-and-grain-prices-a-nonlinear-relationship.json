@@ -428,6 +428,90 @@
      "منفعت ضمنی نگه‌داری موجودی فیزیکی که در نظریهٔ ذخیره‌سازی بخشی از فاصلهٔ قیمت آتی و نقدی را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Stocks-to-Use Ratio and Grain Prices: A Non-Linear Relationship",
+   "dek": "Learn why grain prices react non-linearly to the stocks-to-use ratio, how to calculate this ratio for corn and wheat using the December 2026 WASDE report figures, and how to assess price sensitivity at various levels.",
+   "sections": [
+    {
+     "h": "Context: The USDA December Report and the Increase in Ending Stocks",
+     "t": [
+      "In its December 2026 WASDE report, the USDA increased U.S. corn ending stocks for the 2026/27 marketing year from 1.758 to 1.858 billion bushels and kept the farm price unchanged at $4.60 per bushel; the analysts' average expectation was 1,785 million bushels. Corn exports were reduced from 3.275 to 3.175 billion bushels.",
+      "For wheat, U.S. ending stocks reached 748 million bushels from 743, and global stocks reached 282.94 million metric tons from 280.82. Meanwhile, the U.S. Dollar Index closed at 106.16 on December 21, with a year-over-year growth of 7.85%, which acts as a deterrent for U.S. grain exports.",
+      "The logic of storage is not limited to grains: U.S. natural gas stocks, at 3,756 billion cubic feet, are 219 billion cubic feet above the five-year average, and the January contract fell 7.44% in one day; data from the site show the December 22 close at $3.579 with a weekly change of -7.09%."
+     ]
+    },
+    {
+     "h": "Concept: Why the Stocks-to-Use Ratio Behaves Non-Linearly",
+     "t": [
+      "The Stocks-to-Use (STU) ratio divides the ending stocks of a marketing year by the total consumption of that same year, indicating what portion of annual consumption remains as a buffer. This ratio is derived in calculations from the \"Ending Stocks\" and \"Total Consumption\" columns of WASDE tables.",
+      "The origin of non-linearity is the storage constraint: the market, in aggregate, cannot have negative stocks. When stocks are abundant, a supply shock is absorbed by inventory reduction and the price moves slightly; when stocks are near the operational minimum, the only way to rebalance is a price spike to reduce consumption. Storage theory also explains the spread between futures and spot prices (Basis), and Fama and French linked its variation to interest rates and the seasonality of the Convenience Yield.",
+      "Practical Result: A one-unit decrease in STU at a low level has a much larger price impact than the same decrease at a high level; the price-STU curve is convex."
+     ]
+    },
+    {
+     "h": "Research Evidence: Rare Spikes and the Equilibrium of Supply, Consumption, and Stocks",
+     "t": [
+      "Deaton and Laroque (1992) tested the competitive storage model with rational expectations on commodity prices and showed that this model explains price skewness and the existence of rare but severe spikes.",
+      "Wright (2011), in a review of the economics of grain price volatility, concluded that recent spikes are not as unusual as discussed, and the equilibrium between consumption, available supply, and stocks is as important for understanding these markets as it was decades ago.",
+      "Fama and French (1987), in testing commodity futures pricing models, found evidence of Basis variation in response to interest rates and the seasonality of the Convenience Yield, and confirmed the predictive power of futures prices for 10 out of 21 commodities."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Steps to Reading the WASDE Report",
+     "t": [
+      "Calculate the STU for the U.S. and the world separately; for corn, global stocks constitute a large part of the buffer.",
+      "Assess the change in STU relative to the previous month's report and relative to analysts' expectations; the market reacts to surprises, not levels.",
+      "Determine the STU position on the convex curve: price sensitivity is higher at lower levels.",
+      "Place external factors such as the dollar, exports, and storage costs alongside the STU; the STU alone does not determine the price."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Corn and Wheat STU and Price Sensitivity",
+     "t": [
+      "Step 1, U.S. Corn STU: 2024/25 at 10.25%, 2025/26 at 12.73%, November 2026/27 estimate at 10.82%, and December estimate at 11.50%. Global corn STU is 21.48%.",
+      "Step 2, Wheat STU: U.S. 40.30% (December) and global 34.13% versus 33.85% the previous month.",
+      "Step 3, Calibrate a simple, hypothetical inverse model (Price = Coefficient ÷ STU) with December corn: Coefficient 52.9. This model gives a price of $4.16 for an STU of 12.73%, which is consistent with the actual 2025/26 price, but gives $5.16 for 10.25% while the actual price was 4.24; meaning other factors are also influential.",
+      "Step 4, Non-linear sensitivity: In this model, a one-unit decrease in STU from 11.50% to 10.50% raises the price by 9.52%, but the same decrease from 21.48% to 20.48% only by 4.88%; sensitivity at the low level is 1.95 times higher.",
+      "Comparison with natural gas: A 219 billion cubic feet surplus relative to the five-year average of 3,537, i.e., 6.19% excess stock, coincides with a 7.44% drop in the January contract; the same logic of the stocks buffer."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The inverse model is only an educational tool and is calibrated with one point; its $0.92 error for 2024/25 shows that the price level also depends on costs, the dollar, exports, and global stocks.",
+      "WASDE figures are estimates and are revised month-to-month; the USDA farm price is a seasonal average, not a futures market price. U.S. STU provides an incomplete picture without considering global STU.",
+      "Price spikes at low STU levels are rare but severe and increase the skewness of the return distribution. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the STU from the ending stocks and total consumption columns of the same report.",
+    "Record the U.S. and global ratios side-by-side.",
+    "Assess the change relative to the previous report and market expectations.",
+    "Identify the STU location on the convex curve.",
+    "Examine the dollar and exports as complementary factors."
+   ],
+   "mistakes": [
+    "Assuming a linear relationship between STU and price.",
+    "Reacting to the STU level instead of the surprise relative to market expectations.",
+    "Using the seasonal farm price as the current futures market price.",
+    "Ignoring global stocks and the role of the dollar."
+   ],
+   "terms": [
+    [
+     "Stocks-to-Use Ratio",
+     "Ending stocks of the marketing year divided by the total consumption of the same year; a measure of the supply buffer."
+    ],
+    [
+     "Competitive Storage Model",
+     "A model in which competitive storers with rational expectations store, and the non-negative storage constraint creates rare spikes and price skewness."
+    ],
+    [
+     "Convenience Yield",
+     "The implicit benefit of holding physical inventory, which in storage theory explains part of the spread between futures and spot prices."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1589,5 +1673,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:39+00:00"
+  }
  }
 }

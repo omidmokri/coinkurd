@@ -408,6 +408,184 @@
      "نسبت دارایی نگهداری‌شدهٔ صرافی به مجموع موجودی مشتریان در همان دارایی."
     ]
    ]
+  },
+  "en": {
+   "title": "Exchange Proof of Reserves with Merkle Trees: What It Proves and What It Does Not",
+   "dek": "Understand what Merkle tree-based proof of reserves can and cannot cryptographically verify; through a step-by-step reconstruction of Binance's Bitcoin reserve ratio in the December 2026 report, a borrowed-asset sensitivity test, and the calculation of inclusion proof size.",
+   "sections": [
+    {
+     "h": "Contextual Background: December Reserve Reports in a Bear Market",
+     "t": [
+      "Binance reported its Bitcoin reserve ratio at 100.15% on December 1, slightly up from 100.05% on November 12. Over the same period, customer Bitcoin balances decreased by approximately 13,010 BTC, or 1.89%. The Ethereum reserve ratio was reported at 100.58%, and USDT at 102.80%.",
+      "On December 16, MEXC press release citing a Hacken audit reported ratios of 411% for Bitcoin, 130% for USDT, and 111% for Ethereum. These reports were published in a market where Bitcoin closed at $48,033.77 on December 22, based on website data, with a one-year change of -45.8%; Ethereum recorded -48.6% over the same year.",
+      "The core question is precisely what these percentages above 100% prove. A bitter reminder is the 2022 FTX collapse with a deficit of approximately $8 billion, which triggered the widespread publication of proof of reserves."
+     ]
+    },
+    {
+     "h": "Concept: Merkle Trees and Balance Inclusion Proofs",
+     "t": [
+      "Proof of reserves has two halves: the asset half, which demonstrates that the exchange controls the private keys of addresses with specific balances, and the liability half, which shows the total user balances. According to The Block research report, liability proofs rely on cryptographic tools such as Merkle trees and often zero-knowledge proofs, allowing each user to see that their balance is included in the total without viewing others' balances.",
+      "A Merkle tree is a structure in which the hash of each account is a leaf, and the hashes of every pair of nodes are combined to form a higher-level node until reaching a \"root.\" Merkle showed in his foundational paper that signature size in this structure grows logarithmically with the number of messages; hence, an inclusion proof for an account, even among millions of users, is only a few dozen hashes.",
+      "Dagher, Bonneau, Bono, Clark, and Boneh defined proof of solvency as demonstrating that an exchange controls sufficient reserves to settle every customer's account. Their Provisions protocol accomplishes this without disclosing addresses, total assets or liabilities, and customer information, and its extended version prevents exchanges from colluding to cover each other's losses."
+     ]
+    },
+    {
+     "h": "Evidence and Literature: What Proof of Reserves Cannot Show",
+     "t": [
+      "According to Cointelegraph, proof of reserves shows the existence of verifiable assets at a single point in time, but it does not confirm solvency, liquidity, or the existence of hidden risk-mitigation controls. Without a reliable picture of liabilities, solvency is unprovable, and the liability ledger may omit loans, derivative obligations, lawsuits, or off-chain liabilities.",
+      "Three other gaps have also been documented: assets can be temporarily borrowed to improve the snapshot; proof of reserves does not cover fiat and off-chain assets; and it does not prove exclusive control over wallets, as keys are fundamentally replicable or shareable.",
+      "The significance of these gaps lies in bank run dynamics. Liu, Makarov, and Schoar in their analysis of the Terra collapse showed that the ecosystem collapsed in three days, wiping out $50 billion in value after a few large holders shifted their positions and other major traders followed suit. A reserve snapshot says nothing about resilience during such days."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading a Proof of Reserves Report",
+     "t": [
+      "Read the reserve ratio asset by asset, not in aggregate; a 411% ratio for one asset says nothing about liabilities in others.",
+      "Match your account's inclusion proof against the published root; this is the only part every user can independently verify.",
+      "Evaluate the surplus margin in absolute terms and compare it against the volume of assets that may have been temporarily borrowed.",
+      "Separate the report with full liabilities from a pure proof of reserves. For example, Tether's Q3 attestation reported $191.45 billion in assets against $183.50 billion in liabilities.",
+      "Examine the frequency and date of the snapshot; a single attestation does not show what the balance sheet looked like the previous week."
+     ]
+    },
+    {
+     "h": "Real-Data Example: Reconstructing Binance's Bitcoin Reserve Ratio",
+     "t": [
+      "Step 1: Total assets equal 675,939 BTC (controlled wallets plus third-party custodians). Subtracting the 1,037 BTC margin yields customer liabilities of 674,902 BTC, perfectly reproducing the 100.15% ratio.",
+      "Step 2: The surplus margin is only 0.154% of liabilities. At the December 22 closing price, its value is approximately $49.81 million.",
+      "Step 3: Hypothetical sensitivity test: If merely 1% of assets were borrowed for the snapshot day, amounting to 6,759.39 BTC, the actual ratio drops to 99.15%—a deficit that no figure in the report would reveal.",
+      "Step 4: Inclusion proof size: With 1,048,576 hypothetical accounts (2 to the power of 20), the tree depth is 20, and with 32-byte hashes, each user's proof is 640 bytes, whereas publishing all leaves would require 33.55 million bytes—52,428.8 times larger. This is the logarithmic growth Merkle described.",
+      "Step 5: Comparison with the liability-backed report: Tether's surplus is $7.95 billion and its asset-to-liability ratio is 104.33%. The key difference is that the liability side appears in the auditor's attestation (under ISAE 3000 standards), not merely in the Merkle tree."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "A ratio above 100% for a single asset does not measure off-chain liabilities, loans, or derivative obligations; thus, it is not equivalent to solvency.",
+      "A thin margin, such as 0.154% in the example above, is vulnerable to borrowed assets or reallocation after the snapshot day; the hypothetical example showed that 1% borrowed assets is sufficient to push the ratio below 100%.",
+      "Custom press releases, such as the MEXC report, must be reconciled with the primary auditor's report. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify the report's snapshot date and publication frequency.",
+    "Reconcile your account inclusion proof with the published Merkle tree root.",
+    "Read the reserve ratio separately for each asset.",
+    "Calculate the surplus margin in both absolute terms and as a percentage of liabilities.",
+    "Check whether off-chain and fiat liabilities are included in the report."
+   ],
+   "mistakes": [
+    "Equating proof of reserves with proof of solvency.",
+    "Trusting the aggregate ratio without viewing the ratio for each individual asset.",
+    "Ignoring the possibility of temporarily borrowing assets for the snapshot day.",
+    "Relying solely on a press release summary instead of the primary auditor's report."
+   ],
+   "terms": [
+    [
+     "Merkle Tree",
+     "A tree of hashes where each parent node is the hash of its two children, and the root summarizes all leaves; proof size grows logarithmically with the number of leaves."
+    ],
+    [
+     "Inclusion Proof",
+     "The path of hashes demonstrating that a specific leaf, such as a user's balance, is included in the published root."
+    ],
+    [
+     "Proof of Solvency",
+     "Proving that the assets controlled by an exchange are sufficient to settle all customer accounts; an objective going beyond proof of reserves."
+    ],
+    [
+     "Reserve Ratio",
+     "The ratio of an exchange's held assets to total customer balances in that same asset."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سەلماندنی یەدەگی صرافییەکان (Proof of Reserves) بە داری مێرکڵ: ئەوەی دەیسەلمێنێت و ئەوەی نایسەلمێنێت",
+   "dek": "تێبگە لەوەی کە سەلماندنی یەدەگی پشتئەستوور بە داری مێرکڵ بە وردی چی دەتوانێت بسەلمێنێت و چی نا؛ بە دووبارە دروستکردنەوەی هەنگاو بە هەنگاوی ڕێژەی یەدەگی بیتکۆینی بایننس لە ڕاپۆرتی کانوونی یەکەمی 2026، تاقیکردنەوەی هەستیاریی سەروەت و سامانی قەرزکراو و ژماردنی قەبارەی سەلماندنی خستنەڕوو.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕاپۆرتەکانی یەدەگی کانوونی یەکەم لە قوڵایی بازاڕی دابەزیندا",
+     "t": [
+      "بایننس لە ڕاپۆرتی یەدەگەکەیدا ڕێژەی یەدەگی بیتکۆینی لە 1ی کانوونی یەکەمدا بە 100.15% ڕاگەیاند کە لە 100.05% لە 12ی تشرینی دووەمەوە کەمێک بەرزترە. لە هەمان مەودادا، پاشەکەوتی بیتکۆینی کڕیاران نزیکەی 13,010 بیتکۆین یان 1.89% کەم بووەوە. ڕێژەی یەدەگی اتریوم بە 100.58% و USDT بە 102.80% ڕاگەیەندرا.",
+      "لە 16ی کانوونی یەکەمدا، ڕاگەیەندراوی ڕۆژنامەوانیی صرافیی MEXC بە گێڕانەوە لە وردبینیی Hacken، ڕێژەکانی 411% بۆ بیتکۆین، 130% بۆ USDT و 111% بۆ اتریومی ڕاگەیاند. ئەم ڕاپۆرتانە لە بازاڕێکدا بڵاو دەبنەوە کە بیتکۆین لەسەر بنەمای داتاکانی ماڵپەڕەکە لە 22ی کانوونی یەکەمدا لەسەر 48033.77 دۆلار داخرا و گۆڕانکاریی ساڵانەکەی -45.8%ە؛ اتریومیش -48.6%ی لە ماوەی ساڵێکدا تۆمار کردووە.",
+      "پرسە سەرەکییەکە ئەوەیە کە ئەم ڕێژە سەدانەی سەروو 100 بە وردی چی دەسەلمێنن. بیرهێناوەوەی تاڵی ئەوە ڕووخانی FTX بوو لە 2022دا بە کورتهێنانی نزیکەی 8 ملیار دۆلاری کە شەپۆلێکی بەرفراوانی بڵاوکردنەوەی سەلماندنی یەدەگی دەست پێ کرد."
+     ]
+    },
+    {
+     "h": "چەمک: داری مێرکڵ و سەلماندنی خستنەڕووی پاشەکەوت",
+     "t": [
+      "سەلماندنی یەدەگ (Proof of Reserves) دوو نیوەی هەیە: نیوەی سەروەت و سامان، کە دەردەخات صرافی کلیڵی ناونیشانەکان بە پاشەکەوتێکی دیاریکراوەوە لەبەردەستدایە، و نیوەی قەرز، کە دەردەخات کۆی پاشەکەوتی بەکارهێنەران چەندە. بە پێی ڕاپۆرتی توێژینەوەیی The Block، سەلماندنی قەرزەکان پشت بە ئامرازە کریپتۆگرافییەکان وەکو داری مێرکڵ و زۆرجار سەلماندنەکانی زانیاریی سفر (Zero-Knowledge Proofs) دەبەستێت و ڕێگە بە هەر بەکارهێنەرێک دەدات ببینێت پاشەکەوتەکەی لە کۆیدا ڕەچاو کراوە، بێ ئەوەی پاشەکەوتی کەسانی تر ببینێت.",
+      "داری مێرکڵ (Merkle Tree) پێکهاتەیەکە کە تێیدا هەشی هەر هەژمارێک گەڵایەکە و هەشی هەمەلایەنەی دوو گرێ دەچێتە گرێی بەرزترەوە تا دەگاتە «ڕەگ»ێک. مێرکڵ لە وتارە سەرچاوەکەیدا پیشانی دا قەبارەی واژۆ لەم پێکهاتەیەدا بە شێوەی لۆگاریتمی لەگەڵ ژمارەی پەیامەکان گەشە دەکات؛ هەر بۆیە سەلماندنی خستنەڕوو (Inclusion Proof)ی هەژمارێک، تەنانەت بۆ ملیۆنان بەکارهێنەر، تەنها چەند دەیەیەک هەشە.",
+      "داغەر، بۆنتس، بۆنۆ، کلارک و بۆنە سەلماندنی توانایی دارایی (Proof of Solvency)یان بەم شێوەیە پێناسە کرد: پیشاندانی ئەوەی کە صرافی یەدەگی پێویست بۆ یەکلاکردنەوەی هەژماری هەر کڕیارێک کۆنتڕۆڵ دەکات. پرۆتۆکۆڵی Provisionsی ئەوان ئەم کارە بە بێ ئاشکراکردنی ناونیشانەکان، کۆی سەروەت و سامان یان قەرز و زانیاریی کڕیاران ئەنجام دەدات و وەشانە پەرەپێدراوەکەی ڕێگری دەکات لە هاوبەشیی صرافییەکان بۆ داپۆشینی زیانی یەکدی."
+     ]
+    },
+    {
+     "h": "بەڵگەکان و وێژە: ئەوەی سەلماندنی یەدەگ ناتوانێت پیشانی بدات",
+     "t": [
+      "وەک کۆینتلێگراف دەنووسێت، سەلماندنی یەدەگ بوونی سەروەت و سامانی ڕەچاوکراوی کاتی پیشان دەدات، بەڵام توانایی دارایی، شلیی بازار (نەقدینە) یان بوونی کۆنتڕۆڵەکانی ڕێگر لە مەترسیی شاراوە پشتڕاست ناکاتەوە. بێ وێنەیەکی متمانەپێکراو لە قەرزەکان، توانایی دارایی سەلمێنراو نییە و لیستی قەرز لەوانەیە قەرزەکان، پابەندبوونەکانی مشتەک (دێریڤاتیڤ)، داواکارییە یاساییەکان یان قەرزە دەرکییەکانی زنجیرەی تێدا نەبێت.",
+      "سێ کەلێنی تریش تۆمار کراون: سەروەت و سامان دەکرێت بۆ باشترکردنی وێنەی کاتی بە شێوەیەکی کاتی قەرز بکرێن; سەلماندنی یەدەگ سەروەت و سامانی فیات و دەرکیی زنجیرە ناگرێتەوە؛ و انحصاری کۆنتڕۆڵی جزدانەکان نەسەلمێنێت، چونکە کلیڵەکان لە بنەڕەتدا قابل تکثیر یان هاوبەشن.",
+      "گرنگیی ئەم کەلێنانە لە داینامیکی پەلاماری کێشانەوەدایە. لیو، ماکارۆڤ و شوار لە شیکردنەوەی ڕووخانی تەڕادا پیشانیان دا ئەم ئیکۆسیستەمە لە ماوەی سێ ڕۆژدا ڕووخا و 50 ملیار دۆلار لە بەهای لە ناو برد؛ دوای ئەوەی چەند خاوەنێکی گەورەی پێگەی خۆیان گۆڕی، بازرگانە گەورەکانی تریش دوایان کەوتن. وێنەی کاتیی یەدەگ هیچ شتێک لەبارەی خۆڕاگری لە ڕۆژی وەهادا ناڵێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی ڕاپۆرتێکی سەلماندنی یەدەگ",
+     "t": [
+      "رێژەی یەدەگ سەرەتا بە سەروەت و سامان بە سەروەت و سامان بخوێنەوە، نەک کۆی گشتی؛ ڕێژەی 411% بۆ سەروەت و سامانێک هیچ شتێک لەبارەی قەرزەکانی ترەوە ناڵێت.",
+      "سەلماندنی خستنەڕووی هەژمارەکەت لەگەڵ ڕەگی بڵاوکراوەدا هاوتەریب بکە؛ ئەمە تەنها ئەو بەشەیە کە هەر بەکارهێنەرێک ڕاستەوخۆ دەتوانێت تاقی بکاتەوە.",
+      "کەناری زیادە بە شێوەیەکی ڕەها بپێوە و بەراوردی بکە لەگەڵ بڕی سەروەت و سامانێک کە لەوانەیە بە شێوەیەکی کاتی قەرز کرابێت.",
+      "ڕاپۆرتی خاوەن قەرزی تەواو لە سەلماندنی یەدەگی پەڕینەوە جیا بکەرەوە. بۆ نموونە، بڕوانامەی وەرزی سێیەمی تێتەر سەروەت و سامانی 191.45 ملیار دۆلاری بەرامبەر قەرزی 183.50 ملیار دۆلاری ڕاگەیاندووە.",
+      "سوڕ و مێژووی وێنەی کاتی بپشکنە؛ بڕوانامەیەکی تاک پیشان نادات ترازنامەی هەفتەی پێشوو چۆن بووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دووبارە دروستکردنەوەی ڕێژەی یەدەگی بیتکۆینی بایننس",
+     "t": [
+      "هەنگاوی 1: کۆی سەروەت و سامان یەکسانە بە 675,939 بیتکۆین (جزدانە کۆنتڕۆڵکراوەکان بەسەر متمانەپێدراوانی سێیەمدا). بە کەمکردنەوەی کەناری 1,037 بیتکۆینی، قەرز بە کڕیاران دەبێتە 674,902 بیتکۆین و ڕێژەی 100.15% بە وردی دووبارە بەرهەم دەهێنرێتەوە.",
+      "هەنگاوی 2: کەناری زیادە تەنها 0.154%ی قەرزە. بە نرخی داخستنی 22ی کانوونی یەکەم، بەهاکەی نزیکەی 49.81 ملیار دۆلارە.",
+      "هەنگاوی 3: تاقیکردنەوەی هەستیاریی گریمانەیی: ئەگەر تەنها 1%ی سەروەت و سامان بۆ ڕۆژی وێنەی کاتی قەرز کرابێت، واتە 6,759.39 بیتکۆین، ڕێژەی ڕاستەقینە دەگاتە 99.15%؛ کورتهێنانێک کە هیچ ژمارەیەک لە ڕاپۆرتەکەدا ئاشکرای نەدەکرد.",
+      "هەنگاوی 4: قەبارەی سەلماندنی خستنەڕوو: بە 1,048,576 هەژماری گریمانەیی (2 بە توانی 20)، قوڵایی دار 20ە و بە هەشی 32 بایتی، سەلماندنی هەر بەکارهێنەرێک 640 بایتە؛ لە کاتێکدا بڵاوکردنەوەی هەموو گەڵاکان 33.55 ملیۆن بایت قەبارەی دەبوو، واتە 52,428.8 بەرابەر گەورەتر. ئەمە هەرمان گەشەی لۆگاریتمییە کە مێرکڵ وسفی کرد.",
+      "هەنگاوی 5: بەراورد لەگەڵ ڕاپۆرتی خاوەن قەرز: کەناری تێتەر 7.95 ملیار دۆلار و ڕێژەی سەروەت و سامان بە قەرزی 104.33%ە. جیاوازیی سەرەکی لەوەدایە کە لایەنی قەرز لە بڕوانامەی وردبیندا (بە پێی ستانداردی ISAE 3000) هاتووە، نەک تەنها لە داری مێرکڵدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لە خۆیان بەدوور بگریت",
+     "t": [
+      "ڕێژەی سەروو 100% بۆ سەروەت و سامانێک، قەرزە دەرکییەکانی زنجیرە، قەرزەکان و پابەندبوونەکانی مشتەک ناپێوێت؛ کەواتە هاوتا نییە لەگەڵ توانایی دارایی.",
+      "کەناری تەنک، وەکو 0.154% لە نموونەکەی سەرەوەدا، بەرامبەر سەروەت و سامانی قەرزکراو یاخود گواستنەوە دوای ڕۆژی وێنەی کاتی هەستیارە؛ نموونە گریمانەیییەکە پیشانی دا 1%ی سەروەت و سامانی قەرزکراو بەسە بۆ ئەوەی ڕێژەکە بچێتە ژێر 100%.",
+      "راگەیەندراوە ڕۆژنامەوانییە تایبەتکراوەکان، وەکو ڕاپۆرتی MEXC، دەبێت لەگەڵ ڕاپۆرتی سەرەکیی وردبیندا هاوتەریب بکرێن. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژووی وێنەی کاتیی ڕاپۆرتەکە و سووڕی بڵاوکردنەوەکەی بپشکنە.",
+    "سەلماندنی خستنەڕووی هەژمارەکەت لەگەڵ ڕەگی بڵاوکراوەی داری مێرکڵدا هاوتەریب بکە.",
+    "ڕێژەی یەدەگ بۆ هەر سەروەت و سامانێک بە جیا بخوێنەوە.",
+    "کەناری زیادە بە شێوەیەکی ڕەها و وەک لەسەدی قەرزەکە بژمێرە.",
+    "پشکنین بکە کە ئایا قەرزە دەرکییەکانی زنجیرە و فیات لە ڕاپۆرتەکەدا هاتوون یان نا."
+   ],
+   "mistakes": [
+    "یەکسانکردنی سەلماندنی یەدەگ لەگەڵ سەلماندنی توانایی دارایی.",
+    "متمانە بە ڕێژەی گشتی بێ بینینی ڕێژەی هەر سەروەت و سامانێک.",
+    "پشتگوێخستنی ئەگەری قەرزکردنی کاتیی سەروەت و سامان بۆ ڕۆژی وێنەی کاتی.",
+    "قەناعەتکردن بە کورتەی ڕاگەیەندراوی ڕۆژنامەوانی لە جێگەی ڕاپۆرتی سەرەکیی وردبین."
+   ],
+   "terms": [
+    [
+     "Merkle Tree",
+     "دارێک لە هەشەکان کە تێیدا هەر گرێیەک هەشی دوو منداڵەکەیەتی و ڕەگ کۆی گشت گەڵاکان کورت دەکاتەوە؛ قەبارەی سەلماندن بە ژمارەی گەڵاکان بە شێوەیەکی لۆگاریتمی گەشە دەکات."
+    ],
+    [
+     "Inclusion Proof",
+     "ڕێڕەوی هەشەکان کە پیشان دەدات گەڵایەکی دیاریکراو، وەکو پاشەکەوتی بەکارهێنەرێک، لە ڕەگی بڵاوکراوەدا ڕەچاو کراوە."
+    ],
+    [
+     "Proof of Solvency",
+     "سەلماندنی ئەوەی کە سەروەت و سامانی کۆنتڕۆڵکراوی صرافی بەسەرە بۆ یەکلاکردنەوەی هەژماری هەموو کڕیاران؛ ئامانجێک کە لە سەرووی سەلماندنی یەدەگەوەیە."
+    ],
+    [
+     "Reserve Ratio",
+     "ڕێژەی سەروەت و سامانی پارێزراوی صرافی بۆ کۆی پاشەکەوتی کڕیاران لە هەمان سەروەت و ساماندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1596,5 +1774,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:20+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:46+00:00"
+  }
  }
 }

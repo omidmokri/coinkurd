@@ -426,6 +426,186 @@
      "خانواده‌ای از مدل‌های GARCH چندمتغیره که همبستگی را پیوسته و زمان‌متغیر برآورد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-Switching Models for Detecting Regime Shifts in Gold-Dollar Correlation",
+   "dek": "Learn how the Hamilton Markov-switching model divides the relationship between gold and the U.S. dollar index into hidden regimes, and how to update the filtered probability of each regime and its dependent hedge ratio step by step using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The Dollar That Rose and the Gold That Failed to Hit Bottom in Response",
+     "t": [
+      "The U.S. Dollar Index (DXY) climbed to 105.84 on December 14, nearing its highest level since March 2025. According to Kitco, the dollar index has since gained about 6% while gold has dropped about 16%; however, this time gold did not hit a new low alongside the dollar's advance.",
+      "Data recorded on the website illustrates this dichotomy: gold's closing price on December 22 stood at USD 3607.3 with a one-year change of -17.78%, whereas the dollar index, at 106.16 on December 21, rose 7.85% over the year. On a one-month horizon, however, both are positive: gold is up 2.61% and the dollar is up 2.18%.",
+      "Reports from this month attribute the pressure on gold to higher real yields and a stronger dollar; on December 8, the ten-year real yield was reported near 2.87% and the dollar index's 5.5% growth reached 104.8. The core question is whether the classic negative relationship between gold and the dollar has broken down, or if the market has merely entered a different regime."
+     ]
+    },
+    {
+     "h": "Concept: Hidden Regime, Transition Matrix, and Filtered Probability",
+     "t": [
+      "The Markov Regime-Switching model, introduced by Hamilton, assumes that the parameters of a time series change with discrete and occasional shifts in an unobserved state variable. The filtering algorithm infers the probability of each regime from the data, and parameters are estimated simultaneously via maximum likelihood estimation.",
+      "For the gold-dollar pair, we define the state variable with two values: the \"classic hedge\" regime, where gold's rise is accompanied by a weakening dollar, and the \"decoupling\" regime, where both rise or fall together. The mean return, variance, and correlation are estimated separately for each regime.",
+      "Transition Matrix: The probability of remaining in regime i is denoted as p_ii; the expected duration of that regime is equal to 1 divided by (1 minus p_ii). The closer p_ii is to one, the more stable the regime.",
+      "Filtered Probability: In each period, the previous period's probability is first \"predicted\" using the transition matrix and then \"updated\" using Bayes' rule based on the likelihood of the new observation.",
+      "Difference from Dynamic Conditional Correlation (DCC): Engle's model varies correlation continuously and smoothly, whereas the regime model better represents sudden breaks. These two are not competitors, and DCC can be estimated within each regime."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Regimes Have Economic Consequences",
+     "t": [
+      "Hamilton demonstrated in his empirical application that periodic transitions from positive to negative growth are a recurring feature of the U.S. business cycle, and that typical recessions are accompanied by a permanent 3-percent drop in the level of gross national product; meaning the estimated regime is not merely a statistical label.",
+      "Ang and Bekaert showed that the correlation of international equity returns increases in volatile bear markets. According to them, the cost of ignoring regimes is small for an all-equity portfolio, but becomes large when a conditional risk-free asset is included in the portfolio; a situation resembling an investor switching between gold and cash dollars.",
+      "The same authors found in interest rate studies that regime models forecast better out-of-sample than single-regime models, and that adding international information improves regime classification.",
+      "Reboredo, using a copula function for a broad set of currencies, found a positive and significant average dependence between gold and dollar depreciation, and a symmetric tail dependence; thus, the \"classic hedge\" regime has empirical support. Conversely, Baur and Lucey showed that gold's safe-haven property against equities is short-lived; evidence that gold relationships are time-varying."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Regime Estimation to Weighted Hedge Ratio",
+     "t": [
+      "Frequency Selection: Weekly returns typically balance between daily noise and the sluggishness of monthly data. In the example below, you can see how different the ratio of gold's movement to the dollar's is across various horizons, and how an inappropriate frequency can generate spurious regimes.",
+      "Specification: A bivariate model of gold returns and DXY with regime-dependent mean, variance, and correlation. Start with two regimes and add a third regime only when information criteria show significant improvement.",
+      "Time-Varying Transition Probability: Aligned with Ang and Bekaert's finding on international information, the transition probability can be made a function of real yields or the interest rate differential.",
+      "Decision Rule: Instead of a definitive label, take the hedge ratio as a weighted average of the coefficients of the two regimes weighted by their filtered probabilities, so that the decision matches the model's confidence level.",
+      "Validation: Assess regime stability using rolling and out-of-sample windows; a regime that changes every few weeks is likely noise rather than structure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Updating Gold-Dollar Regime Probabilities",
+     "t": [
+      "Step 1: The ratio of gold movement to dollar movement is -2.26 on a one-year horizon, 1.20 on a one-month horizon, and -15.22 on a one-week horizon. The last figure is practically meaningless due to the negligible 0.23% movement of the dollar, demonstrating why short horizons produce spurious regimes.",
+      "Step 2: Based on Kitco figures, the ratio of gold's drop to the dollar's rise since March 2025 is approximately -2.67, which is close to the site's one-year coefficient; thus the classic regime has dominated over the long horizon, and the sign of decoupling is seen only on the one-month horizon.",
+      "Step 3: Assuming weekly persistence probabilities of 0.95 for the classic regime and 0.90 for the decoupling regime, their expected durations are 20 and 10 weeks, respectively.",
+      "Step 4 (Prediction): If the filtered probability of the classic regime in the previous week was 0.80 (hypothetical), this week's prior probability becomes 0.78 and the probability of the decoupling regime becomes 0.22.",
+      "Step 5 (Bayesian Update): Assume the likelihood of the observation \"simultaneous rise of gold and dollar\" is 0.15 in the classic regime and 0.60 in the decoupling regime (both hypothetical). The numerator is 0.117, the denominator is 0.249, and the new filtered probability of the classic regime is 0.4699; meaning a single observation reduced the probability from 0.78 to below a half.",
+      "Step 6 (Weighted Coefficient): Rounding the probability to 0.47, the composite gold-to-dollar coefficient becomes -0.43. For a hypothetical USD 100000 gold position, the hedge size with the dollar at the composite coefficient is USD 43000, whereas under the pure classic regime assumption it would be USD 226000."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Overfitting: Adding a third and fourth regime almost always increases in-sample likelihood; the selection criterion must be out-of-sample performance, the very criterion Ang and Bekaert used in interest rates.",
+      "Look-Ahead Bias: Smoothed probabilities use future data; in backtesting, only filtered probability is permissible.",
+      "Assumption Sensitivity: In the above example, the probability drop from 0.78 to 0.4699, i.e., 0.3101 units, depended entirely on the two hypothetical likelihoods; test the result with several other values before making any decision.",
+      "The estimated hedge ratio is not constant, and its sudden change creates transaction costs; adjust the hedge size gradually and using a probability threshold. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have fixed the data frequency (weekly or monthly) prior to estimation.",
+    "I have chosen the number of regimes using out-of-sample testing rather than in-sample likelihood.",
+    "I have calculated the expected duration of each regime from the transition matrix.",
+    "I have used only filtered probability in the backtest.",
+    "I have determined the hedge ratio as a weighted figure proportional to the regime probability."
+   ],
+   "mistakes": [
+    "Labeling a new regime based on a single week of negligible dollar movement.",
+    "Using the classic regime hedge ratio during a period when the model assigns it a probability of less than a half.",
+    "Confusing short-term correlation with the causal relationship between the dollar and gold.",
+    "Ignoring variables such as real yields that shift transition probabilities."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "A model that makes time-series parameters dependent on a hidden state that changes according to a Markov chain."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of each regime using information up to that moment, without future data."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "A family of multivariate GARCH models that estimates correlation continuously and time-varyingly."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی ڕژێم-سوئیچینگ بۆ دەستنیشانکردنی گۆڕانی ڕژێم لە هاوکێشیی زێڕ و دۆلاردا",
+   "dek": "فێر دەبن کە چۆن مۆدێلی مارکۆڤ-سوئیچینگ همیلتون پەیوەندیی نێوان زێڕ و پێوەرەی دۆلار دابەش دەکات بەسەر ڕژێمە شاراوەکاندا، و چۆن ئەگەری فلتەرکراوی هەر ڕژێمێک و هاوکۆلکەی پۆشەری پەیوەندیدار بەوەوە لەگەڵ داتای کانوونی یەکەمی 2026 هەنگاو بە هەنگاو نوێ بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو دۆلارەی کە بەرز بووەوە و ئەو زێڕەی کە لە دواوەیدا نەڕژایە بنکە",
+     "t": [
+      "پێوەرەی دۆلاری ئەمریکا (DXY) لە 14ی کانوونی یەکەمدا تاوەکو 105.84 بەرز بووەوە کە نزیکە لە بەرزترین ئاست لە ئازاری 2025ەوە. بە پێی نووسینی کیتکو، لەو کاتەوە پێوەرەی دۆلار نزیکەی 6 درصد گەشەی کردووە و زێڕ نزیکەی 16 درصد دابەزیوە؛ بەڵام ئەم جارە زێڕ لەگەڵ بەرزبوونەوەی دۆلاردا نەگەیشتە بنکەیەکی نوێ.",
+      "داتای تۆمارکراو لە ماڵپەڕەکەدا ئەم دووڕوییە پیشان دەدا: نرخی داخستنی زێڕ لە 22ی کانوونی یەکەمدا 3607.3 دۆلار بووە و گۆڕانی یەک ساڵەی -17.78 درصد بووە، لە کاتێکدا پێوەرەی دۆلار بە 106.16 یەکە لە 21ی کانوونی یەکەمدا لە ماوەی ساڵێکدا 7.85 درصد بەرز بووەوە. بەڵام لە ئۆفقی یەک مانگەدا هەردووکیان ئەرکن: زێڕ 2.61 درصد و دۆلار 2.18 درصد.",
+      "ڕاپۆرتەکانی هەمان مانگ بەرهەمی ڕاستەقینەی بەرزتر و دۆلاری بەهێزتر بە هۆکاری فشار دەزانن لەسەر زێڕ؛ لە 8ی کانوونی یەکەمدا بەرهەمی ڕاستەقینەی دەی ساڵە نزیکەی 2.87 درصد و گەشەی 5.5 درصدی پێوەرەی دۆلار تاوەکو 104.8 ڕاگەیەندرا بوو. پرسیاری سەرەکی ئەوەیە کە ئایا پەیوەندیی نەرێنیی کلاسیکیی زێڕ و دۆلار شکاوە، یان بازاڕ تەنها چووەتە ناو ڕژێمێکی ترەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی شاراوە، ماتریکسی گواستنەوە و ئەگەری فلتەرکراو",
+     "t": [
+      "مۆدێلی ڕژێم-سوئیچینگ مارکوف (Markov Regime-Switching) کە همیلتون پێشکەشی کرد، وای دەدانێ کە پارامەتەرەکانی زنجیرەیەکی کاتی بە گواستنەوە پچڕپچڕ و هەندێک جار دەگمەنەکانی گۆڕاوێکی دۆخی نەبینراو دەگۆڕێن. ئەلگۆریتمی فلتەر ئەگەری هەر ڕژێمێک لە داتا لێک دەداتەوە و پارامەتەرەکانیش لە هەمان کاتدا بە ڕێگەی زۆرینەی ئەگەر (حداکثر درست‌نمایی) مەزەندە دەکرێن.",
+      "بۆ جووتەی زێڕ–دۆلار، گۆڕاوی دۆخەکە بە دوو بەها پێناسە دەکەین: ڕژێمی «پۆشەری کلاسیکی» کە تێیدا بەرزبوونەوەی زێڕ لەگەڵ لاوازبوونی دۆلاردا دەبێت، و ڕژێمی «جیاوبوونەوە» کە تێیدا هەردووکیان بەیەکەوە بەرز یان نزم دەبنەوە. ناونجی بەرهەم، ڤاریانس و هاوکێشی لە هەر ڕژێمێکدا بە جیا مەزەندە دەکرێت.",
+      "ماتریکسی گواستنەوە: ئەگەری ماناوە لە ڕژێمی i دا بە p_ii ناو دەبەین; تەمەنی چاوەڕوانکراوی ئەو ڕژێمە یەکسانە بە 1 دابەش بە (1 کەمکردنەوەی p_ii). چەندە p_ii لە یەک نزیکتر بێت، ڕژێمەکە جێگیرترە.",
+      "ئەگەری فلتەرکراو: لە هەر ماوەیەکدا، ئەگەری ماوەی پێشوو سەرەتا بە ماتریکسی گواستنەوە «پێشبینی» و پاشان بە داتای دروستیی بینراوی نوێ بەپێی یاسای بیز «نوێ» دەکرێتەوە.",
+      "جیاوازی لەگەڵ هاوکێشیی مەرجدار بەردەوام (DCC): مۆدێلی انگل هاوکێشی بە بەردەوامی و نەرم دەگۆڕێت، لە کاتێکدا مۆدێلی ڕژێمی شکانی لەناکاوان باشتر وێنە دەکاتەوە. ئەم دووانە ڕکابەر نیین و دەکرێت DCC لە ناو هەر ڕژێمێکدا مەزەندە بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ڕژێمەکان لێکەوتەی ئابورییان هەیە",
+     "t": [
+      "همیلتون لە بەکارهێنانی ئەزموونیدا پیشانی دا کە گواستنەوەی خولیی لە گەشەی ئەرکیوە بۆ گەشەی نەرکی تایبەتمەندی دووبارەبووەوەی سووڕی ئابوریی ئەمریکایە و قەیران بە شێوەیەکی گشتی لەگەڵ دابەزینی هەمیشەیی 3 درصدی ئاستی بەرهەمی نیشتمانیی گشتییدا دەبێت؛ واتە ئەو ڕژێمە مەزەندەکراوە تەنها نیشانەیەکی ئاماری نییە.",
+      "انگ و بکرت پیشانیان دا کە هاوکێشیی بەرهەمی پشکی نێودەوڵەتی لە بازاڕە دابەزیوە پرۆنۆسەکاندا زیاد دەکات. بە پێی وتەی ئەوان تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی هەموو پشکەکان بچووکە، بەڵام کاتێک سامانی بێ مەترسی مەرجدار لە سەبەتەکەدا بێت گەورە دەبێت؛ دۆخێک هاوشێوەی وەبەرهێنەرێک کە لە نێوان زێڕ و دۆلاری نەختدا دەگۆڕێت.",
+      "هەمان نووسەران لە ڕێژەی سووددا بۆیان دەرکەوت کە مۆدێلە ڕژێمییەکان لە دەرەوەی نموونەدا باشتر لە مۆدێلە تاک ڕژێمییەکان پێشبینی دەکەن و زیادکردنی زانیاریی نێودەوڵەتی، پۆلێنکردنی ڕژێم باشتر دەکات.",
+      "ربوردو بە فەنکشنی کاپۆلا بۆ کۆمەڵەیەکی بەرفراوان لە دراوەکان وابەستەیی ناونجی ئەرکی و مانادار لە نێوان زێڕ و دابەزینی بەهای دۆلار، و وابەستەیی بەدواچوونی هاوشێوەی دۆزییەوە؛ کەواتە ڕژێمی «پۆشەری کلاسیکی» پشتگیریی ئەزموونی هەیە. لە بەرامبەردا، باور و لوسی پیشانیان دا کە تایبەتمەندی پەناگەی ئەمنی زێڕ لە بەرامبەر پشکەکاندا کورتخایەنە؛ بەڵگەیەک لەسەر کات-گۆڕاو بوونی پەیوەندییەکانی زێڕ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە مەزەندەکردنی ڕژێمەوە تاوەکو هاوکۆلکەی پۆشەری کێشدار",
+     "t": [
+      "هەڵبژاردنی فریکوێنسی: بەرهەمی هەفتانە بە شێوەیەکی گشتی لە نێوان ژاوەژاوی ڕۆژانە و سستیی داتای مانگانەدا هاوسەنگی دروست دەکات. لە نموونەی خوارەوەدا دەبینن کە ڕێژەی جووڵەی زێڕ بۆ دۆلار لە ئۆفقە جیاوازەکاندا تا چەند جیاوازە و فریکوێنسی نەگونجاو دەتوانێت ڕژێمی هەڵبەستراو دروست بکات.",
+      "دیاریکردنی تایبەتمەندی: مۆدێلی دوو گۆراوی بەرهەمی زێڕ و DXY لەگەڵ ناونج، ڤاریانس و هاوکێشیی پەیوەندیدار بە ڕژێم. بە دوو ڕژێم دەست پێ بکەن و ڕژێمی سێیەم تەنها کاتێک زیاد بکەن کە پێوەری زانیاری باشبوونێکی ڕژدی پیشان بدات.",
+      "ئەگەری گواستنەوەی گۆڕاو لەگەڵ کات: هاوتەریب لەگەڵ دۆزینەوەی انگ و بکرت سەبارەت بە زانیاریی نێودەوڵەتی، دەکرێت ئەگەری گواستنەوە بکرێتە فەنکشنی بەرهەمی ڕاستەقینە یاخود جیاوازی ڕێژەی سوود.",
+      "یاسای بڕیاردەری: لە جیاتی نیشانەی یەکلاکەرەوە، هاوکۆلکەی پۆشەر بکەنە ناونجی کێشدارەی هاوکۆلکەکانی دوو ڕژێم بە کێشی ئەگەری فلتەرکراو تاوەکو بڕیار لەگەڵ ڕێژەی دڵنیایی مۆدێلەکەدا بگونجێت.",
+      "ڕاستکردنەوە: سەقامگیریی ڕژێمەکان بە پەنجەرەی خولاوە و لە دەرەوەی نموونەدا هەڵسەنگێنن; ئەو ڕژێمەی کە هەموو چەند هەفتەیەک دەگۆڕێت بە ئەگەرێکی زۆرەوە ژاوەژاوە، نەک پێکهاتە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نوێکردنەوەی ئەگەری ڕژێمی زێڕ–دۆلار",
+     "t": [
+      "هەنگاوی 1: ڕێژەی جووڵەی زێڕ بۆ جووڵەی دۆلار لە ئۆفقی یەک ساڵەدا -2.26، لە ئۆفقی یەک مانگەدا 1.20 و لە ئۆفقی یەک هەفتەدا -15.22ە. ژمارەی کۆتایی بەهۆی جووڵەی ناچیزەی 0.23 درصدی دۆلارەوە بە پراکتیکی بێمانایە و پیشان دەدات بۆچی ئۆفقی کورت ڕژێمی هەڵبەستراو دروست دەکات.",
+      "هەنگاوی 2: لە ژمارەکانی کیتکو، ڕێژەی دابەزینی زێڕ بۆ گەشەی دۆلار لە ئازاری 2025ەوە نزیکەی -2.67ە کە لە هاوکۆلکەی یەک ساڵەی ماڵپەڕەکە نزیکە؛ کەواتە ڕژێمی کلاسیکی لە ئۆفقی درێژدا زاڵ بووە و نیشانەی جیاوبوونەوە تەنها لە ئۆفقی یەک مانگەدا دەبینرێت.",
+      "هەنگاوی 3: بە ئەگەرەکانی ماناوەی خەیاڵی هەفتانەی 0.95 بۆ ڕژێمی کلاسیکی و 0.90 بۆ ڕژێمی جیاوبوونەوە، تەمەنی چاوەڕوانکراوی ئەوان بە ترتیب 20 و 10 هەفتەیە.",
+      "هەنگاوی 4 (پێشبینی): ئەگەر ئەگەری فلتەرکراوی ڕژێمی کلاسیکی لە هەفتەی پێشوودا 0.80 (خەیاڵی) بووبێت، ئەگەری پێشووی ئەم هەفتەیە دەبێتە 0.78 و ئەگەری ڕژێمی جیاوبوونەوە دەبێتە 0.22.",
+      "هەنگاوی 5 (نوێکردنەوەی بیزی): دانێن کە دروستیی بینراوی «بەرزبوونەوەی بەیەکەوەیی زێڕ و دۆلار» لە ڕژێمی کلاسیکیدا 0.15 و لە ڕژێمی جیاوبوونەوەدا 0.60 بێت (هەردووکیان خەیاڵی). سەرەوەی کەرتەکە 0.117، خوارەوەی کەرتەکە 0.249 و ئەگەری فلتەرکراوی نوێی ڕژێمی کلاسیکی 0.4699ە؛ واتە یەک بینین ئەگەرەکە لە 0.78ەوە دابەزاند بۆ ژێر نیوە.",
+      "هەنگاوی 6 (هاوکۆلکەی کێشدار): بە خەتکردنی ئەگەرەکە بۆ 0.47، هاوکۆلکەی تێکەڵاوی زێڕ بەرامبەر دۆلار دەبێتە -0.43. بۆ شوێنی خەیاڵی 100000 دۆلاری زێڕ، قەبارەی پۆشەر لەگەڵ دۆلاردا لە هاوکۆلکەی تێکەڵدا 43000 دۆلارە، لە کاتێکدا بە دانانی ڕژێمی کلاسیکی پەڕتاو دەبووە 226000 دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدور بگرین",
+     "t": [
+      "زیاد-ڕێکخستن: زیادکردنی ڕژێمی سێیەم و چوارەم دروستیی ناوەوەی نموونە نزیکەی هەمیشە بەرز دەکاتەوە; پێوەری هەڵبژاردن دەبێت کارکردنی دەرەوەی نموونە بێت، هەمان ئەو پێوەرەی کە انگ و بکرت لە ڕێژەی سووددا بەکاریان هێنا.",
+      "لایەنگری سەیری داهاتوو: ئەگەری نەرمکراو (smoothed) لە داتاکانی دواتر کەڵک وەردەگرێت; لە بەک-تەستدا تەنها ئەگەری فلتەرکراو ڕێگەپێدراوە.",
+      "هەستیاری بە ڕوانگەکان: لە نموونەی سەرەوەدا، ڕووخانی ئەگەر لە 0.78ەوە بۆ 0.4699 واتە 0.3101 یەکە، بە تەواوی وابەستەی دوو دروستیی خەیاڵی بوو؛ پێش هەر بڕیارێک، ئەنجامەکە بە چەند بەهایەکی تر تاقی بکەنەوە.",
+      "هاوکۆلکەی پۆشەری مەزەندەکراو جێگیر نییە و گۆڕانی لەناکاوی تێچووی معاملە دروست دەکات; گۆڕانی قەبارەی پۆشەر بە بەردەوامی و بە ئاستانەی ئەگەر ئەنجام بدەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "فریکوێنسی داتا (هفتانە یان مانگانە)م پێش مەزەندەکردن جێگیر کردووە.",
+    "ژمارەی ڕژێمەکانم بە تاقیکردنەوەی دەرەوەی نموونە، نەک دروستیی ناوەوەی نموونە، هەڵبژاردووە.",
+    "تەمەنی چاوەڕوانکراوی هەر ڕژێمێکم لە ماتریکسی گواستنەوەوە هەژمار کردووە.",
+    "لە بەک-تەستدا تەنها لە ئەگەری فلتەرکراو کەڵکم وەگرتووە.",
+    "هاوکۆلکەی پۆشەرم بە کێشدار و گونجاو لەگەڵ ئەگەری ڕژێم دیاری کردووە."
+   ],
+   "mistakes": [
+    "نیشانەدان بۆ ڕژێمی نوێ لەسەر بنەمای یەک هەفتە جووڵەی ناچیزەی دۆلار.",
+    "کەڵک وەرگرتن لە هاوکۆلکەی پۆشەری ڕژێمی کلاسیکی لەو ماوەیەی کە مۆدێلەکە کەمتر لە نیوە ئەگەری پێ دەدات.",
+    "یەک خستنی هاوکێشیی کورتخایەن لەگەڵ پەیوەندیی هۆکاریی نێوان دۆلار و زێڕ.",
+    "پشتگوێخستنی گۆراوەکان وەک بەرهەمی ڕاستەقینە کە ئەگەری گواستنەوە دەگۆڕن."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "مۆدێلێک کە پارامەتەرەکانی زنجیرەی کاتی دەبەستێتەوە بە دۆخێکی شاراوەوە کە بەپێی زنجیرەی مارکوف دەگۆڕێت."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری هەر ڕژێمێک بە کەڵک وەرگرتن لە زانیاری تا هەمان چرکە، بێ داتاکانی داهاتوو."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "خێزانێک لە مۆدێلەکانی GARCHـی فرەگۆراو کە هاوکێشی بە بەردەوامی و کات-گۆڕاو مەزەندە دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1635,5 +1815,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:37+00:00"
+  }
  }
 }

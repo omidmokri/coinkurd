@@ -495,6 +495,178 @@
      "سفارش بزرگ مادر که برای جذب در نقدینگی موجود به سفارش‌های کوچک خرد می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Order Toxicity on Price Slippage and Execution",
+   "dek": "An educational guide on quantifying order flow toxicity using VPIN, the Almgren power model of price impact, and implementation shortfall decomposition, applied to Bitcoin data following the Q4 2026 liquidation wave.",
+   "sections": [
+    {
+     "h": "Context: The calm after deleveraging and the shallow holiday market",
+     "t": [
+      "The VIX volatility index, according to the FRED series, moved from 25.40 on December 15 to 17.00 on December 21, with the S&P 500 rising 5.22% in the same week. Bitcoin also closed at 48033.77 USD on December 22, recording a weekly gain of 8.41%. The market appears calm, but execution quality is determined not by the price level, but by the composition of the order flow.",
+      "In Q4 2026, approximately 9.97 billion USD in Bitcoin long positions were liquidated, more than triple the 3.09 billion USD in Q3; however, Open Interest increased by 9% after the final drop. Forced liquidation implies one-sided orders regardless of price; exactly the flow that is \"toxic\" to the market maker. Simultaneously, the holiday season brings lower volume, wider spreads, and higher slippage for market orders."
+     ]
+    },
+    {
+     "h": "Concept: Order flow toxicity and the three components of execution cost",
+     "t": [
+      "As defined by Easley, López de Prado, and O'Hara, order flow is \"toxic\" when it exposes market makers to adverse selection; meaning their counterparty has superior information or is pushing the price past them with one-sided pressure. The market maker's rational response is to widen the spread and reduce depth, and this cost is passed on to all traders, even those without information. Their proposed metric, VPIN, is updated in \"volume time\" rather than hourly time.",
+      "Price slippage should be measured in terms of implementation shortfall: the distance from the decision price to the final execution price, which decomposes into delay cost, execution cost, and opportunity cost. Flow toxicity primarily inflates the execution component, because when the 1% depth around the mid-price decreases, the same order size moves the price further."
+     ]
+    },
+    {
+     "h": "Research evidence: VPIN, its critiques, and the power law of price impact",
+     "t": [
+      "Easley et al. (2012, Review of Financial Studies), using the Bulk Volume Classification method, concluded that VPIN is a useful indicator for short-term volatility caused by toxicity. Conversely, Andersen and Bondarenko (2014, Journal of Financial Markets) showed that VPIN is a weak predictor of short-term volatility, its peak occurred after the 2010 flash crash rather than before it, and it has a mechanical relationship with trading intensity; therefore, any toxicity measure must pass a performance test before use.",
+      "Almgren, Thum, Hauptmann, and Li (2005) examined 682,562 orders from Citigroup trading desks, analyzing 29,509 orders after filtering. The square-root model (β = 1/2) was rejected at the 95% confidence level, and the estimated power was 0.600 ± 0.038; they chose the 3/5 power for temporary cost and estimated the η coefficient at 0.142. The temporary cost formula in this model is η σ |X/(VT)|^(3/5), where X is the order size and VT is the market volume during the execution interval.",
+      "Tóth et al. (2011) explained that large orders (Metaorders) must be executed in fragments, and this fragmentation leads to long-term memory in order flow sign and the \"square-root\" law in price impact. Practical takeaway: one-sided and persistent flow, whether from an informed trader or liquidation, is absorbed with a delay in price and increases the execution cost of orders in the same direction."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to measure toxicity before and after execution",
+     "t": [
+      "Measure toxicity in volume buckets: divide trading volume into equal-sized buckets and divide the average absolute value of buy-sell imbalance by the total volume (the VPIN logic).",
+      "Do not base decisions on the absolute number; compare the current VPIN with the historical distribution of the same asset and simultaneously with trading intensity, as part of its movement is mechanical.",
+      "Estimate the expected execution cost using the power model and consider volatility (σ) to be higher under toxic conditions; cost increases linearly with σ.",
+      "After execution, decompose the implementation shortfall into delay, execution, and opportunity to determine which component caused the slippage.",
+      "When order book depth decreases, lower the participation rate and spread the order over time; apparent depth is not reliable during low-volume hours."
+     ]
+    },
+    {
+     "h": "Example using today's data: From VPIN to the implementation shortfall of a Bitcoin order",
+     "t": [
+      "Step 1, calculating VPIN: Five hypothetical volume buckets, each 100 Bitcoin, with buy volumes of 50, 62, 71, 80, and 77 Bitcoin. The imbalance of each bucket is |2 × buy − 100|: 0, 24, 42, 60, and 54. The sum of 180 Bitcoin divided by 500 Bitcoin total volume gives a VPIN of 0.36. If the hypothetical historical median is 0.15, current toxicity is 2.4 times the normal state.",
+      "Step 2, temporary cost in normal state: A hypothetical 1,000,000 USD order with a participation rate of 0.03125 (i.e., 1/2 to the power of 5 of market volume). Since 0.03125 is the fifth power of 1/2, its 3/5 power becomes 0.125. With η = 0.142 and a hypothetical daily volatility of 0.03, the cost is 0.0005325 or 5.325 basis points (bps), which is about 532.5 USD.",
+      "Step 3, toxicity impact: If toxic flow pushes daily volatility to, say, 0.045, the same order costs 0.000799 or 7.99 basis points, which is about 799 USD and 50 percent higher. This estimate has not yet accounted for the market maker's wider spread.",
+      "Step 4, implementation shortfall: Take the decision price as the close of 48033.77 USD. If the order reaches the market at 48050.00 and the average execution is 48081.80, the total shortfall is 48.03 USD per Bitcoin or 10.00 basis points: 16.23 USD delay and 31.80 USD execution. The execution share is 66.21 percent and equivalent to 6.62 basis points; lower than the toxic state estimate, but higher than the normal state, indicating that execution occurred in a semi-toxic environment."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Almgren's coefficients were estimated from US stocks between 2001 and 2003. Using η = 0.142 directly in the crypto market without recalibration with your own execution data will create model error.",
+      "A high VPIN is not necessarily a precursor to a crash and may only reflect high volume; do not rely on a single indicator for execution decisions.",
+      "The 9% increase in Open Interest after the liquidation wave means the fuel for the next wave of one-sided flow has gathered again; on low-volume holiday days, a market order fills further from the observed price, and a smaller size is more logical. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before a large order, measure VPIN or a similar metric in volume buckets and relative to the historical distribution of the same asset.",
+    "Determine the participation rate and estimate the temporary cost with current volatility.",
+    "Check the 1% depth and the book's high spread at the moment of execution.",
+    "Record the decision price so that the implementation shortfall can be calculated.",
+    "After execution, report the delay and execution shares separately."
+   ],
+   "mistakes": [
+    "Measuring slippage only by the difference between order price and execution, without the decision moment price.",
+    "Assuming a linear price impact; empirical evidence shows a concave and sub-linear impact.",
+    "Executing a large market order during low-volume hours and holidays.",
+    "Absolute reliance on a toxicity indicator without performance testing."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "Order flow that exposes the market maker to adverse selection and leads to wider spreads and reduced depth."
+    ],
+    [
+     "VPIN",
+     "Probability of informed trading with volume synchronization; the average buy-sell imbalance in volume buckets."
+    ],
+    [
+     "Implementation Shortfall",
+     "The distance from the decision price to the final execution price, including delay, execution, and opportunity costs."
+    ],
+    [
+     "Metaorder",
+     "A large parent order that is broken down into small orders to be absorbed into available liquidity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری ژەهراویبوونی فەرمانەکان لەسەر خلیسکانی نرخ و جێبەجێکردن",
+   "dek": "فێرکاریی کەمکردنەوەی ژەهراویبوونی ڕۆیشتنی فەرمانەکان بە بەکارهێنانی VPIN، مۆدێلی توانیی کاریگەریی نرخی Almgren و شیکردنەوەی کەموکوڕیی جێبەجێکردن، لەسەر داتای بیتکۆین دوای شەپۆلی لیکویدبوونی چارەکی چوارەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئارامیی دوای دابەزینی لێڤەرێج و بازاڕی لاوازی پشووەکان",
+     "t": [
+      "پێوەرەی گۆڕانکاریی VIX بەپێی زنجیرەی FRED لە 25.40 لە ڕۆژی 15ی کانوونی یەکەم گەیشتە 17.00 لە ڕۆژی 21ی کانوونی یەکەم و S&P 500 لە هەمان هەفتەدا 5.22٪ بەرزبووەوە. بیتکۆینیش لە ڕۆژی 22ی کانوونی یەکەم بە نرخی 48033.77 دۆلار داخرا و گەشەی هەفتانەی 8.41٪ی تۆمار کرد. دەرکەوتەی بازاڕ ئارامە، بەڵام کوالێتیی جێبەجێکردن نەک ئاستی نرخ، بەڵکو پێکهاتەی ڕۆیشتنی فەرمانەکان دیاری دەکات.",
+      "لە چارەکی چوارەمی 2026 نزیکەی 9.97 ملیار دۆلار پۆزیشنی کڕینی بیتکۆین لیکوید بوو کە زیاتر لە سێ هێندەی 3.09 ملیار دۆلاری چارەکی سێیەمە؛ لەگەڵ ئەوەشدا پۆزیشنی کراوە (Open Interest) دوای دواین دابەزین 9٪ بەرزبووەوە. لیکویدبوونی زۆرەملێ واتە فەرمانی یەک لایەنە و بێ گوێدانە نرخ؛ بە وردی ئەو ڕۆیشتنەی کە بۆ بازاڕساز «ژەهراوی»یە. هاوکات، وەرزی پشووەکان لەگەڵ قەبارەی کەمتر، سپڕێدی کراوەتر و خلیسکانی زیاتری فەرمانەکانی بازاڕ دێت."
+     ]
+    },
+    {
+     "h": "چەمک: ژەهراویبوونی ڕۆیشتنی فەرمانەکان و سێ بەشی تێچووی جێبەجێکردن",
+     "t": [
+      "بە پێناسەی Easley، López de Prado و O'Hara، ڕۆیشتنی فەرمان کاتێک «ژەهراوی» (Toxic) دەبێت کە بازاڕسازەکان تووشی هەڵبژاردنی نادروست (Adverse Selection) بکات؛ واتە لایەنی بەرامبەریان زانیاریی باشتر هەیە یان بە پەستانی یەک لایەنە نرخ لە تەنیشتیانەوە تێدەپەڕێنێت. وەڵامی لۆژیکیی بازاڕساز کردنەوەی سپڕێد و کەمکردنەوەی قووڵاییە، و ئەم تێچووە بۆ هەموو مامەڵەکاران دەگوازرێتەوە، تەنانەت ئەوانەشی زانیارییان نییە. ئەو پێوەرەی پێشنیاری دەکەن VPIN لە «کاتی قەبارەیی» نوێ دەکرێتەوە، نەک کاتی کاتژمێری.",
+      "خلیسکانی نرخ دەبێت لە چوارچێوەی کەموکوڕیی جێبەجێکردن (Implementation Shortfall) پێوانە بکرێت: مەودای نێوان نرخی کاتی بڕیاردان تا نرخی کۆتایی جێبەجێکردن، کە دابەش دەبێت بۆ تێچووی دواکەوتن، تێچووی جێبەجێکردن و تێچووی دەرفەت. ژەهراویبوونی ڕۆیشتن بە پلەی یەکەم بەشی جێبەجێکردن گەورە دەکات، چونکە کاتێک قووڵایی 1٪ی دەوروبەری نرخی ناوەندی کەم دەبێتەوە، هەمان قەبارەی فەرمان نرخ زیاتر دەجوڵێنێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: VPIN، ڕەخنەکانی و یاسای توانیی کاریگەریی نرخ",
+     "t": [
+      "Easley و هاوکارانی (2012، Review of Financial Studies) بە ڕێگەی پۆلێنکردنی قەبارەیی گشتی (Bulk Volume Classification) گەیشتنە ئەو ئەنجامەی کە VPIN پێوەرێکی بەسوودە بۆ گۆڕانکاریی کورتخایەنی بەهۆی ژەهراویبوونەوە. لە بەرامبەردا، Andersen و Bondarenko (2014، Journal of Financial Markets) نیشانیاندا کە VPIN پێشبینیکەرێکی لاوازە بۆ گۆڕانکاریی کورتخایەن، لوتکەکەی دوای داڕمانی لەناکاوی 2010 هات نەک پێش ئەو، و پەیوەندییەکی میکانیکی لەگەڵ چڕیی مامەڵەکاندا هەیە؛ بۆیە هەر پێوەرێکی ژەهراویبوون دەبێت پێش بەکارهێنان تاقیکردنەوەی کارایی تێپەڕێنێت.",
+      "Almgren، Thum، Hauptmann و Li (2005) لە 682,562 فەرمانی مێزەکانی مامەڵەی سیتی گرووپ، دوای پاڵاوتن 29,509 فەرمانیان لێکۆڵینەوە کرد. مۆدێلی ڕەگی دووجا (β = 1/2) لە ئاستی متمانەی 95٪ ڕەتکرایەوە و توانی خەمڵێنراو 0.600 ± 0.038 بوو؛ ئەوان توانی 3/5یان بۆ تێچووی کاتی هەڵبژارد و کۆفیسیێنتی ηیان 0.142 خەمڵاند. فۆرمۆلی تێچووی کاتی لەم مۆدێلەدا η σ |X/(VT)|^(3/5)ە کە تێیدا X قەبارەی فەرمان و VT قەبارەی بازاڕە لە ماوەی جێبەجێکردندا.",
+      "Tóth و هاوکارانی (2011) ڕوونیان کردەوە کە فەرمانە گەورەکان (Metaorder) دەبێت بە پارچەکراوی جێبەجێ بکرێن و هەر ئەم پارچەکردنە دەبێتە هۆی بیرەوەریی درێژخایەن لە نیشانەی ڕۆیشتنی فەرمان و یاسای «ڕەگی دووجا» لە کاریگەریی نرخدا. پەیامی کردەیی: ڕۆیشتنی یەک لایەنە و بەردەوام، چ لەلایەن مامەڵەکاری ئاگادارەوە بێت یان لە لیکویدبوونەوە، بە دواکەوتن لە نرخدا هەڵدەمژرێت و تێچووی جێبەجێکردنی فەرمانە هاوتەریبەکان بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی پێوانەکردنی ژەهراویبوون پێش و دوای جێبەجێکردن",
+     "t": [
+      "ژەهراویبوون لە سەتڵە قەبارەییەکاندا بپێون: قەبارەی مامەڵەکان دابەش بکەن بۆ سەتڵی یەکسان و تێکڕای بەهای ڕەهای ناهاوسەنگیی کڕین و فرۆشتن دابەش بکەن بەسەر کۆی قەبارەدا (لۆژیکی VPIN).",
+      "ژمارەی ڕەها مەکەنە بنەما؛ VPINی ئێستا لەگەڵ دابەشبوونی مێژوویی هەمان دارایی و هاوکات لەگەڵ چڕیی مامەڵەکان بەراورد بکەن، چونکە بەشێک لە جوڵەکەی میکانیکییە.",
+      "تێچووی چاوەڕوانکراوی جێبەجێکردن بە مۆدێلی توانی خەمڵێنن و گۆڕانکاریی (σ) لە بارودۆخی ژەهراویبوونی بەرزتردا لەبەرچاو بگرن؛ تێچوو لەگەڵ σ بە شێوەی هێڵی بەرز دەبێتەوە.",
+      "دوای جێبەجێکردن، کەموکوڕیی جێبەجێکردن دابەش بکەن بۆ دواکەوتن، جێبەجێکردن و دەرفەت تا دەربکەوێت خلیسکانەکە لە کام بەشەوە هاتووە.",
+      "کاتێک قووڵایی دەفتەری فەرمان کەم دەبێتەوە، ڕێژەی بەشداریکردن دابەزێنن و فەرمانەکە لە کاتدا بڵاو بکەنەوە؛ قووڵایی دەرەکی لە کاتژمێرە قەبارە کەمەکاندا جێگەی متمانە نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە VPINەوە تا کەموکوڕیی جێبەجێکردنی فەرمانێکی بیتکۆین",
+     "t": [
+      "هەنگاوی 1، ژماردنی VPIN: پێنج سەتڵی قەبارەیی گریمانەیی، هەرکام 100 بیتکۆین، بە قەبارەی کڕینی 50، 62، 71، 80 و 77 بیتکۆین. ناهاوسەنگیی هەر سەتڵێک یەکسانە بە |2 × کڕین − 100|: 0، 24، 42، 60 و 54. کۆی 180 بیتکۆین بەسەر 500 بیتکۆینی کۆی قەبارە، VPIN دەکاتە 0.36. ئەگەر ناوەندی مێژوویی گریمانەیی 0.15 بێت، ژەهراویبوونی ئێستا 2.4 هێندەی دۆخی ئاساییە.",
+      "هەنگاوی 2، تێچووی کاتی لە دۆخی ئاساییدا: فەرمانی گریمانەیی 1,000,000 دۆلاری بە ڕێژەی بەشداریکردنی 0.03125 (واتە 1/2 بە توانی 5 لە قەبارەی بازاڕ). چونکە 0.03125 توانی پێنجەمی 1/2یە، توانی 3/5ەکەی دەبێتە 0.125. بە η = 0.142 و گۆڕانکاریی ڕۆژانەی گریمانەیی 0.03، تێچوو 0.0005325 یان 5.325 یەکەی بنەڕەتی (bps)ە، واتە نزیکەی 532.5 دۆلار.",
+      "هەنگاوی 3، کاریگەریی ژەهراویبوون: ئەگەر ڕۆیشتنی ژەهراوی گۆڕانکاریی ڕۆژانە بە گریمانە بگەیەنێتە 0.045، هەمان فەرمان 0.000799 یان 7.99 یەکەی بنەڕەتی تێچووی هەیە، واتە نزیکەی 799 دۆلار و 50٪ زیاتر. ئەم خەمڵاندنە هێشتا سپڕێدی کراوەتری بازاڕسازی لەبەرچاو نەگرتووە.",
+      "هەنگاوی 4، کەموکوڕیی جێبەجێکردن: نرخی بڕیاردان بە 48033.77 دۆلار وەربگرن. ئەگەر فەرمان بە گریمانە لە 48050.00 بگاتە بازاڕ و تێکڕای جێبەجێکردن 48081.80 بێت، کەموکوڕیی کۆی 48.03 دۆلار لە هەر بیتکۆینێک یان 10.00 یەکەی بنەڕەتییە: 16.23 دۆلار دواکەوتن و 31.80 دۆلار جێبەجێکردن. پشکی جێبەجێکردن 66.21٪ و هاوتای 6.62 یەکەی بنەڕەتییە؛ کەمتر لە خەمڵاندنی دۆخی ژەهراوی، بەڵام بەرزتر لە دۆخی ئاسایی، کە نیشان دەدات جێبەجێکردن لە ژینگەیەکی نیوە ژەهراویدا ئەنجام دراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆفیسیێنتەکانی Almgren لە پشکەکانی ئەمریکا لە مەودای 2001 تا 2003 خەمڵێنراون. بەکارهێنانی ڕاستەوخۆی η = 0.142 لە بازاڕی دراوی دیجیتاڵیدا بەبێ کالیبرەکردنەوەی دووبارە لەگەڵ داتاکانی جێبەجێکردنی خۆت، هەڵەی مۆدێل دروست دەکات.",
+      "VPINی بەرز بە مەرج نییە پێشەکیی داڕمان بێت و ڕەنگە تەنها ڕەنگدانەوەی قەبارەی بەرز بێت؛ بڕیاری جێبەجێکردن تەنها بەسەر یەک پێوەردا مەبەستن.",
+      "بەرزبوونەوەی 9٪ی پۆزیشنی کراوە دوای شەپۆلی لیکویدبوون واتە سووتەمەنیی شەپۆلی داهاتووی ڕۆیشتنی یەک لایەنە دووبارە کۆ بووەتەوە؛ لە ڕۆژە قەبارە کەمەکانی پشوودا، فەرمانی بازاڕ دوورتر لە نرخی بینراو پڕ دەبێتەوە و قەبارەی بچووکتر لۆژیکیترە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش فەرمانی گەورە، VPIN یان پێوەری هاوشێوە لە سەتڵە قەبارەییەکاندا و بەراورد بە دابەشبوونی مێژوویی هەمان دارایی بپێون.",
+    "ڕێژەی بەشداریکردن دیاری بکەن و تێچووی کاتی بە گۆڕانکاریی ئێستا خەمڵێنن.",
+    "قووڵایی 1٪ و سپڕێدی بەرزی دەفتەر لە کاتی جێبەجێکردندا بپشکنن.",
+    "نرخی بڕیاردان تۆمار بکەن تا کەموکوڕیی جێبەجێکردن شیاوی ژماردن بێت.",
+    "دوای جێبەجێکردن، پشکی دواکەوتن و جێبەجێکردن بە جیا ڕاپۆرت بکەن."
+   ],
+   "mistakes": [
+    "پێوانەی خلیسکان تەنها بە جیاوازیی نرخی فەرمان و جێبەجێکردن، بەبێ نرخی کاتی بڕیاردان.",
+    "گریمانەی کاریگەریی هێڵیی نرخ؛ بەڵگە ئەزموونییەکان کاریگەریی چەماوەیی و ژێر هێڵیی نیشان دەدەن.",
+    "جێبەجێکردنی فەرمانی بازاڕی گەورە لە کاتژمێرە قەبارە کەمەکان و پشووەکاندا.",
+    "متمانەی ڕەها بە پێوەرێکی ژەهراویبوون بەبێ تاقیکردنەوەی کارایی."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "ڕۆیشتنی فەرمانێک کە بازاڕساز تووشی هەڵبژاردنی نادروست دەکات و دەبێتە هۆی کردنەوەی سپڕێد و کەمکردنەوەی قووڵایی."
+    ],
+    [
+     "VPIN",
+     "ئەگەری مامەڵەی ئاگادارانە بە هاوکاتسازیکردنی قەبارەیی؛ تێکڕای ناهاوسەنگیی کڕین و فرۆشتن لە سەتڵە قەبارەییەکاندا."
+    ],
+    [
+     "Implementation Shortfall",
+     "مەودای نرخی بڕیاردان تا نرخی کۆتایی جێبەجێکردن، بە تێچووی دواکەوتن، جێبەجێکردن و دەرفەتەوە."
+    ],
+    [
+     "Metaorder",
+     "فەرمانی گەورەی دایک کە بۆ هەڵمژین لە نەختینەی بەردەستدا بۆ فەرمانی بچووک پارچە دەکرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2227,5 +2399,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:42+00:00"
+  }
  }
 }

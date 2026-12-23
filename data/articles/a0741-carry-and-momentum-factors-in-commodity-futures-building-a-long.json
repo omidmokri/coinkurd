@@ -454,6 +454,188 @@
      "منفعت نگه‌داشتن کالای فیزیکی که با کاهش موجودی به‌صورت غیرخطی افزایش می‌یابد."
     ]
    ]
+  },
+  "en": {
+   "title": "Carry and Momentum Factors in Commodity Futures: Constructing a Long-Short Portfolio",
+   "dek": "A tutorial on quantifying the two factors of Carry and Momentum in commodity futures, with a step-by-step calculation of annualized Carry from this week's oil, gas, copper, and silver curves, and the construction of an educational long-short portfolio.",
+   "sections": [
+    {
+     "h": "Context: Oil in Backwardation, Gas in Contango",
+     "t": [
+      "The commodity futures curve shows two contrasting pictures this week. The near-term WTI oil contract (January 2027) is at $81.25 and the contract one year later (January 2028) is at $69.74; this indicates backwardation. In contrast, natural gas for January 2027 is at $3.571 and for January 2028 is at $4.504; this indicates contango.",
+      "These two shapes are consistent with inventories. The International Energy Agency reported that observed oil inventories fell by 38 million barrels in November, while U.S. gas storage at 3,756 billion cubic feet is 219 billion cubic feet above the five-year average and above the five-year historical range.",
+      "Momentum is also not uniform: the one-year return for Brent is +55.28%, but the one-month return for WTI has been -15.47%; the one-year return for silver is -38.7%, gas is -10.17%, and copper is -0.94%. This heterogeneity is the basis for constructing a long-short portfolio based on the two factors of Carry and Momentum."
+     ]
+    },
+    {
+     "h": "Concept: Carry is the return if the price remains constant, Momentum is the persistence of a trend",
+     "t": [
+      "Koijen et al. decompose the expected return of each asset into two components: Carry, which is an ex-ante and model-independent characteristic, and expected price appreciation. In commodity futures, Carry is the return obtained from 'rolling' the distant contract toward the near contract if the spot price remains constant; it is positive in backwardation and negative in contango.",
+      "Time Series Momentum looks at the asset's own past return: Moskowitz, Ooi, and Pedersen found return persistence for a 1- to 12-month horizon in 58 liquid futures contracts, which partially reverses at longer horizons. In the cross-sectional version, assets are ranked based on past returns, and the top performers are bought and the weak ones are sold short.",
+      "A long-short commodity portfolio typically buys the highest-ranked contracts and sells the lowest-ranked ones so that the overall direction of the commodity market is largely neutralized and the return is derived from the relative difference."
+     ]
+    },
+    {
+     "h": "Research Evidence: Inventory, Hedging Pressure, and Momentum Crashes",
+     "t": [
+      "Koijen et al. (JFE, 2018) showed that Carry predicts returns both cross-sectionally and in time series across various assets, including commodities, but Carry strategies are typically exposed to the risk of global recession, liquidity, and volatility.",
+      "Gorton, Hayashi, and Rouwenhorst (Review of Finance, 2013), using data from 31 commodities from 1971 to 2010, showed that the futures risk premium depends on the level of physical inventory and that the Convenience Yield is a decreasing and non-linear function of inventory; the futures basis and past returns reflect the inventory status. In other words, Carry and Momentum are to some extent two faces of a fundamental variable.",
+      "Kang, Rouwenhorst, and Tang (JF, 2020) showed that short-term position changes mainly come from the liquidity demand of non-commercial traders and long-term changes from the hedging demand of commercials, and these two components affect expected returns with opposite signs.",
+      "Asness, Moskowitz, and Pedersen (JF, 2013) found that value and momentum have return premiums in eight different markets and are negatively correlated. Daniel and Moskowitz (JFE, 2016) warn that momentum suffers from occasional, consecutive crashes during panic states and market reversals. Erb and Harvey (FAJ, 2006) also remind us that the excess return of individual futures has historically been close to zero."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing a Combined Portfolio in Five Steps",
+     "t": [
+      "Calculate annualized Carry from the difference between the near contract and the same-month contract of the following year: (Near minus Distant) divided by Distant. Comparing the same month eliminates the seasonal effect, especially in natural gas.",
+      "Measure Momentum with the past 12-month return and control the result's sensitivity to the horizon with the one-month return.",
+      "Rank each commodity in each factor and take the average of the ranks as the combined score; combination reduces dependence on a single factor.",
+      "Go long on the highest score and short on the lowest, and adjust weights based on the volatility of each contract so that a highly volatile commodity does not dominate the portfolio risk.",
+      "Rebalance monthly and keep the inventory status next to the ranks to understand the cause of the Carry."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Ranking Four Commodities and Portfolio Carry",
+     "t": [
+      "Step 1, Annualized Carry: Oil (81.25 minus 69.74) divided by 69.74 equals 16.50%; Gas (3.571 minus 4.504) divided by 4.504 equals -20.71%; Copper (5.5415 minus 5.8625) divided by 5.8625 equals -5.48%; Silver (42.635 minus 44.630) divided by 44.630 equals -4.47%.",
+      "Step 2, Ranks: In Carry, the order from high to low is Oil, Silver, Copper, and Gas. In 12-month Momentum (using Brent as a proxy for oil), the order is Oil at +55.28%, Copper at -0.94%, Gas at -10.17%, and Silver at -38.7%.",
+      "Step 3, Combined Score (Average Rank): Oil 1, Copper 2.5, Silver 3, and Gas 3.5. Thus, in this educational example, Oil is on the long side and Gas is on the short side; Silver is second in Carry but last in Momentum, and this conflict shows why combining the two factors is useful.",
+      "Step 4, Portfolio Carry: With a hypothetical capital of $100,000 and $50,000 on each side, the long side of Oil generates $8,250 in Carry if the curve remains constant, and the short side of Gas generates $10,355; a total of $18,605 or 18.6% of capital. The Carry spread between the two ends is 37.21 percentage points.",
+      "Step 5, Fundamental Root: Gas storage of 219 billion cubic feet, i.e., 6.19%, is higher than the five-year average of 3,537; high inventory is consistent with contango and negative Carry for gas, the same relationship described by Gorton et al."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The calculated Carry is only realized if prices and the shape of the curve remain constant; a cold snap can sharply raise gas prices and expose the short side to a loss much larger than the annual Carry. The curve prices are also taken from the list of contracts on December 9 and 20 and are not simultaneous.",
+      "Momentum crashes occur during panic states and market reversals, and Carry is also vulnerable in global recessions and liquidity shortages; the four-commodity sample in this article is too small for true diversification.",
+      "Omid Dabbaghchi Mokri says: “Mean reversion is the market's patient law, momentum its restless one; a trader has to know which law rules today.”",
+      "None of the above ranks and numbers are position recommendations and only show the calculation method. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate Carry with same-month contracts of two consecutive years to eliminate the seasonal effect.",
+    "Record the price date of each contract and compare only simultaneous data.",
+    "Pre-determine the momentum horizon and report sensitivity to a shorter horizon separately.",
+    "Read inventory reports (EIA, IEA) next to the ranks to explain the Carry sign.",
+    "Adjust the weight of each side with volatility and pre-determine the loss limit for each side."
+   ],
+   "mistakes": [
+    "Comparing the winter contract with the summer contract for gas and interpreting the seasonal difference as Carry.",
+    "Relying on a single factor; Carry and Momentum sometimes conflict, and combining them reduces concentration risk.",
+    "Assuming that Carry is a guaranteed profit; spot price movement can offset it several times over.",
+    "Ignoring the risk of momentum crashes in volatile periods and sharp market reversals."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "The expected return of a contract if the price remains constant; in commodity futures, it is derived from the slope of the price curve."
+    ],
+    [
+     "Time Series Momentum",
+     "The persistence of the asset's own past return in 1- to 12-month horizons."
+    ],
+    [
+     "Backwardation / Contango",
+     "Backwardation means the near contract is more expensive than the distant one, and contango is the opposite."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding a physical commodity, which increases non-linearly as inventory decreases."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فاکتۆرەکانی Carry و مۆمێنتەم لە گرێبەستەکانی داهاتووی کاڵادا: دروستکردنی پۆرتفۆلیۆی درێژ-کورت",
+   "dek": "فێرکاریی چەندێتی‌کردنی دوو فاکتۆری Carry و مۆمێنتەم لە گرێبەستەکانی داهاتووی کاڵادا، بە هەژمارکردنی هەنگاو بە هەنگاوی Carry ساڵانە لە چەماوەی ئەم هەفتەیەی نەوت، گاز، مس و زیو و دروستکردنی پۆرتفۆلیۆیەکی درێژ-کورتی فێرکاری.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نەوت لە دۆخی بێکوارداشن (Backwardation)، گاز لە دۆخی کانتانگۆ (Contango)",
+     "t": [
+      "چەماوەی گرێبەستەکانی داهاتووی کاڵا لەم هەفتەیەدا دوو وێنەی پێچەوانە نیشان دەدات. گرێبەستی نزیکی نەوتی WTI (کانوونی دووەمی 2027) لەسەر 81.25 دۆلار و گرێبەستی ساڵێکی دواتر (کانوونی دووەمی 2028) لەسەر 69.74 دۆلارە؛ واتە بێکوارداشن. لە بەرامبەردا، گازی سروشتی کانوونی دووەمی 2027 لەسەر 3.571 دۆلار و کانوونی دووەمی 2028 لەسەر 4.504 دۆلارە؛ واتە کانتانگۆ.",
+      "ئەم دوو دۆخە لەگەڵ ئاستی کۆگاکراوەکاندا گونجاوە. ئاژانسی نێودەوڵەتیی وزە ڕایگەیاند کە کۆگاکانی نەوت لە مانگی تشرینی دووەمدا 38 ملیۆن بەرمیل کەمی کردووە، لە کاتێکدا کۆگای گازی ئەمریکا بە 3756 ملیار پێ سێجا، 219 ملیار پێ سێجا لە سەرووی تێکڕای پێنج ساڵە و لە سەرووی مەودای مێژوویی پێنج ساڵەوەیە.",
+      "مۆمێنتەمیش یەکدەست نییە: قازانجی ساڵانەی برێنت 55.28+ لەسەدە، بەڵام قازانجی مانگانەی WTI -15.47 لەسەد بووە؛ قازانجی ساڵانەی زیو -38.7، گاز -10.17 و مس -0.94 لەسەدە. ئەم نایەکسانییە، بنەمای دروستکردنی پۆرتفۆلیۆی درێژ-کورت لەسەر بنەمای دوو فاکتۆری Carry و مۆمێنتەمە."
+     ]
+    },
+    {
+     "h": "چەمک: Carry واتە قازانج لە ئەگەری جێگیرمانی نرخ، مۆمێنتەم واتە بەردەوامبوونی ڕەوت",
+     "t": [
+      "کۆیجێن و هاوکارانی، قازانجی چاوەڕوانکراوی هەر داراییەک بۆ دوو بەش دابەش دەکەن: Carry، کە تایبەتمەندییەکی پێشینە و سەربەخۆ لە مۆدێلە، و بەرزبوونەوەی نرخی چاوەڕوانکراو. لە گرێبەستەکانی داهاتووی کاڵادا، Carry هەمان ئەو قازانجەیە کە ئەگەر نرخی نەقد جێگیر بمێنێتەوە، لە «گواستنەوەی» گرێبەستی دوور بەرەو گرێبەستی نزیک بەدەست دێت؛ لە دۆخی بێکوارداشن ئەرێنی و لە کانتانگۆ نەرێنییە.",
+      "مۆمێنتەمی زنجیرەی کاتی (Time Series Momentum) سەیری قازانجی ڕابردووی خودی داراییەکە دەکات: مۆسکۆویتز، ئۆی و پادرسن لە 58 گرێبەستی داهاتووی نقدشۆندەدا، بەردەوامیی قازانجیان بۆ ئاسۆی یەک تا 12 مانگ دۆزییەوە کە لە ئاسۆ درێژترەکاندا تا ڕادەیەک دەگەڕێتەوە. لە وەشانی مەودایی (Cross-sectional) دا، داراییەکان بەپێی قازانجی ڕابردوو ڕیزبەندی دەکرێن و باشترینەکان دەکڕدرێن و لاوازەکان بە فرۆشتنی کورت (Short selling) دەفرۆشرێن.",
+      "پۆرتفۆلیۆی درێژ-کورتی کاڵا بەزۆری گرێبەستەکانی خاوەن بەرزترین خاڵ دەکڕێت و ئەوانەی کەمترین خاڵیان هەیە دەیانفرۆشێت تاکو ئاراستەی گشتیی بازاڕی کاڵا تا ڕادەیەکی زۆر بێلایەن بێت و قازانجەکە لە جیاوازییە ڕێژەیییەکانەوە بێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆگاکراوەکان، فشاری داپۆشینی مەترسی و داڕمانی مۆمێنتەم",
+     "t": [
+      "کۆیجێن و هاوکارانی (JFE، 2018) نیشانیان دا کە Carry قازانج هەم بەشێوەی مەودایی و هەم زنجیرەی کاتی لە داراییە جۆراوجۆرەکاندا، لەوانە کاڵاکان، پێشبینی دەکات، بەڵام ستراتیژییەکانی Carry بەزۆری لە بەرامبەر مەترسیی پاشەکشەی جیهانی، نەقدینەیی و گۆڕانکارییەکاندا لاوازن.",
+      "گۆرتۆن، هایاشی و ڕۆڤێنھۆرست (Review of Finance، 2013) بە بەکارهێنانی داتای 31 کاڵا لە 1971 تا 2010 نیشانیان دا کە قازانجی مەترسیی گرێبەستەکانی داهاتوو بەستراوەتەوە بە ئاستی کۆگاکراوە فیزیکییەکان و قازانجی شاراوەی ئاسانکاری (Convenience Yield) کارکردێکی دابەزیو و ناهێڵیی کۆگاکراوەکانە؛ بنەمای گرێبەستەکانی داهاتوو و قازانجەکانی ڕابردوو دۆخی کۆگاکراوەکان ڕەنگ دەدەنەوە. بە دەربڕینێکی تر، Carry و مۆمێنتەم تا ڕادەیەک دوو ڕووی یەک گۆڕاوی بنەڕەتین.",
+      "کانگ، ڕۆڤێنھۆرست و تانگ (JF، 2020) نیشانیان دا کە گۆڕانکارییە کورتخایەنەکانی پێگەکان بەزۆری لە داواکاریی نەقدینەیی بازرگانانی ناتاجیری و گۆڕانکارییە درێژخایەنەکان لە داواکاریی داپۆشینی مەترسیی بازرگانەکانەوە دێت و ئەم دوو بەشە بە نیشانەی پێچەوانەوە کاریگەری لەسەر قازانجی چاوەڕوانکراو دادەنێن.",
+      "ئاسێنس، مۆسکۆویتز و پادرسن (JF، 2013) بۆیان دەرکەوت کە بەها و مۆمێنتەم لە هەشت بازاڕی جیاوازدا قازانجیان هەیە و پەیوەندیی نەرێنییان لەگەڵ یەکتر هەیە. دانیێل و مۆسکۆویتز (JFE، 2016) هۆشداری دەدەن کە مۆمێنتەم لە دۆخەکانی ترس و هاوکات لەگەڵ گەڕانەوەی بازاڕدا تووشی داڕمانی کات و بەدوای یەکدا دەبێت. ئارب و هارڤی (FAJ، 2006)یش بیر دەخەنەوە کە قازانجی زیادەی هەر گرێبەستێکی داهاتوو بەشێوەیەکی مێژوویی نزیک بە سفر بووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی پۆرتفۆلیۆی تێکەڵاو لە پێنج هەنگاودا",
+     "t": [
+      "Carry ساڵانە لە جیاوازیی گرێبەستی نزیک و گرێبەستی هاومانگی ساڵی داهاتوو دروست بکەن: (نزیک کەمکردنەوەی دوور) دابەشکردن بەسەر دوور. بەراوردکردنی هاومانگ، کاریگەریی وەرزی، بەتایبەت لە گازی سروشتیدا، لادەبات.",
+      "مۆمێنتەم بە قازانجی 12 مانگی ڕابردوو بپێون و هەستیاریی ئەنجامەکە بە ئاسۆ لەگەڵ قازانجی مانگانەدا کۆنتڕۆڵ بکەن.",
+      "هەر کاڵایەک لە هەر فاکتۆرێکدا ڕیزبەندی بکەن و تێکڕای ڕیزبەندییەکان بکەنە خاڵی تێکەڵاو؛ تێکەڵکردن، وابەستەیی بە یەک فاکتۆر کەم دەکات.",
+      "بەرزترین خاڵ بکەنە درێژ و نزمترین بکەنە کورت و کێشەکان بەپێی گۆڕانکاریی هەر گرێبەستێک ڕێک بخەن تاکو کاڵایەکی پڕگۆڕانکاری مەترسیی پۆرتفۆلیۆکە نەگرێت.",
+      "مانگانە ڕێکخستنەوە بکەن و دۆخی کۆگاکراوەکان بۆ تێگەیشتن لە هۆکاری Carry لە تەنیشت ڕیزبەندییەکانەوە بهێڵنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕیزبەندیی چوار کاڵا و Carryی پۆرتفۆلیۆ",
+     "t": [
+      "هەنگاوی 1، Carry ساڵانە: نەوت (81.25 کەمکردنەوەی 69.74) دابەشکردن بەسەر 69.74 یەکسانە بە 16.50 لەسەد؛ گاز (3.571 کەمکردنەوەی 4.504) دابەشکردن بەسەر 4.504 یەکسانە بە نەرێنی 20.71 لەسەد؛ مس (5.5415 کەمکردنەوەی 5.8625) دابەشکردن بەسەر 5.8625 یەکسانە بە نەرێنی 5.48 لەسەد؛ زیو (42.635 کەمکردنەوەی 44.630) دابەشکردن بەسەر 44.630 یەکسانە بە نەرێنی 4.47 لەسەد.",
+      "هەنگاوی 2، ڕیزبەندییەکان: لە Carryدا ڕیزبەندی لە سەرەوە نەوت، زیو، مس و گازە. لە مۆمێنتەمی 12 مانگەدا (بۆ نەوت لە برێنت وەک جێگرەوە بەکارهاتووە) ڕیزبەندی نەوت بە 55.28+ لەسەد، مس بە -0.94 لەسەد، گاز بە -10.17 لەسەد و زیو بە -38.7 لەسەدە.",
+      "هەنگاوی 3، خاڵی تێکەڵاو (تێکڕای ڕیزبەندی): نەوت 1، مس 2.5، زیو 3 و گاز 3.5. کەواتە لەم نموونە فێرکارییەدا، نەوت لە لای درێژ و گاز لە لای کورت دادەنرێت؛ زیو لە Carry دووەمە بەڵام لە مۆمێنتەم کۆتاییە و هەر ئەم ناکۆکییە نیشان دەدات بۆچی تێکەڵکردنی دوو فاکتۆر سوودبەخشە.",
+      "هەنگاوی 4، Carryی پۆرتفۆلیۆ: بە سەرمایەی خەیاڵیی 100000 دۆلار و 50000 دۆلار لە هەر لایەکدا، لای درێژی نەوت لە ئەگەری جێگیرمانی چەماوەکە 8250 دۆلار و لای کورتی گاز 10355 دۆلار Carry دروست دەکات؛ بەکۆی گشتی 18605 دۆلار یان 18.6 لەسەدی سەرمایە. مەودای Carryی دوو سەر یەکسانە بە 37.21 یەکەی لەسەدی.",
+      "هەنگاوی 5، ڕەگی بنەڕەتی: کۆگای گازی 219 ملیار پێ سێجا، واتە 6.19 لەسەد، لە سەرووی تێکڕای پێنج ساڵەی 3537ـە؛ کۆگاکراوەی بەرز لەگەڵ کانتانگۆ و Carryی نەرێنیی گاز گونجاوە، هەمان ئەو پەیوەندییەی کە گۆرتۆن و هاوکارانی وەسفیان کردووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "Carryی هەژمارکراو تەنها لە ئەگەری جێگیرمانی نرخەکان و شێوەی چەماوەکەدا بەدی دێت؛ شەپۆلێکی سەرما دەتوانێت گاز بە توندی بەرز بکاتەوە و لای کورت تووشی زیانێکی زۆر گەورەتر لە Carryی ساڵانە بکات. نرخەکانی چەماوەکەش لە لیستی گرێبەستەکان لە ڕێکەوتەکانی 9 و 20ی کانوونی یەکەم وەرگیراون و هاوکات نین.",
+      "داڕمانی مۆمێنتەم لە دۆخەکانی ترس و گەڕانەوەی بازاڕدا ڕوو دەدات و Carryیش لە پاشەکشەی جیهانی و کەمیی نەقدینەییدا لاوازە؛ نموونەی چوار کاڵایی ئەم وتارە بۆ هەمەجۆرکردنی ڕاستەقینە زۆر بچووکە.",
+      "ئومێد دەباغچی مکری دەڵێت: «گەڕانەوە بۆ تێکڕا یاسای ئارامگری بازاڕە و مۆمێنتەم یاسای بێئۆقرەیی؛ تریدەر دەبێت بزانێت ئەمڕۆ کام یاسا فەرمانڕەوایە.»",
+      "هیچ کام لە ڕیزبەندی و ژمارەکانی سەرەوە پێشنیاری پێگە نین و تەنها ڕێگەی هەژمارکردن نیشان دەدەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "Carry بە گرێبەستەکانی هاومانگی دوو ساڵی بەدوای یەکدا هەژمار بکەن تاکو کاریگەریی وەرزی لابدەیت.",
+    "ڕێکەوتی نرخی هەر گرێبەستێک تۆمار بکەن و تەنها داتای هاوکات بەراورد بکەن.",
+    "ئاسۆی مۆمێنتەم لە پێشەوە دیاری بکەن و هەستیاری بە ئاسۆی کورتتر بەجیا ڕاپۆرت بکەن.",
+    "ڕاپۆرتی کۆگاکراوەکان (EIA، IEA) بۆ ڕوونکردنەوەی نیشانەی Carry لە تەنیشت ڕیزبەندییەکانەوە بخوێننەوە.",
+    "کێشی هەر لایەک بە گۆڕانکاری ڕێک بخەن و سەقفی زیانی هەر لایەک لە پێشەوە دیاری بکەن."
+   ],
+   "mistakes": [
+    "بەراوردکردنی گرێبەستی زستانە لەگەڵ هاوینەی گاز و لێکدانەوەی جیاوازیی وەرزی وەک Carry.",
+    "پشت بەستن بە یەک فاکتۆر؛ Carry و مۆمێنتەم هەندێک جار ناکۆکن و تێکەڵکردنیان مەترسیی چڕبوونەوە کەم دەکات.",
+    "خەمڵاندنی ئەوەی کە Carry قازانجی مسۆگەرە؛ جووڵەی نرخی نەقد دەتوانێت چەند هێندە خەساری بکات.",
+    "گوێنەدان بە مەترسیی داڕمانی مۆمێنتەم لە ماوە پڕگۆڕانکارییەکان و گەڕانەوەی توندی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "قازانجی چاوەڕوانکراوی گرێبەستێک لە ئەگەری جێگیرمانی نرخ؛ لە گرێبەستی داهاتووی کاڵادا لە لێژیی چەماوەی نرخەکانەوە بەدەست دێت."
+    ],
+    [
+     "Time Series Momentum",
+     "بەردەوامیی قازانجی ڕابردووی خودی داراییەکە لە ئاسۆکانی یەک تا 12 مانگ."
+    ],
+    [
+     "Backwardation / Contango",
+     "بێکوارداشن واتە گرێبەستی نزیک گرانتر لە دوور و کانتانگۆ پێچەوانەکەیەتی."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی هێشتنەوەی کاڵای فیزیکی کە بە کەمبوونەوەی کۆگاکراوەکان بەشێوەی ناهێڵی زیاد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2276,5 +2458,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:30+00:00"
+  }
  }
 }

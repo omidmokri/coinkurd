@@ -462,6 +462,97 @@
      "حالتی از بازار که در آن همبستگی بازده سهام و اوراق مثبت یا منفی است و اثر هج نرخ بهره را تغییر می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Interest Rate Hedging Strategies for Multi-Asset Portfolios",
+   "dek": "A theoretical and practical guide to portfolio-level interest rate hedging: learn how to aggregate bond and equity rate sensitivity into a single figure (portfolio DV01), calculate the required number of futures contracts, and understand why a shift in the stock-bond correlation regime can turn a correct hedge into an over-hedged position.",
+   "sections": [
+    {
+     "h": "Market Context: 10-Year Yield Nearing 5 Percent and Expectations of Further Rate Hikes",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point to 4 to 4-1/4 percent, emphasizing in its statement that inflation remains elevated. According to FRED data, the 10-year Treasury yield closed at 5.02 percent on December 21.",
+      "The short-term trajectory has been volatile: in the week ending December 11, the 10-year yield dropped 13 basis points to 4.88 percent, while futures priced in an average rate of 4.64 percent by June 2027 compared to the current 4.14 percent. The following week, yields jumped 10 basis points in a single day to close Friday at 4.98 percent, with the S&P 500 gaining about 3.3 percent that same week.",
+      "The 10-year real yield (TIPS) has reached 2.90 percent and the breakeven inflation rate is 2.11 percent; their sum roughly equals the 5.01 percent nominal yield reported by Tipswatch. For a multi-asset portfolio, this combination means interest rate risk enters through both the fixed-income channel and the valuation channels of equities and gold."
+     ]
+    },
+    {
+     "h": "Concept: Portfolio DV01 and Equity Effective Duration",
+     "t": [
+      "DV01 is the dollar change in the value of an asset for a one-basis-point change in yield, and for bonds, it is approximately equal to value multiplied by adjusted duration divided by ten thousand (each basis point being one-hundredth of a percent). The advantage of DV01 is that it is additive: the total portfolio DV01 is the sum of the DV01s of its components. The CFA Institute notes that the weighted key rate durations of a portfolio's bonds sum to the portfolio's effective duration, meaning risk can be isolated across different maturities.",
+      "Equities also have duration. Dechow, Sloan, and Soliman introduced \"implied equity duration,\" showing that a stock's price volatility and beta are positively correlated with its duration. Weber also found that high cash-flow duration stocks underperform low-duration stocks by 1.10 percent monthly. Therefore, the equity portion of a portfolio can have a DV01, though its sign and magnitude are not constant.",
+      "Portfolio-level interest rate hedging means determining a target DV01 and hedging the difference between the current DV01 and the target, typically by selling Treasury futures or interest rate swaps. The required number of contracts equals the excess DV01 divided by the DV01 per contract."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Stock-Bond Correlation Is Regime-Dependent and Yield Curve Shifts Are Non-Parallel",
+     "t": [
+      "Baele, Bekaert, and Inghelbrecht investigated the economic sources of co-movement between stock and bond yields using a dynamic factor model and found that macroeconomic fundamentals play a minor role in explaining stock-bond correlation, with the factor model particularly failing to fit covariances. Practical takeaway: stock-bond correlation cannot be forecasted using a few macro variables and must be monitored continuously.",
+      "In its 2027 outlook, T. Rowe Price notes that the stock-bond correlation has risen noticeably in recent years and was also positive during most of the pre-early-2000s period; this correlation depends partly on whether the market reacts to shifting growth expectations or to inflation. When inflation dominates, stocks and bonds decline together, making interest rate hedging more crucial.",
+      "Regarding the shape of the yield curve, Bliss reviews that three factors explain most rate movements, with the first factor (level) explaining an average of 89.5 percent of the variation; thus, about 10.5 percent relates to slope and curvature, and a hedge built on the assumption of a parallel shift fails to cover this portion. According to him, a three-factor hedge outperforms Macaulay duration.",
+      "Gold also has a place in this equation: Baur and Lucey showed that gold acts on average as a hedge against equities and as a safe haven under extreme conditions, but this property is short-term. Gold has changed by -17.78 percent over the past year, meaning that during a period of rising real yields, gold did not necessarily offset rate-driven losses."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Portfolio-Level Rate Hedging",
+     "t": [
+      "Calculate the DV01 of each component: use adjusted duration for bonds and the estimated sensitivity of equity returns to 10-year yield changes over a rolling window for equities.",
+      "Determine the target DV01: choose the hedge ratio based on risk tolerance rather than directional rate forecasting.",
+      "Match the instrument to the maturity of the risk: if risk is concentrated in the long end of the curve, use key rate durations to select 10-year or 30-year contracts.",
+      "Construct correlation regime scenarios: calculate the equity portion's DV01 once with a positive sign (inflationary regime) and once with a negative sign (growth regime).",
+      "Periodic review: because stock-bond correlation is not well explained by macro fundamentals, reassess the hedge ratio at regular intervals."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: DV01 of a USD 1 Million Portfolio and Number of Futures Contracts",
+     "t": [
+      "Step 1: A hypothetical USD 1,000,000 portfolio comprising 50 percent bonds with a hypothetical adjusted duration of 6, and 40 percent equities with a hypothetical rate sensitivity equivalent to a duration of 4 (the remaining 10 percent is gold, for which we do not assume direct rate sensitivity in this example). The value of bonds is USD 500,000 and equities is USD 400,000; the bond DV01 is USD 300 and the equity DV01 is USD 160 per basis point, making the total DV01 USD 460.",
+      "Step 2, Impact of Recent Movements: A one-day 10-basis-point jump in the 10-year yield would generate an approximate loss of about USD 4,600 for this portfolio, while the 13-basis-point drop in the week ending December 11 would yield an approximate gain of about USD 5,980. The expected 0.50 percentage point rate hike by June 2027 priced into futures is equivalent to 50 basis points; if this entire expectation transmits to the 10-year yield, the approximate impact will be USD 23,000.",
+      "Step 3, Calculating the Hedge: With a hypothetical hedge ratio of 75 percent, the target hedging DV01 is USD 345. If the DV01 of each 10-year Treasury futures contract is assumed to be USD 65, 5.31 contracts are required, which rounds to 5 contracts. The remaining DV01 is USD 135, and that same 10-basis-point jump now has an impact of about USD 1,350.",
+      "Step 4, Correlation Regime Shift: If the market transitions from an inflationary regime to a growth regime and equity sensitivity hypothetically shifts to -2, the equity DV01 becomes USD -80 and the total portfolio DV01 becomes USD 220. With the same 5 contracts, the net DV01 is USD -105; meaning the portfolio is now over-hedged and suffers losses when yields decline. A static hedge in a changing regime is itself a source of risk."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Basis risk: Treasury futures do not co-move perfectly with portfolio bonds and equities; contract DV01 changes with the cheapest-to-deliver bond.",
+      "Slope and curvature risk: A hedge built solely on rate level fails to cover the roughly 10.5 percent of curve variation attributable to slope and curvature.",
+      "Unstable equity duration estimation: Equity rate sensitivity changes with regimes and may flip signs; do not treat it as a constant.",
+      "Margin risk: Futures are settled daily; in adverse market moves, set aside necessary liquidity for margin calls in advance.",
+      "The inputs in the example are hypothetical and there is no directional interest rate forecast in this text. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have the DV01s of all portfolio components, including equities, been converted to a common unit (dollars per basis point)?",
+    "Is the hedge ratio determined based on risk tolerance rather than a directional rate forecast?",
+    "Is the risk across different segments of the curve isolated using key rate durations?",
+    "Have you tested the scenario of a sign flip in the stock-bond correlation?",
+    "Has futures margin liquidity been provisioned?"
+   ],
+   "mistakes": [
+    "Hedging only the fixed-income portion and ignoring implicit equity duration.",
+    "Assuming a parallel yield curve shift across all maturities.",
+    "Keeping the number of contracts constant after a correlation regime shift.",
+    "Assuming that gold always offsets rate-driven losses."
+   ],
+   "terms": [
+    [
+     "DV01",
+     "The dollar change in asset value for a one-basis-point change in yield; additive for the entire portfolio."
+    ],
+    [
+     "Implied Equity Duration",
+     "Dechow et al.'s metric for the timing of expected equity cash flows, reflecting its sensitivity to the discount rate."
+    ],
+    [
+     "Key Rate Duration",
+     "The sensitivity of bond value to yield changes at a specific curve maturity, holding other maturities constant."
+    ],
+    [
+     "Stock-Bond Correlation Regime",
+     "A market state in which the correlation of stock and bond returns is positive or negative, altering the impact of interest rate hedging."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2224,5 +2315,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:33+00:00"
+  }
  }
 }

@@ -432,6 +432,186 @@
      "فاصلهٔ ارزش فراورده‌ها و نفت خام بر حسب دلار بر بشکه؛ حاشیهٔ ناخالص پالایش."
     ]
    ]
+  },
+  "en": {
+   "title": "Hedging Strategies for Commodity Producers' and Consumers' Positions",
+   "dek": "A theoretical and practical guide to price risk management for both sides of the commodity market: the producer locking in future revenue through a short futures sale, and the consumer or refiner stabilizing input costs via a long futures purchase or crack spread; featuring the minimum-variance hedge ratio, the cost of hedging pressure, and calculations based on today's oil prices.",
+   "sections": [
+    {
+     "h": "Context: Two-Way Oil Volatility in a Month",
+     "t": [
+      "Brent closed at 93.9 USD on December 22, up 12.9% week-on-week and 55.28% year-on-year. The report from December 21 cites a year-to-date gain of 49% and a 6.2% positive return for the week ending December 18, driven by escalating attacks on oil tankers.",
+      "Yet just days prior, the same market experienced the opposite direction: on December 11, amid a geopolitical sell-off, January WTI dropped 4.71 USD to settle at 77.20 USD, RBOB gasoline plummeted 12.22 cents to close at 2.3563 USD per gallon, and low-sulfur gasoil (ULSD) for January fell 13.08 cents to 3.2193 USD. FRED data for WTI on December 15 also shows a figure of 77.73 USD and a one-month change of -15.47%.",
+      "For a producer, such volatility implies an uncertain capital budget; for a consumer such as a transport company or a refinery, it means an uncertain profit margin. Hedging is the instrument for converting this uncertainty into a definite cost."
+     ]
+    },
+    {
+     "h": "Concept: Short Hedge, Long Hedge, and Spread Hedge",
+     "t": [
+      "A producer sells the physical asset in the future, hence locks in the price using a short futures hedge (Short Hedge). A consumer purchases the input in the future, thus stabilizes the cost via a long futures hedge (Long Hedge). A refinery handles both: it buys crude and sells products; its instrument is the crack spread. CME explains that a refinery employs a 3:2:1 ratio, meaning three crude oil contracts against two gasoline contracts and one ULSD contract, with product prices converted to USD per barrel by multiplying by 42 gallons.",
+      "The Minimum-Variance Hedge Ratio equals the correlation between cash and futures prices multiplied by the ratio of the cash standard deviation to the futures standard deviation. The lower the correlation, the larger the basis risk; Fama and French demonstrated that the basis—the gap between futures and cash prices—varies with interest rates and the seasonality of the convenience yield.",
+      "Hedging is not free: in the words of Gorton and Rouwenhorst, futures sellers, i.e., hedgers, on average pay compensation to buyers, i.e., speculators, representing the premium for providing price coverage rather than a predictable price trend."
+     ]
+    },
+    {
+     "h": "Research Evidence: Hedging Pressure and Dynamic Ratios",
+     "t": [
+      "Bessembinder showed that currency and agricultural futures returns vary with the net position of hedgers, supporting hedging pressure as a determinant of the futures premium. Kang, Rouwenhorst, and Tang distinguished this: short-term positioning changes stem mainly from non-commercial traders' liquidity needs, whereas long-term changes derive from commercial hedgers' hedging needs, with these two components affecting expected returns with opposite signs.",
+      "Haigh and Holt simultaneously analyzed crude oil, heating oil, and gasoline for crack spread hedging, demonstrating that time-varying hedge ratios incorporating volatility spillover yield significant reductions in uncertainty even after transaction costs.",
+      "Curve structure also matters: CME analysis shows that the crude oil market has been in backwardation roughly 58% of the time and in contango about 42%. In backwardation, a futures buyer receives a positive roll return while a seller locks in a price lower than the cash price."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Decisions in Designing a Hedge",
+     "t": [
+      "Exposure Size: Determine the physical volume for the future period and the portion that is genuinely certain; hedging more than certified production is itself a speculative position.",
+      "Contract Selection: Choose the benchmark that exhibits the highest correlation with your physical price; for a refinery, the 3:2:1 basket rather than crude oil alone.",
+      "Hedge Ratio: Estimate the minimum-variance ratio using historical data and update it periodically.",
+      "Cost: Estimate the hedging pressure premium and the roll return arising from the curve's shape.",
+      "Instruments: Futures lock in the price; options create a floor or a cap while preserving participation in favorable movements, in exchange for paying a premium."
+     ]
+    },
+    {
+     "h": "Example Based on Today's Data: Producer, Consumer, and Refinery",
+     "t": [
+      "Step 1, Hedge Ratio: Assuming a correlation of 0.9, a hypothetical cash volatility of 30%, and a hypothetical futures volatility of 32%, the minimum-variance hedge ratio is 0.84.",
+      "Step 2, Hypothetical Producer with 300,000 barrels of seasonal production: 252,000 barrels are hedged, and revenue for this portion is locked in at approximately 23,662,800 USD with Brent at 93.9 USD. If prices drop by 10 USD (hypothetical), the physical loss is 3,000,000 USD, the futures gain is 2,520,000 USD, and the net loss is 480,000 USD.",
+      "Step 3, Gasoil Consumer: With ULSD at 3.2193 USD, each barrel is 135.21 USD. A company with a hypothetical consumption of 2,000,000 gallons, equivalent to 47,619.05 barrels, secures a cost of 6,438,600 USD via long futures purchases.",
+      "Step 4, Refinery: Based on December 11 prices, gasoline stands at 98.96 USD per barrel and the 3:2:1 crack spread amounts to 33.84 USD per barrel; higher than the 30.40 USD of CME's educational example. The refiner locks in this margin by selling products and buying crude in the same proportion.",
+      "Step 5, Time Cost: January WTI was 81.58 USD and February was 81.09 USD; a backwardation of 0.49 USD signifies 0.6% in a month. The producer sells February, locking in an amount lower than the spot price by this value, and the consumer buys February, purchasing it cheaper by the exact same amount."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Basis Risk: If the correlation drops from the hypothetical 0.9 to 0.7, the optimal hedge ratio decreases to 0.66 and the 0.84 hedge is no longer minimum-variance; a 0.18 difference in the hedge ratio on 300,000 barrels equals 54,000 barrels of excess coverage.",
+      "Margin Liquidity Risk: During the 4.71 USD drop on December 11, the gasoil futures buyer had to post margin calls, even though their physical position had profited; a correct hedge can still generate a liquidity crisis.",
+      "Volume Risk: If actual production or consumption falls short of projections, the excess hedged portion constitutes an open position.",
+      "The goal of hedging is variance reduction, not generating profit from prices. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have determined the definite physical volume of the coverage period.",
+    "I have selected the benchmark with the highest correlation to the physical price.",
+    "I have estimated the minimum-variance ratio and established its update schedule.",
+    "I have calculated the hedging pressure cost and the curve roll return.",
+    "I have set aside liquidity reserves for margin calls during sharp market moves."
+   ],
+   "mistakes": [
+    "Executing a complete one-to-one hedge without regard for correlation and basis risk.",
+    "Hedging with crude oil alone for a refinery whose primary risk is the crack spread.",
+    "Ignoring the premium cost paid by the hedger to the speculator.",
+    "Evaluating the success of a hedge solely through the profit and loss of the futures contract."
+   ],
+   "terms": [
+    [
+     "Minimum-Variance Hedge Ratio",
+     "The proportion of exposure covered with futures to minimize the variance of the combined position."
+    ],
+    [
+     "Basis Risk",
+     "The risk of changes in the gap between cash and futures prices that renders the hedge imperfect."
+    ],
+    [
+     "Hedging Pressure",
+     "The net impact of hedgers' positions on the risk premium of futures contracts."
+    ],
+    [
+     "Crack Spread",
+     "The price gap between refined products and crude oil in USD per barrel; gross refinery margin."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ بۆ پۆزیسیۆنی بەرهەمهێنەران و بەکاربەرانی کاڵا",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ داپۆشینی مەترسیی نرخ بۆ هەردوو لای بازاڕی کاڵا: بەرهەمهێنەرێک کە بە فرۆشتنی داهاتووی داهاتەکەی مسۆگەر دەکات و بەکاربەر یان پاڵاوگەیەک کە بە کڕینی داهاتوو یان سپریدی کرک تێچووی بەرهەمەکەی جێگیر دەکات؛ لەگەڵ ڕێژەی داپۆشینی کەمترین ڤاریانس، تێچووی فشاری هێجینگ و ژمێرکاری لەسەر نرخی ئەمڕۆی نەوت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نوسانی دوولایەنەی نەوت لە ماوەی یەک مانگدا",
+     "t": [
+      "نەوتی برێنت لە ٢٢ی دیسەمبەر لە ٩٣.٩ دۆلار داخرا؛ ١٢.٩٪ بەرزتر لە هەفتەیەک و ٥٥.٢٨٪ بەرزتر لە ساڵێک پێشتر. ڕاپۆرتی ٢١ی دیسەمبەر گەشەکردنی لە سەرەتای ساڵەوە بە ٤٩٪ و هەفتەی کۆتاییهاتوو بە ١٨ی دیسەمبەر بە ٦.٢٪ ئەرێنی دەستنیشان دەکات؛ هۆکارەکەشی توندبوونی هێرشەکان بۆ سەر نەوتهەڵگرەکان بوو.",
+      "بەڵام هەمان بازاڕ چەند ڕۆژێک پێشتر ئاراستەی پێچەوانەی تاقی کردبووەوە: لە ١١ی دیسەمبەر و لە فرۆشتنێکی جیۆپۆلیتیکدا، WTIی مانگی ژانویە ٤.٧١ دۆلار دابەزی و گەیشتە ٧٧.٢٠ دۆلار، بەنزینی RBOB ١٢.٢٢ سەنت دابەزی و لە ٢.٣٥٦٣ دۆلار بۆ هەر گالۆنێک داخرا و گازۆئیلی کەم-گوگرد (ULSD)ی ژانویە ١٣.٠٨ سەنت دابەزی و گەیشتە ٣.٢١٩٣ دۆلار. داتای ماڵپەڕی FREDیش بۆ WTI لە ١٥ی دیسەمبەر ژمارەی ٧٧.٧٣ دۆلار و گۆڕانی یەک مانگەی -١٥.٤٧٪ نیشان دەدات.",
+      "بۆ بەرهەمهێنەر، ئەم جۆرە نوسانە واتە بودجەی وەبەرهێنانی نادیار؛ بۆ بەکاربەرێکی وەک کۆمپانیای گواستنەوە یان پاڵاوگە، واتە حاشییەی قازانجی نادیار. هێجینگ ئامرازی گۆڕینی ئەم نادیارییە بۆ تێچوویەکی دیاریکراوە."
+     ]
+    },
+    {
+     "h": "چەمک: داپۆشینی فرۆشتن، داپۆشینی کڕین و داپۆشینی سپرید",
+     "t": [
+      "بەرهەمهێنەر دارایی فیزیکی لە داهاتوودا دەفرۆشێت، بۆیە بە فرۆشتنی گرێبەستی داهاتوو (Short Hedge) نرخەکە مسۆگەر دەکات. بەکاربەر بەرهەمەکە لە داهاتوودا دەکڕێت، بۆیە بە کڕینی داهاتوو (Long Hedge) تێچووەکە جێگیر دەکات. پاڵاوگە هەردووکی هەیە: نەوت دەکڕێت و بەرهەم دەفرۆشێت؛ ئامرازەکەی سپریدی کرکە. سی‌ئێم‌ئەی ڕوونی دەکاتەوە پاڵاوگە جۆرێک لە ڕێژەی ٣:٢:١ بەکاردەهێنێت، واتە سێ گرێبەستی نەوتی خاو بەرامبەر دوو گرێبەستی بەنزین و یەک گرێبەستی ULSD، و نرخی بەرهەمەکان بە لێکدان لە ٤٢ گالۆن دەبێتە دۆلار بۆ هەر بەرمیلێک.",
+      "ڕێژەی داپۆشینی کەمترین ڤاریانس (Minimum-Variance Hedge Ratio) یەکسانە بە هاوکۆلێری نرخی نەقد و داهاتوو لێکدانی ڕێژەی لادانی پێوانەیی نەقد بە داهاتوو. هەرچەند هاوکۆلێری کەمتر بێت، مەترسی بنەما (Basis Risk) گەورەترە؛ فاما و فرنچ نیشانیاندا بنەما، واتە مەودای نرخی داهاتوو و نەقد، بە ڕێژەی سوود و وەرزیبوونی قازانجی سوودمەندبوون (Convenience Yield) دەگۆڕێت.",
+      "هێجینگ بێبەرامبەر نییە: بە وتەی گۆرتۆن و روونهۆرست، فرۆشیارانی داهاتوو واتە هێجەرەکان بە تێکڕا بە کڕیاران واتە سپێکولاتۆرەکان قەرەبوو دەدەن و ئەمە پاداشتی پێشکەشکردنی داپۆشینی نرخە، نەک ڕەوتێکی پێشبینیکراوی نرخ."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: فشاری هێجینگ و ڕێژە دینامیکییەکان",
+     "t": [
+      "بەسیمبیندر نیشانی دا قازانجی داهاتووی دراوی و کشتوکاڵی بە خاوەندارێتی پوختی هێجەرەکان دەگۆڕێت و پشتیوانی لە فشاری هێجینگ (Hedging Pressure) وەک دیاریکەری پرێمیۆمی داهاتوو کرد. کانگ، روونهۆرست و تانگ ئەمەیان جیا کردەوە: گۆڕانی کورتخایەنی پۆزیسیۆنەکان بە پلەی یەکەم لە پێویستی نەقدینەی مامەڵەکارانی ناتجارییەوە دێت و گۆڕانی درێژخایەن لە پێویستی هێجینگی مامەڵەکارانی تجارییەوە، و ئەم دوو بەشە بە نیشانەی پێچەوانە کاریگەری لەسەر قازانجی چاوەڕوانکراو دادەنێن.",
+      "هیگ و هۆڵت بۆ داپۆشینی سپریدی کرک، نەوتی خاو، نەوتی گەرمکەرەوە و بەنزینیان بەیەکەوە شیکردەوە و نیشانیاندا ڕێژەکانی داپۆشینی گۆڕاو بە کات کە لافاوی نوسان لەبەرچاو دەگرن، تەنانەت دوای تێچووی مامەڵەکان کەمبوونەوەیەکی بەرچاوی نادیاری بەدەست دەهێنن.",
+      "پێکهاتەی چەماوەکەش گرنگە: شیکاری سی‌ئێم‌ئەی نیشانی دەدات بازاڕی نەوتی خاو نزیکەی ٥٨٪ی کات لە دۆخی بک‌واردیشن و نزیکەی ٤٢٪ لە کانتنگۆ بووە. لە بک‌واردیشن، کڕیاری داهاتوو قازانجی گۆڕانی ئەرێنی وەردەگرێت و فرۆشیار نرخێک نزمتر لە نەقد مسۆگەر دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج بڕیار لە دیزاینی داپۆشیندا",
+     "t": [
+      "قەبارەی ڕووبەڕووبوونەوە: قەبارەی فیزیکی خولی داهاتوو و بەشێک لەوەی کە بەڕاستی مسۆگەرە دیاری بکەن؛ داپۆشینی زیاتر لە بەرهەمهێنانی مسۆگەر، خۆی پۆزیسیۆنێکی سپێکولاتۆرییە.",
+      "هەڵبژاردنی گرێبەست: پێوەرێک هەڵبژێرن کە زۆرترین هاوکۆلێری لەگەڵ نرخی فیزیکی ئێوەدا هەیە؛ بۆ پاڵاوگە، سەبەتەی ٣:٢:١ لەبری نەوتی خاوی تەنیا.",
+      "ڕێژەی داپۆشین: ڕێژەی کەمترین ڤاریانس بە داتای مێژوویی مەزەندە بکەن و بەشێوەی خولی نوێی بکەنەوە.",
+      "تێچوو: پرێمیۆمی فشاری هێجینگ و قازانجی گۆڕانی بەرهەمهاتوو لە شێوەی چەماوەکە مەزەندە بکەن.",
+      "ئامراز: داهاتوو نرخ مسۆگەر دەکات؛ بژاردەی مامەڵە (ئۆپشن) بنەما یان سەربان دروست دەکات و بەشداریکردن لە جوڵەی گونجاو دەپارێزێت، لە بەرامبەر پێدانی پرێمیۆم."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بەرهەمهێنەر، بەکاربەر و پاڵاوگە",
+     "t": [
+      "هەنگاوی ١، ڕێژەی داپۆشین: بە هاوکۆلێری گریمانەیی ٠.٩، نوسانی نەقدی گریمانەیی ٣٠٪ و نوسانی داهاتووی گریمانەیی ٣٢٪، ڕێژەی کەمترین ڤاریانس ٠.٨٤ە.",
+      "هەنگاوی ٢، بەرهەمهێنەری گریمانەیی بە ٣٠٠,٠٠٠ بەرمیل بەرهەمی وەرزی: ٢٥٢,٠٠٠ بەرمیل داپۆش دەکرێت و داهاتی ئەم بەشە بە برێنتی ٩٣.٩ دۆلاری نزیکەی ٢٣,٦٦٢,٨٠٠ دۆلار مسۆگەر دەبێت. ئەگەر نرخ ١٠ دۆلار (گریمانەیی) دابەزێت، زیانی فیزیکی ٣,٠٠٠,٠٠٠ دۆلارە، قازانجی داهاتوو ٢,٥٢٠,٠٠٠ دۆلار و پوختی زیان ٤٨٠,٠٠٠ دۆلار.",
+      "هەنگاوی ٣، بەکاربەری گازۆئیل: بە ULSD لە ٣.٢١٩٣ دۆلار، هەر بەرمیلێک ١٣٥.٢١ دۆلارە. کۆمپانیایەک کە ٢,٠٠٠,٠٠٠ گالۆن بەکاربردنی گریمانەیی هەیە، یەکسانە بە ٤٧,٦١٩.٠٥ بەرمیل، بە کڕینی داهاتوو تێچووی ٦,٤٣٨,٦٠٠ دۆلاری جێگیر دەکات.",
+      "هەنگاوی ٤، پاڵاوگە: بە نرخەکانی ١١ی دیسەمبەر، بەنزین ٩٨.٩٦ دۆلار بۆ هەر بەرمیلێکە و سپریدی کرکی ٣:٢:١ یەکسانە بە ٣٣.٨٤ دۆلار بۆ هەر بەرمیلێک؛ بەرزتر لە ٣٠.٤٠ دۆلاری نموونەی پەروەردەیی سی‌ئێم‌ئەی. پاڵاوگە بە فرۆشتنی بەرهەم و کڕینی نەوت بە هەمان ڕێژە، ئەم حاشییەیە مسۆگەر دەکات.",
+      "هەنگاوی ٥، تێچووی کات: WTIی ژانویە ٨١.٥٨ و فێبریوەری ٨١.٠٩ دۆلار بوو؛ بک‌واردیشنی ٠.٤٩ دۆلاری واتە ٠.٦٪ لە یەک مانگدا. بەرهەمهێنەر بە فرۆشتنی فێبریوەری ئەم بڕە لە نرخی نەقد کەمتر مسۆگەر دەکات و بەکاربەر بە کڕینی فێبریوەری هەمان بڕ هەرزانتر دەکڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "مەترسی بنەما: ئەگەر هاوکۆلێری لە ٠.٩ی گریمانەییەوە بۆ ٠.٧ دابەزێت، ڕێژەی داپۆشینی باشترین بۆ ٠.٦٦ کەم دەبێتەوە و داپۆشینی ٠.٨٤ ئیتر کەمترین ڤاریانس نییە؛ جیاوازی ٠.١٨ لە ڕێژەی داپۆشین، لەسەر ٣٠٠,٠٠٠ بەرمیل، یەکسانە بە ٥٤,٠٠٠ بەرمیل داپۆشینی زیادە.",
+      "مەترسی نەقدینەی پارەی زامن: لە دابەزینی ٤.٧١ دۆلاری ١١ی دیسەمبەر، کڕیاری داهاتووی گازۆئیل دەبوو پارەی زامن بدات، هەرچەند پۆزیسیۆنی فیزیکییەکەی قازانجی کردبوو؛ داپۆشینی ڕاستیش دەتوانێت قەیرانی نەقدینە دروست بکات.",
+      "مەترسی قەبارە: ئەگەر بەرهەمهێنان یان بەکاربردنی ڕاستەقینە کەمتر لە بەرنامە بێت، بەشی زیادەی داپۆشین پۆزیسیۆنێکی کراوەیە.",
+      "ئامانجی هێجینگ کەمکردنەوەی ڤاریانسە، نەک بەدەستهێنانی قازانج لە نرخ. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قەبارەی مسۆگەری فیزیکی خولی داپۆشینم دیاری کردووە.",
+    "پێوەر بە زۆرترین هاوکۆلێری لەگەڵ نرخی فیزیکی هەڵبژاردووە.",
+    "ڕێژەی کەمترین ڤاریانسم مەزەندە کردووە و بەرنامەی نوێکردنەوەیم بۆ دیاری کردووە.",
+    "تێچووی فشاری هێجینگ و قازانجی گۆڕانی چەماوەکەم ژمێرکاری کردووە.",
+    "کۆگای نەقدینە بۆ پارەی زامن لە جوڵە توندەکاندا تەرخان کردووە."
+   ],
+   "mistakes": [
+    "داپۆشینی تەواوی یەک-بۆ-یەک بەبێ سەرنجدان بە هاوکۆلێری و مەترسی بنەما.",
+    "داپۆشینی نەوتی خاو تەنیا بۆ پاڵاوگەیەک کە مەترسی سەرەکییەکەی سپریدی کرکە.",
+    "پشتگوێخستنی تێچووی پرێمیۆمی کە هێجەر بە سپێکولاتۆر دەیدات.",
+    "دادوەری دەربارەی سەرکەوتنی داپۆشین بە تەنیا بە قازانج و زیانی گرێبەستی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Minimum-Variance Hedge Ratio",
+     "ڕێژەیەک لە ڕووبەڕووبوونەوە کە بە داهاتوو داپۆش دەکرێت تا ڤاریانسی پۆزیسیۆنی تێکەڵ کەم ببێتەوە."
+    ],
+    [
+     "Basis Risk",
+     "مەترسی گۆڕانی مەودای نرخی نەقد و داهاتوو کە داپۆشینەکە ناتەواو دەکات."
+    ],
+    [
+     "Hedging Pressure",
+     "کاریگەری پوختی پۆزیسیۆنی هێجەرەکان لەسەر پرێمیۆمی مەترسی گرێبەستەکانی داهاتوو."
+    ],
+    [
+     "Crack Spread",
+     "مەودای بەهای بەرهەمەکان و نەوتی خاو بەپێی دۆلار بۆ هەر بەرمیلێک؛ حاشییەی پوختی پاڵاوگە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1628,5 +1808,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:13+00:00"
+  }
  }
 }

@@ -409,6 +409,174 @@
      "بازده شبیه فروش اختیار فروش؛ سود محدود و منظم در کنار زیان بزرگ در سقوط‌های شدید."
     ]
    ]
+  },
+  "en": {
+   "title": "Merger Arbitrage: Deal Spread, Probability of Failure, and Asymmetric Tail Risk",
+   "dek": "Understand how the merger deal spread prices in the implicit probability of failure, why merger arbitrage returns resemble short put options, and how to quantify the limited gain and outsized loss of a position step by step using today's data.",
+   "sections": [
+    {
+     "h": "Context: Wide Spreads at the End of 2026",
+     "t": [
+      "According to Insider Monkey on December 15, Fertitta's cash offer for Caesars is $31 per share, while the stock closed at $29.37, representing a spread of approximately 5.55%. For Instacart, DoorDash's $65 offer compares to a price of $56.23 to $56.58, and in UniFirst, the offer value is approximately $324 against a price of roughly $200, yielding a spread of about 60%.",
+      "In its December report, the law firm Fieldfisher tracks 11 transactions where the primary risk to completion is antitrust approval; for instance, in the UPM and Sappi merger, prohibition or withdrawal is assessed as the most likely outcome.",
+      "Meanwhile, according to site data, the VIX index closed at 17.0 on December 21 with a one-month change of -52.63%; the S&P 500 is up 5.22% and the Russell 2000 is up 2.87% over the week—a calm environment that typically downplays tail risk."
+     ]
+    },
+    {
+     "h": "Concept: Spread as the Price of Failure Risk",
+     "t": [
+      "Merger arbitrage is a bet on the successful completion of mergers and acquisitions: in a cash deal, the arbitrageur buys the target stock, and in a stock-for-stock deal, buys the target stock and shorts the acquirer's stock. The size of the spread is positively correlated with the perceived risk of non-completion.",
+      "The target stock price can be viewed as a weighted average of two states: if the deal completes, the holder receives the offer price, and if it fails, the stock collapses to the \"bust\" price. From this parity, the implied probability of completion equals the distance from the current price to the bust price divided by the distance from the offer price to the bust price.",
+      "Asymmetry stems from this exact dynamic: maximum gain is capped at the spread, whereas the loss in the event of failure can be several multiples of it—a structure akin to an uncovered short put option."
+     ]
+    },
+    {
+     "h": "Research Evidence: Positive Premium, Fat Tails, and Spread Compression",
+     "t": [
+      "Examining 4,750 mergers between 1963 and 1998, Mitchell and Pulvino showed that risk arbitrage returns are positively correlated with the market during severe downturns, but uncorrelated in neutral and rising markets—resembling a short index put option strategy. After transaction costs, this strategy has generated an annualized excess return of approximately four percent.",
+      "Baker and Savasoglu demonstrated that a diversified portfolio of risk arbitrage positions between 1981 and 1996 generated an abnormal monthly return of 0.6 to 0.9 percent, evidencing that limited capital among arbitrageurs keeps spreads above fair value.",
+      "Jetley and Ji showed that merger arbitrage spreads declined by more than 400 basis points after 2002: the median first-day spread for deals prior to 2001 ranged between 4.10% and 7.94%, whereas post-2001 it ranged between 1.74% and 2.63%. From this perspective, Caesars' 5.55% spread falls within the pre-2001 period range."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Raw Spread to Risk-Adjusted Return",
+     "t": [
+      "Gross Spread: The offer price minus the current price, divided by the current price; for a stock-for-stock deal, calculate the offer value using the acquirer stock's current price and the exchange ratio.",
+      "Bust Price: The target stock price prior to deal announcement, adjusted for market or industry movement since then, serving as a reasonable estimate for the failure scenario.",
+      "Compare the implied probability with your independent assessment of regulatory, financing, and shareholder vote risks; antitrust monitoring reports such as Fieldfisher's list are direct sources of this risk.",
+      "Market Correlation: Because the strategy's returns correlate with the market during sharp downturns, size total positions against a market crash scenario rather than against calm-period volatility.",
+      "“Capital that is wiped out never sees another opportunity. Before asking how much you can win, ask how much you can lose and still be here.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Caesars and Asymmetric Tail Calculation",
+     "t": [
+      "Step 1, Gross Spread: The distance between the $31 offer and the $29.37 price is $1.63, resulting in a 5.55% spread. Assuming a time to completion of 6 months, the simple annualized spread is approximately 11.1%.",
+      "Step 2, Implied Probability: Assuming a hypothetical bust price of $24, the loss in the event of failure is $5.37, yielding an implied completion probability of approximately 0.7671. The ratio of potential loss to potential gain is about 3.29.",
+      "Step 3, Asymmetric Tail in Dollars: With a hypothetical $100,000 position, the gain upon completion is approximately $5,549.88, and the loss upon failure is approximately $18,283.96.",
+      "Step 4, Expected Value: If your independent estimate of the completion probability is 0.85 (hypothetically), the expected value is approximately $1,974.80; however, this exact figure can transform into a loss exceeding 3 times the potential gain upon a negative regulatory headline.",
+      "Step 5, Comparison with Instacart: With a $65 offer and a $56.23 price, the spread is approximately 15.6%; roughly 2.81 times that of Caesars. A larger spread does not indicate a cheaper trade, but rather a higher price for failure risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Regulatory and financing risk constitute the true tail risk of this strategy and are less apparent during calm market periods, such as the VIX's -52.63% one-month change. Historical positive returns do not preclude large isolated losses.",
+      "Concentrating on a few wide-spread deals exposes the portfolio to binary event risk; the historical premium is reported for a diversified portfolio, not for a single trade. This content is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the gross spread and simple annualized spread using a realistic time to completion.",
+    "Estimate the bust price from the pre-announcement price and market movement.",
+    "Compare the implied completion probability with an independent evaluation of antitrust risk.",
+    "Write down the dollar loss of the failure scenario prior to entry.",
+    "Size total positions against a severe market crash scenario."
+   ],
+   "mistakes": [
+    "Equating a wide spread with a bargain opportunity.",
+    "Annualizing spreads using an optimistic completion timeline.",
+    "Ignoring the strategy's market correlation during severe market crashes.",
+    "Extrapolating diversified portfolio returns to a single standalone trade."
+   ],
+   "terms": [
+    [
+     "Merger Arbitrage Spread",
+     "Merger Arbitrage Spread: The distance between the offer value and the target stock's current price, representing the price of non-completion risk."
+    ],
+    [
+     "Break Price",
+     "Bust Price: The price to which the target stock is likely to revert in the event of a deal failure."
+    ],
+    [
+     "Short Put Payoff",
+     "Short-Put-Like Returns: Limited and steady gains accompanied by outsized losses during severe market crashes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاربیترایژی یەکگرتن: سپریدی مامەڵە، ئەگەری شکستهێنان و مەترسیی لاری دابەشبووی کۆتایی",
+   "dek": "تێبگە لەوەی کە چۆن سپریدی مامەڵەی یەکگرتن، ئەگەری شاراوەی شکستهێنان لەخۆ دەگرێت، بۆچی قازانجی ئاربیترایژی یەکگرتن لە فرۆشتنی ئۆپشنێکی فرۆشتن (put option) دەچێت و چۆن بە بەکارهێنانی داتاکانی ئەمڕۆ، قازانجی سنووردار و زیانی گەورەی پێگەیەکی دارایی بە هەنگاو بە هەنگاو بە ژمارە دیاری بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سپریدە فراوانەکان لە کۆتایی ٢٠٢٦",
+     "t": [
+      "بەپێی ڕاپۆرتی Insider Monkey لە ١٥ی کانوونی یەکەم، پێشنیاری نەختینەیی Fertitta بۆ Caesars بریتییە لە ٣١ دۆلار بۆ هەر پشکێک، لە کاتێکدا پشکەکە لەسەر ٢٩.٣٧ دۆلار داخرا و سپریدەکە نزیکەی ٥.٥٥٪ بوو. بۆ Instacart پێشنیاری ٦٥ دۆلاری DoorDash بەرامبەر بە نرخی ٥٦.٢٣ تا ٥٦.٥٨ دۆلارە و لە UniFirst بەهای پێشنیارەکە نزیکەی ٣٢٤ دۆلارە بەرامبەر بە نرخی نزیکەی ٢٠٠ دۆلار؛ سپریدێک نزیکەی ٦٠٪.",
+      "مؤسسەی یاسایی Fieldfisher لە ڕاپۆرتی کانوونی یەکەمی خۆیدا چاودێری ١١ مامەڵە دەکات کە مەترسیی سەرەکیی تەواوبوونیان مۆڵەتی دژە-مۆنۆپۆڵە؛ بۆ نموونە لە مامەڵەی UPM و Sappi، قەدەغەکردن یان کشانەوە بە ئەگەرترین دەرەنجام هەژمار کراوە.",
+      "هاوکات بەپێی داتای سایتەکە، پێنوێنی VIX لە ٢١ی کانوونی یەکەم لەسەر ١٧.٠ داخرا و گۆڕانکاریی مانگانەکەی -٥٢.٦٣٪یە؛ S&P 500 لە یەک هەفتەدا ٥.٢٢٪ و Russell 2000 لە یەک هەفتەدا ٢.٨٧٪ بەرز بوونەتەوە؛ ژینگەیەکی ئارام کە بەزۆری مەترسیی کۆتایی (tail risk) کەم بایەخ نیشان دەدات."
+     ]
+    },
+    {
+     "h": "چەمک: سپرید وەک نرخی مەترسیی شکستهێنان",
+     "t": [
+      "ئاربیترایژی یەکگرتن (Merger Arbitrage) بەستنەوەی چارەنووسە بە تەواوبوونی سەرکەوتووانەی یەکگرتن و کڕینی کۆمپانیاکان: لە مامەڵەی نەختینەییدا، ئاربیترایژکار پشکی ئامانج دەکڕێت و لە مامەڵەی پشک-بۆ-پشک، پشکی ئامانج دەکڕێت و پشکی کڕیار دەفرۆشێت. قەبارەی سپرید پەیوەندییەکی ئەرێنیی لەگەڵ مەترسیی هەستپێکراوی تەواونەبوونی مامەڵەکە هەیە.",
+      "نرخی پشکی ئامانج دەکرێت وەک تێکڕای کێشراوی دوو دۆخ ببینرێت: ئەگەر مامەڵەکە تەواو بێت، خاوەن پشکەکە نرخی پێشنیارکراو وەردەگرێت و ئەگەر شکست بهێنێت، پشکەکە بۆ نرخی «گەڕانەوە» دادەبەزێت. لەم یەکسانییەوە، ئەگەری شاراوەی تەواوبوون یەکسانە بە مەودای نرخی ئێستا تا نرخی گەڕانەوە دابەش بە مەودای نرخی پێشنیارکراو تا نرخی گەڕانەوە.",
+      "نایەکسانی لەمەوە دێت: قازانجی زۆرترین سنووردارە بە سپرید، بەڵام زیان لە کاتی شکستهێناندا دەکرێت چەند هێندەی ئەوە بێت؛ پێکهاتەیەک کە لە فرۆشتنی ئۆپشنی فرۆشتنی بێ پۆشاک (uncovered put option) دەچێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی ئەرێنی، کۆتایی ئەستوور و تەسکبوونەوەی سپرید",
+     "t": [
+      "Mitchell و Pulvino بە لێکۆڵینەوە لە ٤,٧٥٠ یەکگرتن لە نێوان ١٩٦٣ تا ١٩٩٨ نیشانیان دا کە قازانجی ئاربیترایژی مەترسی لە بازاڕە زۆر دابەزیوەکاندا لەگەڵ بازاڕ پەیوەندیی ئەرێنیی هەیە، بەڵام لە بازاڕە بێلایەن و بەرزبووەکاندا بێ پەیوەندییە؛ واتە لە فرۆشتنی ئۆپشنی فرۆشتنی پێنوێن دەچێت. دوای تێچووی مامەڵەکان، ئەم ستراتیژە ساڵانە نزیکەی چوار لەسەد قازانجی زیادەی هەبووە.",
+      "Baker و Savasoglu نیشانیان دا کە پۆرتفۆلیۆیەکی هەمەجۆری پێگەکانی ئاربیترایژی مەترسی لە نێوان ١٩٨١ تا ١٩٩٦ قازانجی نائاسایی ٠.٦ تا ٠.٩ لەسەد لە مانگێکدا دروست کردووە؛ بەڵگەیەکە لەسەر ئەوەی کە سەرمایەی سنوورداری ئاربیترایژکاران، سپریدەکە لە ئاستی دادپەروەرانە بەرزتر ڕادەگرێت.",
+      "Jetley و Ji نیشانیان دا کە سپریدی ئاربیترایژی یەکگرتن دوای ٢٠٠٢ زیاتر لە ٤٠٠ خاڵی بنەڕەتی (bp) دابەزیوە: ناوەندی سپریدی ڕۆژی یەکەم بۆ مامەڵەکانی پێش ٢٠٠١ لە نێوان ٤.١٠ تا ٧.٩٤٪ و دوای ٢٠٠١ لە نێوان ١.٧٤ تا ٢.٦٣٪ بووە. سپریدی ٥.٥٥٪ی Caesars لەم ڕوانگەیەوە دەکەوێتە سنووری سەردەمی پێش ٢٠٠١."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە سپریدی خاوەوە تا قازانجی ڕێکخراو بەپێی مەترسی",
+     "t": [
+      "سپریدی گشتی: نرخی پێشنیارکراو کەمکردنەوەی نرخی ئێستا، دابەش بە نرخی ئێستا؛ بۆ مامەڵەی پشک-بۆ-پشک، بەهای پێشنیارەکە بە نرخی ڕۆژی پشکی کڕیار و ڕێژەی گۆڕینەوە دروست بکە.",
+      "نرخی گەڕانەوە: نرخی پشکەکە پێش ڕاگەیاندنی مامەڵەکە، ڕێکخراو بەپێی جووڵەی پێنوێن یان پیشەسازی لەو کاتەوە، خەمڵاندنێکی گونجاوە بۆ سیناریۆی شکستهێنان.",
+      "ئەگەری شاراوە بە خەمڵاندنی سەربەخۆی خۆت لە مەترسیی ڕێساکان، دابینکردنی دارایی و دەنگی خاوەن پشکەکان بەراورد بکە؛ ڕاپۆرتەکانی چاودێریی دژە-مۆنۆپۆڵ وەک لیستی Fieldfisher سەرچاوەی ڕاستەوخۆی ئەم مەترسییەن.",
+      "پەیوەندی لەگەڵ بازاڕ: چونکە قازانجی ئەم ستراتیژە لە بازاڕە زۆر دابەزیوەکاندا لەگەڵ بازاڕ پەیوەندیی هەیە، قەبارەی گشتیی پێگەکان بە سیناریۆی دابەزینی بازاڕ بپێوە، نەک بە گۆڕانکاریی سەردەمە ئارامەکان.",
+      "«سەرمایەیەک لەناو بچێت ئیتر هیچ دەرفەتێک نابینێت. پێش ئەوەی بپرسیت چەند دەتوانیت ببەیتەوە، بپرسە چەند دەتوانیت بدۆڕێنیت و هێشتا بمێنیتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: Caesars و ژماردنی کۆتایی نایەکسان",
+     "t": [
+      "هەنگاوی ١، سپریدی گشتی: مەودای پێشنیاری ٣١ دۆلاری لەگەڵ نرخی ٢٩.٣٧ دۆلار یەکسانە بە ١.٦٣ دۆلار و سپریدەکە دەبێتە ٥.٥٥٪. ئەگەر کاتی تەواوبوون بە ٦ مانگ دابنێین، سپریدی سادەی ساڵانە نزیکەی ١١.١٪یە.",
+      "هەنگاوی ٢، ئەگەری شاراوە: بە نرخی گەڕانەوەی گریمانەیی ٢٤ دۆلار، زیان لە کاتی شکستهێناندا ٥.٣٧ دۆلارە و ئەگەری شاراوەی تەواوبوون نزیکەی ٠.٧٦٧١ بەدەست دێت. ڕێژەی زیانی ئەگەری بە قازانجی ئەگەری نزیکەی ٣.٢٩یە.",
+      "هەنگاوی ٣، کۆتایی نایەکسان بە دۆلار: بە پێگەی گریمانەیی ١٠٠,٠٠٠ دۆلاری، قازانج لە کاتی تەواوبووندا نزیکەی ٥٥٤٩.٨٨ دۆلار و زیان لە کاتی شکستهێناندا نزیکەی ١٨٢٨٣.٩٦ دۆلارە.",
+      "هەنگاوی ٤، بەهای چاوەڕوانکراو: ئەگەر خەمڵاندنی سەربەخۆی تۆ بۆ ئەگەری تەواوبوون ٠.٨٥ بێت (گریمانەیی)، بەهای چاوەڕوانکراو نزیکەی ١٩٧٤.٨٠ دۆلارە؛ بەڵام هەمان ژمارە بە هەواڵێکی نەرێنی لە دەزگای چاودێر دەکرێت بگۆڕێت بۆ زیانێک کە زیاتر لە ٣ هێندەی قازانجی ئەگەرییە.",
+      "هەنگاوی ٥، بەراورد لەگەڵ Instacart: بە پێشنیاری ٦٥ دۆلار و نرخی ٥٦.٢٣ دۆلار، سپریدەکە نزیکەی ١٥.٦٪یە؛ نزیکەی ٢.٨١ هێندەی Caesars. سپریدی گەورەتر نیشانەی هەرزانبوونی مامەڵەکە نییە، بەڵکو نرخی مەترسیی بەرزتری شکستهێنانە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی ڕێساکان و دابینکردنی دارایی، مەترسیی ڕاستەقینەی کۆتایی ئەم ستراتیژەیە و لە سەردەمە ئارامەکانی بازاڕدا، وەک گۆڕانکاریی -٥٢.٦٣٪ی VIX لە مانگی ڕابردوودا، کەمتر دەبینرێت. قازانجی مێژوویی ئەرێنی بە مانای نەبوونی زیانی گەورەی تاکەکەسی نییە.",
+      "تەرکیزکردن لەسەر چەند مامەڵەیەک بە سپریدی گەورە، پۆرتفۆلیۆکە بە چەند ڕووداوێکی دوودۆخییەوە دەبەستێتەوە؛ قازانجی مێژوویی بۆ پۆرتفۆلیۆی هەمەجۆر ڕاگەیەندراوە، نەک بۆ یەک مامەڵە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپریدی گشتی و سپریدی سادەی ساڵانە بە کاتی واقیعیی تەواوبوون بژمێرە.",
+    "نرخی گەڕانەوە لە نرخی پێش ڕاگەیاندن و جووڵەی بازاڕ خەمڵاندن بکە.",
+    "ئەگەری شاراوەی تەواوبوون بە هەڵسەنگاندنی سەربەخۆی مەترسیی دژە-مۆنۆپۆڵ بەراورد بکە.",
+    "زیانی دۆلاریی سیناریۆی شکستهێنان پێش چوونەژوورەوە بنووسە.",
+    "قەبارەی گشتیی پێگەکان بە سیناریۆی دابەزینی توندی بازاڕ بپێوە."
+   ],
+   "mistakes": [
+    "یەکزانینی سپریدی گەورە لەگەڵ دەرفەتی هەرزان.",
+    "ساڵانەکردنی سپرید بە کاتی تەواوبوونی گەشبینانە.",
+    "پشتگوێخستنی پەیوەندیی ستراتیژەکە لەگەڵ بازاڕ لە دابەزینە توندەکاندا.",
+    "گشتاندنی قازانجی پۆرتفۆلیۆی هەمەجۆر بۆ مامەڵەیەکی تاکەکەسی."
+   ],
+   "terms": [
+    [
+     "Merger Arbitrage Spread",
+     "سپریدی ئاربیترایژی یەکگرتن؛ مەودای بەهای پێشنیار لەگەڵ نرخی ڕۆژی پشکی ئامانج کە نرخی مەترسیی تەوانەبوونی مامەڵەیە."
+    ],
+    [
+     "Break Price",
+     "نرخی گەڕانەوە؛ ئەو نرخەی کە پشکی ئامانج لە کاتی شکستهێنانی مامەڵەدا ئەگەری هەیە بۆی بگەڕێتەوە."
+    ],
+    [
+     "Short Put Payoff",
+     "قازانجی وەک فرۆشتنی ئۆپشنی فرۆشتن؛ قازانجی سنووردار و ڕێکخراو لە تەنیشت زیانی گەورە لە دابەزینە توندەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2095,5 +2263,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:20+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:26+00:00"
+  }
  }
 }

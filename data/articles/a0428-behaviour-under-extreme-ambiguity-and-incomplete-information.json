@@ -399,6 +399,182 @@
      "فرضیه‌ای که گریز از ابهام را نتیجهٔ مقایسه با رویدادهای کم‌ابهام‌تر می‌داند."
     ]
    ]
+  },
+  "en": {
+   "title": "Behavioral Analysis Under Conditions of Extreme Ambiguity and Incomplete Information",
+   "dek": "Understand why decision-making when probabilities are unknown differs from decision-making under risk, how ambiguity aversion shapes prices and trader behavior, and how to clarify your decision on the December 2026 data using the multiple-priors (maxmin) model.",
+   "sections": [
+    {
+     "h": "Context: The Longest Period of Severe Fear and Federal Uncertainty in Which Half the Market Lacks Conviction",
+     "t": [
+      "The Crypto Fear and Greed Index hit 5 on December 9, coming extremely close to the lower bound of the 0 to 100 range, and remained in the extreme fear zone for at least 27 consecutive days. From December 4 to 17, it stayed below 10 every day, whereas the previous longest single-digit streak was 8 days in June 2022.",
+      "In the stock market, the VIX dropped from 25.40 on December 15 to 17.00 on December 21, and according to data from the Bitcoin website on December 22 with a closing price of USD 48,033.77, it registered a one-month change of -21.6% and a one-week change of 8.41%; meaning the direction of movement is contradictory across the two time horizons.",
+      "Regarding monetary policy as well, ambiguity is high: futures contracts priced in a 50% probability of two consecutive Federal rate hikes; a situation in which the market holds not a precise probability, but a range of narratives."
+     ]
+    },
+    {
+     "h": "Concept: Risk Versus Ambiguity and Decision-Making with Multiple Priors",
+     "t": [
+      "Risk means outcomes are unknown but their probability distribution is known; ambiguity or Knightian uncertainty means the probabilities themselves are also unknown. Ellsberg posed the central question as follows: Are there uncertainties that are not risks?",
+      "The maxmin model: Gilboa and Schmeidler consider a closed and convex set of distributions instead of a single prior distribution; the ambiguity-averse decision-maker evaluates each option using the minimum expected utility over this set.",
+      "Information quality: When signals have unknown quality, the ambiguity-averse investor assumes the worst possible quality and consequently reacts more strongly to bad news than to good news.",
+      "Ambiguity also combines with mental shortcuts (heuristics): in the absence of data, judgment relies on representativeness, sample availability, and anchoring, which are economical but generate systematic and predictable errors."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Ellsberg Experiment to the Ambiguity Premium in Asset Prices",
+     "t": [
+      "Fox and Tversky showed that ambiguity aversion stems from comparison with less ambiguous events; meaning that when an ambiguous asset is evaluated alongside a more transparent option, the aversion to it becomes more intense.",
+      "Epstein and Schneider showed that investors disfavor assets whose information quality is low, especially when fundamentals are volatile; these effects generate an ambiguity premium that depends on fundamental-specific risk and return skewness, and a shock to information quality can exert a lasting negative effect on price even without changes in fundamentals.",
+      "Bekaert, Hoerova, and Lo Duca showed that the VIX can be decomposed into two components: risk aversion and uncertainty (expected volatility); hence, a rapid drop in VIX does not necessarily mean a reduction in fundamental ambiguity, and may simply reflect diminished risk aversion.",
+      "Gilboa and Schmeidler built this criterion on the principles of uncertainty aversion and certainty independence, and showed that if the preference relation is also ambiguity-averse, the set of prior distributions is uniquely determined; therefore, the \"pessimistic\" evaluation under ambiguity can be a consistent representation of preferences rather than necessarily a cognitive error."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Questions Prior to Decision-Making Under Ambiguity",
+     "t": [
+      "Am I facing risk or ambiguity? If I cannot write a defensible probability for the scenarios, I am facing ambiguity and must define a probability range, not a single number.",
+      "Explicitly state the set of prior beliefs: Write down the lower and upper bounds of the probability for each scenario and evaluate the decision using both the worst-case scenario and the median of the range.",
+      "Evaluate information quality separately from its content: Input news from a weak source with a lower weight and a wider range, and watch out for asymmetric reactions to bad news.",
+      "Neutralize the comparison effect: Before making a decision, evaluate the ambiguous asset independently and not just alongside familiar options so that ambiguity aversion is not exaggerated.",
+      "Write down the rule before the event: Determine the position size and exit point based on the worst-case scenario of the set so that heuristics do not replace analysis in moments of extreme fear."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Maxmin Valuation for Bitcoin",
+     "t": [
+      "Step 1 (Scenarios): We construct two scenarios from the website data: \"Rebound\" with a return of 8.41% (one-week movement) and \"Continued Decline\" with a return of -21.6% (one-month movement). We do not know the probability of the rebound and consider a hypothetical range of 0.30 to 0.70 for it, with a median of 0.50.",
+      "Step 2 (Expected return at the two ends of the range): With a probability of 0.70, the expected return is -0.593%, and with a probability of 0.30, it is -12.597%. The maxmin criterion takes the second figure—namely around -12.60%—as the benchmark.",
+      "Step 3 (Single-prior Bayesian): If one assumes only the median probability of 0.50, the expected return obtained is -6.595%. Its distance from the maxmin evaluation is 6.002 percentage points; this is precisely the share of ambiguity in the evaluation, not the share of risk.",
+      "Step 4 (Value of information): If better information narrows the range to (hypothetically) 0.45 to 0.55, the worst-case expected return becomes -8.0955%, and the maxmin evaluation improves by about 4.50 percentage points without the scenarios having changed; consistent with the finding of Epstein and Schneider regarding the effect of information quality.",
+      "Step 5 (Duration of the fear period): The recent single-digit streak of the fear index was 1.75 times the length of the previous longest period, and the VIX changed by -33.07% over six days; two signs indicating that ambiguity and risk aversion change at different speeds."
+     ]
+    },
+    {
+     "h": "Execution of Risk and Pitfalls to Avoid",
+     "t": [
+      "Decision paralysis: The maxmin evaluation across very wide ranges makes almost any volatile asset appear negative; the range must be narrowed using evidence, not guesswork.",
+      "Asymmetric reaction: Under ambiguity, bad news is weighted more heavily than good news; before reacting, separately evaluate the quality of the news source.",
+      "Substitution error: Converting a probability range into a single number for computational convenience conceals ambiguity and creates false confidence.",
+      "The numbers in steps 1 through 4 serve only to demonstrate the methodology and are not price predictions; the scenarios and probabilities are hypothetical. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have determined whether I am facing risk or ambiguity.",
+    "I have written a probability range, not a single number, for each scenario.",
+    "I have compared the decision against both the worst-case scenario and the median of the range.",
+    "I have assessed the quality of each news source independently of its content.",
+    "I have determined the position size and exit prior to the event."
+   ],
+   "mistakes": [
+    "Equating a drop in the VIX with a reduction in fundamental ambiguity.",
+    "Evaluating an ambiguous asset solely alongside familiar assets and magnifying ambiguity aversion.",
+    "Overreacting to bad news from a source of unknown quality.",
+    "Masking ambiguity with a manufactured precise probability."
+   ],
+   "terms": [
+    [
+     "Ambiguity (Knightian Uncertainty)",
+     "Uncertainty in which the probabilities of outcomes themselves are unknown."
+    ],
+    [
+     "Maxmin Expected Utility",
+     "A decision criterion that evaluates each option with the minimum expected utility over a set of prior distributions."
+    ],
+    [
+     "Comparative Ignorance",
+     "A hypothesis that views ambiguity aversion as the result of comparison with less ambiguous events."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتار لە دۆخی ناڕوونیی توند و زانیاریی ناتەواودا",
+   "dek": "تێبگە کە بۆچی بڕیاردان کاتێک ئەگەرەکان نەزانراون جیاوازە لە بڕیاردان لە دۆخی مەترسیدا، چۆن خۆلادان لە ناڕوونی نرخەکان و ڕەفتاری مامەڵەکار دیاری دەکات، و چۆن بە مۆدێلی چەند باوەڕی پێشین (maxmin) بڕیارەکەت لەسەر داتای کانوونی یەکەمی 2026 ڕوون دەکەیتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: درێژترین ماوەی ترسێکی توند و فیدراڵییەک کە نیوەی بازاڕ دڵنیا نییە لێی",
+     "t": [
+      "پێوەرەی ترس و تەمایی کریپتۆ لە 9ی کانوونی یەکەم گەیشتە 5 کە زۆر نزیکە لە بنمیچی بازنەی 0 بۆ 100، و لانیکەم 27 ڕۆژ بەدوای یەک لە سنووری ترسێکی تونددا مایەوە. لە 4 تا 17ی کانوونی یەکەم هەموو ڕۆژێک لە خوار 10 بوو، لە کاتێکدا درێژترین ماوەی تاکە ژمارەی پێشوو 8 ڕۆژ بوو لە حوزەیرانی 2022.",
+      "لە بازاڕی پشکدا، VIX لە 25.40 لە 15ی کانوونی یەکەم بۆ 17.00 لە 21ی کانوونی یەکەم دابەزی، و بەپێی داتای ماڵپەڕی بیتکۆین لە 22ی کانوونی یەکەم بە نرخی کۆتایی 48033.77 دۆلار گۆڕانکاریی مانگانەی -21.6 لەسەد و هەفتانەی 8.41 لەسەدی هەبوو؛ واتە ئاڕاستەی جووڵە لە دوو ئاسۆی کاتیدا پێچەوانەیە.",
+      "سەبارەت بە سیاسەتی دراویش ناڕوونی زۆرە: گرێبەستەکانی داهاتوو ئەگەری 50 لەسەدی بۆ دوو بەرزبوونەوەی بەدوای یەکی ڕێژەی فیدراڵی نرخاندبوو؛ دۆخێک کە بازاڕ تێیدا نەک ئەگەرێکی ورد، بەڵکو بازنەیەک لە گێڕانەوەکانی لە مێشکدایە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسی بەرامبەر ناڕوونی و بڕیاردان بە چەند باوەڕێکی پێشین",
+     "t": [
+      "مەترسی (Risk) واتە دەرەنجامەکان نەزانراون بەڵام دابەشبوونی ئەگەرییان ناسراوە؛ ناڕوونی (Ambiguity) یان نادڵنیایی نایت واتە خودی ئەگەرەکانیش نەزانراون. ئێڵسبێرگ پرسیارە سەرەکییەکەی بەم شێوەیە خستە ڕوو: ئایا نادڵنیاییگەلێک هەن کە مەترسی نین؟",
+      "مۆدێلی maxmin: گیلبۆئا و شمایدلەر لە جیاتی یەک دابەشبوونی پێشین، کۆمەڵەیەکی داخراو و چەماوە لە دابەشبوونەکان لەبەرچاو دەگرن؛ بڕیاردەری خۆلادەر لە ناڕوونی هەر بژاردەیەک بە کەمترین سوودی چاوەڕوانکراو لەسەر ئەم کۆمەڵەیە هەڵدەسەنگێنێت.",
+      "کوالێتیی زانیاری: کاتێک ئاماژەکان کوالێتییەکی نەزانراویان هەیە، وەبەرهێنەری خۆلادەر لە ناڕوونی خراپترین کوالێتیی مومکین گریمانە دەکات و لە ئەنجامدا بەرامبەر هەواڵی خراپ بەهێزتر لە هەواڵی باش کاردانەوە نیشان دەدات.",
+      "ناڕوونی لەگەڵ کۆرتەبڕە هزرییەکان (هیوریستیک)یش تێکەڵ دەبێت: لە نەبوونی داتادا، دادوەری پشت بە نواندن، لەبەردەستبوونی نموونەکان و لەنگەرگرتن دەبەستێت کە ئابوورین بەڵام هەڵەی سیستەماتیک و پێشبینیکراو دروست دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە تاقیکردنەوەی ئێڵسبێرگەوە تا قازانجی ناڕوونی لە نرخی سەرمایەکاندا",
+     "t": [
+      "فۆکس و تڤێرسکی نیشانیاندا خۆلادان لە ناڕوونی لە بەراوردکردن لەگەڵ ڕووداوە کەم-ناڕوونەکانەوە سەرچاوە دەگرێت؛ واتە کاتێک سەرمایەیەکی ناڕوون لە تەنیشت بژاردەیەکی ڕوونتر هەڵدەسەنگێنرێت، خۆلادان لێی توندترە.",
+      "ئێپستاین و شنایدەر نیشانیاندا وەبەرهێنەران لەو سەرمایانەی کوالێتیی زانیارییان نزمە بێزارن، بەتایبەت کاتێک بنەماکان پڕنوسانن؛ ئەم کاریگەرییانە قازانجی ناڕوونی دروست دەکەن کە بەستراوەتەوە بە مەترسیی تایبەتی بنەماکان و چەمانەوەی قازانج، و شۆک بۆ کوالێتیی زانیاری تەنانەت بەبێ گۆڕانی بنەماکان دەتوانێت کاریگەریی نەرێنیی بەردەوام لەسەر نرخ دابنێت.",
+      "بەکێرت، هوێروئا و لۆدۆکا نیشانیاندا VIX دەکرێت بۆ دوو بەشی مەترسی-خۆلادان و نادڵنیایی (نوسانی چاوەڕوانکراو) لێک هەڵبوەشێنرێتەوە؛ کەواتە دابەزینی خێرای VIX بە مانای کەمبوونەوەی ناڕوونیی بنەڕەتی نییە و ڕەنگە تەنها مەترسی-خۆلادان کەم بووبێتەوە.",
+      "گیلبۆئا و شمایدلەر ئەم پێوەرەیان لەسەر بنەمای بنەماکانی خۆلادان لە نادڵنیایی و سەربەخۆیی لە دڵنیایی دامەزراند و نیشانیاندا ئەگەر پەیوەندیی هەڵبژاردن ناتەبایش بێت، کۆمەڵەی دابەشبوونە پێشینەکان بە شێوەیەکی تاک دەستنیشان دەکرێت؛ کەواتە هەڵسەنگاندنی «پەشبینانە» لە ناڕوونیدا دەتوانێت نواندنێکی گونجاوی هەڵبژاردنەکان بێت، نەک بە مەرج هەڵەی ناسین."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج پرسیار پێش بڕیاردان لە ناڕوونیدا",
+     "t": [
+      "ئایا ڕووبەڕووی مەترسیم یان ناڕوونی؟ ئەگەر ناتوانم بۆ سیناریۆکان ئەگەرێکی بەرگریکراو بنووسم، ڕووبەڕووی ناڕوونی بوومەتەوە و دەبێت بازنەی ئەگەر دیاری بکەم، نەک ژمارەیەک.",
+      "کۆمەڵەی باوەڕە پێشینەکان ڕوون بکەرەوە: سنووری خوارەوە و سەرەوەی ئەگەری هەر سیناریۆیەک بنووسە و بڕیارەکە هەم بە خراپترین دۆخ و هەم بە ناوەندی بازنەکە هەڵبسەنگێنە.",
+      "کوالێتیی زانیاری لە ناوەڕۆکەکەی جیا بکەرەوە و هەڵیسەنگێنە: هەواڵی سەرچاوەی لاواز بە کێشی کەمتر و بازنەی پانتر وەربگرە و ئاگاداری کاردانەوەی ناتەبا بەرامبەر هەواڵی خراپ بە.",
+      "کاریگەریی بەراوردکردن پووچەڵ بکەرەوە: پێش بڕیاردان، سەرمایە ناڕوونەکە بە جیا و نەک تەنها لە تەنیشت بژاردە ئاشناکان هەڵبسەنگێنە تا خۆلادان لە ناڕوونی لە ڕادەبەدەر گەورە نەبێت.",
+      "یاساکە پێش ڕووداوەکە بنووسە: قەبارەی پێگە و خاڵی دەرچوون لەسەر بنەمای خراپترین سیناریۆی کۆمەڵەکە دیاری بکە تا لە ساتی ترسێکی تونددا، هیوریستیک جێگەی شیکاری نەگرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەڵسەنگاندنی maxmin بۆ بیتکۆین",
+     "t": [
+      "هەنگاوی 1 (سیناریۆکان): دوو سیناریۆ لە داتای ماڵپەڕەکە دروست دەکەین: «گەڕانەوە» بە قازانجی 8.41 لەسەد (جووڵەی هەفتانە) و «بەردەوامیی دابەزین» بە قازانجی -21.6 لەسەد (جووڵەی مانگانە). ئەگەری گەڕانەوە نازانین و بازنەی گریمانەیی 0.30 بۆ 0.70ی بۆ لەبەرچاو دەگرین کە ناوەندەکەی 0.50یە.",
+      "هەنگاوی 2 (قازانجی چاوەڕوانکراو لە دوو سەری بازنەکەدا): بە ئەگەری 0.70 قازانجی چاوەڕوانکراو -0.593 لەسەد و بە ئەگەری 0.30 بەرامبەر -12.597 لەسەد دەبێت. پێوەری maxmin ژمارەی دووەم، واتە نزیکەی -12.60 لەسەد، دەکاتە پێوەر.",
+      "هەنگاوی 3 (تاک-باوەڕی بەیزی): ئەگەر کەسێک تەنها ئەگەری ناوەندی 0.50 گریمانە بکات، قازانجی چاوەڕوانکراو -6.595 لەسەد بەدەست دێت. مەودای ئەو تا هەڵسەنگاندنی maxmin بەرامبەر 6.002 یەکەی لەسەدییە؛ ئەمە هەمان پشکی ناڕوونییە لە هەڵسەنگاندندا، نەک پشکی مەترسی.",
+      "هەنگاوی 4 (بەهای زانیاری): ئەگەر زانیاریی باشتر، بازنەکە بۆ 0.45 بۆ 0.55 (گریمانەیی) تەسک بکاتەوە، خراپترین قازانجی چاوەڕوانکراو دەبێتە -8.0955 لەسەد و هەڵسەنگاندنی maxmin نزیکەی 4.50 یەکەی لەسەدی باشتر دەبێت، بەبێ ئەوەی سیناریۆکان گۆڕابن؛ بەپێی دۆزینەوەی ئێپستاین و شنایدەر سەبارەت بە کاریگەریی کوالێتیی زانیاری.",
+      "هەنگاوی 5 (ماوەی ترس): ماوەی تاک-ژمارەی ئەم دواییەی پێوەری ترس 1.75 هێندەی درێژترین ماوەی پێشوو بووە و VIX لە شەش ڕۆژدا -33.07 لەسەد گۆڕاوە؛ دوو نیشانە کە دەڵێن ناڕوونی و مەترسی-خۆلادان بە خێرایی جیاواز دەگۆڕێن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان خۆ بەدوور بگریت",
+     "t": [
+      "پەککەوتنی بڕیار: هەڵسەنگاندنی maxmin لە بازنە زۆر پانەکاندا نزیکەی هەر سەرمایەیەکی پڕنوسان نەرێنی نیشان دەدات؛ بازنەکە دەبێت بە بەڵگە تەسک بکرێتەوە، نەک بە گریمانە.",
+      "کاردانەوەی ناتەبا: لە ناڕوونیدا، هەواڵی خراپ زیاتر لە هەواڵی باش کێشی دەبێت؛ پێش کاردانەوە، کوالێتیی سەرچاوەی هەواڵەکە بە جیا هەڵبسەنگێنە.",
+      "هەڵەی جێگرەوە: گۆڕینی بازنەی ئەگەر بۆ ژمارەیەکی تاک بۆ ئاسانیی حیساب، ناڕوونی دەشارێتەوە و دڵنیاییەکی ساختە دروست دەکات.",
+      "ژمارەکانی هەنگاوی 1 تا 4 تەنها بۆ نیشاندانی ڕێگاکەن و پێشبینیی نرخ نین؛ سیناریۆکان و ئەگەرەکان گریمانەیین. ئەم بابەتە فێرکارییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دیاریم کردووە کە ڕووبەڕووی مەترسیم یان ناڕوونی.",
+    "بۆ هەر سیناریۆیەک بازنەی ئەگەر، نەک ژمارەیەک، نووسیوە.",
+    "بڕیارەکەم بە خراپترین دۆخ و ناوەندی بازنەکە بەراورد کردووە.",
+    "کوالێتیی سەرچاوەی هەر هەواڵێکم بە جیا لە ناوەڕۆکەکەی هەڵسەنگاندووە.",
+    "قەبارەی پێگە و دەرچوون پێش ڕووداوەکە دیاری کردووە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی دابەزینی VIX لەگەڵ کەمبوونەوەی ناڕوونیی بنەڕەتی.",
+    "هەڵسەنگاندنی سەرمایەی ناڕوون تەنها لە تەنیشت سەرمایە ئاشناکان و گەورەکردنی خۆلادان لە ناڕوونی.",
+    "کاردانەوەی توند بەرامبەر هەواڵێکی خراپ لە سەرچاوەیەک بە کوالێتیی نەزانراو.",
+    "شاردنەوەی ناڕوونی بە ئەگەرێکی وردی ساختە."
+   ],
+   "terms": [
+    [
+     "Ambiguity (Knightian Uncertainty)",
+     "نادڵنیاییەک کە تێیدا خودی ئەگەری دەرەنجامەکان نەزانراوە."
+    ],
+    [
+     "Maxmin Expected Utility",
+     "پێوەری بڕیاردان کە هەر بژاردەیەک بە کەمترین سوودی چاوەڕوانکراو لەسەر کۆمەڵەیەک لە دابەشبوونە پێشینەکان دەپێوێت."
+    ],
+    [
+     "Comparative Ignorance",
+     "گریمانەیەک کە خۆلادان لە ناڕوونی بە دەرەنجامی بەراوردکردن لەگەڵ ڕووداوە کەم-ناڕوونەکان دەزانێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1622,5 +1798,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:28+00:00"
+  }
  }
 }

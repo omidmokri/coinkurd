@@ -413,6 +413,176 @@
      "باور جمعی دربارهٔ بازده و ریسک که با بنیادها توجیه نمی‌شود و بر دارایی‌های سخت‌ارزش‌گذار اثر بیشتری دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Optimism and Pessimism Biases on Capital Allocation",
+   "dek": "An educational guide on quantifying how a percentage-point error in expected return or volatility shifts the optimal risky asset weight, and what the welfare cost of this error is, using Merton's fraction and December 2026 fear index data.",
+   "sections": [
+    {
+     "h": "Context: Extreme Fear in Crypto and Relative Calm in Equities",
+     "t": [
+      "The Crypto Fear & Greed Index remained below 10 every day from December 4 to December 17, 2026; the previous longest single-digit streak was eight days in June 2022. During those same weeks, analysts split into two camps regarding Bitcoin: one group considered conditions ripe for a year-end rally, while another stated that \"there is likely more downside ahead.\" Bitcoin closed on December 22 at 48033.77 USD, with a one-year change of -45.8%.",
+      "In equities, the VIX stood at around 26 on December 10, higher than the 12-month average of approximately 18.5, but dropped to 17 by December 21, with the S&P 500 closing at 7349.16. An investor within a two-week span could encounter two completely conflicting interpretations of risk; the question is how much these interpretations alter portfolio weights."
+     ]
+    },
+    {
+     "h": "Concept: Belief Bias as an Error in Allocation Model Inputs",
+     "t": [
+      "In the Merton portfolio problem with constant relative risk aversion, the optimal risky asset share is called \"Merton's Fraction\": the expected excess return divided by the product of the risk-aversion coefficient and the variance. This share is independent of wealth and age, and the higher the risk-aversion coefficient, the lower the propensity to hold equities.",
+      "Optimism bias overstates the numerator, while pessimism bias understates it or enlarges the denominator via volatility overestimation. Because the weight is linear in the excess return itself and inverse in the squared volatility, a small error in belief leads to a large shift in allocation.",
+      "Tversky & Kahneman (1974) showed that judgment under uncertainty relies on heuristics such as availability and anchoring, which are typically efficient but lead to systematic and predictable errors; the fear index at a historical trough is a clear example of the availability of bad scenarios."
+     ]
+    },
+    {
+     "h": "Research Evidence: Asymmetric Optimism, Overconfidence, and Sentiment Waves",
+     "t": [
+      "Easterwood & Nutt (1999) found that analysts underreact to negative information and overreact to positive information, a pattern consistent with systematic optimism. If your return estimate stems from analyst forecasts, this bias has already embedded itself in your model inputs prior to your decision.",
+      "Barber & Odean (2001), using data on over 35,000 households, demonstrated that men trade 45% more than women and that trading reduces their net returns by 2.65 percentage points per year, compared to 1.72 percentage points for women. Gervais & Odean (2001) modeled the mechanism: a trader attributes successes excessively to personal ability and becomes overconfident early in their career.",
+      "Baker & Wurgler (2006) showed that sentiment waves exert a greater effect on securities whose valuation is more subjective and whose arbitrage is more difficult: when sentiment is low, subsequent returns of small, young, and volatile stocks are relatively high, and when sentiment is high, they are relatively low."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Allocation Sensitivity Test to Beliefs",
+     "t": [
+      "Construct the base weight using an external and documented estimate of excess return and volatility, rather than your instantaneous perception.",
+      "Define two optimistic and pessimistic scenarios equidistant from the baseline and recalculate the weight for each scenario; the dispersion of the weights reflects your portfolio's sensitivity to your bias.",
+      "Assess the welfare cost of each deviation using the certainty equivalent: in mean-variance utility, the loss equals half the risk-aversion coefficient multiplied by the variance multiplied by the squared distance between the weight and the optimal weight.",
+      "Use the long-term average or a multi-month range for volatility; a figure like the VIX on a peak fear day temporarily inflates the denominator and drives the weight down excessively."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Three Beliefs, Three Weights, and the Cost of Each Error",
+     "t": [
+      "Step 1, Base Weight: Take a VIX of 17 as an annualized volatility of 0.17; the variance is 0.0289. With a hypothetical excess return of 4% and a hypothetical risk-aversion coefficient of 3, Merton's fraction is 0.4614, meaning approximately 46.1% in equities.",
+      "Step 2, Optimism and Pessimism: If the investor perceives the excess return 3 percentage points higher (7%), the weight reaches 0.8074, and if 3 percentage points lower (1%), it plunges to 0.1153. A symmetric 3-percentage-point error in belief shifts the weight by a factor of about 7.",
+      "Step 3, Pessimism via Volatility: If the same investor bases calculations on the VIX of December 10 (26), the variance becomes 0.0676 and the weight 0.1972; meaning without any change in expected return, merely the choice of the measurement day moves the weight from 46.1% down to approximately 19.7%.",
+      "Step 4, Welfare Cost: For the optimist, the weight distance is 0.346 and the certainty equivalent loss equals 0.0052, or about 0.52% of the risk-free return per year. For the pessimist as well, the distance is 0.3461 and the loss is approximately the same 0.0052; in this model, optimism and pessimism incur equal costs, although the nature of their risks differs."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The symmetry of costs in the example holds only under mean-variance utility. In practice, an optimist with a weight of 0.8074 faces losses during a downturn that may trigger forced liquidation, whereas the pessimist's cost is foregone return. Bitcoin's one-year change of -45.8% demonstrates that the distribution tails are fatter than the normal assumption.",
+      "All inputs in the example are hypothetical and serve to illustrate sensitivity, not to recommend weights. Baker & Wurgler's finding indicates that sentiment exerts the greatest impact on hard-to-value assets; hence, allocation sensitivity in crypto is even higher than in large-cap equities. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Obtain the baseline excess return and volatility from an external source and a long-term horizon, and record them.",
+    "Recalculate the weight under two symmetric optimistic and pessimistic scenarios.",
+    "Calculate the certainty equivalent loss of each deviation and compare it with the transaction cost of rebalancing.",
+    "Do not substitute peak fear or greed day readings for the long-term average.",
+    "Review your return assumptions against independent data after each successful period."
+   ],
+   "mistakes": [
+    "Using optimistic analyst forecasts as expected returns without adjustment.",
+    "Attributing recent successes to personal skill and increasing weights on that basis.",
+    "Determining weights based on market panic day volatility.",
+    "Trading frequently to chase sentiment shifts, which reduces net returns."
+   ],
+   "terms": [
+    [
+     "Merton's Fraction (کسر مرتون)",
+     "The optimal share of wealth in a risky asset: expected excess return divided by the risk-aversion coefficient multiplied by variance."
+    ],
+    [
+     "Optimism Bias (تورش خوش‌بینی)",
+     "The systematic overestimation of favorable outcomes, including a stronger reaction to positive news than to negative news."
+    ],
+    [
+     "Certainty Equivalent (معادل قطعی)",
+     "The risk-free return that is equivalent for an investor to the risky portfolio; a measure of the welfare cost of allocation error."
+    ],
+    [
+     "Investor Sentiment (احساسات سرمایه‌گذار)",
+     "Collective belief regarding returns and risk that is unjustified by fundamentals and exerts a stronger impact on hard-to-value assets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیی کاریگەریی لادانی گەشبینی و ڕەشبینی لەسەر دابەشکردنی سەرمایە",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە چەند یەکەی سەدیی هەڵە لە سوود یان هەڵکشان و داکشانی چاوەڕوانکراو، کێشی شیاوی دارایی پرترس چەندە دەگوازێتەوە و تێچووی خۆشگوزەرانیی ئەم هەڵەیە چییە؛ بە بەکارهێنانی کەرتی مەرتۆن و داتاکانی پێوەری ترسی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: ترسی توند لە کریپتۆ و ئارامیی ڕێژەیی لە پشکەکاندا",
+     "t": [
+      "پێوەری ترس و تەمەعی کریپتۆ لە 4 تا 17ی کانوونی یەکەمی 2026 هەموو ڕۆژێک لە خوار 10ەوە بوو؛ درێژترین ماوەی تاک ڕەقەمیی پێشوو هەشت ڕۆژ بوو لە حوزەیرانی 2022دا. لە هەمان ئەو هەفتانەدا شیکارەکان سەبارەت بە بیتکۆین بۆ دوو دەستە دابەش بوون: کۆمەڵێک بارودۆخەکەیان بۆ ڕالیی کۆتایی ساڵ ئامادە دەدیت و کۆمەڵێک دەگووت «ئەگەری هەیە هێشتا ڕێگەی زیاتریان لە پێش بێت». بیتکۆین لە 22ی کانوونی یەکەمی لەسەر 48033.77 دۆلار داخرا، بە گۆڕانکاریی ساڵانەی -45.8 سەدی.",
+      "لە پشکەکاندا، VIX لە 10ی کانوونی یەکەمی نزیکەی 26 بوو، بەرزتر لە تێکڕای 12 مانگ کە نزیکەی 18.5 بوو، بەڵام لە 21ی کانوونی یەکەمی دابەزی بۆ 17 و S&P 500 لەسەر 7349.16 داخرا. وەبەرهێنەرێک لە ماوەی دوو هەفتەدا دەتۆنی رووبەڕووی دوو خوێندنەوەی جیاواز لە ترس ببێتەوە؛ پرسەکە ئەوەیە کە ئەم خوێندنەوانە چەندە کێشی پۆرتفۆلیۆ دەگۆڕن."
+     ]
+    },
+    {
+     "h": "چەمک: لادانی باوەڕ وەک هەڵە لە خاڵە چوونەژوورەوەکانی مۆدێلی دابەشکردن",
+     "t": [
+      "لە کێشەی پۆرتفۆلیۆی مەرتۆن لەگەڵ نەگۆڕی بەرگریی ترسی ڕێژەییدا، پشکی شیاوی دارایی پرترس بە «کەرتی مەرتۆن» (Merton's Fraction) دەناسرێت: سوودی زیادەی چاوەڕوانکراو دابەشکراو بەسەر ئەنجامی لێکدانی ڕێژەی بەرگریی ترس و گۆڕاویدا. ئەم پشکە بە سەرمایە و تەمەن بەستراو نییە و هەرچەندە ڕێژەی بەرگریی ترس بەرزتر بێت، ئارەزووی هێشتنەوەی پشکەکان کەمترە.",
+      "لادانی گەشبینی (Optimism Bias) سەرکەرت گەورەتر لە ڕاستی پیشان دەدات و لادانی ڕەشبینی ئەوە بچووک دەکاتەوە یان بنکەرت بە گەورەکردنی هەڵکشان و داکشان گەورەتر دەکات. لەبەر ئەوەی کێش لەگەڵ خودی سوودی زیادەدا هێڵییە و لەگەڵ دووجای هەڵکشان و داکشاندا پێچەوانەیە، هەڵەی بچووک لە باوەڕدا دەبێتە هۆی گۆڕانکارییەکی گەورە لە دابەشکردندا.",
+      "تڤەرسکی و کانمان (Tversky & Kahneman, 1974) دەریانخست کە دادوەری لە بارودۆخی نەبوونی دڵنیاییدا پشت بە ڕێگا کورتبڕەکان وەک بەردەستبوون و لەنگە دەبەستێت کە بە شێوەیەکی گشتی کاران بەڵام دەبنە هۆی هەڵەی ڕێکوپێک و پێشبینیکراو؛ پێوەری ترس لە بنی مێژووییدا، نموونەیەکی روونی بەردەستبوونی سیناریۆ خراپەکانە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: گەشبینیی لانەسەنگ، متمانەبەخۆبوونی زیاد لە پێویست و شەپۆلی هەست و سۆز",
+     "t": [
+      "ئیسترۆد و نات (Easterwood & Nutt, 1999) بۆیان دەرکەوت کە شیکارەکان کاردانەوەی کەم بەرامبەر زانیاریی نەرێنی و کاردانەوەی زیاتر لە پێویست بەرامبەر زانیاریی ئەرێنی نیشان دەدەن؛ شێوازێک کە لەگەڵ گەشبینیی ڕێکوپێکدا گونجاوە. ئەگەر خەمڵاندنی سوودی تۆ لە پێشبینیی شیکارەکانەوە سەرچاوە بگرێت، ئەم لادانە پێش بڕیاریدانت لە خاڵی چوونەژوورەوەی مۆدێلەکەدا جێگیر بووە.",
+      "باربەر و ئۆدین (Barber & Odean, 2001) بە داتای زیاتر لە 35000 خێزان دەریانخست کە پیاوان 45 سەدی زیاتر لە ژنان مامەڵە دەکەن و مامەڵەکردن سوودی پوختیان 2.65 یەکەی سەدی لە ساڵێکدا کەم دەکاتەوە، لە بەرامبەر 1.72 یەکەی سەدی بۆ ژنان. جێرویس و ئۆدین (Gervais & Odean, 2001) میکانیزمەکەیان مۆدێل کرد: مامەڵەکار سەرکەوتنەکان زۆرتر لە تواناکانی خۆی دەداتە پاڵ و لە سەرەتای کارەکەیدا متمانەی بەخۆبوونی زیاد لە پێویستی بۆ دروست دەبێت.",
+      "بەیگەر و ڤۆرگڵەر (Baker & Wurgler, 2006) دەریانخست کە شەپۆلی هەست و سۆز کاریگەریی گەورەتری لەسەر ئەو قەبالانە هەیە کە نرخەکەیان زەینی‌ترە و ئاربیترانژەکردنیان دژوارترە: کاتێک هەست و سۆز نزمە، سوودی دواتری پشکە بچووک، گەنج و پرهەڵکشان و داکشان بە ڕێژەیی بەرزە و کاتێک بەرزە، بە ڕێژەیی نزمە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی هەستیاریی دابەشکردن بۆ باوەڕ",
+     "t": [
+      "کێشی بنەڕەتی بە خەمڵاندنێکی دەرەکی و بەڵگەدار لە سوودی زیادە و هەڵکشان و داکشان دروست بکە، نەک بە تێگەیشتنی لەسەرخۆی خۆت.",
+      "دوو سیناریۆی گەشبینانە و ڕەشبینانە بە دووریی یەکسان لە بنەڕەتەوە پێناسە بکە و کێشی هەردوو سیناریۆ سەرلەنوێ بژمێرە؛ پەرشوبڵاوی سەدیی کێشەکان، هەستیاریی پۆرتفۆلیۆیە بە لادانی تۆ.",
+      "تێچووی خۆشگوزەرانیی هەر لادانێک بە هاوتای دڵنیا (Certainty Equivalent) بپێوە: لە سوودمەندیی تێکڕا - گۆڕاویدا، زیان یەکسانە بە نیوەی ڕێژەی بەرگریی ترس لێکدانی گۆڕاوی لێکدانی دووجای دووریی کێش لە کێشی شیاو.",
+      "بۆ هەڵکشان و داکشان لە تێکڕای ماوەدرێژ یان مەودای چەند مانگەی کەڵک وەربگرە؛ ڕەقەمێک وەک VIX لە ڕۆژی لووتکەی ترسا، بنکەرتی کەرتی بە کاتی گەورە دەکات و کێشەکە زیاتر لە پێویست دابەزێنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ باوەڕ، سێ کێش و تێچووی هەر هەڵەیەک",
+     "t": [
+      "هەنگاوی 1، کێشی بنەڕەتی: VIXـی یەکسان بە 17 بکە بە هەڵکشان و داکشانی ساڵانەی 0.17؛ گۆڕاوی 0.0289ـە. بە سوودی زیادەی خەیاڵی 4 سەد و ڕێژەی بەرگریی ترسی خەیاڵی 3، کەرتی مەرتۆن 0.4614 واتە نزیکەی 46.1 سەدی پشکە.",
+      "هەنگاوی 2، گەشبینی و ڕەشبینی: ئەگەر وەبەرهێنەر سوودی زیادە 3 یەکەی سەدی زیاتر (7 سەد) ببینێت، کێش دەگاتە 0.8074 و ئەگەر 3 یەکە کەمتر (1 سەد) ببینێت، دادەبەزێت بۆ 0.1153. هەڵەی لێکچووی 3 یەکەیی لە باوەڕدا، کێش نزیکەی 7 هێندە دەگوازێتەوە.",
+      "هەنگاوی 3، ڕەشبینی لە ڕێگەی هەڵکشان و داکشانەوە: ئەگەر هەمان وەبەرهێنەر VIXـی ڕۆژی 10ی کانوونی یەکەمی (26) بکاتە بنەما، گۆڕاوی 0.0676 و کێش 0.1972 دەبێت؛ واتە بەبێ گۆڕانکاری لە سوودی چاوەڕوانکراودا، تەنها هەڵبژاردنی ڕۆژی پێوانەکردن، کێش لە 46.1ەوە دەباتە نزیکەی 19.7 سەد.",
+      "هەنگاوی 4، تێچووی خۆشگوزەرانی: بۆ گەشبین، دووریی کێش 0.346ـە و زیانی هاوتای دڵنیا یەکسانە بە 0.0052 واتە نزیکەی 0.52 سەدی سوودی بێترس لە ساڵێکدا. بۆ ڕەشبینیش دووری 0.3461ـە و زیان نزیکەی هەمان 0.0052ـە؛ لەم مۆدێلەدا گەشبینی و ڕەشبینی قەبارەیان یەکسان تێچوویان هەیە، هەرچەندە جۆری ترسەکەیان جیاوازە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ترس و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "لێکچوونی تێچوو لە نموونەکەدا تەنها لە سوودمەندیی تێکڕا - گۆڕاویدا جێبەجێ دەبێت. لە کردەدا، گەشبین بە کێشی 0.8074 لە داکشاندا، زیانێک دەبینێت کە لەوانەیە ببێتە هۆی فرۆشتنی زۆرەملێ، لە کاتێکدا تێچووی ڕەشبین ئەو سوودەیە کە لە دەست دەچێت. بیتکۆین بە گۆڕانکاریی ساڵانەی -45.8 سەد نیشان دەدات کە کلیلی دابەشکردن لە خەمڵاندنی ئاسایی ئەستوورترە.",
+      "هەموو خاڵە چوونەژوورەوەکانی نموونەکە خەیاڵین و بۆ نیشاندانی هەستیاری هاتوون، نەک بۆ پێشنیارکردنی کێش. دۆزینەوەی بەیگەر و ڤۆرگڵەر نیشان دەدات کە هەست و سۆز کاریگەریی زۆرتر لەسەر داراییە قورسەکان بۆ نرخاندن هەیە؛ کەواتە هەستیاریی دابەشکردن لە کریپتۆدا تەنانەت لە پشکە گەورەکانیش زیاترە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی زیادە و هەڵکشان و داکشانی بنەڕەتی لە سەرچاوەی دەرەکی و مەودای ماوەدرێژ وەربگرە و تۆماری بکە.",
+    "کێش لە دوو سیناریۆی گەشبینانە و ڕەشبینانەی لێکچوودا سەرلەنوێ بژمێرە.",
+    "زیانی هاوتای دڵنیای هەر لادانێک بژمێرە و لەگەڵ تێچووی مامەڵەی گۆڕانی کێشدا بەراوردی بکە.",
+    "خوێندنەوەکانی ڕۆژی لووتکەی ترس یان تەمەع نەکەی بە جێگرەوەی تێکڕای ماوەدرێژ.",
+    "دوای هەر ماوەیەکی سەرکەوتوو، خەمڵاندنەکانی سوودی خۆت بە داتای سەربەخۆ سەرلەنوێ هەڵسەنگێنە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی پێشبینییە گەشبینانەکانی شیکارەکان وەک سوودی چاوەڕوانکراو بێ دەستکاریکردن.",
+    "پێدانی سەرکەوتنەکانی ئەم دواییە بە توانای کەسی و بەرزکردنەوەی کێش لەسەر هەموو ئەم بنەمایە.",
+    "دیاریکردنی کێش لەسەر بنەمای هەڵکشان و داکشانی ڕۆژی شۆکی بازاڕ.",
+    "مامەڵەی دووبارە بۆ بەدواداچوونی گۆڕانی هەست و سۆز، کە سوودی پوخت کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Merton's Fraction (کسر مرتون)",
+     "پشکی شیاوی سەرمایە لە دارایی پرترسدا: سوودی زیادە دابەشکراو بەسەر ڕێژەی بەرگریی ترس لێکدانی گۆڕاویدا."
+    ],
+    [
+     "Optimism Bias (تورش خوش‌بینی)",
+     "زیادخەمڵاندنی ڕێکوپەکی دەرئەنجامە دڵخوازەکان، لەوانە کاردانەوەی زیاتر بەرامبەر هەواڵی ئەرێنی لەچاو هەواڵی نەرێنی."
+    ],
+    [
+     "Certainty Equivalent (معادل قطعی)",
+     "سوودی بێترس کە بۆ وەبەرهێنەر هاوتای پۆرتفۆلیۆی پرترسە؛ پێوەری تێچووی خۆشگوزەرانیی هەڵەی دابەشکردن."
+    ],
+    [
+     "Investor Sentiment (احساسات سرمایه‌گذار)",
+     "باوەڕی گشتی سەبارەت بە سوود و ترس کە بە بنەماکان پاساو ناکرێت و کاریگەریی گەورەتری لەسەر داراییە دژوارەکان بۆ نرخاندن هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2136,5 +2306,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:23+00:00"
+  }
  }
 }

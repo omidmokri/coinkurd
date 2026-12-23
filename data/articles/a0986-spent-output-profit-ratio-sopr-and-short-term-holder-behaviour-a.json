@@ -376,6 +376,184 @@
      "تمایل به تحقق زودهنگام سود و نگه داشتن طولانی زیان."
     ]
    ]
+  },
+  "en": {
+   "title": "Spent Output Profit Ratio (SOPR) and Short-Term Holder Behavior at Market Bottoms",
+   "dek": "Learn how the Spent Output Profit Ratio (SOPR) and its short-term holder variant measure realized profit and loss on-chain, why newcomer loss-realization waves stand out at market bottoms, and what December 2026 data reveals about this cohort's status.",
+   "sections": [
+    {
+     "h": "Context: Three Short-Term Holder Loss-Realization Waves in December",
+     "t": [
+      "Bitcoin short-term holders registered three major realized-loss waves between December 5 and 17, 2026: USD 5.21 billion on December 5, USD 4.76 billion on December 11, and USD 4.50 billion on December 17, bringing the total net realized loss across these three days to USD 14.48 billion. Concurrently, this cohort's realized cap was estimated at USD 339.1 billion and its market cap at USD 259.5 billion.",
+      "According to another report, holders previously realized USD 4 billion in losses one day and USD 5 billion the next, setting a single-day record as prices dipped toward USD 40,800. On-chain data also shows Bitcoin was sold at a loss for 45 consecutive days—the third-longest streak in history following the 58-day record in the 2015 cycle and the 49-day streak following the 2022 bottom.",
+      "Bitcoin closed at USD 48,033.77 on December 22, representing an 8.41% weekly gain but a -45.8% one-year change; Ethereum closed at USD 1,546.79. The educational question is precisely what SOPR measures during such a phase."
+     ]
+    },
+    {
+     "h": "Concept: The Ratio of Value at Spend to Value at Creation",
+     "t": [
+      "For each spent output (UTXO), SOPR divides its dollar value at the moment of spending by the dollar value of the same output at its creation, aggregating the result across all spent outputs in a given period. A figure greater than 1 indicates that the moved coins were spent at a net profit on average, while a figure less than 1 indicates a net loss.",
+      "STH-SOPR is a variant of this metric that considers only outputs younger than 155 days, thereby reflecting the behavior of newcomers who are the most price-sensitive group and have a higher probability of spending their coins.",
+      "A complementary concept is the cohort's Realized Cap, which values each coin at the price of its last movement. The market cap to realized cap ratio of short-term holders provides a picture of this cohort's unrealized profit or loss, while SOPR shows how much of it has actually been realized."
+     ]
+    },
+    {
+     "h": "Research Evidence: Loss Aversion and the Moment of Capitulation",
+     "t": [
+      "Odean (1998), examining records of 10,000 brokerage accounts, showed that investors significantly realize gains earlier than losses (the disposition effect), and this behavior is not justified by subsequent portfolio performance. From this perspective, an SOPR below 1 signifies overcoming a strong behavioral reluctance.",
+      "Imas (2016) demonstrated that individuals become risk-averse following a realized loss, whereas they assume more risk if the same loss remains unrealized on paper. Therefore, a loss-realization wave is not merely an on-chain figure; it also alters the psychological state and risk appetite of the selling cohort.",
+      "Frazzini (2006) showed that stocks whose holders harbor large unrealized losses exhibit underreaction only to negative news. Translating this finding to the chain yields a testable hypothesis: as long as short-term holders are underwater, negative news may be absorbed into prices more slowly.",
+      "Kogan et al., using data from 200,000 eToro retail traders, showed that these same individuals exhibit contrarian behavior in equities and gold while following a momentum-like strategy in cryptocurrencies; hence, stock market behavioral patterns cannot be generalized to crypto without testing."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading STH-SOPR in the Bottoming Phase",
+     "t": [
+      "Assess the cohort's status: The market-to-realized-cap ratio of short-term holders indicates how far underwater this cohort is on average.",
+      "Assess the intensity of realization: An STH-SOPR below 1 accompanied by a large realized-loss figure signals newcomer capitulation, not necessarily the end of a trend.",
+      "Assess persistence: Compare the length of loss-realization streaks with historical streaks, bearing in mind that historical samples comprise only a few cycles.",
+      "Assess timing: Peak-to-trough durations in previous cycles ranged from 363 to 406 days, and the recent bottom arrived 425 days after the peak; cycles do not repeat stereotypically.",
+      "Demand convergence: Combine SOPR with price, liquidity, and fund flows, and never base decisions on it in isolation."
+     ]
+    },
+    {
+     "h": "Data Example: Implied Cost Basis of Short-Term Holders",
+     "t": [
+      "SOPR of a hypothetical output: A coin created at a hypothetical price of USD 60,000 and spent at today's price of USD 48,033.77 has an SOPR of 0.80, meaning the seller exited roughly 20 percent below their entry price.",
+      "Cohort status: The unrealized loss of short-term holders stands at USD 79.6 billion, or 23.47 percent of the realized cap, and the market-to-realized-cap ratio is 0.765. This cohort required a 30.67 percent gain to return to breakeven. The sum of the three loss waves is USD 14.47 billion, which differs from the reported figure of 14.48 only due to rounding.",
+      "Implied cost basis: Dividing the price of approximately USD 44,700 on December 18 by the 0.765 ratio yields an average implied cost basis for short-term holders of about USD 58,411.4, which is 21.60 percent higher than the December 22 close of USD 48,033.77, under the simplifying assumption that this cohort's composition has not changed materially over a few days.",
+      "Persistence and timing: The 45-day streak is 77.59 percent of the length of the 58-day record, and the recent bottom arrived 19 days later than the longest peak-to-trough distance in previous cycles."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "SOPR may also register internal exchange transfers and wallet movements of a single owner as a \"spend\"; figures from different providers vary depending on their methodology for filtering out these transfers.",
+      "The link between newcomer capitulation and a price bottom is a limited historical pattern, not a law; the recent bottom itself arrived 425 days after the peak, whereas previous cycles ranged between 363 and 406 days.",
+      "A high implied cost basis is an estimate and constantly changes as coins enter and leave the 155-day cohort. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have verified the definition of the short-term holder cohort and its age threshold with the data provider.",
+    "I have read SOPR in conjunction with the dollar figure of realized loss, rather than in isolation.",
+    "I have calculated the cohort's market-to-realized-cap ratio.",
+    "I have compared the lengths of loss-realization streaks against historical records and sample limitations.",
+    "I have reconciled the on-chain metric with price, liquidity, and fund flows."
+   ],
+   "mistakes": [
+    "Equating an SOPR below 1 with an absolute price bottom.",
+    "Comparing SOPR figures across different providers without accounting for methodological differences.",
+    "Extrapolating the pattern of previous cycles to the current cycle based on a few limited samples.",
+    "Ignoring the fact that the composition of the short-term cohort changes daily."
+   ],
+   "terms": [
+    [
+     "SOPR (Spent Output Profit Ratio)",
+     "The ratio of the dollar value of spent outputs at the time of spending to their value at creation."
+    ],
+    [
+     "STH-SOPR",
+     "The version of SOPR that considers only outputs younger than 155 days."
+    ],
+    [
+     "Realized Cap",
+     "Valuing each coin at the price of its last on-chain movement."
+    ],
+    [
+     "Disposition Effect",
+     "The propensity to realize gains early and hold losses for a prolonged period."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سود و زیانی خەرجکراو (SOPR) و ڕەفتاری خاوەنە کورتخایەنەکان لە بنکەکانی بازاڕدا",
+   "dek": "فێربە کە چۆن ڕێژەی سود و زیانی خەرجکراو (SOPR) و وەشانی خاوەنە کورتخایەنەکانی، سود و زیانی هاتنەدیهاتووی سەر زنجیرە دەپێون، بۆچی شەپۆلەکانی زیانفرۆشتنی تازەهاتووان لە بنکەکانی بازاڕدا بەرجەستەن و داتاکانی کانوونی یەکەمی 2026 دەربارەی دۆخی ئەم چینە چ دەڵێن.",
+   "sections": [
+    {
+     "h": "چوارچێوەی بابەتی: سێ شەپۆلی زیانفرۆشتنی خاوەنە کورتخایەنەکان لە کانوونی یەکەمدا",
+     "t": [
+      "خاوەنە کورتخایەنەکانی بیتکۆین لە نێوان 5 بۆ 17ی کانوونی یەکەمی 2026 سێ شەپۆلی گەورەی زیانی هاتنەدیهاتوویان تۆمار کرد: 5.21 ملیار دۆلار لە 5ی کانوونی یەکەم، 4.76 ملیار لە 11ی کانوونی یەکەم و 4.50 ملیار لە 17ی کانوونی یەکەم؛ کۆی زیانی خاوێنی هاتنەدیهاتوو لەو سێ ڕۆژەدا 14.48 ملیار دۆلار بوو. هاوکات بەهای هاتنەدیهاتووی ئەم چینە 339.1 ملیار دۆلار و بەهای بازاڕەکەی 259.5 ملیار دۆلار خەمڵێنرا.",
+      "لەسەر بنەمای ڕاپۆرتێکی تر، خاوەنەکان پێشتر لە ڕۆژێکدا 4 ملیار و ڕۆژی پاش ئەوە 5 ملیار دۆلار زیانیان هێنایەدی کە تۆمارێکی تاکڕۆژە بوو و نرخ تاوەکو نزیکەی 40800 دۆلار دابەزی. داتاکانی سەر زنجیرەش دەردەخەن کە بیتکۆین 45 ڕۆژی بەدوای یەک بە زیان فرۆشراوە؛ سێیەم درێژترین ڕیزەی مێژوویی پاش تۆماری 58 ڕۆژە لە سووڕی 2015 و ڕیزەی 49 ڕۆژەی پاش بنکەی 2022.",
+      "بیتکۆین لە 22ی کانوونی یەکەمدا لە 48033.77 دۆلار داخرا، بە گەشەی هەفتانەی 8.41 سەدا بەڵام گۆڕانی یەکساڵەی ‎-45.8 سەدا؛ ئەتەریۆمیش لە 1546.79 دۆلار داخرا. پرسیاری پەروەردەیی ئەوەیە کە SOPR لە قۆناغێکی لەم شێوەیەدا بە وردی چ شتێک دەپێوێت."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی بەها لە کاتی خەرجکردندا بە بەها لە کاتی دروستبووندا",
+     "t": [
+      "SOPR بۆ هەر دەرچوویەکی خەرجکراو (UTXO)، بەهای دۆلاری لە ساتەوەختی خەرجکردنیدا دابەشی بەهای دۆلاری هەمان دەرچوو دەکات لە ساتەوەختی دروستبووندا و ئەنجامەکە لەسەر سەرجەم دەرچووە خەرجکراوەکانی ماوەیەک کۆدەکاتەوە. ژمارەی گەورەتر لە 1 واتە ئەو کۆینە گواستراوانە بە تێکڕا بە سود خەرج کراون و ژمارەی کەمتر لە 1 واتە بە زیان.",
+      "STH-SOPR وەشانی هەمان پێوەرە کە تەنها ئەو دەرچوونە لەبەرچاو دەگرێت کە گەنجترن لە 155 ڕۆژ؛ واتە ڕەفتاری تازەهاتووان پیشان دەدات کە هەستیارترین چینن بەرامبەر نەوسانی نرخ و ئەگەری خەرجکردنی کۆینەکانیان زیاترە.",
+      "چەمکی تەواوکەر، بەهای هاتنەدیهاتووی چینەکەیە (Realized Cap) کە هەر کۆینێک بە نرخی دوا گواستنەوەی هەڵسەنگاندنی بۆ دەکات. ڕێژەی بەهای بازاڕ بە بەهای هاتنەدیهاتوو بۆ خاوەنە کورتخایەنەکان، وێنەیەک لە سود یان زیانی نەهاتوو بەدی هاتوو لەم چینە دەدات و SOPR پیشان دەدات چ بڕێک لەوە بەڕاستی هاتۆتەدی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: دوورکەوتنەوە لە هاتنەدیهێنانی زیان و ساتەوەختی تەسلیمبوون",
+     "t": [
+      "Odean (1998) بە لێکۆڵینەوە لە تۆمارەکانی 10000 هەژمار لە برۆکەرگەیەکدا دەریخست کە سەرمایەگوزاران بە شێوەیەکی بەرچاو سودەکان زووتر لە زیانەکان دەهێننەدی (کاریگەریی ئارەزوومەندانە) و ئەم ڕەفتارە بە کارکردی پاشینەی پۆرتفۆلیۆ پاساو بۆ ناکرێت. لەم ڕوانگەیەوە، SOPRی نزمتر لە 1 واتای زاڵبوون بەسەر دوورکەوتنەوەیەکی ڕەفتاریی بەهێزدا.",
+      "Imas (2016) دەریخست کە پاش زیانی هاتنەدیهاتوو تاکەکان لە مەترسی دوور دەکەونەوە، بەڵام ئەگەر هەمان زیان نەیەتەدی و کاغەزی بمێنێتەوە، مەترسییەکی زیاتر قەبوڵ دەکەن. لەبەر ئەوە شەپۆلی زیانفرۆشتن تەنها ژمارەیەکی سەر زنجیرە نییە؛ دۆخی دەروونی و مەترسیقەبوڵکردنی چینی فرۆشیاریش دەگۆڕێت.",
+      "Frazzini (2006) دەریخست ئەو پشکانەی خاوەنەکانیان زیانی نەهاتووی گەورەیان هەیە، تەنها کەمواکنش نیشان دەدەن بۆ هەواڵە نەرێنییەکان. وەرگێڕانی ئەم دۆزینەوەیە بۆ سەر زنجیرە، مەرجێکی تاقیکراوەیە: تا کاتێک خاوەنە کورتخایەنەکان لەژێر نرخی تێچوودا بن، هەواڵە نەرێنییەکان لەوانەیە بە خاویی زیاتر لە نرخدا مژ ببن.",
+      "Kogan و هاوکارانی بە داتاکانی 200000 مامەڵەکاری خڕی eToro دەریانخست کە هەمان تاکەکان لە پشک و زێڕدا ڕەفتاری پێچەوانەی ڕەوت دەنوێنن بەڵام لە دراوە دیجیتاڵییەکاندا شوێن ڕێبازی هاوشێوەی مۆمێنتۆم دەکەون؛ واتە ناترێ نموونووسە ڕەفتارییەکانی بازاڕی پشک بە بێ تاقیکردنەوە بۆ سەر کریپتۆ بگوێزینەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی STH-SOPR لە قۆناغی بنکەسازییدا",
+     "t": [
+      "دۆخی چینەکە هەڵسەنگێنە: ڕێژەی بەهای بازاڕ بە بەهای هاتنەدیهاتوو بۆ خاوەنە کورتخایەنەکان پیشان دەدات کە ئەم چینە بە تێکڕا چەندە لەژێر نرخی تێچوودایە.",
+      "توندیی هاتنەدیهاتن هەڵسەنگێنە: STH-SOPRی نزمتر لە 1 لەگەڵ ژمارەی گەورەی زیانی هاتنەدیهاتوو، نیشانەی تەسلیمبوونی تازەهاتووانە، نەک بە مەرجێک کۆتایی ڕەوتەکە.",
+      "بەردەوامی هەڵسەنگێنە: درێژیی ڕیزەکانی زیانفرۆشتن لەگەڵ ڕیزە مێژووییەکان بەراورد بکە، بەڵام لە یادت بێت کە نموونەی مێژوویی تەنها چەند سووڕێکە.",
+      "کات هەڵسەنگێنە: دووریی لووتکە تا بنکە لە سووڕە پێشووەکاندا 363 تا 406 ڕۆژ بووە و بنکەی دوایی 425 ڕۆژ پاش لووتکە هاتووە؛ سووڕەکان بە شێوازی کلێشەیی دووبارە نابنەوە.",
+      "یەکگرتوویی داوا بکە: SOPR لەگەڵ نرخ، شلێنراوی و لێشاوی سندوقەکان تێکەڵ بکە و هەرگیز ئەو بە تەنها نەکەیتە بنەمای بڕیاردان."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نرخی تێچووی ضمنی خاوەنە کورتخایەنەکان",
+     "t": [
+      "SOPRی دەرچوویەکی خەیاڵی: کۆینێک کە لە نرخی خەیاڵی 60000 دۆلار دروست بووە و لە نرخی ئەمڕۆی 48033.77 دۆلاردا خەرج بکرێت، SOPRەکەی دەکاتە 0.80؛ واتە فرۆشیار نزیکەی 20 سەدا لەژێر نرخی هاتنە ژوورەوەدا دەرچووە.",
+      "دۆخی چینەکە: زیانی نەهاتووی خاوەنە کورتخایەنەکان 79.6 ملیار دۆلار یان 23.47 سەدای بەهای هاتنەدیهاتووە و ڕێژەی بەهای بازاڕ بە بەهای هاتنەدیهاتوو 0.765ە. ئەم چینە بۆ گەڕانەوە بۆ خاڵی سەرەبەسەر پێویستی بە گەشەی 30.67 سەدایی هەبوو. کۆی سێ شەپۆلی زیان 14.47 ملیار دۆلارە کە لەگەڵ ژمارە ڕاگەیەندراوەکەی 14.48 تەنها لە خڕکردنەوەدا جیاوازی هەیە.",
+      "نرخی تێچووی ضمنی: ئەگەر نرخەکە نزیکەی 44700 دۆلار لە 18ی کانوونی یەکەمدا دابەشی ڕێژەی 0.765 بکەین، تێکڕای نرخی تێچووی ضمنی خاوەنە کورتخایەنەکان دەبێتە نزیکەی 58411.4 دۆلار کە 21.60 سەدا بەرزترە لە دابخراوی 48033.77 دۆلاری 22ی کانوونی یەکەم؛ بەم خەمڵاندنە سادەکەرەوەیە کە پێکهاتەی ئەم چینە لە چەند ڕۆژدا گۆڕانی بەرچاوی بەسەردا نەتۆمار کردبێت.",
+      "بەردەوامی و کات: ڕیزەی 45 ڕۆژە دەکاتە 77.59 سەدای درێژیی تۆماری 58 ڕۆژە و بنکەی دوایی 19 ڕۆژ درەنگتر لە درێژترین دووریی لووتکە تا بنکە لە سووڕە پێشووەکاندا هاتووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "SOPR گواستنەوە ناوخۆییەکانی صرافییەکان و گواستنەوەی نێوان جزدانەکانی خاوەنێکیش لەوانەیە وەک «خەرج» تۆمار بکات؛ ژمارەکانی پێشکەشکارە جیاوازەکان، بە پشتبەستن بە شێوازی لابردنی ئەم گواستنەوەوانە، لەگەڵ یەکدا جیاوازن.",
+      "پەیوەندیی نێوان تەسلیمبوونی تازەهاتووان و بنکەی نرخ نموونەیەکی مێژوویی سنووردارە، نەک یاسا؛ بنکەی دوایی خۆی 425 ڕۆژ پاش لووتکە هات، لە کاتێکدا سووڕە پێشووەکان لە نێوان 363 تا 406 ڕۆژدا بوون.",
+      "نرخی تێچووی ضمنی بەرز خەمڵاندنێکە و بە هاتنەژوورەوە و هاتنەدەرەوەی کۆینەکان لە چینی 155 ڕۆژی بەردەوام دەگۆڕێت. ئەم وتارە پەروەردەییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێناسەی چینی خاوەنە کورتخایەنەکان و ئاستانەی تەمەنی لەلای پێشکەشکاری داتا بەدواداچوونم بۆ کردووە.",
+    "SOPRیم لەگەڵ ژمارەی دۆلاری زیانی هاتنەدیهاتوو خوێندووەتەوە، نەک بە تەنها.",
+    "ڕێژەی بەهای بازاڕ بە بەهای هاتنەدیهاتووی چینەکەم هەژمار کردووە.",
+    "درێژیی ڕیزەکانی زیانفرۆشتنم لەگەڵ تۆمارە مێژووییەکان و سنوورداریی نموونە بەراورد کردووە.",
+    "پێوەری سەر زنجیرەم لەگەڵ نرخ، شلێنراوی و لێشاوی سندوقەکان گونجاندووە."
+   ],
+   "mistakes": [
+    "یەکسانکردنی SOPRی کەمتر لە 1 لەگەڵ بنکەی یەکجاریی نرخ.",
+    "بەراوردکردنی ژمارەکانی SOPR لە پێشکەشکارە جیاوازەکانەوە بێ بایەخدان بە جیاوازیی شێواز.",
+    "گشتاندنی نموونووسەی سووڕە پێشووەکان بە چەند نموونەیەکی سنووردارەوە بۆ سەر سووڕی ئێستا.",
+    "پشتگوێخستنی ئەوەی کە پێکهاتەی چینی کورتخایەن هەموو ڕۆژێک دەگۆڕێت."
+   ],
+   "terms": [
+    [
+     "SOPR (Spent Output Profit Ratio)",
+     "ڕێژەی بەهای دۆلاری دەرچووە خەرجکراوەکان لە کاتی خەرجکردندا بە بەهایان لە کاتی دروستبووندا."
+    ],
+    [
+     "STH-SOPR",
+     "وەشانی SOPR کە تەنها ئەو دەرچوونە لەبەرچاو دەگرێت کە گەنجترن لە 155 ڕۆژ."
+    ],
+    [
+     "Realized Cap",
+     "هەڵسەنگاندنی هەر کۆینێک بە نرخی دوا گواستنەوەی لەسەر زنجیرە."
+    ],
+    [
+     "Disposition Effect",
+     "ئارەزوو بۆ هاتنەدیهێنانی زووی سود و ڕاگرتنی درێژخایەنی زیان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1594,5 +1772,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:52+00:00"
+  }
  }
 }

@@ -395,6 +395,176 @@
      "دسترسی مهاجم به کلیدهای امضاکنندهٔ پل که برداشت یا ضرب غیرمجاز را ممکن می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "The Risk of Cross-Chain Bridge Hacks: Theft Statistics and Asset Transfer Risk Assessment",
+   "dek": "A theoretical and practical guide to assessing cross-chain bridge risk: Learn how to convert 2026 theft statistics and the history of bridge hacks into the expected loss of a specific transfer, and why the risk of a wrapped token persists as long as you hold it, not just at the moment of transfer.",
+   "sections": [
+    {
+     "h": "Context: A record year for theft and the growing share of cross-chain routes",
+     "t": [
+      "According to a Chainalysis report published on December 17, cryptocurrency theft more than doubled in 2026, reaching a record $10 billion; more than 350 attacks on crypto services were recorded through early December, and the $6.4 billion hack of the Binance exchange in October alone accounted for approximately 65 percent of the total annual loss.",
+      "The same report states that the share of cross-chain routes in moving funds associated with North Korea has reached 22.3 percent in 2026, up from 5.7 percent in 2023, with THORChain alone moving 80 percent of that; this means bridges are both targets of attacks and routes for money laundering after an attack.",
+      "Based on data recorded by the site, Ethereum closed at $1546.79 on December 22 with a one-year change of -48.6 percent, Bitcoin at $48033.77, and Solana at $60.41. In a bear market, users move between chains to find liquidity and higher yields, which keeps the demand for bridge usage high."
+     ]
+    },
+    {
+     "h": "Concept: What a bridge holds and where it breaks",
+     "t": [
+      "Li et al., in a systematic review of bridge hacks, explain that the blockchain ecosystem has become a multi-chain world, and systems that move digital assets between chains are called bridges; bridges typically consist of smart contracts that hold and release assets.",
+      "In the common 'Lock-and-Mint' model, the original asset is locked in the source chain contract and a wrapped version is minted at the destination. The value of the wrapped token is only as good as the health of that vault; if the vault is drained, the wrapped token loses its backing, even if the holder has not performed any transactions.",
+      "A review of 2022 and 2023 hacks isolates two vulnerable components: the Custodian, which holds the asset, and the Communicator, which reports the occurrence of an event from one chain to another; it identifies 'compromised private keys' as one of the primary attack vectors for both."
+     ]
+    },
+    {
+     "h": "Research and statistical evidence: Centralized vaults, fat-tailed losses",
+     "t": [
+      "According to the same review, nearly $2 billion has been stolen in bridge hacks since 2020, while the total value locked (TVL) in various token bridges reached $10 billion; the largest hack was the Ronin bridge of the Axie Infinity game, with a loss of nearly $600 million.",
+      "In 2026, eight major attacks on bridges from February to mid-May caused approximately $328.6 to $329 million in losses; these included the forgery of a cross-chain message on a LayerZero-based bridge at Kelp DAO, which accounted for the bulk of bridge losses, the compromise of the ioTube private key with $4.4 million, and a loss of approximately $3 million for CrossCurve due to validation gaps.",
+      "Moore and Christian, in a pioneering study on 40 Bitcoin exchanges, showed that 18 exchanges closed and customer balances were often lost; more popular exchanges were more likely to suffer security breaches. The common lesson with bridges is clear: any larger centralized vault is a more attractive target.",
+      "TRM Labs data for the first half of 2026 reports the median loss per hack at approximately $219,000, while 207 hacks caused a total of $972 million in losses; the gap between the median and the mean is a sign of a fat-tailed distribution, where a few rare events account for most of the losses."
+     ]
+    },
+    {
+     "h": "Analytical framework: Expected Loss = Probability of Hack × Loss Severity × Exposure Duration",
+     "t": [
+      "Define exposure duration correctly: In a lock-and-mint bridge, the risk persists as long as you hold the wrapped token; in routes that deliver native assets, the risk is primarily limited to the transfer time.",
+      "Construct the base loss rate from historical statistics (stolen loss divided by total value locked) and annualize it; explicitly state any period mismatches.",
+      "Estimate loss severity separately: history of reimbursement, existence of an insurance fund, and the structure of multi-signature key signers.",
+      "Prepare for the tail of the distribution: because a few large attacks account for most of the losses, set the ceiling for each bridge's share of the portfolio based on a full-drain scenario."
+     ]
+    },
+    {
+     "h": "Example using today's data: Holding 5 wrapped Ether versus native transfer",
+     "t": [
+      "Step 1, Risk Exposure Size: 5 hypothetical Ether at a price of $1546.79 equals $7733.95.",
+      "Step 2, Base Rate: $2 billion stolen against $10 billion in total value locked means a cumulative loss of 20 percent. If we spread this over 4 years, the annual rate becomes approximately 5 percent; this figure is approximate because the total value locked has not been constant over the period.",
+      "Step 3, 30-day holding of a wrapped token: The expected loss is $7733.95 multiplied by 5 percent multiplied by 30 divided by 365, which is approximately $31.78.",
+      "Step 4, Native transfer with 20 minutes of exposure: At the same rate, the expected loss is approximately $0.0147. The difference between the two numbers comes from the exposure duration, not the fee; therefore, holding a wrapped token for a long time is itself a risky position.",
+      "Step 5, Fat-tail: The mean loss per attack attributed to North Korea is $0.1951 billion and the mean of all attacks is approximately $0.02857 billion; this means this group's attacks are on average 6.83 times larger. The share of cross-chain routes in moving this group's funds has also increased by 3.91 times."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The historical base rate is an average across very different bridges; a bridge with a low-member multi-signature key may be several times riskier than the average. Also, a small expected loss does not mean a small loss: in the event of a vault drain, the entire $7733.95 is at risk.",
+      "Open the bridge link only from the official project address and do not grant unlimited approval to the bridge contract; a large portion of attacks comes from compromised keys and message forgery, over which the user has no control, so their only tool is limiting the amount and duration.",
+      "The 2026 statistics are from media reports and chain analysis firms and may be revised upon the release of complete data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have identified the bridge model (lock-and-mint or native asset delivery) before transferring.",
+    "I have included the wrapped token holding duration in the risk calculation.",
+    "I have checked the bridge's history of hacks and reimbursements.",
+    "I have set a ceiling for each bridge's share of the portfolio based on a full-drain scenario.",
+    "I have revoked contract access after the transfer."
+   ],
+   "mistakes": [
+    "Assuming that bridge risk ends after transaction confirmation.",
+    "Choosing a bridge based solely on lower fees and higher speed.",
+    "Relying on the mean loss in a distribution where a few large events account for it.",
+    "Equating high total value locked with high security; a larger vault is a more attractive target."
+   ],
+   "terms": [
+    [
+     "Cross-chain Bridge",
+     "A system of smart contracts that moves assets between two chains and holds and releases the assets."
+    ],
+    [
+     "Wrapped Token",
+     "A minted version of an asset on the destination chain whose value depends on the bridge's vault on the source chain."
+    ],
+    [
+     "Private Key Compromise",
+     "Attacker access to the bridge's signing keys, which enables unauthorized withdrawals or minting."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مترسکی پردەکانی نێوان زنجیرەکان: ئاماری دزیکردن و هەڵسەنگاندنی مەترسیی گواستنەوەی دارایی",
+   "dek": "ڕێنمایی تیۆری و کردارکیی پێوانەکردنی مەترسیی پردەکانی نێوان زنجیرەکان: فێر ببە کە چۆن ئاماری دزییەکانی 2026 و مێژووی هککردنی پردەکان بگۆڕیت بۆ زیانی چاوەڕوانکراوی گواستنەوەیەکی دیاریکراو و بۆچی مەترسیی تۆکنی لێکدراو (Wrapped) تا ئەو کاتەی دەیهێڵیتەوە بەردەوام دەبێت، نەک تەنها لە ساتەوەختی گواستنەوەدا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵی تۆمارکردنی پێوانەیی دزی و پشکە گەشەسەندووەکەی ڕێڕەوە نێوان زنجیرەییەکان",
+     "t": [
+      "بەپێی ڕاپۆرتی Chainalysis کە لە 17ی کانوونی یەکەم بڵاو کرایەوە، دزیکردنی ڕەمزئاراستە لە 2026دا زیاتر لە دوو هێندە زیاد بوو و گەیشتە ئاستێکی پێوانەیی کە 10 ملیار دۆلار بوو؛ زیاتر لە 350 هێرش بۆ سەر خزمەتگوزارییەکانی ڕەمزئاراستە تا سەرەتای کانوونی یەکەم تۆمار کران و هکی 6.4 ملیار دۆلاری بۆرسەی Binance لە تشرینی یەکەم بە تەنها نزیکەی 65 لەسەدی کۆی زیانی ساڵەکەی پێک هێنا.",
+      "هەر ئەم ڕاپۆرتە دەڵێت پشکی ڕێڕەوە نێوان زنجیرەییەکان لە گواستنەوەی پارە پەیوەندیدارەکان بە کۆریای باکوور لە 5.7 لەسەدا لە 2023وە گەیشتووەتە 22.3 لەسەدا لە 2026دا و THORChain بە تەنها 80 لەسەدی ئەوی گواستووەتەوە؛ واتە پردەکان هەم ئامانجی هێرشن و هەم ڕێڕەوی سپیکردنەوەی پارە دوای هێرش.",
+      "لەسەر بنەمای ئەو داتایەی ماڵپەڕەکە تۆماری کردووە، ئێریۆم لە 22ی کانوونی یەکەمدا لەسەر 1546.79 دۆلار داخرا بە گۆڕانکارییەکی ساڵانەی -48.6 لەسەدا، بیتکۆین لە 48033.77 دۆلار و سۆلانا لە 60.41 دۆلار. لە بازاڕی دابەزیندا، بەکارهێنەران بۆ دۆزینەوەی نەرموونی و قازانجی زیاتر لە نێوان زنجیرەکاندا دەگوازرێنەوە و هەر ئەمەش، داواکاریی بەکارهێنانی پرد بە بەرز دێڵێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: پرد چی دەپارێزێت و لە کوێدا دەشکێت",
+     "t": [
+      "لی و هاوکاران لە پێداچوونەوەیەکی سیستماتیکی هککردنی پردەکاندا دەگێڕنەوە کە ژینگەی بلاکچەئین بۆ جیهانێکی فرەزنجیرەیی گۆڕاوە و ئەو سیستمانەی دارایی دیجیتاڵی لە نێوان زنجیرەکاندا دەگوێزنەوە پێیان دەوترێت پرد؛ پردەکان بە شێوەیەکی گشتی لە گرێبەستی هۆشمەند پێکهاتوون کە دارایی دەپارێزن و ئازادی دەکەن.",
+      "لە مۆدەڵی باوی «قفلکردن و لێدان» (Lock-and-Mint)، دارایی سەرەکی لە گرێبەستی زنجیرەی بنەڕەتدا قفل دەبێت و وەشانی لێکدراو لە مەبەستدا لێ دەدرێت. بەهای تۆکنی لێکدراو تەنها بە قەد تەندروستیی ئەو خەزنەیەیە؛ ئەگەر خەزنەکە خاڵی بکرێتەوە، تۆکنی لێکدراو پشتێنەکەی لە دەست دەدات، تەنانەت ئەگەر خاوەنەکە هیچ مامەڵەیەکی نەکردبێت.",
+      "پێداچوونەوەی هکەکانی 2022 و 2023 دوو پێکهاتەی ئارەزومەند لە یەک جیا دەکاتەوە: پارێزەر (Custodian) کە دارایی دەپارێزێت و نامەبەر (Communicator) کە ڕوودانی زنجیرەیەک بۆ زنجیرەیەکی تر ڕاپۆرت دەکات؛ و «کلیلە تایبەتییە مەترسیبەسەرداهاتووەکان» بە یەکێک لە ناونیشانە سەرەکییەکانی هێرش بۆ سەر هەردووکیان دەژمێرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە و ئاماری: خەزنە چڕبووەوەکان، زیانە کلک پانەکان",
+     "t": [
+      "وەک لە هەمان پێداچوونەوەدا هاتووە، نزیکەی 2 ملیار دۆلار لە 2020وە لە هکی پردەکاندا دزراوە، لە کاتێکدا بەهای قفلکراو لە جۆرە جیاوازەکانی پردی تۆکندا گەیشتبووە 10 ملیار دۆلار؛ گەورەترین هک، پردی Roninی یاریی Axie Infinity بوو بە زیانێکی نزیکەی 600 ملیۆن دۆلار.",
+      "لە 2026شدا هەشت هێرشی گەورە بۆ سەر پردەکان لە شوباتەوە تا ناوەڕاستی ئایار نزیکەی 328.6 تا 329 ملیۆن دۆلار زیانی گەیاند؛ لەوانە ساختەکردنی نامەیەکی نێوان زنجیرەیی لەسەر پردی بنەمادراو لەسەر LayerZero لە Kelp DAO کە بەشی زۆری زیانی پردەکانی دروست کرد، مەترسیبەسەرداهاتنی کلیلی تایبەتیی ioTube بە 4.4 ملیۆن دۆلار و زیانی نزیکەی 3 ملیۆن دۆلاری CrossCurve لە کەلێنەکانی پەسەندکردندا.",
+      "مۆر و کریستین لە توێژینەوەیەکی پێشەنگدا لەسەر 40 بۆرسەی بیتکۆین نیشانیان دا 18 بۆرسە داخراون و پاشەکەوتی کڕیاران زۆرجار لە ناو چوو؛ بۆرسە ئەپۆڵارترەکان ئەگەری زیاتریان بۆ درزکردنی ئەمنی هەبوو. دەرسە هاوبەشەکە لەگەڵ پردەکان ڕوونە: هەر خەزنەیەکی چڕبووەوەی گەورەتر، ئامانجێکی سەرنجڕاکێشترە.",
+      "داتاکانی TRM Labs بۆ نیوەی یەکەمی 2026 ناوەڕاستی زیانی هەر هکێک بە نزیکەی 219,000 دۆلار ڕاپۆرت دەکات، لە کاتێکدا 207 هک بە کۆی گشتی 972 ملیۆن دۆلار زیانیان هەبوو؛ دووریی ناوەڕاست و تێکڕا نیشانەی دابەشبوونێکی کلک پانە کە تیایدا چەند ڕووداوێکی دەگمەن زۆربەی زیانەکە دروست دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: زیانی چاوەڕوانکراو = ئەگەری هک × توندیی زیان × ماوەی لە مەترسیدا بوون",
+     "t": [
+      "ماوەی لە مەترسیدا بوون بە دروستی پێناسە بکە: لە پردی قفلکردن و لێداندا، مەترسی تا ئەو کاتەی تۆکنی لێکدراو دەیهێڵیتەوە بەردەوام دەبێت؛ لەو ڕێڕەوانەی کە دارایی ڕەسەن دەدەن، مەترسی بە شێوەیەکی سەرەکی سنووردارە بە کاتی گواستنەوە.",
+      "ڕێژەی بنەمای زیان لە ئاماری مێژوویی دروست بکە (زیانی دزراو دابەش کراوە بەسەر بەهای قفلکراودا) و ساڵانەی بکە؛ ناگونجانی ماوەکان بە ڕوونی بنووسە.",
+      "توندیی زیان بە جیا هەڵسەنگێنە: مێژووی قەرەبووکردنەوە، بوونی سندووقی بیمە و پێکهاتەی واژۆکارانی کلیلی فرەواژۆ.",
+      "بۆ کلکی دابەشبوون ئامادە بە؛ چونکە چەند هێرشێکی گەورە زۆربەی زیانەکە دروست دەکەن، سەقف بۆ پشکی هەر پردێک لە سەبەتەکەدا لەسەر بنەمای سیناریۆی خاڵیبوونەوەی تەواو دیاری بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕاگرتنی 5 ئێریۆمی لێکدراو بەرانبەر گواستنەوەی ڕەسەن",
+     "t": [
+      "گامی 1، قەبارەی لە مەترسیدا: 5 ئێریۆمی مەعنەوی بە نرخی 1546.79 دۆلار یەکسانە بە 7733.95 دۆلار.",
+      "گامی 2، ڕێژەی بنەما: 2 ملیار دۆلار دزی بەرانبەر بەهای قفلکراوی 10 ملیار دۆلاری واتە زیانی کۆبووەوەی 20 لەسەدا. ئەگەر بە مەعنەوی لەسەر 4 ساڵ دابەشی بکەین، ڕێژەی ساڵانە دەبێتە نزیکەی 5 لەسەدا؛ ئەم ژمارەیە مەزەندەییە چونکە بەهای قفلکراو لە ماوەی ماوەکەدا جێگیر نەبووە.",
+      "گامی 3، ڕاگرتنی 30 ڕۆژەی تۆکنی لێکدراو: زیانی چاوەڕوانکراو یەکسانە بە 7733.95 لێکدراوی 5 لەسەدا لێکدراوی 30 دابەشکراوی 365، واتە نزیکەی 31.78 دۆلار.",
+      "گامی 4، گواستنەوەی ڕەسەن بە 20 خولەک لە مەترسیدا بوون: بە هەمان ڕێژە، زیانی چاوەڕوانکراو نزیکەی 0.0147 دۆلارە. جیاوازیی هەردوو ژمارەکە لە ماوەی لە مەترسیدا بوونەوە دێت، نەک لە کرێ؛ کەواتە درێژخایەن ڕاگرتنی تۆکنی لێکدراو خۆی هەڵوێستێکی مەترسییە.",
+      "گامی 5، کلک‌پانی: تێکڕای زیانی هەر هکێکی پەیوەندیدار بە کۆریای باکوور 0.1951 ملیار دۆلارە و تێکڕای کۆی هێرشەکان نزیکەی 0.02857 ملیار دۆلارە؛ واتە هێرشەکانی ئەم گرووپە بە تێکڕا 6.83 هێندە گەورەترن. پشکی ڕێڕەوە نێوان زنجیرەییەکان لە گواستنەوەی پارەی ئەم گرووپەشدا 3.91 هێندە زیاد بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "ڕێژەی بنەمای مێژوویی، تێکڕایەکە لەسەر پردە زۆر جیاوازەکان؛ پردێک بە کلیلی فرەواژۆی ئەندام کەم ڕەنگە چەند هێندە مەترسیدارتر لە تێکڕا بێت. هەروەها زیانی چاوەڕوانکراوی بچووک بە مانای زیانی بچووک نایێت: لە حاڵەتی خاڵیبوونەوەی خەزنەدا، کۆی 7733.95 دۆلارەکە لە مەترسیدا دەبێت.",
+      "پەیوەندیی پردەکە تەنها لە ناونیشانی فەرمیی پڕۆژەکە بکەرەوە و دەستپێگەیشتنی سنووردارنەکراو (Unlimited Approval) بە گرێبەستی پردەکە مەدە؛ بەشی زۆری هێرشەکان لە مەترسیبەسەرداهاتنی کلیلەکان و ساختەکردنی نامەوە دێت کە بەکارهێنەر کۆنتڕۆڵی بەسەریدا نییە، کەواتە تەنها ئامرازی ئەو سنووردارکردنی بڕ و ماوەیە.",
+      "ئاماری 2026 لە ڕاپۆرتی ڕاگەیاندنەکان و کۆمپانیاکانی شیکاریی زنجیرەییە و بە بڵاوبوونەوەی داتای تەواو ڕەنگە پێداچوونەوەی بۆ بکرێت. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مۆدەڵی پرد (قفلکردن و لێدان یان ڕادەستکردنی دارایی ڕەسەن)م پێش گواستنەوە دیاری کردووە.",
+    "ماوەی ڕاگرتنی تۆکنی لێکدراوم لە ژمێرکاریی مەترسیدا لە بەر چاو گرتووە.",
+    "مێژووی هک و قەرەبووکردنەوەی پردم پشکنیوە.",
+    "سەقفی پشکی هەر پردێک لە سەبەتەکەدا لەسەر بنەمای سیناریۆی خاڵیبوونەوەی تەواو دیاری کردووە.",
+    "دەستپێگەیشتنی گرێبەستەکانم دوای گواستنەوە هەڵوەشاندووەتەوە."
+   ],
+   "mistakes": [
+    "دانانی ئەم گریمانەیەی کە مەترسیی پرد دوای پەسەندکردنی مامەڵە تەواو دەبێت.",
+    "هەڵبژاردنی پرد تەنها لەسەر بنەمای کرێی کەمتر و خێرایی زیاتر.",
+    "پشتبەستن بە تێکڕای زیان لە دابەشبوونێکدا کە چەند ڕووداوێکی گەورە دروستی دەکەن.",
+    "بەرامبەر دانانی بەهای قفلکراوی بەرز لەگەڵ ئاسایشی بەرز؛ خەزنەی گەورەتر ئامانجێکی سەرنجڕاکێشترە."
+   ],
+   "terms": [
+    [
+     "Cross-chain Bridge",
+     "سیستمێک لە گرێبەستی هۆشمەند کە دارایی لە نێوان دوو زنجیرەدا دەگوێزێتەوە و دارایی دەپارێزێت و ئازادی دەکات."
+    ],
+    [
+     "Wrapped Token",
+     "وەشانی لێدراوی داراییەک لە زنجیرەی مەبەستدا کە بەهای دەبەسترێتەوە بە خەزنەی پرد لە زنجیرەی بنەڕەتدا."
+    ],
+    [
+     "Private Key Compromise",
+     "دەستپێگەیشتنی هێرشبەر بە کلیلی واژۆکاری پرد کە کێشانەوە یان لێدانی نایاسایی مومکین دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2081,5 +2251,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:34+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:43+00:00"
+  }
  }
 }

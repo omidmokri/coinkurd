@@ -364,6 +364,174 @@
      "پیش‌بین برتر مسابقات پیش‌بینی که دقت بالای خود را در سال‌های پیاپی حفظ کرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Forecast Calibration: Training Superforecasters from Tetlock’s Research for Traders",
+   "dek": "Learn how to measure your calibration using the Brier score and a forecast journal; with lessons from the Superforecasting project and calculations on market probabilities in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Kalshi’s 97% probability and the Bitcoin analyst dichotomy",
+     "t": [
+      "On December 7, 2026, the Kalshi prediction market showed a 97% probability of a 25 bp Federal Reserve rate hike, and CME FedWatch showed approximately 96.3%. Two days later, the Federal Reserve made exactly this decision, bringing the rate to 4% to 4.25%.",
+      "Simultaneously, analysts held two opposing narratives regarding Bitcoin: one group saw conditions ripe for a year-end rally, while another group stated that there was \"probably more room to go.\" The OECD also revised its 2026 global growth forecast from 2.9% to 3.2%.",
+      "The practical question for the trader is: which of these numbers and statements are measurable? The word \"probably\" cannot be scored, but a 97% probability can. Calibration starts from this point."
+     ]
+    },
+    {
+     "h": "Concept: Calibration, Resolution, and Brier Score",
+     "t": [
+      "A calibrated forecaster is one for whom, among all events assigned a 70% probability, approximately 70% actually occur. Resolution means the ability to separate likely events from unlikely ones; always predicting \"50-50\" for an event that occurs half the time is calibrated but has zero resolution.",
+      "The Brier Score, proposed by Glenn Brier in 1950, is the mean squared error of probabilistic forecasts: for each forecast, the squared difference between the assigned probability and the outcome (one or zero). Its value is between zero and one, and the lower the better; for example, a 70% forecast of rain that results in rain receives a score of 0.09.",
+      "The Brier score is a \"strictly proper\" scoring rule: the best expected score is obtained by someone who reports their true belief, rather than exaggerating. This score decomposes into three additive components: uncertainty, reliability, and resolution."
+     ]
+    },
+    {
+     "h": "Research Evidence: Superforecasters and the Overconfidence Trap",
+     "t": [
+      "Mellers et al. (2015) reported in Perspectives on Psychological Science that research across a wide range of tasks has shown that people have poor probabilistic forecasting skills. The winning strategy in geopolitical forecasting tournaments was to separate the best performers each year and place them into elite \"superforecaster\" teams; contrary to the expectation of regression to the mean, these individuals maintained high accuracy over hundreds of questions for 2 consecutive years.",
+      "The same study found four complementary explanations: cognitive ability and style, domain-specific skills, motivation and commitment, and an enriched environment; it concluded that superforecasters are \"partly discovered and partly made.\" Mellers et al. (2014) in Psychological Science also showed that combining statistics and psychology produced the best forecasts for 2 consecutive years.",
+      "In the financial market, the direction of error is usually overconfidence. Gervais and Odean (2001) presented a model in which a trader learns their ability from successes and failures, and because they attribute an excessive share of success to themselves, they become overconfident. Barber and Odean (2001) showed, based on over 35,000 households, that men trade 45% more, and trading reduces their net returns by 2.65 percentage points annually."
+     ]
+    },
+    {
+     "h": "Practical Framework: The Trader’s Forecast Journal",
+     "t": [
+      "Convert every trading hypothesis into a judgeable statement with a specific date and threshold, and write a probability number next to it.",
+      "After maturity, record the result as zero or one and calculate the Brier score; compare the average with a simple forecast (e.g., always 50-50).",
+      "Group forecasts into probability buckets and measure the realization rate of each bucket against the stated probability; a positive gap indicates overconfidence.",
+      "Take market probabilities (like Kalshi) as a starting point and deviate from them only with documented reasoning; this is the combination of statistics and judgment.",
+      "Update the forecast with new data, such as the OECD revision, but record the changes so that hindsight bias does not replace the record."
+     ]
+    },
+    {
+     "h": "Example on today’s data: Kalshi’s Brier score and a hypothetical journal",
+     "t": [
+      "Kalshi gave a 97% probability to a 25 bp hike and the event occurred; the Brier score is 0.0009. For CME FedWatch with 96.3%, the score is 0.001369, and for an uninformed 50-50 forecast (0.5 probability), the score is 0.25.",
+      "Hypothetical journal: A trader gave 5 statements an 80% probability each, and 3 turned out correct. Their Brier score is 0.28, which is even worse than the 0.25 score of a 50-50 forecast. The realization rate was 60%, meaning 20 percentage points of overconfidence.",
+      "If that same trader had given a 60% probability, the score would have reached 0.24; a 0.04 improvement just by calibrating the number, without any change in analysis.",
+      "On Bitcoin: On December 11, the price was about $46,716. The hypothetical statement \"closing December 22 above $46,716 with a 60% probability\" turned out correct with a close of $48,033.77; the difference is $1,317.77 and the Brier score is 0.16. A single result says almost nothing about skill; superforecasters were measured on hundreds of questions."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Small samples deceive: one cannot separate calibration from luck with 5 forecasts. Do not consider the score a sign of skill until you have dozens of recorded statements.",
+      "A good score on an easy forecast (like an event with a 97% probability) shows little resolution. The market probability for the January meeting, 78% for a 25 bp hike, is more difficult and has no result yet.",
+      "Good calibration does not mean profitability; returns depend on position size, transaction costs, and the price already priced in by the market. Increasing trading frequency due to confidence, according to the findings of Barber and Odean, reduces net returns. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record every forecast with a date, threshold, and probability number.",
+    "After maturity, calculate the Brier score and compare it with the 50-50 benchmark.",
+    "Measure the realization rate of each probability bucket against the stated probability.",
+    "Set the market probability as the starting point.",
+    "Do not draw conclusions about your skill until a sufficient sample is collected."
+   ],
+   "mistakes": [
+    "Using vague words like \"probably\" instead of a number.",
+    "Stating extreme probabilities to project certainty.",
+    "Judging skill based on a single result.",
+    "Equating a correct forecast with a profitable trade."
+   ],
+   "terms": [
+    [
+     "Calibration",
+     "The alignment of stated probabilities with the actual frequency of events."
+    ],
+    [
+     "Brier Score",
+     "The mean squared difference between the predicted probability and the outcome; lower is better."
+    ],
+    [
+     "Superforecaster",
+     "A top forecaster in forecasting tournaments who maintained high accuracy over consecutive years."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کالیبرە کردنی پێشبینی: فێربوونی سەرەپێشبینیکەران لە توێژینەوەی Tetlock بۆ مامەڵەکەران",
+   "dek": "فێر بە کە چۆن بە نمرەی Brier و دەفتەری پێشبینی، کالیبرە کردنی خۆت هەڵسەنگێنیت؛ لەگەڵ درسەکانی پرۆژەی سەرەپێشبینیکەران و ژمێرکاری لەسەر ئەگەری بازاڕ لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: ئەگەری 97 سەدیی Kalshi و دووگیانیی شیکارانی بیتکۆین",
+     "t": [
+      "لە 7ی کانوونی یەکەمی 2026، بازاڕی پێشبینیی Kalshi ئەگەری بەرزکردنەوەی 25 خاڵی بنەمایی لە سودی فیدراڵی بە 97 سەد پیشان دەدا و CME FedWatch نزیکەی 96.3 سەد. دوو ڕۆژ دواتر بانکی فیدراڵی ڕێک هەمەن بڕیارەی دا و سودەکەی گەیاندە 4 بۆ 4 و یەک لە چوار سەد.",
+      "لە هەمان کاتدا، شیکاران سەبارەت بە بیتکۆین دوو گێڕانەوەی دژبەریان هەبوو: گرووپێک بارودۆخەکەیان بۆ ڕالیی کۆتایی ساڵ ئامادە دەبین و گرووپێک دەگووتن «پێدەچێت هێشتا ڕێگەی زیاتریان لە پێش بێت». ڕێکخراوی هاوکاری و پێشکەوتنی ئابووری (OECD) پێشبینیی گەشەی جیهانیی 2026ی لە 2.9 بۆ 3.2 سەد پێداچوونەوە پێدا.",
+      "پرسیاری کرداری بۆ مامەڵەکە ئەوەیە: کام لەم ژمارە و ڕستگانە شیاوی پێوانەکردنن؟ ڕستەی «پێدەچێت» ناتوانرێت نمرەی پێ بدرێت، بەڵام ئەگەری 97 سەدی دەکرێت. کالیبرە کردن (Calibration) لەم خاڵەوە دەست پێ دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: کالیبرە کردن، جیاکردنەوە و نمرەی Brier",
+     "t": [
+      "پێشبینیکەری کالیبرەکراو ئەو کەسەیە کە لە ناو سەرجەم ئەو ڕووداوانەی ئەگەری 70 سەدی پێ داون، نزیکەی 70 سەدیان بەڕاستی ڕوو بدەن. جیاکردنەوە (Resolution) واتای توانای جیاکردنەوەی ڕووداوە ئەگەردارەکان لە ئەگەڕنەبووەکان؛ پێشبینیی هەمیشەییِ «نیوە-نیوە» بۆ ڕووداوێک کە نیوەی جارەکان ڕوو دەدات کالیبرەکراوە بەڵام هیچ جیاکردنەوەیەکی نییە.",
+      "نمرەی Brier (Brier Score) کە گلن بریر لە 1950 پێشنیاری کرد، تێکڕای چوارگۆشەی هەڵەی پێشبینیی ئەگەردارە: بۆ هەر پێشبینییەک، چوارگۆشەی جیاوازیی ئەگەری دراو و ئەنجام (یەک یان سفر). بڕەکەی لە نێوان سفر و یەکدایە و هەرچەندە کەمتر بێت باشترە؛ بۆ نموونە پێشبینیی 70 سەدی باران بارین کە باران ببارێت نمرەی 0.09 وەردەگرێت.",
+      "بریر بنەمایەکی خاڵدانانی «بە تەواوی ڕەسەن» (Strictly Proper)ە: باشترین نمرەی چاوەڕوانکراو ئەو کەسە دەبەێتەوە کە باوەڕی ڕاستەقینەی خۆی ڕابگەیەنێت، نەک ئەوەی زێدەڕەویی بکات. ئەم نمرەیە بۆ سێ پێکهاتەی زیادبوونی نەبوونی دڵنیایی، متمانەپێکراوی و جیاکردنەوە شیتەڵ دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەرەپێشبینیکەران و داوی زێدەدڵنیایی",
+     "t": [
+      "ملرز و هاوکاران (2015) لە Perspectives on Psychological Science ڕایانگەیاند کە توێژینەوەکان لە توێژێکی فراوانی ئەرکەکاندا پیشانیان داوە خەڵک پێشبینیی ئەگەرداری لاواز دەبەن بەڕێوە. ستراتیژیی بردنەوە لە پێشبڕکێکانی پێشبینیی جوگرافیایی-سیاسی، جیاکردنەوەی باشترینەکان بوو لە هەر ساڵێکدا و خستنە ناو گرووپە هەڵبژاردەکانی «سەرەپێشبینیکەر»؛ ئەم کەسانە پێچەوانەی چاوەڕوانیی گەڕانەوە بۆ تێکڕا، 2 ساڵ بەدوای یەکدا لەسەر سەدان پرسیار وردیی بەرزیان پاراست.",
+      "هەمان لێکۆڵینەوە چوار شرۆڤەی تەواوکەری دۆزییەوە: توانا و شێوازی مەعریفی، لێهاتووییە تایبەتەکانی کار، انگیزە و پابەندبوون، و ژینگەی دەوڵەمەندکراو؛ و گەیشتە ئەو ئەنجامەی کە سەرەپێشبینیکەران «بەشێکیان دۆزراونەتەوە و بەشێکیان دروستکراون». ملرز و هاوکاران (2014) لە Psychological Scienceیش پیشانیان دا کە بەکارهێنانی هاوکاتی ئامار و دەروونناسی 2 ساڵ بەدوای یەکدا باشترین پێشبینییەکانی بەرهەم هێنا.",
+      "لە بازاڕی داراییدا، ئاڕاستەی هەڵە بە شێوەیەکی گشتی زێدەدڵنیاییە. گروویس و ئۆدین (2001) مۆدێلێکیان پێشکەش کرد کە تێیدا مامەڵەکە توانای خۆی لە سەرکەوتنەکان و شکەستەکانەوە فێر دەبێت و چونکە پشکی زیاتر لە پێویستی سەرکەوتن بۆ خۆی دەبەخشێت، دەبێتە خاوەنی زێدەدڵنیایی. باربەر و ئۆدین (2001) لەسەر زیاتر لە 35000 خێزان پیشانیان دا کە پیاوان 45 سەد زیاتر مامەڵە دەکەن و مامەڵە گەڕانەوەی پوختەی ئەوان ساڵانە بە 2.65 خاڵی بنەمایی کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کرداری: دەفتەری پێشبینیی مامەڵەکە",
+     "t": [
+      "هەر گریمانەیەکی مامەڵە بکەنە قەزیەیەکی دادوەری لەگەڵ بەروار و ئاستانەی دیاریکراو و ژمارەیەکی ئەگەر لە تەنیشتیەوە بنووسن.",
+      "دوای گەیشتن بە سەررسید، ئەنجامەکە بە سفر یان یەک تۆمار بکەن و نمرەی Brier هەژمار بکەن؛ تێکڕاکە لەگەڵ پێشبینیی ئاسایی (بۆ نموونە هەمیشە نیوە-نیوە) بەراورد بکەن.",
+      "پێشبینییەکان لە سەبەتەکانی ئەگەردا پۆلین بکەن و ڕێژەی هاتنەدیی هەر سەبەتەیەک لەگەڵ ئەگەری ڕاگەیەندراو هەڵسەنگێنن؛ دووریی ئەرێنی واتە زێدەدڵنیایی.",
+      "ئەگەرەکانی بازاڕ (وەک Kalshi) بکەنە خاڵی دەستپێک و تەنها بە بەڵگەی سەلمێنراو لێی دوور بکەونەوە؛ ئەمە هەمان تێکەڵەی ئامار و دادوەرییە.",
+      "پێشبینییەکە بە داتای نوێ نوێ بکەنەوە، وەک پێداچوونەوەی OECD، بەڵام گۆڕانکارییەکان تۆمار بکەن بۆ ئەوەی دادوەریی دوای ڕووداو جێگەی مێژوو نەگرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نمرەی Brierی Kalshi و دەفتەرێکی گریمانەیی",
+     "t": [
+      "Kalshi بە بەرزکردنەوەی 25 خاڵی بنەمایی ئەگەری 97 سەدی دا و ڕووداوەکە ڕووی دا؛ نمرەی Brier بریتییە لە 0.0009. بۆ CME FedWatch بە 96.3 سەد نمرەی 0.001369 و بۆ پێشبینیی بێئاگاهی نیوە-نیوە (ئەگەری 0.5) نمرە 0.25ە.",
+      "دەفتەری گریمانەیی: مامەڵەکەرێک بە 5 قەزیە هەر یەکەیان ئەگەری 80 سەدی داوە و 3 حاڵەت بەڕاست دەرچوونە. نمرەی Brierی ئەو 0.28ە کە تەنانەت لە نمرەی 0.25ی پێشبینیی نیوە-نیوەش خراپترە. ڕێژەی هاتنەدی 60 سەد بووە، واتە 20 خاڵی سەدی زێدەدڵنیایی.",
+      "ئەگەر هەمان مامەڵەکە ئەگەری 60 سەدی دابوو، نمرە دەگەیشتە 0.24؛ باشتربوونی 0.04 تەنها بە کالیبرە کردنی ژمارەکە، بێ هیچ گۆڕانکارییەک لە شیکاریدا.",
+      "لەسەر بیتکۆین: لە 11ی کانوونی یەکەمدا نرخەکە نزیکەی 46716 دۆلار بوو. قەزیەی گریمانەیی «داخستنی 22ی کانوونی یەکەم سەرووی 46716 بە ئەگەری 60 سەد» لەگەڵ داخستنی 48033.77 بەڕاست دەرچوو؛ جیاوازیی 1317.77 دۆلار و نمرەی Brierی 0.16. ئەنجامێکی تاکەکەسی بەڵام دەربارەی لێهاتوویی نزیکەی هیچ نەڵێت؛ سەرەپێشبینیکەران لەسەر سەدان پرسیار هەڵسەنگێنران."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "نموونەی بچووک فریو دەدات: بە 5 پێشبینی ناتوانرێت کالیبرە کردن لە شانس جیا بکرێتەوە. تاوەکو دەیان قەزیەی تۆمارکراوتان نەبێت، نمرەکە مەکەنە نیشانەی لێهاتوویی.",
+      "نمرەی باش لە پێشبینیی ئاساندا (وەک ڕووداوێک بە ئەگەری 97 سەد) جیاکردنەوەی کەم پیشان دەدات. ئەگەری بازاڕ بۆ کۆبوونەوەی کانوونی دووەم، 78 سەد بۆ بەرزکردنەوەی 25 خاڵی بنەمایی، ئاڵۆزترە و هێشتا ئەنجامی نییە.",
+      "کالیبرە کردنی باش واتای قازانجکردن نییە؛ قازانج دەوەستێتە سەر قەبارەی پۆزیشن، تێچووی مامەڵە و ئەو نرخەی کە بازاڕ لە پێشەوە لە بەرچاوی گرتووە. زیادبوونی ژمارەی مامەڵەکان بەهۆی متمانەبەخۆبوونەوە، بە پێی دۆزینەوەی باربەر و ئۆدین، گەڕانەوەی پوختە کەم دەکاتەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەر پێشبینییەک بە بەروار، ئاستانە و ژمارەی ئەگەرەوە تۆمار بکەن.",
+    "دوای گەیشتن بە سەررسید، نمرەی Brier هەژمار بکەن و لەگەڵ پێوەری نیوە-نیوە بەراورد بکەن.",
+    "ڕێژەی هاتنەدیی هەر سەبەتەیەکی ئەگەر لەگەڵ ئەگەری ڕاگەیەندراو هەڵسەنگێنن.",
+    "ئەگەری بازاڕ بکەنە خاڵی دەستپێک.",
+    "تاوەکو نموونەی پێویست کۆ نەبێتەوە، دەربارەی لێهاتوویی خۆتان بڕیار مەدەن."
+   ],
+   "mistakes": [
+    "بەکارهێنانی وشەی ناڕوون وەک «پێدەچێت» لە جیاتی ژمارە.",
+    "ڕاگەیاندنی ئەگەری توندڕەو بۆ دەرخستنی دڵنیایی.",
+    "دادوەری کردن دەربارەی لێهاتوویی لەسەر بنەمای یەک ئەنجام.",
+    "یەک زانینی پێشبینیی ڕاست لەگەڵ مامەڵەی قازانجبەخش."
+   ],
+   "terms": [
+    [
+     "Calibration",
+     "هاوئاهەنگیی ئەگەرە ڕاگەیەندراوەکان لەگەڵ فرەوانیی ڕاستەقینەی ڕووداوەکان."
+    ],
+    [
+     "Brier Score",
+     "تێکڕای چوارگۆشەی جیاوازیی ئەگەری پێشبینی و ئەنجام؛ کەمتر باشتر."
+    ],
+    [
+     "Superforecaster",
+     "پێشبینیکەری باڵای پێشبڕکێکانی پێشبینی کە وردیی بەرزی خۆی لە ساڵانی بەدوای یەکدا پاراست."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1070,5 +1238,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:14+00:00"
+  }
  }
 }

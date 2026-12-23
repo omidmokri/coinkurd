@@ -432,6 +432,89 @@
      "رابطهٔ بدون آربیتراژ میان قیمت اختیار خرید و فروش با قیمت توافقی و سررسید یکسان."
     ]
    ]
+  },
+  "en": {
+   "title": "Pricing currency options with the Garman-Kohlhagen model: A complete numerical example for EUR/USD",
+   "dek": "A tutorial on quantifying currency option prices using the Garman-Kohlhagen model: From today's 3-month implied volatility and the interest rate differential between the Federal Reserve and the ECB to d1, d2, the normal distribution table, put-call parity, and delta, step-by-step with real figures.",
+   "sections": [
+    {
+     "h": "Context: Euro at annual lows and 3-month implied volatility at 6.35 percent",
+     "t": [
+      "The EUR futures contract on the CME fell to 1.0750 following the US CPI release on December 10 and closed at 1.0755; the lowest level since March 2025. According to the CME, the Euro has fallen about 4.5 percent since early November, and the CVOL index implied volatility has risen simultaneously. Data from the site shows the EUR/USD reference rate at 1.069 on December 22 with a one-year change of -9.14 percent; the Dollar Index is at 106.16 points.",
+      "The interest rate differential, which is the primary input for the model in this article, shifted in December: The Federal Reserve raised the target range by a quarter of a percentage point on December 9 to 4 to 4-1/4 percent, and the European Central Bank increased the deposit rate from 2.50 to 2.75 percent on December 17. EUR/USD rose to 1.0723 after the ECB decision, fell to 1.0684, and recovered near 1.0706.",
+      "In the options market, Saxo Bank's OTC page on December 22 for EUR/USD with a spot rate of 1.0679 reported at-the-money (ATM) implied volatility of 5.25 for one-week, 6.05 for one-month, 6.35 for three-month, and 6.58 percent for one-year; the 25-delta risk reversal for the three-month was -0.91, meaning Euro puts are more expensive than their equal-delta calls."
+     ]
+    },
+    {
+     "h": "Concept: Black-Scholes with two interest rates",
+     "t": [
+      "Garman and Kohlhagen (1983) extended the Black-Scholes model to account for two interest rates: the domestic risk-free rate (r_d, here the Dollar) and the foreign risk-free rate (r_f, here the Euro). The logic is simple: holding foreign currency is like holding a stock that pays a continuous \"dividend\" equal to r_f.",
+      "Price of a Euro call option in Dollars: c = S·e^(−r_f·T)·N(d1) − K·e^(−r_d·T)·N(d2), where d1 = [ln(S/K) + (r_d − r_f + σ²/2)·T] ÷ (σ·√T) and d2 = d1 − σ·√T. S is the spot rate, K is the strike price, T is the time to maturity in years, σ is the implied volatility, and N is the cumulative standard normal distribution function. The put option is derived from put-call parity: p = c − S·e^(−r_f·T) + K·e^(−r_d·T).",
+      "Important result: The fair forward rate is F = S·e^(−r_f·T) ÷ e^(−r_d·T). When the Dollar rate is higher than the Euro rate, F is higher than the spot rate; therefore, a call option whose strike price equals the spot rate is \"in-the-money\" relative to the forward rate and becomes more expensive than an equal-strike put option."
+     ]
+    },
+    {
+     "h": "Research evidence: The volatility smile and the interest rate factor",
+     "t": [
+      "Bates (1996) in the Review of Financial Studies estimated the implied parameters of German Mark options during the 1984-1991 period and showed that a stochastic volatility model alone cannot explain the \"volatility smile\" and the additional implied kurtosis, except with parameters inconsistent with the time-series behavior of implied volatilities. The implication for Garman-Kohlhagen: the constant volatility assumption is only a reasonable approximation for at-the-money options, and for far-out-of-the-money strikes, the volatility of the same delta should be used.",
+      "The -0.91 risk reversal at the three-month maturity demonstrates this same reality for today: the market demands more premium for a Euro decline than for its growth, and a single σ for all strike prices underestimates out-of-the-money put options.",
+      "Lustig, Roussanov, and Verdelhan in the Review of Financial Studies identified a \"slope\" factor in exchange rates that explains the bulk of the cross-sectional variation in excess currency returns and considered it a global risk factor. The same interest rate differential that determines the forward rate in the Garman-Kohlhagen formula is, in this literature, the source of the carry risk premium; thus, r_d − r_f is both a pricing input and a risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: Steps for pricing a EUR/USD option",
+     "t": [
+      "Take the spot rate and implied volatility from the same source and the same moment; match the volatility with the option's maturity (here, three months).",
+      "Align interest rates with the maturity and the continuous basis of the model. The policy rate is only an approximate substitute for the three-month money market rate, and its hypothetical nature must be explicitly stated.",
+      "Calculate d1 and d2, read N from the normal table using linear interpolation, and calculate the discount factors e^(−rT); for small rT, the Taylor expansion 1 − x + x²/2 has negligible error.",
+      "Verify the price using put-call parity and the forward rate, and report the spot delta e^(−r_f·T)·N(d1) for hedging."
+     ]
+    },
+    {
+     "h": "Example using today's data: At-the-money 3-month EUR/USD call option",
+     "t": [
+      "Inputs: S = K = 1.0679 (Saxo spot rate), σ = 6.35 percent for three months, T = 0.25 years, r_f = 2.75 percent (ECB deposit rate), and r_d = 4.25 percent (hypothetical: Federal Reserve target range ceiling as a proxy). Since S = K, the term ln(S/K) is zero. √T = 0.5, because 0.5 × 0.5 = 0.25; thus σ√T = 0.03175.",
+      "d1: σ²/2 = 0.00201613; numerator (0.0425 − 0.0275 + 0.00201613) × 0.25 = 0.00425403 and d1 = 0.1340. Then d2 = 0.1340 − 0.03175 = 0.1023.",
+      "N from the normal table: by linear interpolation between 0.55172 and 0.55567, N(d1) = 0.5533 and between 0.53983 and 0.54380, N(d2) = 0.54074. Discount factors using Taylor expansion: e^(−0.006875) ≈ 0.993149 and e^(−0.010625) ≈ 0.989431.",
+      "Price: c = 1.0679 × (0.993149 × 0.5533 − 0.989431 × 0.54074) = 0.01547 Dollars per Euro, meaning about 154.7 pips; for a hypothetical nominal of one million Euros, the option premium is 15470 Dollars. The equal-strike put option from parity is 0.0115 Dollars. The implied forward rate is 1.07191 and the spot delta is 0.5495; the difference between the call and put price is the effect of the forward rate being higher than the spot rate. The break-even point for the call option buyer at maturity, excluding the time value of the premium, is 1.08337."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Using ATM volatility for far-out-of-the-money strikes, despite the -0.91 risk reversal, underestimates out-of-the-money puts and overestimates calls.",
+      "Policy rates are not identical to same-maturity money market rates; a small difference in r_d − r_f changes the forward rate and the superiority of the call over the put. Linear interpolation of the normal table also creates a small error in the fourth decimal place.",
+      "The paid option premium is the buyer's maximum loss, but the option seller faces unlimited risk against sudden movements, which Bates modeled with jumps in the exchange rate process. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have matched the implied volatility with the option's maturity.",
+    "You have aligned domestic and foreign interest rates with the maturity and continuous basis.",
+    "You have verified the price using put-call parity and the forward rate.",
+    "For far-out-of-the-money strikes, you have used the volatility of the same delta, not ATM volatility.",
+    "You have reported the delta for the hedging size."
+   ],
+   "mistakes": [
+    "Swapping the domestic and foreign rate; in EUR/USD, the Dollar rate is domestic and the Euro rate is foreign.",
+    "Using the spot rate instead of the forward rate to determine if an option is in-the-money or out-of-the-money.",
+    "Ignoring the volatility smile and skew.",
+    "Expressing the option premium in Euros while the formula provides it in Dollars."
+   ],
+   "terms": [
+    [
+     "Garman-Kohlhagen Model",
+     "Extension of the Black-Scholes model for currency options with two domestic and foreign interest rates."
+    ],
+    [
+     "Risk Reversal",
+     "The difference in implied volatility between an equal-delta call and put option; the market's expected skewness metric."
+    ],
+    [
+     "Put-Call Parity",
+     "The no-arbitrage relationship between call and put option prices with the same strike price and maturity."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1643,5 +1726,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:36+00:00"
+  }
  }
 }

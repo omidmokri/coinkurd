@@ -421,6 +421,186 @@
      "قرارداد بلندمدت: تعهد حجم فروش پیش از تحویل که حساسیت درآمد به قیمت نقدی را کم می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Semiconductor Stock Behavior in Inventory and Demand Cycles",
+   "dek": "Understand why semiconductor stocks react to the acceleration of demand growth and changes in inventories, not just sales levels; from the supply chain bullwhip effect to the inventory growth signal, with a step-by-step calculation based on WSTS forecasts and Micron's December 2026 report.",
+   "sections": [
+    {
+     "h": "Context: Triple-digit growth, deceleration, and negative reaction to a strong report",
+     "t": [
+      "The World Semiconductor Trade Statistics (WSTS) organization forecasts that the global semiconductor market will reach $1.8 trillion in 2026 with 127% growth, and grow by only another 44.1% in 2027 to reach approximately $2.6 trillion; the memory segment grew by approximately 345% in 2026.",
+      "On December 17, Micron reported quarterly revenue of $63.61 billion (expected $62.16) and adjusted earnings per share of $39.93 (expected $38.44), and forecasted next quarter's revenue at $68.0 billion, with a range of plus or minus $1.5 billion, against an expectation of $67.38. However, the stock fell about 8% after hours to reach approximately $790, while it had closed the day slightly below $860; Micron, SanDisk, and SK Hynix fell more than 5% pre-market.",
+      "In the same month, margin debt fell by $88 billion or 6.1% to $1.36 trillion, and reports attributed this to forced selling in semiconductor stocks. Nvidia, at a price of $141.44 in the site's data, has a -18.78% change from a year ago, while the Nasdaq 100 has grown 11.51% at 27897.92 points."
+     ]
+    },
+    {
+     "h": "Concept: The Bullwhip Effect and the Importance of Demand's Second Derivative",
+     "t": [
+      "Lee, Padmanabhan, and Whang (1997) showed that the variance of orders can be larger than the variance of final sales, and this distortion becomes more severe as we move upstream in the chain, misleading the inventory and production decisions of upstream members. Four main causes: demand signal processing, the rationing game, order batching, and price fluctuation.",
+      "Semiconductors, especially memory, are located upstream in the electronics chain; thus, when a shortage is announced, buyers order more than their actual needs (the rationing game), and upon entering a surplus period, orders decrease faster than final demand. The result is that the stock price is more sensitive to the \"acceleration\" of growth, i.e., the change in the growth rate, than to the growth rate itself.",
+      "Inventories are the link between this cycle and accounting profits: inventory accumulation while demand slows maintains current profits but masks the subsequent reversal of profitability."
+     ]
+    },
+    {
+     "h": "Research Evidence: Inventory, Investment, and Slow Market Reaction",
+     "t": [
+      "Thomas and Zhang (2002) showed that the negative relationship between accruals and future abnormal returns stems primarily from inventory changes; they consider demand displacement a likely explanation and highlight the market's apparent inability to detect the imminent reversal of profitability.",
+      "Titman, Wei, and Xie (2004) found that firms that significantly increase their capital investment subsequently have negative benchmark-adjusted returns, and this effect is stronger in firms with higher cash flow and lower debt. In the semiconductor cycle, the wave of capacity expansion following a shortage repeats exactly this pattern.",
+      "Combined Message: Forward-looking cycle signals are visible in financial statements (inventory growth, investment growth), but the market prices them with a delay; this is why \"better-than-expected\" reports at the peak of a cycle are sometimes accompanied by a price drop."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Cycle Metrics for Semiconductor Stocks",
+     "t": [
+      "1) Demand acceleration: Measure the current year's growth rate minus the forecasted growth rate of the following year for the entire market and for the relevant segment.",
+      "2) Guidance surprise: Measure the distance of the guidance midpoint and floor from the consensus; at the peak of the cycle, the floor of the range is more important than the midpoint.",
+      "3) Gap between inventory growth and sales growth: If inventory grows faster than sales, the probability of a profitability reversal increases.",
+      "4) Contractual coverage: The share of sales volume locked in by long-term contracts reduces revenue sensitivity to spot price declines.",
+      "5) Investor leverage: A decrease in margin debt indicates that forced selling can decouple price movement from fundamentals."
+     ]
+    },
+    {
+     "h": "Example using today's data: WSTS, Micron, and a hypothetical balance sheet",
+     "t": [
+      "1) Market acceleration: Growth from 127% to 44.1% means an 82.9 percentage point decrease in the growth rate. The 2025 market size is obtained at approximately $0.793 trillion and the 2027 level at approximately $2.594 trillion, which is consistent with the 2.6 figure.",
+      "2) Micron surprise: Revenue was 2.33% and earnings per share were 3.88% above expectations; the annual revenue growth from $13.64 billion is 366.35%. But the next quarter's guidance shows only 6.90% quarterly growth, and its midpoint is 0.92% above consensus, while the floor of the range ($66.5 billion) is $0.88 billion below consensus.",
+      "3) Price reaction: The drop from about 860 to about 790 dollars is equal to -8.14%; the market reacted to the deceleration and the floor of the range, not to the past positive surprise.",
+      "4) Contractual coverage: More than 80% of the current fiscal year's volume and about half of the next year's are contractual. With a hypothetical 10% drop in memory spot prices, the impact on this year's revenue is at most -2% and on next year's about -5%; meaning next year's sensitivity increases 2.5 times.",
+      "5) Inventory signal in a hypothetical balance sheet: If a company's inventory grows by 30% and its sales by 10%, the 20 percentage point gap is the same pattern that Thomas and Zhang associated with profitability reversal and negative abnormal returns.",
+      "6) Market scale: Nvidia's one-year performance has been 30.29 percentage points weaker than the Nasdaq 100; a discrepancy that has coincided with a 6.1% decrease in margin debt and forced selling."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "WSTS forecasts are themselves revised during the cycle; the 44.1% growth for 2027 is an estimate, and the negative acceleration is calculated based on a forecast, not realized data.",
+      "Long-term contracts reduce price risk but do not eliminate counterparty and renegotiation risk; in a surplus period, buyers may push for volume or price adjustments.",
+      "Forced selling due to leverage can decouple price from cycle signals for a time; cycle timing cannot be relied upon with a single metric. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the acceleration of demand growth, not just its level, for the relevant segment.",
+    "Measure the distance of the guidance range floor from the consensus.",
+    "Compare inventory growth with sales growth in every report.",
+    "Estimate the share of contractual sales and revenue sensitivity to spot prices.",
+    "Monitor leverage and forced selling flows separately."
+   ],
+   "mistakes": [
+    "Interpreting high revenue growth as a sign of trend continuation without regard for deceleration.",
+    "Relying on the guidance midpoint and ignoring the range floor.",
+    "Ignoring inventory accumulation at customers and downstream in the chain.",
+    "Equating the memory cycle with less volatile segments like analog."
+   ],
+   "terms": [
+    [
+     "Bullwhip Effect",
+     "Bullwhip effect: The increase in order volatility relative to final sales as we move upstream in the supply chain."
+    ],
+    [
+     "Demand Acceleration",
+     "Demand acceleration: The change in the demand growth rate between two periods."
+    ],
+    [
+     "Inventory–Sales Gap",
+     "Gap between inventory and sales growth: A sign of a possible profitability reversal."
+    ],
+    [
+     "Long-Term Agreement",
+     "Long-term contract: A commitment of sales volume before delivery that reduces revenue sensitivity to spot prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پشکی نیمچەگەیەنەرەکان لە سووڕەکانی کۆگا و خواستدا",
+   "dek": "تێبگە کە بۆچی پشکی نیمچەگەیەنەرەکان کاردانەوەیان بۆ خێرایی گەشەی خواست و گۆڕانی کۆگاکان هەیە، نەک تەنیا بۆ ئاستی فرۆش؛ لە کاریگەریی قامچی زنجیرەی دابینکردنەوە تا نیشانەی گەشەی کۆگا، بە ئەنجامدانی هەنگاو بە هەنگاوی حیسابات لەسەر پێشبینییەکانی WSTS و ڕاپۆرتی کانوونی یەکەمی 2026ی مایکرۆن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەشەی سێ ڕەقەمی، کەمبوونەوەی خێرایی و کاردانەوەی نەرێنی بەرامبەر بە ڕاپۆرتێکی باش",
+     "t": [
+      "ڕێکخراوی ئاماری بازرگانیی جیهانیی نیمچەگەیەنەرەکان (WSTS) پێشبینی دەکات بازاڕی جیهانیی نیمچەگەیەنەرەکان لە 2026 بە گەشەی 127 لەسەد بگاتە 1.8 تریلیۆن دۆلار و لە 2027 تەنیا 44.1 لەسەدی دیکە گەشە بکات و بگاتە نزیکەی 2.6 تریلیۆن دۆلار؛ بەشی بیرگە (Memory) لە 2026 نزیکەی 345 لەسەد گەشەی کردووە.",
+      "مایکرۆن لە 17ی کانوونی یەکەم داهاتی وەرزیی 63.61 ملیار دۆلار (چاوەڕوانی 62.16) و قازانجی هەر پشکێکی ڕێکخراوی 39.93 دۆلار (چاوەڕوانی 38.44) ڕاگەیاند و داهاتی وەرزی داهاتووی بە 68.0 ملیار دۆلار، بە مەودای ئەرێنی و نەرێنی 1.5 ملیار، بەرامبەر بە چاوەڕوانی 67.38 پێشبینی کرد. لەگەڵ ئەوەشدا پشکەکە دوای کاتەکانی مامەڵە نزیکەی 8 لەسەد دابەزی و گەیشتە نزیکەی 790 دۆلار، لە کاتێکدا ڕۆژەکەی کەمێک خوار 860 دۆلار داخستبوو؛ مایکرۆن، سان دیسک و ئێس کەی هاینیکس پێش کردنەوەی بازاڕ زیاتر لە 5 لەسەد دابەزین.",
+      "لە هەمان مانگدا قەرزی هەژماری مەرجین (Margin Debt) بە دابەزینی 88 ملیار دۆلار یان 6.1 لەسەد گەیشتە 1.36 تریلیۆن دۆلار و ڕاپۆرتەکان ئەوەیان بۆ فرۆشتنی ناچاری لە پشکەکانی نیمچەگەیەنەر گەڕاندەوە. ئێنڤیدیا لە داتای سایتەکەدا بە نرخی 141.44 دۆلار بەراورد بە ساڵێک لەمەوبەر -18.78 لەسەد گۆڕانی هەیە، لە کاتێکدا ناسداک 100 بە 27897.92 یەکە 11.51 لەسەد گەشەی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: کاریگەریی قامچی و گرنگیی مشتەقی دووەمی خواست",
+     "t": [
+      "لی، پادمانابهان و وانگ (1997) نیشانیان دا کە گۆڕانکاریی (Variance) داواکارییەکان دەتوانێت لە گۆڕانکاریی فرۆشی کۆتایی گەورەتر بێت و ئەم تێکچوونە هەرچەندە بەرەو سەرەوەی زنجیرەکە بڕۆین توندتر دەبێت و بڕیارەکانی کۆگا و بەرهەمهێنانی ئەندامانی سەرەوەی زنجیرەکە هەڵە دەکات. چوار هۆکاری سەرەکی: پرۆسێسکردنی نیشانەی خواست، یاریی سهمیەبەندیکردن، دەستەبەندیی داواکاری و نوسانی نرخ.",
+      "نیمچەگەیەنەرەکان، بەتایبەت بیرگە، لە سەرەوەی زنجیرەی ئەلیکترۆنیدان؛ کەواتە کاتێک کەمی ڕادەگەیەنرێت، کڕیاران زیاتر لە پێویستیی ڕاستەقینە داواکاری پێشکەش دەکەن (یاریی سهمیەبەندیکردن) و لە کاتی چوونە ناو قۆناغی زیادە، داواکارییەکان خێراتر لە خواستی کۆتایی کەم دەبنەوە. ئەنجامەکە ئەوەیە کە نرخی پشک زیاتر هەستیارە بە «خێرایی» گەشە، واتە گۆڕانی ڕێژەی گەشە، نەک خودی ڕێژەی گەشە.",
+      "کۆگاکان ئەڵقەی پەیوەندیی ئەم سووڕەن بە قازانجی ژمێریارییەوە: کۆکردنەوەی کۆگا لە کاتێکدا خواست خاو دەبێتەوە، قازانجی ئێستا دەپارێزێت بەڵام گەڕانەوەی قازانجی داهاتوو دەشارێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کۆگا، وەبەرهێنان و کاردانەوەی خاوی بازاڕ",
+     "t": [
+      "تۆماس و ژانگ (2002) نیشانیان دا پەیوەندیی نەرێنیی نێوان بڕگە قەرەبووکراوەکان و گەڕانەوەی نائاسایی داهاتوو زیاتر لە گۆڕانکارییەکانی کۆگاوە سەرچاوە دەگرێت؛ ئەوان گواستنەوەی خواست بە ڕوونکردنەوەیەکی ئەگەرپێکراو دەزانن و توانای لاوازی بازاڕ بۆ ناسینەوەی گەڕانەوەی نزیکی قازانج بەرز دەنرخێنن.",
+      "تایتمن، وەی و شی (2004) بۆیان دەرکەوت ئەو کۆمپانیایانەی وەبەرهێنانی جێگیری خۆیان بە توندی زیاد دەکەن، دوای ئەوە گەڕانەوەی ڕێکخراوی نەرێنییان دەبێت و ئەم کاریگەرییە لە کۆمپانیاکانی خاوەن دراوی نەختینەی زیاتر و قەرزی کەمتردا بەهێزترە. لە سووڕی نیمچەگەیەنەردا، شەپۆلی پەرەپێدانی توانست دوای کەمی، هەمان نەخشە دووبارە دەکاتەوە.",
+      "پەیامی تێکەڵ: نیشانە پێشوەختەکانی سووڕ لە ڕاپۆرتە داراییەکاندا (گەشەی کۆگا، گەشەی وەبەرهێنان) دەبینرێن، بەڵام بازاڕ بە دواکەوتنەوە نرخەکەیان دیاری دەکات؛ هەر بۆیە ڕاپۆرتەکانی «باشتر لە چاوەڕوانی» لە لووتکەی سووڕدا هەندێک جار لەگەڵ دابەزینی نرخدا دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەری سووڕ بۆ پشکی نیمچەگەیەنەرەکان",
+     "t": [
+      "1) خێرایی خواست: ڕێژەی گەشەی ئەمساڵ کەم بکەرەوە لە ڕێژەی گەشەی پێشبینیکراوی ساڵی داهاتوو بۆ هەموو بازاڕەکە و بۆ بەشی پەیوەندیدار.",
+      "2) سەرسوڕمانی ڕێنمایی: مەودای ناوەند و بنکەی مەودای ڕێنمایی لە کۆدەنگیی بازاڕ بپێوە؛ لە لووتکەی سووڕدا، بنکەی مەوداکە لە ناوەند گرنگترە.",
+      "3) مەودای گەشەی کۆگا و گەشەی فرۆش: ئەگەر کۆگا خێراتر لە فرۆش گەشە بکات، ئەگەری گەڕانەوەی قازانج بەرز دەبێتەوە.",
+      "4) داپۆشینی گرێبەستی: ئەو بەشەی قەبارەی فرۆش کە بە گرێبەستی درێژخایەن قفڵ کراوە، هەستیاریی داهات بە دابەزینی نرخی نەختینە کەم دەکاتەوە.",
+      "5) قەرزی وەبەرهێنەران: کەمبوونەوەی قەرزی هەژماری مەرجین نیشان دەدات فرۆشتنی ناچاری دەتوانێت جووڵەی نرخ لە بنەماکان جیا بکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: WSTS، مایکرۆن و هاوسەنگییەکی گریمانەیی",
+     "t": [
+      "1) خێرایی بازاڕ: گەشە لە 127 لەسەد بۆ 44.1 لەسەد واتە کەمبوونەوەی 82.9 یەکەی لەسەدیی ڕێژەی گەشە. قەبارەی بازاڕی 2025 نزیکەی 0.793 تریلیۆن دۆلار و ئاستی 2027 نزیکەی 2.594 تریلیۆن دۆلار بەدەست دێت کە لەگەڵ ژمارەی 2.6 گونجاوە.",
+      "2) سەرسوڕمانی مایکرۆن: داهات 2.33 لەسەد و قازانجی هەر پشک 3.88 لەسەد لە چاوەڕوانی بەرزتر بوو؛ گەشەی ساڵانەی داهات لە 13.64 ملیار دۆلار 366.35 لەسەد بوو. بەڵام ڕێنمایی وەرزی داهاتوو تەنیا 6.90 لەسەد گەشەی وەرزی نیشان دەدات و ناوەندەکەی 0.92 لەسەد لە سەرووی کۆدەنگییەوەیە، لە کاتێکدا بنکەی مەوداکە (66.5 ملیار) 0.88 ملیار دۆلار لە خوار کۆدەنگییەوەیە.",
+      "3) کاردانەوەی نرخ: دابەزین لە نزیکەی 860 بۆ نزیکەی 790 دۆلار یەکسانە بە -8.14 لەسەد؛ بازاڕ کاردانەوەی بۆ کەمبوونەوەی خێرایی و بنکەی مەوداکە هەبوو، نەک بۆ سەرسوڕمانی ئەرێنیی ڕابردوو.",
+      "4) داپۆشینی گرێبەستی: زیاتر لە 80 لەسەدی قەبارەی ساڵی دارایی ئێستا و نزیکەی نیوەی ساڵی داهاتوو گرێبەستییە. بە دابەزینی گریمانەیی 10 لەسەدی نرخی نەختینەی بیرگە، کاریگەری لەسەر داهاتی ئەمساڵ بەرزترین ئاست -2 لەسەد و لەسەر ساڵی داهاتوو نزیکەی -5 لەسەد دەبێت؛ واتە هەستیاریی ساڵی داهاتوو 2.5 هێندە دەبێت.",
+      "5) نیشانەی کۆگا لە هاوسەنگییەکی گریمانەییدا: ئەگەر کۆگای کۆمپانیایەک 30 لەسەد و فرۆشەکەی 10 لەسەد گەشە بکات، مەودای 20 یەکەی لەسەدی هەمان ئەو نەخشەیەیە کە تۆماس و ژانگ بە گەڕانەوەی قازانج و گەڕانەوەی نائاسایی نەرێنییەوە بەستوویانەتەوە.",
+      "6) پێوانەی بازاڕ: ئەنجامی یەک ساڵەی ئێنڤیدیا 30.29 یەکەی لەسەدی لە ناسداک 100 لاوازتر بووە؛ جیاوازییەک کە لەگەڵ کەمبوونەوەی 6.1 لەسەدی قەرزی مەرجین و فرۆشتنی ناچاری هاوکات بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێشبینییەکانی WSTS خۆیان لە درێژایی سووڕەکەدا پێداچوونەوەیان بۆ دەکرێت؛ گەشەی 44.1 لەسەدی 2027 خەمڵاندنێکە و خێرایی نەرێنی لەسەر بنەمای پێشبینییەک دانراوە، نەک داتای بەدیهاتوو.",
+      "گرێبەستە درێژخایەنەکان مەترسیی نرخ کەم دەکەنەوە بەڵام مەترسیی لایەنی بەرامبەر و دانوستانەوە لەناونابەن؛ لە قۆناغی زیادەدا، کڕیاران ڕەنگە بۆ دەستکاریکردنی قەبارە یان نرخ فشار بهێنن.",
+      "فرۆشتنی ناچاری بەهۆی قەرزەوە دەتوانێت نرخ بۆ ماوەیەک لە نیشانەکانی سووڕ جیا بکاتەوە؛ کاتکردنی سووڕ بە یەک پێوەر متمانەپێکراو نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خێرایی گەشەی خواست، نەک تەنیا ئاستەکەی، بۆ بەشی پەیوەندیدار حیساب بکە.",
+    "مەودای بنکەی ڕێنمایی تا کۆدەنگی بپێوە.",
+    "گەشەی کۆگا لەگەڵ گەشەی فرۆش لە هەر ڕاپۆرتێکدا بەراورد بکە.",
+    "بەشی فرۆشی گرێبەستی و هەستیاریی داهات بە نرخی نەختینە بخەمڵێنە.",
+    "قەرز و ڕەوتی فرۆشتنی ناچاری بە جیا چاودێری بکە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی گەشەی بەرزی داهات وەک نیشانەی بەردەوامیی ڕەوتەکە بەبێ سەرنجدان بە کەمبوونەوەی خێرایی.",
+    "متمانەکردن بە ناوەندی ڕێنمایی و پشتگوێخستنی بنکەی مەوداکە.",
+    "پشتگوێخستنی کۆبوونەوەی کۆگا لای کڕیاران و خوارەوەی زنجیرەکە.",
+    "بە یەک زانینی سووڕی بیرگە لەگەڵ بەشە کەم نوسانەکان وەک ئەنالۆگ."
+   ],
+   "terms": [
+    [
+     "Bullwhip Effect",
+     "کاریگەریی قامچی: گەورەبوونی نوسانی داواکارییەکان بەراورد بە فرۆشی کۆتایی هەرچەندە بەرەو سەرەوەی زنجیرەی دابینکردن دەڕۆین."
+    ],
+    [
+     "Demand Acceleration",
+     "خێرایی خواست: گۆڕانی ڕێژەی گەشەی خواست لە نێوان دوو قۆناغدا."
+    ],
+    [
+     "Inventory–Sales Gap",
+     "مەودای گەشەی کۆگا و فرۆش: نیشانەیەک بۆ گەڕانەوەی ئەگەری قازانج."
+    ],
+    [
+     "Long-Term Agreement",
+     "گرێبەستی درێژخایەن: پابەندبوونی قەبارەی فرۆش پێش ڕادەستکردن کە هەستیاریی داهات بە نرخی نەختینە کەم دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1608,5 +1788,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:33+00:00"
+  }
  }
 }

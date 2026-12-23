@@ -367,6 +367,162 @@
      "حساسیت بازده سهام معدنی به بازده قیمت طلا که طبق شواهد در زمان و جهت حرکت ثابت نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Operating Leverage of Gold Mining Stocks (GDX) Relative to Gold Price in Bear Markets",
+   "dek": "Educational Guide on Quantifying the Operating Leverage of Gold Mining Companies: Learn how the All-In Sustaining Cost (AISC) profit margin determines the theoretical sensitivity of mining stocks, and why GDX's actual sensitivity during gold declines typically falls below the theoretical figure.",
+   "sections": [
+    {
+     "h": "Gold Decline Following the December Rate Hike and the More Aggressive Reaction of Miners",
+     "t": [
+      "COMEX gold futures closed at $3607.3 per ounce on December 22, 2026, marking a 1-week change of -3.5% and a 1-year change of -17.78%. Silver, at $40.977 with a 1-year change of -38.7%, completes the picture of a bear market in precious metals.",
+      "On December 10, after the Federal Reserve lowered rates by 25 basis points to the 4.00% to 4.25% range and the median projection indicated a year-end 2027 rate of 4.6%, gold dropped approximately 3.9% to near $3682, and silver fell 8.0%. On the same day, the GDX fund dropped 6.9% to $78.49, while the GLD gold trust declined by only 4.1%; thus, the ratio of the miners' movement to gold on that day was 1.68 times."
+     ]
+    },
+    {
+     "h": "Operating Leverage through the Lens of the AISC Margin",
+     "t": [
+      "Operating leverage in a gold mine stems from the fact that revenue fluctuates with the gold price while a large portion of costs remains fixed in the short term. If we define the margin per ounce as the gold price minus the All-In Sustaining Cost (AISC), the percentage change in the margin is approximately equal to the percentage change in gold multiplied by the ratio of \"gold price ÷ margin\". The narrower the margin, the larger this multiplier becomes.",
+      "According to the World Gold Council report, the global average AISC in Q2 2026 rose by 8% quarterly and 22% annually to a record $1930, the average gold price was $4512, and the AISC margin decreased to $2582 per ounce. With these figures, the theoretical operating leverage multiplier is 1.75 and the margin is equivalent to 57.2% of the selling price."
+     ]
+    },
+    {
+     "h": "Asymmetric Beta, Tail Behavior, and the Concavity of Mining Value",
+     "t": [
+      "Baur, in a study of all companies in the S&P/ASX All Ordinaries gold index from January 1980 to December 2010, showed that the gold beta of mining companies averages around one and varies significantly over time; more importantly, this sensitivity is asymmetric: it rises when the gold price increases and falls when it decreases, which is consistent with hedging and the exercise of real options by companies.",
+      "Qin, Cai, Wang, and Webb, examining the tail behavior of 25 common risk factors, concluded that gold mining stocks are significantly more sensitive to gold returns than to equity market returns, and in the tails, they behave more like gold than standard equities. Borenstein and Farrell also showed that, contrary to the predictions of cost-minimizing firm theory, the equity value of many gold mining companies is concave relative to the gold price; meaning that sensitivity decreases at higher price ranges.",
+      "VanEck data for 2026 confirms this pattern: from December 31 to January 28, gold rose 25.4% and GDX rose 30.8% (a ratio of 1.21), but in the heavy sell-off from January 28 to June 10, gold changed by -24.8% and GDX by -34.2% (a ratio of 1.38). The correlation of GDX with gold is reported at 0.84, meaning that roughly 70% of the daily movement of miners is explained by gold, with the remainder coming from the stock market and company-specific news."
+     ]
+    },
+    {
+     "h": "Comparing the Theoretical Multiplier with the Realized Ratio",
+     "t": [
+      "Step 1: Calculate the theoretical multiplier from \"gold price ÷ (gold price − AISC)\" using the latest published AISC, and explicitly state the assumption of constant costs.",
+      "Step 2: Measure the realized ratio separately for bull and bear windows, because according to Baur's finding, sensitivity in declines is lower than in surges.",
+      "Step 3: Attribute the gap between the theoretical multiplier and the actual ratio to three factors: forward sales hedging, market expectations of price recovery, and cost inflation squeezing the margin from the other side."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Gold at $3607 and the Mine Margin",
+     "t": [
+      "If we hypothetically hold AISC constant at the Q2 level of $1930, at the closing price of $3607.3, the margin per ounce is $1677.3 and the theoretical operating leverage multiplier becomes 2.15. The margin is now 46.5% of the selling price, compared to 57.2% in Q2.",
+      "The change in the gold price relative to the Q2 average is -20.05%, but the AISC margin over the same interval has changed by -35.04%; the ratio of the two is 1.75. If gold hypothetically drops another 10% to reach $3246.57, the margin will be $1316.57 and its change will be -21.51%; meaning that each one percent drop in gold reduces the margin by approximately 2.15 percent.",
+      "The comparison shows that today's theoretical multiplier (2.15) is larger than the realized ratio in the January-to-June sell-off (1.38) and even the volatile day of December 10 (1.68). This gap is precisely what Baur explains via asymmetric beta and Borenstein and Farrell via value concavity: the market does not multiply the spot margin directly into the share price."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "AISC is an industry average and its dispersion across mines is wide; according to VanEck's estimate, the industry-wide AISC over the period examined in its report has increased by about $300 per ounce, so the assumption of constant costs in a bear market is optimistic. Furthermore, GDX is a basket with an annual expense ratio of 0.51% and also carries operational, political, and equity dilution risks.",
+      "Realized ratios are derived from a few short time windows and should not be used as a fixed multiplier for the future; a correlation of 0.84 means that about 30% of the daily movement of miners depends on factors other than gold. This article is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the latest published AISC and its date prior to any margin calculation.",
+    "Calculate the theoretical operating leverage multiplier with explicit assumptions regarding costs.",
+    "Measure the ratio of GDX movement to gold separately across upward and downward windows.",
+    "Examine the correlation and the explained share of miners' movement with gold alongside the multiplier.",
+    "Isolate the impact of interest rate decisions and projections on gold and miners on the event day."
+   ],
+   "mistakes": [
+    "Equating the theoretical margin multiplier with the actual stock beta in a bear market.",
+    "Assuming AISC remains constant during a period of high mining cost inflation.",
+    "Extrapolating the ratio of a single volatile day to an entire bear cycle.",
+    "Ignoring corporate forward hedging programs which reduce sensitivity to gold."
+   ],
+   "terms": [
+    [
+     "All-In Sustaining Cost (AISC)",
+     "The all-in sustaining cost of producing an ounce of gold, encompassing cash costs, sustaining capital expenditures, and general overhead expenses."
+    ],
+    [
+     "Operating Leverage",
+     "Amplifying the effect of product price changes on profit due to the high proportion of fixed costs."
+    ],
+    [
+     "Gold Beta",
+     "The sensitivity of mining stock returns to gold price returns, which empirical evidence shows is not constant across time and direction of movement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئەهزەمی کارپێکردنی پشکی کانزاکانی طلا (GDX) بەرانبەر بە نرخ طلا لە بازاڕە دابەزیوەکاندا",
+   "dek": "فێرکاریی پێوەرکردنی ئەهزەمی کارپێکردنی کۆمپانیاکانی دەرهێنانی طلا: فێر ببە کە چۆن لێواری سوود لەسەر بنەمای تێچووی کۆتاییپێکراوی بەردەوام (AISC) هەستیاریی تیۆریی پشکەکان کانزایی دیاری دەکات و بۆچی هەستیاریی ڕاستەقینەی GDX لە دابەزینەکانی طلادا بە گشتی لە ژمارەی تیۆری کەمترە.",
+   "sections": [
+    {
+     "h": "دابەزینی طلا دوای بەرزکردنەوەی سووی مانگی کانوونی یەکەم و کاردانەوەی توندتری کانزایییەکان",
+     "t": [
+      "گرێبەستە داهاتووەکانی طلا لە کومکس لە ڕۆژی ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٣٦٠٧.٣ دۆلار بۆ هەر ئۆنسەیەک داخراون؛ گۆڕانکاریی یەک هەفتەیی -٣.٥ درصد و گۆڕانکاریی یەک ساڵەی -١٧.٧٨ درصدە. نقرەش بە ٤٠.٩٧٧ دۆلار و گۆڕانکاریی یەک ساڵەی -٣٨.٧ درصد، وێنەی بازاڕێکی دابەزیو لە فلزە گرانبەهاکاندا تەواو دەکات.",
+      "لە ڕۆژی ١٠ی کانوونی یەکەمدا، دوای ئەوەی فیدراڵ ڕەزڤ ڕێژەی سووی ٢٥ خاڵی بنەڕەتی گەیاندە مەودای ٤.٠٠ تا ٤.٢٥ درصد و ناوەڕاستی پێشبینییەکان نرخی کۆتایی ساڵی ٢٠٢٧ی بە ٤.٦ درصد نیشان دا، طلا نزیکەی ٣.٩ درصد تا نزیکەی ٣٦٨٢ دۆلار و نقرە ٨.٠ درصد دابەزی. لە هەمان ڕۆژدا سندوقی GDX بە دابەزینی ٦.٩ درصد گەیشتە ٧٨.٤٩ دۆلار، لە کاتێکدا سندوقی طلای GLD تەنها ٤.١ درصد دابەزی؛ واتە ڕێژەی جووڵەی کانزایییەکان بۆ طلا لەو ڕۆژەدا ١.٦٨ ئەوەندە بوو."
+     ]
+    },
+    {
+     "h": "ئەهزەمی کارپێکردنی لە ڕوانگەی لێواری AISC",
+     "t": [
+      "ئەهزەمی کارپێکردنی (Operating Leverage) لە کانێکی طلا لەم خاڵەوە سەرچاوە دەگرێت کە داهات لەگەڵ نرخی طلا دەگۆڕێت بەڵام بەشێکی گەورەی تێچووکان لە ماوەی کورتخایەنیدا جێگیرن. ئەگەر لێواری هەر ئۆنسەیەک بە «نرخی طلا کەمکردنەوەی تێچووی کۆتاییپێکراوی بەردەوام» (All-In Sustaining Cost) دابنێین، گۆڕانکاریی ڕێژەیی لێوار بە نزیکەیی یەکسانە بە گۆڕانکاریی ڕێژەیی طلا لێکدراوی ڕێژەی «نرخی طلا ÷ لێوار». هەرچەندە لێوار تەنگتر ببێتەوە، ئەم ضریبە گەورەتر دەبێت.",
+      "لەسەر بنەمای ڕاپۆرتی ئەنجومەنی جیهانی طلا، تێکڕای AISCی جیهانی لە چوارچەکی دووەمی ٢٠٢٦ بە گەشەی ٨ درصدی چوارچەکی و ٢٢ درصدی ساڵانە گەیشتە ڕیکۆردی ١٩٣٠ دۆلار، تێکڕای نرخی طلا ٤٥١٢ دۆلار بوو و لێواری AISC دابەزی بۆ ٢٥٨٢ دۆلار بۆ هەر ئۆنسەیەک. بەم ژمارانە، ضریبی تیۆریی ئەهزەمی کارپێکردنی ١.٧٥ و لێوار بەرانبەرە بە ٥٧.٢ درصدی نرخی فرۆشتن."
+     ]
+    },
+    {
+     "h": "بیتای نایەکسان، ڕفتاری دووایی و تقعری بەهای کانزایییەکان",
+     "t": [
+      "باور لە لێکۆڵینەوەی سەرجەم کۆمپانیاکانی شاخەی طلای S&P/ASX All Ordinaries لە کانوونی دووەمی ١٩٨٠ تا کانوونی یەکەمی ٢٠١٠ نیشان دا کە بیتای طلای کۆمپانیا کانزایییەکان بە تێکڕا نزیکەی یەکێکە و بە درێژایی کات بە توندی دەگۆڕێت؛ گرنگتر ئەوەیە کە ئەم هەستیارییە نایەکسانە: بە بەرزبوونەوەی نرخی طلا بەرز دەبێتەوە و بە دابەزینی دادەبەزێت، کە لەگەڵ پۆششی مەترسی و بەکارهێنانی ئیختیارە ڕاستەقینەکان (Real Options) لەلایەن کۆمپانیاکانەوە گونجاوە.",
+      "قین، کای، وانگ و وێب بە لێکۆڵینەوە لە ڕفتاری دووایی ٢٥ هۆکاری مەترسی باو گەیشتنە ئەو ئەنجامەی کە پشکە کانزایییەکانی طلا زۆر هەستیارترن بە بەرهەمی طلا بەراورد بە بەرهەمی بازاڕی پشک و لە دووایییەکاندا زیاتر هاوشێوەی طلا ڕفتار دەکەن وەک لە پشکە ئاسایییەکان. بۆرنشتاین و فارێڵیش نیشانیان دا کە پێچەوانەی پێشبینی تیۆریی دەزگای کەمکەرەوەی تێچوو، بەهای پشکی زۆرێک لە کۆمپانیاکانی کانی طلادا بەرانبەر بە نرخی طلا مقعرە؛ واتە هەستیاری لە مەودا بەرزەکانی نرخدا کەم دەبێتەوە.",
+      "داتای ڤان‌ئێک بۆ ساڵی ٢٠٢٦ هەمان نەخشە پشتڕاست دەکاتەوە: لە ٣١ی کانوونی یەکەم تا ٢٨ی کانوونی دووەم طلا ٢٥.٤ درصد و GDX ٣٠.٨ درصد بەرز بوونەوە (ڕێژەی ١.٢١)، بەڵام لە فرۆشتنی قورسی ٢٨ی کانوونی دووەم تا ١٠ی حوزەیران طلا -٢٤.٨ درصد و GDX -٣٤.٢ درصد گۆڕان (ڕێژەی ١.٣٨). هاوکێشەی GDX لەگەڵ طلا ٠.٨٤ ڕاگەیەندراوە کە واتە نزیکەی ٧٠ درصدی جووڵەی ڕۆژانەی کانزایییەکان بە طلا روونکراوەتەوە و ئەوی تر لە بازاڕی پشک و هەواڵە تایبەتەکانی کۆمپانیاکانەوە سەرچاوە دەگرێت."
+     ]
+    },
+    {
+     "h": "بەراوردی ضریبی تیۆری لەگەڵ ڕێژەی هاتنەدی",
+     "t": [
+      "گامی یەکەم: ضریبی تیۆری لە «نرخی طلا ÷ (نرخی طلا − AISC)» بە دواهاوشێوەی AISCی بڵاوکراوەوە هەژمار بکە و فرضی جێگیرمەندنی تێچوو بە ئاشکرا بنووسە.",
+      "گامی دووەم: ڕێژەی هاتنەدی بە جیا بۆ پەنجەرە بەرزبوونەوەیی و دابەزینییەکان بسەنگێنە، چونکە بەپێی دۆزینەوەی باور هەستیاری لە دابەزینەکاندا کەمترە لە گەشەکان.",
+      "گامی سێیەم: درزی نێوان ضریبی تیۆری و ڕێژەی ڕاستەقینە بۆ سێ هۆکار بگێڕەوە: پۆششی مەترسی فرۆشتنی داهاتوو، چاوەڕوانی بازاڕ بۆ گەڕانەوەی نرخ، و هەڵاوسانی تێچوو کە لێوار لە لایەکی ترەوە دەفەوتێنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: طلای ٣٦٠٧ دۆلاری و لێواری کان",
+     "t": [
+      "ئگەر AISC بە شێوەی خەیاڵی لەسەر ١٩٣٠ دۆلاری چوارچەکی دووەم جێگیر دابنێین، بە نرخی داخراوی ٣٦٠٧.٣ دۆلار لێواری هەر ئۆنسەیەک دەبێتە ١٦٧٧.٣ دۆلار و ضریبی تیۆریی ئەهزەمی کارپێکردنی ٢.١٥ دەبێت. لێوار ئێستا ٤٦.٥ درصدی نرخی فرۆشتنە، لە کاتێکدا لە چوارچەکی دووەمدا ٥٧.٢ درصد بوو.",
+      "گۆڕانکاریی نرخی طلا بەرانبەر بە تێکڕای چوارچەکی دووەم -٢٠.٠٥ درصدە، بەڵام لێواری AISC لە هەمان مەودادا -٣٥.٠٤ درصد گۆڕاوە؛ ڕێژەی ئەم دووانە ١.٧٥ە. ئەگەر طلا بە شێوەی خەیاڵی ١٠ درصدی تر دابەزێت و بگاتە ٣٢٤٦.٥٧ دۆلار، لێوار دەبێتە ١٣١٦.٥٧ دۆلار و گۆڕانکارییەکەی دەبێتە -٢١.٥١ درصد؛ واتە هەر یەک درصد دابەزینی طلا نزیکەی ٢.١٥ درصد لە لێوار کەم دەکاتەوە.",
+      "بەراورد نیشان دەدات کە ضریبی تیۆریی ئەمڕۆ (٢.١٥) لە ڕێژەی هاتنەدی لە فرۆشتنی کانوونی دووەم تا حوزەیران (١.٣٨) و تەنانەت ڕۆژی پرنووسانی ١٠ی کانوونی یەکەم (١.٦٨) گەورەترە. ئەم درزە هەمان ئەو شتەیە کە باور بە بیتای نایەکسان و بۆرنشتاین و فارێڵ بە تقعری بەها روونکەنەوە؛ بازاڕ لێواری لەحظەیی راستەوخۆ لە نرخی پشکدا لێکنادات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدور بگیری",
+     "t": [
+      "AISC تێکڕای پیشەسازییە و بڵاوبوونەوەی لە نێوان کانەکاندا زۆرە؛ بە مەزەندەی ڤان‌ئێک، AISCی سەرجەم پیشەسازی لە ماوەی لێکۆڵراودا لە ڕاپۆرتەکەیدا نزیکەی ٣٠٠ دۆلار بۆ هەر ئۆنسەیەک بەرز بووەتەوە، کەواتە فرضی جێگیرمەندنی تێچوو لە بازاڕی دابەزیدا گەشبینانەیە. لە سەر ئەوەش، GDX سەبەتەیەکە بە کارمەندی ساڵانەی ٠.٥١ درصد و مەترسییە کارپێکردنی، سیاسی و شلبوونەوەی پشکەکان لە خۆ دگرێت.",
+      "ڕێژەکانی هاتنەدی لە چەند پەنجەرەیەکی کورتخایەنی کاتی بەدەست هاتوون و نابێت وەک ضریبی جێگیر بۆ داهاتوو بەکار بهێنرێن؛ هاوکێشەی ٠.٨٤ واتە نزیکەی ٣٠ درصدی جووڵەی ڕۆژانەی کانزایییەکان بەستراوەتەوە بە هۆکارگەلێکی جگە لە طلا. ئەم بابەتە فێرکارییە، ڕاوێژی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دواین AISCی بڵاوکراوەوە و مێژووەکەی پێش هەر هەژمارکردنێکی لێوار تۆمار بکە.",
+    "ضریبی تیۆریی ئەهزەمی کارپێکردنی بە فرضە ئاشکراکان لەسەر تێچوو هەژمار بکە.",
+    "ڕێژەی جووڵەی GDX بۆ طلا بە جیا لە پەنجەرە بەرزبوونەوەیی و دابەزینییەکان بسەنگێنە.",
+    "هاوکێشە و پشکی ڕونکراوەی جووڵەی کانزایییەکان لەگەڵ طلا لە پاڵ ضریبدا بپشکنە.",
+    "کاریگەریی بڕیارەکان و پێشبینییەکانی ڕێژەی سوو لەسەر طلا و کانزایییەکان لە ڕۆژی ڕووداوەکەدا جیا بکەرەوە."
+   ],
+   "mistakes": [
+    "یەکزانینی ضریبی تیۆریی لێوار لەگەڵ بیتای ڕاستەقینەی پشک لە بازاڕی دابەزیدا.",
+    "جێگیر داناینی AISC لەو ماوەیەی کە هەڵاوسانی تێچووی کان بەرزە.",
+    "گەورەکردنی ڕێژەی یەک ڕۆژی پرنووسان بۆ تەواوی خولێکی دابەزیو.",
+    "گوێپێنەدانی پۆششی مەترسی فرۆشتنی داهاتووی کۆمپانیاکان کە هەستیاری بە طلا کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "All-In Sustaining Cost (AISC)",
+     "تێچووی کۆتاییپێکراوی بەردەوامی بەرهەمهێنانی هەر ئۆنسەیەک طلا لەخۆگرتی تێچووی نەخدی، سەرمایەگوزاریی ڕاگرتن و تێچووە گشتییەکان."
+    ],
+    [
+     "Operating Leverage",
+     "بەهێزکردنی کاریگەریی گۆڕانکاریی نرخی بەرهەم لەسەر سوو بەهۆی پشکی بەرزی تێچووە جێگیرەکان."
+    ],
+    [
+     "Gold Beta",
+     "هەستیاریی بەهای پشکە کانزایییەکان بە بەهای نرخی طلا کە بەپێی بەڵگەکان لە کات و ئاراستەی جووڵەدا جێگیر نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1530,5 +1686,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:33:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:33:52+00:00"
+  }
  }
 }

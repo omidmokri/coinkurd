@@ -428,6 +428,172 @@
      "سبدی که اندازهٔ ریسک خود را به نسبت معکوس نوسان اخیر تنظیم می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Hedging Strategies for Carry Positions in Rising Volatility Regimes",
+   "dek": "A theoretical and practical guide to dynamic carry trade hedging: learn why carry returns suffer during rising volatility regimes and how to quantify downside risk on today's USD/JPY data using volatility-based scaling, option hedging, and price thresholds.",
+   "sections": [
+    {
+     "h": "Context: BOJ Rate Hike and the Yen in the Intervention Zone",
+     "t": [
+      "The Bank of Japan raised its policy interest rate from 1.25 to 1.50 percent on December 18, 2026, with the rate taking effect on December 21; the board vote was 7 to 2. In the same week, the Federal Reserve target range was reported at 4.0 to 4.25 percent.",
+      "Despite this hike, the yen fell below 162 against the dollar on December 16, near the level that had previously triggered intervention, during which Japan and the US had conducted coordinated purchases of over 15 trillion yen. According to data, USD/JPY closed at 161.684 and the dollar index at 106.16.",
+      "BNY also reported that emerging market currency carry positions are at their lowest level since the first half of 2020, with the primary driver of pressure on the BRL, COP, and ZAR carry basket being the high level of realized volatility relative to implied volatility."
+     ]
+    },
+    {
+     "h": "Concept: Why Carry is Vulnerable to Volatility and What Dynamic Hedging Is",
+     "t": [
+      "In a carry trade, a trader borrows a low-yielding currency (like the yen) and invests in a high-yielding currency to capture the interest rate differential. Its return distribution exhibits negative skewness: small, continuous gains and large, sudden losses when positions are unwound simultaneously.",
+      "Dynamic hedging means adjusting position size or hedges as the risk regime changes, rather than doing so once and for all. Its three main tools are volatility-based position sizing, buying out-of-the-money options for downside protection, and position reduction rules based on liquidity signals and global volatility.",
+      "The key point is that every hedge has a cost, and a portion of the carry return is actually a reward for bearing this downside risk; the goal is not to eliminate risk entirely, but to control its magnitude."
+     ]
+    },
+    {
+     "h": "Research Evidence: Downside Risk, Global Volatility, and Volatility Management",
+     "t": [
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that the movement of high-yielding currencies relative to low-yielding ones exhibits negative skewness, driven by the sudden unwinding of carry trades during periods of declining risk appetite and funding liquidity; funding liquidity measures predict future currency movements.",
+      "Menkhoff et al. (2012) demonstrated that high-yielding currencies have a negative relationship with global foreign exchange volatility shocks, a factor explaining over 90 percent of the cross-sectional returns of five carry baskets; carry performs particularly poorly during market turmoil.",
+      "Jurek (2014), using out-of-the-money option data, showed that the downside risk premium accounts for at most one-third of the excess carry return in G10 currencies; meaning that even after downside hedging, the bulk of the return remains. Moreira and Muir (2017) also showed that baskets taking less risk in high volatility exhibit higher Sharpe ratios."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Dynamic Hedging",
+     "t": [
+      "First layer, variance scaling: position size is adjusted inversely proportional to the square of current volatility, with a defined cap to prevent excessive leverage during calm periods.",
+      "Second layer, downside protection: purchasing out-of-the-money options in the opposite direction (for USD/JPY carry, USD/JPY put options), the cost of which consumes a portion of the carry return.",
+      "Third layer, event thresholds: the distance of price from official intervention levels and policy rate changes are measured in terms of \"months of carry income\".",
+      "Realized volatility exceeding implied volatility, as reported by BNY, is a sign that option protection has become cheaper relative to actual risk."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: USD/JPY Carry with a Hypothetical Nominal of One Million Dollars",
+     "t": [
+      "Step 1, carry income: the difference between the upper bound of the Fed range of 4.25 percent and the new Japanese rate of 1.50 percent is 2.75 percentage points. For a hypothetical nominal of 1000000 USD, the gross annual income is 27500 USD and monthly is approximately 2291.67 USD.",
+      "Step 2, currency break-even: a yen appreciation of 2.75 percent wipes out the entire year's income; meaning USD/JPY moves from 161.684 to approximately 157.238. The distance of price to the 160 level is only 0.01042 or 1.042 percent, equivalent to 0.379 of annual income or about 4.55 months of carry income.",
+      "Step 3, variance scaling with VIX as a proxy for global volatility and a hypothetical baseline of 20: last week's VIX was around 24.61 and the coefficient (20 divided by 24.61) squared equaled 0.6604, meaning a nominal of 660400 USD and an annual income of 18161 USD. With today's VIX of 17.0, the coefficient is 1.384, but with a hypothetical cap of 1, the nominal does not exceed 1000000 USD.",
+      "Step 4, downside hedge budget: if the hedging cost equals Jurek's upper estimate of one-third of the return, out of 2.75 percentage points, about 0.917 goes to hedging and 1.833 percentage points remain."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Policy rates do not equal true funding rates; the repo rate and forward FX swap points determine actual carry income. VIX is also merely a proxy for global volatility and does not directly measure USD/JPY's own volatility.",
+      "Official intervention or a sudden shift in monetary policy can wipe out months of carry income in a single session and breach stop-losses with price gaps; volatility scaling reacts after a shock, not before it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Adjust the interest rate differential with actual funding rates and swap points.",
+    "Calculate currency break-even in terms of months of carry income.",
+    "Establish the volatility scaling rule with a predefined leverage cap.",
+    "Compare the cost of downside protection with carry returns and budget accordingly.",
+    "Monitor the distance of price from official intervention levels.",
+    "Track funding liquidity signals and global volatility simultaneously."
+   ],
+   "mistakes": [
+    "Viewing carry as fixed income without accounting for negative skewness.",
+    "Increasing size during calm periods without a leverage cap.",
+    "Eliminating protection entirely due to cost, or over-hedging to the point of destroying the entire return.",
+    "Ignoring intervention risk near sensitive price levels."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "Borrowing a low-yielding currency and investing in a high-yielding currency to capture the interest rate differential."
+    ],
+    [
+     "Crash Risk Premium",
+     "The portion of carry return that is a reward for bearing sudden losses, measured via option hedging."
+    ],
+    [
+     "Volatility-Managed Portfolio",
+     "A basket that adjusts its risk size inversely relative to recent volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژیی هێجینگی دینامیکی بۆ پۆزیشنی هەڵگرتن (Carry Trade) لە کاتی بەرزبوونەوەی نوسانەکاندا",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ هێجینگی دینامیکی لە مامەڵەی هەڵگرتندا (Carry Trade): فێربە بۆچی قازانجی هەڵگرتن لە کاتی بەرزبوونەوەی نوسانەکاندا زیانی پێ دەگات و چۆن بە پێوانەکردن لەسەر بنەمای نوسان، هێجینگی ئۆپشن و ئاستەکانی نرخ، مەترسی دابەزین لەسەر داتای ئەمڕۆی USD/JPY بە شێوەی چەندێتی کەم بکەینەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی ڕێژەی سوودی بانکی ژاپۆن و یەن لە سنووری دەستێوەرداندا",
+     "t": [
+      "بانکی ناوەندیی ژاپۆن لە ١٨ی دیسەمبەری ٢٠٢٦ ڕێژەی سوودی بنەڕەتی لە ١.٢٥ بۆ ١.٥٠٪ بەرز کردەوە و ئەم ڕێژەیە لە ٢١ی دیسەمبەرەوە جێبەجێ دەکرێت؛ دەنگی ئەنجوومەنەکە ٧ بە ٢ بوو. لە هەمان هەفتەدا مەودای ئامانجی فیدراڵ ڕیزێڤ ٤.٠ بۆ ٤.٢٥٪ ڕاگەیەندرا.",
+      "سەرەڕای ئەم بەرزبوونەوەیە، یەن لە ١٦ی دیسەمبەردا بۆ خوار ١٦٢ بەرامبەر دۆلار دابەزی، نزیک لەو ئاستەی کە پێشتر دەستێوەردانی چالاک کردبوو؛ لەو دەستێوەردانەدا ژاپۆن و ئەمریکا زیاتر لە ١٥ تریلیۆن یەنیان بە هاوئاهەنگی کڕیبوو. بەپێی داتای سایتەکە USD/JPY لەسەر ١٦١.٦٨٤ و شاخصی دۆلار لەسەر ١٠٦.١٦ داخراوە.",
+      "BNY هەروەها ڕایگەیاندووە کە پۆزیشنی هەڵگرتنی دراوە تازەپێگەیشتووەکان لە لاوازترین ئاستدایە لە نیوەی یەکەمی ٢٠٢٠ەوە و هۆکاری سەرەکی گوشار بۆ سەر سەبەتەی هەڵگرتنی BRL، COP و ZAR، بەرزی نوسانی ڕاستەقینە بەراورد بە نوسانی گریمانەیی بووە."
+     ]
+    },
+    {
+     "h": "چەمک: بۆچی هەڵگرتن بەرامبەر بە نوسان لاوازە و هێجینگی دینامیکی چییە",
+     "t": [
+      "لە مامەڵەی هەڵگرتندا، مامەڵەکار دراوێکی سوودکەم (وەک یەن) قەرز دەکات و لە دراوێکی سوودبەرزدا وەبەرهێنان دەکات بۆ ئەوەی جیاوازی ڕێژەی سوودەکە بەدەست بهێنێت. دابەشبوونی قازانجەکەی چەماوەیی نەرێنییە: قازانجی بچووک و بەردەوام، و زیانی گەورە و لەناکاو لە کاتی داخستنی هاوکاتی پۆزیشنەکاندا.",
+      "هێجینگی دینامیکی (Dynamic Hedging) واتە قەبارە یان هێجینگی پۆزیشن بەپێی گۆڕانی ڕژێمی مەترسی ڕێکبخرێت، نەک تەنها جارێک بۆ هەمیشە. سێ ئامرازە سەرەکییەکەی بریتین لە: پێوانەکردنی قەبارە بەپێی نوسان، کڕینی ئۆپشنی دەرەوەی پارە (Out-of-the-money) بۆ هێجینگی دابەزین، و یاساکانی کەمکردنەوەی پۆزیشن بەپێی نیشانەکانی نەختینەیی و نوسانی جیهانی.",
+      "خاڵی سەرەکی ئەوەیە کە هەر هێجینگێک تێچووی هەیە و بەشێک لە قازانجی هەڵگرتن لە ڕاستیدا پاداشتی قبوڵکردنی هەر ئەم مەترسییەی دابەزینەیە؛ ئامانج، سڕینەوەی تەواوی مەترسی نییە بەڵکو کۆنترۆڵکردنی قەبارەکەیەتی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: مەترسی دابەزین، نوسانی جیهانی و بەڕێوەبردنی نوسان",
+     "t": [
+      "Brunnermeier، Nagel و Pedersen (٢٠٠٨) نیشانیاندا کە جووڵەی دراوە سوودبەرزەکان بەرامبەر بە سوودکەمەکان چەماوەیی نەرێنییان هەیە و ئەمە دەگەڕێتەوە بۆ داخستنی لەناکاوی مامەڵەکانی هەڵگرتن لە ماوەکانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی دابینکردنی دارایی؛ پێوەرەکانی نەختینەیی دابینکردنی دارایی جووڵەی داهاتووی دراوەکان پێشبینی دەکەن.",
+      "Menkhoff و هاوکارانی (٢٠١٢) نیشانیاندا کە دراوە سوودبەرزەکان لەگەڵ شۆکەکانی نوسانی جیهانی بازاڕی دراودا پەیوەندی نەرێنییان هەیە و ئەم هۆکارە زیاتر لە ٩٠٪ی قازانجی کاتیی پێنج سەبەتەی هەڵگرتن ڕوون دەکاتەوە؛ هەڵگرتن بەتایبەت لە کاتی ئاڵۆزی بازاڕدا ئەنجامی لاوازی دەبێت.",
+      "Jurek (٢٠١٤) بە داتای ئۆپشنەکانی دەرەوەی پارە نیشانی دا کە پاداشتی مەترسی دابەزین بەرزترین ئاستی یەک لەسەر سێی قازانجی زیادەی هەڵگرتنە لە دراوەکانی G10؛ واتە تەنانەت دوای هێجینگی دابەزینیش، بەشێکی زۆری قازانجەکە دەمێنێتەوە. Moreira و Muir (٢٠١٧)یش نیشانیاندا ئەو سەبەتانەی کە لە نوسانی بەرزدا مەترسی کەمتر هەڵدەگرن، ڕێژەی شارپی بەرزتریان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی هێجینگی دینامیکی",
+     "t": [
+      "چینی یەکەم، پێوانەکردنی ڤاریانس: قەبارەی پۆزیشن بەپێی پێچەوانەی دووجای نوسانی ئێستا ڕێکبخرێت، لەگەڵ سەقفێکی دیاریکراو بۆ ئەوەی لە ماوە ئارامەکاندا ئەگەر (Leverage) زۆر نەبێت.",
+      "چینی دووەم، هێجینگی دابەزین: کڕینی ئۆپشنی دەرەوەی پارە لە ئاڕاستەی پێچەوانەدا (بۆ هەڵگرتنی دۆلار/یەن، ئۆپشنی فرۆشتنی USD/JPY) کە تێچووەکەی بەشێک لە قازانجی هەڵگرتنەکە دەبات.",
+      "چینی سێیەم، ئاستەکانی ڕووداو: مەودای نرخ لە ئاستەکانی دەستێوەردانی فەرمی و گۆڕانی ڕێژە سیاسییەکان بەپێی «چەند مانگ داهاتی هەڵگرتن» بپێورێت.",
+      "نوسانی ڕاستەقینەی بەرزتر لە گریمانەیی، وەک ئەوەی BNY ڕایگەیاندووە، نیشانەیەکە کە هێجینگی ئۆپشن بەرامبەر بە مەترسی ڕاستەقینە هەرزانتر بووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەڵگرتنی دۆلار/یەن بە سەرمایەیەکی گریمانەیی یەک ملیۆن دۆلار",
+     "t": [
+      "هەنگاوی ١، داهاتی هەڵگرتن: جیاوازی سەقفی مەودای فیدراڵ ڕیزێڤ ٤.٢٥٪ و ڕێژەی نوێی ژاپۆن ١.٥٠٪ یەکسانە بە ٢.٧٥ یەکەی سەدی. بۆ سەرمایەی گریمانەیی ١٠٠٠٠٠٠ دۆلار، داهاتی ساڵانەی گشتی ٢٧٥٠٠ دۆلار و مانگانە نزیکەی ٢٢٩١.٦٧ دۆلارە.",
+      "هەنگاوی ٢، سەربەسەری دراوی: بەهێزبوونی یەن بە ڕێژەی ٢.٧٥٪ کۆی داهاتی یەک ساڵ لەناو دەبات؛ واتە USD/JPY لە ١٦١.٦٨٤ بۆ نزیکەی ١٥٧.٢٣٨. مەودای نرخ تا ئاستی ١٦٠ تەنها ٠.٠١٠٤٢ یان ١.٠٤٢٪ە، بەرامبەر بە ٠.٣٧٩ی داهاتی ساڵانە یان نزیکەی ٤.٥٥ مانگ داهاتی هەڵگرتن.",
+      "هەنگاوی ٣، پێوانەکردنی ڤاریانس بە VIX وەک جێگرەوەی نوسانی جیهانی و بنەمای گریمانەیی ٢٠: VIXی هەفتەی پێشوو نزیکەی ٢٤.٦١ بوو و کۆفیسیێنتەکە (٢٠ دابەشکردنی ٢٤.٦١) بە توانای ٢ یەکسان بوو بە ٠.٦٦٠٤، واتە سەرمایەی ٦٦٠٤٠٠ دۆلار و داهاتی ساڵانەی ١٨١٦١ دۆلار. بە VIXی ئەمڕۆ ١٧.٠ کۆفیسیێنتەکە ١.٣٨٤ە، بەڵام بە سەقفی گریمانەیی ١ سەرمایەکە لە ١٠٠٠٠٠٠ دۆلار بەرزتر نابێتەوە.",
+      "هەنگاوی ٤، بودجەی هێجینگی دابەزین: ئەگەر تێچووی هێجینگ بە ئەندازەی سەقفی پێشبینیکراوی Jurek واتە یەک لەسەر سێی قازانج بێت، لە ٢.٧٥ یەکەی سەدی نزیکەی ٠.٩١٧ بۆ هێجینگ خەرج دەکرێت و ١.٨٣٣ یەکەی سەدی دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ڕێژە سیاسییەکان یەکسان نین بە ڕێژەی ڕاستەقینەی دابینکردنی دارایی؛ ڕێژەی ڕیپۆ و خاڵەکانی سووپی داهاتووی دراو، داهاتی ڕاستەقینەی هەڵگرتن دیاری دەکەن. VIXیش تەنها جێگرەوەی نوسانی جیهانییە و نوسانی خودی USD/JPY بە ڕاستەوخۆ ناپێوێت.",
+      "دەستێوەردانی فەرمی یان گۆڕانی لەناکاوی سیاسەتی دراویی دەتوانێت لە یەک دانیشتندا چەند مانگ داهاتی هەڵگرتن لەناو ببات و سنووری زیان بە کەلێنی نرخ تێپەڕێنێت؛ پێوانەکردنی نوسان دوای بازدان کاردانەوە نیشان دەدات، نەک پێش ئەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازی ڕێژەی سوود لەگەڵ ڕێژە ڕاستەقینەکانی دابینکردنی دارایی و خاڵەکانی سووپ بگونجێنە.",
+    "سەربەسەری دراوی بەپێی مانگەکانی داهاتی هەڵگرتن حیساب بکە.",
+    "یاسای پێوانەکردنی نوسان لەگەڵ سەقفی ئەگەری پێشوەختە دیاری بکە.",
+    "تێچووی هێجینگی دابەزین لەگەڵ قازانجی هەڵگرتن بەراورد بکە و بودجەی بۆ دابنێ.",
+    "مەودای نرخ لە ئاستەکانی دەستێوەردانی فەرمی چاودێری بکە.",
+    "نیشانەکانی نەختینەیی دابینکردنی دارایی و نوسانی جیهانی بە هاوکاتی بەدواداچوون بکە."
+   ],
+   "mistakes": [
+    "تەماشاکردنی هەڵگرتن وەک داهاتی جێگیر بەبێ لەبەرچاوگرتنی چەماوەیی نەرێنی.",
+    "بەرزکردنەوەی قەبارە لە ماوە ئارامەکاندا بەبێ سەقفی ئەگەر.",
+    "سڕینەوەی تەواوی هێجینگ بەهۆی تێچوو، یان هێجینگی تەواو کە کۆی قازانجەکە لەناو ببات.",
+    "پشتگوێخستنی مەترسی دەستێوەردان لە نزیک ئاستە هەستیارەکانی نرخ."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "قەرزکردنی دراوی سوودکەم و وەبەرهێنان لە دراوی سوودبەرز بۆ بەدەستهێنانی جیاوازی ڕێژەی سوود."
+    ],
+    [
+     "Crash Risk Premium",
+     "بەشێک لە قازانجی هەڵگرتن کە پاداشتی قبوڵکردنی زیانە لەناکاوەکانە و بە هێجینگی ئۆپشن پێوانە دەکرێت."
+    ],
+    [
+     "Volatility-Managed Portfolio",
+     "سەبەتەیەک کە قەبارەی مەترسییەکەی بە ڕێژەی پێچەوانەی نوسانی ئەم دواییە ڕێکدەخات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2146,5 +2312,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:59+00:00"
+  }
  }
 }

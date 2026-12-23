@@ -374,6 +374,87 @@
      "استفادهٔ مکرر از یک مجموعه داده برای انتخاب مدل که نتایج درون‌نمونه‌ای را بیش از واقع خوب نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Filtering Strategies for Moving Average Crossovers with Volatility Regimes",
+   "dek": "Learn how to condition moving average crossover signals on the volatility regime using three quantitative tools (a volatility-dependent confirmation band, VIX-based regime classification, and exposure scaling), along with step-by-step calculations on S&P 500 and VIX data for December 2026.",
+   "sections": [
+    {
+     "h": "Context: The VIX spike to approximately 26 and its reversion to 17 within two weeks",
+     "t": [
+      "The S&P 500 dropped 11.6 percent from its October 6 record through November 20, and was still 9.5 percent below that record on December 10. On that same day, the Cboe Volatility Index (VIX) surged 26.5 percent to close around 26—a level sitting at the 93.8th percentile of the past year and well above the twelve-month average of roughly 18.5.",
+      "Ten trading days later, the picture reversed: the S&P 500 gained 3.33 percent in the week ending December 19 and, according to website data, closed up 5.22 percent weekly on December 21 at 7349.16, while the VIX dropped 30.92 percent weekly to 17.0. The Nasdaq 100 also rose 7.5 percent that week. Such a sharp reversal is precisely the environment where moving average crossover signals repeatedly generate false positives."
+     ]
+    },
+    {
+     "h": "Concept: Why a crossover rule does not perform uniformly across all regimes",
+     "t": [
+      "In its most common form, a moving average crossover is the crossing of the 50-day simple moving average over the 200-day moving average; an upward cross is called a \"golden cross\" and a downward cross a \"death cross.\" These signals sometimes fail to follow through, meaning the price reverses in the opposite direction after the crossover and the trader exits the position at a round-trip cost—a phenomenon known as a whipsaw.",
+      "A volatility regime is the relatively stable state of the market's risk level. In a high-volatility regime, the daily trading range is wider and prices are more likely to oscillate across moving averages; therefore, a fixed distance from the moving average that is meaningful in a calm regime becomes mere noise in a high-volatility regime. The idea behind the filter is to make both the signal acceptance threshold and the exposure size functions of the regime rather than fixed numbers."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Informational Content of the Rule, the Risk of Data Snooping, and the Value of Volatility Timing",
+     "t": [
+      "Brock, Lakonishok, and LeBaron (1992) tested moving average and trading range break rules on the Dow Jones from 1897 to 1986 using bootstrap methods and found that returns following buy signals are higher and less volatile than returns following sell signals, and that returns following sell signals were negative. This volatility asymmetry itself indicates that signals are generated in distinct volatility regimes.",
+      "Sullivan, Timmermann, and White (1999) revisited that study using White's Reality Check test, expanded the universe of 26 initial rules, and evaluated the data snooping effect across 100 years of daily data. The practical takeaway is that every new filter applied to a crossover rule adds a new parameter to the search space, and in-sample results must be adjusted for this bias.",
+      "Moreira and Muir (2017) demonstrated that portfolios taking less risk during high volatility exhibit large alphas and higher Sharpe ratios because volatility changes are not offset by proportional changes in expected returns. Ang and Bekaert (2002) also showed through a regime-switching model that market correlations increase in high-volatility bear markets; and Hurst, Ooi, and Pedersen (2017), despite the persistent profitability of trend following over 137 years, remind us that during periods of high correlation there are fewer genuinely distinct trends available to exploit."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Three-Layer Filter for Crossover Signals",
+     "t": [
+      "First layer, regime classification: Calculate the ratio of the current VIX to its twelve-month average. Consider a ratio above 1 as a high-volatility regime and below 1 as a normal regime; the VIX percentile over the past year serves as a useful supplementary metric.",
+      "Second layer, volatility-dependent confirmation band: Accept a crossover signal only when the price has moved away from the long-term moving average by at least a multiple of the daily volatility; this band automatically widens in a high-volatility regime and filters out a portion of whipsaws.",
+      "Third layer, scaling instead of on/off: Set the trend position weight equal to the ratio of the target volatility to the current volatility so that it decreases during peak fear and increases during calm periods—the exact mechanism of volatility-managed portfolios.",
+      "Validation: Determine the band multiplier and target volatility prior to testing and evaluate them on out-of-sample data to prevent the filter from becoming a data-snooping tool."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: S&P 500 and VIX in December 2026",
+     "t": [
+      "Step 1, regime classification: The ratio of the VIX to its twelve-month average was 1.41 on December 10 (high-volatility regime) and reached 0.92 on December 21 with a VIX of 17.0 (normal regime). Therefore, two crossover signals generated on these two dates are not weighted equally in our filter.",
+      "Step 2, confirmation band width: Daily implied volatility is approximately equal to the VIX divided by the square root of 252 trading days, which equals 15.87. This figure was 1.64 percent on December 10 and 1.07 percent on December 21. Assuming a multiplier of 2, the price must move away from the 200-day moving average by 3.28 percent in the high-volatility regime and by only 2.14 percent in the normal regime for the signal to be accepted.",
+      "Step 3, position weight: Assuming a target volatility of 15 (expressed in VIX units), the trend position weight would have been 0.58 on December 10 and 0.88 on December 21.",
+      "Step 4, impact on a hypothetical $100,000 portfolio: If the raw rule had completely closed the position following the autumn decline, it would not have captured the 5.22 percent weekly gain. The filtered version would have generated a profit of approximately $3,027.6 with a weight of 0.58 and about $4,593.6 with a weight of 0.88. The reverse is also true: had the decline continued, the loss would have been proportionally smaller than a full position."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The VIX is the implied volatility of the S&P 500, not the realized volatility of an individual stock or index; for the Nasdaq 100 or single stocks, the volatility of the asset itself must be substituted. Furthermore, converting the VIX to daily volatility using the square root of time is an approximation that loses accuracy during price-gap days.",
+      "Each filter layer introduces a new time lag to the signal; a wide band reduces whipsaws but also misses a portion of the beginning of a true trend. The balance between the two can only be revealed by out-of-sample testing.",
+      "In high-volatility regimes, asset correlations increase and diversification across multiple trend rules performs less effectively than expected; volatility scaling does not eliminate tail risk, it merely scales it down. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Prior to interpreting any crossover, record the volatility regime using the ratio of the VIX to its twelve-month average.",
+    "Construct the confirmation band width from the daily volatility of the asset itself rather than a fixed percentage.",
+    "Determine the position weight using the ratio of the target volatility to the current volatility.",
+    "Fix the band multiplier and target volatility prior to testing.",
+    "Maintain separate whipsaw statistics for each regime."
+   ],
+   "mistakes": [
+    "Using a fixed percentage distance across all regimes.",
+    "Optimizing multiple filter parameters on the exact same dataset used to report the results.",
+    "Substituting the VIX for the actual volatility of assets that are more volatile than the S&P 500.",
+    "Completely shutting down exposure during peak fear right before sharp reversals."
+   ],
+   "terms": [
+    [
+     "Whipsaw",
+     "A signal that fails to follow through after being generated, causing the price to reverse in the opposite direction."
+    ],
+    [
+     "Volatility Regime",
+     "The relatively stable state of the market's volatility level, classified using metrics such as the VIX."
+    ],
+    [
+     "Data Snooping",
+     "Repeatedly using a single dataset for model selection, which makes in-sample results appear unrealistically favorable."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2106,5 +2187,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:03+00:00"
+  }
  }
 }

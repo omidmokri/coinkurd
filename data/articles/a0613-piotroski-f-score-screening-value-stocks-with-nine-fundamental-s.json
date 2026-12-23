@@ -400,6 +400,96 @@
      "سهمی که به دلیل ضعف بنیادیِ واقعی ارزان است و ارزانی آن به بازگشت قیمت منجر نمی‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Piotroski F-Score: Screening Value Stocks with Nine Fundamental Criteria",
+   "dek": "Learn how the Piotroski F-Score separates healthy value stocks from \"value traps\" using nine binary tests on profitability, financial structure, and operating efficiency, and how to calculate it step by step using a company's financial statements.",
+   "sections": [
+    {
+     "h": "Context: The Rebound of Value Stocks at the End of 2026",
+     "t": [
+      "According to AAII on December 17, 2026, the Russell 1000 Value Index has outperformed the Russell 1000 Growth Index by more than 28 percentage points. However, the price-to-earnings (P/E) ratio of the value index stood at 17.0 at the end of November, only 5.0 percent lower than the growth index's P/E of 17.9; meaning that \"cheapness\" of the value group is no longer a strong standalone differentiator.",
+      "At the broader market level, FactSet reported the 12-month forward P/E ratio of the S&P 500 at 16.9, which is lower than the 5-year average of 19.7 and the 10-year average of 19.1. According to the site's data, the S&P 500 closed at 7349.16 points and the Russell 2000 at 2695.66 points on December 21, with one-year returns of 8.48 and 7.49 percent.",
+      "When valuations tighten, the value investor's primary question shifts from \"Which stock is cheap?\" to \"Which cheap stock is fundamentally sound?\" The F-Score is designed precisely to answer this question."
+     ]
+    },
+    {
+     "h": "Concept: Nine Binary Signals in Three Groups",
+     "t": [
+      "Joseph Piotroski defined the aggregate F-Score as the \"sum of nine binary signals.\" Each signal receives a 1 if it gives good news and 0 otherwise; thus, the score ranges from 0 to 9 and is applied only to companies with a high Book-to-Market (BM) ratio.",
+      "Profitability (four signals): positive Return on Assets (ROA), positive Operating Cash Flow (CFO), an increase in ROA compared to the previous year, and CFO being greater than ROA; the last signal measures earnings quality and the role of accruals.",
+      "Leverage, liquidity, and source of funds (three signals): a decrease in the long-term debt ratio, an improvement in the current ratio, and no issuance of new common stock in the past year.",
+      "Operating efficiency (two signals): an increase in the gross profit margin and an increase in asset turnover. The economic logic is simple: a cheap stock whose profitability, liquidity, and efficiency are improving is less likely to be caught in a \"value trap.\""
+     ]
+    },
+    {
+     "h": "Research Evidence: From Piotroski's 23 Percent to the Decline of the Value Factor",
+     "t": [
+      "Piotroski (2000, Journal of Accounting Research), in a sample of 14,043 high-BM companies over 21 years, showed that less than 44 percent of these companies generate positive excess returns over the market in the two years following portfolio formation; meaning that the average return of the value group is driven by a minority of winners.",
+      "In the same study, the one-year market-adjusted mean return for high F-Score companies was 0.134 and for low-score companies was -0.096, with the 0.230 difference reported as significant at the 1 percent level. The strategy of buying expected winners and shorting losers yielded a 23 percent annual return between 1976 and 1996, and selecting strong companies increased the average return of the value portfolio by at least 7.5 percent annually.",
+      "The foundation of this work is the finding by Fama and French (1992, Journal of Finance) regarding the role of BM in cross-sectional returns. Their methodological point is vital for us: they matched accounting data for fiscal year t-1 with returns from July of year t to June of t+1, considering a minimum 6-month lag to be conservative so that information predating the returns was genuinely available.",
+      "Novy-Marx (2013, Journal of Financial Economics) showed that profitability measured by gross profits-to-assets has roughly the same power as BM in explaining returns; this result aligns with the logic of F-Score's first group.",
+      "However, Arnott et al. (2021, Financial Analysts Journal) recall that the Fama-French value factor (HML) experienced a 55 percent decline from 2007 to mid-2020, part of which is attributed to the inability of book value to measure intangible assets. Therefore, the F-Score is also built on a foundation that itself can underperform for years."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Two-Stage Screen Without Look-Ahead Bias",
+     "t": [
+      "Stage One, the value universe: Sort companies by BM and keep only the top decile or quintile. The F-Score is designed for this universe, and applying it to the entire market alters its core statistical meaning.",
+      "Stage Two, scoring: Calculate the nine signals using only published financial statements. Like Fama and French, allow a reporting lag between the fiscal year-end and the decision date to avoid look-ahead bias.",
+      "Stage Three, relative interpretation: A high score implies \"signs of further improvement\" rather than a \"risk-free stock.\" The 0.230 gap in the original research represents group averages and provides no guarantee for individual stocks.",
+      "Combining the F-Score with Novy-Marx's gross profitability metric adds two independent layers of \"quality\" to the value screen and reduces sole reliance on book value."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Scoring a Hypothetical Company",
+     "t": [
+      "First, let us quantify today's valuation tightness. The relative P/E difference between the two Russell 1000 indices is obtained by dividing the spread between 17.9 and 17.0 by 17.9: about 5.0 percent. The forward P/E discount of the S&P 500 relative to its 5-year average is also about 14.2 percent.",
+      "Now consider a hypothetical high-BM company: beginning-of-year assets of 1000 million USD, net income of 60 and operating cash flow of 90 million USD, and previous year's ROA of 4.5 percent (all hypothetical). ROA is 6.0 percent and CFO-to-assets is 9.0 percent; both are positive (two points). The change in ROA is 1.5 percentage points and positive (third point). Accruals are negative 3.0 percent of assets, meaning CFO is greater than income (fourth point).",
+      "Second and third groups (hypothetical): the long-term debt-to-assets ratio dropped from 30 to 28 percent (a 2-unit decrease, one point), the current ratio fell from 1.5 to 1.4 (a -0.1 change, no point), no new stock was issued (one point), the gross margin rose from 32 to 35 percent (a 3-unit increase, one point), and asset turnover declined from 0.90 to 0.88 (a -0.02 change, no point).",
+      "The sum of the nine signals is 7: five points from the first and second groups, one point for no stock issuance, and one point for the margin. This hypothetical company sits in the upper half of the 0-to-9 spectrum, but exhibits two weaknesses in liquidity and efficiency, showing that a high score does not mean perfection. For comparison, the mean return gap between the high and low groups in the original research was 0.230, derived from 0.134 and the absolute value of -0.096; a historical figure, not a forecast."
+     ]
+    },
+    {
+     "h": "Execution Risks and Mistakes to Avoid",
+     "t": [
+      "Piotroski's 23 percent return belongs to the 1976–1996 period and to a long-short strategy; transaction costs, short-selling constraints, and the low liquidity of small value stocks can wipe out a large portion of it.",
+      "The 55 percent drop in the value factor up to mid-2020 indicates that any book value-based screen may lag the market for years; managing position size and diversification is more important than the score itself.",
+      "Using data not yet published by the decision date artificially beautifies backtest results; observe the reporting lag of Fama and French. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have restricted the statistical universe strictly to high-BM stocks.",
+    "I have calculated all nine signals using only financial statements published by the decision date.",
+    "I have examined earnings quality by comparing CFO and ROA, rather than relying on net income alone.",
+    "I have extracted new stock issuances and leverage changes from the footnotes of the financial statements.",
+    "I have evaluated the liquidity and transaction costs of the selected stocks prior to drawing any conclusions."
+   ],
+   "mistakes": [
+    "Applying the F-Score to all market stocks instead of the value universe.",
+    "Treating a high score as a definitive signal for a single stock.",
+    "Ignoring accruals and relying solely on accounting earnings.",
+    "Extrapolating historical research returns into the future without accounting for costs and value factor drawdown periods."
+   ],
+   "terms": [
+    [
+     "F-Score",
+     "The sum of nine fundamental binary signals defined by Piotroski to separate winners from losers among value stocks."
+    ],
+    [
+     "Book-to-Market (BM)",
+     "The book-to-market equity ratio; the classic metric of stock cheapness in the research of Fama and French."
+    ],
+    [
+     "Accruals",
+     "Accruals; the gap between accounting earnings and operating cash flow, a high magnitude of which calls earnings quality into question."
+    ],
+    [
+     "Value Trap",
+     "A stock that is cheap due to genuine fundamental weakness, where its cheapness does not lead to a price recovery."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1563,5 +1653,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:23+00:00"
+  }
  }
 }

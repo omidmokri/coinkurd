@@ -415,6 +415,176 @@
      "تجمع سررسید بدهی‌ها در یک بازهٔ زمانی که ریسک بازتأمین را بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Behavioral Analysis of the Russell 2000 Index in Credit Contraction Cycles",
+   "dek": "Understand why small-cap firms, characterized by lower collateral and shorter-term debt, are more sensitive during credit contraction cycles than large firms, and how to quantify the credit regime by combining Federal Reserve lending surveys, high-yield spreads, and today's Russell 2000 data.",
+   "sections": [
+    {
+     "h": "Context: Rate Hikes, Widening Spreads, and Bank Tightening for Small-Cap Companies",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised interest rates to the 4.00 to 4.25 percent range. Concurrently, according to Reuters reports, the U.S. high-yield bond spread has widened by 71 basis points since late October to 385, while the investment-grade bond spread increased by 15 basis points to 101.",
+      "At the lowest credit tier, the pressure is more acute: the yield premium demanded by investors to hold CCC-rated bonds instead of BB-rated ones reached 1150 basis points, the highest level in three years of data, whereas BB-rated bonds continue to trade at a spread of approximately 230 basis points.",
+      "The Federal Reserve's Senior Loan Officer Opinion Survey (SLOOS), last updated on November 2, 2026, indicates that commercial and industrial lending standards for large and medium-sized firms remained essentially unchanged, but tightened further for small firms, while loan demand weakened across all sizes.",
+      "Based on data recorded by the site, the Russell 2000 closed on December 21 at 2695.66 with a one-year return of 7.49 percent, while the S&P 500 closed at 7349.16 with a one-year return of 8.48 percent."
+     ]
+    },
+    {
+     "h": "Concept: The Credit Channel and Risk Asymmetry by Firm Size",
+     "t": [
+      "Incomplete capital market theories predict that the risk of small and large firms varies asymmetrically over the economic cycle. Small firms, possessing sparse collateral, suffer more from tighter credit market conditions in a recessionary regime than large, better-collateralized firms.",
+      "The credit spread itself comprises two components: a component reflecting firm-specific information regarding expected default, and a residual component termed the \"Excess Bond Premium.\" An increase in this premium signals a contraction in the risk-bearing capacity of the financial sector—precisely the channel that restricts small firms' access to credit.",
+      "Therefore, a \"credit contraction cycle\" must be understood as a regime identified by three hallmarks: tighter bank lending standards, widening high-yield spreads, and rising refinancing costs for maturing debt."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Small-Cap Equities Are More Sensitive in Contractionary Regimes",
+     "t": [
+      "Perez-Quiros and Timmermann, using a flexible regime-switching econometric model, demonstrated that small firms exhibit the greatest risk asymmetry between recessionary and expansionary regimes, making their expected equity returns more sensitive to variables measuring credit market conditions.",
+      "Gilchrist and Zakrajsek, by decomposing credit spreads, showed that the excess bond premium component, rather than default risk alone, carries business cycle information.",
+      "Lopez-Salido, Stein, and Zakrajsek, utilizing U.S. data from 1929 to 2015, found that overheated credit market sentiment in year t-2 is associated with lower economic activity in years t and t+1, leading to a decrease in net debt issuance and an increase in net equity issuance in year t; thus, credit contraction arrives with a lag.",
+      "Cuffe-Dolfinden, Goldstein, and Martin demonstrated that theoretical variables explain only a limited portion of spread changes, with the remainder largely driven by a single common factor; hence, the market-wide spread acts as a proxy for the credit regime casting its shadow over all firms."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Three-Variable Credit Regime Dashboard for the Russell 2000",
+     "t": [
+      "Banking Variable: Track the direction of lending standards for small firms in the SLOOS separately from large firms; the divergence between the two signals a small-firm-specific credit channel.",
+      "Market Variable: Record the high-yield spread minus the investment-grade spread and the CCC-to-BB premium every week; the widening of the lower tail of credit typically occurs ahead of the broader market.",
+      "Refinancing Variable: According to Encore reports, new bonds are priced about 100 basis points more expensively than the replaced debt, and the maturity of speculative non-financial debt more than doubles from 2027 to 2028, reaching 588 billion USD.",
+      "Evaluate the relative performance of the Russell 2000 against the S&P 500 not in absolute terms, but conditional on the credit regime; the same reduction in earnings growth in a contractionary regime has a magnified impact on small-cap equities."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Relative Performance, Spreads, and the Refinancing Shock",
+     "t": [
+      "Step 1, Relative Performance: The difference in one-year returns between the Russell 2000 and the S&P 500 is -0.99, over one month -0.89, and over one week -2.35 percentage points, with the index ratio standing at 0.3668. Small-cap equities have lagged across all horizons.",
+      "Step 2, Credit Regime: The high-yield spread in late October was 314 basis points, and its gap with the investment-grade spread is now 284 basis points; the CCC-to-BB premium is approximately 5.0 times the total BB spread.",
+      "Step 3, Refinancing Shock for a Hypothetical Small Firm: Debt of 200 million USD with operating income of 40 million USD. With a financing cost of 2 percent, interest expense is 4 million USD and the interest coverage ratio is 10x; with refinancing nearing 10 percent, interest expense rises to 20 million USD and the interest coverage ratio drops to just 2x.",
+      "Step 4, Regime-Conditional Beta: If the hypothetical beta of the Russell 2000 relative to the S&P 500 is 1.4 in the contractionary regime and 1.1 in the normal regime, and the probability of the contractionary regime is estimated at 0.6 (hypothetical), the expected beta is 1.28; a hypothetical 5 percent drop in the S&P 500 translates to a 6.4 percent expected decline in the Russell 2000."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Historical testing on small-cap equities is vulnerable to survivorship bias: Shumway and Warther showed that the missing returns of delisted firms are on average large and negative, and after correcting for this bias with a -55 percent return, no evidence of a size effect in Nasdaq remains.",
+      "Credit signals operate with a lag, and spreads derive a large portion of their movement from local supply and demand; do not equate one week of spread widening with the onset of a contractionary regime.",
+      "Betas and regime probabilities in the hypothetical example are illustrative and serve only to demonstrate the mechanism, not the future direction of the index. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have tracked lending standards for small firms separately from large firms.",
+    "You have simultaneously recorded the high-yield spread, the investment-grade spread, and the CCC-to-BB premium.",
+    "You have incorporated the maturity wall and refinancing costs into your analysis.",
+    "You have measured the relative performance of the Russell 2000 across multiple time horizons.",
+    "You have adjusted historical data for survivorship bias."
+   ],
+   "mistakes": [
+    "Viewing small-cap weakness solely through the lens of valuation while ignoring the credit channel.",
+    "Relying on broad market spreads while neglecting the lower tail of the credit market.",
+    "Expecting an immediate economic reaction to credit contraction without accounting for lags.",
+    "Assuming the beta of small-cap equities remains constant across all regimes."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread that is not explained by firm-specific default risk and reflects the risk-bearing capacity of the financial sector."
+    ],
+    [
+     "SLOOS",
+     "The Federal Reserve's quarterly survey of senior bank loan officers regarding lending standards and loan demand."
+    ],
+    [
+     "Maturity Wall",
+     "The clustering of debt maturities within a specific timeframe that elevates refinancing risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پێنوێنی ڕاسڵ 2000 لە سووڕەکانی تەنگژەی قەرزدا",
+   "dek": "تێبگە کە بۆچی کۆمپانیا بچووکەکان، بە بارمتەی کەمتر و قەرزی کورتخایەنتر، لە سووڕەکانی تەنگژەی قەرزدا هەستیارترن لە کۆمپانیا گەورەکان و چۆن بە تێکەڵکردنی ڕاپرسیی قەرزدانی فیدراڵ ڕیزێڤ، سپریدی قەرزە پڕمەترسییەکان و داتای ئەمڕۆی ڕاسڵ 2000، ڕژێمی قەرز بە زمانی ژمارە دەرببڕیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی سوود، فراوانبوونی سپریدەکان و توندکردنەوەی بانکی بۆ کۆمپانیا بچووکەکان",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی دیسەمبەری 2026 ڕێژەی سوودی بۆ مەودای 4.00 تا 4.25 لەسەد بەرزکردەوە. هاوکات، بەپێی ڕاپۆرتی ڕۆیتەرز، سپریدی قەرزە پڕقازانجەکان (High Yield) لە ئەمریکا لە کۆتایی ئۆکتۆبەرەوە 71 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 385 و سپریدی قەرزە پلە وەبەرهێنانییەکان 15 خاڵی بنەڕەتی بەرز بووەتەوە و گەیشتووەتە 101.",
+      "لە نزمترین چینی قەرزدا پەستانەکە توندترە: ئەو قازانجەی وەبەرهێنەران بۆ هەڵگرتنی قەرزەکانی CCC لە جیاتی BB دەیانەوێت گەیشتە 1150 خاڵی بنەڕەتی، کە زۆرترین بڕە لە سێ ساڵی ڕابردوودا، لە کاتێکدا قەرزەکانی BB هێشتا بە سپریدی نزیکەی 230 خاڵی بنەڕەتی مامەڵەیان پێوە دەکرێت.",
+      "ڕاپرسیی بەڕێوەبەرانی باڵای قەرزدانی فیدراڵ ڕیزێڤ (SLOOS) کە دوایین جار لە 2ی نۆڤەمبەری 2026 نوێ کرایەوە، دەڵێت ستانداردەکانی قەرزی بازرگانی و پیشەسازی بۆ کۆمپانیا گەورە و مامناوەندەکان بە کردەوە نەگۆڕ ماونەتەوە، بەڵام بۆ کۆمپانیا بچووکەکان توندتر بوون و داواکاری بۆ قەرز بۆ هەموو قەبارەکان لاوازتر بووە.",
+      "لەسەر بنەمای ئەو داتایەی ماڵپەڕەکە تۆماری کردووە، ڕاسڵ 2000 لە 21ی دیسەمبەر لە 2695.66 خاڵ داخرا بە قازانجی ساڵانەی 7.49 لەسەد، لە کاتێکدا S&P 500 لە 7349.16 خاڵ و بە قازانجی ساڵانەی 8.48 لەسەد داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: کەناڵی قەرز و نایەکسانی مەترسی بەپێی قەبارەی کۆمپانیا",
+     "t": [
+      "تیۆرییەکانی بازاڕی سەرمایەی ناتەواو پێشبینی دەکەن کە مەترسی کۆمپانیا بچووک و گەورەکان لە درێژایی سووڕی ئابووریدا بە شێوەیەکی نایەکسان بگۆڕێت. کۆمپانیای بچووک بە بارمتەی کەمەوە، لە ڕژێمی پاشەکشەدا، لە دۆخی توندتری بازاڕی قەرز زیاتر لە کۆمپانیای گەورە و خاوەن بارمتەی باشتر زیانی پێ دەگات.",
+      "سپریدی قەرز خۆی دوو بەشی هەیە: بەشێک کە زانیاری تایبەتی کۆمپانیا دەربارەی نەدانی قەرز (نەکوڵ) نیشان دەدات و بەشە ماوەکەی کە پێی دەوترێت «قازانجی زیادەی قەرز» (Excess Bond Premium). بەرزبوونەوەی ئەم قازانجە کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی دارایی نیشان دەدات؛ واتە هەمان ئەو کەناڵەی کە دەستڕاگەیشتنی کۆمپانیا بچووکەکان بە قەرز سنووردار دەکات.",
+      "بۆیە «سووڕی تەنگژەی قەرز» دەبێت بە ڕژێمێک دابنرێت کە بە سێ نیشانە دەناسرێتەوە: توندتربوونی ستانداردی قەرزی بانکەکان، فراوانبوونی سپریدی قەرزە پڕمەترسییەکان و بەرزبوونەوەی تێچووی دابینکردنەوەی دارایی بۆ ئەو قەرزانەی کاتیان تەواو دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پشکە بچووکەکان لە ڕژێمی تەنگژەدا هەستیارترن",
+     "t": [
+      "پێرێز-کیرۆس و تیمەرمان بە مۆدێلێکی ئابووری-ژمێریاری نەرم و ڕژێمی نیشانیان دا کۆمپانیا بچووکەکان زۆرترین نایەکسانی مەترسییان لە نێوان ڕژێمی پاشەکشە و گەشەسەندن هەیە و هەر ئەمەش وادەکات قازانجی چاوەڕوانکراوی پشکەکانیان بۆ گۆڕاوەکانی پێوانی دۆخی بازاڕی قەرز هەستیارتر بێت.",
+      "گیلکریست و زاکارایشێک بە جیاکردنەوەی سپریدی قەرز نیشانیان دا کە بەشی قازانجی زیادەی قەرز، نەک تەنها مەترسی نەدانی قەرز، هەڵگری زانیاری سووڕی بازرگانییە.",
+      "لۆپێز-سالیدۆ، ستەین و زاکارایشێک بە داتاکانی 1929 تا 2015ی ئەمریکا بۆیان دەرکەوت کە هەستی گەرمی بازاڕی قەرز لە ساڵی t-2 لەگەڵ کەمبوونەوەی چالاکی ئابووری لە ساڵانی t و t+1 هاوڕێیە و بڵاوکردنەوەی پوختی قەرز لە ساڵی t کەم دەبێتەوە و بڵاوکردنەوەی پوختی پشک زیاد دەکات؛ واتە تەنگژەی قەرز بە دواکەوتنەوە دەگات.",
+      "کالین-دوفێرسن، گۆڵدشتاین و مارتین نیشانیان دا گۆڕاوە تیۆرییەکان تەنها بەشێکی سنوورداری گۆڕانکارییەکانی سپرید ڕوون دەکەنەوە و بەشە ماوەکەی بە شێوەیەکی سەرەکی لە هۆکارێکی هاوبەشی یەکگرتوو شوێن دەکەوێت؛ کەواتە سپریدی کۆی بازاڕ، نوێنەری ڕژێمی قەرزە کە سێبەر بەسەر هەموو کۆمپانیاکاندا دەکێشێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی سێ گۆڕاوەی ڕژێمی قەرز بۆ ڕاسڵ 2000",
+     "t": [
+      "گۆڕاوی بانکی: ئاراستەی ستانداردی قەرز بۆ کۆمپانیا بچووکەکان لە SLOOS بە جیا لە کۆمپانیا گەورەکان بەدواداچوون بکە؛ جیاوازی ئەم دووانە، نیشانەی کەناڵی قەرزی تایبەت بە کۆمپانیا بچووکەکانە.",
+      "گۆڕاوی بازاڕ: سپریدی پڕقازانج کەمکردنی سپریدی پلە وەبەرهێنان و قازانجی CCC بۆ BB هەموو هەفتەیەک تۆمار بکە؛ فراوانبوونی کۆتایی خوارەوەی قەرز بەزۆری پێش کۆی بازاڕ ڕوو دەدات.",
+      "گۆڕاوی دابینکردنەوە: بەپێی ڕاپۆرتی ئەنکورا، قەرزە نوێیەکان نزیکەی 100 خاڵی بنەڕەتی گرانتر لە قەرزە جێگرەوەکان نرخاندنیان بۆ دەکرێت و کاتی تەواوبوونی قەرزە نادارییە سفتەبازییەکان لە 2027 بۆ 2028 زیاتر لە دوو هێندە دەبێت و دەگاتە 588 ملیار دۆلار.",
+      "ئەنجامی ڕێژەیی ڕاسڵ 2000 بەرامبەر S&P 500 نەک بە شێوەی ڕەها، بەڵکو بە مەرجی ڕژێمی قەرز بپێوە؛ هەمان کەمبوونەوەی ڕێژەی گەشەی قازانج لە ڕژێمی تەنگژەدا کاریگەری گەورەتری لەسەر پشکە بچووکەکان هەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەنجامی ڕێژەیی، سپریدەکان و شۆکی دابینکردنەوە",
+     "t": [
+      "هەنگاوی 1، ئەنجامی ڕێژەیی: جیاوازی قازانجی ڕاسڵ 2000 و S&P 500 لە یەک ساڵدا -0.99، لە یەک مانگدا -0.89 و لە یەک هەفتەدا -2.35 خاڵی لەسەدییە و ڕێژەی دوو پێنوێنەکە 0.3668ە. پشکە بچووکەکان لە هەموو ئاسۆکاندا دواکەوتوون.",
+      "هەنگاوی 2، ڕژێمی قەرز: سپریدی پڕقازانج لە کۆتایی ئۆکتۆبەر 314 خاڵی بنەڕەتی بووە و مەودای لەگەڵ سپریدی پلە وەبەرهێنان ئێستا 284 خاڵی بنەڕەتییە؛ قازانجی CCC بۆ BB نزیکەی 5.0 هێندەی سپریدی کۆی BBیە.",
+      "هەنگاوی 3، شۆکی دابینکردنەوە بۆ کۆمپانیایەکی بچووکی گریمانەیی: قەرزی 200 ملیۆن دۆلار بە قازانجی کارکردنی 40 ملیۆن دۆلار. بە تێچووی دابینکردنی دارایی 2 لەسەد، تێچووی سوود 4 ملیۆن دۆلار و داپۆشینی سوود 10 هێندەیە؛ بە دابینکردنەوەی نزیکەی 10 لەسەد، تێچووی سوود 20 ملیۆن دۆلار و داپۆشینی سوود تەنها 2 هێندە دەبێت.",
+      "هەنگاوی 4، بێتا بە مەرجی ڕژێم: ئەگەر بێتای گریمانەیی ڕاسڵ 2000 بەرامبەر S&P 500 لە ڕژێمی تەنگژەدا 1.4 و لە ڕژێمی ئاساییدا 1.1 بێت و ئەگەری ڕژێمی تەنگژە 0.6 (گریمانەیی) مەزەندە بکرێت، بێتای چاوەڕوانکراو 1.28ە؛ دابەزینی گریمانەیی 5 لەسەدی S&P 500 بۆ دابەزینی چاوەڕوانکراوی 6.4 لەسەدی ڕاسڵ 2000 دەگۆڕدرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تاقیکردنەوەی مێژوویی لەسەر پشکە بچووکەکان بەرامبەر لایەنگری سڕینەوە لە بۆرسە لاوازە: شومۆی و وارتەر نیشانیان دا قازانجە ونبووەکانی کۆمپانیا سڕاوەکان بە تێکڕا گەورە و نەرێیین و دوای ڕاستکردنەوەی ئەم لایەنگرییە بە قازانجی -55 لەسەد، هیچ بەڵگەیەک بۆ بوونی کاریگەری قەبارە لە ناسدەکدا نامێنێتەوە.",
+      "سیگناڵەکانی قەرز بە دواکەوتنەوە کار دەکەن و سپریدەکان بەشێکی گەورەی جووڵەکەیان لە خستنەڕوو و داواکاری ناوخۆیی وەردەگرن؛ یەک هەفتە فراوانبوونی سپرید بە دەستپێکی ڕژێمی تەنگژە مەزانە.",
+      "بێتاکان و ئەگەری ڕژێم لە نموونەکەدا گریمانەیین و تەنها میکانیزمەکە نیشان دەدەن، نەک ئاراستەی داهاتووی پێنوێنەکە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە. ئومێد دەباغچی مکری"
+     ]
+    }
+   ],
+   "checklist": [
+    "ستانداردی قەرز بۆ کۆمپانیا بچووکەکانت بە جیا لە کۆمپانیا گەورەکان بەدواداچوون کردووە.",
+    "سپریدی پڕقازانج، سپریدی پلە وەبەرهێنان و قازانجی CCC بۆ BBت هاوکات تۆمار کردووە.",
+    "دیواری کاتی تەواوبوون و تێچووی دابینکردنەوەت لە شیکاریدا گونجاندووە.",
+    "ئەنجامی ڕێژەیی ڕاسڵ 2000ت لە چەند ئاسۆی کاتیدا پێواوە.",
+    "داتاکانی مێژووییت لە ڕووی لایەنگری سڕینەوە لە بۆرسە ڕاست کردووەتەوە."
+   ],
+   "mistakes": [
+    "بینینی لاوازی پشکە بچووکەکان تەنها لە ڕێگەی نرخاندنەوە و پشتگوێخستنی کەناڵی قەرز.",
+    "پشت بەستن بە سپریدی کۆ و غەفڵەت لە کۆتایی خوارەوەی بازاڕی قەرز.",
+    "چاوەڕوانی کاردانەوەی خێرای ئابووری بۆ تەنگژەی قەرز بەبێ لەبەرچاوگرتنی دواکەوتن.",
+    "گریمانەی جێگیربوونی بێتای پشکە بچووکەکان لە هەموو ڕژێمەکاندا."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپریدی قەرز کە بە مەترسی نەدانی قەرزی تایبەتی کۆمپانیا ڕوون ناکرێتەوە و توانای مەترسیهەڵگرتنی کەرتی دارایی نیشان دەدات."
+    ],
+    [
+     "SLOOS",
+     "ڕاپرسی وەرزی فیدراڵ ڕیزێڤ لە بەڕێوەبەرانی باڵای قەرزدانی بانکەکان دەربارەی ستانداردەکان و داواکاری قەرز."
+    ],
+    [
+     "Maturity Wall",
+     "کۆبوونەوەی کاتی تەواوبوونی قەرزەکان لە مەودایەکی کاتیدا کە مەترسی دابینکردنەوە بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1614,5 +1784,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:36+00:00"
+  }
  }
 }

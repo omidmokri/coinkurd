@@ -435,6 +435,98 @@
      "فاصلهٔ قیمت اجرای واقعی از قیمتی که هنگام ثبت سفارش دیده شده است."
     ]
    ]
+  },
+  "en": {
+   "title": "OCO and Bracket orders: Managing take-profit and stop-loss simultaneously",
+   "dek": "Learn how OCO and Bracket orders transform take-profit and stop-loss into a pre-committed decision, what research says about stop-loss and exit discipline, and where these tools fail in today's shallow and high-gap market.",
+   "sections": [
+    {
+     "h": "Context: Two-way volatility in a market with reduced depth",
+     "t": [
+      "Bitcoin closed at 48033.77 USD on December 22, 2026; the one-day return was 6.63% and the weekly return was 8.41%, while the one-month change is still -21.6%. The same asset had fallen 22.8% over two days on December 3 and 4. Such behavior means both take-profit and stop-loss are at risk of being triggered within a few days.",
+      "In the stock market, the volatility regime has also changed rapidly: the VIX index closed around 26 on December 10, with a recent peak near 36 on November 20, but reached 17 by December 21, with a one-month change of -52.63%; simultaneously, the S&P 500 rose 5.22% in one week.",
+      "During the year-end holiday week, volume and liquidity are lower; the bid-ask spread can widen, and a market order may be filled at a price further away than what the trader saw. These are precisely the conditions that test the quality of conditional order design."
+     ]
+    },
+    {
+     "h": "Concept: Two linked orders and a parent order",
+     "t": [
+      "A market order guarantees immediate execution but not the execution price; a limit order is executed only at the specified price or better; and a stop order becomes a market order once the price reaches the specified level.",
+      "An OCO (One-Cancels-Other) order links two exit orders: a limit order at the take-profit level and a stop order at the stop-loss level. Execution of either automatically cancels the other to prevent the position from being closed twice or unintentionally reversed.",
+      "A Bracket order goes one step further: the entry order is registered as a parent order, and the OCO pair is activated only after the entry is filled. Thus, entry, take-profit, and stop-loss are defined in a single decision before the trade begins.",
+      "If the stop-loss leg is defined as a stop-limit, the execution price is controlled, but if the price moves away from the specified limit, the order may not execute at all; in the case of a stop-market, the execution price can also deviate significantly from the stop price."
+     ]
+    },
+    {
+     "h": "Research evidence: Stop-loss, order clustering, and exit discipline",
+     "t": [
+      "Osler (2005) showed that when exchange rates reach levels where stop-loss orders are clustered, trends become unusually rapid; the reaction to stop-loss orders is larger and more persistent than the reaction to take-profit orders, and these orders sometimes trigger in waves, creating price cascades.",
+      "Kaminski and Lo (2014) showed that under the random walk hypothesis, a stop-loss rule always reduces expected returns, but in more realistic processes like momentum or regime switching, it can create a positive \"stop premium\"; in S&P futures from 1993 to 2011, some rules increased returns by up to 1.5%, reduced volatility by 5%, and improved the Sharpe ratio by up to 20%.",
+      "In the experiment by Fischbacher, Hoffmann, and Schudy (2017), the ability to use an automated stop-loss and take-profit order significantly reduced the disposition effect, but merely reminding participants of an exit plan had no such effect; meaning it is the prior and automated commitment that works.",
+      "Barber et al. (2009) showed that the aggregate portfolio of individuals loses 3.8 percentage points of performance annually, and almost all of this loss is attributable to aggressive orders. Handa and Schwartz (1996) also listed two risks of limit orders: unwanted execution after unfavorable news and non-execution."
+     ]
+    },
+    {
+     "h": "Analytical framework: Designing a Bracket in five steps",
+     "t": [
+      "Step one, derive the stop-loss from market structure and volatility range, not from a round number; Osler's evidence shows that high-density stop-loss levels are themselves sites of price acceleration.",
+      "Step two, derive the position size from the risk amount and the stop-loss distance; a Bracket without proper sizing only has the appearance of risk control.",
+      "Step three, determine the take-profit using the reward-to-risk ratio (R) and calculate the break-even win rate, i.e., 1 divided by (1+R); then include the transaction cost.",
+      "Step four, choose consciously between stop-market and stop-limit: the former guarantees an exit and the latter guarantees price. In an asset that has experienced a two-day 22.8% drop, the risk of non-execution with a stop-limit is serious.",
+      "Step five, check the platform's behavior regarding partial fills, holidays, and price gaps in the broker's documentation; in low-volume weeks, take a smaller position size."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical Bracket on Bitcoin",
+     "t": [
+      "Assume a hypothetical 10000 USD account with 1% risk per trade, a hypothetical entry at the closing price of 48033.77 USD, and a hypothetical stop-loss 4% below entry. The risk amount is 100 USD and the stop-loss distance is 1921.35 USD; therefore, the stop-loss price becomes 46112.42 USD.",
+      "The position size equals 0.05205 Bitcoin, with a nominal value of 2500.16 USD. With R equal to 2, the take-profit is placed at 51876.47 USD, the gross profit if triggered is 200.01 USD, and the gross break-even win rate becomes 33.33%.",
+      "Now add a hypothetical 0.1% commission per side: the round-trip cost is 5.00 USD, the net profit reaches 195.01 USD, and the net loss reaches 105.00 USD. The net R becomes 1.86 and the net break-even win rate becomes 35.00%; meaning the commission added about 1.67 percentage points to the required threshold.",
+      "Stress test: If a move similar to the 22.8% two-day drop occurs as a gap and the stop-market leg is filled at 37082.07 USD, the loss is 570.04 USD, which is 5.70 times the planned risk. Also, the recent weekly return of 8.41% is about 2.10 times the hypothetical stop-loss distance; therefore, a 4% stop-loss in this volatility regime is considered a tight distance."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Gap risk: A stop order becomes a market order after activation, and its execution price is not guaranteed; in the example above, the gap increased the loss from 100 to 570.04 USD.",
+      "Non-execution risk: A stop-limit may not execute at all during rapid price movement, leaving the position unprotected. Platform risk: If the OCO leg is not correctly canceled at the exchange or broker, a reverse position might be opened; always re-check any manual changes to orders after registration.",
+      "Behavioral risk: Moving the stop-loss further away after entry destroys the very advantage of prior commitment that Fischbacher et al. measured. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Entry, take-profit, and stop-loss are written on paper before the parent order is registered.",
+    "Position size is calculated from the risk amount divided by the stop-loss distance.",
+    "The break-even win rate is calculated after commissions and compared with the strategy's actual track record.",
+    "The type of stop-loss leg (stop-market or stop-limit) is chosen consciously.",
+    "Platform behavior regarding partial fills and automatic cancellation of the other leg has been verified.",
+    "In low-volume weeks, a smaller position size has been considered."
+   ],
+   "mistakes": [
+    "Placing a stop-loss on a round, high-density number that the market passes through rapidly.",
+    "Assuming that a stop-loss limits the loss exactly to the planned amount.",
+    "Ignoring commissions and spreads when calculating the reward-to-risk ratio.",
+    "Removing or moving the stop-loss further away after entry, hoping for a price recovery.",
+    "Manually registering two separate orders instead of an OCO and forgetting to cancel one of them."
+   ],
+   "terms": [
+    [
+     "OCO (One-Cancels-Other)",
+     "An order pair where the execution of one automatically cancels the other."
+    ],
+    [
+     "Bracket Order",
+     "An entry order accompanied by an OCO pair of take-profit and stop-loss that activates after the entry is filled."
+    ],
+    [
+     "Stop-Limit Order",
+     "An order that becomes a limit order after reaching the stop price and may not execute."
+    ],
+    [
+     "Slippage",
+     "The distance of the actual execution price from the price seen when the order was registered."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2182,5 +2274,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:29+00:00"
+  }
  }
 }

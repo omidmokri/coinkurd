@@ -379,6 +379,182 @@
      "واریز منهای برداشت یک دارایی در صرافی در یک بازهٔ زمانی."
     ]
    ]
+  },
+  "en": {
+   "title": "Coinbase Premium and Kimchi Premium: Measuring Regional Bitcoin Demand",
+   "dek": "An educational guide to quantifying regional Bitcoin demand using two metrics, Coinbase Premium and Kimchi Premium: from converting percentages to dollars to the real cost of arbitrage and reading them simultaneously with exchange flows.",
+   "sections": [
+    {
+     "h": "Context: Coinbase discount and Korean premium in one month",
+     "t": [
+      "According to CryptoQuant data, Bitcoin has traded at a lower price on Coinbase than on Binance in 50 out of the past 57 weeks. The Coinbase Premium index was below zero for 80 consecutive days until November 24 and has been negative in 197 out of 201 days; on November 22, it stood at -0.1764%, which is a discount of approximately $108.",
+      "In the seven days leading up to December 8, the net Bitcoin flow for Coinbase averaged -5,251 BTC per day, while the Binance average was +2,307 and the total for all exchanges was +2,990 BTC per day. On the other side of the world, the Kimchi Premium reached 4.12% on December 5 across the four largest Korean exchanges; at the same time, the global price of Bitcoin was approximately $44,675 and had fallen 12.2% in 24 hours.",
+      "US Bitcoin funds recorded $570.9 million in net inflows in the week ending December 12, but saw an outflow of approximately $281.6 million on December 16. Bitcoin closed at $48,033.77 on December 22. In Korea, the KOSPI index has grown 27.68% in one year."
+     ]
+    },
+    {
+     "h": "Concept: Two premiums, two types of regional demand",
+     "t": [
+      "Coinbase Premium is the percentage difference between the BTC/USD price on Coinbase and the BTC/USDT price on Binance. Coinbase is the primary base for US and institutional investors; therefore, a positive premium is usually interpreted as US buying pressure, and a negative premium as the dominance of their selling.",
+      "Kimchi Premium is the difference between the price of Bitcoin on Korean exchanges, after converting Won to Dollars, and the global price. Because capital transfers to and from Korea are restricted, arbitrage does not close this gap quickly, and the premium more accurately reflects domestic retail demand.",
+      "Important note: Both premiums are \"relative prices,\" not prices. A negative Coinbase premium is possible during a price rally, and a positive Kimchi premium is possible during a price drop; as seen on December 5."
+     ]
+    },
+    {
+     "h": "Research evidence: Limited arbitrage and the role of capital controls",
+     "t": [
+      "Makarov and Schoar (Journal of Financial Economics, 2020) documented large and recurring periods of arbitrage opportunities between exchanges and showed that these price deviations between countries are much larger than within a single country, highlighting the importance of capital controls in the movement of arbitrage capital. According to their findings, countries with a higher premium relative to the US price see this gap widen during periods of Bitcoin price growth; at the same time, a common component across exchanges explains 80% of Bitcoin returns.",
+      "Shleifer and Vishny (Journal of Finance, 1997) showed that arbitrage in practice requires capital, carries risk, and is performed by a small number of specialized investors using others' capital; therefore, under extreme conditions, when prices are furthest from fundamental value, it may become inefficient.",
+      "Liu and Tsyvinski (Review of Financial Studies, 2021) showed that cryptocurrency returns are predictable by factors specific to this market, including investor attention metrics; regional premiums can be considered one of the direct metrics of the attention and demand of a specific group of investors."
+     ]
+    },
+    {
+     "h": "Analytical framework: Reading two premiums simultaneously",
+     "t": [
+      "Always read the premium by its direction and persistence, not by a single reading; the number of consecutive negative or positive days is more meaningful than a single day's measurement.",
+      "Compare the Coinbase Premium with net exchange flows and ETF flows to determine whether relative price weakness is accompanied by actual asset outflows.",
+      "Calculate the Kimchi Premium based on the official Won exchange rate and separate the change in the exchange rate from the change in demand.",
+      "If the Korean premium is positive and the Coinbase premium is negative, Asian retail demand and US institutional supply are moving in opposite directions; record this divergence separately."
+     ]
+    },
+    {
+     "h": "Example using today's data: From premium percentage to dollars and arbitrage cost",
+     "t": [
+      "Step 1: A $108 discount at a -0.1764% premium means the reference price that day was approximately $61,224.49; this reconstruction shows that the reported percentage and dollar figures are consistent.",
+      "Step 2: With a Kimchi Premium of 4.12% and a global price of $44,675, the equivalent dollar price in Korea was $46,515.61 and the gap per Bitcoin was $1,840.61.",
+      "Step 3: If a hypothetical arbitrageur enters with $100,000 and the total cost of trading, withdrawal, and currency conversion is 1.5% (hypothetical), the gross profit is $4,120, the cost is $1,500, and the net profit is $2,620; that is 2.62%, provided the premium remains constant during the transfer and capital restrictions allow for the repatriation of funds.",
+      "Step 4: The net flow of -30.6 thousand BTC on Coinbase on December 5 was 83.15% of the seven-day outflow of 36.8 thousand BTC. The value of this seven-day outflow at a price of $47,288 is equal to $1,740,198.4 thousand, which is nearly one billion seven hundred and forty million dollars; in the other six days, the average was only -1,033 BTC per day. Thus, one exceptional day has largely shaped the average.",
+      "Step 5: The difference between the average daily flow of Coinbase (-5,251) and all exchanges (+2,990) is 8,241 BTC per day; this opposite direction of flows, along with the Coinbase discount, is the same regional divergence recorded in the framework above."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The Kimchi Premium survives due to capital transfer restrictions; the same factor that creates the gap makes arbitrage impractical or illegal for most people. According to the findings of Shleifer and Vishny, arbitrage in extreme conditions may fail exactly when the gap is at its widest.",
+      "The Coinbase Premium index is dependent on the USD versus USDT pair; any small deviation of Tether from the dollar can account for part of the -0.1764% figure. Also, exchange flow data may include internal movements of exchange wallets.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the premium in both percentage and dollar terms.",
+    "I have examined the persistence of the premium over several days or weeks, not a single reading.",
+    "I have read exchange flows and fund flows alongside the premium.",
+    "In the Kimchi Premium, I have isolated the effect of the Won exchange rate.",
+    "I have considered the costs and legal restrictions of any hypothetical arbitrage."
+   ],
+   "mistakes": [
+    "Interpreting a negative Coinbase premium as a definitive prediction of a price drop.",
+    "Assuming that the Kimchi Premium is a risk-free arbitrage profit.",
+    "Ignoring the difference between USD and USDT in calculating the premium.",
+    "Drawing a conclusion from an average that has been shaped by one exceptional day."
+   ],
+   "terms": [
+    [
+     "Coinbase Premium",
+     "The percentage difference in the price of Bitcoin on Coinbase versus Binance; a metric of relative US demand."
+    ],
+    [
+     "Kimchi Premium",
+     "The difference in the price of Bitcoin on Korean exchanges versus the global price after currency conversion."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Capital restrictions, risk, and the institution that prevent price gaps from closing completely."
+    ],
+    [
+     "Exchange Netflow",
+     "Deposits minus withdrawals of an asset on an exchange over a period of time."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پرمیومی کۆینبەیس و پرمیومی کیمچی: پێوانەکردنی خواست لە ناوچە جیاوازەکانی بیتکۆیندا",
+   "dek": "فێرکاریی پێوانەکردنیخواستی ناوچەیی بیتکۆین بە دوو پێوەرەکەی پرمیومی کۆینبەیس و پرمیومی کیمچی: لە گۆڕینی ڕێژەی سەدی بۆ دۆلارەوە تاوەکو تێچووی ڕاستەقینەی ئاربیتراج و خوێندنەوەی هاوکاتیان لەگەڵ قەبارەی مامەڵەی صۆرافییەکاندا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: داشکاندنی کۆینبەیس و پرمیومی کۆریا لە ماوەی یەک مانگدا",
+     "t": [
+      "بەپێی داتاکانی CryptoQuant، بیتکۆین لە 50 هەفتە لە کۆی 57 هەفتەی ڕابردوودا لە کۆینبەیسدا بە نرخێکی هەرزانتر لە بایننس مامەڵەی لەگەڵ کراوە. نیشاندەری پرمیومی کۆینبەیس تاوەکو 24ی تشرینی دووەم بۆ ماوەی 80 ڕۆژی بەدوای یەک لە ژێر سفردا بوو و لە کۆی 197 ڕۆژدا لە 201 ڕۆژدا نەرێنی بووە؛ لە 22ی تشرینی دووەمدا لەسەر -0.1764 درصد، واتە نزیکەی 108 دۆلار داشکاندن بوو.",
+      "لە حەوت ڕۆژی کۆتاییهاتوو لە 8ی کانوونی یەکەمدا، پاکی لێشاوی بیتکۆینی کۆینبەیس بە تێکڕا -5,251 بیتکۆین لە ڕۆژێکدا بوو، لە کاتێکدا تێکڕای بایننس +2,307 و کۆی صۆرافییەکان +2,990 بیتکۆین لە ڕۆژێکدا بوو. لە لایەکی تری جیهاندا، پرمیومی کیمچی لە 5ی کانوونی یەکەمدا لە تێکڕای چوار صۆرافیی گەورەی کۆریا گەیشتە 4.12 درصد؛ هاوکات نرخی جیهانیی بیتکۆین نزیکەی 44,675 دۆلار بوو و لە ماوەی 24 کاتژمێردا 12.2 درصد دابەزی بوو.",
+      "سندوقەکانی بیتکۆینی ئەمریکا لە هەفتەی کۆتاییهاتوو لە 12ی کانوونی یەکەمدا 570.9 ملیۆن دۆلار داهاتی پاکیان تۆمار کرد، بەڵام لە 16ی کانوونی یەکەمدا نزیکەی 281.6 ملیۆن دۆلار دەرچوونیان هەبوو. بیتکۆین لە 22ی کانوونی یەکەمدا لەسەر 48033.77 دۆلار داخرا. لە کۆریا، نیشاندەری کۆسپی لە ماوەی یەک ساڵدا 27.68 درصد گەشەی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو پرمیۆم، دوو جۆر لە خواستی ناوچەیی",
+     "t": [
+      "پرمیومی کۆینبەیس (Coinbase Premium) جیاوازیی ڕێژەی سەدیی نرخی BTC/USD لە کۆینبەیسدا لەگەڵ نرخی BTC/USDT لە بایننسدا. کۆینبەیس بنکەی سەرەکیی وەبەرهێنەرانی ئەمریکی و دامەزراوەییە؛ کەواتە پرمیومی ئەرێنی بە شێوەیەکی گشتی لەگەڵ فشاری کڕینی ئەمریکی و پرمیومی نەرێنی لەگەڵ زاڵبوونی فرۆشتنی ئەوان لێکدەدرێتەوە.",
+      "پرمیومی کیمچی (Kimchi Premium) جیاوازیی نرخی بیتکۆینە لە صۆرافییەکانی کۆریا، دوای گۆڕینی وۆن بۆ دۆلار، لەگەڵ نرخی جیهانیدا. لەبەر ئەوەی گواستنەوەی سەرمایە لە کۆریاوە بۆ دەرەوە و بەپێچەوانەوە ڕووبەڕووی سنوردارکردن دەبێتەوە، ئاربیتراج ئەم کەلێنە خێرا ناگرێتەوە و پرمیۆمەکە زیاتر ڕەنگدانەوەی خواستی تاکەکەسیی ناوخۆییە.",
+      "تێبینیی گرنگ: هەردوو پرمیۆمەکە «نرخی ڕێژەیی» نەک نرخ. پرمیومی نەرێنیی کۆینبەیس هاوکات لەگەڵ گەشەی نرخدا دەکرێت ڕووبدات و پرمیومی ئەرێنیی کیمچییش هاوکات لەگەڵ دابەزیندا؛ هەروەک چۆن لە 5ی کانوونی یەکەمدا بینرا."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ئاربیتراجی سنووردار و ڕۆڵی کۆنتڕۆڵی سەرمایە",
+     "t": [
+      "ماکارۆڤ و شوار (Journal of Financial Economics، 2020) سەردەمە گەورە و دووبارەبووەوەکانی هەلی ئاربیتراجیان لە نێوان صۆرافییەکاندا بەڵگەدار کرد و پیشانیان دا کە ئەم لادانە نرخییانەی نێوان وڵاتان زۆر گەورەترە لە ناوخۆی یەک وڵاتدا، کە ئەمەش گرنگیی کۆنتڕۆڵی سەرمایە لە جووڵەی سەرمایەی ئاربیتراجدا دەردەخات. بەپێی دۆزینەوەکەیان، ئەو وڵاتانەی پرمیومی زیاتریان بەراورد بە نرخی ئەمریکا هەیە، لە سەردەمەکانی گەشەی نرخی بیتکۆیندا شایەتی فراوانبوونەوەی ئەم کەلێنەن؛ لە هەمان کاتدا پێکهاتەیەکی هاوبەش لە نێوان صۆرافییەکاندا 80 درصدی قازانجی بیتکۆین ڕوون دەکاتەوە.",
+      "شلایفەر و ڤیشنی (Journal of Finance، 1997) پیشانیان دا کە ئاربیتراج لە کردەدا پێویستی بە سەرمایە هەەیە، مەترسیی تێدایە و لەلایەن ژمارەیەکی کەم لە وەبەرهێنەری پسپۆڕەوە بە سەرمایەی کەسانی تر ئەنجام دەدرێت؛ لەبەرئەوە لە بارودۆخی سنووریدا، کاتێک نرخەکان زۆرترین دوورکەوتنەوەیان لە بەهای بنەڕەتی هەیە، دەکرێت ناڕەوا ببن.",
+      "لیۆ و تسیاڤینۆسکی (Review of Financial Studies، 2021) پیشانیان دا کە قازانجی کریپتۆکارینسییەکان بە هۆکارە تایبەتەکانی هەمان بازاڕ، لەوانەش پێوەرەکانی سەرنجی وەبەرهێنەران، پێشبینیکراون؛ پرمیۆمە ناوچەییەکان دەکرێت وەکو یەکێک لە پێوەرە ڕاستەوخۆکانی سەرنج و خواستی گرووپێکی دیاریکراو لە وەبەرهێنەران سەیر بکرێن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی هاوکاتی هەردوو پرمیۆمەکە",
+     "t": [
+      "پرمیۆم هەمیشە لەگەڵ ئاراستە و سەقامگیرییەکەیدا بخوێنەوە، نەک بە یەک خوێندنەوە؛ ژمارەی ڕۆژە بەدوای یەکە نەرێنی یان ئەرێنییەکان لە قەبارەی یەک ڕۆژ بەواتاترن.",
+      "پرمیومی کۆینبەیس لەگەڵ پاکی لێشاوی صۆرافی و لێشاوی سندوقەکانی ETF بەراورد بکە بۆ ئەوەی دەرکەوێت لاوازیی نرخی ڕێژەیی هاوڕێیە لەگەڵ دەرچوونی ڕاستەقینەی سامان یان نا.",
+      "پرمیومی کیمچی بەپێی ڕێژەی فەرمیی دراوی وۆن هەژمار بکە و گۆڕانکاریی ڕێژەی دراو لە گۆڕانکاریی خواست جیابکەرەوە.",
+      "ئەگەر پرمیومی کۆریا ئەرێنی و کۆینبەیس نەرێنی بێت، خواستی تاکەکەسیی ئاسیایی و خستنەڕوی دامەزراوەییی ئەمریکی لە دوو ئاراستەی پێچەوانەدان؛ ئەم لادانە جیابکەرەوە تۆمار بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ڕێژەی سەدیی پرمیۆمەوە تاوەکو دۆلار و تێچووی ئاربیتراج",
+     "t": [
+      "هەنگاوی 1: داشکاندنی 108 دۆلاری لە پرمیومی -0.1764 درصد واتە نرخی بنەمایی لەو ڕۆژەدا نزیکەی 61224.49 دۆلار بووە; ئەم دووبارە دروستکردنەوەیە پیشانی دەدات کە ژمارەی ڕێژەی سەدی و دۆلاریی ڕاپۆرتەکە لەگەڵ یەکتردا گونجاون.",
+      "هەنگاوی 2: بە پرمیومی کیمچی 4.12 درصد و نرخی جیهانی 44,675 دۆلار، نرخی هاوتای دۆلاری لە کۆریا 46515.61 دۆلار و دووریی هەر بیتکۆینێک 1840.61 دۆلار بووە.",
+      "هەنگاوی 3: ئەگەر ئاربیتراجکارێکی خەیاڵی بە 100000 دۆلار بێتە ژوورەوە و کۆی کرێی مامەڵە، ڕاکێشان و گۆڕینی دراو 1.5 درصد (خەیاڵی) بێت، قازانجی برۆتۆ 4120 دۆلار، تێچوو 1500 دۆلار و قازانجی پاک 2620 دۆلارە؛ واتە 2.62 درصد، بەو مەرجەی پرمیۆمەکە لە ماوەی گواستنەوەکەدا جێگیر بمێنێت و سنورداریی سەرمایە ڕێگە بە گەڕاندنەوەی پارەکە بدات.",
+      "هەنگاوی 4: پاکی لێشاوی -30.6 هەزار بیتکۆینی کۆینبەیس لە 5ی کانوونی یەکەمدا 83.15 درصدی دەرچوونی حەوت ڕۆژەی 36.8 هەزار بیتکۆینی بوو. بەهای ئەم دەرچوونە حەوت ڕۆژەیە بە نرخی 47,288 دۆلار یەکسانە بە 1,740,198.4 هەزار دۆلار، واتە نزیکەی یەک ملیار و حەوت سەد و چل ملیۆن دۆلار؛ لە شەش ڕۆژەکەی تردا تێکڕا تەنها -1,033 بیتکۆین لە ڕۆژێکدا بوو. کەواتە یەک ڕۆژی نائاسایی زیاتر تێکڕاکەی دروستکردووە.",
+      "هەنگاوی 5: جیاوازیی تێکڕای لێشاوی ڕۆژانەی کۆینبەیس (-5,251) و کۆی صۆرافییەکان (+2,990) یەکسانە بە 8241 بیتکۆین لە ڕۆژێکدا؛ ئەم ئاراستە پێچەوانەیەی لێشاوەکان، لەگەڵ داشکاندنی کۆینبەیسدا، هەمان لادانی ناوچەیییە کە لە چوارچێوەی سەرەوەدا تۆمار دەکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "پرمیومی کیمچی لەگەڵ سنوردارکردنی گواستنەوەی سەرمایەدا دەمێنێتەوە؛ هەمان ئەو هۆکارەی کە کەلێنەکە دروست دەکات، ئاربیتراج بۆ زۆرینەی کەسەکان ناکردەنی یان نایاسایی دەکات. بەپێی دۆزینەوەی شلایفەر و ڤیشنی، ئاربیتراج لە بارودۆخی سنووریدا بە هەستیاری کاتێک کەلێنەکە زۆرترینە دەکرێت تووشی شکست ببێت.",
+      "نیشاندەری پرمیومی کۆینبەیس بە جفت دراوی USD بەرامبەر USDT بەستراوەتەوە؛ هەر لادانێکی بچووکی تێتەر لە دۆلار دەکرێت بەشێک لە ژمارە -0.1764 درصدییەکە دروست بکات. هەروەها داتاکانی لێشاوی صۆرافی دەکرێت جووڵە ناوخۆییەکانی جزدانی صۆرافییەکانیش لەخۆ بگرێت.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پرمیۆمم بەپێی ڕێژەی سەدی و دۆلاری هەردووکیان هەژمار کردووە.",
+    "سەقامگیریی پرمیۆمم لە چەند ڕۆژ یان هەفتەیەکدا لێکداوەتەوە، نەک یەک خوێندنەوە.",
+    "لێشاوی صۆرافی و لێشاوی سندوقەکانم لە تەنیشت پرمیۆمەوە خوێندووەتەوە.",
+    "لە پرمیومی کیمچیدا کاریگەریی ڕێژەی دراوی وۆنم جیا کردووەتەوە.",
+    "تێچووکان و سنووردارییە یاساییەکانی هەر ئاربیتراجێکی خەیاڵیم لە بەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی پرمیومی نەرێنیی کۆینبەیس وەکو پێشبینییەکی یەکجاریی دابەزینی نرخ.",
+    "دانانی ئەو خەیاڵەی کە پرمیومی کیمچی قازانجی ئاربیتراجی بێمەترسییە.",
+    "پشتگوێخستنی جیاوازیی USD و USDT لە هەژمارکردنی پرمیۆمدا.",
+    "دروستکردنی ئەنجام لە تێکڕایەک کە ڕۆژێکی نائاسایی شێوەی پێداوە."
+   ],
+   "terms": [
+    [
+     "Coinbase Premium",
+     "جیاوازیی ڕێژەی سەدیی نرخی بیتکۆین لە کۆینبەیسدا لەگەڵ بایننس؛ پێوەری خواستی ڕێژەییی ئەمریکی."
+    ],
+    [
+     "Kimchi Premium",
+     "جیاوازیی نرخی بیتکۆین لە صۆرافییەکانی کۆریا لەگەڵ نرخی جیهانیدا دوای گۆڕینی دراو."
+    ],
+    [
+     "Limits to Arbitrage",
+     "سنوردارکردنەکانی سەرمایە، مەترسی و دامەزراوەیی کە ڕێگرن لە داخستنی تەواوی کەلێنە نرخییەکان."
+    ],
+    [
+     "Exchange Netflow",
+     "وەردان کەمکردنەوەی ڕاکێشانی سامانێک لە صۆرافیدا لە ماوەیەکی کاتی دیاریکراودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1568,5 +1744,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:07+00:00"
+  }
  }
 }

@@ -422,6 +422,178 @@
      "شاخص نوسان ضمنی بازده اوراق خزانهٔ آمریکا، موسوم به VIX اوراق."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from the Bond Market to Equity and Foreign Exchange Markets",
+   "dek": "Educational guide on quantifying the directional volatility spillover from U.S. Treasuries to equities and foreign exchange using the Diebold-Yilmaz forecast error variance decomposition framework, and determining whether the bond market acts as a net transmitter or net receiver of shocks in each period.",
+   "sections": [
+    {
+     "h": "Context: The 10-year yield near 5 percent and the shocks hitting equities and the dollar",
+     "t": [
+      "Following the Federal Reserve's rate hike to 4.00-4.25 percent, the 10-year Treasury yield dropped by 13 basis points in the week ending December 11 to 4.88 percent, while the 2-year yield fell by 5 basis points to 4.74 percent. Futures contracts were pricing in an average rate of 4.64 percent by June 2027, compared to 4.14 percent currently.",
+      "One week later, the direction reversed: the 10-year yield jumped 10 basis points on Friday to close at 4.98 percent, while the S&P 500 rose about 3.3 percent and the Nasdaq 100 gained about 5.8 percent. Website data shows the 10-year yield at 5.02 percent on 2026-12-21.",
+      "In the foreign exchange market, the dollar index climbed above 106.6, heading for its eighth consecutive weekly gain; its recorded level on 2026-12-21 is 106.16 with a one-month change of 2.18 percent. The VIX, which closed near 26 on December 10, reached 17.0 on 2026-12-21. The question is: what share of these volatilities was \"exported\" from the bond market?"
+     ]
+    },
+    {
+     "h": "Concept: Total spillover, directional spillover, and net transmitter",
+     "t": [
+      "Diebold and Yilmaz (2009) proposed a simple measure for the interdependence of returns and volatilities constructed from forecast error variance decomposition in a VAR model: the share of each market's forecast error variance originating from shocks in other markets is termed a \"spillover.\"",
+      "The 2012 version of this framework employs a generalized VAR, whose variance decomposition is invariant to variable ordering and measures not only total spillover but also directional spillovers: \"to others\" (what a market exports) and \"from others\" (what it receives). The difference between the two is the net spillover. This original paper examined daily volatility spillovers among U.S. equities, bonds, foreign exchange, and commodities from January 1999 to January 2010.",
+      "For the bond market, the direct volatility data is typically the MOVE index, known as the \"MOVE VIX,\" which measures the implied volatility of yields from one-month options on 2, 5, 10, and 30-year Treasuries."
+     ]
+    },
+    {
+     "h": "Research Evidence: Returns exhibit trends, volatilities exhibit jumps",
+     "t": [
+      "Diebold and Yilmaz demonstrated across 19 global stock markets that return spillovers follow a smooth, upward trend without jumps, whereas volatility spillovers exhibit no trend and display pronounced jumps; meaning that volatility transmission is a periodic, crisis-driven phenomenon.",
+      "The transmission mechanism from bonds to other assets is well-documented in the monetary policy literature. Miranda-Agrippino and Rey showed that U.S. monetary tightening induces co-movement in international financial variables, leads to a de-leveraging of global financial intermediaries, and leaves countries with floating exchange rates similarly unprotected from spillovers. Bekaert, Hoerova, and Lo Duca also demonstrated that the VIX is strongly co-movement with the monetary policy stance, and that expansionary policy reduces both risk aversion and uncertainty.",
+      "Gürkaynak, Sack, and Swanson showed that long-term forward rates react significantly to the unanticipated component of many macroeconomic data releases; thus, the bond market serves as the primary channel for macroeconomic news entering other markets. The warning by Forbes and Rigobon also reminds us that correlation is conditional on volatility, and an increase in correlation during volatile days should not be immediately interpreted as contagion."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three-market spillover table and rolling monitoring",
+     "t": [
+      "Practical steps: (a) Construct the daily volatility series for the three markets: the daily change in the 10-year yield or the MOVE index for bonds, the VIX or range-based volatility for equities, and the range-based volatility of the dollar index for foreign exchange. (b) Estimate a VAR on the logarithmic series and calculate the generalized variance decomposition for a multi-day horizon. (c) Construct the spillover table.",
+      "In this table, each row represents the share of shock sources in a market's forecast error variance, and each row normalizes to 100. The sum of off-diagonal elements divided by the grand total is the total spillover index; the off-diagonal column sum is \"to others\" and the off-diagonal row sum is \"from others.\"",
+      "Repeat the estimation over a rolling window to observe jumps. If the net spillover of bonds is positive and increasing, interest rate shocks are being \"exported\" to equities and the dollar, and hedging strategies should focus on interest rates rather than secondary indicators."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From the 10-basis-point jump to net spillover",
+     "t": [
+      "Step 1, shock size: Friday's jump was 10 basis points, and the yield rose from 4.98 to 5.02 percent on 2026-12-21, representing an additional (5.02 − 4.98) × 100 = 4 basis points. Assuming a daily volatility of 6 basis points, Friday's shock was 10 / 6 = 1.67 standard deviations.",
+      "Step 2, hypothetical variance decomposition table (in percent, each row sums to 100): Bonds [70, 18, 12], Equities [25, 65, 10], Foreign Exchange [20, 10, 70], corresponding to the columns for bonds, equities, and foreign exchange respectively. The sum of off-diagonal elements is 18 + 12 + 25 + 10 + 20 + 10 = 95, and the total spillover index is 95 / 300 × 100 = 31.67 percent.",
+      "Step 3, directional spillover of bonds: to others is 25 + 20 = 45 and from others is 18 + 12 = 30, so the net spillover is 45 − 30 = 15, making bonds a net transmitter. Equities: to others is 18 + 10 = 28 and from others is 25 + 10 = 35, net is −7. Foreign exchange: to others is 12 + 10 = 22, from others is 30, net is −8. The sum of net values is 15 − 7 − 8 = 0, which verifies the accuracy of the table.",
+      "Step 4, current equity temperature: The VIX dropped from around 26 on December 10 to 17.0, representing (17 − 26) / 26 × 100 = −34.62 percent; site data records a one-week change of −30.92 percent. The simultaneous calming of the VIX while yields remain elevated near 5 percent indicates that recent bond shocks have not yet resulted in a surge in equity volatility; confirmation of this view is only possible through rolling estimation on actual data."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Results are sensitive to the window length, forecast horizon, and the number of VAR lags; always perform sensitivity tests with multiple choices. The Step 2 table is hypothetical and illustrates the calculation method only.",
+      "The relationship between the MOVE index and the VIX is imperfect and, according to sources, is best used as one of several inputs rather than an independent trading signal; the MOVE range from about 55 in late 2025 to 115 in early 2026 shows that its absolute level is misleading without context.",
+      "Statistical spillover does not imply economic causality, and a common shock (such as inflation news) can move all three markets simultaneously. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Construct each market's volatility series using a consistent definition and identical frequency.",
+    "Use generalized variance decomposition so that results are invariant to variable ordering.",
+    "Set the sum of net spillovers to zero to control for calculation errors.",
+    "Mark macro data release days and Federal Reserve meetings separately.",
+    "Interpret spillover jumps in conjunction with the level of volatility."
+   ],
+   "mistakes": [
+    "Interpreting any increase in correlation during volatile periods as contagion.",
+    "Using Cholesky decomposition without testing variable ordering.",
+    "Expecting a persistent trend in volatility spillovers; evidence indicates periodic jumps.",
+    "Ignoring the financial intermediary leverage channel in the transmission of monetary shocks to foreign exchange."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of a market's forecast error variance of volatility that originates from shocks in other markets."
+    ],
+    [
+     "Net Directional Spillover",
+     "The difference between the spillover a market transmits to others and the spillover it receives from them."
+    ],
+    [
+     "Generalized FEVD",
+     "Forecast error variance decomposition that is invariant to variable ordering in the VAR."
+    ],
+    [
+     "MOVE Index",
+     "The implied volatility index of U.S. Treasury yields, commonly known as the bond VIX."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی گۆڕانکاری لە بازاری قەرزەوە بۆ بازاری پشک و نرخەکان",
+   "dek": "فێرکاریی پێوانەکردنی وردی بڵاوبوونەوەی ئاراستەدارەی گۆڕانکاری لە قەوزی خەزێنەی ئەمەریکا بۆ سەر پشک و دراوەکان بە بەکارهێنانی چوارچێوەی شیکاریی ڤاریانسی هەڵەی پێشبینی دیبولد و ییلماز، لەگەڵ دەستنیشانکردنی ئەوەی کە لە هەر ماوەیەکدا بازاری قەرز «ناردنەدەری خاوێن»ی شوکە یان «وەرگرتنی خاوێن».",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سوودی ١٠ ساڵە نزیک لە ٥٪ و ئەو شوکانەی کە گەیشتنە سەر پشک و دۆلار",
+     "t": [
+      "دوای بەرزکردنەوەی سوودی فیدراڵی بۆ ٤.٠٠ تا ٤.٢٥٪، سوودی قەرزی ١٠ ساڵە لەو هەفتەیەی کە لە ١١ی کانوونی یەکەم کۆتایی هات ١٣ خاڵی بنەمایی دابەزی و گەیشتە ٤.٨٨٪ و سوودی ٢ ساڵەش ٥ خاڵی بنەمایی کەم بووەوە و بوو بە ٤.٧٤٪. گرێبەستە ئایندەییەکان ناونجی سوودی ٤.٦٤٪یان تا حوزەیرانی ٢٠٢٧ بەرامبەر بە ٤.١٤٪ی ئێستا نرخدانە بۆ کردبوو.",
+      "هەفتەیەک دواتر ئاراستەکە گۆڕا: سوودی ١٠ ساڵە لە ڕۆژی هەینی ١٠ خاڵی بنەمایی هەڵکشا و لە ٤.٩٨٪دا داخرا، لە کاتێکدا S&P 500 نزیکەی ٣.٣٪ و ناسداک ١٠٠ نزیکەی ٥.٨٪ بەرزبوونەوە. داتاکانی ماڵپەڕەکە سوودی ١٠ ساڵە لە ٢٠٢٦-١٢-٢١دا بە ٥.٠٢٪ نیشان دەدەن.",
+      "لە بازاری دراوەکاندا، پاوەرزە یاخود پێوەرەی دۆلار سەرووی ١٠٦.٦ ڕۆیشت و لە ڕێڕەوی هەشتەمین هەفتەی بەدوای یەکی بەرزبوونەوەدا بوو؛ ئاستی تۆمارکراوی لە ٢٠٢٦-١٢-٢١دا یەکسانە بە ١٠٦.١٦ لەگەڵ گۆڕانکارییەکی یەک مانگەی ٢.١٨٪. VIX کە لە ١٠ی کانوونی یەکەمدا نزیکەی ٢٦ داخرا بوو، لە ٢٠٢٦-١٢-٢١دا گەیشتە ١٧.٠. پرسیارەکە ئەوەیە: چ پشکێک لەم گۆڕانکارییانە لە بازاری قەرزەوە «نێردراوە»؟"
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی گشتی، بڵاوبوونەوەی ئاراستەدار و ناردنەدەری خاوێن",
+     "t": [
+      "دیبولد و ییلماز (٢٠٠٩) پێوەرێکی سادەیان بۆ پەیوەندیی دوای یەکی سوودەکان و گۆڕانکارییەکان پێشنیار کرد کە لە شیکاریی ڤاریانسی هەڵەی پێشبینی لە مۆدێلێکی VAR دروست بووە: ئەو بەشەی ڤاریانسی هەڵەی پێشبینی هەر بازارێک کە لە شوکەکانی بازارەکانی ترەوە دێت، پێی دەگوترێت «بڵاوبوونەوە».",
+      "وەشانی ٢٠١٢ی ئەم چوارچێوەیە ڤاریانسی فراوانکراو بەکاردەهێنێت کە شیکاریی ڤاریانسییەکەی هەستیار نییە بە ڕیزبەندیی گۆڕاوەکان و سەرەڕای بڵاوبوونەوەی گشتی، بڵاوبوونەوەی ئاراستەداریش دەپێوێت: «بۆ ئەوانی تر» (ئەوەی بازارێک دەینێرێتە دەرەوە) و «لە ئەوانی ترەوە» (ئەوەی وەریدەگرێت). جیاوازیی ئەم دووانە بریتییە لە بڵاوبوونەوەی خاوێن. خودی ئەم وتارە بڵاوبوونەوەی ڕۆژانەی گۆڕانکاری لە نێوان پشک، قەرز، دراو و کاڵاکانی ئەمەریکادا لە کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠ لێکۆڵینەوەی بۆ کرد.",
+      "بۆ بازاری قەرز، داتای ڕاستەوخۆی گۆڕانکاری بە شێوەیەکی گشتی پێوەرەی MOVEیە کە پێی دەگوترێت «VIXی قەرز» و گۆڕانکاریی پێشبینیکراوی سوود لە بژاردە یەک مانگەی قەرزە ٢، ٥، ١٠ و ٣٠ ساڵییەکانەوە دەپێوێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: سوودەکان ڕێڕەویان هەیە، گۆڕانکارییەکان هەڵدەکشێن",
+     "t": [
+      "دیبولد و ییلماز لە ١٩ بازاری پشکی جیهانیدا نیشانیان دا کە بڵاوبوونەوەی سوود ڕێڕەوێکی هێمن و بەرزبووەوەی بێ هەڵکشانی هەیە، بەڵام بڵاوبوونەوەی گۆڕانکاری ڕێڕەوی نییە و هەڵکشانی ئاشکرا نیشان دەدات؛ واتە بڵاوبوونەوەی گۆڕانکاری دیاردەیەکی خولی و قەیران تەوەرە.",
+      "سازوکاری گواستنەوە لە قەرزەوە بۆ داراییەکانی تر لە ئەدەبیاتی سیاسەتی پاولیدا تۆمار کراوە. میراندا ئاگریپینو و ڕی نیشانیان دا کە توندیی پولی ئەمەریکا جووڵەی پێکەوەیی گۆڕاوە مالییە جیهانییەکان دروست دەکات، دەبێتە هۆی کەمبوونەوەی قەرزی ناووەندە داراییە جیهانییەکان و وڵاتانی خاوەن نرخی دراوی مەلورەش لە بڵاوبوونەوەی هاوشێوە لە پارێزراو نیین. بەکارت، هورووا و لو دۆکاش نیشانیان دا کە VIX بە توندی هاوجووڵەی هەڵوێستی سیاسەتی پولییە و سیاسەتی فراوانکردن هەم مەترسیگری و هەم نەبوونی دڵنیایی کەم دەکاتەوە.",
+      "گورکایناک، ساک و سوانسۆن نیشانیان دا کە نرخە ئایندەییە درێژخایەنەکان کاردانەوەی ماناداریان هەیە بۆ بەشی چاوەڕواننەکراوی زۆرێک لە داتاکانی مەزنەئابووری؛ کەواتە بازاری قەرز کەناڵی سەرەکیی هاتنەژوورەوەی هەواڵی مەزنەئابوورییە بۆ بازارەکانی تر. هۆشداریی فۆربز و ڕیگۆبۆنیش بیرخستنەوەی ئەوەیە کە پەیوەندیی مەرجدار بەستراوە بە گۆڕانکارییەوە و زیادبوونی لە ڕۆژە پڕگۆڕانکارییەکاندا نابێت بە خێرایی بە بڵاوبوونەوە هەژمار بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی بڵاوبوونەوەی سێ بازاری و بەدواداچوونی گەڕۆک",
+     "t": [
+      "گامە کردارییەکان: (الف) زنجیرەی گۆڕانکاری ڕۆژانەی سێ بازارەکە دروست بکەن: گۆڕانکاری ڕۆژانەی سوودی ١٠ ساڵە یان MOVE بۆ قەرز، VIX یاخود گۆڕانکاری مەودایی بۆ پشک، و گۆڕانکاری مەودایی پێوەرەی دۆلار بۆ دراو. (ب) ڤارێک لەسەر زنجیرە لۆگاریتمییەکان بخەمڵێنن و شیکاریی ڤاریانسی فراوانکراو بۆ ئۆفقی چەند ڕۆژە حیساب بکەن. (ج) خشتەی بڵاوبوونەوە دروست بکەن.",
+      "لە ئەم خشتەیەدا هەر دێڕێک بەشی سەرچاوەکانی شوکە لە ڤاریانسی هەڵەی پێشبینی بازارێکدا و هەر دێڕێک بۆ ١٠٠ ڕێک دەخرێت. کۆی توخمەکانی دەرەوەی هێڵی بنەڕەت دابەش کراوە بەسەر کۆی گشتیدا، پێوەرەی بڵاوبوونەوەی گشتییە؛ کۆی ستوونی دەرەوەی هێڵی بنەڕەت «بۆ ئەوانی تر» و کۆی دێڕیی دەرەوەی هێڵی بنەڕەت «لە ئەوانی ترەوە»یە.",
+      "خەمڵاندنەکە لە پەنجەرەی گەڕۆکدا دووبارە بکەنەوە تاوەکو هەڵکشانەکان دەبینرێن. ئەگەر بڵاوبوونەوەی خاوێنی قەرز ئەرێنی و ڕوو لە زیادبوون بێت، شوکەکانی نرخی سوود لە حاڵی «ناردنە دەرەوە»دان بۆ سەر پشک و دۆلار و پارێزگاری لە مەترسی دەبێت لەسەر نرخی سوود چڕ بێتەوە، نەک لەسەر نیشانە دووەمییەکان."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە هەڵکشانی ١٠ خاڵی بنەماییەوە تا بڵاوبوونەوەی خاوێن",
+     "t": [
+      "گامی ١، قەبارەی شوک: هەڵکشانی ڕۆژی هەینی ١٠ خاڵی بنەمایی بوو و سوود لە ٤.٩٨ەوە گەیشتە ٥.٠٢٪ لە ٢٠٢٦-١٢-٢١دا، واتە (٥.٠٢ − ٤.٩٨) × ١٠٠ = ٤ خاڵی بنەمایی تر. بە گۆڕانکاری ڕۆژانەی خەیاڵی ٦ خاڵی بنەمایی، شوکی هەینی ١٠ / ٦ = ١.٦٧ لادانی پێوەرەیی بوو.",
+      "گامی ٢، خشتەی خەیاڵی شیکاریی ڤاریانسی (لەسەدا، هەر دێڕێک ١٠٠): قەرز [٧٠، ١٨، ١٢]، پشک [٢٥، ٦٥، ١٠]، دراو [٢٠، ١٠، ٧٠] بە پێتی ستوونەکانی قەرز، پشک و دراو. کۆی توخمەکانی دەرەوەی هێڵی بنەڕەت ١٨ + ١٢ + ٢٥ + ١٠ + ٢٠ + ١٠ = ٩٥ و پێوەرەی بڵاوبوونەوەی گشتی ٩٥ / ٣٠٠ × ١٠٠ = ٣١.٦٧٪ە.",
+      "گامی ٣، بڵاوبوونەوەی ئاراستەدارەی قەرز: بۆ ئەوانی تر ٢٥ + ٢٠ = ٤٥ و لە ئەوانی ترەوە ١٨ + ١٢ = ٣٠، کەواتە بڵاوبوونەوەی خاوێن ٤٥ − ٣٠ = ١٥ و قەرز ناردنەدەری خاوێنە. پشک: بۆ ئەوانی تر ١٨ + ١٠ = ٢٨ و لە ئەوانی ترەوە ٢٥ + ١٠ = ٣٥، خاوێن −٧. دراو: بۆ ئەوانی تر ١٢ + ١٠ = ٢٢، لە ئەوانی ترەوە ٣٠، خاوێن −٨. کۆی خاوێنەکان ١٥ − ٧ − ٨ = ٠ە کە ڕاستی خشتەکە پشتڕاست دەکاتەوە.",
+      "گامی ٤، پلەی گەرمی ئێستای پشک: VIX لە نزیکەی ٢٦ لە ١٠ی کانوونی یەکەمدا گەیشتە ١٧.٠، واتە (١٧ − ٢٦) / ٢٦ × ١٠٠ = −٣٤.٦٢٪؛ داتاکانی ماڵپەڕەکە گۆڕانکاری یەک هەفتەیی −٣٠.٩٢٪یان تۆمار کردووە. هاوکاتی هێمنبوونەوەی VIX لەگەڵ مانەوەی بەرزەوەی سوود نزیک لە ٥٪ نیشان دەدات کە شوکە کاتییەکانی قەرز تا ئێستا نەبوونەتە هۆی هەڵکشانی گۆڕانکاری پشک; پشتڕاستکردنەوەی ئەم بۆچوونە تەنها بە خەمڵاندنی گەڕۆک لەسەر داتای ڕاستەقینە دەکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ئەنجامەکان هەستیارن بە درێژی پەنجەرە، ئۆفقی پێشبینی و ژمارەی پچڕانەکانی VAR؛ هەمیشە تاقیکردنەوەی هەستیاری بە چەند هەڵبژاردەیەک ئەنجام بدەن. خشتەی گامی ٢ خەیاڵییە و تەنها ڕێگەی حیسابکردن نیشان دەدات.",
+      "پەیوەندیی MOVE و VIX ناواقیعییە و بە پێوتەی سەرچاوە، باشترە یەکێک بێت لە چەند چوونەژوورەوەیەک، نەک نیشانەیەکی سەربەخۆی معاملاتی؛ مەودای MOVE لە نزیکەی ٥٥ لە کۆتاییەکانی ٢٠٢٥ تا ١١٥ لە سەرەتای ٢٠٢٦دا نیشان دەدات کە ئاستی ڕەهایی بێ زەمینە هەڵخەڵەتێنەرە.",
+      "بڵاوبوونەوەی ئاماری بە مانای هۆکارێتی ئابووری نییە و شوکێکی هاوبەش (وەک هەواڵی هەوساوی یان هەڵاوسان) دەتوانێت هەر سێ بازارەکە لە یەک کاتدا بجوڵێنێت. ئەم بابەتە فێرکارییە، ئامۆژگاری مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی گۆڕانکاری هەر بازارێک بە پێناسەیەکی یەکسان و فریکوێنسییەکی یەکسان دروست بکەن.",
+    "لە شیکاریی ڤاریانسی فراوانکراو کەڵک وەرگرن تاوەکو ئەنجامەکە بەستراو نەبێت بە ڕیزبەندیی گۆڕاوەکانەوە.",
+    "کۆی بڵاوبوونەوە خاوێنەکان بۆ کۆنترۆڵکردنی هەڵەی حیسابکردن سفر دابنێن.",
+    "ڕۆژانی بڵاوکردنەوەی داتاکانی مەزنەئابووری و دانیشتنەکانی فیدراڵی بە جیا نیشان بکەن.",
+    "هەڵکشانی بڵاوبوونەوە لەگەڵ ئاستی گۆڕانکاری لێک بدەنەوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی هەر زیادبوونێکی پەیوەندی لە ڕۆژە پڕگۆڕانکارییەکاندا وەک بڵاوبوونەوە.",
+    "بەکارهێنانی شیکاریی چۆلسکی بێ تاقیکردنەوەی ڕیزبەندیی گۆڕاوەکان.",
+    "چاوەڕوانی ڕێڕەوی بەردەوام لە بڵاوبوونەوەی گۆڕانکاری؛ بەڵگەکان هەڵکشانە خولییەکان نیشان دەدەن.",
+    "گوێنەدان بە کەناڵی قەرزی ناووەندە داراییەکان لە گواستنەوەی شوکی پولیدا بۆ دراو."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "ئەو بەشەی ڤاریانسی هەڵەی پێشبینی گۆڕانکاری بازارێک کە لە شوکەکانی بازارەکانی ترەوە سەرچاوە دەگرێت."
+    ],
+    [
+     "Net Directional Spillover",
+     "جیاوازیی ئەو بڵاوبوونەوەیەی کە بازارێک دەیدات بە ئەوانی تر و ئەو بڵاوبوونەوەیەی کە لەوانەوە وەریدەگرێت."
+    ],
+    [
+     "Generalized FEVD",
+     "شیکاریی ڤاریانسی هەڵەی پێشبینی کە لە VARدا هەستیار نییە بە ڕیزبەندیی گۆڕاوەکان."
+    ],
+    [
+     "MOVE Index",
+     "پێوەرەی گۆڕانکاری پێشبینیکراوی سوودی قەرزی خەزێنەی ئەمەریکا، کە بە VIXی قەرز ناسراوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2174,5 +2346,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:01+00:00"
+  }
  }
 }

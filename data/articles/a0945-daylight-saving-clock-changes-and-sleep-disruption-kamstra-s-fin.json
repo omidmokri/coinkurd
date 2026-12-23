@@ -366,6 +366,174 @@
      "احتمال اینکه یک آزمون، اثری را که واقعاً وجود دارد تشخیص دهد؛ با اندازهٔ اثر و تعداد مشاهده افزایش می‌یابد."
     ]
    ]
+  },
+  "en": {
+   "title": "Daylight Saving Time and Sleep Disruption: Kamstra’s Findings on Market Returns",
+   "dek": "Understand the origin of the \"daylight saving anomaly\" claim in stock returns, why subsequent tests with broader data sets rejected it, and how a simple statistical power calculation reveals the reliability of a small calendar effect.",
+   "sections": [
+    {
+     "h": "Context: Daylight Saving Time is Back on the U.S. Policy Agenda",
+     "t": [
+      "The debate over daylight saving time made headlines again this week: on December 15, 2026, the U.S. Senate blocked the fast-track passage of H.R. 139, known as the \"Sunshine Protection Act,\" and the bill has not yet become law. Consequently, in regions that observe daylight saving time, clocks will once again be set forward by one hour on Sunday, March 14, 2027.",
+      "Meanwhile, the U.S. stock market is trading in a less tense environment: the S&P 500 closed at 7349.16 on December 21, posting a 5.22% gain over the week, and the VIX volatility index recorded a one-month change of -52.63% at 17.0. The question this article addresses is whether the one-hour shift in investors' sleep can leave a reliable statistical footprint in such a market."
+     ]
+    },
+    {
+     "h": "Concept: The Sleep Channel, Mood, and Risk Pricing",
+     "t": [
+      "Inspired by sleep research, Kamstra, Kramer, and Levi hypothesized that sleep disruption following daylight saving time in the spring and autumn could affect stock returns. The proposed mechanism is behavioral: sleep deprivation alters anxiety and the propensity to avoid risk, thereby shifting the pricing of risky assets on the trading day following the time change.",
+      "Laboratory evidence shows that sleep deprivation does indeed alter risk preferences, but the direction is not straightforward: in one experiment, just one night of sleep deprivation shifted individuals' strategies from \"loss defense\" to \"gain seeking,\" making them more risk-tolerant, and this change did not correlate with a decline in psychomotor vigilance. Thus, the sleep channel might lead to riskier behavior rather than panic selling.",
+      "Key Distinction: The \"Weekend Effect\" means Friday-to-Monday returns are lower than expected; Kamstra’s claim was that this effect is more pronounced during the two daylight saving weekends, not that a completely independent anomaly exists."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Initial Claim to Replication Tests",
+     "t": [
+      "The original paper in the American Economic Review showed that lower-than-expected Friday-to-Monday returns are particularly prominent during the two weekends when clocks are shifted. Kramer later stated in a University of Toronto report that the market retreats significantly on the Monday following the time change, with the average one-day loss in the U.S. reaching over $30 billion.",
+      "Subsequent tests changed the picture. Lamb, Zuber, and Gandar, upon reviewing the same claim, concluded that neither the stability, magnitude, nor statistical significance of this anomaly holds up under rigorous scrutiny. Gregory-Allen, Jacobsen, and Marquering also found no evidence of a daylight saving effect in 22 global markets, noting that previous results were based on limited data.",
+      "Conversely, the general channel of \"fatigue and time-of-day effects\" is supported in experiments: Dickinson et al., using traders in two locations 16 time zones apart, showed that bubbles were more severe and prolonged in global markets, and individuals trading at the most inconvenient time of day held more stocks in their portfolios."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Evaluate Every Calendar Effect with Statistical Power",
+     "t": [
+      "The main issue with the daylight saving effect is the lack of observations: only two events occur each year, while daily market volatility is high. When the claimed effect is small relative to daily variance, it takes decades of data to reach a t-statistic of approximately 2, and any result obtained from a short sample is highly sensitive to the choice of period.",
+      "Step 1: Estimate the daily market variance from implied volatility (VIX) or historical volatility.",
+      "Step 2: Express the magnitude of the claimed effect as a percentage of one-day returns and compare its square to the daily variance.",
+      "Step 3: Calculate the number of events required for a t-statistic of 2 using the formula n = 4 × variance ÷ effect squared, and divide it by the number of events per year.",
+      "Step 4: Compare the result with multi-market tests; an effect not seen in 22 markets should not be the basis for a decision."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: How many years of data are needed to prove a small effect?",
+     "t": [
+      "Step 1, Reconstructing the previous week's S&P 500 level: With a close of 7349.16 and a weekly gain of 5.22%, the previous week's level was 6984.57, and the weekly change was 364.59.",
+      "Step 2, Daily variance from VIX: With a VIX of 17.0 and the standard convention of 252 trading days per year, the daily variance is 1.1468 \"percent squared.\"",
+      "Step 3, Hypothetical effect: Assume the daylight saving effect is a 0.2% reduction in returns on the day after the change (a hypothetical and educational figure). Its square is 0.04, and its ratio to daily variance is 0.0349; meaning the effect explains only about 3.5% of the variance of a normal day.",
+      "Step 4, Number of events required: For a t-statistic of 2, 114.68 events are needed; with two events per year, this means about 57.34 years of data, assuming the effect remains constant.",
+      "Step 5, Economic magnitude: On a hypothetical $100,000 portfolio, that same 0.2% effect equals $200; a figure that is almost lost against the volatility of a normal day. This is the reason why the multi-market results of Gregory-Allen et al. concluded there was no effect."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Relying on a famous paper without checking for replicability is a common mistake; the daylight saving effect claim was not confirmed in subsequent tests and across 22 markets.",
+      "The example above is simplified: Friday-to-Monday returns cover two calendar days, implied volatility is not equal to realized volatility, and the true effect may change over time. A greater danger is data mining; by testing dozens of calendar patterns, some will appear significant by chance.",
+      "Instead of seeking profit from the calendar, manage the sleep channel in your own behavior: sleep deprivation can increase risk-taking, and trading at an inconvenient time of day has been associated with holding excessive positions. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before accepting any calendar effect, count the number of independent events per year.",
+    "Compare the effect size with the daily variance from the VIX.",
+    "See if the result has been replicated in other markets and subsequent periods.",
+    "During the week of the time change, adjust the volume and leverage of your positions to match your fatigue level.",
+    "Record the next daylight saving time change in your risk calendar."
+   ],
+   "mistakes": [
+    "Generalizing the result of a U.S. sample to all markets.",
+    "Confusing statistical significance in one period with a stable and tradable effect.",
+    "Ignoring the effect of sleep deprivation on the trader's own decisions and focusing solely on the market.",
+    "Testing dozens of calendar patterns and reporting only the \"successful\" ones."
+   ],
+   "terms": [
+    [
+     "Daylight Saving Anomaly",
+     "The claim that stock returns are lower on daylight saving weekends compared to other weekends."
+    ],
+    [
+     "Weekend Effect",
+     "The historical pattern of lower-than-expected returns from Friday's close to Monday's close."
+    ],
+    [
+     "Statistical Power",
+     "The probability that a test will detect an effect that truly exists; it increases with the effect size and the number of observations."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "گۆڕینی کاتژمێری فەرمی و تێکچوونی خەو: دۆزینەوەکانی Kamstra دەربارەی گەڕانەوەی بازاڕ",
+   "dek": "تێبگە لەوەی کە بانگەشەی «ناهەنجاریی گۆڕینی کاتژمێر» لە گەڕانەوەی پشکەکاندا لە کوێوە هاتووە، بۆچی تاقیکردنەوەکانی دواتر بە داتای بەرفراوانتر ڕەتیان کردەوە، و چۆن بە ئەژمارکردنێکی سادەی توانای ئاماری دەکرێت بزانیت کاریگەرییەکی بچووکی ڕۆژمێری تا چەند جێگەی متمانەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گۆڕینی کاتژمێری فەرمی دیسان لە بەرنامەی سیاسەتی ئەمریکادایە",
+     "t": [
+      "بابەتی گۆڕینی کاتژمێری فەرمی ئەم هەفتەیە دیسان بووە هەواڵ: ئەنجومەنی پیرانی ئەمریکا لە ١٥ی کانوونی یەکەمی ٢٠٢٦ ڕێگەی پەسەندکردنی خێرای پڕۆژەیاسای H.R. 139 ناسراو بە «یاسای پاراستنی خۆر» (Sunshine Protection Act)-ی داخست و ئەم پڕۆژەیاسایە هێشتا نەبووەتە یاسا. بەم پێیە کاتژمێرەکان لەو ناوچانەی کاتژمێری هاوینە جێبەجێ دەکەن، لە یەکشەممە ١٤ی ئازاری ٢٠٢٧ جارێکی تر یەک کاتژمێر دەبرێنە پێشەوە.",
+      "هاوکات بازاڕی پشکی ئەمریکا لە کەشێکی کەمتر گرژدا مامەڵەی پێوە دەکرێت: پێنوێنی S&P 500 لە ٢١ی کانوونی یەکەم لە ٧٣٤٩.١٦ خاڵ داخرا و لە یەک هەفتەدا ٥.٢٢٪ گەشەی کرد، و پێنوێنی گۆڕانکاری VIX بە ١٧.٠ خاڵ گۆڕانکاریی مانگانەی -٥٢.٦٣٪-ی تۆمار کردووە. پرسیاری ئەم وتارە ئەوەیە کە ئایا گواستنەوەی یەک کاتژمێری خەوی وەبەرهێنەران دەتوانێت لە بازاڕێکی وادا شوێنپێیەکی ئاماریی جێگەی متمانە بەجێ بهێڵێت یان نا."
+     ]
+    },
+    {
+     "h": "چەمک: کەناڵی خەو، باری دەروونی و نرخاندنی مەترسی",
+     "t": [
+      "Kamstra، Kramer و Levi بە ئیلهاموەرگرتن لە توێژینەوەکانی خەو، گریمانەیان کرد کە تێکچوونی خەو دوای گۆڕینی کاتژمێر لە بەهار و پاییزدا دەتوانێت کاریگەری لەسەر گەڕانەوەی پشکەکان هەبێت. میکانیزمی پێشنیارکراو ڕەفتارییە: کەمخەوی، دڵەڕاوکێ و ئارەزووی خۆبەدوورگرتن لە مەترسی دەگۆڕێت و نرخاندنی داراییە پڕمەترسییەکان لە ڕۆژی مامەڵەی دوای گۆڕینی کاتژمێر دەگۆڕێت.",
+      "بەڵگە تاقیگەییەکان نیشانی دەدەن کە کەمخەوی بەڕاستی پێشینەی مەترسی دەگۆڕێت، بەڵام ئاراستەکەی سادە نییە: لە تاقیکردنەوەیەکدا، تەنها یەک شەو بێخەوی ستراتیژی کەسانی لە «بەرگری لە زیان» بۆ «گەڕان بەدوای قازانجی زیاتر» گۆڕی و ئەوان مەترسیپەژیرتر بوون، و ئەم گۆڕانکارییە پەیوەندی بە دابەزینی هۆشیاریی جووڵەییەوە نەبوو. کەواتە کەناڵی خەو لە جیاتی فرۆشتنی پڕ لە ترس، ڕەنگە ببێتە هۆی ڕەفتاری پڕمەترسیتر.",
+      "جیاوازیی سەرەکی: «کاریگەریی کۆتایی هەفتە» (Weekend Effect) واتە گەڕانەوەی هەینی بۆ دووشەممە کەمترە لە چاوەڕوانی؛ بانگەشەی Kamstra ئەوە بوو کە ئەم کاریگەرییە لە دوو کۆتایی هەفتەی گۆڕینی کاتژمێردا توندترە، نەک ئەوەی ناهەنجارییەکی تەواو سەربەخۆ هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە بانگەشەی سەرەتاییەوە تا تاقیکردنەوەکانی دووبارەکردنەوە",
+     "t": [
+      "وتارە سەرەکییەکە لە American Economic Review نیشانی دا کە گەڕانەوەی کەمتر لە چاوەڕوانیی هەینی بۆ دووشەممە، لەو دوو کۆتایی هەفتەیەی کاتژمێرەکان دەگۆڕێن، بەتایبەتی بەرچاوە. Kramer دواتر لە ڕاپۆرتی زانکۆی تۆرۆنتۆدا گوتی کە بازاڕ لە دووشەممەی دوای گۆڕینی کاتژمێردا بە شێوەیەکی بەرچاو پاشەکشە دەکات و زیانی مامناوەندی یەک ڕۆژە لە ئەمریکا دەگەیشتە زیاتر لە ٣٠ ملیار دۆلار.",
+      "تاقیکردنەوەکانی دواتر وێنەکەیان گۆڕی. Lamb، Zuber و Gandar بە پێداچوونەوە بە هەمان بانگەشەدا گەیشتنە ئەو ئەنجامەی کە نە جێگیری، نە قەبارە و نە گرنگیی ئاماریی ئەم ناهەنجارییە بەرامبەر بە لێکۆڵینەوەی ورد بەرگە ناگرێت. Gregory-Allen، Jacobsen و Marquering-یش بە گەڕانەوەی ٢٢ بازاڕی جیهان هیچ بەڵگەیەکیان لە کاریگەریی گۆڕینی کاتژمێر نەدۆزییەوە و جەختیان کردەوە کە ئەنجامەکانی پێشوو لەسەر داتای کەمتر وەستابوون.",
+      "لە بەرامبەردا، کەناڵی گشتیی «ماندووبوون و کاتی نەگونجاوی ڕۆژ» لە تاقیکردنەوەکاندا پشتیوانی هەیە: Dickinson و هاوکارانی لەگەڵ مامەڵەکاران لە دوو شوێن بە ١٦ ناوچەی کاتی جیاوازییەوە نیشانیان دا کە لە بازاڕە جیهانییەکاندا بڵقەکان توندتر و درێژخایەنتر بوون و ئەو کەسانەی لە نەگونجاوترین کاتی ڕۆژدا مامەڵەیان دەکرد، پشکی زیاتریان لە سەبەتەکەدا دەهێشتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەر کاریگەرییەکی ڕۆژمێری بە توانای ئاماری بپێون",
+     "t": [
+      "کێشەی سەرەکیی کاریگەریی گۆڕینی کاتژمێر، کەمیی بینینەکانە: هەر ساڵێک تەنها دوو ڕووداو ڕوو دەدات، لە کاتێکدا گۆڕانکاریی ڕۆژانەی بازاڕ گەورەیە. کاتێک کاریگەرییە داواکراوەکە بەرامبەر بە گۆڕانکاریی ڕۆژانە بچووک بێت، بۆ گەیشتن بە ئامارەی t نزیکەی ٢، پێویست بە دەیان ساڵ داتا دەکات و هەر ئەنجامێک کە لەسەر نموونەی کورت بەدەست بێت، بە توندی هەستیارە بە هەڵبژاردنی ماوەکە.",
+      "هەنگاوی یەکەم: گۆڕانکاریی ڕۆژانەی بازاڕ لە گۆڕانکاریی ناڕاستەوخۆ (VIX) یان گۆڕانکاریی مێژووییەوە مەزەندە بکەن.",
+      "هەنگاوی دووەم: قەبارەی کاریگەرییە داواکراوەکە بە شێوەی سەدی گەڕانەوەی یەک ڕۆژە بنووسن و دووجایەکەی لەگەڵ گۆڕانکاریی ڕۆژانە بەراورد بکەن.",
+      "هەنگاوی سێیەم: ژمارەی ڕووداوی پێویست بۆ t یەکسان بە ٢ لە پەیوەندیی n = ٤ × گۆڕانکاری ÷ دووجای کاریگەری ئەژمار بکەن و دابەشی ژمارەی ڕووداو لە ساڵدا بکەن.",
+      "هەنگاوی چوارەم: ئەنجامەکە لەگەڵ تاقیکردنەوە فرەبازاڕییەکان بەراورد بکەن؛ کاریگەرییەک کە لە ٢٢ بازاڕدا نابینرێت، نابێت بنەمای بڕیار بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چەند ساڵ داتا بۆ سەلماندنی کاریگەرییەکی بچووک پێویستە؟",
+     "t": [
+      "هەنگاوی ١، دووبارە بنیاتنانەوەی ئاستی هەفتەی پێشووی S&P 500: بە داخستنی ٧٣٤٩.١٦ و گەشەی هەفتانەی ٥.٢٢٪، ئاستی هەفتەی پێشوو ٦٩٨٤.٥٧ خاڵ و گۆڕانکاریی هەفتانە ٣٦٤.٥٩ خاڵ بووە.",
+      "هەنگاوی ٢، گۆڕانکاریی ڕۆژانە لە VIX: بە VIX یەکسان بە ١٧.٠ و گرێبەستی باوی ٢٥٢ ڕۆژی مامەڵە لە ساڵدا، گۆڕانکاریی ڕۆژانە ١.١٤٦٨ «سەد بە توانای دوو»-یە.",
+      "هەنگاوی ٣، کاریگەریی گریمانەیی: گریمانە بکەن کاریگەریی گۆڕینی کاتژمێر ٠.٢٪ دابەزینی گەڕانەوە بێت لە ڕۆژی دوای گۆڕینەکە (ژمارەی گریمانەیی و فێرکاری). دووجایەکەی ٠.٠٤-ە و ڕێژەکەی بۆ گۆڕانکاریی ڕۆژانە ٠.٠٣٤٩-ە؛ واتە کاریگەرییەکە تەنها نزیکەی ٣.٥٪-ی گۆڕانکاریی ڕۆژێکی ئاسایی ڕوون دەکاتەوە.",
+      "هەنگاوی ٤، ژمارەی ڕووداوی پێویست: بۆ t یەکسان بە ٢ پێویست بە ١١٤.٦٨ ڕووداو هەیە؛ بە دوو ڕووداو لە ساڵدا، واتە نزیکەی ٥٧.٣٤ ساڵ داتا، ئەویش بە گریمانەی جێگیر مانەوەی کاریگەرییەکە.",
+      "هەنگاوی ٥، قەبارەی ئابووری: لەسەر سەبەتەی گریمانەیی ١٠٠٠٠٠ دۆلاری، هەمان کاریگەریی ٠.٢٪ یەکسانە بە ٢٠٠ دۆلار؛ ژمارەیەک کە بەرامبەر بە گۆڕانکاریی ڕۆژێکی ئاسایی نزیکەی ون دەبێت. ئەمە هەمان هۆکارە کە ئەنجامە فرەبازاڕییەکانی Gregory-Allen و هاوکارانی گەیشتنە نەبوونی کاریگەری."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پشت بەستن بە وتارێکی بەناوبانگ بەبێ پشکنینی دووبارەکردنەوە، هەڵەیەکی باوە؛ بانگەشەی کاریگەریی گۆڕینی کاتژمێر لە تاقیکردنەوەکانی دواتر و بە ٢٢ بازاڕ پشتڕاست نەکرایەوە.",
+      "نموونەی سەرەوە سادە کراوە: گەڕانەوەی هەینی بۆ دووشەممە دوو ڕۆژی ڕۆژمێری دەگرێتەوە، گۆڕانکاریی ناڕاستەوخۆ لەگەڵ گۆڕانکاریی ڕاستەقینە یەکسان نییە، و کاریگەریی ڕاستەقینە ڕەنگە بە تێپەڕبوونی کات بگۆڕێت. مەترسیی گەورەتر گەڕان بەدوای داتادایە؛ بە تاقیکردنەوەی دەیان نەخشی ڕۆژمێری، چەند نەخشێک بە ڕێکەوت بە گرنگ دەردەکەون.",
+      "لە جیاتی گەڕان بەدوای قازانج لە ڕۆژمێردا، کەناڵی خەو لە ڕەفتاری خۆتدا بەڕێوە ببە: کەمخەوی دەتوانێت مەترسیپەذیری بەرز بکاتەوە و مامەڵەکردن لە کاتی نەگونجاوی ڕۆژدا لەگەڵ هێشتنەوەی پۆزیسیۆنی زیاد لە پێویستدا بووە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش پەسەندکردنی هەر کاریگەرییەکی ڕۆژمێری، ژمارەی ڕووداوە سەربەخۆکان لە ساڵدا بژمێرە.",
+    "قەبارەی کاریگەرییەکە لەگەڵ گۆڕانکاریی ڕۆژانە لە VIX بەراورد بکە.",
+    "ببینە ئایا ئەنجامەکە لە بازاڕەکانی تر و ماوەکانی دواتردا دووبارە بووەتەوە.",
+    "لە هەفتەی گۆڕینی کاتژمێردا، قەبارە و ئەستووریی پۆزیسیۆنەکان لەگەڵ ئاستی ماندووبوونی خۆتدا بگونجێنە.",
+    "کاتی داهاتووی گۆڕینی کاتژمێر لە ڕۆژمێری مەترسیی خۆتدا تۆمار بکە."
+   ],
+   "mistakes": [
+    "گشتاندنی ئەنجامی نموونەیەکی ئەمریکی بۆ هەموو بازاڕەکان.",
+    "تێکەڵکردنی گرنگیی ئاماری لە ماوەیەکدا لەگەڵ کاریگەریی بەردەوام و مامەڵەپێکراو.",
+    "پشتگوێخستنی کاریگەریی کەمخەوی لەسەر بڕیارەکانی خودی مامەڵەکار و تەرکیزکردن تەنها لەسەر بازاڕ.",
+    "تاقیکردنەوەی دەیان نەخشی ڕۆژمێری و ڕاپۆرتکردنی تەنها نەخشە «سەرکەوتووەکان»."
+   ],
+   "terms": [
+    [
+     "Daylight Saving Anomaly",
+     "بانگەشەی کەمتربوونی گەڕانەوەی پشکەکان لە کۆتایی هەفتەکانی گۆڕینی کاتژمێری فەرمی بەراورد بە کۆتایی هەفتەکانی تر."
+    ],
+    [
+     "Weekend Effect",
+     "نەخشی مێژوویی گەڕانەوەی کەمتر لە چاوەڕوانی لە داخستنی هەینی تا داخستنی دووشەممە."
+    ],
+    [
+     "Statistical Power",
+     "ئەگەری ئەوەی تاقیکردنەوەیەک، کاریگەرییەک کە بەڕاستی بوونی هەیە دەستنیشانی بکات؛ بە قەبارەی کاریگەری و ژمارەی بینینەکان زیاد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1545,5 +1713,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:41+00:00"
+  }
  }
 }

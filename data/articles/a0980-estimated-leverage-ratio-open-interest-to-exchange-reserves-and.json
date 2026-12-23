@@ -376,6 +376,180 @@
      "وجه تضمین نگه‌داری؛ حداقل وثیقه‌ای که برای باز ماندن موقعیت لازم است."
     ]
    ]
+  },
+  "en": {
+   "title": "Estimated Leverage Ratio: Open Interest to Exchange Reserves and the Risk of Chain Liquidation",
+   "dek": "Educational guide on quantifying the Bitcoin Estimated Leverage Ratio (ELR); learn how to step-by-step measure the ratio of open interest to exchange reserves, the distance from price to liquidation, and the probability of a liquidation cascade using this December's data.",
+   "sections": [
+    {
+     "h": "Context: Leverage Rebuilt After the Flush",
+     "t": [
+      "The fourth quarter of this year recorded the second-largest volume of long position liquidations in Bitcoin's history: 9.97 billion USD since the start of the quarter, more than three times the 3.09 billion USD between July and September. However, open interest increased by 9 percent following the latest pullback. In early December, Bitcoin futures open interest across major exchanges stood between 40.74 and 42.59 billion USD, and the liquidation of over 3.4 billion USD in long positions had wiped out more than 9 percent of total open interest.",
+      "Bitcoin closed at 48,033.77 USD on December 22 with a one-month change of −21.6 percent, and Ethereum closed at 1,546.79 USD with a one-month change of −10.3 percent. Amidst this environment, the estimated leverage ratio index reached 0.281 on December 3, the highest level since November 2022, and declined to 0.259 by December 8."
+     ]
+    },
+    {
+     "h": "Concept: The Ratio of Open Interest to Exchange Reserves",
+     "t": [
+      "The Estimated Leverage Ratio (ELR) is a metric measuring how much borrowed exposure traders carry relative to exchange reserves. The numerator is the open interest of futures contracts, and the denominator is the Bitcoin balance in exchange wallets. When both are measured in Bitcoin, the effect of dollar price changes is eliminated from the ratio.",
+      "This distinction is important: Bitcoin open interest has risen by 5 percent in Bitcoin terms since October 21, but has dropped by 41 percent in dollar terms, currently standing at 337,788 BTC. Therefore, a dollar-denominated drop in open interest does not necessarily imply a reduction in leverage.",
+      "ELR is an aggregate and estimated indicator; a high ELR means a larger share of the market depends on collateral that can turn into forced selling with a sharp price movement."
+     ]
+    },
+    {
+     "h": "Research Evidence: Forced Liquidation, Predatory Trading, and Systemic Fragility",
+     "t": [
+      "An empirical study on Bitcoin perpetual contracts on BitMEX using extreme value theory showed that daily forced liquidations relative to open contracts for long and short positions are 3.51 percent and 1.89 percent respectively, liquidated individuals traded with an average leverage of 60x, and to bring the daily probability of a margin call to 1 percent, the margin for long positions must reach 33 percent (3x leverage). The authors emphasize that assuming normality of returns significantly underestimates the optimal margin.",
+      "Brunnermeier and Pedersen showed that when one trader is forced to sell, others sell as well and subsequently buy back; the result is price overshooting and a reduction in the distressed individual's liquidation value. According to them, the market becomes illiquid precisely when liquidity is needed the most, and crises can spill over between traders and markets.",
+      "BIS research on collateral liquidation across two decentralized lending platforms documented the recurrent price impact of these liquidity transactions across nine decentralized exchanges, highlighting the systemic fragility of decentralized markets—a mechanism that repeats itself in the derivatives market through liquidation chains."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Assessing Liquidation Risk",
+     "t": [
+      "Layer One, Leverage Level: Track ELR alongside open interest in Bitcoin terms, not just its dollar value.",
+      "Layer Two, Denominator: Outflows of Bitcoin from exchanges while open interest remains constant drive the ratio higher; thus, view reserve flows separately.",
+      "Layer Three, Liquidation Distance: Using the exchange's formula, calculate the liquidation price of common leverage levels to know the density of liquidations relative to the current price.",
+      "The combined warning is more severe when ELR is high, reserves are declining, and the liquidation distance for common leverage levels is short."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From ELR to Liquidation Price",
+     "t": [
+      "Step 1: Using the ELR relation defined as open interest divided by reserves, we derive the implied reserves within the same data coverage from the 337,788 BTC open interest and the 0.259 ratio; approximately 1,304,201 BTC.",
+      "Step 2: The decline in the ratio from the peak of 0.281 to 0.259 is about 7.83 percent; leverage has decreased slightly but remains near its highest level since November 2022.",
+      "Step 3: If a net outflow of approximately 28,000 BTC from exchanges is deducted from the implied reserves with constant open interest, the ratio rises to about 0.2647; meaning the reduction in the denominator alone increases the measured leverage.",
+      "Step 4: For a hypothetical 1 BTC long position with 10x leverage at a price of 48,033.77 USD and a maintenance margin rate of 0.5 percent, using Bybit's formula and without additional collateral, the liquidation price is approximately 43,447.63 USD; a distance of 9.55 percent.",
+      "Step 5: If a wave similar to the liquidation that wiped out over 9 percent of open interest repeats, approximately 30,400.92 BTC of open interest is eliminated in Bitcoin terms, and with the reserves from Step 3, the ratio returns to about 0.2409. This is deleveraging via forced selling."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "ELR is an estimate, and the data coverage in the numerator and denominator must be identical; the implied reserves from Step 1 are only meaningful within that same data coverage and cannot be aggregated with reserve statistics from other providers.",
+      "Liquidation density maps are estimated from open interest and common leverage levels, not from actual orders, and do not account for trend changes, news, and liquidity.",
+      "A high ELR does not predict the timing of a cascade; it merely indicates fragility. Furthermore, assuming normality of returns underestimates tail risk. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track ELR alongside open interest in Bitcoin terms and not just in USD.",
+    "Evaluate exchange net inflows and outflows separately as the denominator.",
+    "Calculate the liquidation price of common leverage levels using the official exchange formula.",
+    "Verify that data coverage is identical in both the numerator and denominator prior to comparison.",
+    "Apply heavy-tailed distributions instead of the normality assumption for tail risk."
+   ],
+   "mistakes": [
+    "Mistaking a dollar-denominated drop in open interest for a reduction in leverage while it has increased in Bitcoin terms.",
+    "Interpreting high ELR as a timing signal for price direction.",
+    "Equating the liquidation heatmap with actual orders in the order book.",
+    "Ignoring the impact of predatory trading that pushes prices beyond equilibrium levels."
+   ],
+   "terms": [
+    [
+     "Estimated Leverage Ratio",
+     "The ratio of futures open interest to exchange reserves; an estimate of the market's borrowed exposure."
+    ],
+    [
+     "Open Interest",
+     "Open interest; the total number of open futures contracts that have not yet been closed or settled."
+    ],
+    [
+     "Liquidation Cascade",
+     "Liquidation cascade; a chain reaction where forced selling drives prices lower and triggers subsequent liquidations."
+    ],
+    [
+     "Maintenance Margin",
+     "Maintenance margin; the minimum collateral required to keep a position open."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی لێڤەرەجی خەمڵێنراو: سوودی کراوە بۆ سەر کۆگاکانی صرافی و مەترسیی تەسفییەی زنجیرەیی",
+   "dek": "پەروەردەی خەمڵاندنی ڕێژەی لێڤەرەجی خەمڵێنراو (ELR)ی بیتکۆین؛ فێر ببە کە چۆن ڕێژەی سوودی کراوە بۆ سەر کۆگاکانی صرافییەکان، مەودای نرخ تا تەسفییە و ئەگەری تاڤگەی تەسفییە بە داتای مانگی دیسەمبەری ئەمساڵ بە هەنگاو هەنگاو بپێوی.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ئەو لێڤەرەجەی کە دوای پاککردنەوە دیسان دروست بووەوە",
+     "t": [
+      "فەسڵی چوارەمی ئەمساڵ دووەم قەبارەی تەسفییەی پۆزیشنەکانی کڕین لە مێژوی بیتکۆیندا تۆمار کرد: 9.97 ملیار دۆلار لە سەرەتای فەسڵەوە، زیاتر لە سێ هێندەی 3.09 ملیار دۆلار لە مەودای نێوان مانگی تەممووز تا سێپتەمبەر. لەگەڵ ئەوەشدا، سوودی کراوە دوای دوا داڕمان 9 درصد بەرز بووەوە. لە سەرەتای مانگی دیسەمبەردا، سوودی کراوەی گرێبەستە ئایندەیییەکانی بیتکۆین لە صرافییە سەرەکییەکاندا لە نێوان 40.74 و 42.59 ملیار دۆلاردا بوو و تەسفییەی زیاتر لە 3.4 ملیار دۆلار پۆزیشنی کڕین، زیاتر لە 9 درصدی کۆی سوودی کراوەی پاککردبووەوە.",
+      "بیتکۆین لە 22ی دیسەمبەردا لەسەر 48,033.77 دۆلار داخرا بە گۆڕانکارییەکی مانگانەی −21.6 درصد، و ئێتیریۆم لە 1,546.79 دۆلار بە گۆڕانکارییەکی مانگانەی −10.3 درصد. لە هەمان بۆشاییدا، پۆینتەری لێڤەرەجی خەمڵێنراو لە 3ی دیسەمبەردا گەیشتە 0.281 کە بەرزترین بڕ بوو لە تشرینی دووەمی 2022وە و تا 8ی دیسەمبەر دابەزی بۆ 0.259."
+     ]
+    },
+    {
+     "h": "مفهوم: ڕێژەی سوودی کراوە بۆ سەر کۆگای صرافی",
+     "t": [
+      "ڕێژەی لێڤەرەجی خەمڵێنراو (Estimated Leverage Ratio) پێوەرێکە بۆ ئەوەی کە مامەڵەکەران بە بەراورد بە کۆگاکانی صرافییەکان چەند ڕادە ڕووبەڕووبوونەوەی قەرزی هەڵدەگرن. سەرەوکەرتی کەرتییەکە سوودی کراوە (Open Interest)ی گرێبەستە ئایندەیییەکانە و بنکەرتی کەرتییەکەش مەوجوودیی بیتکۆینە لە جانتاکانی صرافییەکاندا. کاتێک هەردووکیان بەپێی بیتکۆین دەپێورێن، کاریگەریی گۆڕانکاریی نرخی دۆلاری لە ڕێژەکە دەردەکرێت.",
+      "ئەم جیاکارییە گرنگە: سوودی کراوەی بیتکۆین لە 21ی تشرینی یەکەمەوە بەپێی بیتکۆین 5 درصد بەرز بووەتەوە بەڵام بەپێی دۆلار 41 درصد دابەزیوە و ئێستا 337,788 بیتکۆینە. کەواتە دابەزینی دۆلاریی سوودی کراوە بە مەرج نییە بە مانای کەمبوونەوەی لێڤەرەج بێت.",
+      "ELR پۆینتەرێکی کۆکراوە و خەمڵێنراوە؛ بەرز بوونی واتە پشکی زیاتری بازار وابەستەی بارمتەیەکە کە بە جووڵەیەکی تیژی نرخ ئەتوانێت بگۆڕێت بۆ فرۆشتنی زۆرەملێ."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تەسفییەی زۆرەملێ، فرۆشتنی ڕاوچییانە و شکانەویی سیستمی",
+     "t": [
+      "توێژینەوەیەکی ئەزموونی لەسەر گرێبەستە هەمیشەیییەکانی بیتکۆین لە BitMEXدا لەگەڵ تیۆریی بەهای توند ڕایگەیاند کە تەسفییە زۆرەملێ ڕۆژانەکان بە بەراورد بە گرێبەستە کراوەکان بۆ پۆزیشنی کڕین و فرۆشتن بە ترتیب 3.51 و 1.89 درصدن، ئەو کەسانەی کە تەسفییە کراون بە لێڤەرەجی تێکڕای 60 هێندە مامەڵەیان دەکرد و بۆ گەیاندنی ئەگەری ڕۆژانەی کال مارجین بە 1 درصد، بارمتەی پۆزیشنی کڕین دەبێت بگاتە 33 درصد (لێڤەرەجی 3 هێندە). نووسەران جەخت لەسەر ئەوە دەکەنەوە کە گریمانەی ئاسایی بوونی بازدەکان، بارمتەی باشترین بە شێوەیەکی بەرچاو کەمتر دەخەمڵێنێت.",
+      "Brunnermeier و Pedersen نیشانیان دا کە کاتێک مامەڵەکارێک ناچارە بفرۆشێت، ئەوانی تریش دەفرۆشن و پاشان دیسان دەکڕن؛ ئەنجام، فراپەڕینی نرخ و دابەزینی بەهای تەسفییەی تاکەکەسییە لە تەنگژەدا. بە پێی گوتەی ئەوان بازار ڕێک لەو کاتەدا بێنەقسە دەبێت کە نقدینگی زۆرترین پێویستی پێیەتی و قەیران دەتوانێت لە نێوان مامەڵەکەران و بازارەکاندا سەرریز بکات.",
+      "توێژینەوەی BIS لەسەر تەسفییەی بارمتەکان لە دوو پلاتفۆرمی قەرزدانی ناتوانایی ناوەندیدا، کاریگەریی نرخی دووپاتبووەوەی ئەم مامەڵە نقدینگییانەی لە نۆ صرافی ناتوانایی ناوەندیدا بەڵگەدار کرد و جەختی لەسەر شکانەویی سیستمی بازارە ناتوانایی ناوەندییەکان کردەوە؛ سازوکارێک کە لە بازاری مشتەکەشدا لەگەڵ زنجیرەی تەسفییەکاندا دووپات دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ توێی پێوانەی مەترسیی تەسفییە",
+     "t": [
+      "توێی یەکەم، ئاستی لێڤەرەج: ELR لە تەنیشت سوودی کراوە بەپێی بیتکۆینەوە بەدواداچوون بکەن، نەک تەنها بەهای دۆلاریی ئەو.",
+      "توێی دووەم، بنکەرتی کەرتییەکە: دەرچوونی بیتکۆین لە صرافییەکانەوە لەگەڵ جێگیر ماونەوەی سوودی کراوە، ڕێژەکە بەرز دەکاتەوە؛ کەواتە ڕۆیشتی کۆگاکان جیابیرانە ببینە.",
+      "توێی سێیەم، مەودای تەسفییە: بە فۆرمۆلی صرافی، نرخی تەسفییەی لێڤەرەجە باوەکان بژمێرە بۆ ئەوەی بزانێت کە قەرەباڵغی تەسفییە لە چ مەودایەکدایە لە نرخی ئێستا.",
+      "هۆشداریی تێکەڵاوی کاتیی مەترسیدارترە کاتێک ELR بەرز بێت، کۆگاکان بەرەو کەمبوونەوە بچن و مەودای تەسفییەی لێڤەرەجە باوەکان کەم بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ELRەوە تا نرخی تەسفییە",
+     "t": [
+      "هەنگاوی 1: لە پەیوەندیی ELR کە یەکسانە بە سوودی کراوە دابەش بە کۆگا، کۆگای شاراوە لە هەمان پۆششی دادراودا لە سوودی کراوەی 337,788 بیتکۆین و ڕێژەی 0.259 بەدەست دەهێنین؛ نزیکەی 1,304,201 بیتکۆین.",
+      "هەنگاوی 2: دابەزینی ڕێژەکە لە لووتکەی 0.281 بۆ 0.259 نزیکەی 7.83 درصدە؛ لێڤەرەج کەمێک کەم بووەوە بەڵام هێشتا نزیکە لە بەرزترین ئاست لە تشرینی دووەمی 2022وە.",
+      "هەنگاوی 3: ئەگەر دەرچوونی خاوێنی نزیکەی 28,000 بیتکۆین لە صرافییەکانەوە لەگەڵ سوودی کراوەی جێگیر لە کۆگای شاراوە کەم ببێتەوە، ڕێژەکە بۆ نزیکەی 0.2647 بەرز دەبێتەوە؛ واتە کەمبوونەوەی بنکەرت بەتەنها لێڤەرەجی پێوانەکراو زیاد دەکات.",
+      "هەنگاوی 4: بۆ پۆزیشنێکی کڕینی خەیاڵی 1 بیتکۆینی بە لێڤەرەجی 10 هێندە لە نرخی 48,033.77 دۆلار و ڕێژەی بارمتەی پاراستن 0.5 درصد، بە فۆرمۆلی بایبیت و بێ بارمتەی زیادە، نرخی تەسفییە نزیکەی 43,447.63 دۆلارە؛ مەودایەکی 9.55 درصدی.",
+      "هەنگاوی 5: ئەگەر شەپۆلێکی هاوشێوەی تەسفییە کە زیاتر لە 9 درصدی سوودی کراوەی پاککردەوە دووپات ببێتەوە، لە قەبارەی بیتکۆیندا نزیکەی 30,400.92 بیتکۆین لە سوودی کراوە دەسڕدرێتەوە و لەگەڵ کۆگای هەنگاوی 3دا، ڕێژەکە دەگەڕێتەوە بۆ نزیکەی 0.2409. ئەمە هەمان پاککردنەوەی لێڤەرەجە لە ڕێگەی فرۆشتنی زۆرەملێوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لەوان خۆ بە دوور بگرین",
+     "t": [
+      "ELR خەمڵێنراوێکە و پۆششی صرافییەکان لە سەرەکەرتی و بنکەرتی کەرتییەکەدا دەبێت یەکسان بێت؛ کۆگای شاراوەی هەنگاوی 1 تەنها لە هەمان پۆششی دادراودا واتای هەیە و لەگەڵ ئاماری کۆگاکانی دابینکەرانی تردا کۆناکرێتەوە.",
+      "نەخشەکانی قەرەباڵغی تەسفییە لە سوودی کراوە و لێڤەرەجە باوەکانەوە دەخەمڵێنرێن، نەک لە داواکارییە ڕاستەقینەکانەوە، و گۆڕانکاریی ڕەوت، هەواڵەکان و نقدینگی لەبەرچاو ناگرن.",
+      "بەرز بوونی ELR کاتی تاڤگەکە پێشبینی ناکات؛ تەنها شکانەوییەکە نیشان دەدات. گریمانەی ئاسایی بوونی بازدەکان مەترسیی دواییش کەمتر دەخەمڵێنێت. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ELR لەگەڵ سوودی کراوە بەپێی بیتکۆین و نەک تەنها دۆلار بەدواداچوون بکەن.",
+    "ڕۆیشتی خاوێنی هاتنە ژوورەوە و دەرچوونی صرافییەکان وەک بنکەرتی کەرتییەکی جیابیرانە بپێون.",
+    "نرخی تەسفییەی لێڤەرەجە باوەکان بە فۆرمۆلی فەرمیی صرافی بشمێرن.",
+    "یەکسان بوونی پۆششی دادراو لە سەرەوڕۆ و بنکەرتدا پێش بەراوردکردن پشکنی بکەن.",
+    "بۆ مەترسیی دوایی، دابەشکارییە فراوانەکان لە جیاتی گریمانەی ئاسایی بەکار بهێنن."
+   ],
+   "mistakes": [
+    "وەرگرتنی دابەزینی دۆلاریی سوودی کراوە وەک کەمبوونەوەی لێڤەرەج، لە کاتێکدا کە بەپێی بیتکۆین زیاد بووە.",
+    "لێکدانەوەی ELRی بەرز وەک هێمای کاتدانانی ئاراستەی نرخ.",
+    "یەکگرتنەوەی نەخشەی گەرمی تەسفییە لەگەڵ داواکارییە ڕاستەقینەکان لە دەفتەری داواکارییەکاندا.",
+    "پشتگوێخستنی کاریگەریی فرۆشتنی ڕاوچییانە کە نرخ دەباتە دەرەوەی ئاستی هاوسەنگ."
+   ],
+   "terms": [
+    [
+     "Estimated Leverage Ratio",
+     "ڕێژەی سوودی کراوەی گرێبەستە ئایندەیییەکان بۆ سەر کۆگاکانی صرافییەکان؛ خەمڵاندنێک لە ڕووبەڕووبوونەوەی قەرزی بازار."
+    ],
+    [
+     "Open Interest",
+     "سوودی کراوە؛ کۆی گرێبەستە ئایندەیییە کراوەکان کە هێشتا نە داخراون و نە تەسفییە کراون."
+    ],
+    [
+     "Liquidation Cascade",
+     "تاڤگەی تەسفییە؛ زنجیرەیەک کە تیایدا فرۆشتنی زۆرەملێ نرخ دادەبەزێنێت و تەسفییە دواترییەکان دەوروژێنێت."
+    ],
+    [
+     "Maintenance Margin",
+     "بارمتەی پاراستن؛ کەمترین بارمتە کە بۆ کراوە ماونەتەوەی پۆزیشنێک پێویستە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1576,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:18+00:00"
+  }
  }
 }

@@ -425,6 +425,178 @@
      "احتمال رفتن از یک رژیم به رژیم دیگر در گام بعد در زنجیرهٔ مارکوف."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for forecasting volatility spillover between EUR and GBP",
+   "dek": "A theoretical and practical guide to combining the Diebold-Yilmaz volatility spillover index with a Markov-switching model: Learn why volatility spillover between the Euro and the Pound behaves in a jumpy and regime-dependent manner, and how to estimate the probability of a high-spillover regime for future days using a transition matrix.",
+   "sections": [
+    {
+     "h": "Context: Two central banks, two consecutive days, two different reactions",
+     "t": [
+      "The European Central Bank raised its three key rates by 25 basis points on December 17, 2026, bringing the deposit rate from 2.50% to 2.75%; the highest level since March 2025. The main refinancing rate was set at 2.90% and the marginal lending rate at 3.15%.",
+      "The Euro's reaction was brief and reversible: EUR/USD jumped from approximately 1.0709 before the decision to 1.0723, fell to around 1.0684 after Lagarde's press conference concluded, and returned to near 1.0706 by 11:00 AM New York time.",
+      "One day later, the Bank of England held rates at 4.00% with a 5-to-4 vote, while the market had priced in an 80% probability of a hike. GBP/USD fell from around 1.2800 to a daily low near 1.2714, then closed the day about 0.30% higher.",
+      "Inflation in the two economies is close: UK annual inflation remained at 3.6% in November, and Eurozone inflation fell from 4.0% to 3.7%. Based on data recorded by the site, EUR/USD closed at 1.069 and GBP/USD at 1.2786 on December 22; their one-year changes were -9.14% and -5.18%, respectively."
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover, hidden regimes, and multi-step forecasting",
+     "t": [
+      "Engle, Ito, and Lin contrasted two hypotheses: the \"Heat Wave,\" where the volatility of each market depends only on its own history, and the \"Meteor Shower,\" where volatility spills over from one market to the next; their evidence was generally against the Heat Wave hypothesis.",
+      "Diebold and Yilmaz measure spillover using the forecast error variance decomposition in a generalized VAR model, which is invariant to variable ordering and reports total and directional spillover (from Euro to Pound and vice versa) separately.",
+      "Hamilton's Markov-switching model assigns this index to two or more hidden states, such as \"calm spillover\" and \"stress spillover.\" The Markov chain, through transition probabilities, enables multi-step forecasting of the probability of each regime, and parameters are estimated via maximum likelihood."
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility spillover is jumpy and regimes improve forecasting",
+     "t": [
+      "In their application to 19 global stock markets, Diebold and Yilmaz showed that return spillover has a calm, upward trend without jumps, but volatility spillover behaves without a trend and with clear jumps; this is the statistical signature of regime-dependent behavior.",
+      "In the 2012 version, the same authors measured daily volatility spillovers among US stocks, bonds, currencies, and commodities from January 1999 to January 2010, showing that directional measures provide a more accurate picture of the source and destination of shocks.",
+      "Ang and Bekaert, in the problem of international asset allocation, modeled returns with a regime-switching process where correlation and volatility increase during bad periods; they reported that market correlation rises in volatile bear markets.",
+      "Ang and Bekaert, in their study of US, German, and UK interest rates, also found that regime-switching models forecast better out-of-sample than single-regime models, and that adding international short-term rate and yield spread information improves regime classification; a direct point for the Euro-Pound pair."
+     ]
+    },
+    {
+     "h": "Analytical framework: From daily volatility to the probability of a high-spillover regime",
+     "t": [
+      "Construct the daily volatility of EUR/USD and GBP/USD; if only closing prices are available, use the absolute daily return, and on news days, record the intraday range separately.",
+      "Estimate a generalized VAR on a rolling window and calculate the directional spillover from Euro to Pound and Pound to Euro.",
+      "Fit a two-state Markov model to the spillover index series and extract the filtered probability and transition matrix.",
+      "Make the central bank calendar an auxiliary variable: consecutive decisions, such as those on December 17 and 18, temporarily increase the probability of transitioning to a stress regime.",
+      "Report the effect of each regime separately; according to Ang and Bekaert, the cost of ignoring regimes for an all-equity portfolio is small, but it increases when a conditional risk-free asset is included in the portfolio."
+     ]
+    },
+    {
+     "h": "Example using today's data: Shock range and two-step forecast of the spillover regime",
+     "t": [
+      "Step 1, shock range on the decision day: The EUR/USD range on the ECB day was 0.0039 or 0.364% of the pre-decision price; the GBP/USD drop on the BoE day was 0.0086 or 0.672%. The Pound shock was about 1.85 times the Euro shock.",
+      "Step 2, cross rate: The implied EUR/GBP with December 22 prices is 0.8361, and with one-year changes, the Euro has weakened against the Pound by about 4.18%. The spread between the two banks' policy rates is 1.25 percentage points.",
+      "Step 3, hypothetical transition matrix: The probability of remaining in the calm regime is assumed to be 0.97 and in the stress regime 0.90, and today's filtered probability for the stress regime is 0.40. The probability of the stress regime for tomorrow is 0.378 and for the day after tomorrow is about 0.359; meaning without a new shock, the stress regime slowly fades.",
+      "Step 4, expected spillover: If the Euro-to-Pound spillover index is 30% in the calm regime and 60% in the stress regime (hypothetical), the expected value for tomorrow is 41.34%. With a hypothetical transmission coefficient of 0.3 in the calm regime and 0.7 in the stress regime, a shock of the same 0.364% magnitude in the Euro creates an expected reaction of about 0.164% in the Pound's volatility."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "ECB reference rate data only provide the daily closing price; intraday jumps, such as the December 18 Pound drop that was recovered by the end of the day, are not seen in this data and the stress regime may be underestimated.",
+      "Transition probabilities in the example are hypothetical; real estimation with a short window is unstable, and any single jump can be mistakenly interpreted as a new regime. Test the results with different sample windows and out-of-sample.",
+      "Volatility spillover is about the magnitude of volatility, not price direction; a high probability of a stress regime gives no indication of the direction of the Euro or Pound. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have calculated the directional spillover for both directions (Euro to Pound and Pound to Euro) separately.",
+    "You have included the central bank decision calendar as an auxiliary variable.",
+    "You have derived the expected duration of each regime from the probability of remaining.",
+    "You have compared the out-of-sample forecast with a single-regime model.",
+    "You have incorporated the limitations of closing-only data into the interpretation."
+   ],
+   "mistakes": [
+    "Equating return correlation with volatility spillover.",
+    "Using a VAR with an arbitrary ordering of variables without generalized decomposition.",
+    "Interpreting the probability of a stress regime as a price direction signal.",
+    "Ignoring international interest rate information in regime classification."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of one market's shocks in the forecast error variance of another market."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "The hypothesis that considers volatility to be transmissible from one market to another, versus the Heat Wave hypothesis."
+    ],
+    [
+     "Transition Probability",
+     "The probability of moving from one regime to another in the next step in a Markov chain."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی ڕێژیم-سویچینگ بۆ پێشبینیکردنی لێشاوی پەڕینەوەی گۆڕانکاریی نێوان EUR و GBP",
+   "dek": "ڕێنمایی تیۆری و کرداریی تێکەڵکردنی پێوەری لێشاوی پەڕینەوەی گۆڕانکاریی دیبولد–یلماز لەگەڵ مۆدێلی مارکۆڤ-سویچینگ: فێر دەبن کە بۆچی لێشاوی پەڕینەوەی نێوان یۆرۆ و پاوەند بە شێوەی سەرھەڵدان و ڕێژیمی ڕفتار دەکات و چۆن بە ماتریسی گواستنەوە، ئەگەری ڕێژیمی پڕ لە لێشاوی پەڕینەوە بۆ ڕۆژانی داھاتوو خەمڵاندن بکەن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: دوو بانکی ناوەندی، دوو ڕۆژی بەدوای یەکدا، دوو کاردانەوەی جیاواز",
+     "t": [
+      "بانکی ناوەندیی ئەورووپا لە ١٧ی کانوونی یەکەمی ٢٠٢٦ سێ ڕێژەی سەرەکیی خۆی ٢٥ خاڵی بنچینەیی بەرز کردەوە و ڕێژەی سوودی پەسەندکراوی لە ٢.٥٠ بۆ ٢.٧٥ درصد بەرز کردەوە؛ کە بەرزترین ئاستە لە ئازاری ٢٠٢٥وە. ڕێژەی قەرزە حەفتانەییەکان ٢.٩٠ و ڕێژەی لەناکاوی شەوانە ٣.١٥ درصد دیاری کران.",
+      "کاردانەوەی یۆرۆ کورتخایەن و گەڕاڕەوە بوو: EUR/USD لە نزیکەی ١.٠٧٠٩ پێش بڕیارەکە بۆ ١.٠٧٢٣ هەڵکشا، دوای کۆتاییهاتنی کۆنگرە ڕۆژنامەوانییەکەی لاگارد تاوەکو نزیکەی ١.٠٦٨٤ دابەزی و تا کاتژمێر ١١ی کاتی نیویۆرک دیسانەوە نزیکەی ١.٠٧٠٦ بووەوە.",
+      "ڕۆژێک دواتر بانکی ئینگلتەرا بە دەنگی ٥ بەرانبەر ٤ ڕێژەی سوودی لە ٤.٠٠ درصد ڕاگرت، لە کاتێکدا بازاڕ ئەگەری ٨٠ درصدی بەرزبوونەوەی نرخدانەکردبوو. GBP/USD لە نزیکەی ١.٢٨٠٠ تاوەکو نزمترین ئاستی ڕۆژانەی نزیکەی ١.٢٧١٤ داڕما و پاشان ڕۆژەکەی بە نزیکەی ٠.٣٠ درصد بەرزتر داخست.",
+      "هەڵاوسانی هەردوو ئابوورییەکە لە یەکتر نزیکە: هەڵاوسانی ساڵانەی بەریتانیا لە تشرینی دووەمدا لە ٣.٦ درصد ماوەتەوە و هەڵاوسانی ناوچەی یۆرۆ لە ٤.٠ بۆ ٣.٧ درصد دابەزیوە. لەسەر بنەمای ئەو داتایەی کە ماڵپەڕەکە تۆماری کردووە، EUR/USD لە ٢٢ی کانوونی یەکەم لە ١.٠٦٩ و GBP/USD لە ١.٢٧٨٦ داخراون؛ گۆڕانکاریی یەک ساڵەیان بە ترتیب -٩.١٤ و -٥.١٨ درصد بووە."
+     ]
+    },
+    {
+     "h": "پێناسە: لێشاوی پەڕینەوەی گۆڕانکاری، ڕێژیمی شاراوە و پێشبینیی چەند ھەنگاوی",
+     "t": [
+      "ئەنگڵ، ئیتۆ و لین دوو گریمانەیان خستە بەرانبەر یەکتر: «شەپۆلی گەرما» کە تێیدا گۆڕانکاریی هەر بازاڕێک تەنها بە مێژووی خۆیەوە بەستراوەتەوە، و «بارانی مەتۆر» کە تێیدا گۆڕانکاری لە بازاڕێکەوە بۆ بازاڕێکی تر دەپەڕێتەوە؛ بەڵگەکانیان بە گشتی دژی گریمانەی شەپۆلی گەرما بوون.",
+      "دیبولد و یلماز لێشاوی پەڕینەوە بە شیکردنەوەی ڤاریانسی هەڵەی پێشبینی لە مۆدێلێکی VARی فراوانکراودا دەپێون کە هەستیار نییە بە ڕیزبەندیی گۆڕاوەکان و لێشاوی پەڕینەوەی گشتی و ئاڕاستەدار (لە یۆرۆوە بۆ پاوەند و بەچەوانەوەشەوە) بە جیا ڕاپۆرت دەکات.",
+      "مۆدێلی مارکۆڤ-سویچینگی هەمیلتۆن ئەم پێوەرە بۆ دوو دۆخی شاراوە یان زیاتر دەگەڕێنێتەوە، بۆ نموونە «لێشاوی پەڕینەوەی ئارام» و «لێشاوی پەڕینەوەی بارگرژی». زنجیرەی مارکۆڤ لەگەڵ ئەگەرەکانی گواستنەوەدا، پێشبینیی چەند هەنگاوی بۆ ئەگەری هەر ڕێژیمێک دەگونجێنێت و پارامەترییەکان بە زۆرترین دەرکەوتن خەمڵاندنیان بۆ دەکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لێشاوی پەڕینەوەی گۆڕانکاری هەڵچووە و ڕێژیمەکان پێشبینییەکان باشتر دەکەن",
+     "t": [
+      "دیبولد و یلماز لە بەکارھێنانی لەسەر ١٩ بازاڕی پشکی جیھانی نیشانیان دا کە لێشاوی پەڕینەوەی بازدە ڕەوتێکی ئارام و بەرزبۆوەی بێ هەڵچوونی هەیە، بەڵام لێشاوی پەڕینەوەی گۆڕانکاری بێ ڕەوتە و بە هەڵچوونی ئاشکرا ڕفتار دەکات؛ ئەمە هەمان ئیمزای ئاماریی ڕفتاری ڕێژیمییە.",
+      "لە وەشانی ٢٠١٢دا، هەمان نووسەر لێشاوی پەڕینەوەی ڕۆژانەی گۆڕانکاریی نێوان بازاڕەکانی پشک، قەرز، دراو و کاڵای ئەمریکایان لە کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠ پێوا و نیشانیان دا کە پێوەرە ئاڕاستەدارەکان وێنەیەکی وردتر لە سەرچاوە و مەبەستی شۆکەکە دەدەن.",
+      "ئەنگ و بکارت لە پرسی دابەشکردنی نێودەوڵەتیی سامان، بازدەکانیان بە پرۆسەیەکی ڕێژیم-سویچینگ مۆدێل کرد کە تێیدا هاوکۆکی و گۆڕانکاری لە ماوە خراپەکاندا زیاد دەکات؛ بەپێی ڕاپۆرتی ئەوان هاوکۆکیی بازاڕەکان لە بازاڕە دابەزیوە پڕ لە گۆڕانکارییەکاندا بەرز دەبێتەوە.",
+      "ئەنگ و بکارت لە لێکۆڵینەوەی سوودی بانکیی ئەمریکا، ئەڵمانیا و بەریتانیاشدا بۆیان دەرکەوت کە مۆدێلەکانی ڕێژیم-سویچینگ لە دەرەوەی نموونەدا باشتر لە مۆدێلەکانی تاک-ڕێژیم پێشبینی دەکەن و زیادکردنی زانیارییە نێودەوڵەتییەکانی سوودی کورتخایەن و سپڕدی ماوەی پێگەیشتن، پۆلێنکردنی ڕێژیمی باشتر دەکات؛ خاڵێکی ڕاستەوخۆ بۆ جووت دراوی یۆرۆ-پاوەند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە گۆڕانکاریی ڕۆژانە تا ئەگەری ڕێژیمی پڕ لە لێشاوی پەڕینەوە",
+     "t": [
+      "گۆڕانکاریی ڕۆژانەی EUR/USD و GBP/USD دروست بکەن؛ ئەگەر تەنها نرخی داخستن بەردەستە، لە بەهای ڕەهای بازدەی ڕۆژانە کەڵک وەرگرن و لە ڕۆژە هەواڵییەکاندا مەودای ناوخۆیی ڕۆژ بە جیا تۆمار بکەن.",
+      "لە سەر پەنجەرەی خلیسکاو، VARی فراوانکراو خەمڵاندنی بۆ بکەن و لێشاوی پەڕینەوەی ئاڕاستەداری یۆرۆ بۆ پاوەند و پاوەند بۆ یۆرۆ هەژمار بکەن.",
+      "لە سەر زنجیرەی پێوەری لێشاوی پەڕینەوە، مۆدێلی مارکۆڤی دوو دۆخی شیدابکەن و ئەگەری پاڵاوتە و ماتریسی گواستنەوە دەربهێنن.",
+      "رۆژژمێری بانکی ناوەندی بکەنە گۆڕاوی یاریدەدەر: بڕیارە بەدوای یەکەکان وەک ١٧ و ١٨ی کانوونی یەکەم، ئەگەری گواستنەوە بۆ ڕێژیمی بارگرژی کاتی بەرز دەکەنەوە.",
+      "کاریگەریی هەر ڕێژیمێک بە جیا ڕاپۆرت بکەن؛ بەپێی ڕاپۆرتی ئەنگ و بکارت تێچووی پشتگوێخستنی ڕێژیمەکان بۆ سەبەتەی هەموو پشکە بچووکەکان کەمە، بەڵام کاتێک سەروەتێکی بێ مەترسیی مەرجدار لە سەبەتەکەدا هەبێت زیاد دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای شۆک و پێشبینیی دوو هەنگاوی ڕێژیمی لێشاوی پەڕینەوە",
+     "t": [
+      "هەنگاوی ١، مەودای شۆکی ڕۆژی بڕیار: مەودای EUR/USD لە ڕۆژی بانکی ناوەندیی ئەورووپا بەرانبەر بوو بە ٠.٠٠٣٩ یان ٠.٣٦٤ درصد لە نرخی پێش بڕیارەکە؛ دابەزینی GBP/USD لە ڕۆژی بانکی ئینگلتەرا ٠.٠٠٨٦ یان ٠.٦٧٢ درصد بوو. شۆکی پاوەند نزیکەی ١.٨٥ ئەوەندەی شۆکی یۆرۆ بوو.",
+      "هەنگاوی ٢، نرخی خاچ: EUR/GBPی ناڕاستەوخۆ بە نرخەکانی ٢٢ی کانوونی یەکەم بەرانبەرە بە ٠.٨٣٦١ و بە گۆڕانکارییە ساڵانەکان، یۆرۆ بەرانبەر پاوەند نزیکەی ٤.١٨ درصد لاواز بووەتەوە. مەودای نێوان نرخی سیاسەتی هەردوو بانکیش ١.٢٥ خاڵی درصدە.",
+      "هەنگاوی ٣، ماتریسی گواستنەوەی گریمانەیی: ئەگەری مۆڵەتەوە لە ڕێژیمی ئارامدا ٠.٩٧ و لە ڕێژیمی بارگرژی دا ٠.٩٠ دانراوە و ئەگەری پاڵاوتەی ئەمڕۆ بۆ ڕێژیمی بارگرژی ٠.٤٠یە. ئەگەری ڕێژیمی بارگرژی بۆ سبەی ٠.٣٧٨ و بۆ دوای سبەی نزیکەی ٠.٣٥٩ بە دەست دێت؛ واتە بێ شۆکێکی نوێ، ڕێژیمی بارگرژی بە هێواشی لە ناو دچێت.",
+      "هەنگاوی ٤، لێشاوی پەڕینەوەی چاوەڕوانکراو: ئەگەر پێوەری لێشاوی پەڕینەوەی یۆرۆ بۆ پاوەند لە ڕێژیمی ئارامدا ٣٠ و لە ڕێژیمی بارگرژی دا ٦٠ درصد بێت (گریمانەیی)، بڕی چاوەڕوانکراو بۆ سبەی ٤١.٣٤ درصدە. بە هاوکۆکی گواستنەوەی گریمانەیی ٠.٣ لە ڕێژیمی ئارامدا و ٠.٧ لە ڕێژیمی بارگرژی دا، شۆکێکی هاوتای ٠.٣٦٤ درصدی یۆرۆ، کاردانەوەیەکی چاوەڕوانکراو بە نزیکەی ٠.١٦٤ درصد لە گۆڕانکاریی پاوەند دروست دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "داتاکانی نرخی بنچینەیی بانکی ناوەندیی ئەورووپا تەنها نرخی داخستنی ڕۆژانە دەدەن؛ هەڵچوونی ناوخۆیی ڕۆژ وەک دابەزینی ١٨ی کانوونی یەکەمی پاوەند کە تا کۆتایی ڕۆژ قەرەبوو کرایەوە، لەم داتایەدا نابینرێت و ڕەنگە ڕێژیمی بارگرژی کەمتر لە راستی خەمڵاندنی بۆ بکرێت.",
+      "ئەگەرەکانی گواستنەوە لە نموونە گریمانەییەکاندا؛ خەمڵاندنی ڕاستەقینە بە پەنجەرەی کورت نەگیرۆدە و ناسەقامگیرە و هەر هەڵچوونێکی تاکەکەسی دەکرێت بە هەڵە وەک ڕێژیمێکی نوێ سەیر بکرێت. ئەنجامەکان بە پەنجەرەی نموونەی جیاواز و لە دەرەوەی نموونە تاقی بکەنەوە.",
+      "لێشاوی پەڕینەوەی گۆڕانکاری سەبارەت بە قەبارەی گۆڕانکارییە، نەک ئاڕاستەی نرخ؛ بەرزبوونی ئەگەری ڕێژیمی بارگرژی هیچ نیشانەیەک لە ئاڕاستەی جووڵەی یۆرۆ یان پاوەند نادات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لێشاوی پەڕینەوەی ئاڕاستەداری هەردوو لایەن (یۆرۆ بۆ پاوەند و پاوەند بۆ یۆرۆ)ت بە جیا هەژمار کردووە.",
+    "رۆژژمێری بڕیاری بانکی ناوەندیت وەک گۆڕاوی یاریدەدەر تێکردووە.",
+    "تەمەنی چاوەڕوانکراوی هەر ڕێژیمێکت لە ئەگەری مانەوە بە دەست هێناوە.",
+    "پێشبینی لە دەرەوەی نموونەت لەگەڵ مۆدێلی تاک-ڕێژیم بەراورد کردووە.",
+    "سنوورداریی داتاکانی تەنها-داخستنت لە شیکردنەوەدا ڕەچاو کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی هاوکۆکیی بازدە لەگەڵ لێشاوی پەڕینەوەی گۆڕانکاری.",
+    "بەکارهێنانی VAR بە ڕیزبەندی دڵخوازی گۆڕاوەکان بێ شیکردنەوەی فراوانکراو.",
+    "شیکردنەوەی ئەگەری ڕێژیمی بارگرژی وەک نیشانەی ئاڕاستەی نرخ.",
+    "پشتگوێخستنی زانیارییەکانی سوودی بانکیی نێودەوڵەتی لە پۆلێنکردنی ڕێژیمدا."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "پشکی شۆکەکانی بازاڕێک لە ڤاریانسی هەڵەی پێشبینی بازاڕێکی تر."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "ئەو گریمانەیەی کە گۆڕانکاری بەگواستراوە دەزانێت لە بازاڕێکەوە بۆ بازاڕێکی تر، بەرانبەر بە گریمانەی شەپۆلی گەرما."
+    ],
+    [
+     "Transition Probability",
+     "ئەگەری چوون لە ڕێژیمێکەوە بۆ ڕێژیمێکی تر لە هەنگاوی داھاتوودا لە زنجیرەی مارکۆڤدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1664,5 +1836,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:28+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:00+00:00"
+  }
  }
 }

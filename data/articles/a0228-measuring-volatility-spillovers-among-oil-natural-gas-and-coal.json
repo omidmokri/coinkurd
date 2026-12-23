@@ -424,6 +424,176 @@
      "جایگزینی گاز و زغال‌سنگ در تولید برق بر اساس قیمت نسبی که دو بازار را به هم پیوند می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover Between Oil, Gas, and Coal",
+   "dek": "Educational Guide to Quantifying Volatility Spillover in the Fossil Fuel Triangle: Learn why oil, gas, and coal volatility spills over through fuel switching in power generation and LNG pricing, how to construct a three-fuel spillover table, and how to read the net direction of volatility transmission.",
+   "sections": [
+    {
+     "h": "Market Context: High Oil, Low Gas, Coal at a Three-Year Peak",
+     "t": [
+      "Brent closed at 93.9 USD on December 22, gaining 3.63% in a single day and 12.9% over the week. WTI oil, however, changed by -15.47% in the month ending December 15. US natural gas closed at 3.579 USD, changing by -7.09% over the week.",
+      "The US gas January contract dropped 7.44% in a single day on December 17, falling from 3.897 to 3.607 USD; simultaneously, inventories reached 3,756 billion cubic feet, exceeding the five-year historical range. In Europe, TTF gas fell to 66.25 EUR per megawatt-hour, the lowest level since August 2026, dropping 25.84% over 4 weeks.",
+      "In contrast, coal prices surpassed 160 USD per ton, reaching a three-year high; global consumption is projected to reach 8.9 billion tons with a growth of about 0.7%, while production is estimated to decline by about 2.4%. All three fuels are moving simultaneously in three different directions with high volatility; the question is from which fuel volatility spills over to which."
+     ]
+    },
+    {
+     "h": "Concept: Volatility Spillover and Physical Links of the Three Fuels",
+     "t": [
+      "Volatility spillover means the share of a market's unanticipated volatility that originates from shocks in other markets. Diebold and Yilmaz measure this share using forecast error variance decomposition in a vector autoregression; their generalized version is invariant to the ordering of variables and separates total and directional spillovers.",
+      "The physical linkage of the three fuels operates through three channels: gas-coal switching in power plants, the partial indexation of LNG contracts to oil, and shared transportation and geopolitical shocks, such as the reduction of vessel transits through the Strait of Hormuz mentioned in the weekly LNG report.",
+      "Key Point: Volatility spillover is about the magnitude of movement, not its direction. Two markets can move in opposite directions in a given week and still transmit volatility to each other."
+     ]
+    },
+    {
+     "h": "Research Evidence: Gas as the New Energy Volatility Benchmark",
+     "t": [
+      "Chuliá, Furió, and Uribe (2019) in The Energy Journal examined the linkage of energy markets using 17 series of electricity, gas, coal, oil, and carbon prices, concluding that natural gas may be replacing crude oil as the global benchmark price for energy commodities.",
+      "Diebold and Yilmaz (2009) showed in equity markets that return spillovers exhibit a smooth, upward trend, whereas volatility spillovers are trendless and appear as distinct spikes. In their 2012 paper, they also demonstrated that spillovers among stock, bond, foreign exchange, and commodity markets intensified during the crisis.",
+      "Haigh and Holt (2002), analyzing crude oil, heating oil, and gasoline futures simultaneously, showed that time-varying hedge ratios incorporating volatility spillover generate significant reductions in uncertainty even after transaction costs. Mu (2007) also demonstrated that weather surprises have a significant effect on the conditional volatility of gas, and volatility is higher on the day inventory reports are released."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Fuel Spillover Table in Five Steps",
+     "t": [
+      "Step 1, Data: Align daily logarithmic returns of Brent, gas (Henry Hub or Benchmark TTF), and benchmark coal by date; standardize holidays and differing contract delivery dates.",
+      "Step 2, Volatility: Estimate daily volatility for each fuel using price range or squared returns, as volatility spillover is defined on the magnitude of movement.",
+      "Step 3, Model: Fit a vector autoregression on the volatilities and calculate the generalized variance decomposition for a 10-day horizon.",
+      "Step 4, Indices: Extract the total spillover, contribution given to others, contribution received, and net spillover for each fuel from the table.",
+      "Step 5, Monitoring: Re-estimate the table in a rolling window and mark inventory report days and weather shocks; spikes frequently occur there."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Movement Magnitude and Hypothetical Spillover Table",
+     "t": [
+      "1) Magnitude, not direction: Brent weekly return was 12.9% and US gas was -7.09%. Brent squared return is 166.41 and gas is 50.27; their ratio is 3.31. Directions are opposite, but both markets are in a high-volatility regime.",
+      "2) One-day shock: The 7.44 percent drop in gas on December 17, equivalent to 0.29 USD per million BTU, is more than 2.05 times the one-day 3.63 percent spike in Brent on December 22.",
+      "3) Hypothetical table: Assume the variance decomposition yields the following: of oil volatility, 18% comes from gas and 12% from coal; of gas volatility, 25% comes from oil and 15% from coal; of coal volatility, 10% comes from oil and 35% comes from gas. Total spillover equals 38.33%.",
+      "4) Directions: The contribution given to others is 35 for oil, 53 for gas, and 27 for coal; the contribution received is 30 for oil, 40 for gas, and 45 for coal. Net spillover is +5 for oil, +13 for gas, and -18 for coal; gas is the primary transmitter in this hypothetical table.",
+      "5) Interpretation: This hypothetical structure aligns with the finding of Chuliá et al. identifying gas as a potential new energy benchmark. However, the three-year coal peak above 160 USD coinciding with the gas drop indicates that idiosyncratic factors, such as production cuts, can temporarily weaken the substitution linkage; thus, actual estimation must be performed on daily data and a rolling window."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Coal prices have multiple benchmarks and lower liquidity; thinly traded data underestimates volatility and makes spillovers appear weaker than they are.",
+      "Contract rollovers, such as transitioning TTF to February delivery, create artificial jumps in the price series; adjust the series for rollovers prior to estimation.",
+      "The spillover table is a statistical estimate, not a causal relationship; for hedging, test time-varying hedge ratios with transaction costs and adjust position sizing based on current volatility. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you aligned the three-fuel series in terms of date, unit, and maturity?",
+    "Have you constructed volatility using squared returns or price range, rather than raw returns?",
+    "Have you applied generalized variance decomposition so that the result is invariant to the ordering of variables?",
+    "Have you marked gas inventory report days and weather shocks in the series?",
+    "Are you updating the table in a rolling window?"
+   ],
+   "mistakes": [
+    "Confusing return correlation with volatility spillover.",
+    "Relying on oil as the sole energy volatility benchmark.",
+    "Ignoring spikes caused by contract rollovers.",
+    "Interpreting a hypothetical table or a short window as a stable market structure."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of a market's unanticipated volatility that originates from shocks in other markets."
+    ],
+    [
+     "Generalized Variance Decomposition",
+     "Forecast error variance decomposition in a vector autoregression that is invariant to the ordering of variables."
+    ],
+    [
+     "Fuel Switching",
+     "The substitution of gas and coal in electricity generation based on relative prices that links the two markets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی ناجێگیری لە نێوان نەوت، گاز و خەڵووزدا",
+   "dek": "فێرکاریی پێوانەکردنی بڵاوبوونەوەی ناجێگیری لە سێگۆشەی سووتەمەنییە بەردینەکاندا: فێربە بۆچی ناجێگیریی نەوت، گاز و خەڵووز لە ڕێگەی جێگرتنەوەی سووتەمەنی لە بەرهەمهێنانی کارەبا و نرخاندنی LNG بۆ یەکتر بڵاو دەبێتەوە، چۆن خشتەی لێشاوی سێ سووتەمەنییەکە دروست بکەیت و ئاراستەی پوختی گواستنەوەی ناجێگیری بخوێنیتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نەوت لە بەرزبوونەوە، گاز لە دابەزین، خەڵووز لە لووتکەی سێ ساڵەدا",
+     "t": [
+      "برێنت لە ٢٢ی کانوونی یەکەمدا لە ٩٣.٩ دۆلار داخرا؛ ٣.٦٣٪ گەشە لە یەک ڕۆژدا و ١٢.٩٪ لە یەک هەفتەدا. نەوتی WTI بەڵام لە مانگێکدا کە بە ١٥ی کانوونی یەکەم کۆتایی هات -١٥.٤٧٪ گۆڕانی بەسەردا هاتبوو. گازی سروشتی ئەمریکا لە ٣.٥٧٩ دۆلار داخرا و لە یەک هەفتەدا -٧.٠٩٪ گۆڕانی بەسەردا هات.",
+      "گرێبەستی کانوونی دووەمی گازی ئەمریکا لە ١٧ی کانوونی یەکەمدا لە یەک ڕۆژدا ٧.٤٤٪ دابەزی و لە ٣.٨٩٧ گەیشتە ٣.٦٠٧ دۆلار؛ هاوکات یەدەگەکان گەیشتنە ٣,٧٥٦ ملیار پێ سێجا، کە لە سەرووی مەودای مێژوویی پێنج ساڵەوەیە. لە ئەوروپا گازی TTF گەیشتە ٦٦.٢٥ یۆرۆ بۆ هەر مێگاوات-کاتژمێرێک، کە نزمترین ئاستە لە ئابی ٢٠٢٦ەوە و لە ٤ هەفتەدا ٢٥.٨٤٪ دابەزی.",
+      "لە بەرامبەردا، نرخی خەڵووز لە ١٦٠ دۆلار بۆ هەر تەنێک تێپەڕی و گەیشتە بەرزترین ئاستی سێ ساڵی ڕابردوو؛ بەکاربردنی جیهانی بە گەشەی نزیکەی ٠.٧٪ دەگاتە ٨.٩ ملیار تەن، لە کاتێکدا پێشبینی دەکرێت بەرهەمهێنان نزیکەی ٢.٤٪ کەم ببێتەوە. سێ سووتەمەنییەکە هاوکات بە سێ ئاراستەی جیاواز و بە ناجێگیرییەکی بەرزەوە دەجووڵێن؛ پرسیارەکە ئەوەیە کە ناجێگیری لە کامەیانەوە بۆ کامەیان بڵاو دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی ناجێگیری و پەیوەندییە فیزیکییەکانی سێ سووتەمەنییەکە",
+     "t": [
+      "بڵاوبوونەوەی ناجێگیری (Volatility Spillover) واتە ئەو بەشەی ناجێگیریی پێشبینینەکراوی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە سەرچاوە دەگرێت. Diebold و Yilmaz ئەم بەشە بە شیکاریی لادانی هەڵەی پێشبینی لە مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) دەپێون؛ وەشانی گشتگیرکراوی ئەوان بە ڕیزبەندیی گۆڕاوەکان هەستیار نییە و لێشاوی گشتی و ئاراستەدار جیا دەکاتەوە.",
+      "پەیوەندیی فیزیکیی سێ سووتەمەنییەکە سێ ڕێڕەوی هەیە: جێگرتنەوەی گاز و خەڵووز لە وێستگەکانی کارەبادا، نیشاندانی بەشێک لە گرێبەستەکانی LNG بە نەوت، و شۆکە هاوبەشەکانی گواستنەوە و جیۆپۆلیتیک، وەک کەمبوونەوەی تێپەڕینی کەشتییەکان لە گەرووی هورمز کە لە ڕاپۆرتی هەفتانەی LNG ئاماژەی پێ کراوە.",
+      "خاڵی سەرەکی: بڵاوبوونەوەی ناجێگیری سەبارەت بە قەبارەی جووڵەیە، نەک ئاراستەکەی. دوو بازاڕ دەتوانن لە یەک هەفتەدا بە پێچەوانەی یەکتر بجووڵێن و هەر ناجێگیرییەکەیان بۆ یەکتر بگوازرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: گاز، پێوەرە تازەکەی ناجێگیریی وزە",
+     "t": [
+      "Chuliá، Furió و Uribe (٢٠١٩) لە The Energy Journal پەیوەندیی بازاڕەکانی وزەیان بە ١٧ زنجیرە نرخی کارەبا، گاز، خەڵووز، نەوت و کاربۆن لێکۆڵینەوە لێ کرد و گەیشتنە ئەو ئەنجامەی کە گازی سروشتی ڕەنگە لە ڕێگەی جێگرتنەوەی نەوتی خاوەوە بێتە پێوەری جیهانیی کاڵاکانی وزە.",
+      "Diebold و Yilmaz (٢٠٠٩) لە بازاڕەکانی پشکدا نیشانیان دا لێشاوی قازانج ڕەوتێکی هێمن و بەرزبووەوەی هەیە، بەڵام لێشاوی ناجێگیری ڕەوتی نییە و بە شێوەی بازدانی ئاشکرا دەردەکەوێت. لە وتارەکەی ٢٠١٢شدا لێشاوی نێوان بازاڕەکانی پشک، قەرز، دراو و کاڵا بە توندبوونی قەیرانەکان زیادی کرد.",
+      "Haigh و Holt (٢٠٠٢) بە شیکاریی هاوکاتی داهاتووی نەوتی خاو، نەوتی گەرمکەرەوە و بەنزین نیشانیان دا ڕێژەکانی دڵنیایی (hedging) کە بەپێی کات دەگۆڕێن و لێشاوی ناجێگیری لەبەرچاو دەگرن، تەنانەت دوای خەرجیی مامەڵەش کەمبوونەوەیەکی بەرچاو لە نادڵنیاییدا دروست دەکەن. Mu (٢٠٠٧)یش نیشانی دا سەرسوڕمانیی کەشوهەوا کاریگەرییەکی بەرچاوی لەسەر ناجێگیریی مەرجدارکراوی گاز هەیە و ناجێگیری لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتی یەدەگەکاندا بەرزترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی لێشاوی سێ سووتەمەنییەکە لە پێنج هەنگاودا",
+     "t": [
+      "هەنگاوی یەکەم، داتا: قازانجی ڕۆژانەی لۆگاریتمیی برێنت، گاز (Henry Hub یان TTF) و خەڵووزی پێوەر لەگەڵ مێژووەکاندا هاوتەریب بکەن؛ پشووەکان و مێژووی جیاوازی ڕادەستکردنی گرێبەستەکان یەکسان بکەن.",
+      "هەنگاوی دووەم، ناجێگیری: بۆ هەر سووتەمەنییەک ناجێگیریی ڕۆژانە بە مەودای نرخ یان قازانجی دووجاکراو بخەمڵێنن، چونکە بڵاوبوونەوەی ناجێگیری لەسەر قەبارەی جووڵە پێناسە دەکرێت.",
+      "هەنگاوی سێیەم، مۆدێل: مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) لەسەر ناجێگیرییەکان دابنێن و شیکاریی لادانی گشتگیرکراو بۆ ئاسۆی ١٠ ڕۆژە حیساب بکەن.",
+      "هەنگاوی چوارەم، نیشاندەرەکان: لێشاوی گشتی، پشکی دراو بەوانی تر، پشکی وەرگیراو و پوختی هەر سووتەمەنییەک لە خشتەکە دەربهێنن.",
+      "هەنگاوی پێنجەم، چاودێری: خشتەکە لە پەنجەرەی خلیسکێنەدا دووبارە بخەمڵێنن و ڕۆژەکانی ڕاپۆرتی یەدەگەکان و شۆکەکانی کەشوهەوا نیشانە بکەن؛ بازدانەکان زۆرجار لەوێ ڕوو دەدەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی جووڵە و خشتەی لێشاوی گریمانەیی",
+     "t": [
+      "١) قەبارە، نەک ئاراستە: قازانجی هەفتانەی برێنت ١٢.٩٪ و گازی ئەمریکا -٧.٠٩٪ بووە. قازانجی دووجاکراوی برێنت ١٦٦.٤١ و گاز ٥٠.٢٧یە؛ ڕێژەکەیان ٣.٣١یە. ئاراستەکان پێچەوانەن، بەڵام هەردوو بازاڕ لە دۆخی ناجێگیریی بەرزدان.",
+      "٢) شۆکی یەک ڕۆژە: دابەزینی ٧.٤٤٪ی گاز لە ١٧ی کانوونی یەکەمدا، بەرامبەر ٠.٢٩ دۆلار بۆ هەر ملیۆن BTU، زیاتر لە ٢.٠٥ هێندەی بازدانی یەک ڕۆژەی ٣.٦٣٪ی برێنتە لە ٢٢ی کانوونی یەکەمدا.",
+      "٣) خشتەی گریمانەیی: گریمانە بکەن شیکاریی لادان ئەم ئەنجامەی هەبێت: لە ناجێگیریی نەوت ١٨٪ لە گاز و ١٢٪ لە خەڵووزەوە؛ لە ناجێگیریی گاز ٢٥٪ لە نەوت و ١٥٪ لە خەڵووزەوە؛ لە ناجێگیریی خەڵووز ١٠٪ لە نەوت و ٣٥٪ لە گازەوە دێت. لێشاوی گشتی بەرامبەرە بە ٣٨.٣٣٪.",
+      "٤) ئاراستەکان: پشکی دراو بەوانی تر بۆ نەوت ٣٥، گاز ٥٣ و خەڵووز ٢٧یە؛ پشکی وەرگیراوی نەوت ٣٠، گاز ٤٠ و خەڵووز ٤٥. پوختی نەوت ٥+، گاز ١٣+ و خەڵووز ١٨- دەبێت؛ گاز لەم خشتە گریمانەییەدا نێرەری سەرەکییە.",
+      "٥) لێکدانەوە: ئەم پێکهاتە گریمانەییە لەگەڵ دۆزینەوەکەی Chuliá و هاوکارانی هاوتایە کە گاز بە پێوەری ئەگەریی نوێی وزە دەزانن. بەڵام لووتکەی سێ ساڵەی خەڵووز لە سەرووی ١٦٠ دۆلار هاوکات لەگەڵ دابەزینی گاز نیشانی دەدات هۆکارە تایبەتەکان، وەک کەمبوونەوەی بەرهەمهێنان، دەتوانن پەیوەندیی جێگرتنەوەکە بە کاتی لاواز بکەن؛ کەواتە خەمڵاندنی ڕاستەقینە دەبێت لەسەر داتای ڕۆژانە و پەنجەرەی خلیسکێنە ئەنجام بدرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "نرخی خەڵووز پێوەری فرە و نەختینەیی کەمتری هەیە؛ داتای کەم-مامەڵە ناجێگیری کەمتر دەخەمڵێنێت و بڵاوبوونەوەکە لاوازتر لەوەی هەیە نیشان دەدات.",
+      "گۆڕینی وادەی کۆتایی گرێبەستەکان، وەک گواستنەوەی TTF بۆ ڕادەستکردنی کانوونی دووەم، بازدانی دەستکرد لە زنجیرە نرخدا دروست دەکات؛ پێش خەمڵاندن، زنجیرەکان بۆ گۆڕینی وادەی کۆتایی ڕێک بخەن.",
+      "خشتەی لێشاو خەمڵاندنێکی ئامارییە، نەک پەیوەندیی هۆکاری؛ بۆ دڵنیایی (hedging)، ڕێژەکانی دڵنیایی کە بەپێی کات دەگۆڕێن لەگەڵ خەرجیی مامەڵە تاقی بکەنەوە و قەبارەی پۆزیسیۆنەکە لەسەر بنەمای ناجێگیریی ئێستا ڕێک بخەن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەکانی سێ سووتەمەنییەکەت لە ڕووی مێژوو، یەکە و وادەی کۆتاییەوە هاوتەریب کردووە؟",
+    "ناجێگیرییەکەت بە قازانجی دووجاکراو یان مەودای نرخ دروست کردووە، نەک بە قازانجی خاو؟",
+    "شیکاریی لادانی گشتگیرکراوت بە کار هێناوە تا ئەنجامەکە بە ڕیزبەندیی گۆڕاوەکان نەبەسترێتەوە؟",
+    "ڕۆژەکانی ڕاپۆرتی یەدەگی گاز و شۆکەکانی کەشوهەوات لە زنجیرەکەدا نیشانە کردووە؟",
+    "خشتەکە لە پەنجەرەی خلیسکێنەدا نوێ دەکەیتەوە؟"
+   ],
+   "mistakes": [
+    "یەکگرتنی هاوتەریبیی قازانج لەگەڵ بڵاوبوونەوەی ناجێگیری.",
+    "پشت بەستن بە نەوت وەک تەنها پێوەری ناجێگیریی وزە.",
+    "پشتگوێخستنی بازدانەکانی ناشی لە گۆڕینی وادەی کۆتایی گرێبەستەکان.",
+    "لێکدانەوەی خشتەیەکی گریمانەیی یان پەنجەرەیەکی کورت وەک پێکهاتەی جێگیری بازاڕ."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "ئەو بەشەی ناجێگیریی پێشبینینەکراوی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە سەرچاوە دەگرێت."
+    ],
+    [
+     "Generalized Variance Decomposition",
+     "شیکاریی لادانی هەڵەی پێشبینی لە مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) کە بە ڕیزبەندیی گۆڕاوەکان هەستیار نییە."
+    ],
+    [
+     "Fuel Switching",
+     "جێگرتنەوەی گاز و خەڵووز لە بەرهەمهێنانی کارەبادا لەسەر بنەمای نرخی ڕێژەیی کە دوو بازاڕەکە بەیەکەوە دەبەستێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2158,5 +2328,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:08+00:00"
+  }
  }
 }

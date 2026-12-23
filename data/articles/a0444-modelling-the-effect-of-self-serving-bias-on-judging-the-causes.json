@@ -407,6 +407,174 @@
      "بیش‌اطمینانی؛ برآورد بیش از واقع دقت اطلاعات یا توانایی خود که حجم معاملات را بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the effect of self-serving bias on the evaluation of reasons for success and failure",
+   "dek": "An educational guide on quantifying how self-serving bias distorts a trader's belief update regarding their own skill; using a simple Bayesian model, research evidence, and a step-by-step calculation on recent fluctuations of Bitcoin and the S&P 500.",
+   "sections": [
+    {
+     "h": "Context: The crash, the surge, and the stories traders tell themselves",
+     "t": [
+      "According to site data, Bitcoin closed at $48033.77 on December 22; the one-day return was 6.63% and the one-week return was 8.41%, while the one-month change was -21.6% and the one-year change was -45.8%. In the same interval, the S&P 500 closed at 7349.16 on December 21, and its one-year return was 8.48%.",
+      "According to a Crypto Briefing report on December 10, the share of retail long positions dropped from 82% to 58% in five days; Bitcoin had fallen about 22.5% in the preceding week, and 78% of liquidations were from long positions, compared to a historical median of about 30%.",
+      "Such a period is a natural laboratory for self-serving bias: a trader who has profited in the recent surge likely attributes it to \"correct market reading,\" while the same individual attributes the losses of the previous month's crash to \"whale manipulation\" or \"unexpected news.\" The scientific question is what quantitative effect this asymmetry has on the estimation of skill and, consequently, on trading behavior."
+     ]
+    },
+    {
+     "h": "Concept: Asymmetric attribution and biased belief updating",
+     "t": [
+      "Hoffmann and Post define self-attribution bias as the tendency of individuals to attribute successes to personal skill and failures to factors outside of their control. In model terms, the individual considers each result as evidence regarding their skill, but does not weight good and bad evidence equally.",
+      "Gervais and Odean formulated this same idea in a multi-period market model: the trader learns their ability from successes and failures, but because they attribute an excessive share of success to themselves, they become overconfident; this overconfidence is at its peak at the beginning and decreases with experience.",
+      "In a Bayesian framework, each win increases the odds of being skilled by the likelihood ratio of \"probability of a win for a skilled individual divided by the probability of a win for an unskilled individual,\" and each loss decreases it by the corresponding ratio. Self-serving bias means that a portion of the losses never enters this multiplication because they have been attributed to \"bad luck.\""
+     ]
+    },
+    {
+     "h": "Research evidence: From the psychology laboratory to brokerage accounts",
+     "t": [
+      "Miller and Ross, in their classic review in Psychological Bulletin, showed that evidence for the general form of this proposition is scarce: self-enhancing attribution in success conditions has empirical support, but self-protective attribution in failure conditions had only minimal evidence. They attributed part of the effect to the expectation of success and a misunderstanding of the contingency relationship, rather than merely to motivation.",
+      "Hoffmann and Post, by combining surveys and actual trading records of brokerage clients, showed that the higher the return of the previous period, the more investors agree with the proposition that the result is a reflection of their skill; the key point is that individual return is associated with higher agreement, but market return does not have such an effect.",
+      "The behavioral consequence of this error is visible in the data: Barber and Odean, by examining the accounts of over 35,000 households, showed that men trade 45% more than women, and trading reduces the net return of men by 2.65 percentage points annually, compared to 1.72 percentage points for women. Odean also showed that overconfidence increases the expected trading volume and reduces the expected utility of overconfident individuals."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to separate skill from luck",
+     "t": [
+      "Pre-result recording: Record the reason for entry, the failure scenario, and the subjective probability before closing the trade so that you do not adjust the narrative to the result later.",
+      "Symmetric attribution: Ask the same question for every win and every loss: \"If the result were the opposite, to what would I attribute it?\" Any answer that is used in only one direction is a sign of bias.",
+      "Decomposition of market return: Decompose your return into the market component and the excess component; evaluate skill only with the excess component, because evidence shows that individuals attribute individual return to themselves and ignore market return.",
+      "Environment test: Kahneman and Klein conclude that the quality of an intuitive judgment depends on the predictability of the environment and the individual's opportunity to learn its regularities, and subjective experience is not a reliable indicator of the accuracy of a judgment.",
+      "“Luck plays its part in one trade, skill in a thousand; don't judge yourself by a single outcome.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: Bayesian win-loss model and return decomposition",
+     "t": [
+      "Step 1, likelihood ratios: Assume the probability of a win for a skilled trader is 0.55 and for an unskilled one is 0.50 (both hypothetical). The likelihood ratio for each win becomes 1.1 and for each loss 0.9.",
+      "Step 2, neutral updating: With an initial odds of 1 (probability 0.50) and 5 hypothetical wins and 5 losses, the product of the ratios for wins is 1.61051 and for losses is 0.59049; the posterior odds become 0.95099 and the probability of being skilled becomes about 0.4874, meaning that winning in half of the trades is no evidence of skill.",
+      "Step 3, biased updating: If this same trader attributes 3 losses out of 5 to \"bad luck\" and counts only 2 losses, the loss coefficient becomes 0.81 and the posterior odds become 1.30451; the probability of being skilled reaches about 0.5661. The difference of 0.0787 probability units is overconfidence built out of nothing.",
+      "Step 4, return decomposition: Bitcoin was about $61267.56 a month ago and reached $48033.77 on December 22. A trader with a hypothetical loss of 40% per year and a hypothetical sensitivity of 1 to Bitcoin, against a market change of -45.8%, has an excess return of 5.8 percentage points; so \"it was the market's fault\" is partially correct. But if they attribute a hypothetical profit of 12% in stocks against an 8.48% return of the S&P 500 entirely to skill, the skill share is only 3.52 percentage points.",
+      "Step 5, asymmetry in the real market: The 78% share of long positions in liquidations is about 2.6 times the historical median of 30%; a trader who attributes this loss only to \"bad luck\" has removed exactly those losses from the model that had the most information regarding leverage risk."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The main danger of this bias is the increase in trading volume and position size after a few wins; evidence shows that overconfidence increases trading volume and lowers expected utility, and more trading reduces net return.",
+      "The opposite is also a mistake: considering every loss as a reason for lack of skill. A small sample, whether 10 trades or a volatile month, is not enough to judge skill, and subjective experience is not a criterion for accuracy. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before closing any trade, write down the reason for entry and the failure scenario.",
+    "Decompose your return into the market component and the excess component and attribute only the excess component to skill.",
+    "Ask the same attribution questions for wins and losses.",
+    "After a profitable period, compare trading volume and position size with previous averages.",
+    "Assess the predictability of your trading environment and do not rely on the feeling of certainty."
+   ],
+   "mistakes": [
+    "Attributing the profit of a market uptrend to personal skill.",
+    "Removing losses from the record with the label \"bad luck\" or \"market manipulation.\"",
+    "Increasing leverage after a few consecutive wins in a small sample.",
+    "Judging skill based on a volatile month."
+   ],
+   "terms": [
+    [
+     "Self-Serving Bias",
+     "Self-serving bias; attributing success to personal traits and failure to external factors."
+    ],
+    [
+     "Likelihood Ratio",
+     "Likelihood ratio; the ratio of the probability of a result under two hypotheses that builds the posterior odds from the prior odds."
+    ],
+    [
+     "Overconfidence",
+     "Overconfidence; an overestimation of the accuracy of information or one's own ability that increases trading volume."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیی کاریگەریی لایەنگریی خۆخزمەتکار لەسەر هەڵسەنگاندنی هۆکارەکانی سەرکەوتن و شکست",
+   "dek": "فێرکاریی پێوانەیی کردنی ئەوەی کە چۆن لایەنگریی خۆخزمەتکار (Self-Serving Bias) نوێکردنەوەی باوەڕی مامەڵەکار لەبارەی لێهاتوویی خۆییەوە دەشکێنێت؛ بە مۆدێلێکی بایزیی سادە، بەڵگەی توێژینەوە و هەژمارکردنی هەنگاو بە هەنگاو لەسەر نەوسانی ئەم دواییەی بیت‌کۆین و S&P 500.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: داکەوتن، بەرزبوونەوە و ئەو چیرۆکانەی کە مامەڵەکاران بۆ خۆیان دەگێڕنەوە",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، بیت‌کۆین لە 22ی کانوونی یەکەم لەسەر 48033.77 دۆلار داخرا؛ سوودی یەک ڕۆژ 6.63 کۆتا و یەک هەفتە 8.41 کۆتا، لە کاتێکدا گۆڕانی یەک مان -21.6 کۆتا و یەک ساڵ -45.8 کۆتایە. لە هەمان ماوەدا S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 داخرا و سوودی یەک ساڵەکەی 8.48 کۆتا بوو.",
+      "بەپێی ڕاپۆرتی Crypto Briefing لە 10ی کانوونی یەکەم، پشکی پێگەکانی کڕینی فرۆشیارانی ورد لە پێنج ڕۆژدا لە 82 بۆ 58 کۆتا دابەزی، بیت‌کۆین لە هەفتەی پێش ئەوەدا نزیکەی 22.5 کۆتا داکەوتنی هەبوو و 78 کۆتای لیکوییدیشنەکان لە پێگەکانی کڕین بوون؛ لە بەرامبەر ناوەڕاستی مێژوویی نزیکەی 30 کۆتا.",
+      "ئەم جۆرە سەردەمە تاقیگەیەکی سروشتیی لایەنگریی خۆخزمەتکارە: مامەڵەکارێک کە لە بەرزبوونەوەی ئەم دواییەدا قازانجی کردووە، ئەگەری هەیە ئەوە بۆ «خوێندنەوەی دروستی بازاڕ» بگێڕێتەوە و هەمان کەس، زیانی داکەوتنی مانگی پێشوو بۆ «دەستکاریکردنی نەهەنگەکان» یان «هەواڵی چاوەڕواننەکراو» بگێڕێتەوە. پرسیاری زانستی ئەوەیە کە ئەم ناتەباییە چ کاریگەرییەکی کمّی لەسەر خەمڵاندنی لێهاتوویی و لە ئەنجامدا لەسەر ڕفتاری مامەڵەکردن دەنێت."
+     ]
+    },
+    {
+     "h": "مۆفۆلۆژیا: پاڵنانی ناتەبا و نوێکردنەوەی لایەنگرانەی باوەڕ",
+     "t": [
+      "Hoffmann و Post پاڵنانی خۆ-بۆچوون وەک ئارەزوی کەسەکان بۆ گێڕانەوەی سەرکەوتنەکان بۆ لێهاتوویی کەسی و شکستەکان بۆ هۆکارەکانی دەرەوەی کۆنتڕۆڵ پێناسە دەکەن. بە زمانی مۆدێل، کەسەکە هەر ئەنجامێک بە شایەتێک لەسەر لێهاتوویی خۆی دەزانێت، بەڵام کێشی شایەتە باش و خراپەکان یەکسان ناکات.",
+      "Gervais و Odean هەمان بیرۆکەیان لە مۆدێلێکی بازاڕی چەند خولیی ڕێکخست: مامەڵەکار توانای خۆی لە سەرکەوتن و شکستەکانەوە فێر دەبێت، بەڵام چونکە پشکێکی زۆر لە سەرکەوتن بۆ خۆی دەگێڕێتەوە، زۆر دڵنیا دەبێت؛ ئەم زۆر-دڵنیاییە لە سەرەتای کاردا زۆرترین بڕی هەیە و لەگەڵ ئەزمووندا کەم دەبێتەوە.",
+      "لە چوارچێوەیەکی بایزیدا، هەەر بردنەوەیەک بە ڕێژەی دروستی «ئەگەری بردنەوەی کەسی لێهاتوو دابەش کراوە بەسەر ئەگەری بردنەوەی کەسی نا-لێهاتوو» ئەگەری لێهاتوو بوون بەرز دەکاتەوە و هەەر دۆڕانێک بە ڕێژەی هاوتەریب نزمی دەکاتەوە. لایەنگریی خۆخزمەتکار واتە بەشێک لە دۆڕانەکان هەر ناچنە ناو ئەم لێکدانەوەوە، چونکە بۆ «بەختڕەشی» گێڕدراونەتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە تاقیگەی دەروونناسییەوە تا هەژمارەکانی بەردەستگای بۆرسە",
+     "t": [
+      "Miller و Ross لە پێداچوونەوە کلاسیکییەکەی خۆیان لە Psychological Bulletin نیشانیان دا کە بەڵگە بۆ شێوەی گشتیی ئەم ڕستەیە کەمە: پاڵنانی خۆ-گەورەکەەر لە دۆخی سەرکەوتندا پاڵپشتیی تاقیکاریی هەیە، بەڵام پاڵنانی خۆ-پارێز لە دۆخی شکستدا تەنها بەڵگەی کەمیم هەبوو. ئەوان بەشێک لە کاریگەرییەکەیان بۆ چاوەڕوانیی سەرکەوتن و تێگەیشتنی هەڵە لە پەیوەندیی مەرجدار گێڕایەوە، نه تەنها بۆ پاڵنەر.",
+      "Hoffmann و Post بە تێکەڵکردنی ڕاپرسی و تۆماری مامەڵەی ڕاستەقینەی کڕیارانی بەردەستگایەک نیشانیان دا کە هەرچەندە سوودی سەردەمی پێشوو بەرزتر بێت، وەبەرهێنەران زیاتر لەگەڵ ئەو ڕستەیەدا هاوڕان کە ئەنجامەکە ڕەنگدانەوەی لێهاتوویی ئەوانە؛ خاڵی سەرەکی ئەوەیە کە سوودی تاکەکەسی لەگەڵ هاوڕایی زیاتردایە بەڵام سوودی بازاڕ چنین کاریگەرییەکی نییە.",
+      "دەرئەنجامی ڕفتاری ئەم هەڵەیە لە داتاکاندا دەبینرێت: Barber و Odean بە لێکۆڵینەوە لە هەژماری زیاتر لە 35,000 خێزان نیشانیان دا کە پیاوان 45 کۆتا زیاتر لە ژنان مامەڵە دەکەن و مامەڵەکردن سوودی پوختی پیاوان ساڵانە 2.65 یەکەی کۆتا کەم دەکاتەوە، لە بەرامبەر 1.72 یەکەی کۆتا بۆ ژنان. Odeanیش نیشانی دا کە زۆر-دڵنیایی قەبارەی مامەڵە چاوەڕوانکراوەکان بەرز دەکاتەوە و دڵخوازیی چاوەڕوانکراوی کەسە زۆر-دڵنیاکان کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ جیاکردنەوەی لێهاتوویی لە بەخت",
+     "t": [
+      "تۆمارکردنی پێش ئەنجام: هۆکاری چوونەژوورەوە، سیناریۆی شکست و ئەگەری دەروونی پێش داخستنی مامەڵە تۆمار بکەن بۆ ئەوەی دواتر گێڕانەوەکە لەگەڵ ئەنجامدا نەگونجێنن.",
+      "پاڵنانی ناتەبا: بۆ هەەر بردنەوەیەک و هەەر دۆڕانێک پرسیارێکی یەکسان بکەن: «ئەگەر ئەنجامەکە پێچەوانە بووایە، ئەوا دەمگێڕایەوە بۆچی؟» هەر وەڵامێک کە تەنها لە یەک ئاڕاستەدا بەکار دێت، نیشانەی لایەنگرییە.",
+      "جیاکردنەوەی سوودی بازاڕ: سوودی خۆتان دابەش بکەن بەسەر بەشی بازاڕ و بەشی زیادەدا؛ لێهاتوویی تەنها لەگەڵ بەشی زیادەدا هەڵسەنگێنن، چونکە بەڵگەکان نیشان دەنەن کەسەکان سوودی تاکەکەسی بۆ خۆیان دەگێڕنەوە و سوودی بازاڕ پشتگوێ دەخەن.",
+      "تاقیکردنەوەی ژینگە: Kahneman و Klein ئەنجامگیری دەکەن کە کوالێتیی بڕیاردانێکی شۆفاریی بەندە لەسەر پێشبینی‌پۆشیی ژینگە و هەلی کەسەکە بۆ فێربوونی ڕێساکانی و ئەزموونی دەروونی پێوەرێکی باوەڕپێکراو نییە بۆ وردبینیی بڕیاردان.",
+      "«بەخت لە یەک مامەڵەدا ڕۆڵی هەیە و لێهاتوویی لە هەزار مامەڵەدا؛ خۆت بە یەک ئەنجام هەڵمەسەنگێنە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مۆدێلی بایزیی بردنەوە و دۆڕان و دابەشکردنی سوود",
+     "t": [
+      "هەنگاوی 1، ڕێژەکانی دروستی: مەملەکەت کە ئەگەری بردنەوەی مامەڵەکاری لێهاتوو 0.55 و نا-لێهاتوو 0.50یە (هەردووکیان خەیاڵی). ڕێژەی دروستیی هەەر بردنەوەیەک 1.1 و هەەر دۆڕانێک 0.9 دەبێت.",
+      "هەنگاوی 2، نوێکردنەوەی بێلایەن: بە پاڵنانی سەرەتایی 1 (ئەگەری 0.50) و 5 بردنەوە و 5 دۆڕانی خەیاڵی، ئەنجامی لێکدانی ڕێژەکان بۆ بردنەوەکان 1.61051 و بۆ دۆڕانەکان 0.59049یە؛ پاڵنانی دواتر 0.95099 و ئەگەری لێهاتووبوون نزیکەی 0.4874 دەبێت، واتە بردنەوە لە نیوەی مامەڵەکاندا هیچ شایەتێک نییە لەسەر لێهاتوویی.",
+      "هەنگاوی 3، نوێکردنەوەی لایەنگرانە: ئەگەر هەمان مامەڵەکار 3 دۆڕان لە 5 دۆڕان بۆ «بەختڕەشی» بگێڕێتەوە و تەنها 2 دۆڕان هەژمار بکات، زەریبی دۆڕانەکان 0.81 و پاڵنانی دواتر 1.30451 دەبێت؛ ئەگەری لێهاتوو بوون دەگاتە نزیکەی 0.5661. جیاوازیی 0.0787 یەکەی ئەگەر، زۆر-دڵنیاییەکە کە لە هیچەوە دروست کراوە.",
+      "هەنگاوی 4، دابەشکردنی سوود: بیت‌کۆین مانگێک پێش ئێستا نزیکەی 61267.56 دۆلار بوو و لە 22ی کانوونی یەکەمدا گەیشتە 48033.77 دۆلار. مامەڵەکارێک بە زیانی خەیاڵی 40 کۆتا لە ساڵێکدا و هەستیاریی خەیاڵی 1 بۆ بیت‌کۆین، لە بەرامبەر گۆڕانی -45.8 کۆتای بازاڕ، سوودی زیادەی 5.8 یەکەی کۆتای هەیە؛ کەواتە «تاوانی بازاڕ بوو» تا ڕادەیەک دروستە. بەڵام ئەگەر قازانجی خەیاڵی 12 کۆتا لە پشکەکاندا لە بەرامبەر سوودی 8.48 کۆتای S&P 500 بە تەواوی بۆ لێهاتوویی بگێڕێتەوە، پشکی لێهاتوویی تەنها 3.52 یەکەی کۆتایە.",
+      "هەنگاوی 5، ناتەبایی لە بازاڕی ڕاستەقینەدا: پشکی 78 کۆتای پێگەکانی کڕین لە لیکوییدیشنەکان نزیکەی 2.6 ئەوەندەی ناوەڕاستی مێژوویی 30 کۆتایە؛ مامەڵەکارێک کە ئەم زیانە تەنها بۆ «بەختڕەشی» بگێڕێتەوە، ڕێک ئەو دۆڕانانەی لە مۆدێلەکە سڕیوەتەوە کە زۆرترین زانیارییان لەبارەی مەترسیی قەرزەوە هەبوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "مەترسی سەرەکیی ئەم لایەنگرییە، بەرزکردنەوەی قەبارەی مامەڵە و قەبارەی پێگە دوای چەند بردنەوەیەک؛ بەڵگەکان نیشان دەنەن کە زۆر-دڵنیایی قەبارەی مامەڵە بەرز و دڵخوازیی چاوەڕوانکراو نزم دەکاتەوە و مامەڵەی زیاتر سوودی پوخت کەم دەکاتەوە.",
+      "پێچەوانەکەیەتیش هەڵەیە: هەەر دۆڕانێک بە هۆکاری بێ-لێهاتوویی بزانرێت. نموونەی بچووک، چ 10 مامەڵە و چ مانگێکی پڕنەوسان، بۆ بڕیاردان لەسەر لێهاتوویی بەس نییە و ئەزموونی دەروونییش پێوەری وردبینی نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش داخستنی هەر مامەڵەیەک، هۆکاری چوونەژوورەوە و سیناریۆی شکست بنووسن.",
+    "سوودی خۆتان دابەش بکەن بەسەر بەشی بازاڕ و بەشی زیادەدا و تەنها بەشی زیادە بۆ لێهاتوویی بگێڕنەوە.",
+    "بۆ بردنەوەکان و دۆڕانەکان پرسیاری شێوازیی یەکسان بکەن.",
+    "دوای سەردەمێکی قازانجدار، قەبارەی مامەڵەکان و قەبارەی پێگە لەگەڵ ناوەڕاستی پێشوو هەڵسەنگێنن.",
+    "پێشبینی‌پۆشیی ژینگەی مامەڵەی خۆتان هەڵسەنگێنن و پشت بە هەستی دڵنیایی مەبەستن."
+   ],
+   "mistakes": [
+    "گێڕانەوەی قازانجی سەردەمی گەشەی بازاڕ بۆ لێهاتوویی کەسی.",
+    "سڕینەوەی دۆڕانەکان لە کارنامەدا بە تاگی «بەختڕەشی» یان «دەستکاریکردنی بازاڕ».",
+    "بەرزکردنەوەی قەرز دوای چەند بردنەوەیەک لەسەر یەک لە نموونەی بچووکدا.",
+    "بڕیاردان لەسەر لێهاتوویی لەسەر بنەمای مانگێکی پڕنەوسان."
+   ],
+   "terms": [
+    [
+     "Self-Serving Bias",
+     "لایەنگریی خۆخزمەتکار؛ گێڕانەوەی سەرکەوتن بۆ تایبەتمەندییە کەسییەکان و شکست بۆ هۆکارە دەرەکییەکان."
+    ],
+    [
+     "Likelihood Ratio",
+     "ڕێژەی دروستی؛ ڕێژەی ئەگەری ئەنجامێک لە ژێر دوو بۆچووندا کە پاڵنانی دواتر لە پاڵنانی پێشوو دروست دەکات."
+    ],
+    [
+     "Overconfidence",
+     "زۆر-دڵنیایی؛ خەمڵاندنی زیاتر لە ڕاستیی وردبینیی زانیاری یان توانای خۆ کە قەبارەی مامەڵەکان بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1588,5 +1756,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:34+00:00"
+  }
  }
 }

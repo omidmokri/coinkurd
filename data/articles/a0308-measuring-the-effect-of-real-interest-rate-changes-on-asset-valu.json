@@ -459,6 +459,180 @@
      "حساسیت ارزش سهام به تغییر نرخ تنزیل؛ در مدل گوردون وارون فاصلهٔ نرخ تنزیل و رشد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the effect of real interest rate changes on asset valuation",
+   "dek": "An educational guide on quantifying the impact of a 0.91 percentage point increase in the 10-year real yield over one year on the value of stocks and gold; from the concepts of duration and the Gordon model to the step-by-step calculation of linear approximation, convexity, and the pass-through coefficient using current data.",
+   "sections": [
+    {
+     "h": "Context: A year of rising real yields and two contrasting reactions",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point to 4 to 4.25 percent, stating in its release that inflation remained elevated. The decision was made by a 12-to-0 vote.",
+      "The reaction of the Treasury Inflation-Protected Securities (TIPS) curve is more telling than the decision itself: the 10-year real yield reached 2.84 percent on December 18, compared to 1.93 percent on December 31, 2025; an increase of 0.91 percentage points in less than a year. According to Tipswatch, this yield had reached 2.90 percent in early December and had risen by 28 basis points since November 1.",
+      "According to the site's data, the 10-year nominal Treasury yield closed at 5.02 percent on December 21. During the same one-year period, gold, priced at $3607.3, had a return of -17.78 percent, while the S&P 500 rose 8.48 percent to 7349.16 points. The question of this article is: how can a single real rate shock drive the value of two assets in opposite directions, and how should its effect be measured?"
+     ]
+    },
+    {
+     "h": "Concept: The real rate as the price of time and asset \"duration\"",
+     "t": [
+      "The real interest rate is the nominal yield minus expected inflation. Using Tipswatch figures, a nominal yield of 5.01 percent minus a real yield of 2.90 percent gives a breakeven inflation of 2.11 percent, which is the market's inflation expectation.",
+      "In the Gordon Growth Model, the stock price equals the dividend divided by the difference between the discount rate and the growth rate. Wikipedia notes that the price derived from this model is sensitive to the chosen growth rate. This denominator, the gap between the discount rate and the growth rate, determines the price's sensitivity to the rate: the smaller this gap, the longer the \"equity duration\" and the greater the effect of a rate change.",
+      "Gold has no cash flow; therefore, for gold, the real rate is the opportunity cost of holding, not the discount rate for cash flows. For this reason, the mechanism of impact on gold and stocks is not the same, even if the rate shock is identical.",
+      "“No bill ever shows opportunity cost, yet it is the most expensive line in every financial decision.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Monetary policy transmission, equity duration, and the unstable gold relationship",
+     "t": [
+      "Hanson and Stein in the Journal of Financial Economics (2015) showed that a 100-basis-point increase in the 2-year nominal yield on the day of an FOMC decision is associated with a 42-basis-point increase in the 10-year forward real rate; meaning monetary policy is transmitted to real rates even at long horizons.",
+      "Dechow, Sloan, and Soliman, using an \"implied equity duration\" metric, showed that stock volatility and beta are positively related to duration, and the book-to-market ratio is only a crude proxy for duration. Weber (2018) also found that stocks with high cash-flow duration underperform short-duration stocks by 1.10 percent per month; factor models explain only 50 percent of this difference, and this difference is three times larger following periods of high investor sentiment.",
+      "Erb and Harvey in \"The Golden Dilemma\" (2013), using monthly data since the inception of TIPS trading in 1997, reported a correlation of -0.82 between the 10-year TIPS real yield and the real price of gold; however, in the longer UK sample, this correlation drops to -0.31 and explains only 9 percent of the changes in the real price of gold. Kitco also cited Saxo Bank, noting that the price of gold decoupled from real yields from 2022 to 2023.",
+      "Cochrane, in his American Finance Association presidential address (2011), identified changes in the discount rate as the central question of asset pricing: a 1 percentage point increase in the dividend yield predicts about 4 percentage points higher returns, although he does not consider its 9 percent coefficient of determination \"impressive.\""
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to measure the effect of the real rate",
+     "t": [
+      "Read the change in the real rate from TIPS yields, not nominal yields; because part of the nominal yield movement is a change in breakeven inflation.",
+      "Estimate the duration of each asset: for stocks, the inverse of the discount-growth rate gap or an implied duration metric, and for gold, the rolling regression coefficient of gold returns on real yield changes.",
+      "Determine the pass-through coefficient: what share of the real rate change reaches the stock discount rate and what share is absorbed by changes in the risk premium.",
+      "Instead of linear approximation, calculate the exact model formula to observe the effect of convexity in large rate changes.",
+      "Compare the predicted effect with the actual price change and attribute the residual to earnings growth or risk premium changes, not solely to model error."
+     ]
+    },
+    {
+     "h": "Example using current data: From a 2.84 percent real yield to stock and gold values",
+     "t": [
+      "Step 1, CAPE earnings yield versus real rate: The S&P 500 CAPE ratio on December 11 was about 38.3. Its inverse, 100 divided by 38.3, is an earnings yield of about 2.61 percent. Since the Shiller earnings are in real terms, this figure can be compared with the 2.84 percent real yield: the difference is -0.23 percentage points; meaning stocks are not cheaper than real risk-free bonds in terms of real earnings yield.",
+      "Step 2, linear approximation: Assume the discount-growth rate gap for the index is 4 percentage points (hypothetical). The Gordon duration is 100 divided by 4, which is 25 years. If the entire 0.91 percentage point increase in the real rate is transmitted to the discount rate, the linear approximation predicts a decline of 25 times 0.91, or 22.75 percent.",
+      "Step 3, exact calculation: The ratio of the new price to the old price is 4 divided by 4.91, which is 0.8147; so the exact decline is 18.53 percent. The 4.22 percentage point difference from the linear approximation is the convexity effect.",
+      "Step 4, incomplete pass-through: If only half of the shock (hypothetical) reaches the discount rate, the discount rate increase is 0.455 percentage points and the price ratio is 4 divided by 4.455, or 0.8979; the predicted decline is 10.21 percent. But the S&P 500 rose 8.48 percent in one year; the 18.69 percentage point gap must have been filled by growth in earnings expectations or a decrease in the risk premium.",
+      "Step 5, realized gold sensitivity: The -17.78 percent one-year return of gold divided by the 0.91 percentage point increase in the real rate shows a sensitivity of about -19.54 percent per percentage point. This figure is a single observation and, given the instability of the correlation in the Erb and Harvey evidence, should not be considered a constant coefficient."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "TIPS real yields themselves contain liquidity and inflation risk premiums; so their change is not always a net change in the \"price of time\"; TIPS curve research estimates separate models to isolate liquidity premiums from inflation expectations.",
+      "The pass-through coefficient and the discount-growth rate gap in this example are hypothetical; a small change in them multiplies the result, just as the Gordon model is sensitive to the growth rate.",
+      "The relationship between gold and the real rate is decoupled in periods such as 2022 to 2023, and financial factors and central bank purchases can overshadow it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the change in the real rate from the TIPS curve and isolate breakeven inflation.",
+    "Specify the duration or estimated sensitivity for each asset before analysis.",
+    "Explicitly assume and report the shock pass-through coefficient to the discount rate.",
+    "View the linear approximation and the exact calculation side by side.",
+    "Attribute the gap between prediction and reality to earnings growth or the risk premium and quantify it."
+   ],
+   "mistakes": [
+    "Equating the change in nominal yield with the change in the real rate.",
+    "Using a constant historical correlation between gold and the real rate.",
+    "Ignoring the convexity effect in large rate shocks.",
+    "Attributing the entire stock movement to the rate and forgetting earnings growth."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "Yield on inflation-protected bonds; nominal yield minus expected inflation."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and real yields of the same maturity; the market's inflation expectation."
+    ],
+    [
+     "Equity Duration",
+     "Sensitivity of stock value to changes in the discount rate; in the Gordon model, the inverse of the discount-growth rate gap."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی ڕێژەی سووی ڕاستەقینە لەسەر هەڵسەنگاندنی داراییەکان",
+   "dek": "فێرکاریی چەندێتی‌کردنی کاریگەریی بەرزبوونەوەی 0.91 یەکەی سەدی لە سوودی ڕاستەقینەی 10 ساڵە لە ماوەی یەک ساڵدا لەسەر بەهای پشک و زێڕ؛ لە چەمکی ماوەی مانەوە (Duration) و مۆدێلی گۆردۆنەوە تا حیسابکردنی هەنگاو بە هەنگاوی نزیککردنەوەی هێڵی، چەماوەیی (Convexity) و ڕێژەی گواستنەوە لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵێک لە بەرزبوونەوەی سوودی ڕاستەقینە و دوو کاردانەوەی دژبەیەک",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی دیسەمبەری 2026 مەودای ئامانجی ڕێژەی فاندسی فیدراڵی بە چارەکێکی یەکەی سەدی بەرزکردەوە بۆ 4 بۆ 4.25 لەسەد و لە بەیاننامەکەدا جەختی کردەوە کە هەڵاوسان هێشتا بەرزە. ئەم بڕیارە بە دەنگی 12 بەرامبەر بە سفر درا.",
+      "کاردانەوەی چەماوەی قەواڵە پارێزراوەکان لە هەڵاوسان (TIPS) ڕوونترە لە خودی بڕیارەکە: سوودی ڕاستەقینەی 10 ساڵە لە 18ی دیسەمبەر گەیشتە 2.84 لەسەد، لە کاتێکدا لە 31ی دیسەمبەری 2025 یەکسان بوو بە 1.93 لەسەد؛ واتە 0.91 یەکەی سەدی بەرزبوونەوە لە کەمتر لە ساڵێکدا. بەپێی نووسینی Tipswatch، ئەم سوودە لە سەرەتای دیسەمبەر گەیشتبووە 2.90 لەسەد و لە 1ی نۆڤەمبەرەوە 28 خاڵی بنەڕەتی بەرز ببووەوە.",
+      "بەپێی داتای ماڵپەڕەکە، سوودی ناوی 10 ساڵەی خەزێنە لە 21ی دیسەمبەر لەسەر 5.02 لەسەد داخرا. لە هەمان ماوەی یەک ساڵەدا، زێڕ بە نرخی 3607.3 دۆلار سوودێکی یەکسان بە -17.78 لەسەدی هەبووە، بەڵام S&P 500 بە 7349.16 یەکە 8.48 لەسەد بەرز بووەتەوە. پرسیاری ئەم وتارە هەر ئەمەیە: شۆکێکی یەکەی سوودی ڕاستەقینە چۆن دەتوانێت بەهای دوو دارایی بەرەو دوو ئاڕاستەی پێچەوانە ببات و کاریگەرییەکەی چۆن دەبێت بپێورێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: سوودی ڕاستەقینە وەک نرخی کات و «ماوەی مانەوە»ی دارایی",
+     "t": [
+      "ڕێژەی سووی ڕاستەقینە (Real Interest Rate) بریتییە لە سوودی ناوی کەمکردنی هەڵاوسانی چاوەڕوانکراو. بە ژمارەکانی Tipswatch، سوودی ناوی 5.01 لەسەد کەمکردنی سوودی ڕاستەقینەی 2.90 لەسەد، هەڵاوسانی سەربەسەر (Breakeven Inflation)ی 2.11 لەسەد دەدات کە هەمان چاوەڕوانیی هەڵاوسانی بازاڕە.",
+      "لە مۆدێلی گەشەی گۆردۆن (Gordon Growth Model)، نرخی پشک یەکسانە بە قازانجی دابەشکراو دابەشی جیاوازیی ڕێژەی داشکاندن و ڕێژەی گەشە. ویکپیدیا بیر دەخاتەوە کە نرخی بەرهەمی ئەم مۆدێلە هەستیارە بە ڕێژەی گەشەی هەڵبژێردراو. هەر ئەم مەخرجە، واتە مەودای نێوان ڕێژەی داشکاندن و گەشە، هەستیاریی نرخ بە سوود دیاری دەکات: هەرچەند ئەم مەودایە بچووکتر بێت، «ماوەی مانەوەی پشک» (Equity Duration) درێژترە و کاریگەریی گۆڕانکاریی سوود گەورەترە.",
+      "زێڕ هیچ تەوژمی پارەی نییە؛ بۆیە سوودی ڕاستەقینە بۆ ئەو تێچووی دەرفەتی هەڵگرتنە، نەک ڕێژەی داشکاندنی تەوژمی پارە. هەر بۆیە میکانیزمی کاریگەری لەسەر زێڕ و پشک یەکسان نییە، تەنانەت ئەگەر شۆکی سوودەکە یەکێک بێت.",
+      "«تێچووی دەرفەت لە هیچ پسوولەیەکدا دەرناکەوێت، بەڵام گرانترین خانەی هەر بڕیارێکی داراییە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: گواستنەوەی سیاسەتی دراویی، ماوەی مانەوەی پشک و پەیوەندیی ناجێگیری زێڕ",
+     "t": [
+      "Hanson و Stein لە Journal of Financial Economics (2015) نیشانیان دا کە بەرزبوونەوەی 100 خاڵی بنەڕەتیی سوودی ناوی 2 ساڵە لە ڕۆژی ڕاگەیاندنی بڕیاری FOMC لەگەڵ بەرزبوونەوەی 42 خاڵی بنەڕەتیی سوودی ڕاستەقینەی داهاتوو (forward)ی 10 ساڵە هاوتەریبە؛ واتە سیاسەتی دراویی تا ئاسۆ دوورەکان بۆ سوودی ڕاستەقینە دەگوازرێتەوە.",
+      "Dechow، Sloan و Soliman بە پێوەری «ماوەی مانەوەی ناڕاستەوخۆی پشک» نیشانیان دا کە نۆسانی و بێتای پشک پەیوەندیی ئەرێنیی لەگەڵ ماوەی مانەوە هەیە و ڕێژەی بەهای دەفتەری بۆ بازاڕ تەنها پێوەرێکی خاوی ماوەی مانەوەیە. Weber (2018)یش بۆی دەرکەوت پشکێک کە ماوەی مانەوەی تەوژمی پارەی بەرزی هەیە لە مەودایەکدا، مانگانە 1.10 لەسەد سوودی کەمتری لە پشکەکانی ماوە کورت هەیە، مۆدێلە عامڵییەکان تەنها 50 لەسەدی ئەم جیاوازییە ڕوون دەکەنەوە و ئەم جیاوازییە دوای قۆناغەکانی هەستی بەرزی وەبەرهێنەران سێ هێندە گەورەترە.",
+      "Erb و Harvey لە «مەتەڵی زێڕین» (2013) بە داتای مانگانە لە سەرەتای مامەڵەکانی TIPS لە 1997، هاوکۆلکەی سوودی ڕاستەقینەی 10 ساڵەی TIPS و نرخی ڕاستەقینەی زێڕیان بە نەرێنی 0.82 ڕاگەیاند؛ بەڵام لە نموونەی درێژتری بەریتانیادا ئەم هاوکۆلکەیە بۆ نەرێنی 0.31 کەمدەبێتەوە و تەنها 9 لەسەدی گۆڕانکارییەکانی نرخی ڕاستەقینەی زێڕ ڕوون دەکاتەوە. Kitcoیش بە گێڕانەوە لە Saxo Bank نووسی کە نرخی زێڕ لە 2022 تا 2023 لە سوودی ڕاستەقینە جیا بووەوە.",
+      "Cochrane لە وتاری سەرۆکایەتیی ئەنجومەنی دارایی ئەمریکا (2011) گۆڕانکارییەکانی ڕێژەی داشکاندنی بە پرسیاری ناوەندیی نرخ‌دانانی دارایی دانا: بەرزبوونەوەی 1 یەکەی سەدی سوودی دابەشکراو، سوودێکی نزیکەی 4 یەکەی سەدی بەرزتر پێشبینی دەکات، هەرچەند هاوکۆلکەی دیاریکردنی 9 لەسەدییەکەی بە «بەرچاو» نازانێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ پێوانەکردنی کاریگەریی سوودی ڕاستەقینە",
+     "t": [
+      "گۆڕانکاریی سوودی ڕاستەقینە لە سوودی TIPS بخوێنەرەوە، نەک لە سوودی ناوی؛ چونکە بەشێک لە جووڵەی سوودی ناوی گۆڕانکاریی هەڵاوسانی سەربەسەرە.",
+      "ماوەی مانەوەی هەر داراییەک مەزەندە بکە: بۆ پشک پێچەوانەی مەودای ڕێژەی داشکاندن و گەشە یان پێوەری ماوەی مانەوەی ناڕاستەوخۆ، و بۆ زێڕ هاوکۆلکەی ڕێگرێسیۆنی خولاوەی سوودی زێڕ لەسەر گۆڕانکاریی سوودی ڕاستەقینە.",
+      "هاوکۆلکەی گواستنەوە دیاری بکە: چ بەشێکی گۆڕانکاریی سوودی ڕاستەقینە دەگاتە ڕێژەی داشکاندنی پشک و چ بەشێکی بە گۆڕانکاریی قازانجی مەترسی هەڵدەمژرێت.",
+      "لە جیاتی نزیککردنەوەی هێڵی، فۆرمۆلی وردی مۆدێلەکە حیساب بکە تا کاریگەریی چەماوەیی (Convexity) لە گۆڕانکارییە گەورەکانی سووددا ببینرێت.",
+      "کاریگەریی پێشبینیکراو لەگەڵ گۆڕانکاریی ڕاستەقینەی نرخ بەراورد بکە و پاشماوەکە بۆ گەشەی قازانج یان گۆڕانکاریی قازانجی مەترسی بگەڕێنەرەوە، نەک تەنها بۆ هەڵەی مۆدێلەکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە سوودی ڕاستەقینەی 2.84 لەسەد تا بەهای پشک و زێڕ",
+     "t": [
+      "هەنگاوی 1، سوودی قازانجی CAPE بەرامبەر سوودی ڕاستەقینە: ڕێژەی CAPEی پێنوێنی S&P 500 لە 11ی دیسەمبەر نزیکەی 38.3 بوو. پێچەوانەکەی، واتە 100 دابەشی 38.3، سوودی قازانجی نزیکەی 2.61 لەسەدە. لەبەر ئەوەی قازانجی شیلەر بەپێی بەهای ڕاستەقینەیە، ئەم ژمارەیە دەکرێت لەگەڵ سوودی ڕاستەقینەی 2.84 لەسەد بەراورد بکرێت: جیاوازییەکە نەرێنی 0.23 یەکەی سەدییە؛ واتە پشک لە ڕووی سوودی قازانجی ڕاستەقینەوە لە قەواڵە بێ‌مەترسییە ڕاستەقینەکان هەرزانتر نییە.",
+      "هەنگاوی 2، نزیککردنەوەی هێڵی: گریمان مەودای ڕێژەی داشکاندن و گەشە بۆ پێنوێنەکە 4 یەکەی سەدی بێت (گریمانەیی). ماوەی مانەوەی گۆردۆن 100 دابەشی 4، واتە 25 ساڵە. ئەگەر کۆی بەرزبوونەوەی 0.91 یەکەی سەدیی سوودی ڕاستەقینە بۆ ڕێژەی داشکاندن بگوازرێتەوە، نزیککردنەوەی هێڵی دابەزینێکی یەکسان بە 25 لێکدانی 0.91 واتە 22.75 لەسەد پێشبینی دەکات.",
+      "هەنگاوی 3، حیسابکردنی ورد: ڕێژەی نرخی نوێ بۆ کۆن یەکسانە بە 4 دابەشی 4.91 واتە 0.8147؛ کەواتە دابەزینی ورد 18.53 لەسەدە. جیاوازیی 4.22 یەکەی سەدی لەگەڵ نزیککردنەوەی هێڵی هەمان کاریگەریی چەماوەییە.",
+      "هەنگاوی 4، گواستنەوەی ناتەواو: ئەگەر تەنها نیوەی شۆکەکە (گریمانەیی) بگاتە ڕێژەی داشکاندن، بەرزبوونەوەی ڕێژەی داشکاندن 0.455 یەکەی سەدی و ڕێژەی نرخ 4 دابەشی 4.455 واتە 0.8979 دەبێت؛ دابەزینی پێشبینیکراو 10.21 لەسەدە. بەڵام S&P 500 لە ساڵێکدا 8.48 لەسەد بەرز بووەتەوە؛ کەلێنی 18.69 یەکەی سەدییەکە دەبێت گەشەی چاوەڕوانییەکانی قازانج یان کەمبوونەوەی قازانجی مەترسی پڕی کردبێتەوە.",
+      "هەنگاوی 5، هەستیاریی بەدیهاتووی زێڕ: سوودی یەک ساڵەی -17.78 لەسەدی زێڕ دابەشی 0.91 یەکەی سەدی بەرزبوونەوەی سوودی ڕاستەقینە، هەستیارییەکی نزیکەی نەرێنی 19.54 لەسەد بەرامبەر هەر یەکەی سەد نیشان دەدات. ئەم ژمارەیە تێبینییەکی تاکەکەسییە و بە لەبەرچاوگرتنی ناجێگیریی هاوکۆلکە لە بەڵگەکانی Erb و Harvey، نابێت وەک هاوکۆلکەی جێگیر سەیر بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سوودی ڕاستەقینەی TIPS خۆی قازانجی شلێتی و قازانجی مەترسی هەڵاوسانی هەیە؛ کەواتە گۆڕانکارییەکەی هەمیشە گۆڕانکاریی پوختی «نرخی کات» نییە؛ توێژینەوەکانی چەماوەی TIPS بۆ جیاکردنەوەی قازانجی شلێتی لە چاوەڕوانییەکانی هەڵاوسان، مۆدێلی جیاواز مەزەندە دەکەن.",
+      "هاوکۆلکەی گواستنەوە و مەودای ڕێژەی داشکاندن و گەشە لەم نموونە گریمانەییەدا هەن؛ گۆڕانکاریی بچووک لەواندا ئەنجامەکە چەند هێندە دەکات، وەک چۆن مۆدێلی گۆردۆن هەستیارە بە ڕێژەی گەشە.",
+      "پەیوەندیی زێڕ لەگەڵ سوودی ڕاستەقینە لە قۆناغەکانی وەک 2022 تا 2023 پچڕاوە و هۆکارە داراییەکان و کڕینی بانکە ناوەندییەکان دەتوانن کاریگەریی لەسەر دابنێن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی سوودی ڕاستەقینە لە چەماوەی TIPS بخوێنەرەوە و هەڵاوسانی سەربەسەر جیا بکەرەوە.",
+    "بۆ هەر داراییەک ماوەی مانەوە یان هەستیاریی مەزەندەکراو پێش شیکاری دیاری بکە.",
+    "هاوکۆلکەی گواستنەوەی شۆک بۆ ڕێژەی داشکاندن بە ڕاشکاوی گریمانە بکە و ڕاپۆرتی بکە.",
+    "نزیککردنەوەی هێڵی و حیسابکردنی ورد پێکەوە ببینە.",
+    "کەلێنی پێشبینی و ڕاستییەکە بۆ گەشەی قازانج یان قازانجی مەترسی بگەڕێنەرەوە و بیپێوە."
+   ],
+   "mistakes": [
+    "یەکسان دانانی گۆڕانکاریی سوودی ناوی لەگەڵ گۆڕانکاریی سوودی ڕاستەقینە.",
+    "بەکارهێنانی هاوکۆلکەیەکی مێژوویی جێگیر لە نێوان زێڕ و سوودی ڕاستەقینە.",
+    "پشتگوێخستنی کاریگەریی چەماوەیی لە شۆکە گەورەکانی سووددا.",
+    "پاڵدانی کۆی جووڵەی پشک بۆ سوود و لەبیرکردنی گەشەی قازانج."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "سوودی قەواڵە پارێزراوەکان لە هەڵاوسان؛ سوودی ناوی کەمکردنی هەڵاوسانی چاوەڕوانکراو."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی سوودی ناوی و ڕاستەقینەی هاوماوە؛ چاوەڕوانیی هەڵاوسانی بازاڕ."
+    ],
+    [
+     "Equity Duration",
+     "هەستیاریی بەهای پشک بە گۆڕانکاریی ڕێژەی داشکاندن؛ لە مۆدێلی گۆردۆن پێچەوانەی مەودای ڕێژەی داشکاندن و گەشە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2239,5 +2413,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:14+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:20+00:00"
+  }
  }
 }

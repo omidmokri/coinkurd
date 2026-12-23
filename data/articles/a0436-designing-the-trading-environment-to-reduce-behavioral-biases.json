@@ -413,6 +413,198 @@
      "تعهد پیشینی به یک اقدام، مانند سفارش خودکار، پیش از قرار گرفتن در شرایط هیجانی."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Environment Design Strategies to Mitigate Behavioral Biases",
+   "dek": "Learn how to design a trading environment—rather than fighting behavioral biases—so that automated orders, evaluation frequency, defaults, and the trader's physical state work in favor of rational decision-making; by calculating the cost of these biases based on this week's data.",
+   "sections": [
+    {
+     "h": "Context: Unprecedented Margin Debt Contraction and Weekly Index Rebound",
+     "t": [
+      "According to FINRA data, U.S. investors' margin debt, which reached a record $1.50 trillion this year, contracted by $119.3 billion in two months; it fell by $87.6 billion in November alone to $1.36 trillion, the largest one-month dollar decline in FINRA records. During the same period, the PHLX Semiconductor Sector Index fell 17.1%.",
+      "Yet, just a few weeks later, the Nasdaq 100 rose 7.5% and the S&P 500 rose approximately 5.22% in a single week. Such sharp and consecutive fluctuations are precisely the conditions under which emotional decisions, premature profit-taking, holding onto losses, and overtrading intensify.",
+      "The central question of this article is: If knowing about a bias is insufficient to eliminate it, what change in the trader's \"environment\" can measurably correct their behavior?"
+     ]
+    },
+    {
+     "h": "Concept: Choice Architecture at the Trading Desk",
+     "t": [
+      "Choice Architecture refers to the deliberate design of the conditions under which a decision is made: the default option, the timing of viewing results, the level of friction for action, and the information display format. Research shows that individuals disproportionately cling to the status quo and the default option; this stickiness can be turned into a tool rather than an enemy.",
+      "Disposition Effect: The tendency to sell winning positions too early and hold onto losing positions.",
+      "Myopic Loss Aversion: The combination of greater sensitivity to losses relative to gains with frequent portfolio evaluation.",
+      "Attention-Induced Trading: Buying stocks that have attracted attention simply because they appear in lists and notifications.",
+      "Overtrading: Trading where the cost exceeds the informational value."
+     ]
+    },
+    {
+     "h": "Research Evidence: Which Environmental Changes Actually Work",
+     "t": [
+      "Fischbacher, Hoffmann, and Schudy (2017) demonstrated in a controlled experiment that the ability to use automated stop-loss and take-profit orders significantly reduces the disposition effect, whereas \"reminders\" of a sales plan when the price reaches a limit have no such effect. Key finding: Prior commitment to automated selling is causal; mere reminders are insufficient.",
+      "Odean, in data from 10,000 brokerage accounts, found a Proportion of Gains Realized (PGR) of 0.1442 and a Proportion of Losses Realized (PLR) of 0.0863, showing that stocks that had increased in value were approximately 65% more likely to be sold. In another study, the average return of purchased securities was 3.3% lower than that of sold securities.",
+      "Benartzi and Thaler (1995) showed that the equity risk premium is consistent with prospect theory parameters if investors evaluate their portfolios annually. Haigh and List (2005), working with CBOT floor traders, found that professionals exhibit behavior consistent with myopic loss aversion even more than students; meaning experience is not a substitute for environmental design.",
+      "Barber, Huang, Odean, and Schwartz (2022) reported that the 20-day abnormal return of the most heavily traded stocks by Robinhood users averaged −4.7%, and platform outages disproportionately reduced trading in high-attention stocks; meaning friction reduces attention-induced trading. Madrian and Shea (2001) also showed that merely changing the default option, without changing any economic features, drastically altered savings behavior.",
+      "Physical conditions are also part of the environment: In a study by Venkatraman et al. on a group of healthy adults, one night of sleep deprivation shifted the risk-taking decision strategy from loss defense to greater gain-seeking, making individuals more risk-prone."
+     ]
+    },
+    {
+     "h": "Practical Framework: Environmental Design in Four Layers",
+     "t": [
+      "Pre-trade layer: Stop-loss and take-profit should be registered as automated orders simultaneously with entry, not as alerts or notes; evidence shows only automated commitment has a causal effect.",
+      "During-trade layer: Real-time display of profit and loss should be removed or limited, and portfolio evaluation should occur at predetermined intervals to reduce the effect of myopic loss aversion.",
+      "Friction layer: \"Most popular\" lists and price notifications should be removed from the main screen, and any off-plan order should require a confirmation step with a stated reason.",
+      "Defaults and physical conditions layer: The default position size should be set small, changing it should require conscious action, and new trades should be suspended following sleep deprivation.",
+      "The common logic of these four layers is that the correct decision should be the \"path of least resistance,\" and emotional decisions should require the expenditure of conscious energy."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Quantitative Cost of Biases and Designing an Automated Rule",
+     "t": [
+      "Step 1, Dimensions of deleveraging: The share of the two-month margin debt contraction from its peak is 119.3 ÷ (1.50 × 1000) × 100 = 7.95% (each trillion equals 1000 billion), which is consistent with the reported \"about 8%.\"",
+      "Step 2, Intensity of the disposition effect: The ratio of PGR to PLR is 0.1442 ÷ 0.0863 = 1.67 and their difference is 0.1442 − 0.0863 = 0.0579; meaning in that sample, the probability of realizing a gain was about 1.67 times the probability of realizing a loss.",
+      "Step 3, Cost of attention-induced trading: If a hypothetical $10,000 position is taken in a stock with the average characteristics of the most-bought Robinhood stocks, the average 20-day abnormal return is equivalent to 10,000 × (−4.7) ÷ 100 = −$470, meaning a $470 relative lag behind the market.",
+      "Step 4, Automated rule on the Nasdaq 100: With a close of 27897.92 and a hypothetical 5% stop-loss registered simultaneously with entry, the exit level is 27897.92 × (1 − 5 ÷ 100) = 26503.02. This level is determined before entry and cannot be moved toward a greater loss during the trade.",
+      "Step 5, Dollar risk of this rule: With a hypothetical $50,000 account and a hypothetical 1% risk per trade, the maximum allowed loss is 50,000 × 1 ÷ 100 = $500 and the position size is 500 ÷ (5 ÷ 100) = $10,000; meaning the stop-loss distance determines the position size, not the momentary emotion."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Automated stop-loss orders in high-gap markets may execute with significant slippage; environmental design does not eliminate price risk, it only removes emotional decision-making.",
+      "Relying on alerts and reminders instead of automated orders; laboratory evidence shows that reminders do not reduce the disposition effect.",
+      "Assuming that experience alone eliminates bias; professional traders in the Haigh and List experiment exhibited more myopic loss aversion.",
+      "Research results show group averages, and coefficients are not directly transferable to a specific individual or a specific period.",
+      "The goal of this framework is to improve the decision-making process, not to predict the market or guarantee profit. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Register stop-loss and take-profit orders simultaneously with entry as automated orders.",
+    "Predetermine portfolio evaluation times and limit real-time profit and loss displays.",
+    "Remove popular lists and price notifications from the platform's main screen.",
+    "Record a written reason for every off-plan order.",
+    "Keep the default position size small and make changes to it conscious.",
+    "Postpone entering new trades after a night of sleep deprivation."
+   ],
+   "mistakes": [
+    "Moving the stop-loss toward a greater loss during the trade.",
+    "Evaluating the portfolio every minute and reacting to short-term fluctuations.",
+    "Buying a stock just because it was seen in a list of most-traded stocks.",
+    "Frequent trading under the assumption that more activity means higher returns."
+   ],
+   "terms": [
+    [
+     "Choice Architecture",
+     "Deliberate design of decision conditions, including the default option, friction, and information display format."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell winning positions early and hold onto losing positions."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "The combination of loss aversion with frequent portfolio evaluation, which irrationally reduces risk-taking."
+    ],
+    [
+     "Pre-commitment",
+     "Prior commitment to an action, such as an automated order, before being in an emotional state."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی دیاریکردنی ژینگەی مامەڵەکردن بۆ کەمکردنەوەی لادانە ڕفتارییەکان",
+   "dek": "فێر دەبن کە چۆن دەکرێت لە جیاتی جەنگان لەگەڵ لادانە ڕفتارییەکاندا، ژینگەی مامەڵەکردن بە جۆرێک دیاری بکرێت کە داواکاریی خۆکار، فرەوانیی هەڵسەنگاندن، پێشوەختەکان و دۆخی جەستەیی مامەڵەکار لە بەرژەوەندیی بڕیاری لۆژیکییدا کار بکەن؛ لەگەڵ خەمڵاندنی تێچووی ئەم لادانانە لەسەر داتای هەفتەی ئێستا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بچووکبوونەوەی بێوێنەی قەرزی اعتباری و بازدانی هەفتانەی پشکەکان",
+     "t": [
+      "بەگوێرەی داتای FINRA، قەرزی اعتباری (Margin Debt)ـی وەربەرهێنەرانی ئەمریکی کە ئەمساڵ گەیشتبوو بە سەدەی ١.٥٠ تریلیۆن دۆلار، لە ماوەی دوو مانگدا ١١٩.٣ میلیارد دۆلار بچووک بووەوە؛ تەنها لە تشرینی دووەمدا ٨٧.٦ میلیارد دۆلار کەم بووەوە و گەیشتە ١.٣٦ تریلیۆن دۆلار، کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRA دا. لە هەمان ماوەدا پشکی نیوەتەختەیی PHLX ١٧.١ درصد دابەزی.",
+      "بەڵام تەنها چەند هەفتە دواتر، Nasdaq 100 لە یەک هەفتەدا ٧.٥ درصد و S&P 500 نزیکەی ٥.٢٢ درصد بەرز بوونەوە. چنین نوسانێکی توند و بەدوای یەکدا ئەو دۆخەیە کە تێیدا بڕیارە سۆزدارییەکان، فرۆشتنی زووەوەی قازانجەکان، راگرتنی زەرەرەکان و مامەڵەی زیاد لە پێویست تووندتر دەبن.",
+      "پرسیاری سەرەکیی ئەم وتارە ئەوەیە: ئەگەر زانینی لادان بۆ لابردنی بەس نەبێت، چ گۆڕانکارییەک لە «ژینگە»ی مامەڵەکاردا دەتوانێت ڕەفتارەکەی بە شێوازێکی پێوانەکراو ڕاست بکاتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: تەلارسازیی هەڵبژاردن لە مێزی مامەڵەکردندا",
+     "t": [
+      "تەلارسازیی هەڵبژاردن (Choice Architecture) واتە دیاریکردنی ئاگادارانەی ئەو دۆخەی کە بڕیاری تێدا دەدرێت: بژاردەی پێشوەختە، کاتبەندیکردنی بینینی دەرئەنجامەکان، بڕی لێکخشاندن بۆ کردار و قاڵبی پیشاندانی زانیارییەکان. توێژینەوەکان پیشان دەدەن کە کەسەکان بە شێوازێکی نایەکسانەوە دەنوسێن بە دۆخی ئێستا و بژاردەی پێشوەختەوە؛ ئەم نووسانە دەکرێت لە جیاتی دوژمن، بگۆڕدرێت بۆ ئامراز.",
+      "کاریگەریی ئارەزوومەندی (Disposition Effect): ئارەزوو بۆ فرۆشتنی زووەوەی پێگەکانی قازانجبەخش و راگرتنی پێگە زیانبەخشەکان.",
+      "زەرەرگریزیی کورتفکرانە (Myopic Loss Aversion): تێکەڵکردنی هەستیاریی زیاتر بەرامبەر زەرەر بەراورد بە قازانج لەگەڵ هەڵسەنگاندنی دووبارەی پۆرتفۆلیۆ.",
+      "مامەڵەکردنی سەرچاوەگرتوو لە سەرنج (Attention-Induced Trading): کڕینی ئەو پشکانەی کە تەنها لەبەر بینرانیان لە لیستی ڕیزبەندییەکان و ئاگادارکردنەوەکاندا سەرنجیان ڕاکێشاوە.",
+      "زیادەمامەڵەکردن (Overtrading): مامەڵەیەک کە تێچووەکەی لە بەهای زانیارییەکەی زیاترە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: کام گۆڕانکارییە ژینگەیییە بە ڕاستی کاریگەریی هەیە",
+     "t": [
+      "فیشباخەر، هۆفمان و شۆدی (٢٠١٧) لە تاقیکردنەوەیەکی کۆنتڕۆڵکراودا پیشانیان دا کە توانای بەکارهێنانی داواکارییەکانی حد ضرر و حد سود خۆکار، کاریگەریی ئارەزوومەندی بە شێوازێکی بەرچاو کەم دەکاتەوە، بەڵام «بیرخستنەوە»ی بەرنامەی فرۆشتن لە کاتی گەیشتنی نرخ بە حد، چنین کاریگەرییەکی نییە. دەرئەنجامی سەرەکی: پابەندبوونی پێشوەختە بە فرۆشتنی خۆکار، هۆکارییە؛ تەنها بیرخستنەوە بەس نییە.",
+      "ئۆدین لە داتای ١٠٠٠٠ هەژماری کارگوزاریدا، ڕێژەی بەدیهێنانی قازانج (PGR)ـی بە ٠.١٤٤٢ و ڕێژەی بەدیهێنانی زەرەر (PLR)ـی بە ٠.٠٨٦٣ دۆزییەوە و پیشانی دا ئەو پشکانەی بەهایان بەرز بووبووەوە نزیکەی ٦٥ درصد ئەگەری فرۆشتنیان زیاتر بوو. لە توێژینەوەیەکی تردا، بەرهەمی مامناوەندی پشکە کڕدراوەکان ٣.٣ درصد کەمتر بوو لە پشکە فرۆشراوەکان.",
+      "بەنارتزی و تاڵەر (١٩٩٥) پیشانیان دا کە ساردیی مەترسیی پشکەکان گونجاوە لەگەڵ پێوەرەکانی تیۆریی پێشبینی ئەگەر وەربەرهێنەران پۆرتفۆلیۆ ساڵانە هەڵسەنگێنن. هایگ و لیست (٢٠٠٥) لەگەڵ مامەڵەکارانی بۆڕسەی CBOT بۆیان دەرکەوت کە پیشەگەرەکان تەنانەت زیاتر لە قوتابییەکان ڕەفتاری گونجاو لەگەڵ زەرەرگریزیی کورتفکرانە پیشان دەدەن؛ واتە ئەزموون جێگرەوەی دیاریکردنی ژینگە نییە.",
+      "باربەر، هوانگ، ئۆدین و شۆارتز (٢٠٢٢) ڕایانگەیاند کە بەرهەمی نامۆی ٢٠ ڕۆژەی کڕدراوترین پشکە ڕۆژانەکانی بەکاربەرانی ڕابین‌هۆد بە شێوازێکی مامناوەند −٤.٧ درصد بووە و پچڕانەکانی ئەم پلاتفۆرمە، مامەڵەکردن لە پشکە پرسرنجەکاندا بە شێوازێکی نایەکسان کەم کردووەتەوە؛ واتە لێکخشاندن، مامەڵەی سەرنجتەوەر کەم دەکاتەوە. مادریان و شی (٢٠٠١)یش پیشانیان دا کە تەنها گۆڕینی بژاردەی پێشوەختە، بێ گۆڕینی هیچ تایبەتمەندییەکی ئابووری، ڕەفتاری پاشەکەوتکردنی بە شێوازێکی توند گۆڕی.",
+      "دۆخی جەستەییش بەشێکە لە ژینگە: لە توێژینەوەی ڤێنکاترامان و هاوکارانیدا لەسەر کۆمەڵێک پێگەیشتووی تەندروست، یەک شەو نەخەوتن ستراتیژیی بڕیاردانی مەترسیداری لە بەرگریکردن بەرامبەر زەرەرەوە گۆڕی بۆ گەڕان بەدوای قازانجێکی زیاترو کەسەکان مەترسیپەسەندتر بوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی بەکاربەر: دیاریکردنی ژینگە لە چوار چیندا",
+     "t": [
+      "چینی پێش مامەڵە: حد ضرر و حد سود بە شێوازی داواکاریی خۆکار و هاوکات لەگەڵ چوونەژوورەوە تۆمار بکرێن، نەک بە شێوازی هۆشداری یان یاداشت؛ بەڵگەکان پیشان دەدەن تەنها پابەندبوونی خۆکار کاریگەریی هۆکاریی هەیە.",
+      "چینی کاتی مامەڵە: پیشاندانی لەسەرهاتی قازانج و زەرەر لاببرێت یان سنووردار بکرێت و هەڵسەنگاندنی پۆرتفۆلیۆ لە مەودای پێشوەختە دیاریکراودا ئەنجام بدرێت بۆ ئەوەی کاریگەریی زەرەرگریزیی کورتفکرانە کەم ببێتەوە.",
+      "چینی لێکخشاندن: لیستەکانی «پرخوازراوترین» و ئاگادارکردنەوەکانی نرخ لە پەڕەی سەرەکی لاببرێن و هەردوو داواکارییەک لە دەروی بەرنامەدا قۆناغێکی پەسەندکردنی لەگەڵ ئاماژەدان بە هۆکار هەبێت.",
+      "چینی پێشوەختەکان و دۆخی جەستەیی: قەبارەی پێشوەختەی پێگە بچووک دیاری بکرێت، گۆڕینی پێویستی بە کرداری ئاگادارانە هەبێت و دوای کەمخەوی، مامەڵە نوێیەکان بخرێنە دۆخی وەستانەوە.",
+      "لۆژیکی هاوبەشی ئەم چوار چینە ئەوەیە کە بڕیاری ڕاست، «ڕێگەی کەم‌تێچوو» بێت و بڕیاری سۆزداری پێویستی بە خەرجکردنی وزەی ئاگادارانە هەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی قەبارەیی لادانەکان و دیاریکردنی یاسایەکی خۆکار",
+     "t": [
+      "هەنگاوی ١، قەبارەکانی کەمکردنەوەی لێوەرگرتن: پشکی کەمکردنەوەی دوو مانگەی قەرزی اعتباری لە لووتکەکەیەوە یەکسانە بە ١١٩.٣ ÷ (١.٥٠ × ١٠٠٠) × ١٠٠ = ٧.٩٥ درصد (هەر تریلیۆنێک یەکسانە بە ١٠٠٠ میلیارد)، کە لەگەڵ «نزیکەی ٨ درصد»ی ڕاگەیەندراو گونجاوە.",
+      "هەنگاوی ٢، توندی کاریگەریی ئارەزوومەندی: ڕێژەی PGR بۆ PLR یەکسانە بە ٠.١٤٤٢ ÷ ٠.٠٨٦٣ = ١.٦٧ و مەودای نێوانیان ٠.١٤٤٢ − ٠.٠٨٦٣ = ٠.٠٥٧٩ە؛ واتە لەو نموونەیەدا، ئەگەری بەدیهێنانی قازانج نزیکەی ١.٦٧ بەرامبەری ئەگەری بەدیهێنانی زەرەر بووە.",
+      "هەنگاوی ٣، تێچووی مامەڵەی سەرنجتەوەر: ئەگەر پێگەی خەیاڵی ١٠٠٠٠ دۆلاری لە پشیکێکدا بە تایبەتمەندییە مامناوەندەکانی کڕدراوترین پشکەکانی ڕابین‌هۆد وەربگیرێت، بەرهەمی نامۆی مامناوەندی ٢٠ ڕۆژە یەکسانە بە ١٠٠٠٠ × (−٤.٧) ÷ ١٠٠ = −٤٧٠ دۆلار، واتە ٤٧٠ دۆلار دواکەوتنی ڕێژەیی لە بازاڕدا.",
+      "هەنگاوی ٤، یاسای خۆکار لەسەر Nasdaq 100: بە پاکێجی ٢٧٨٩٧.٩٢ و حد ضرری خەیاڵی ٥ درصدی کە هاوکات لەگەڵ چوونەژوورەوە تۆمار دەکرێت، ئاستی دەرچوون یەکسانە بە ٢٧٨٩٧.٩٢ × (١ − ٥ ÷ ١٠٠) = ٢٦٥٠٣.٠٢. ئەم ئاستە پێش چوونەژوورەوە دیاری دەکرێت و لە درێژایی مامەڵەکەدا قابل بە گواستنەوە بۆ لای زەرەری زیاتر نییە.",
+      "هەنگاوی ٥، مەترسیی دۆلاریی هەمان یاسا: بە هەژماری خەیاڵی ٥٠٠٠٠ دۆلاری و مەترسیی خەیاڵی ١ درصد لە هەر مامەڵەیەکدا، زۆرترین زەرەری ڕێگەپێدراو یەکسانە بە ٥٠٠٠٠ × ١ ÷ ١٠٠ = ٥٠٠ دۆلار و قەبارەی پێگە یەکسانە بە ٥٠٠ ÷ (٥ ÷ ١٠٠) = ١٠٠٠٠ دۆلار؛ واتە مەودای حد ضرر، قەبارەی پێگە دیاری دەکات، نەک سۆزی ساتەوەختە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "داواکاریی حد ضرری خۆکار لە بازاڕە پڕدرزەکاندا ڕەنگە بە لەرزینێکی بەرچاو جێبەجێ بکرێت؛ دیاریکردنی ژینگە مەترسیی نرخ ناباتەوە، تەنها بڕیاری سۆزداری لابەلا دەکات.",
+      "پشت بەستن بە هۆشداری و بیرخستنەوە لە جیاتی داواکاریی خۆکار؛ بەڵگەکانی تاقیکاری پیشان دەدەن بیرخستنەوە کاریگەریی ئارەزوومەندی کەم ناکاتەوە.",
+      "پێشبینی ئەوەی کە ئەزموون بە تەنها لادان لادەبات؛ مامەڵەکارە پیشەگەرەکان لە تاقیکردنەوەی هایگ و لیستدا زەرەرگریزیی کورتفکرانەی زیاتریان پیشان دا.",
+      "دەرئەنجامی توێژینەوەکان مامناوەندی کۆمەڵەکان پیشان دەدات و هاوکێشەکان ڕاستەوخۆ بۆ کەسێک یان ماوەیەکی تایبەت قابل بە گواستنەوە نیین.",
+      "ئامانجی ئەم چوارچێوەیە باشترکردنی پرۆسەی بڕیارە، نەک پێشبینیکردنی بازاڕ یان مسۆگەرکردنی قازانج. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "حد ضرر و حد سود هاوکات لەگەڵ چوونەژوورەوە بە شێوازی داواکاریی خۆکار تۆمار بکەن.",
+    "کاتەکانی هەڵسەنگاندنی پۆرتفۆلیۆ لە پێشەوە دیاری بکەن و پیشاندانی لەسەرهاتی قازانج و زەرەر سنووردار بکەن.",
+    "لیستەکانی پرخوازراو و ئاگادارکردنەوەکانی نرخ لە پەڕەی سەرەکیی پلاتفۆرم لاببەن.",
+    "بۆ هەر داواکارییەک لە دەرەوەی بەرنامەدا، هۆکاری نووسراو تۆمار بکەن.",
+    "قەبارەی پێشوەختەی پێگە بچووک و گۆڕینی ئاگادارانە بکەن.",
+    "دوای شەوی کەمخەوی، چوونەژوورەوە بۆ مامەڵەی نوێ دوا بخەن."
+   ],
+   "mistakes": [
+    "گواستنەوەی حد ضرر بۆ لای زەرەری زیاتر لە درێژایی مامەڵەکەدا.",
+    "هەڵسەنگاندنی پۆرتفۆلیۆ لە هەر خولەکێکدا و کاردانەوە بەرامبەر نوسانە کورتەکان.",
+    "کڕینی پشکێک تەنها لەبەر ئەوەی لە لیستی پڕمامەڵەترینەکاندا بینراوە.",
+    "مامەڵە زۆرەکان بەو خەیاڵەی کە چالاکیی زیاتر واتە بەرهەمی زیاتر."
+   ],
+   "terms": [
+    [
+     "Choice Architecture",
+     "دیاریکردنی ئاگادارانەی دۆخی بڕیار، لەوانە بژاردەی پێشوەختە، لێکخشاندن و قاڵبی پیشاندانی زانیاری."
+    ],
+    [
+     "Disposition Effect",
+     "ئارەزوو بۆ فرۆشتنی زووەوەی پێگەکانی قازانجبەخش و ڕاگرتنی پێگە زیانبەخشەکان."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵکردنی زەرەرگریزی لەگەڵ هەڵسەنگاندنی دووبارەی پۆرتفۆلیۆ کە مەترسیپەسەندی بە شێوازێکی نالۆژیکی کەم دەکاتەوە."
+    ],
+    [
+     "Pre-commitment",
+     "پابەندبوونی پێشوەختە بە کردارێکەوە، وەک داواکاریی خۆکار، پێش کەوتنە ناو دۆخی سۆزدارییەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1656,5 +1848,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:45+00:00"
+  }
  }
 }

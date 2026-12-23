@@ -423,6 +423,182 @@
      "بخشی از اسپرد اعتباری که با ریسک نکول توضیح داده نمی‌شود و ظرفیت ریسک‌پذیری بخش مالی را منعکس می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Monetary Policy Tightening Pressure via Financial Conditions Indices",
+   "dek": "Tutorial on Quantifying Financial Conditions: Learn why policy rate hikes alone are insufficient as a measure of tightening, how to construct a composite financial conditions index from credit spreads, real yields, the dollar, and equities, and why changes in this index can signal the opposite of its level.",
+   "sections": [
+    {
+     "h": "Context: Federal Reserve Rate Hikes and Financial Conditions Still \"Easy\"",
+     "t": [
+      "On December 9, with a 12–0 vote, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point to 4 to 4.25 percent and emphasized in its statement that inflation remains elevated.",
+      "Nevertheless, the Chicago Fed National Financial Conditions Index (NFCI) stood at -0.433 in the week ending December 11; by the index's definition, a negative value means financial conditions are looser than the historical average. In other words, the level of financial conditions is not yet restrictive.",
+      "However, market components point in the other direction: the 10-year TIPS real yield has risen 28 basis points since November 1 to reach 2.90%, the US high-yield corporate spread has widened 71 basis points since late October to 385, and investment-grade spreads have risen 15 basis points to 101. The year-end repo rate was also priced at about 4.34%, 9 basis points above the target range.",
+      "According to the site's data, on December 21 the dollar index was at 106.16 with a 1-month change of 2.18%, the S&P 500 at 7349.16 with a 1-month change of 2.42%, and the 10-year yield at 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: The Financial Conditions Index as the \"Effective Rate\" of Monetary Policy",
+     "t": [
+      "Monetary policy does not reach the economy through short-term rates, but through the prices households and firms actually face: long-term borrowing rates, credit spreads, the value of the dollar, and equity wealth. A Financial Conditions Index (FCI) aggregates these variables into a single number; each component is standardized (distance from the mean divided by standard deviation) and summed with weights that reflect its predictive power for economic activity.",
+      "In the NFCI, the sign convention is straightforward: zero represents the historical average, positive values mean tighter conditions, and negative values mean looser than average. Real tightening pressure must be read from both the \"level\" and the \"change\" in the index.",
+      "Hatzius et al. in their foundational work examined the link between financial conditions and economic activity, constructing an index with a longer time series extending back to 1970; this type of index is today a standard tool for measuring monetary policy transmission."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why Spreads and Growth Tails Matter",
+     "t": [
+      "Gilchrist and Zakrajšek (2012) decomposed credit spreads into two parts: a component reflecting expected firm default and a residual termed the \"Excess Bond Premium.\" An increase in this premium signals a decline in the risk-bearing capacity of the financial sector; this is why credit spreads are a key component of any financial conditions index.",
+      "Adrian, Boyarchenko, and Giannone (2019) demonstrated that deteriorating financial conditions increase the volatility of output growth and lower its conditional mean; the lower quantiles of the growth distribution shift with financial conditions while the upper quantiles remain relatively stable. Thus, financial tightening primarily magnifies \"negative tail risk.\"",
+      "Miranda-Agrippino and Rey (2020) showed that US monetary tightening leads to a decline in the leverage of global financial intermediaries and commovement in international financial variables, and even countries with floating exchange rates are not immune to this spillover; therefore, the dollar component in a financial conditions index is not merely a domestic phenomenon.",
+      "Bernanke and Kuttner (2005) estimated that an unexpected 25-basis-point reduction in the federal funds rate is associated with roughly a 1% increase in broad equity indices, and the main part of this reaction stems from changes in expected excess returns. This coefficient allows equity movements to be translated into an \"interest rate equivalent.\""
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing a Simple Financial Conditions Index in Five Steps",
+     "t": [
+      "Select four components: high-yield credit spreads, the 10-year real yield, the dollar index, and the equity index; measure each using the 1-month change or the change since the last monetary policy meeting.",
+      "Divide each change by the historical standard deviation over the same horizon and adjust the sign so that positive always means tightening (equity growth receives a negative sign).",
+      "Obtain weights from each component's predictive power for growth or from factor analysis; in the absence of estimates, equal weights are a reasonable starting point.",
+      "Read the change in the index alongside the level of the NFCI: a negative level with a positive change indicates \"tightening taking shape from an easy starting point.\"",
+      "Translate the impact of equity growth into interest rate basis points using the Bernanke–Kuttner coefficient to see how much of the rate hike the stock market has neutralized."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Composite Index and Interest Rate Equivalent",
+     "t": [
+      "Step 1 (Standardizing spreads and real yields): Assuming standard deviations of 100 basis points for high-yield spread changes and 40 basis points for real yield changes, a 71-basis-point widening of spreads scores 0.71 and a 28-basis-point increase in real yields scores 0.7.",
+      "Step 2 (The dollar and equities): Assuming standard deviations of 2% for 1-month dollar changes and 4% for equities, a 2.18% rise in the dollar scores 1.09 and a 2.42% gain in the S&P 500 scores -0.605 (equity growth represents easing).",
+      "Step 3 (Composite index): Using assumed weights of 0.3 for spreads, 0.3 for real yields, and 0.2 for each of the dollar and equities, the index change is 0.52 standard deviations toward tightening.",
+      "Step 4 (Level versus change): The NFCI stands at -0.433; if a change of 0.52 standard deviations is added to the level, the index reaches approximately 0.087, moving from the easy zone to the threshold of tightening. This sum is for intuition only, as the scales of the two indices are not identical.",
+      "Step 5 (Interest rate equivalent): According to the Bernanke–Kuttner coefficient, every 1% gain in equities is equivalent to roughly 25 basis points of rate cuts; the 2.42% 1-month rise in the S&P 500 generates about 60.5 basis points of equivalent easing, meaning more than twice the December 9 25-basis-point hike has been neutralized through the equity channel."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The weights and standard deviations in this hypothetical example are illustrative; changing them can reverse the sign of the result. Estimate the actual version using historical data and out-of-sample testing.",
+      "The Bernanke–Kuttner coefficient is estimated for unexpected shocks and serves only as a first-order approximation for translating any equity move into interest rates.",
+      "A negative NFCI level does not mean an absence of risk; the widening of high-yield spreads to 385 and the stretch in CCC spreads indicate that pressure manifests earlier in weaker credit tiers.",
+      "This article does not forecast the future path of rates or markets, but provides a measurement tool. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have read both the level and the change in the financial conditions index.",
+    "I have adjusted the sign of all components so that positive means tightening.",
+    "I have treated the credit spread as a distinct and heavily weighted component of the index.",
+    "I have accounted for the dollar's impact as a global channel of tightening.",
+    "I have translated equity movements into an interest rate equivalent."
+   ],
+   "mistakes": [
+    "Measuring tightening solely by the policy rate while ignoring real yields, spreads, and the dollar.",
+    "Reading a negative NFCI level as an absence of pressure without regard to the direction of change.",
+    "Summing unstandardized components with different units (basis points, percentages, points).",
+    "Extrapolating the unexpected shock coefficient to normal stock market movements."
+   ],
+   "terms": [
+    [
+     "Financial Conditions Index (FCI)",
+     "A composite index of standardized financial market variables indicating the ease or tightness of financing conditions in the economy."
+    ],
+    [
+     "NFCI",
+     "The Chicago Fed National Financial Conditions Index; a positive value indicates tighter conditions and a negative value indicates looser conditions than average."
+    ],
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread that is not explained by default risk and reflects the risk-bearing capacity of the financial sector."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆدکردنی فشاری گرژکاریی سیاسەتی پولی لە ڕێگەی پێوەرەکانی مەرجەکانی دارایییەوە",
+   "dek": "فێرکاریی کۆدکردنی مەرجەکانی دارایی: فێر ببە کە بۆچی بەرزکردنەوەی سوودی بنەماییی سیاستی بە تەنها پێوەرێکی گرژکاری نییە، چۆن لە سپریدی قەرز، سوودی ڕاستەقینە، دۆلار و پشکەکان پێوەرێکی تێکەڵاوی مەرجەکانی دارایی دروست بکەیت و بۆچی گۆڕانی ئەم پێوەرە دەکرێت پێچەوانەی ئاستەکەی ئاماژە بدات.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: بەرزکردنەوەی ڕێژەی فیدراڵ ڕەزرو و مەرجەکانی دارایی هێشتا «ئاسانە»",
+     "t": [
+      "فیدراڵ ڕەزرو لە 9ی کانوونی یەکەم بە دەنگی 12 بەرامبەر 0 مەودای ئامانجی سوودی فیدراڵ فەندزی چارەکێکی یەکەی سەدی بەرزکردەوە بۆ 4 تا 4 و چارەکێک سەد و لە ڕاگەیەندراوەکەدا جەختی لەوە کردەوە کە هەڵاوسان هێشتا بەرزە.",
+      "لەگەڵ ئەوەشدا، پێوەری نیشتمانیی مەرجەکانی دارایی فیدراڵ ڕەزروی شیکاگۆ (NFCI) لە هەفتەی کۆتایی هاتوو لە 11ی کانوونی یەکەم -0.433 بوو؛ بە پێی پێناسەی هەمان پێوەر، بڕی نەرێنی واتە مەرجەکانی دارایی ئاسانترن لە تێکڕای مێژوویی. بە دەستەواژەیەکی تر، ئاستی مەرجەکانی دارایی هێشتا گرژکاری نییە.",
+      "بەڵام پێکهاتەکانی بازۆار ئاراستەیەکی تر نیشان دەدەن: سوودی ڕاستەقینەی قەرزە هەڵاوساوییەکان بۆ ماوەی 10 ساڵ لە 1ی تشرینی دووەمەوە 28 خاڵی بنەمایی بەرز بووەتەوە و گەیشتووەتە 2.90%؛ سپریدی قەرزە پربەهایاکانی ئەمریکا لە کۆتاییەکانی تشرینی یەکەمەوە 71 خاڵی بنەمایی فراوان بووەتەوە و گەیشتووەتە 385 و سپریدی قەرزە پلە وەبەرهێنەرەکان 15 خاڵی بنەمایی بەرز بووەتەوە و 101ە. سوودی ریپۆ بۆ کۆتایی ساڵیش نزیکەی 4.34% و 9 خاڵی بنەمایی بەرزتر لە مەودای ئامانج نرخێنرا.",
+      "بە پێی داتای ماڵپەڕەکە، پێوەری دۆلار لە 21ی کانوونی یەکەم 106.16 بوو لەگەڵ گۆڕانکاریی مانگانەی 2.18%، S&P 500 لە 7349.16 لەگەڵ گۆڕانکاریی مانگانەی 2.42% و سوودی 10 ساڵە 5.02% بوو."
+     ]
+    },
+    {
+     "h": "مفهوم: پێوەری مەرجەکانی دارایی وەکو «سوودی کاریگەر»ی سیاسەتی پولی",
+     "t": [
+      "سیاسەتی پولی لە ڕێگەی سوودی کورتەماوەوە ناگاتە ئابووری، بەڵکو لە ڕێگەی ئەو نرخ و بهایانەوە کە خێزان و کۆمپانیا بەڕاستی لەگەڵیاندا ڕووبەڕوون: سوودی قەرزی درێژماوە، سپریدی قەرز، بەهای دۆلار و سامانی پشکی. پێوەری مەرجەکانی دارایی (Financial Conditions Index) ئەم گۆڕاوانە دەگۆڕێت بۆ یەک ژمارە؛ هەر پێکهاتەیەک ستاندارد دەکرێت (دووری لە تێکڕا دابەش کراوە بەسەر لادانی پێوانەییدا) و لەگەڵ کێشێکدا کۆ دەکرێتەوە کە توانای پێشبینیکردنی بۆ چالاکیی ئابووری نیشان دەدات.",
+      "لە NFCIدا ڕێککەوتنی نیشانە سادەیە: سفر واتە تێکڕای مێژوویی، ئەرێنی واتە گرژکاری‌تر و نەرێنی واتە ئاسانتر لە تێکڕا. فشاری گرژکاریی ڕاستەقینە دەبێت هەم لە «ئاست» و هەم لە «گۆڕان»ی پێوەرەکەدا بخوێنرێتەوە.",
+      "Hatzius و هاوکارانی لە کارە بنەڕەتییەکەی خۆیاندا پەیوەندیی مەرجەکانی دارایی و چالاکیی ئابوورییان لێکۆڵییەوە و پێوەرێکیان بە زنجیرەزمانی درێژتر، تا 1970، دروست کرد؛ ئەم جۆرە پێوەرە ئەمڕۆ ئامرازێکی ستانداردە بۆ پێوانەکردنی گواستنەوەی سیاسەتی پولی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بۆچی سپرید و پاشکۆی گەشە گرنگن",
+     "t": [
+      "Gilchrist و Zakrajšek (2012) سپریدی قەرزیان دابەش کرد بۆ دوو پێکهاتە: پێکهاتەیەک کە پێشبینیی سستبوونی کۆمپانیا نیشان دەدات و پاشماوەیەک بە ناوی «قەرەبووی زیادەی قەرز» (Excess Bond Premium). بەرزبوونەوەی ئەم قەرەبووە کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی دارایی نیشان دەدات؛ هەر لەبەر ئەم هۆکارە سپریدی قەرز پێکهاتەیەکی سەرەکییە لە هەر پێوەرێکی مەرجەکانی دارایی.",
+      "Adrian و Boyarchenko و Giannone (2019) نیشانیان دا خراپبوونی مەرجەکانی دارایی جۆش و خرۆشی گەشەی بەرهەم بەرز دەکاتەوە و تێکڕای مەرجدارەکەی نزم دەکاتەوە؛ چارەکە نزمەکانی دابەشبوونی گەشە بە مەرجەکانی دارایی دەگۆڕێن بەڵام چارەکە بەرزەکان بە ڕێژەیەکی زۆر جێگیر دەمێننەوە. کەواتە گرژکاریی دارایی پێش هەموو شتێک «مەترسیی پاشکۆی نەرێنی» گەورە دەکات.",
+      "Miranda-Agrippino و Rey (2020) نیشانیان دا گرژکاریی پولیی ئەمریکا دەبێتە هۆی کەمبوونەوەی قەرزی ناووەندە داراییە جیهانییەکان و هاوتەریبیی گۆڕاوە داراییە نێودەوڵەتییەکان و تەنانەت ئەو وڵاتانەش کە خاوەنی نرخی ئاڵۆگۆڕی سەربەخۆن لەم پەرەسەندنە بپارێزراو نین؛ لەبەر ئەوە پێکهاتەی دۆلار لە پێوەری مەرجەکانی دارایی تەنها دیاردەیەکی ناوخۆیی نییە.",
+      "Bernanke و Kuttner (2005) خەمڵاندویانە کە کەمبوونەوەیەکی چاوەڕواننەکراوی 25 خاڵی بنەماییی سوودی فیدراڵ فەندز لەگەڵ نزیکەی 1% بەرزبوونەوەی پێوەرە بەرفراوانەکانی پشکدا هاوڕێیە و بەشی سەرەکیی ئەم کاردانەوەیە لە گۆڕانی سوودی زیادەی پێشبینیکراو دەبێت. ئەم ڕێژەیە ڕێگە دەدا جووڵەی پشکەکان وەرگێڕین بۆ «هاوتای سوود»."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی پێوەری مەرجەکانی دارایی ساکار لە پێنج هەنگاودا",
+     "t": [
+      "چوار پێکهاتە هەڵبژێرە: سپریدی قەرزە پربەهاکان، سوودی ڕاستەقینەی 10 ساڵە، پێوەری دۆلار و پێوەری پشک؛ هەر یەکێکیان بە گۆڕانکاریی مانگانە یان لە کۆتا کۆبوونەوەی سیاسەتی پولییەوە هەڵسەنگێنە.",
+      "هەر گۆڕانکارییەک دابەش بکە بەسەر لادانی پێوانەیی مێژوویی هەمان ئاسۆدا و نیشانەکە بە جۆرێک ڕێک بخە کە ئەرێنی هەمیشە واتە گرژکاری (گەشەی پشک نیشانەی نەرێنی وەردەگرێت).",
+      "کێشەکان لە توانای پێشبینیکردنی هەر پێکهاتەیەک بۆ گەشە یان لە شیکاریی فاکتەرییەوە وەربگرە؛ لە نەبوونی خەمڵاندندا، کێشی یەکسان خاڵی دەستپێکی گونجاوە.",
+      "گۆڕانی پێوەرەکە لە تەنیشت ئاستی NFCI بخوێنەرەوە: ئاستی نەرێنی لەگەڵ گۆڕانی ئەرێنیدا واتە «گرژکاری لە دروستبووندایە لە خاڵێکی ئاسانەوە».",
+      "کاریگەریی گەشەی پشک بە ڕێژەی Bernanke–Kuttner بگۆڕە بۆ یەکەی بنەمایی سوود بۆ ئەوەی ببینی بازۆاری پشک چ بڕێک لە بەرزبوونەوەی سوودی پووچەڵ کردووەتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوەری تێکەڵاو و هاوتای سوود",
+     "t": [
+      "هەنگاوی 1 (ستانداردکردنی سپرید و سوودی ڕاستەقینە): بە لادانی پێوانەیی مەفرۆزەی 100 خاڵی بنەمایی بۆ گۆڕانی سپریدی پربەها و 40 خاڵی بنەمایی بۆ سوودی ڕاستەقینە، فراوانبوونی 71 خاڵیی سپرید نمرەی 0.71 و بەرزبوونەوەی 28 خاڵیی سوودی ڕاستەقینە نمرەی 0.7 وەردەگرێت.",
+      "هەنگاوی 2 (دۆلار و پشک): بە لادانی پێوانەیی مەفرۆزەی 2% بۆ گۆڕانی مانگانەی دۆلار و 4% بۆ پشک، گەشەی 2.18 کۆمەڵەی دۆلار نمرەی 1.09 و گەشەی 2.42ی S&P 500 نمرەی -0.605 وەردەگرێت (گەشەی پشک واتە ئاسانتربوون).",
+      "هەنگاوی 3 (پێوەری تێکەڵاو): بە کێشی مەفرۆزەی 0.3 بۆ سپرید، 0.3 بۆ سوودی ڕاستەقینە و 0.2 بۆ هەر یەکێک لە دۆلار و پشک، گۆڕانی پێوەرەکە 0.52ی لادانی پێوانەییە بەرەو گرژکاری.",
+      "هەنگاوی 4 (ئاست بەرامبەر گۆڕان): NFCI لە -0.433دایە؛ ئەگەر گۆڕانکارییەک بە قەبارەی 0.52ی لادانی پێوانەیی بۆ ئاستەکە زیاد بکرێت، پێوەرەکە دەگاتە نزیکەی 0.087، واتە لە ناوچەی ئاسانەوە بۆ سنووری گرژکاری. ئەم کۆکردنەوەیە تەنها بۆ تێڕوانینی مێشکە، چونکە پێوەرەی دوو پێوەرەکە یەکسان نییە.",
+      "هەنگاوی 5 (هاوتای سوود): بە پێی ڕێژەی Bernanke–Kuttner، هەر 1% گەشەی پشک هاوتایە لەگەڵ نزیکەی 25 خاڵی بنەمایی کەمبوونەوەی سوود؛ گەشەی مانگانەی 2.42ی S&P 500 نزیکەی 60.5 خاڵی بنەمایی ئاسانکاریی هاوتا دروست دەکات، واتە زیاتر لە دوو هێندەی بەرزبوونەوەی 25 خاڵی بنەمایی 9ی کانوونی یەکەم لە کەناڵی پشکەوە پووچەڵ کراوەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدوور بگریت",
+     "t": [
+      "کێشەکان و لادانە پێوانەیییەکانی ئەم نموونە مەفرۆزەیە؛ گۆڕینیان دەکرێت نیشانەی ئەنجامەکە بگۆڕێت. وەشانی ڕاستەقینە بە داتای مێژوویی و تاقیکردنەوەی دەرەکی نموونە مەخەمڵێنە.",
+      "ڕێژەی Bernanke–Kuttner بۆ شۆکە چاوەڕواننەکراوەکان خەمڵێنراوە و بۆ وەرگێڕانی هەر جووڵەیەکی پشک بۆ سوود، تەنها نزیککردنەوەیەکی پلەی یەکەمە.",
+      "ئاستی نەرێنیی NFCI مانای نەبوونی مەترسی ناتوانێت بێت؛ فراوانبوونی سپریدی پربەها تا 385 و کێشکرانی سپریدی CCC نیشان دەدات فشار لە چینە لاوازەکانی قەرزدا زووتر دەردەکەوێت.",
+      "ئەم وتارە پێشبینی بۆ ڕێڕەوی داهاتووی سوود یان بازۆارەکان ناکات و ئامرازی پێوانەکردن پێشکەش دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەم ئاست و هەم گۆڕانی پێوەری مەرجەکانی داراییم خوێندووەتەوە.",
+    "نیشانی هەموو پێکهاتەکانم بە جۆرێک ڕێک خستووە کە ئەرێنی واتە گرژکاری.",
+    "سپریدی قەرزم کردووەتە پێکهاتەیەکی جیاواز و قورساییەکی زۆری پێوەرەکە.",
+    "کاریگەریی دۆلارم وەک کەناڵێکی جیهانیی گرژکاری لە بەر چاو گرتووە.",
+    "جووڵەی پشکەکانم وەرگێڕاوە بۆ هاوتای سوودی."
+   ],
+   "mistakes": [
+    "پێوانەکردنی گرژکاری تەنها بە سوودی سیاستی و پشتگوێخستنی سوودی ڕاستەقینە، سپرید و دۆلار.",
+    "خوێندنەوەی ئاستی نەرێنیی NFCI وەکو نەبوونی فشار، بێ سێرکردنی ئاراستەی گۆڕان.",
+    "کۆکردنەوەی پێکهاتە ستانداردنەکراوەکان لەگەڵ یەکە جیاوازەکاندا (یەکەی بنەمایی، سەدی، نمرە).",
+    "گشتاندنی ڕێژەی شۆکە چاوەڕواننەکراوەکان بۆ سەر جووڵە ئاساییەکانی بازۆاری پشک."
+   ],
+   "terms": [
+    [
+     "Financial Conditions Index (FCI)",
+     "پێوەرێکی تێکەڵاو لە گۆڕاوە ستانداردکراوەکانی بازۆارە داراییەکان کە ئاسانی یان سەختیی دابینکردنی دارایی ئابووری نیشان دەدات."
+    ],
+    [
+     "NFCI",
+     "پێوەری نیشتمانیی مەرجەکانی دارایی فیدراڵ ڕەزروی شیکاگۆ؛ بڕی ئەرێنی واتە مەرجەکانی گرژکاری‌تر و نەرێنی واتە ئاسانتر لە تێکڕا."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپریدی قەرز کە بە مەترسیی سستبوون ڕوون ناکرێتەوە و توانای مەترسیهەڵگرتنی کەرتی دارایی دەداتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2171,5 +2347,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:28+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:49+00:00"
+  }
  }
 }

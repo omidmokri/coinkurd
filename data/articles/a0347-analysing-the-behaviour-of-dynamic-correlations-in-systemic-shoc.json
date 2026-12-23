@@ -445,6 +445,180 @@
      "تغییر ارزش در معرض ریسک نظام مالی به شرط در تنگنا بودن یک نهاد؛ سنجهٔ ریسک سیستمی."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Correlation Behavior Analysis in Systemic Shocks",
+   "dek": "Understand how the correlation between equities and bonds changes sign within a few days during a systemic shock, how the Dynamic Conditional Correlation (DCC) model updates this change step by step, and why the direction of the shock, rather than just its magnitude, determines the fate of portfolio diversification.",
+   "sections": [
+    {
+     "h": "Context: The Week of Fear and the Week of Rebound",
+     "t": [
+      "The week ending December 11 was one of the worst weeks of the year: the Dow Jones index dropped 1,767 points as a hawkish Federal Reserve, sticky 3.7% inflation, and uncertainty regarding AI infrastructure financing simultaneously suppressed risk appetite. According to an American financial media outlet, the VIX index closed around 26 on December 10, which is 26.5% higher than the previous session and at the 93.8th percentile of the past year, while its 12-month average is around 18.5.",
+      "Bonds played a hedging role that same week: the 10-year yield dropped 13 basis points to reach 4.88%. The following week, the direction of both markets reversed; the S&P 500 went from 7066.17 to 7301.33, and the 10-year yield stood around 4.98%. In both weeks, stock prices and bond prices moved in opposite directions, meaning the negative equity-bond correlation was maintained.",
+      "According to the site's data, the S&P 500 closed at 7349.16 on December 21 with a weekly return of 5.22%, the VIX reached 17.0 (weekly change -30.92% and one-month change -52.63%), and the 10-year yield was 5.02%. The main question is how long this negative correlation will last if the next shock is inflation-driven."
+     ]
+    },
+    {
+     "h": "Concept: Dynamic Conditional Correlation and the Role of Shock Direction",
+     "t": [
+      "Static correlation, calculated from the full sample, is merely an average. The Dynamic Conditional Correlation model updates daily with new information. Engle (2002) introduced this model: the flexibility of univariate GARCH for the volatility of each asset, combined with a parsimonious model for correlation estimated using a simple two-step method.",
+      "Its mechanism in one sentence: first, the return of each asset is divided by its conditional volatility to obtain the \"standardized shock\" (z); then, the quasi-correlation covariance q is updated with the relation q(t) = (1−a−b)·q̄ + a·z1·z2 + b·q(t−1), and the correlation equals q12 divided by the square root of the product of q11 and q22. Parameter a measures news reaction and b measures persistence.",
+      "The key point in a systemic shock is that the product z1·z2 has a sign. A growth shock (stocks down, bonds up) makes the correlation more negative, but an inflation or rate shock (both stocks and bonds down) of the same magnitude pushes it toward positive and neutralizes the bond hedge."
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation Rises in Bear Markets",
+     "t": [
+      "Longin and Solnik (2001) in the Journal of Finance used extreme value theory to show that the multivariate normality assumption is rejected in the negative tail but not in the positive tail; correlation depends on market trend, not volatility itself, and increases in bear markets rather than bull markets.",
+      "Forbes and Rigobon (2002) warned that heteroskedasticity biases correlation-coefficient-based contagion tests. After adjusting for this bias, almost no increase in unconditional crisis correlation was observed, calling it \"interdependence\" rather than contagion.",
+      "Ang and Bekaert (2002) used a regime-switching model to show that correlations rise in volatile bear markets, but international diversification remains valuable; the cost of ignoring regimes for an all-equity portfolio is small but increases when a risk-free conditional asset is in the portfolio.",
+      "At the system level, Adrian and Brunnermeier proposed the CoVaR measure: the change in Value at Risk of the entire financial system conditional on one institution being in distress. This measure extends the logic of conditional correlation to the tail of the distribution."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Monitoring Dynamic Correlation in Four Steps",
+     "t": [
+      "Standardize daily equity and bond returns using GARCH conditional volatility and estimate the a and b parameters of the DCC model; the sum of a and b indicates how long the correlation shock takes to dissipate.",
+      "Condition correlation on market trend rather than just volatility: evaluate down days separately from up days, as the increase in correlation occurs during the downward phase.",
+      "Before calling a correlation spike \"contagion,\" adjust for the effect of rising volatility; otherwise, every volatile week looks like a crisis.",
+      "For stress testing, replace the average correlation with the crisis regime correlation and evaluate the change in portfolio variance.",
+      "Record the sign of each shock separately: if stocks and bonds drop together for several consecutive days, the regime is an inflation shock and the DCC correlation is moving toward positive."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: One Shock Day, Two Correlation Fates",
+     "t": [
+      "Step 1 (Market Calming Scale): The VIX went from around 26 on December 10 to 17.0 on December 21; the change is -34.62%. The S&P 500 return in the rebound week was 3.33% and the 10-year yield change was 0.10 percentage points, i.e., 10 basis points.",
+      "Step 2 (Hypothetical Parameters): Assume a is 0.05, b is 0.93, and both the long-term correlation q̄ and yesterday's value q are -0.2 (hypothetical numbers). The long-term mean weight is 0.02 and persistence is 0.98.",
+      "Step 3 (Growth Shock): Stocks down 2 standard deviations and bonds up 2 standard deviations (z1 = -2 and z2 = 2). Both diagonals become 1.15 and q12 is -0.39; the new correlation is -0.3391. The bond hedge became stronger.",
+      "Step 4 (Inflation Shock of the Same Magnitude): This time both are down 2 standard deviations (z1 = -2 and z2 = -2). The diagonals are the same 1.15, but q12 reaches 0.01 and correlation reaches 0.0087; the negative correlation disappeared in a single day.",
+      "Step 5 (Effect on Hypothetical Portfolio): A 60/40 portfolio with a hypothetical daily volatility of 1.0% for stocks and 0.6% for bonds. Variance with a correlation of -0.3391 is 0.3199 and with a correlation of 0.0087 is 0.4201; daily variance increases by 31.32% without any change in the volatility of either asset."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Estimating a and b is sensitive to sample length; if the sample includes no inflationary periods, the model shows the sign change of the equity-bond correlation later than reality.",
+      "High correlation in a volatile week is not necessarily contagion; without adjusting for heteroskedasticity, market linkage intensity is overestimated.",
+      "Linear correlation does not fully capture tail behavior; because the normality assumption is rejected in the negative tail, stress testing must also cover tail scenarios.",
+      "The calming of the VIX in the recent week does not mean the end of the shock regime, and this article is not a prediction of stock or bond direction. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have standardized returns with conditional volatility prior to calculating correlation.",
+    "I have reported the sum of a and b as the persistence of the correlation shock.",
+    "I have measured the correlation of down and up days separately.",
+    "I have adjusted for the effect of heteroskedasticity before drawing conclusions about contagion.",
+    "I have recorded the sign of recent shocks (growth or inflation)."
+   ],
+   "mistakes": [
+    "Relying on full-sample static correlation for risk management during crisis days.",
+    "Assuming bonds always hedge equities, whereas an inflation shock makes the correlation positive.",
+    "Calling any correlation spike contagion without volatility adjustment.",
+    "Confusing VIX calmness with the end of a crisis regime."
+   ],
+   "terms": [
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A model that updates cross-asset correlation daily using standardized shocks and two parameters for reaction and persistence."
+    ],
+    [
+     "Interdependence",
+     "The permanent linkage of markets that remains after adjusting for heteroskedasticity and differs from crisis contagion."
+    ],
+    [
+     "CoVaR",
+     "The change in the Value at Risk of the financial system conditional on an institution being in distress; a systemic risk measure."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پیکۆڵکردنی ڕفتاری هاوکێشییە پووەکان لە شۆکە سیستمییەکاندا",
+   "dek": "تێبگەن کە چۆن هاوکێشیی نێوان پشک و کاغەزە داراییەکان لە شۆکێکی سیستمیدا لە چەند ڕۆژێکدا نیشانەکەی دەگۆڕێت، مۆدێلی هاوکێشیی مەرجدار پوویا (DCC) چۆن ئەم گۆڕانکارییە هەنگاو بە هەنگاو نوێ دەکاتەوە و بۆچی ئاراستەی شۆک، نەک تەنها قەبارەکەی، چارەنووسی فرەچەشنکردنی پۆرتفۆلیۆ دیاری دەکات.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: هەفتەی ترسنۆکی و هەفتەی گەڕانەوە",
+     "t": [
+      "هەفتەی کۆتاییهاتوو لە 11ی کانوونی یەکەم یەکێک بوو لە خراپترین هەفتەکانی ئەمساڵ: پۆینتی داو جۆنز 1767 یەکە دابەزی، چونکە فیدراڵی ڕێژەی بەرگری، هەاوسانی لکاوی 3.7% و دودڵی سەبارەت بە دابینکردنی دارایی ژێرخانی زیرەکیی دەستکرد پێکەوە ئارەزووی مەترسییان سەرکوت کرد. بە پێی ڕاپۆرتێکی دەزگایەکی دارایی ئەمریکی، پۆینتی VIX لە 10ی کانوونی یەکەم لە دەوروبەری 26 داخرا، واتە 26.5% بەرزتر لە دانیشتنی پێشوو و لە پۆینتی 93.8ی ساڵی ڕابردوودا، لە کاتێکدا تێکڕای 12 مانگەکەی دەوروبەری 18.5ە.",
+      "کاغەزە داراییەکان لە هەمان هەفتەدا ڕۆڵی داپۆشینیان گێڕا: قازانجی 10 ساڵە 13 خاڵی بنەمای دابەزی و گەیشتە 4.88%. هەفتەی دواتر ئاراستەی هەردوو بازاڕ گەڕایەوە؛ S&P 500 لە 7066.17ەوە گەیشتە 7301.33 و قازانجی 10 ساڵە لە دەوروبەری 4.98% وەستا. لە هەردوو هەفتەکەدا نرخی پشک و نرخی کاغەزە داراییەکان بە پێچەوانەی یەکدی جووڵان، واتە هاوکێشیی نەرێنیی پشک-کاغەزی دارایی پارێزرا.",
+      "بە پێی داتای ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەم لە 7349.16 بە قازانجی هەفتانەی 5.22% داخرا، VIX گەیشتە 17.0 (گۆڕانکاریی هەفتانە -30.92% و یەک مانگی -52.63%) و قازانجی 10 ساڵە 5.02% بوو. پرسیاری سەرەکی ئەوەیە کە ئەگەر شۆکی داهاتوو لە ڕەگەزی هەاوسان بێت، ئەم هاوکێشییە نەرێنییە چەندە دەخایەنێت."
+     ]
+    },
+    {
+     "h": "چەمک: هاوکێشیی مەرجداری پوویا و ڕۆڵی ئاراستەی شۆک",
+     "t": [
+      "هاوکێشیی جێگیر، کە لە سەرجەم نموونەکە ئەژمار دەکرێت، تەنها تێکڕایەکە. هاوکێشیی مەرجداری پوویا (Dynamic Conditional Correlation) هەموو ڕۆژێک بە زانیاری نوێ نوێ دەبێتەوە. ئینگڵ (2002) ئەم مۆدێلەی ناساند: نەرموونیانی GARCHی تاک گۆڕاو بۆ لەرینەوەی هەر داراییەک، لەگەڵ مۆدێلێکی پاشەکەوتکەر بۆ هاوکێشی کە بە شێوازی دوو قۆناغی ئاسان خەمڵێنراوە.",
+      "کردکارەکەی لە ڕستەیەکدا: سەرەتا قازانجی هەر داراییەک دابەش دەسڕێت بەسەر لەرینەوە مەرجدارەکەیدا بۆ ئەوەی «شۆکی ستانداردکراو» (z) بەدەست بێت؛ پاشان کۆواریانسی هاوکێشیی لاوەکی q بە پەیوەندیی q(t) = (1−a−b)·q̄ + a·z1·z2 + b·q(t−1) نوێ دەبێتەوە و هاوکێشی یەکسانە بە q12 دابەشکراو بە ڕەگەی ئەنجامی لێکدانی q11 و q22. پارامەترەکانی a وەڵامدانەوە بۆ هەواڵ و b بەردەوامی دەپێوێت.",
+      "خاڵی سەرەکی لە شۆکی سیستمیدا ئەوەیە کە ئەنجامی لێکدانی z1·z2 نیشانەی هەیە. شۆکی گەشە (پشک نزم، کاغەزی دارایی بەرز) هاوکێشییەکە نەرێنیتر دەکات، بەڵام شۆکی هەاوسان یان ڕێژە (پشک و کاغەزە داراییەکان هەردووکیان نزم) بە هەمان قەبارە، پاڵ بە ئاراستەی ئەرێنیدا دەنێت و داپۆشینی کاغەزە داراییەکان لەکار دەخات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: هاوکێشی لە بازاڕی دابەزندا بەرز دەبێتەوە",
+     "t": [
+      "لۆنگین و سۆڵنیک (2001) لە Journal of Finance بە تیۆریی قەبارە سنوورییەکان نیشانیان دا کە مەرجی ئاسایی فرەگۆڕاو لە پاشکۆی نەرەنیدا ڕەتدەکرێتەوە بەڵام لە پاشکۆی ئەرێنیدا نە؛ هاوکێشی نەک بۆ خودی لەرینەوە، بەڵکو پەیوەستە بە ڕەوتی بازاڕەوە و لە بازاڕە دابەزیوەکاندا زیاد دەکات، نەک لە بازاڕە سەرکەوتووەکاندا.",
+      "فۆربیس و ڕیگۆبۆن (2002) هۆشداردانیان دا کە نایەکسانی ڤاریانس، تاقیکردنەوەکانی پەرەسەندن کە پشت بە ضریبی هاوکێشی دەبەستن، بەلاڕێدا دەبات. دوای ڕاستکردنەوەی ئەم لاڕێبوونە، نزیکەی هیچ زیادبوونێک لە هاوکێشیی نامەرجداری قەیرانەکاندا نەبینرا و ناویان نرا «پەیوەندیی دوولایەنە»، نەک پەرەسەندن.",
+      "ئەنگ و بێکارت (2002) بە مۆدێلی گۆڕانی ڕژێم نیشانیان دا هاوکێشییەکان لە بازاڕە دابەزیوە لەرینەوە بەرزەکاندا بەرز دەبنەوە، بەڵام فرەچەشنکردنی نێودەوڵەتی هێشتا بەنرخە; تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی هەموو پشک کەمە بەڵام کاتێک دارایی مەرجدار بێ مەترسی لە سەبەتەکەدا بێت زیاد دەکات.",
+      "لە ئاستی سیستمدا، ئەدریان و برونەرمایر پێوەری CoVaR یان پێشنیار کرد: گۆڕانی بەهای لە مەترسیدا بۆ کۆی سیستمی دارایی بە مەرجێک کە دامەزراوەیەک لە تەسکییدا بێت. ئەم پێوەرە هەمان لۆژیکی هاوکێشیی مەرجدار دەگوازێتەوە بۆ پاشکۆی دابەشکردن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریکردنی هاوکێشیی پوویا لە چوار هەنگاودا",
+     "t": [
+      "قازانجی ڕۆژانەی پشک و کاغەزە داراییەکان بە لەرینەوە مەرجدارەکانی GARCH ستاندارد بکەن و پارامەترەکانی a و bی مۆدێلی DCC بژمێرن؛ کۆکردنەوەی a و b نیشان دەدات شۆکی هاوکێشی چەندە دەخایەنێت تاوەکو نامێنێت.",
+      "هاوکێشی لەسەر بنەمای ڕەوتی بازاڕ مەرجدار بکەن، نەک تەنها لەسەر بنەمای لەرینەوە: ڕۆژانی دابەزین لە ڕۆژانی گەشە جیابکەنەوە، چونکە بەرزبوونەوەی هاوکێشی لە قۆناغی دابەزندا ڕوودەدات.",
+      "پێش ئەوەی بازدانی هاوکێشی ناوبنێن «پەرەسەندن»، کاریگەری بەرزبوونەوەی ڤاریانس ڕاست بکەنەوە؛ بە پێچەوانەوە هەر هەفتەیەکی لەرینەوەدار وەک قەیران دەردەکەوێت.",
+      "بۆ تاقیکردنەوەی پەستان، هاوکێشیی ڕژێمی قەیران لە شوێنی هاوکێشیی تێکڕا دابنێن و گۆڕانی ڤاریانس سەبەتە بپێون.",
+      "نیشانەی هەر شۆکێک بە جیایی تۆمار بکەن: ئەگەر چەند ڕۆژ لەدوای یەک پشک و کاغەزی دارایی پێکەوە دابەزن، ڕژێمی شۆکی هەاوسانە و هاوکێشیی DCC بەرەو لای ئەرێنی دەجووڵێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕۆژێک شۆک، دوو چارەنووسی هاوکێشی",
+     "t": [
+      "هەنگاوی 1 (قەبارەی هێمنبوونەوەی بازاڕ): VIX لە دەوروبەری 26 لە 10ی کانوونی یەکەمەوە گەیشتە 17.0 لە 21ی کانوونی یەکەم؛ گۆڕانکارییەکە -34.62%ە. قازانجی S&P 500 لە هەفتەی گەڕانەوەدا 3.33% و گۆڕانی قازانجی 10 ساڵە 0.10 خاڵی ڕێژەیی، واتە 10 خاڵی بنەما بوو.",
+      "هەنگاوی 2 (پارامەترە گریمانەییەکان): خەیاڵ بکەن a یەکسانە بە 0.05، b یەکسانە بە 0.93 و هاوکێشی درێژخایەن q̄ و بڕی دوێنێ q هەردوکیان -0.2 بن (ژمارە گریمانەییەکان). کێشی تێکڕای درێژخایەن 0.02ە و بەردەوامی 0.98ە.",
+      "هەنگاوی 3 (شۆکی گەشە): پشک 2 لادانی پێوانەیی نزم و کاغەزی دارایی 2 لادانی پێوانەیی بەرز (z1 = -2 و z2 = 2). هێڵە خاچەکان هەردووکیان دەبنە 1.15 و q12 یەکسانە بە -0.39؛ هاوکێشی نوێ -0.3391ە. داپۆشینی کاغەزە داراییەکان بەهێزتر بوو.",
+      "هەنگاوی 4 (شۆکی هەاوسان بە هەمان قەبارە): ئەمجارە هەردووکیان 2 لادانی پێوانەیی نزم (z1 = -2 و z2 = -2). هێڵە خاچەکان هەمان 1.15ە، بەڵام q12 دەگاتە 0.01 و هاوکێشی دەگاتە 0.0087؛ هاوکێشیی نەرێنی تەنها لە یەک ڕۆژدا لەناوچوو.",
+      "هەنگاوی 5 (کاریگەری لەسەر سەبەتە گریمانەیییەکە): سەبەتەی 60/40 بە لەرینەوەی ڕۆژانەی گریمانەیی 1.0% بۆ پشک و 0.6% بۆ کاغەزە داراییەکان. ڤاریانس بە هاوکێشی -0.3391 یەکسانە بە 0.3199 و بە هاوکێشی 0.0087 یەکسانە بە 0.4201؛ ڤاریانسی ڕۆژانە 31.32% زیاتر دەبێت، بێ ئەوەی لەرینەوەی هیچ کام لە دوو داراییەکە گۆڕابێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "خەمڵاندنی a و b هەستیارە بە درێژیی نموونەکە؛ ئەگەر نموونەکە هیچ سەردەمێکی هەاوسانی تێدابەخۆ نەگرێت، مۆدێلەکە گۆڕینی نیشانەی هاوکێشیی پشک-کاغەزی دارایی لە واقیعی دواکەوتووتر پیشان دەدات.",
+      "هاوکێشیی بەرز لە هەفتەی لەرینەوەداردا بە مەرجێک پەرەسەندن نییە؛ بێ ڕاستکردنەوەی نایەکسانی ڤاریانس، توندیی پێوەندیی بازاڕەکان لە واقیع زیاتر دەخەمڵێنرێت.",
+      "هاوکێشیی هێڵی ڕفتاری پاشکۆ بە تەواوی پیشان نادات؛ لەبەر ئەوەی مەرجی ئاسایی لە پاشکۆی نەرەنیدا ڕەتکراوەتەوە، تاقیکردنەوەی پەستان دەبێت سیناریۆکانی پاشکۆش دابپۆشێت.",
+      "هێمنبوونەوەی VIX لە هەفتەی ڕابردوودا بە مانای کۆتایی هاتنی ڕژێمی شۆک نییە و ئەم وتارە پێشبینی ئاراستەی پشک یان کاغەزە داراییەکان نییە. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجەکانم پێش ژماردنی هاوکێشی لەگەڵ لەرینەوەی مەرجداردا ستاندارد کردووە.",
+    "کۆی a و b م وەکو بەردەوامی شۆکی هاوکێشی راپۆرت کردووە.",
+    "هاوکێشیی ڕۆژانی دابەزین و گەشەم بە جیایی پێواوە.",
+    "کاریگەریی نایەکسانی ڤاریانسم پێش ئەنجامدان لەسەر پەرەسەندن ڕاست کردووەتەوە.",
+    "نیشانەی شۆکە نوێیەکان (گەشە یان هەاوسان)م تۆمار کردووە."
+   ],
+   "mistakes": [
+    "پشتبەستن بە هاوکێشیی جێگیری کۆی نموونە بۆ بەڕێوەبردنی مەترسیی ڕۆژانی قەیران.",
+    "بۆچوونی ئەوەی کە کاغەزە داراییەکان هەمیشە پشکەکان دادەپۆشن، لە کاتێکدا شۆکی هەاوسان هاوکێشییەکە ئەرێنی دەکات.",
+    "ناو بنانی هەر بازدانێکی هاوکێشی بە پەرەسەندن، بێ ڕاستکردنەوەی ڤاریانس.",
+    "تێکەڵکردنی ئارامیی VIX لەگەڵ کۆتایی هاتنی ڕژێمی قەیران."
+   ],
+   "terms": [
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلێک کە هاوکێشیی نێوان داراییەکان بە شێوەی ڕۆژانە بە شۆکە ستانداردکراوەکان و دوو پارامەتر بۆ وەڵامدانەوە و بەردەوامی نوێ دەکاتەوە."
+    ],
+    [
+     "Interdependence",
+     "پێوەندیی هەمیشەیی بازاڕەکان کە دوای ڕاستکردنەوەی نایەکسانی ڤاریانس دەمێنێتەوە و لە پەرەسەندنی قەیران جیاوازە."
+    ],
+    [
+     "CoVaR",
+     "گۆڕانی بەهای لە مەترسیدا بۆ سیستمی دارایی بە مەرجێک کە دامەزراوەیەک لە تەسکییدا بێت؛ پێوەرێکی مەترسی سیستمی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2179,5 +2353,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:46+00:00"
+  }
  }
 }

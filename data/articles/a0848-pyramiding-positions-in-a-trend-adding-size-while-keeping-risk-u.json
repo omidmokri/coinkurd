@@ -406,6 +406,182 @@
      "افزایش تمایل به ریسک پس از کسب سود قبلی."
     ]
    ]
+  },
+  "en": {
+   "title": "Position Pyramiding in a Trend: Scaling Up Volume with Controlled Risk",
+   "dek": "Learn how to incrementally increase position volume within a trend without letting the open risk of the account exceed the initial entry risk, with step-by-step calculations based on today's Bitcoin price and a comparison between a standard pyramid and equal-size additions.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's Weekly Surge After a Month-Long Decline",
+     "t": [
+      "Bitcoin closed on December 22 at $48,033.77; its weekly change is +8.41% and its monthly change is -21.6%. Concurrently, gold closed at $3,607.3 with a weekly change of -3.5%. Such a divergence across time horizons is precisely where a trend trader is tempted to increase volume in the direction of the new movement.",
+      "At the same time, market leverage remains high: Bitcoin's estimated leverage ratio reached 0.281 on December 3, the highest figure since November 2022, and declined to 0.259 by December 8. Adding volume in such an environment, if unregulated, exposes the account to cascading liquidation rather than capturing the trend."
+     ]
+    },
+    {
+     "h": "Concept: Standard Pyramid, Inverted Pyramid, and Open Risk Constraint",
+     "t": [
+      "Pyramiding means adding new units to a profitable position rather than buying all at once at the beginning of the move. Its difference from averaging down lies in the direction: in pyramiding, additions are made only to a winning position, and each increase is conditional on price confirmation.",
+      "A standard pyramid makes subsequent units smaller than the first unit so that the average entry price remains close to the initial entry. An inverted pyramid (subsequent steps larger) and even adding with equal volume bring the average closer to the current price more quickly, making the account vulnerable to a standard reversal.",
+      "The core constraint is: after each increase, the stop-loss of the entire position is adjusted so that the \"open risk\"—the loss realized if the stop-loss is triggered—never exceeds the approved initial risk. In other words, volume increases while the risk budget remains constant."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why Adding to Winners Makes Sense in a Trend",
+     "t": [
+      "Moskowitz, Ooi, and Pedersen found significant time series momentum across 58 liquid futures instruments, including stock indices, currencies, commodities, and bonds: returns persist over a 1-to-12-month horizon and partially reverse over longer horizons. This persistence is the statistical basis for adding to a winning position, and the long-term reversal is the reason why a pyramid should not be extended indefinitely.",
+      "Hurst, Ooi, and Pedersen demonstrated that trend following has been consistently profitable over the past 137 years, but warn that when correlations within and across asset classes rise, truly distinct trends become fewer. For pyramiding—meaning multiple positions in the same direction across correlated markets—this is effectively a single large position.",
+      "Kaminski and Lo showed that under the random walk hypothesis, a stop-loss rule always reduces expected return, but in momentum or regime-switching processes, it can generate a positive stopping premium. Pyramiding with a trailing stop-loss is based precisely on this momentum assumption.",
+      "Thaler and Johnson documented the \"House Money Effect\" in real-money experiments: following prior gains, risk tolerance increases. The behavioral hazard of pyramiding is that open profits are viewed as \"house money\" and additions deviate from the rules."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Rules of Pyramid Execution",
+     "t": [
+      "Determine the risk budget once: a fixed percentage of the account, and each addition is permitted only if the open risk after moving the stop-loss remains below this budget.",
+      "Define the distance between additions in advance based on volatility or a fixed percentage, rather than market emotion.",
+      "Make the size of each unit descending to maintain the pyramid shape. In Ryan Jones's fixed-ratio method, adding each new contract is tied to a specific profit called delta, and the capital required to trade with N contracts equals the initial capital plus delta multiplied by N(N-1)/2; the source itself reminds us that delta has no theoretical optimal value and is merely a degree of risk tolerance.",
+      "Specify a ceiling for the number of steps, because return persistence over longer horizons partially reverses."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Three Steps on Bitcoin",
+     "t": [
+      "Step 1, First Entry: A hypothetical account of $10,000 and a hypothetical risk budget of 1%, meaning $100. Hypothetical entry at today's closing price of $48,033.77 and a hypothetical stop-loss 5% lower. The stop-loss distance is $2,401.69 and the first unit volume becomes 0.0416 BTC.",
+      "Step 2, Second Addition: If the price rises by 5% (hypothetically) to $50,435.46, half of the first unit, or 0.0208 BTC, is added and the total stop-loss is moved to the first entry point of $48,033.77. The risk of the first unit is zero and the open risk of the second unit is $49.96, which is less than the $100 budget.",
+      "Step 3, Third Addition: At the hypothetical price of $52,837.15, which is 10% higher than the first entry, 0.0104 BTC is added and the total stop-loss is moved to $50,435.46. Now the first unit has $99.91 in locked-in profit and the open risk of the third unit is $24.98. The total volume is 0.0728 BTC and the average entry is $49,406.16.",
+      "Step 4, Reversal to Stop-Loss: If the price returns to $50,435.46 without a gap, the outcome of the standard pyramid is $74.93 in net profit. In equal-volume additions with three equal units of 0.0416 BTC, the average entry becomes $50,435.46 and the same reversal brings the result to zero.",
+      "Step 5, Price Gap Test: With a hypothetical slippage of 2% below the stop-loss, exit occurs at $49,426.75. The standard pyramid still remains $1.50 positive, but the equal-volume addition incurs a $125.89 loss, which exceeds the total $100 risk budget. The shape of the pyramid, not the number of steps, determines whether the trend profit survives a sharp reversal."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Gap and Liquidation Risk: A trailing stop-loss only works in a continuous market. With high market leverage reaching 0.281 on December 3, sharp reversals and cascading liquidations can push stop-loss execution away from the designated level.",
+      "Bankruptcy Risk: In Wikipedia's random walk model with an initial capital of 10 units, a standard deviation of 1, and a positive drift of 0.1, the probability of failure is still approximately 0.1371. This means that even with a statistical edge, position sizing relative to capital determines survival, and pyramiding must not stealthily inflate this ratio.",
+      "Correlation Risk: Co-directional steps in correlated markets multiply the risk budget because during periods of high correlation, fewer independent trends exist. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you written down the dollar risk budget and the maximum number of steps before the first entry?",
+    "Have you recalculated the open risk after each addition and verified it is less than the budget?",
+    "Is the size of each new step smaller than the previous step?",
+    "Have you tested the price gap scenario below the stop-loss for the entire position?",
+    "Have you factored in the correlation of co-directional positions in other markets within your risk budget?"
+   ],
+   "mistakes": [
+    "Adding with equal or larger volume, which anchors the average entry to the current price and inverts the pyramid.",
+    "Failing to move the stop-loss after an addition, which silently multiplies open risk several times over.",
+    "Viewing open profits as \"house money\" and abandoning the rules after a few successful steps.",
+    "Ignoring leverage and price gaps in the crypto market and assuming precise stop-loss execution."
+   ],
+   "terms": [
+    [
+     "Pyramiding",
+     "Incrementally adding volume to a winning position with descending units such that open risk does not exceed the initial budget."
+    ],
+    [
+     "Open Risk",
+     "The loss that is realized if the current stop-loss of the entire position is triggered."
+    ],
+    [
+     "Time Series Momentum",
+     "The persistence of an asset's return relative to its own past over a multi-month horizon."
+    ],
+    [
+     "House Money Effect",
+     "The increase in risk tolerance following prior gains."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هرم‌سازیی پۆزیشن (Pyramiding) لە ڕەوتدا: زیادکردنی قەبارە بە مەترسیی کۆنتڕۆڵکراو",
+   "dek": "فێربە کە چۆن دەکرێت لە ڕەوتێکدا، قەبارەی پۆزیشن هەنگاو بە هەنگاو زیاد بکرێت بەبێ ئەوەی مەترسیی هەژماری کراوە لە مەترسیی چوونەژوورەوەی سەرەتایی زیاتر بێت؛ بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر نرخی ئەمڕۆی بیتکۆین و بەراوردکردنی هێرمی ئاسایی لەگەڵ زیادکردنی هاوقەبارە.",
+   "sections": [
+    {
+     "h": "بۆسەی بابەت: بازدانی هەفتانەی بیتکۆین دوای مانگێک لە دابەزین",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەمدا بە 48,033.77 دۆلار داخرا؛ گۆڕانکاریی هەفتانەی 8.41 درصد ئەرێنییە و گۆڕانکاریی مانگانەی −21.6 درصدە. هاوکات زێڕ لە 3,607.3 دۆلار داخرا و گۆڕانکاریی هەفتانەی −3.5 درصد بوو. ئەم جۆرە ناکۆکییە لەنێوان ئاسۆ کاتییەکاندا، ئەو شوێنەیە کە مامەڵەکەری ڕەوتخواز دەبێتە هۆی ئەوەی کە تاقیکردنەوە بکات قەبارە لە ئاراستەی جووڵەی تازەدا بەرز بکاتەوە.",
+      "لە هەمان کاتدا، ئەستەمەی (لێڤەرێجی) بازار هێشتا بەرزە: ڕێژەی ئەستەمەی خەمڵێنراوی بیتکۆین لە ٣ی کانوونی یەکەمدا گەیشتە 0.281 کە بەرزترین ژمارە بوو لە تشرینی دووەمی ٢٠٢٢ و تا ٨ی کانوونی یەکەم دابەزی بۆ 0.259. زیادکردنی قەبارە لە ژینگەیەکی لەو شێوەیەدا، ئەگەر بێقاعیدە بێت، لەجیاتی سوودوەرگرتن لە ڕەوت، هەژمارەکە دەخاتە بەر مەترسیی یەکلاییکردنەوەی زنجیرەیی."
+     ]
+    },
+    {
+     "h": "چەمک: هێرمی ئاسایی، هێرمی پێچەوانە و مەرجی مەترسیی کراوە",
+     "t": [
+      "هرم‌سازی واتە زیادکردنی یەکە تازەکان بۆ پۆزیشنێک کە لە قازانجدایە، لەجیاتی کڕینی بەیەکجار لە سەرەتای جووڵەکەدا. جیاوازییەکەی لەگەڵ کەمکردنەوەی تێکڕا (Averaging Down) لە ئاراستەدایە: لە هرم‌سازیدا تەنها بۆ پۆزینی براوە زیاد دەکرێت و هەر زیادکردنێک، مەرجدارە بە پەسەندکردنی نرخ.",
+      "هێرمی ئاسایی یەکە دواییەکان بچووکتر لە یەکە یەکەم دەگرێت، تاوەکو تێکڕای نرخی چوونەژوورەوە نزیک بمێنێتەوە لە یەکەم چوونەژوورەوە. هێرمی پێچەوانە (هەنگاوە دواییەکان گەورەتر) و تەنانەت زیادکردن بە قەبارەی یەکسان، تێکڕا خێراتر نزیک دەکاتەوە لە نرخی ئێستا و هەژمارەکە بەرامبەر بە گەڕانەوەیەکی ئاسایی شکاوبوو دەکات.",
+      "مەرجی سەرەکی ئەوەیە: دوای هەر زیادکردنێک، ئاراستەی زیان (حەد زەڕەر)ی گشتیی پۆزیشن دەگوازرێتەوە بۆ ئەوەی «مەترسیی کراوە» (Open Risk)، واتە ئەو زیانەی کە لە حاڵەتی چالاکبوونی حد زەڕەردادی دێتە دی، هەرگیز لە مەترسیی سەرەتایی پەسەندکراو زیاتر نەبێت. بە واتایەکی تر، قەبارە بەرز دەبێتەوە بەڵام بودجەی مەترسی جێگیر دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بۆچی زیادکردن بۆ سەر براوە لە ڕەوتدا مانای هەیە",
+     "t": [
+      "Moskowitz و Ooi و Pedersen لە 58 ئامرازی داهاتووی پڕنەقددا کە بریتین لە پێوەرەکانی پشک، دراو، کالا و کاغەزەکان، مۆمێنتۆمی زنجیرەی کاتی (Time Series Momentum)ی بەمانایان دۆزییەوە: قازانجی لە ئاسۆی 1 تا 12 مانگ بەردەوامن و لە ئاسۆ درێژترەکاندا بەشێکی دەگەڕێتەوە. ئەم بەردەوامییە، بنەمای ئاماریی زیادکردنە بۆ سەر پۆزیشنی براوە؛ و گەڕانەوەی درێژخایەن، هۆکارێکە کە هێرم نابێت بێپایان بەرز ببێتەوە.",
+      "Hurst و Ooi و Pedersen دەریانخست کە ڕەوتگرتن لە 137 ساڵی ڕابردوودا بە شێوەیەکی بەردەوام قازانجبەخش بووە، بەڵام هۆشداری دەدەن کاتێک هاوکۆکی لە ناوخۆ و لەنێوان چینەکانی دارایی بەرز دەبێتەوە، ڕەوتە ڕاستەقینە جیاوازەکان کەمتر دەبنەوە. بۆ هرم‌سازی واتە چەند پۆزیشنی هاوئاراستە لە بازاڕە هاوکۆکەکاندا، بە کردار پۆزیشنێکی گەورەیە.",
+      "Kaminski و Lo دەریانخست لەژێر گریمانەی هەنگاوی هەڕەمەکییەوە، بنەمای حد زەڕەر هەمیشە قازانجی چاوەڕوانکراو کەم دەکاتەوە، بەڵام لە پرۆسەکانی مۆمێنتۆم یان گۆڕینی ڕژێمدا دەتوانێت قازانجی وەستاندنی ئەرێنی دروست بکات. هرم‌سازی بە حد زەڕەری جووڵاو لەسەر هەمان گریمانەی مۆمێنتۆم دامەزراوە.",
+      "Thaler و Johnson لە تاقیکردنەوەکانی پارەی ڕاستەقینەدا «کاریگەریی پارەی ماڵ» (House Money Effect)یان تۆمار کرد: دوای قازانجی پێشوو، ئارەزووی قەبووڵکردنی مەترسی زیاد دەکات. مەترسیی ڕەفتاریی هرم‌سازی ئەوەیە کە قازانجی کراوە بە «پارەی خۆڕایی» ببینرێت و زیادکردنەکان لە بنەما دەربچن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار بنەمای جێبەجێکردنی هێرم",
+     "t": [
+      "بودجەی مەترسی یەک جار دیاری بکەن: ڕێژەیەکی جێگیری هەژمار، و هەر زیادکردنێک تەنها کاتێک ڕێگەپێدراوە کە مەترسیی کراوە دوای گواستنەوەی حد زەڕەر لەم بودجەیە کەمتر بمێنێت.",
+      "مەودای زیادکردنەکان لە پێشەوە و بەپێی نوسان یان ڕێژەی جێگیر دیاری بکەن، نەک لەسەر بنەمای خرۆشی بازار.",
+      "قەبارەی هەر یەکەیەک دابەزین بکەن بۆ ئەوەی شێوەی هێرم پارێزراو بێت. لە ڕێبازی ڕێژەی جێگیری Ryan Jones، زیادکردنی هەر گرێبەستێکی تازە بە قازانجێکی دیاریکراو بە ناوی دەلتا گرێ دراوە و سەرمایەی پێویست بۆ مامەڵە کردن بە N گرێبەست یەکسانە بە سەرمایەی سەرەتایی کۆ زیادکراوی دەلتا لێکدراوی N(N−1)/2؛ خودی سەرچاوە بیردەخاتەوە کە دەلتا بڕی باشی زانستی نییە و تەنها پلەی مەترسیقەبووڵکردنە.",
+      "سەری ژمارەی هەنگاوەکان دیاری بکەن، چونکە بەردەوامیی قازانج لە ئاسۆ درێژخایەنەکاندا تا ڕادەیەک دەگەڕێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ هەنگاو لەسەر بیتکۆین",
+     "t": [
+      "هەنگاوی 1، چوونەژوورەوەی یەکەم: هەژماری خەمڵێنراوی 10,000 دۆلار و بودجەی مەترسیی خەمڵێنراوی 1 درصد، واتە 100 دۆلار. چوونەژوورەوەی خەمڵێنراو لە نرخی داخستنی ئەمڕۆی 48,033.77 دۆلار و حد زەڕەری خەمڵێنراوی 5 درصد نزمترە. مەودای حد زەڕەر 2,401.69 دۆلار و قەبارەی یەکەی یەکەم 0.0416 بیتکۆین دەبێت.",
+      "هەنگاوی 2، زیادکردنی دووەم: ئەگەر نرخ 5 درصد بەرز ببێتەوە (خەمڵێنراو)، واتە بۆ 50,435.46 دۆلار، نیوەی یەکەی یەکەم واتە 0.0208 بیتکۆین زیاد دەبێت و حد زەڕەری گشتی دەگوازرێتەوە بۆ خاڵی چوونەژوورەوەی یەکەم، 48,033.77 دۆلار. مەترسیی یەکەی یەکەم سفرە و مەترسیی کراوەی یەکەی دووەم 49.96 دۆلارە کە لە بودجەی 100 دۆلاری کەمترە.",
+      "هەنگاوی 3، زیادکردنی سێیەم: لە نرخی خەمڵێنراوی 52,837.15 دۆلار، واتە 10 درصد بەرزتر لە چوونەژوورەوەی یەکەم، 0.0104 بیتکۆین زیاد دەبێت و حد زەڕەری گشتی دەگوازرێتەوە بۆ 50,435.46 دۆلار. ئێستا یەکەی یەکەم 99.91 دۆلار قازانجی قفڵکراوی هەیە و مەترسیی کراوەی یەکەی سێیەم 24.98 دۆلارە. قەبارەی گشتی 0.0728 بیتکۆین و تێکڕای چوونەژوورەوە 49,406.16 دۆلارە.",
+      "هەنگاوی 4، گەڕانەوە تا حد زەڕەر: ئەگەر نرخ بێ درز بگەڕێتەوە بۆ 50,435.46 دۆلار، ئەنجامی هێرمی ئاسایی 74.93 دۆلار قازانجی خاوێنە. لە زیادکردنی هاوقەبارەدا بە سێ یەکەی یەکسانی 0.0416 بیتکۆینی، تێکڕای چوونەژوورەوە دەبێتە 50,435.46 دۆلار و هەمان گەڕانەوە، ئەنجامەکە دەگەڕێنێتەوە بۆ سفر.",
+      "هەنگاوی 5، تاقیکردنەوەی درزی نرخ: بە خلیسکانی خەمڵێنراوی 2 درصد لە ژێر حد زەڕەرەوە، دەرچوون لە 49,426.75 دۆلار ڕوو دەدات. هێرمی ئاسایی هێشتا 1.50 دۆلار ئەرێنی دەمێنێتەوە، بەڵام زیادکردنی هاوقەبارە 125.89 دۆلار زیان دەدات؛ واتە زیاتر لە کۆی بودجەی مەترسیی 100 دۆلاری. شێوەی هێرم، نەک ژمارەی هەنگاوەکان، دیاری دەکات کە قازانجی ڕەوت لە بەرامبەر گەڕانەوەیەکی تیژدا خۆڕاگر بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور ببن",
+     "t": [
+      "مەترسیی درز و تسویە: حد زەڕەری جووڵاو تەنها لە بازاڕی بەردەوامدا کار دەکات. لەگەڵ ئەستەمەی بەرزەی بازار کە لە ٣ی کانوونی یەکەمدا گەیشتە 0.281، گەڕانەوە تیژەکان و یەکلاییکردنەوەی زنجیرەیی دەتوانێت جێبەجێکردنی حد زەڕەر لەو ئاستە دیاریکراوە دوور بخاتەوە.",
+      "مەترسیی ئیفلاس: لە مۆدەلی هەنگاوی هەڕەمەکی ویکیپیدیا بە سەرمایەی سەرەتایی 10 یەکە، لادانی پێوەر 1 و ڕاکێشانی ئەرێنی 0.1، ئەگەری شکست هێشتا نزیکەی 0.1371ە. واتە تەنانەت بە سەرکەوتوویی ئاماریش، قەبارەی پۆزیشن بەراورد بە سەرمایە دیاریکەری مانەوەیە و هرم‌سازی نابێت ئەم ڕێژەیە بە دزییەوە بەرز بکاتەوە.",
+      "مەترسیی هاوکۆکی: هەنگاوە هاوئاراستەکان لە بازاڕە هاوکۆکەکاندا، بودجەی مەترسی چەند قات دەکەنەوە، چون لە ماوەکانی هاوکۆکیی بەرزدا ڕەوتی سەربەخۆی کەمتر هەیە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش چوونەژوورەوەی یەکەم، بودجەی مەترسیی دۆلاری و سەری ژمارەی هەنگاوەکانت نووسیوە؟",
+    "دوای هەر زیادکردنێک، مەترسیی کراوەت دووبارە هەژمار کردووە و لە بودجە کەمترە؟",
+    "قەبارەی هەر هەنگاوێکی تازە بچووکترە لە هەنگاوی پێشوو؟",
+    "سیناریۆی درزی نرخی ژێر حد زەڕەرت بۆ گشتیی پۆزیشن تاقی کردووەتەوە؟",
+    "هاوکۆکیی پۆزیشنە هاوئاراستەکان لە بازاڕەکانی تریدا لە بودجەی مەترسیدا ڕەچاو کردووە؟"
+   ],
+   "mistakes": [
+    "زیادکردن بە قەبارەی یەکسان یان گەورەتر، کە تێکڕای چوونەژوورەوە دەنووسێنێت بە نرخی ئێستا و هێرمەکە پێچەوانە دەکاتەوە.",
+    "نەگواستنەوەی حد زەڕەر دوای زیادکردن، کە مەترسیی کراوە بە بێدەنگی چەند قات دەکاتەوە.",
+    "بینینی قازانجی کراوە وەک «پارەی ماڵ» و بەربژێرکردنی بنەما دوای چەند هەنگاوێکی سەرکەوتووە.",
+    "گوێپێنەدان بە ئەستەمە و درزی نرخ لە بازاڕی دراوی قەبارەدا و گریمانەی جێبەجێکردنی وردی حد زەڕەر."
+   ],
+   "terms": [
+    [
+     "Pyramiding",
+     "زیادکردنی هەنگاوبەهەنگاوی قەبارە بۆ سەر پۆزیشنی براوە بە یەکە دابەزینەکان، بە جۆرێک کە مەترسیی کراوە لە بودجەی سەرەتایی زیاتر نەبێت."
+    ],
+    [
+     "Open Risk",
+     "ئەو زیانەی کە ئەگەر حد زەڕەری ئێستای گشتیی پۆزیشن چالاک ببێت، دیەتە دی."
+    ],
+    [
+     "Time Series Momentum",
+     "بەردەوامیی قازانجی داراییەک بەراورد بە ڕابردووی خۆی لە ئاسۆی چەند مانگیدا."
+    ],
+    [
+     "House Money Effect",
+     "زیادکردنی ئارەزووی مەترسی دوای بەدەستهێنانی قازانجی پێشوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1574,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:35+00:00"
+  }
  }
 }

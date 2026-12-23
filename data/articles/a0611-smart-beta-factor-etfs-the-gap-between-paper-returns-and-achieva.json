@@ -388,6 +388,174 @@
      "کسری که برای خنثی‌کردن اثر آزمودن تعداد زیادی راهبرد، از نسبت شارپ بک‌تست کم می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Smart Beta Factor ETFs: The Gap Between Paper Returns and Attainable Returns",
+   "dek": "Understand why the backtested returns of smart beta indices shrink after an ETF is launched, and how to quantitatively deduct data mining, multiple testing, and execution costs from paper returns.",
+   "sections": [
+    {
+     "h": "Context: A record $2 trillion inflow into ETFs and the return of the value factor",
+     "t": [
+      "According to InvestmentNews, approximately $2 trillion flowed into U.S. exchange-traded funds and products in 2026; nearly 40 percent more than in 2025. Equity funds attracted about $1.3 trillion, or nearly 70 percent of the total, but the share of small-cap funds was only $20.8 billion: for every $1 of inflow into small-cap companies, $41 went to large-cap companies.",
+      "Simultaneously, factors have shown different behavior: according to AAII, the Russell 1000 Value index has outperformed the Russell 1000 Growth by more than 28 percentage points. Data from the site shows a one-year return of 8.48 percent for the S&P 500, 11.51 percent for the Nasdaq 100, and 7.49 percent for the Russell 2000.",
+      "Zacks also introduced the SPLV fund on December 16, which selects the 100 lower-volatility stocks of the S&P 500 and has 27 percent of its weight in the utilities sector. In such an environment, the central question for any factor investor is: what share of the return seen in the index backtest is actually attainable?"
+     ]
+    },
+    {
+     "h": "Concept: The three layers of the gap between paper returns and actual returns",
+     "t": [
+      "A \"Smart Beta\" ETF tracks a rules-based index that, instead of weighting based on market capitalization, selects and weights stocks based on a factor such as value, low volatility, momentum, or quality. \"Paper\" return is the return of the index in the period before the ETF launch, which is usually constructed via backtesting.",
+      "The gap between paper and attainable returns consists of three layers: the first layer is data mining and overfitting in index design; the second layer is multiple testing, which inflates the Sharpe ratio; the third layer is execution costs, including portfolio turnover, spreads, and the price impact of rebalancing. The fund's annual expense ratio is only the visible part of the third layer.",
+      "The key point is that these three layers are additive, and all three exert an effect in one direction: they push post-launch returns lower than the backtest."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the \"Smart Beta Mirage\" to transaction costs",
+     "t": [
+      "Huang, Song & Xiang (2024) in the JFQA showed that the market-adjusted return of smart beta indices falls from about 3 percent \"on paper\" before the ETF launch to about -0.50 to -1 percent after launch. They found strong evidence of data mining in the construction of these indices and showed that this same data mining helps attract fund flows, as investors react positively to backtests.",
+      "Harvey & Liu (2015) remind us that at least 316 factors have been tested; for this reason, the backtest Sharpe ratio must be adjusted with a \"haircut\" for multiple testing. According to them, the common 50 percent haircut for Sharpes smaller than 0.4 is too lenient, and for Sharpes larger than 1.0, it is too strict; in their example, the adjusted Sharpe is 0.438 and the haircut is 52.0 percent.",
+      "Bailey & López de Prado (2014) introduced the Deflated Sharpe Ratio to correct for two sources of performance inflation: selection bias in multiple testing and the non-normality of returns. According to them, failing to control for the number of tests leads to overly optimistic expectations.",
+      "The cost layer is also significant: Novy-Marx and Velikov showed that accounting for transaction costs reduces the profitability of the \"Betting Against Beta\" (BAB) strategy by approximately 60 percent, and its net alpha is not significant relative to the five-factor model. On the other hand, Baker, Bradley, and Wurgler explain that the requirement for institutional managers to beat a fixed benchmark index limits the arbitrage of the low-volatility anomaly; meaning part of the factor premium remains due to practical constraints, and capturing it is costly."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Converting backtests into attainable estimates",
+     "t": [
+      "Separate the ETF launch date from the index start date and evaluate performance only from the launch date onwards; the pre-launch period is a backtest, not a track record.",
+      "Adjust the backtest Sharpe ratio with a multiple testing haircut; for high Sharpes, a smaller haircut, and for low Sharpes, a haircut greater than 50 percent is more appropriate.",
+      "Estimate execution costs from portfolio turnover, not just the fund's expense ratio; the BAB example shows that transaction costs can wipe out the majority of the gross premium.",
+      "Compare the fund's industry concentration with the parent index; for example, the 27 percent weight of utilities in SPLV means part of the factor return is in practice an industry bet."
+     ]
+    },
+    {
+     "h": "Example using today's data: The effect of a 3.5 to 4 percentage point gap over five years",
+     "t": [
+      "Based on the \"Smart Beta Mirage\" finding, the difference between paper and post-launch returns is between 3.5 and 4 percentage points, and the median of the post-launch range is negative 0.75 percent.",
+      "Simplifying assumption (hypothetical): Assume the annual market return remains equal to the recent one-year return of the S&P 500, i.e., 8.48 percent. In this case, the paper return of the factor fund becomes 11.48 percent and the attainable return becomes 7.73 percent. A hypothetical $10,000 reaches $17,218.08 on paper after five years, and $14,510.53 in practice; a difference of $2,707.55 or 15.73 percent of the paper value.",
+      "Sharpe adjustment: In the Harvey & Liu example, a Sharpe of 0.438 was obtained after a 52.0 percent haircut; therefore, the initial backtest Sharpe was about 0.9125. This means more than half of the apparent quality of the strategy disappears with a statistical adjustment.",
+      "Cost layer: If the hypothetical gross premium of a factor is 3 percent and transaction costs, like in the BAB example, swallow approximately 60 percent of it, the net premium reaches 1.2 percent."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Entering a factor after recent stellar performance, such as the 28 percentage point jump in the value factor, is the same behavior that Huang et al. identify as the driver of inflows into data-mined backtests.",
+      "Comparing a factor ETF with the parent index without considering industry concentration and portfolio turnover hides the real risk; the factor premium can remain negative for years.",
+      "None of the above numbers are estimates of the future return of a specific fund; the goal is to show the magnitude of the gap between backtesting and execution. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have measured performance from the ETF launch date onwards, not from the backtest start date.",
+    "You have adjusted the backtest Sharpe ratio with a multiple testing haircut.",
+    "You have estimated portfolio turnover and the cost of rebalancing execution.",
+    "You have compared the fund's industry concentration with the parent index.",
+    "You have considered the scenario of long periods of negative factor premiums."
+   ],
+   "mistakes": [
+    "Equating pre-launch index returns with the actual track record of the fund.",
+    "Considering only the annual expense ratio as the total execution cost.",
+    "Selecting a factor based on the last one to three years of returns.",
+    "Ignoring the number of strategies that were tested before selecting this index."
+   ],
+   "terms": [
+    [
+     "Smart Beta",
+     "A rules-based index or fund that determines stock weights based on one or more factors instead of market capitalization."
+    ],
+    [
+     "Backtest Overfitting",
+     "Adjusting strategy parameters on past data to the point where simulated performance becomes inflated and performs poorly out-of-sample."
+    ],
+    [
+     "Multiple Testing Haircut",
+     "A deduction subtracted from the backtest Sharpe ratio to neutralize the effect of testing a large number of strategies."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ETFی فاکتۆری Smart Beta: مەودای نێوان بەدەستهاتنی کاغەزی و بەدەستهاتنی مومکین",
+   "dek": "تێبگە لەوەی بۆچی بەدەستهاتنی بک‌تستی پێوەرەکانی بێتای هوشمەند دوای خستنەبازاڕی ETF کەم دەبێتەوە و چۆن دەکرێت داتا-کاوی، تاقیکردنەوەی چەندگەڕ و تێچووی جێبەجێکردن بە شێوەیەکی کمّی لە بەدەستهاتنی کاغەزی دابشکێنرێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: تۆمارکردنی پێشڕەوی ٢ تریلیۆن دۆلار بۆ ناو ETFکان و گەڕانەوەی فاکتۆری بەهای بەدەستهاتوو",
+     "t": [
+      "بەپێی ڕاپۆرتی InvestmentNews، لە ساڵی ٢٠٢٦ نزیکەی ٢ تریلیۆن دۆلار هاتە ناو سندوقەکان و بەرهەمە قابلی-ماملەکانی ئەمریکا؛ نزیکەی ٤٠ درصد زیاتر لە ساڵی ٢٠٢٥. سندوقە پشکییەکان نزیکەی ١.٣ تریلیۆن دۆلار، واتە نزیکەی ٧٠ درصدی کۆی گشتییان ڕکێش کرد، بەڵام پشکی سندوقەکانی کۆمپانیا بچووکەکان تەنها ٢٠.٨ ملیار دۆلار بوو: لە بەرامبەر هەر ١ دۆلاری هاتوو بۆ کۆمپانیا بچووکەکان، ٤١ دۆلار بۆ کۆمپانیا گەورەکان رۆیشت.",
+      "لە هەمان کاتدا، فاکتۆرەکان ڕفتاری جیاوازیان نیشان داوە: بەپێی ڕاپۆرتی AAII، پێوەری Russell 1000 Value زیاتر لە ٢٨ واحد درصد لە Russell 1000 Growth پێش کەوتووە. داتای ماڵپەڕی بەدەستهاتنی یەک-ساڵەی S&P 500 بە ٨.٤٨ درصد، Nasdaq 100 بە ١١.٥١ درصد و Russell 2000 بە ٧.٤٩ درصد نیشان دەدات.",
+      "هەروەها Zacks لە ١٦ی کانوونی یەکەمدا سندوقی SPLVی خستە ڕوو کە ١٠٠ پشکی کەم-نوسانترِ S&P 500 هەڵبژاردە دەکات و ٢٧ درصدی لە پیشەسازی خزمەتگوزارییە گشتییەکاندایە. لە هاوشێوەی ئەم دۆخەدا، پرسیاری سەرەکی بۆ هەر سەرمایەگذارێکی فاکتوری ئەوەیە: ئەو بەدەستهاتنەی کە لە بک‌تستی پێوەردا دەبینرێت، چ پشکێکی بە ڕاستی قابلی-دەستپێگەیشتنە؟"
+     ]
+    },
+    {
+     "h": "مفهوم: سێ توێژی مەودای نێوان بەدەستهاتنی کاغەزی و بەدەستهاتنی ڕاستەقینە",
+     "t": [
+      "ETFی «بێتای هوشمەند» (Smart Beta) پێوەرێکی بنەما-تەوەر شوێنکەوتوو دەبێت کە لە جیاتی کێش-دابەشکردن لەسەر بنەمای بەهای بازاڕ، پشکەکان لەسەر بنەمای فاکتۆرێک وەکو بەها، کەم-نوسانی، مومێنتۆم یان کوالێتی هەڵدەبژێرێت و کێش-دابەشکردنی بۆ دەکات. بەدەستهاتنی «کاغەزی» هەمان بەدەستهاتنی پێوەرە لە ماوەی پێش خستنەبازاڕی ETF کە بە معمول لەگەڵ بک‌تست دروست دەبێت.",
+      "مەودای نێوان بەدەستهاتنی کاغەزی و قابلی-دەستپێگەیشتن لە سێ توێژ پێکهاتووە: توێژی یەکەم، داتا-کاوی و زێدە-ڕێکخستن لە داڕشتنی پێوەردا; توێژی دووەم، تاقیکردنەوە چەندگەرەکان کە ڕێژەی شارپ گرژ دەکات; توێژی سێیەم، تێچووەکانی جێبەجێکردن لەخۆدەگرێت گەڕانی پۆرتفۆلیۆ، سپرید و کاریگەری نرخگیری دووبارە-ڕێکخستنەوە. تێچووی ساڵانەی سندوق تەنها بەشە ئاشکراکەی توێژی سێیەمە.",
+      "تێبینی سەرەکی ئەوەیە کە ئەم سێ توێژە کۆکردنەوەین و هەرسێکیان لە یەک ئاراستەوە کاریگەری دەکەن: بەدەستهاتنی دوای خستنەبازاڕ خوارتر لە بک‌تست دەبەن."
+     ]
+    },
+    {
+     "h": "بەڵگەنامە پزوهشییەکان: لە «سەرابی بێتای هوشمەند» تا تێچووی مامەڵە",
+     "t": [
+      "هوانگ، سانگ و شیانگ (Huang, Song & Xiang, 2024) لە JFQA نیشانیان دا بەدەستهاتنی ڕێکخراو لەگەڵ بازاڕی پێوەرەکانی بێتای هوشمەند لە نزیکەی ٣ درصد «لەسەر کاغەز» پێش خستنەبازاڕی ETF بۆ نزیکەی -٠.٥٠ تا -١ درصد دوای خستنەبازاڕ دەکەوێتە خوارەوە. ئەوان بەڵگەی بەهێزیان لە داتا-کاوی لە دروستکردنی ئەم پێوەرانە دۆزییەوە و نیشانیان دا هەر ئەم داتا-کاوییە یارمەتی ڕکێشکردنی لێشاوی پارە دەدات، چونکە سەرمایەگذاران کاردانەوەی ئەرێنییان بەرامبەر بک‌تستەکان هەیە.",
+      "هاروی و لیو (Harvey & Liu, 2015) بیرخستنەوە دەکەن کە لانیکەم ٣١٦ فاکتۆر تاقی کراونەتەوە؛ بەم هۆیە ڕێژەی شارپی بک‌تست دەبێت لەگەڵ «داشکانی تاقیکردنەوەی چەندگەر» (Haircut) ڕێکبخرێت. بە وتەی ئەوان، داشکانی باوی ٥٠ درصد بۆ شارپە بچووکەکان کەمتر لە ٠.٤ زیاتر لە ڕادە نەرمە و بۆ شارپە گەورەکان زیاتر لە ١.٠ زیاتر لە ڕادە توندگیرە؛ لە نموونەی ئەواندا، شارپی ڕێکخراو ٠.٤٣٨ و داشکانەکە ٥٢.٠ درصدە.",
+      "بەیلی و لوپز د پڕادو (Bailey & López de Prado, 2014) ڕێژەی شارپی ڕێکخراو (Deflated Sharpe Ratio)یان ناساند بۆ ئەوەی دوو سەرچاوەی گەورەبوونی کارکرد چاک بکەن: لایەنگری هەڵبژاردن لە تاقیکردنەوەی چەندگەر و نائاسایی-بوونی بەدەستهاتنەکان. بە وتەی ئەوان، کۆنترۆڵنەکردنی ژمارەی تاقیکردنەوەکان بۆ چاوەڕوانییە زێدە-گەشبینەکان دەبات.",
+      "توێژی تێچووش گەورەیە: نۆڤی-مارکس و ڤەلیکۆڤ نیشانیان دا لەبەرچاوقرتانی تێچووی مامەڵە قازانج-بەخشینی ڕێبازی «بارکردن لە دژی بێتا» (BAB) نزیکەی ٦٠ درصد کەم دەکاتەوە و ئاڵفای خاوێنی بەرامبەر مۆدێلی پێنج-فاکتوری مانادار نییە. لە لایەکی تریشەوە، بەیکەر، بڕادلی و ڤۆرگلەر روونکردنەوە دەدەن کە ئەرکی بەڕێوەبەرە دامەزراوەییەکان بۆ تێکشکاندنی پێوەرێکی سەرچاوەی جێگیر، ئاربیترایژی نائاسایی کەم-نوسانی سنووردار دەکات؛ واتە بەشێک لە سوودی فاکتۆر بەهۆی سنووردارکردنە کردارییەکان دەمێنێتەوە و دەرهێنانی تێچووی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: گۆڕینی بک‌تست بۆ خەمڵاندنی قابلی-دەستپێگەیشتن",
+     "t": [
+      "مێژووی خستنەبازاڕی ETF و مێژووی دەستپێکی پێوەر جیا بکەنەوە و کارکرد تەنها لە مێژووی خستنەبازاڕ بە دواوە هەڵسەنگێنن؛ ماوەی پێش خستنەبازاڕ بک‌تستە، نەک مێژوو.",
+      "ڕێژەی شارپی بک‌تست لەگەڵ داشکانی تاقیکردنەوەی چەندگەر ڕێکبخەن؛ بۆ شارپە بەرزەکان داشکانی کەمتر و بۆ شارپە نزمەکان داشکانی زیاتر لە ٥٠ درصد گونجاوترە.",
+      "تێچووی جێبەجێکردن لە گەڕانی پۆرتفۆلیۆوە بخەمڵێنن، نەک تەنها لە ڕێژەی تێچووی سندوق؛ نموونەی BAB نیشان دەدات تێچووی مامەڵە دەتوانێت بەشی زۆری سوودی ناخالص لەناو ببات.",
+      "تۆقاندنی پیشەسازی سندوق لەگەڵ پێوەری دایک بەراورد بکەن؛ بۆ نموونە، کێشی ٢٧ درصدی خزمەتگوزارییە گشتییەکان لە SPLV واتە بەشێک لە بەدەستهاتنی فاکتوری لە کرداردا بارکردنی پیشەسازییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەری درزی ٣.٥ تا ٤ واحد درصدی لە ماوەی پێنج ساڵدا",
+     "t": [
+      "بەپێی دۆزینەوەی «سەرابی بێتای هوشمەند»، جیاوازی بەدەستهاتنی کاغەزی و دوای خستنەبازاڕ لە نێوان ٣.٥ و ٤ واحد درصددایە و ناوەڕاستی مەودای دوای خستنەبازاڕ نێگەتیڤ ٠.٧٥ درصدە.",
+      "فەرەزەی ئاسانکار (فەرەزی): بەدەستهاتنی ساڵانەی بازاڕ یەکسان بە بەدەستهاتنی یەک-ساڵەی ئەم دواییەی S&P 500 واتە ٨.٤٨ درصد بمێنێتەوە. لەم دۆخەدا بەدەستهاتنی کاغەزی سندوقی فاکتوری ١١.٤٨ درصد و بەدەستهاتنی قابلی-دەستپێگەیشتن ٧.٧٣ درصد دەبێت. ١٠٠٠٠ دۆلاری فەرەزی دوای پێنج ساڵ لەسەر کاغەز دەگاتە ١٧٢١٨.٠٨ دۆلار و لە کرداردا دەگاتە ١٤٥١٠.٥٣ دۆلار؛ جیاوازی ٢٧٠٧.٥٥ دۆلار یان ١٥.٧٣ درصد لە بەهای کاغەزی.",
+      "ڕێکخستنی شارپ: لە نموونەی هاروی و لیو، شارپی ٠.٤٣٨ دوای داشکانی ٥٢.٠ درصد بەدەست هاتووە؛ کەواتە شارپی سەرەتایی بک‌تست نزیکەی ٠.٩١٢٥ بووە. واتە زیاتر لە نیوەی کوالێتی ڕووکاری ڕێبازەکە بە ڕێکخستنێکی ئاماری لەناو دەچێت.",
+      "توێژی تێچوو: ئەگەر سوودی ناخالصی فەرەزی فاکتۆرێک ٣ درصد بێت و تێچووی مامەڵە، وەکو نموونەی BAB، نزیکەی ٦٠ درصدی بلۆشێت، سوودی خاوێن دەگاتە ١.٢ درصد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لەوان خۆپارێزی بکرێت",
+     "t": [
+      "چوونە ناو فاکتۆرێک دوای کارکردی درەوشاوەی ئەم دواییە، وەکو بازدانی ٢٨ واحد درصدی فاکتوری بەها، هەمان ئەو ڕفتارەیە کە هوانگ و هاوکاران هۆکاری ڕکێشکردنی لێشاوی پارە بۆ بک‌تستە داتا-کاوییەکان دەزانن.",
+      "بەراوردکردنی ETFی فاکتوری لەگەڵ پێوەری دایک بەبێ لەبەرچاوقرتانی تۆقاندنی پیشەسازی و گەڕانی پۆرتفۆلیۆ، مەترسی ڕاستەقینە دەشارێتەوە؛ سوودی فاکتۆر دەتوانێت بۆ چەندین ساڵ نێگەتیڤ بمێنێتەوە.",
+      "هیچ لە ژمارەکانی سەرەوە خەمڵاندنی بەدەستهاتنی داهاتووی سندوقێکی دیاریکراو نییە؛ ئامانج، نیشاندانی قەبارەی درزی نێوان بک‌تست و جێبەجێکردنە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کارکردتان لە مێژووی خستنەبازاڕی ETF بە دواوە هەڵسەنگاندووە، نەک لە مێژووی دەستپێکی بک‌تستەوە.",
+    "ڕێژەی شارپی بک‌تستتان لەگەڵ داشکانی تاقیکردنەوەی چەندگەر ڕێکخستووە.",
+    "گەڕانی پۆرتفۆلیۆ و تێچووی جێبەجێکردنی دووبارە-ڕێکخستنەوەتان خەمڵاندووە.",
+    "تۆقاندنی پیشەسازی سندوقتان لەگەڵ پێوەری دایک بەراورد کردووە.",
+    "سیناریۆی ماوە درێژەکانی سوودی نێگەتیڤی فاکتۆرتان لەبەرچاوقرتاندووە."
+   ],
+   "mistakes": [
+    "یەک-دانانی بەدەستهاتنی پێوەر پێش خستنەبازاڕ لەگەڵ مێژووی ڕاستەقینەی سندوق.",
+    "لەبەرچاوقرتانی تەنها ڕێژەی تێچووی ساڵانە وەکو کۆی تێچووی جێبەجێکردن.",
+    "هەڵبژاردنی فاکتۆر لەسەر بنەمای بەدەستهاتنی یەک تا سێ ساڵی ئەم دواییە.",
+    "گوێپێنەدان بە ژمارەی ئەو ڕێبازانەی کە پێش هەڵبژاردنی ئەم پێوەرە تاقی کراونەتەوە."
+   ],
+   "terms": [
+    [
+     "Smart Beta",
+     "پێوەر یان سندوقی بنەما-تەوەر کە کێشی پشکەکان لە جیاتی بەهای بازاڕ لەسەر بنەمای یەک یان چەند فاکتۆر دیاری دەکات."
+    ],
+    [
+     "Backtest Overfitting",
+     "ڕێکخستنی پارامەتەرەکانی ڕێباز لەسەر داتای ڕابردوو تا ئەو ڕادەیەی کارکردی هاوشێوەکراو گەورە ببێت و دەرەوەی نموونە لاواز ببێت."
+    ],
+    [
+     "Multiple Testing Haircut",
+     "داشکاتێک کە بۆ بێلایەنکردنی کاریگەری تاقیکردنەوەی ژمارەیەکی زۆر لە ڕێباز، لە ڕێژەی شارپی بک‌تست کەم دەکرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2100,5 +2268,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:49+00:00"
+  }
  }
 }

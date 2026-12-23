@@ -443,6 +443,182 @@
      "مسئلهٔ کلی با قید اضافی بر احتمال رسیدن افت ثروت به سطحی نامطلوب."
     ]
    ]
+  },
+  "en": {
+   "title": "Position Sizing Models Based on Maximum Tolerable Drawdown",
+   "dek": "Learn how to derive position size from a predetermined number—the maximum tolerable drawdown—rather than guessing price direction; using three models: fixed fraction based on loss sequences, the Grossman–Zhou dynamic floor rule, and allocation based on historical drawdown, with step-by-step calculations on today's Bitcoin and S&P 500 data.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's over 65% drawdown and the S&P 500's double-digit correction",
+     "t": [
+      "After hitting an all-time high of 126199 USD in October 2025, Bitcoin reached an annual low of 40832 USD on December 5, falling more than 65% from its peak, according to FXStreet. In the same quarter, as reported by ForkLog citing Glassnode data, liquidations of long positions in Bitcoin futures reached 9.97 billion USD; liquidation is a consequence of leverage and a position size incompatible with the account's tolerable drawdown, not merely a consequence of error in predicting price direction.",
+      "In the stock market, the S&P 500 fell 11.6% from its October 6 peak to November 20, and was still 9.5% below its peak on December 10. However, the index rose 5.22% in the week ending December 21, closing at 7349.16 points; meanwhile, the VIX index stood at 17.0, showing a one-month change of -52.63%.",
+      "The question this article addresses is: If an investor knows in advance what drawdown their account can tolerate, how should they consistently derive position size from this number, such that the market's current calm does not lead to reckless position sizing?"
+     ]
+    },
+    {
+     "h": "Concept: From Drawdown Budget to Position Size",
+     "t": [
+      "Drawdown is the decline in the value of a variable, such as account value, from its historical peak, and Maximum Drawdown (MDD) is the largest such decline in the variable's history. In the \"drawdown budget\" approach, the trader sets a limit called D and constructs the position size so that in the worst-case scenario, the account drawdown does not exceed D.",
+      "Three families of models are common in this approach: (a) fixed fraction based on loss sequences, which derives the risk of each trade by dividing D by the longest possible string of losses; (b) the dynamic floor rule, where the capital at risk is adjusted proportional to the \"surplus\" of account value above a moving floor, i.e., (1 − D) times the peak value; (c) allocation based on historical drawdown, which determines each asset's share from the ratio of the drawdown budget to that asset's critical drawdown.",
+      "The asymmetry of drawdown and recovery is the most important reason for setting D before trading: a hypothetical 20% drawdown requires a 25% return to recover, and the deeper the drawdown, the faster the required return to return to the peak increases."
+     ]
+    },
+    {
+     "h": "Research Evidence: Controlling Drawdown in Financial Mathematics",
+     "t": [
+      "Grossman and Zhou (1993) analyzed the optimal investment policy for an investor who, at any moment, does not want to lose more than a fixed percentage of the maximum wealth up to that moment. Their result is that investment in a risky asset must be proportional to the \"surplus\" Wt − αMt; that is, the distance of current wealth from a floor that is a fraction of the historical peak.",
+      "Magdon-Ismail et al. (2004) derived the distribution of the maximum drawdown of a Brownian motion and showed that the asymptotic behavior of its expected value in the long horizon is of the order of the square root of time for zero drift, and linear for negative drift. The practical implication is that as the horizon lengthens, the expected MDD becomes larger even for a strategy with positive returns.",
+      "Chekhlov, Uryasev, and Zabarankin (2005) proposed the single-parameter family of \"Conditional Drawdown\" (CDD), which includes maximum drawdown and average drawdown as limiting cases, and applied it to a real asset allocation problem.",
+      "Busseti, Ryu, and Boyd (2016) combined the classic Kelly problem with a risk constraint that limits the probability of wealth falling to an undesirable level and showed that with their proposed bound, the problem becomes convex and the drawdown constraint is guaranteed to be met. MacLean, Thorp, and Ziemba (2010) also remind us that over-betting the Kelly criterion is never beneficial and, due to the extreme sensitivity of calculations to mean estimation error, the bet size should be reduced."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Build Size from Drawdown Budget",
+     "t": [
+      "Step one, determining D: A number beyond which either the account is psychologically and practically abandoned, or fund rules and capital funding accounts do not allow continuation. This number must be written down before trading, not in the middle of a drawdown.",
+      "Step two, converting D to risk per trade: Dividing D by k, the longest possible string of losses. Because losses compound on reduced capital, the actual drawdown is slightly less than the simple sum of losses, and this gap creates a small margin of safety.",
+      "Step three, dynamic floor rule: The capital at risk at any moment is equal to a multiple (m) of the distance of the account value from the floor (1 − D) times the peak value. As the floor is approached, the size automatically shrinks, and if a new peak is set, the floor also rises.",
+      "Step four, portfolio control and distribution tail: The drawdown budget is for the entire portfolio, not for each asset separately. Instead of relying on a historical MDD number, use a metric like CDD that measures the average of the tail of worst drawdowns."
+     ]
+    },
+    {
+     "h": "Example on today's data: Bitcoin, S&P 500, and a hypothetical account",
+     "t": [
+      "Step 1, current Bitcoin drawdown: With a daily close of 48033.77 USD on December 22 and an all-time high of 126199 USD, Bitcoin is still 61.94% below its peak, although it has risen 8.41% in the last week.",
+      "Step 2, allocation based on historical drawdown: The peak-to-trough drawdown of this cycle has been 67.64%. With a hypothetical drawdown budget of 20% for the entire account, if this same drawdown repeats, the maximum weight of Bitcoin without leverage is 29.57% of the account; the same calculation for the 11.6% drawdown of the S&P 500 gives 172.41%, meaning more than the entire account. This difference shows that a historical episode, especially for a stock index, is not a reliable bound for future drawdown.",
+      "Step 3, dynamic floor rule: A hypothetical account with a peak of 100000 USD and D equal to 20% has a floor of 80000 USD. With a hypothetical multiple m equal to 3, at the account peak, the surplus is 20000 USD and the capital at risk is 60000 USD. If the account drops 10% and reaches 90000 USD, the surplus becomes 10000 and the capital at risk becomes 30000 USD; meaning a 10% account loss reduces the size to 0.5 times.",
+      "Step 4, fixed fraction based on loss sequences: With a hypothetical D of 20% and a hypothetical k of 10 consecutive losses, the risk per trade is 2%, and after each loss, 0.98 of the capital remains. After 10 compounded losses, the account value reaches 0.8171 times and the actual drawdown reaches 18.29%, slightly less than 20%.",
+      "Step 5, conversion to volume: A 2% risk on a 100000 USD hypothetical account is 2000 USD. With a hypothetical stop-loss 8% below the price of 48033.77 USD, the stop-loss distance is 3842.70 USD and the allowed volume becomes 0.5205 Bitcoin with a nominal value of about 25001.58 USD. Note that Bitcoin's one-month change has been -21.6%; meaning an 8% stop-loss would likely have been triggered in such a month, and the loss sequence k should be chosen conservatively."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "All three models depend on inputs that are themselves estimates: the length of the loss sequence, the asset's critical drawdown, and the multiple m. In a shallow market, price gaps and slippage can make a single trade's loss larger than the planned risk; therefore, the drawdown budget must be set with a margin of safety and assuming high asset correlation during a crisis.",
+      "All account numbers, drawdown budget, multiple m, loss sequence, and stop-loss are hypothetical in the example, and commissions, slippage, and financing costs are not included. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the maximum tolerable total account drawdown before the first trade.",
+    "Derive the risk of each trade by dividing the drawdown budget by the longest possible string of losses.",
+    "Calculate the dynamic floor from the account peak value and update it with every new peak.",
+    "Assess each asset's weight by its critical drawdown and its correlation with the rest of the portfolio.",
+    "Instead of a single MDD number, examine the sequence of worst drawdowns."
+   ],
+   "mistakes": [
+    "Determining the drawdown budget in the middle of a drawdown and moving it after every loss.",
+    "Relying on a single historical episode as the worst possible future drawdown.",
+    "Calculating the drawdown budget for each asset separately and ignoring correlation during a crisis.",
+    "Over-betting the Kelly criterion in the hope of faster growth."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "The maximum decline in value from the historical peak throughout the history of a variable."
+    ],
+    [
+     "Conditional Drawdown (CDD)",
+     "A single-parameter family of drawdown risk metrics that includes maximum drawdown and average drawdown as limiting cases."
+    ],
+    [
+     "Drawdown Floor",
+     "A floor equal to a fraction of the maximum wealth up to any moment, where in the Grossman–Zhou rule, risky investment is determined proportional to the distance from it."
+    ],
+    [
+     "Risk-Constrained Kelly",
+     "The general problem with an additional constraint on the probability of wealth drawdown reaching an undesirable level."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Position Sizing لەسەر بنەمای زۆرترین دابەزینی قبوڵکراوی سەرمایە",
+   "dek": "فێر بن کە چۆن دەتوانرێت قەبارەی پۆزیشن لە جیاتی مەزندەکردن دەربارەی ئاراستەی نرخ، لە ژمارەیەکی پێشوەختە دیاریکراو واتە زۆرترین دابەزینی قبوڵکراوی سەرمایە دەربهێنرێت؛ لەگەڵ سێ مۆدێلی کەرتە بەردەوام لەسەر بنەمای بەدوای یەک هاتنی زەرەر، بنەمای کفری پویوای Grossman–Zhou و تەرخانکردن لەسەر بنەمای دابەزینی مێژوویی، لەگەڵ هەژمارکردنی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆی بیتکۆین و S&P 500.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دابەزینی زیاتر لە 65 درەدی بیتکۆین و ڕاستکردنەوەی دوو ڕەقەمیی S&P 500",
+     "t": [
+      "بیتکۆین دوای تۆمارکردنی بەرزترین ئاستی مێژوویی 126199 دۆلار لە تشرینی یەکەمی 2025، لە 5ی کانوونی یەکەمدا گەیشتە نزمی ساڵانەی 40832 دۆلار و بەپێی ڕاپۆرتی FXStreet زیاتر لە 65 درصد لە بەرزترین ئاستی خۆی دوور کەوتەوە. لە هەمان وەرزیشدا، بەپێی ڕاپۆرتی ForkLog لە گواستنەوەی داتاکانی Glassnode، لیکوییدیشنی پۆزیشنە کڕینەکان لە فیوچەری بیتکۆیندا گەیشتە 9.97 ملیار دۆلار؛ لیکوییدیشن دەرئەنجامی لەڤەر و قەبارەی پۆزیشنێکە کە لەگەڵ دابەزینی قبوڵکراوی هەژماردا گونجاو نەبووە، نەک تەنها دەرئەنجامی هەڵە لە پێشبینیکردنی ئاراستەی نرخ.",
+      "لە بازاری پشکیشدا S&P 500 لە بەرزترین ئاستی 6ی تشرینی یەکەمەوە تا 20ی تشرینی دووەم 11.6 درصد دابەزی و لە 10ی کانوونی یەکەمدا هێشتا 9.5 درصد لە ژێر بەرزترین ئاستدا بوو. لەگەڵ ئەوەشدا پشکەکە لە هەفتەیەکدا کە لە 21ی کانوونی یەکەم کۆتایی هات 5.22 درصد بەرز بووەوە و لە 7349.16 یەکەدا داخرا؛ هاوکات نیشاندەری VIX لە 17.0 یەکەدا بوو کە گۆڕانکارییەکی یەک مانگەی یەکسان بە -52.63 درچد نیشان دەدات.",
+      "پرسیاری ئەم وتارە ئەوەیە: ئەگەر وەبەرهێنەر پێشوەختە بزانێت هەژمارەکەی تووشی چ دابەزینێک دەبێت، قەبارەی پۆزیشن چۆن دەبێت بە شێوازێکی گونجاو لە هەمان ژمارە دەربهێنرێت، بە جۆرێک کە ئارامیی ئەمڕۆی بازاڕ نەبێتە هۆی گەورەبوونی بێبنەمای پۆزیشن؟"
+     ]
+    },
+    {
+     "h": "چەمک: لە بودجەی دابەزینەوە تا قەبارەی پۆزیشن",
+     "t": [
+      "دابەزینی سەرمایە (Drawdown) بریتییە لە ڕێژەی کەمبوونی بەهای گۆڕاوێک، بۆ نموونە بەهای هەژمار، لە بەرزترین لوتکەی مێژوویی خۆی و زۆرترین دابەزینی سەرمایە (Maximum Drawdown یان MDD) زۆرترین کەمبوونەوەیە لە درێژایی مێژووی گۆڕاوەکەدا. لە ڕێبازی «بودجەی دابەزین»دا، مامەڵەکار سەقفێک بە ناوی D دیاری دەکات و قەبارەی پۆزیشن بە جۆرێک دروست دەکات کە لە خراپترین سیناریۆی خەیاڵکراودا، دابەزینی هەژمار لە D تێنەپەڕێت.",
+      "سێ خێزانی مۆدێل لە این ڕێبازدا باون: (الف) کەرتە بەردەوام لەسەر بنەمای بەدوای یەک هاتنی زەرەر، کە مەترسیی هەر مامەڵەیەک لە دابەشکردنی D بەسەر درێژترین زنجیرەی زەرەری چاوەڕوانکراودا دەهێنێتە دەست؛ (ب) بنەمای کفری پویا کە تێیدا، سەرمایەی بەر مەترسی گونجاوە لەگەڵ «زیادە»ی بەهای هەژمار لە سەرووی کفری جووڵاو واتە (1 − D) جاران سەقفی بەها ڕێک دەخرێت؛ (ج) تەرخانکردن لەسەر بنەمای دابەزینی مێژوویی کە پشکی هەر داراییەک لە ڕێژەی بودجەی دابەزین بۆ دابەزینی قەیراناویی هەمان دارایی دیاری دەکات.",
+      "ناڕێکیی دابەزین و گەڕانەوە گرنگترین هۆکارە بۆ دیاریکردنی D پێش مامەڵە: دابەزینی گریمانەیی 20 درەدی بۆ قەرەبووکردنەوە پێویستی بە بەرهەمی 25 درەدی هەیە و هەرچەندە دابەزین قووڵتر ببێتەوە، بەرهەمی پێویست بۆ گەڕانەوە بۆ سەقف بە خێراییەکی زیاتر بەرز دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆنتڕۆڵکردنی دابەزین لە بیرکاریی داراییدا",
+     "t": [
+      "Grossman و Zhou (1993) سیاسەتی باشترین وەبەرهێنانیان بۆ وەبەرهێنەرێک لێکۆڵییەوە کە لە هەر ساتێکدا نایەوێت زیاتر لە ڕێژەیەکی جێگیر لە زۆرترین سامانی تا ئەو ساتە لەدەست بدات. دەرئەنجامی ئەوەیە کە وەبەرهێنان لە دارایی مەترسییداردا دەبێت گونجاو بێت لەگەڵ «زیادە»ی Wt − αMt؛ واتە دووریی سامانی ئێستا لەو کفەی کە کەرەتێکە لە سەقفی مێژوویی.",
+      "Magdon-Ismail و هاوکارانی (2004) دابەشبوونی زۆرترین دابەزینی جووڵەیەکی بۆروانیان دەرهێنا و پیشانیان دا ڕفتاری سنوورداری هیوای بیرکاریانەی لە ئاسۆی درێژدا بۆ ڕانشی ئەرێنیی لۆگاریتمی، بۆ ڕانشی سفر لە ڕیزبەندی ڕەگی کات و بۆ ڕانشی نەرێنی هێڵییە. پەیامی کرداری ئەوەیە کە بە درێژبوونەوەی ئاسۆ، MDDی چاوەڕوانکراو تەنانەت بۆ ستراتیژێک بە بەرهەمی ئەرێنیش گەورەتر دەبێت.",
+      "Chekhlov، Uryasev و Zabarankin (2005) خێزانی تاک-پێوەرەی «دابەزینی مەرجی» (Conditional Drawdown یان CDD)یان پێشنیار کرد کە زۆرترین دابەزین و دابەزینی تێکڕا وەکو دۆخی سنووردار لە خۆ دەگرێت و لە کێشەیەکی راستەقینەی تەرخانکردنی داراییدا بەکاری هێنا.",
+      "Busseti، Ryu و Boyd (2016) کێشەی کلاسیکی گشتییان لەگەڵ مەرجێکی مەترسییدار تێکەڵ کرد کە ئەگەری دابەزینی سامان تا ئاستێکی نەخوازراو سنووردار دەکات و پیشانیان دا بە سنووری پێشنیارکراویان کێشەکە قوپاو دەبێت و رەچاوکردنی مەرجی دابەزین مسۆگەر دەبێت. MacLean، Thorp و Ziemba (2010)یش بیر دەنێنەوە کە قمارکردنی زیاتر لە قەبارەی گشتی هەرگیز سوودبەخش نییە و بەهۆی هەستیاری توندی ژمێرکارییەکان بۆ هەڵەی مەزندەکردنی تێکڕا، قەبارەی قمار دەبێت کەم بکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ دروستکردنی قەبارە لە بودجەی دابەزین",
+     "t": [
+      "هەنگاوی یەکەم، دیاریکردنی D: ئەو ژمارەیەی کە لەو وەڵاتر یان هەژمار لە ڕووی دەروونی و کردارییەوە بەڕەڵا دەکرێت یان ڕێساکانی صندوق و هەژمارەکانی دابینکردنی سەرمایە ڕێگا بە بەردەوامبوون نادەن. ئەم ژمارەیە دەبێت پێش مامەڵە بنووسرێت، نەک لە ناوەڕاستی دابەزیندا.",
+      "هەنگاوی دووەم، گۆڕینی D بۆ مەترسیی هەر مامەڵە: دابەشکردنی D بەسەر k، واتە درێژترین زنجیرەی زەرەری چاوەڕوانکراو. لەبەر ئەوەی زەرەرەکان لەسەر سەرمایەی کەمبووەوە کۆمپلێکس دەبن، دابەزینی ڕاستەقینە کەمێک کەمترە لە کۆکردنەوەی سادەی زەرەرەکان و هەمان مەودا پەراوێزی دڵنیایی بچووک دروست دەکات.",
+      "هەنگاوی سێیەم، بنەمای کفری پویا: سەرمایەی بەر مەترسی لە هەر ساتێکدا یەکسانە بە ڕێژەیەک (m) لە دووریی بەهای هەژمار تا کفری (1 − D) جاران سەقفی بەها. بە نزیکبوونەوە لە کفر، قەبارە خۆبەخۆ بچووک دەبێتەوە و لە کاتی تۆمارکردنی سەقفی نوێدا، کفریش بەرز دەبێتەوە.",
+      "هەنگاوی چوارەم، کۆنتڕۆڵکردنی سەبەتە و کلکی دابەشبوون: بودجەی دابەزین بۆ هەموو سەبەتەکەیە، نەک بۆ هەر داراییەکی جیاواز. لە جیاتی پشت بەستن بە ژمارەیەکی MDDی مێژوویی، لە پێوەرێکی وەک CDD کەڵک وەرگرن کە تێکڕای پاشکۆی خراپترین دابەزینەکان دەپێوێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بیتکۆین، S&P 500 و هەژمارێکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، دابەزینی جاریی بیتکۆین: بە داخستنی ڕۆژانەی 48033.77 دۆلار لە 22ی کانوونی یەکەم و سەقفی مێژوویی 126199 دۆلار، بیتکۆین هێشتا 61.94 درصد لە ژێر سەقفدایە، هەرچەندە لە هەفتەی ڕابردوودا 8.41 درصد بەرز بووەوە.",
+      "هەنگاوی 2، تەرخانکردن لەسەر بنەمای دابەزینی مێژوویی: دابەزینی سەقف تا کفر لەم خولەدا 67.64 درصد بووە. بە بودجەی دابەزینی گریمانەیی 20 درصد بۆ تەواوی هەژمار، ئەگەر هەمان دابەزین دووبارە بێتەوە، کێشی زۆرترینی بیتکۆین بێ لەڤەر 29.57 درەدی هەژمارە؛ هەمان ژمێرکاری بۆ دابەزینی 11.6 درەدی S&P 500 ژمارەی 172.41 درصد دەدات، واتە زیاتر لە تەواوی هەژمار. ئەم جیاوازییە نیشان دەدات ئەپیزۆدێکی مێژوویی، بەتایبەت بۆ نیشاندەری پشک، سنووری دڵنیابوون بۆ دابەزینی داهاتوو نییە.",
+      "هەنگاوی 3، بنەمای کفری پویا: هەژمارێکی گریمانەیی بە سەقفی 100000 دۆلار و D یەکسان بە 20 درصد، کفری یەکسان بە 80000 دۆلاری هەیە. بە ضریبی گریمانەیی m یەکسان بە 3، لە سەقفی هەژماردا زیادەی 20000 دۆلار و سەرمایەی بەر مەترسی 60000 دۆلارە. ئەگەر هەژمار 10 درصد دابەزێت و بگاتە 90000 دۆلار، زیادەی 10000 و سەرمایەی بەر مەترسی دەبێتە 30000 دۆلار؛ واتە زەرەری 10 درەدی هەژمار، قەبارە بۆ 0.5 جاران کەم دەکاتەوە.",
+      "هەنگاوی 4، کەرتە بەردەوام لەسەر بنەمای بەدوای یەک هاتنی زەرەر: بە Dی گریمانەیی 20 درصد و kی گریمانەیی 10 زەرەری بەدوای یەکدا، مەترسیی هەر مامەڵە 2 درصدە و دوای هەر زەرەرێک، 0.98ی سەرمایە دەمێنێتەوە. دوای 10 زەرەری کۆمپلێکس، بەهای هەژمار دەگاتە 0.8171 جاران و دابەزینی ڕاستەقینە دەگاتە 18.29 درصد، کەمێک کەمتر لە 20 درصد.",
+      "هەنگاوی 5، گۆڕین بۆ قەبارە: مەترسیی 2 درەدی لەسەر هەژماری گریمانەیی 100000 دۆلاری یەکسانە بە 2000 دۆلار. بە حدی ضرەری گریمانەیی 8 درصد لە ژێر نرخی 48033.77 دۆلار، دووریی حدی ضرەر 3842.70 دۆلار و قەبارەی ڕێگەپێدراو دەبێتە 0.5205 بیتکۆین بە بەهای ناوی نزیکەی 25001.58 دۆلار. سەرنج بدەن کە گۆڕانکاریی یەک مانگەی بیتکۆین -21.6 درصد بووە؛ واتە حدی ضرەری 8 درەدی لە مانگێکی لەم شێوەیەدا ئەگەرێکی زۆر هەبوو کە چالاک بێت و زنجیرەی زەرەری k دەبێت بە پارێزکارانە هەڵبژێردرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "هەرسێ مۆدێلەکە وابەستەن بەو خستنە ناوەوانەی کە خۆیان مەزندەن: درێژیی زنجیرەی زەرەر، دابەزینی قەیراناویی دارایی و ضریبی m. لە بازاری کەمقووڵاییدا، گەپی نرخ و خلیسکانی نرخ دەتوانێت زەرەری مامەڵەیەک لە مەترسیی پلانی بۆ کراو گەورەتر بکات؛ بۆیە بودجەی دابەزین دەبێت بە پەراوێزی دڵنیایی و بە مەزندەکردنی هاوبەستیی بەرزی داراییەکان لە قەیراندا ڕێک بخرێت.",
+      "هەموو ژمارەکانی هەژمار، بودجەی دابەزین، ضریبی m، زنجیرەی زەرەر و حدی ضرەر لە نموونەی گریمانەییدان و کرێ، خلیسکانی نرخ و تێچووی دابینکردنی سەرمایە لەوێدا لەبەر نەگیراون. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زۆرترین دابەزینی قبوڵکراوی تەواوی هەژمار پێش یەکەم مامەڵە بنووسن.",
+    "مەترسیی هەر مامەڵە لە دابەشکردنی بودجەی دابەزین بەسەر درێژترین زنجیرەی زەرەری چاوەڕوانکراودا دەربهێنن.",
+    "کفری پویا لە سەقفی بەهای هەژمار هەژمار بکەن و لەگەڵ هەر سەقفی نوێدا نوێی بکەنەوە.",
+    "کێشی هەر داراییەک بە دابەزینی قەیراناوی و هاوبەستییەکەی لەگەڵ باقیی سەبەتەکەدا هەڵسەنگێنن.",
+    "لە جیاتی ژمارەیەکی MDD، پاشکۆی خراپترین دابەزینەکان بپشکنن."
+   ],
+   "mistakes": [
+    "دیاریکردنی بودجەی دابەزین لە ناوەڕاستی دابەزین و گواستنەوەی لە دوای هەر زەرەرێک.",
+    "پشت بەستن بە ئەپیزۆدێکی مێژوویی وەک خراپترین دابەزینی مەملەکەتی داهاتوو.",
+    "هەژمارکردنی بودجەی دابەزین بۆ هەر داراییەکی جیاواز و پشتگوێخستنی هاوبەستی لە قەیراندا.",
+    "قمارکردنی زیاتر لە قەبارەی گشتی بە هیوای گەشەی خێراتر."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "زۆرترین کەمبوونی بەها لە سەقفی مێژوویی لە درێژایی مێژووی گۆڕاوێک."
+    ],
+    [
+     "Conditional Drawdown (CDD)",
+     "خێزانی تاک-پێوەرە لە پێوەرەکانی مەترسیی دابەزین کە زۆرترین دابەزین و تێکڕای دابەزین وەک دۆخی سنووردار لە خۆ دەگرێت."
+    ],
+    [
+     "Drawdown Floor",
+     "کفرێک یەکسان بە کەرەتێک لە زۆرترین سامانی تا هەر ساتێک کە لە بنەمای Grossman–Zhouدا وەبەرهێنانی مەترسییدار بە گونجاو لەگەڵ دووری لەو دیاری دەکرێت."
+    ],
+    [
+     "Risk-Constrained Kelly",
+     "کێشەی گشتی بە مەرجی زیادە لەسەر ئەگەری گەیشتنی دابەزینی سامان بۆ ئاستێکی نەخوازراو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2176,5 +2352,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:40+00:00"
+  }
  }
 }

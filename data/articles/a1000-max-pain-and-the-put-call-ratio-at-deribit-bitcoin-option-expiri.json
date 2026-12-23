@@ -393,6 +393,172 @@
      "شاخص نوسان ضمنی 30 روزهٔ بیت‌کوین دریبیت، به صورت سالانه."
     ]
    ]
+  },
+  "en": {
+   "title": "Max Pain and the Put-to-Call Ratio in Deribit Bitcoin Option Expiries: An Empirical Test of the Expiry Effect",
+   "dek": "An educational guide on quantifying two popular option expiry indicators, Max Pain and the Put-to-Call Ratio, for the December 25, 2026, Deribit expiry; and designing an empirical test to determine if 'price attraction toward Max Pain' is truly observed in the data or is merely a narrative.",
+   "sections": [
+    {
+     "h": "Context: The $9.84 billion expiry and Max Pain at $64,000",
+     "t": [
+      "Deribit Bitcoin options with $9.84 billion in open interest settle on December 25, 2026, at 08:00 UTC; if each contract is multiplied by its strike price, the figure reaches $15.54 billion. At the time of data extraction on December 13, the Deribit Bitcoin Index was $47,816, and the Max Pain for this expiry was at $64,000, which is 33.8% higher.",
+      "Coinbase Markets also reported that 41% of its Bitcoin options open interest expires in this same cycle, with positions concentrated at the $45,000, $60,000, and $80,000 strike prices and a reference Max Pain level of $66,000. Bitcoin closed at $48,033.77 on December 22, and its distance to $64,000 remains 33.24%.",
+      "At the aggregate expiry level, data from December 6 showed 113,342 BTC in Call open interest and 83,796 BTC in Put open interest; the Put-to-Call ratio based on open interest is approximately 0.74. Simultaneously, at-the-money Puts had 32 percentage points higher implied volatility than Calls; meaning the market was paying a higher premium for downside protection."
+     ]
+    },
+    {
+     "h": "Concept: Max Pain, the Put-to-Call Ratio, and the Hedging Mechanism",
+     "t": [
+      "Max Pain is the price at which, if the underlying asset were to settle, the total intrinsic value of all open Call and Put options would be at its minimum; that is, the lowest payout to option holders. The market narrative suggests that option sellers 'pull' the price toward this level. This narrative is a hypothesis, not a law.",
+      "A more scientific mechanism that could create such an effect is delta hedging: research shows that the rebalancing of hedges by traders who hedge their option positions increases or decreases the volatility of the underlying asset depending on the sign of their position. When market makers are net long options, buying on dips and selling on rallies keeps the price close to high-volume strike prices.",
+      "The Put-to-Call Ratio (PCR) can be constructed based on trading volume or open interest. Credible research in this field constructs the PCR from trading volume initiated by buyers to open new positions; public open interest data does not have this breakdown and should not be expected to carry the same informational content."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price Clustering at Expiry and the Informational Content of Option Volume",
+     "t": [
+      "Ni, Pearson, and Poteshman (2005) in the Journal of Financial Economics showed that the prices of stocks with options cluster around strike prices on expiry days and therefore actually change. Subsequent work by Pearson, Poteshman, and White reported a negative and statistically and economically significant relationship between the net position of hedgers and stock return volatility.",
+      "Pan and Poteshman (2006) in the Review of Financial Studies found that stocks with a low PCR outperform stocks with a high PCR by more than 40 basis points the following day and by more than 1% the following week, attributing this to the non-public information of option traders rather than market inefficiency.",
+      "For Bitcoin, the 'The Bitcoin VIX' research constructed implied volatility indices with maturities ranging from one week to three months using over 7 million Deribit option prices and compared them with US stocks, oil, and gold. This evidence shows that Bitcoin's volatility level is much higher; therefore, any expiry stickiness effect must be measured against a much larger random walk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Designing an Empirical Test for the Expiry Effect",
+     "t": [
+      "Dependent variable: The relative distance of the settlement price from Max Pain, i.e., the absolute difference divided by the price, measured in the 7 days prior to expiry and at the moment of settlement.",
+      "Control group: The same distance during weeks without major expiries using dummy dates, to determine whether the observed convergence is greater than random convergence.",
+      "Normalization by volatility: Divide the distance by the expected daily move. According to the Deribit guide, DVOL divided by 20 is a rough estimate of the daily move; a more precise method is dividing by the square root of 365.",
+      "PCR control variable: Record both the open interest PCR and the Put implied volatility skew, and assess the effect of Max Pain conditional on them; the literature has found information in buyer-initiated volume, not in total open interest."
+     ]
+    },
+    {
+     "h": "Example using today's data: Calculating Max Pain and measuring distance with volatility",
+     "t": [
+      "Step 1, Max Pain in a hypothetical book: With three concentrated strike prices of $45,000, $60,000, and $80,000, and hypothetical open interest of 20, 60, and 120 BTC for Calls and 150, 80, and 10 BTC for Puts respectively, the payout to holders at a $45,000 settlement is $1,550,000, at $60,000 is $500,000, and at $80,000 is $1,900,000; thus, the Max Pain for this book is $60,000 and its PCR is 1.2.",
+      "Step 2, Actual expiry composition: Of the 54,360.6 BTC that finish in-the-money at the $47,916 price, 52,557.7 BTC are Puts; that is 96.68%. Calls at $80,000 and above also account for 70,115.4 BTC or 34.1% of total open interest; thus, the total open interest is approximately 205,617 BTC.",
+      "Step 3, Expected daily move: The last reported DVOL was 55.45; using the divide-by-20 rule, the expected daily move is about 2.77%, and at the $48,033.77 price, it is about $1,330.54. For comparison, the US stock VIX is at 17.0, and DVOL is about 3.26 times that.",
+      "Step 4, Distance in terms of volatility: The difference between $64,000 and $48,033.77 is $15,966.23, equivalent to about 12.00 times the expected daily move. From December 13 to 22, the distance decreased by only $217.77 from $16,184, meaning 1.35% of the gap; the data for this expiry to date is not evidence of a strong pull toward Max Pain."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Max Pain is a snapshot and shifts with every change in open interest; two sources reported $64,000 and $66,000 within two days. Do not treat it as a price target.",
+      "Evidence of clustering in US stocks was obtained with much lower volatility; in a market where implied volatility is several times the VIX, the hedge effect may be washed out by larger flows.",
+      "Do not equate open interest PCR with buyer-initiated volume PCR, and do not draw statistical conclusions from a single expiry. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated Max Pain from the open interest data of the same day and the same exchange.",
+    "I have expressed the price distance to Max Pain in terms of the expected daily move.",
+    "I have recorded the open interest PCR and the implied volatility skew separately.",
+    "For the test, I have constructed a control group from weeks without expiries.",
+    "I have included the exact Deribit settlement time in the calculation."
+   ],
+   "mistakes": [
+    "Treating Max Pain as a definitive price target.",
+    "Equating open interest PCR with buyer-initiated volume PCR.",
+    "Generalizing evidence from low-volatility stocks to Bitcoin without volatility normalization.",
+    "Drawing conclusions from a single expiry instead of a statistical sample."
+   ],
+   "terms": [
+    [
+     "Max Pain",
+     "The price at which the total intrinsic value of open options at expiry is minimized."
+    ],
+    [
+     "Put-Call Ratio",
+     "The ratio of volume or open interest of Put options to Call options."
+    ],
+    [
+     "DVOL",
+     "The 30-day Deribit Bitcoin implied volatility index, annualized."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "Max Pain و ڕێژەی Put بۆ Call لە کاتی گەیشتن بە وادەی بژاردەکانی بیتکۆین لە Deribit: تاقیکردنەوەیەکی ئەزموونی بۆ کاریگەریی وادەی کۆتایی",
+   "dek": "فێرکاریی پێوانەکردنی دوو پێوەرە بەناوبانگەکەی وادەی بژاردەکان، Max Pain و ڕێژەی Put بۆ Call، لەسەر وادەی ٢٥ی کانوونی یەکەمی ٢٠٢٦ لە Deribit؛ و داڕشتنی تاقیکردنەوەیەکی ئەزموونی بۆ ئەوەی بزانین ئایا «کێشانی نرخ بەرەو Max Pain» بەڕاستی لە داتاکاندا دەبینرێت یان تەنها گێڕانەوەیەکی بازاڕە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: وادەی کۆتایی ٩.٨٤ ملیار دۆلاری و Max Pain لە ٦٤٠٠٠ دۆلار",
+     "t": [
+      "بژاردەکانی بیتکۆینی Deribit بە ٩.٨٤ ملیار دۆلار پۆزیشنی کراوە لە ٢٥ی کانوونی یەکەمی ٢٠٢٦، کاتژمێر ٠٨:٠٠ بە کاتی UTC یەکلایی دەبنەوە؛ ئەگەر هەر گرێبەستێک لە نرخی جێبەجێکردنەکەیدا لێکبدەین، ژمارەکە دەگاتە ١٥.٥٤ ملیار دۆلار. لە ساتەوەختی دەرهێنانی داتا لە ١٣ی کانوونی یەکەمدا، پێوەری بیتکۆینی Deribit ٤٧٨١٦ دۆلار بوو و Max Painی ئەم وادەیە لە ٦٤٠٠٠ دۆلار، واتە ٣٣.٨٪ بەرزتر، جێگیر بوو.",
+      "Coinbase Marketsیش ڕایگەیاند ٤١٪ی پۆزیشنی کراوەی بژاردەکانی بیتکۆینی ئەو بۆرسەیە لە هەمان وادەدا کۆتایی دێت، بە چڕبوونەوەی پۆزیشینەکان لە نرخەکانی جێبەجێکردنی ٤٥٠٠٠، ٦٠٠٠٠ و ٨٠٠٠٠ دۆلار و ئاستی Max Painی سەرەکی ٦٦٠٠٠ دۆلار. بیتکۆین لە ٢٢ی کانوونی یەکەمدا لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا و مەوداکەی تا ٦٤٠٠٠ دۆلار هێشتا ٣٣.٢٤٪یە.",
+      "لە ئاستی کۆی وادەکاندا، داتاکانی ٦ی کانوونی یەکەم ١١٣٣٤٢ بیتکۆین پۆزیشنی کراوەی Call و ٨٣٧٩٦ بیتکۆین پۆزیشنی کراوەی Putیان نیشان دەدا؛ ڕێژەی Put بۆ Call لەسەر بنەمای پۆزیشنی کراوە نزیکەی ٠.٧٤ە. هاوکات Putەکان لە مەودای یەکسان لە نرخدا، ٣٢ یەکەی سەدی زیاتر لە Callەکان گۆڕانکاریی ناڕاستەوخۆیان (Implied Volatility) هەبوو؛ واتە بازاڕ بۆ دڵنیایی دابەزین پارەی زیاتری دەدا."
+     ]
+    },
+    {
+     "h": "چەمک: Max Pain، ڕێژەی Put بۆ Call و میکانیزمی داپۆشینی مەترسی",
+     "t": [
+      "Max Pain ئەو نرخەیە کە ئەگەر سەرمایەی بنەڕەتی لە ساتەوەختی یەکلاییکردنەوەدا بە وردی لەوێ بێت، کۆی بەهای ناوەکیی هەموو بژاردەکانی کڕین و فرۆشتنی کراوە کەمترین بڕی دەبێت؛ واتە کەمترین پارەدان بە خاوەن بژاردەکان. گێڕانەوەی بازاڕ ئەوەیە کە فرۆشیارانی بژاردە، نرخ بەرەو ئەم ئاستە «دەکێشن». ئەم گێڕانەوەیە گریمانەیە، نەک یاسا.",
+      "میکانیزمێکی زانستیتر کە دەتوانێت کاریگەرییەکی وا دروست بکات، داپۆشینی دێڵتا (Delta Hedging)یە: توێژینەوەکان نیشانی دەدەن ڕێکخستنەوەی داپۆشینی ئەو مامەڵەکارانەی پۆزیشنی بژاردەکەیان هێج دەکەن، بەپێی نیشانەی پۆزیشینەکەیان گۆڕانکاریی سەرمایەی بنەڕەتی زیاد یان کەم دەکات. کاتێک بازاڕسازان بە گشتی بژاردەیان کڕیوە، کڕین لە دابەزین و فرۆشتن لە بەرزبوونەوەدا، نرخ لە نرخە جێبەجێکردنە پڕ قەبارەکان نزیک دەهێڵێتەوە.",
+      "ڕێژەی Put بۆ Call (PCR) دەکرێت لەسەر بنەمای قەبارەی مامەڵەکان یان پۆزیشنی کراوە دروست بکرێت. توێژینەوەی باوەڕپێکراو لەم بوارەدا PCRی لەو قەبارە مامەڵەیەوە دروست کردووە کە کڕیاران بۆ کردنەوەی پۆزیشنی نوێ دەستیان پێکردووە؛ داتای گشتیی پۆزیشنی کراوە ئەم جیاکارییەی نییە و نابێت چاوەڕوانی ناوەڕۆکی زانیاریی یەکسانی لێ بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆبوونەوەی نرخ لە وادەی کۆتایی و ناوەڕۆکی زانیاریی قەبارەی بژاردە",
+     "t": [
+      "نی، پیرسۆن و پۆتشمان (٢٠٠٥) لە Journal of Financial Economics نیشانیاندا نرخی پشکەکانی خاوەن بژاردە لە ڕۆژانی وادەی کۆتاییدا لە دەوری نرخەکانی جێبەجێکردن کۆ دەبنەوە و بەمەش بەڕاستی دەگۆڕێن. کاری دواتری پیرسۆن، پۆتشمان و وایت پەیوەندییەکی نەرێنی و بەمانای ئاماری و ئابووری لەنێوان پۆزیشنی پوختی هێجکەران و گۆڕانکاریی قازانجی پشکدا ڕاگەیاند.",
+      "پن و پۆتشمان (٢٠٠٦) لە Review of Financial Studies بۆیان دەرکەوت پشکەکانی خاوەن PCRی نزم لە ڕۆژی دواتردا زیاتر لە ٤٠ خاڵی بنەڕەتی و لە هەفتەی دواتردا زیاتر لە ١٪ لە پشکەکانی خاوەن PCRی بەرز باشتر کاریان کردووە، و سەرچاوەکەیان بۆ زانیارییە نائاشکراکانی مامەڵەکارانی بژاردە گەڕاندەوە، نەک ناکارایی بازاڕ.",
+      "بۆ بیتکۆین، توێژینەوەی «The Bitcoin VIX» بە زیاتر لە ٧ ملیۆن نرخی بژاردەی Deribit پێوەرەکانی گۆڕانکاریی ناڕاستەوخۆی بە وادەی یەک هەفتە تا سێ مانگ دروست کرد و بەراوردی کرد بە پشکەکانی ئەمریکا، نەوت و زێڕ. ئەم بەڵگانە نیشانی دەدەن ئاستی گۆڕانکاریی بیتکۆین زۆر بەرزترە؛ کەواتە هەر کاریگەرییەکی لکانی وادەی کۆتایی دەبێت بەرامبەر بە جوڵەی هەڕەمەکیی زۆر گەورەتر هەڵبسەنگێنرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داڕشتنی تاقیکردنەوەی ئەزموونی بۆ کاریگەریی وادەی کۆتایی",
+     "t": [
+      "گۆڕاوی وابەستە: مەودای ڕێژەیی نرخی یەکلاییکردنەوە لە Max Pain، واتە بەهای ڕەهای جیاوازییەکە دابەش بە نرخ، کە لە ٧ ڕۆژ پێش وادەی کۆتایی و لە ساتەوەختی یەکلاییکردنەوەدا دەپێورێت.",
+      "گرووپی کۆنترۆڵ: هەمان مەودا لە هەفتەکانی بێ وادەی کۆتایی گەورە بە بەرواری ساختە، تا دیار بێت ئایا نزیکبوونەوەی بینراو زیاترە لە نزیکبوونەوەی هەڕەمەکی یان نا.",
+      "نۆرمالکردن بە گۆڕانکاری: مەوداکە دابەش بە جوڵەی ڕۆژانەی چاوەڕوانکراو بکەن. بەپێی ڕێنمایی Deribit، DVOL دابەش بە ٢٠ خەمڵاندنێکی نزیکەی جوڵەی ڕۆژانەیە؛ وردترەکەی دابەشکردنە بە ڕەگی ٣٦٥.",
+      "گۆڕاوی کۆنترۆڵی PCR: هەم PCRی پۆزیشنی کراوە و هەم چەمانەوەی گۆڕانکاریی ناڕاستەوخۆی Putەکان تۆمار بکەن و کاریگەریی Max Pain بە مەرجی ئەوان هەڵبسەنگێنن؛ ئەدەبیات زانیارییەکەی لەو قەبارەیەی کڕیار دەستی پێکردووە دۆزیوەتەوە، نەک لە کۆی پۆزیشنی کراوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ژماردنی Max Pain و پێوانی مەودا بە گۆڕانکاری",
+     "t": [
+      "هەنگاوی ١، Max Pain لە دەفتەرێکی گریمانەییدا: بە سێ نرخی جێبەجێکردنی پڕچڕی ٤٥٠٠٠، ٦٠٠٠٠ و ٨٠٠٠٠ دۆلار، و پۆزیشنی کراوەی گریمانەیی Call بە ڕیزبەندی ٢٠، ٦٠ و ١٢٠ بیتکۆین و Put بە ڕیزبەندی ١٥٠، ٨٠ و ١٠ بیتکۆین، پارەدان بە خاوەن بژاردەکان لە یەکلاییکردنەوەی ٤٥٠٠٠ دۆلار یەکسانە بە ١٥٥٠٠٠٠ دۆلار، لە ٦٠٠٠٠ دۆلار یەکسانە بە ٥٠٠٠٠٠ دۆلار و لە ٨٠٠٠٠ دۆلار یەکسانە بە ١٩٠٠٠٠٠ دۆلار؛ کەواتە Max Painی ئەم دەفتەرە ٦٠٠٠٠ دۆلارە و PCRەکەی ١.٢یە.",
+      "هەنگاوی ٢، تێکەڵەی ڕاستەقینەی وادەی کۆتایی: لە ٥٤٣٦٠.٦ بیتکۆین کە لە نرخی ٤٧٩١٦ دۆلاردا بە قازانج کۆتایی دێت، ٥٢٥٥٧.٧ بیتکۆین Putە؛ واتە ٩٦.٦٨٪. Callەکانی ٨٠٠٠٠ دۆلار و بەرزتریش ٧٠١١٥.٤ بیتکۆین یان ٣٤.١٪ی کۆی پۆزیشنی کراوە پێکدەهێنن؛ کەواتە کۆی پۆزیشنی کراوە نزیکەی ٢٠٥٦١٧ بیتکۆینە.",
+      "هەنگاوی ٣، جوڵەی ڕۆژانەی چاوەڕوانکراو: دوایین DVOLی ڕاگەیەندراو ٥٥.٤٥ بوو؛ بە یاسای دابەشکردن بە ٢٠، جوڵەی ڕۆژانەی چاوەڕوانکراو نزیکەی ٢.٧٧٪ و لەسەر نرخی ٤٨٠٣٣.٧٧ دۆلار نزیکەی ١٣٣٠.٥٤ دۆلارە. بۆ بەراورد، VIXی پشکەکانی ئەمریکا لەسەر ١٧.٠ یەکەیە و DVOL نزیکەی ٣.٢٦ هێندەی ئەوەیە.",
+      "هەنگاوی ٤، مەودا بەپێی گۆڕانکاری: جیاوازیی ٦٤٠٠٠ و ٤٨٠٣٣.٧٧ یەکسانە بە ١٥٩٦٦.٢٣ دۆلار و هاوتای نزیکەی ١٢.٠٠ هێندەی جوڵەی ڕۆژانەی چاوەڕوانکراوە. لە ١٣ تا ٢٢ی کانوونی یەکەم، مەوداکە لە ١٦١٨٤ دۆلار تەنها ٢١٧.٧٧ دۆلار کەم بووەتەوە، واتە ١.٣٥٪ی کەلێنەکە؛ داتای ئەم وادەیە تا ئەمڕۆ بەڵگەیەک نییە لەسەر کێشانی بەهێز بەرەو Max Pain."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "Max Pain وێنەیەکی ساتەوەختە و بە هەر گۆڕانکارییەکی پۆزیشنی کراوە دەجوڵێت؛ دوو سەرچاوە لە مەودای دوو ڕۆژدا ٦٤٠٠٠ و ٦٦٠٠٠ دۆلاریان ڕاگەیاندووە. وەک ئامانجی نرخ سەیری مەکەن.",
+      "بەڵگەی کۆبوونەوە لە پشکەکانی ئەمریکا بە گۆڕانکارییەکی زۆر کەمترەوە بەدەست هاتووە؛ لە بازاڕێکدا کە گۆڕانکاریی ناڕاستەوخۆکەی چەند هێندەی VIXە، کاریگەریی هێج لەوانەیە بەرامبەر بە ڕەوتە گەورەترەکان ون ببێت.",
+      "PCRی پۆزیشنی کراوە لەگەڵ PCRی قەبارەی دەستپێکراو لەلایەن کڕیار تێکەڵ مەکەن و لە وادەیەکی کۆتایی تەنهاوە ئەنجامی ئاماری وەرنەگرن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "Max Painم لە داتای پۆزیشنی کراوەی هەمان ڕۆژ و هەمان بۆرسە ژماردووە.",
+    "مەودای نرخ تا Max Painم بەپێی جوڵەی ڕۆژانەی چاوەڕوانکراو دەربڕیوە.",
+    "PCRی پۆزیشنی کراوە و چەمانەوەی گۆڕانکاریی ناڕاستەوخۆم بە جیا تۆمار کردووە.",
+    "بۆ تاقیکردنەوە، گرووپی کۆنترۆڵم لە هەفتەکانی بێ وادەی کۆتایی دروست کردووە.",
+    "کاتژمێری وردی یەکلاییکردنەوەی Deribitم لە ژماردنەکەدا لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "سەیرکردنی Max Pain وەک ئامانجێکی نرخی یەکلاکەرەوە.",
+    "یەکزانینی PCRی پۆزیشنی کراوە لەگەڵ PCRی قەبارەی دەستپێکراو لەلایەن کڕیار.",
+    "گشتاندنی بەڵگەی پشکە کەم گۆڕانکارییەکان بۆ بیتکۆین بەبێ نۆرمالکردن بە گۆڕانکاری.",
+    "دەرەنجامگرتن لە وادەیەکی کۆتایی تەنها لەبری نموونەی ئاماری."
+   ],
+   "terms": [
+    [
+     "Max Pain",
+     "ئەو نرخەی کە تێیدا کۆی بەهای ناوەکیی بژاردە کراوەکان لە وادەی کۆتاییدا کەم دەبێتەوە."
+    ],
+    [
+     "Put-Call Ratio",
+     "ڕێژەی قەبارە یان پۆزیشنی کراوەی بژاردەکانی فرۆشتن بۆ بژاردەکانی کڕین."
+    ],
+    [
+     "DVOL",
+     "پێوەری گۆڕانکاریی ناڕاستەوخۆی ٣٠ ڕۆژەی بیتکۆینی Deribit، بە شێوەی ساڵانە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1580,5 +1746,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:39+00:00"
+  }
  }
 }

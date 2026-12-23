@@ -383,6 +383,90 @@
      "تفاوت نوسان ضمنی اختیار خرید و فروش 25 دلتا؛ مقدار منفی یعنی اختیار فروش گران‌تر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Implied Volatility Option Prediction Models Ahead of Key ECB and BoE Decisions",
+   "dek": "A theoretical and practical guide to separating \"event variance\" from normal volatility in the EUR/USD and GBP/USD implied volatility term structure; using actual option data and market reactions to the December ECB and BoE meetings.",
+   "sections": [
+    {
+     "h": "Context: One rate hike and one surprise",
+     "t": [
+      "The European Central Bank raised its three key rates by 25 basis points on December 17, bringing the deposit facility rate from 2.50 to 2.75 percent. EUR/USD was around 1.0709 prior to the decision, rose to 1.0723 after the announcement, dropped to about 1.0684 following Lagarde's press conference, and returned close to 1.0706 by 11 a.m. New York time.",
+      "On the same day, the Bank of England's Monetary Policy Committee voted 5 to 4 to keep interest rates at 4 percent, whereas the market had priced in about an 80 percent probability of a rate hike. GBP/USD fell from around 1.2800 to a low of 1.2714 after the announcement but closed the day about 0.30 percent higher. The next BoE decision is announced on February 4, 2027, and the bank has stated that another hike starting from February is possible.",
+      "By December 22, EUR/USD closed at 1.069 and GBP/USD at 1.2786. The question this article addresses is how much movement the options market \"prices in\" ahead of upcoming meetings and how it can be separated from normal volatility."
+     ]
+    },
+    {
+     "h": "Concept: Event variance in the implied volatility term structure",
+     "t": [
+      "The implied volatility of any maturity is the average risk of all days until maturity. If a scheduled event such as a central bank meeting falls within the window of a maturity, the total variance of that maturity consists of two components: the variance of normal days and the jump variance of the event day. Reduced-form models by Dubinsky et al. precisely estimate this separation of announcement-day price uncertainty from day-to-day volatility using option prices.",
+      "The practical implication is that implied volatility rises prior to the event and collapses afterward. Patell and Wolfson, in their classic study, documented the systematic changes in Black-Scholes implied variance rates in the days leading up to and following announcements. In the FX market, the 25-delta risk reversal skew index also shows which direction of movement is priced more expensively.",
+      "Basic relationship: Total variance equals the square of implied volatility multiplied by the year fraction. The difference between the total variance of a maturity containing an event and the baseline variance of the same duration provides an estimate of the event variance."
+     ]
+    },
+    {
+     "h": "Research evidence: Jumps, asymmetry, and option information content",
+     "t": [
+      "Dubinsky et al. showed that the predicted price uncertainty on the announcement day is quantitatively large, changes over time, and contains information about future return volatility; meaning that the event variance extracted from options is not merely noise.",
+      "Andersen, Bollerslev, Diebold, and Vega, using six years of tick-by-tick exchange rate data, demonstrated that announcement surprises in the US dollar against the mark, pound, yen, franc, and euro cause jumps in the conditional mean, and the reaction is asymmetric: bad news has a larger impact than good news.",
+      "Patell and Wolfson's evidence also shows that investors anticipate the impact of upcoming information releases on prices, and this expectation is reflected in option prices; this is the theoretical basis for extracting \"expected movement\" from implied volatility."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps prior to each meeting",
+     "t": [
+      "Select two maturities, one that includes the event and one that does not, or a period that better represents baseline volatility.",
+      "Calculate the total variance of each maturity using the squared volatility and the number of trading days, and divide the difference by the number of key events in the window.",
+      "Compare the implied movement of the event day with the normal day movement and place the result alongside the probabilities priced into the interest rate market.",
+      "After the event, compare the realized movement with the implied movement to determine whether the market overestimated or underestimated the risk."
+     ]
+    },
+    {
+     "h": "Example using today's data: EUR/USD event variance from the volatility table",
+     "t": [
+      "Step 1: In the December 22 table, the 1-month EUR/USD at-the-money implied volatility is 6.05 and the 3-month is 6.35. Assuming 63 trading days in three months and 252 days in a year, the 3-month total variance and baseline variance using 1-month volatility are as follows.",
+      "Step 2: The difference is the excess variance of the 3-month window. Assuming this excess belongs to two key events, the share of each event is 0.465 and the event-day implied movement is approximately 0.68 percent, since the square of 0.68 equals 0.4624.",
+      "Step 3: A normal day's movement with a 1-month volatility of 6.05 and the square root of 252, which is about 15.87, comes out to 0.3812 percent; therefore, the event day is priced at about 1.78 times a normal day.",
+      "Step 4, comparing with reality: The EUR/USD range on the ECB decision day from 1.0723 to 1.0684 relative to the pre-decision level was 0.364 percent; however, the drop in GBP/USD from 1.2800 to 1.2714 following the BoE surprise reached 0.672 percent, close to the 0.68 percent implied movement from Step 2.",
+      "The 1-month EUR/USD risk reversal in the same table is −0.87; meaning euro puts are priced more expensively than equidistant calls, and the market views downside risk as heavier."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The difference between 3-month and 1-month variance does not stem solely from events; the normal slope of the term structure, volatility risk premium, and other events are also embedded in it. The assumed number of events in Step 2 directly alters the result.",
+      "Implied movement estimates magnitude, not direction; the EUR/USD reaction on the ECB day went up, went down, and returned almost to its starting point.",
+      "Surprises such as the Bank of England's 5 to 4 vote, contrary to the 80 percent market probability, indicate that the actual distribution is fatter-tailed than imagined and point estimates are insufficient. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Match the exact dates of meetings with option maturities.",
+    "Subtract variance, not volatility, among maturities.",
+    "State the assumption of the number of events in the window explicitly and test the sensitivity of the result.",
+    "Look at risk reversal alongside at-the-money volatility to gauge the more expensive side of risk.",
+    "Record and compare realized movement with implied movement after each meeting."
+   ],
+   "mistakes": [
+    "Directly subtracting volatilities instead of variances.",
+    "Interpreting implied movement as a prediction of price direction.",
+    "Ignoring the collapse of implied volatility following an event when calculating option profit and loss.",
+    "Relies on the interest rate market's priced-in probability as certainty."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "Event variance; the portion of a maturity's total variance attributed to price jumps on the announcement day."
+    ],
+    [
+     "ATM Implied Volatility",
+     "At-the-money option implied volatility; the FX market standard benchmark for expected volatility levels."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "The difference between 25-delta call and put implied volatility; a negative value means puts are more expensive."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1586,5 +1670,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:13+00:00"
+  }
  }
 }

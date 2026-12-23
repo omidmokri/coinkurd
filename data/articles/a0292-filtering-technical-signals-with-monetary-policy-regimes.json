@@ -404,6 +404,172 @@
      "سوگیری ناشی از آزمودن قواعد و تعریف‌های متعدد روی یک دادهٔ تاریخی و گزارش بهترین نتیجه."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for Filtering Technical Signals with Monetary Policy Regimes",
+   "dek": "Theoretical and Practical Guide to Filtering Technical Signals with Monetary Policy Regimes: Learn how to translate the direction of interest rates, the expected path of the futures market, and the yield curve slope into a regime label, and use it to adjust the weights of moving average and momentum signals, based on the post-rate-hike data of December 9.",
+   "sections": [
+    {
+     "h": "Context: The December 9 Rate Hike and Expectations of Two Further Hikes",
+     "t": [
+      "On December 9, the Federal Reserve, with a 12 to 0 vote, raised the federal funds rate target range by a quarter of a percentage point to 4.00 to 4.25 percent, emphasizing in its statement that inflation remains elevated. Following this decision, futures contracts priced in an average rate of 4.64 percent by June 2027, compared to the current 4.14 percent.",
+      "Data from the site records the U.S. 10-year yield at 5.02 percent on December 21. On the same day, the S&P 500 closed at 7349.16 with a 1-year change of 8.48 percent, and the dollar index closed at 106.16 with a 1-year change of 7.85 percent. Trend signals in these markets are now issued in a regime where monetary policy is tightening."
+     ]
+    },
+    {
+     "h": "Concept: The Monetary Policy Regime as a Conditional Filter",
+     "t": [
+      "A regime filter means that a technical signal, such as a price crossover of a moving average, is executed with full weight only when macro conditions are consistent with the hypothesis behind it. The monetary policy regime can be labeled using three variables: the direction of the central bank's latest decision (hike, cut, or pause), the expected rate path implied by futures contracts, and the spread between long-term yields and the policy rate.",
+      "The logic of this filter stems from research literature: U.S. monetary tightening triggers the deleveraging of global financial intermediaries and alters asset co-movement; therefore, the statistical properties upon which technical signals rely do not remain identical across different regimes.",
+      "The regime filter must be defined prior to observing results; any definition chosen after backtesting carries the risk of data snooping."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Power of Technical Rules is Market-Condition Dependent",
+     "t": [
+      "Brock, Lakonishok, and LeBaron in the Journal of Finance (1992) tested moving average and trading range breakout rules on the Dow Jones index from 1897 to 1986 and found strong evidence in their favor; returns following buy signals were higher and less volatile than those following sell signals, and returns following sell signals were negative.",
+      "Cooper, Gutierrez, and Hameed in the Journal of Finance (2004) demonstrated that momentum profits are dependent on market state: from 1929 to 1995, the average monthly momentum return following positive market returns was 0.93 percent and following negative market returns was -0.37 percent. Moskowitz, Ooi, and Pedersen in the Journal of Financial Economics (2012) found time-series momentum significant across all 58 futures instruments studied, showing this strategy performs best in trending markets.",
+      "Lucca and Moench in the Journal of Finance (2015) documented large excess returns in U.S. equities ahead of monetary policy decisions; that is, the meeting calendar is itself part of the regime. Conversely, Sullivan, Timmermann, and White in the Journal of Finance (1999), using White's bootstrap method, showed that evaluating technical rules without quantifying data snooping bias yields no reliable results."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Regime Matrix and Signal Weight",
+     "t": [
+      "Direction Label: Record the central bank's latest decision; a rate hike denotes a tightening regime.",
+      "Expectation Label: Convert the difference between the implied futures rate and the current rate into the number of 25 basis point hikes or cuts.",
+      "Curve Label: The 10-year yield minus the midpoint of the policy rate range; a positive and rising figure indicates pressure on the valuation of long-term assets.",
+      "Weight Rule: In a tightening regime coupled with a bear market, reduce the weight of buy momentum signals, as evidence for momentum profits following a negative market is weak; analyze meeting weeks separately.",
+      "Validation: Record the total number of tests and evaluate results against a data-snooping-adjusted test."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Labeling the December 2026 Regime",
+     "t": [
+      "Step 1, Market Expectation: 4.64 minus 4.14 equals 0.50 percentage points, which is 50 basis points; in steps of 25 basis points, the market has priced in 2 further hikes. Expectation label: Tightening.",
+      "Step 2, Curve: The midpoint of the 4.00 to 4.25 percent range is 4.125 percent, and the 10-year yield of 5.02 percent stands 0.895 percentage points above it. The slope is positive; Curve label: Long-term rate higher than policy rate.",
+      "Step 3, Equity-Bond Yield Gap: The 8.48 percent 1-year change of the S&P 500 is only 3.46 percentage points higher than the 5.02 percent 10-year yield; a narrow margin against equity risk, which increases the importance of the regime filter for trend buy signals.",
+      "Step 4, Market-State Effect Size: The difference in monthly momentum returns following positive and negative markets is 1.30 percentage points, reaching 15.6 percentage points over 12 months. If your hypothetical trend system operates with a 1 percent risk per signal, the weighting rule in a tightening-bear regime can reduce the risk of buy signals to 0.5 percent (hypothetical).",
+      "Step 5, Statistical Cost of Filtering: If you test 3 regime definitions across a universe of 26 trading rules, you have conducted 78 tests, and at a 5 percent significance level, you would randomly expect 3.9 false \"significant\" results. This is the exact bias that the Reality Check method is designed to control."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "The monetary policy regime is identified with a lag and can suddenly shift on the day of the meeting; during the week of December 9, the 10-year yield fell despite the rate hike. The regime filter must have a clear rule for transition periods.",
+      "The weight of 0.5 and the risk of 1 percent are hypothetical in this example. The evidence by Cooper et al. is derived from the U.S. stock market over the 1929 to 1995 period, and translating it to FX, bonds, or crypto requires separate testing. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the three direction, expectation, and curve labels after each central bank meeting.",
+    "Convert the difference between the implied futures rate and the current rate into the number of 25 basis point steps.",
+    "Write the signal weighting rule for each regime prior to backtesting.",
+    "Examine monetary policy meeting weeks in a separate test.",
+    "Record the total number of tests and adjust results for data snooping."
+   ],
+   "mistakes": [
+    "Defining the regime after observing backtest results.",
+    "Executing buy and sell signals identically, while evidence shows their behaviors differ.",
+    "Relying on the direction of the current decision while ignoring the expected path in the futures market.",
+    "Extrapolating the results of a single market and period to all markets."
+   ],
+   "terms": [
+    [
+     "Regime Filter",
+     "A rule that conditions the weight or execution of a technical signal on macroeconomic states, such as the direction of monetary policy."
+    ],
+    [
+     "Time Series Momentum",
+     "The persistence of an asset's return relative to its own past; documented in stock, currency, commodity, and bond futures instruments."
+    ],
+    [
+     "Data Snooping",
+     "The bias resulting from testing multiple rules and definitions on a single historical dataset and reporting the best outcome."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژە تەکنیکییەکان لەگەڵ ڕژێمەکانی سیاسەتی نەختینەیی",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ پاڵاوتنی ئاماژە تەکنیکییەکان لەگەڵ ڕژێمی سیاسەتی نەختینەیی: فێربن چۆن ئاراستەی ڕێژەی سوود، ڕێڕەوی چاوەڕوانکراوی بازاڕی ئاییندە و لێژیی چەماوەی قازانج بکەن بە نیشانەیەکی ڕژێم و کێشی ئاماژەکانی تێکڕای جووڵاو و مۆمێنتەم بەو پێیە ڕێک بخەن، لەسەر داتای دوای بەرزکردنەوەی ڕێژەی 9ی دیسەمبەر.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی ڕێژەی 9ی دیسەمبەر و چاوەڕوانی دوو بەرزکردنەوەی تر",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی دیسەمبەر بە دەنگی 12 بەرامبەر 0 مەودای ئامانجی ڕێژەی فاندسی فیدراڵی بە چارەکێکی یەکەی سەدی بەرزکردەوە و گەیاندیە 4.00 بۆ 4.25 لەسەد و لە بەیاننامەکەدا جەختی کردەوە کە هەڵاوسان هێشتا بەرزە. دوای ئەم بڕیارە، گرێبەستەکانی ئاییندە تێکڕای ڕێژەی 4.64 لەسەدیان تا ژوئەنی 2027 نرخاند، بەرامبەر بە 4.14 لەسەدی ئێستا.",
+      "داتاکانی سایت قازانجی 10 ساڵەی ئەمریکایان لە 21ی دیسەمبەر 5.02 لەسەد تۆمار کردووە. لە هەمان ڕۆژدا ئیندێکسی S&P 500 لە 7349.16 یەکە بە گۆڕانکاری ساڵانەی 8.48 لەسەد و ئیندێکسی دۆلار لە 106.16 یەکە بە گۆڕانکاری ساڵانەی 7.85 لەسەد داخرا. ئاماژەکانی ڕەوت لەسەر ئەم بازاڕانە ئێستا لە ڕژێمێکدا دەردەچن کە سیاسەتی نەختینەیی لە حاڵی توندبوونەوەدایە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی سیاسەتی نەختینەیی وەک پاڵێوی مەرجدار",
+     "t": [
+      "پاڵێوی ڕژێمی واتە ئاماژەی تەکنیکی، بۆ نموونە تێپەڕینی نرخ لە تێکڕای جووڵاو، تەنها کاتێک بە کێشی تەواو جێبەجێ بکرێت کە بارودۆخی ماکرۆ لەگەڵ گریمانەی پشتیدا گونجاو بێت. ڕژێمی سیاسەتی نەختینەیی دەکرێت بە سێ گۆڕاو نیشانە بکرێت: ئاراستەی دوایین بڕیاری بانکی ناوەندی (بەرزکردنەوە، کەمکردنەوە یان ڕاگرتن)، ڕێڕەوی چاوەڕوانکراوی ڕێژە لە گرێبەستەکانی ئاییندە، و مەودای قازانجی درێژخایەن لە ڕێژەی سیاسەتی.",
+      "لۆژیکی ئەم پاڵێوە لە ئەدەبیاتی توێژینەوەوە دێت: توندبوونی نەختینەیی ئەمریکا دەبێتە هۆی کەمکردنەوەی قەرز (leverage) لەلایەن نێوەندگیرە داراییە جیهانییەکانەوە و هاو-جووڵەیی داراییەکان دەگۆڕێت؛ بۆیە تایبەتمەندییە ئامارییەکانی کە ئاماژەی تەکنیکی پشتی پێ دەبەستێت، لە ڕژێمە جیاوازەکاندا وەک خۆی نامێنێتەوە.",
+      "پاڵێوی ڕژێمی دەبێت پێش بینینی ئەنجامەکان پێناسە بکرێت؛ هەر پێناسەیەک کە دوای تاقیکردنەوە هەڵبژێردرێت، مەترسی گەڕان بەدوای داتادا (Data Snooping)ی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: هێزی یاساکانی تەکنیکی بەندە بە دۆخی بازاڕەوە",
+     "t": [
+      "Brock، Lakonishok و LeBaron لە Journal of Finance (1992) یاساکانی تێکڕای جووڵاو و شکاندنی مەودای مامەڵەکردنیان لەسەر ئیندێکسی داوجۆنز لە 1897 تا 1986 تاقی کردەوە و بەڵگەی بەهێزیان بە سوودی ئەوان دۆزییەوە؛ قازانجی دوای ئاماژەکانی کڕین زیاتر و کەم-گۆڕاوتر بوو لە قازانجی دوای ئاماژەکانی فرۆشتن و قازانجی دوای ئاماژەکانی فرۆشتن نەرێنی بوو.",
+      "Cooper، Gutierrez و Hameed لە Journal of Finance (2004) نیشانیان دا قازانجی مۆمێنتەم بەندە بە دۆخی بازاڕەوە: لە 1929 تا 1995 تێکڕای قازانجی مانگانەی مۆمێنتەم دوای قازانجی ئەرێنی بازاڕ 0.93 لەسەد و دوای قازانجی نەرێنی بازاڕ -0.37 لەسەد بوو. Moskowitz، Ooi و Pedersen لە Journal of Financial Economics (2012) مۆمێنتەمی زنجیرەی کاتییان لە هەر 58 ئامێری ئاییندەی لێکۆڵراوەدا بە مانادار دۆزییەوە و نیشانیان دا ئەم ستراتیژییە لە بازاڕە سنوورییەکاندا باشترین ئەنجامی هەیە.",
+      "Lucca و Moench لە Journal of Finance (2015) قازانجی زیادەی گەورەیان لە پشکەکانی ئەمریکا لە ئاستانەی بڕیارەکانی سیاسەتی نەختینەیی بەڵگەدار کرد؛ واتە خشتەی کۆبوونەوەکان خۆی بەشێکە لە ڕژێم. لە بەرامبەردا، Sullivan، Timmermann و White لە Journal of Finance (1999) بە ڕێگەی بۆتستراپی White نیشانیان دا پێوانی یاساکانی تەکنیکی بەبێ پێوانەکردنی لایەنگری گەڕان بەدوای داتادا، ئەنجامی متمانەپێکراو نادات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریسی ڕژێم و کێشی ئاماژە",
+     "t": [
+      "نیشانەی ئاراستە: دوایین بڕیاری بانکی ناوەندی تۆمار بکەن؛ بەرزکردنەوەی ڕێژە واتە ڕژێمی توندکەرەوە.",
+      "نیشانەی چاوەڕوانی: جیاوازی ڕێژەی زەمینی ئاییندە و ڕێژەی ئێستا بگۆڕن بۆ ژمارەی بەرزکردنەوە یان کەمکردنەوەی 25 یەکەی بنچینەیی.",
+      "نیشانەی چەماوە: قازانجی 10 ساڵە کەمکردنەوەی ناوەندی مەودای ڕێژەی سیاسەتی؛ ژمارەی ئەرێنی و ڕوو لە زیادبوون واتە گوشار لەسەر نرخاندنی داراییە درێژخایەنەکان.",
+      "یاسای کێش: لە ڕژێمی توندکەرەوە لەگەڵ بازاڕی دابەزین، کێشی ئاماژەکانی مۆمێنتەمی کڕین کەم بکەنەوە، چونکە بەڵگەی قازانجی مۆمێنتەم دوای بازاڕی نەرێنی لاوازە؛ هەفتەی کۆبوونەوەکان بە جیا لێکۆڵینەوە بکەن.",
+      "پەسەندکردن: ژمارەی کۆی تاقیکردنەوەکان تۆمار بکەن و ئەنجامەکان بە تاقیکردنەوەی ڕێکخراو بۆ گەڕان بەدوای داتادا هەڵبسەنگێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نیشانەکردنی ڕژێمی دیسەمبەری 2026",
+     "t": [
+      "هەنگاوی 1، چاوەڕوانی بازاڕ: 4.64 کەمکردنەوەی 4.14 یەکسانە بە 0.50 یەکەی سەدی، واتە 50 یەکەی بنچینەیی؛ بە هەنگاوی 25 یەکەی بنچینەیی، بازاڕ 2 بەرزکردنەوەی تری نرخاندووە. نیشانەی چاوەڕوانی: توندکەرەوە.",
+      "هەنگاوی 2، چەماوە: ناوەندی مەودای 4.00 بۆ 4.25 لەسەد یەکسانە بە 4.125 لەسەد و قازانجی 10 ساڵەی 5.02 لەسەد، 0.895 یەکەی سەدی لە سەرووی ئەوەوە جێگیر بووە. لێژییەکە ئەرێنییە؛ نیشانەی چەماوە: ڕێژەی درێژخایەن بەرزتر لە ڕێژەی سیاسەتی.",
+      "هەنگاوی 3، کەلێنی قازانجی پشک و کاغەزەکان: گۆڕانکاری ساڵانەی 8.48 لەسەدی S&P 500 تەنها 3.46 یەکەی سەدی لە قازانجی 10 ساڵەی 5.02 لەسەد زیاترە؛ پەراوێزێکی تەسک بەرامبەر مەترسی پشک، کە گرنگی پاڵێوی ڕژێم بۆ ئاماژەکانی کڕینی ڕەوت زیاتر دەکات.",
+      "هەنگاوی 4، قەبارەی کاریگەری دۆخی بازاڕ: جیاوازی قازانجی مانگانەی مۆمێنتەم دوای بازاڕی ئەرێنی و نەرێنی 1.30 یەکەی سەدییە کە لە 12 مانگدا دەگاتە 15.6 یەکەی سەدی. ئەگەر سیستەمی ڕەوتی گریمانەیی ئێوە بە مەترسی 1 لەسەد لە هەر ئاماژەیەک کار بکات، یاسای کێش لە ڕژێمی توندکەرەوە-دابەزین دەتوانێت مەترسی ئاماژەکانی کڕین بۆ 0.5 لەسەد (گریمانەیی) کەم بکاتەوە.",
+      "هەنگاوی 5، تێچووی ئاماری پاڵێو: ئەگەر 3 پێناسەی ڕژێم لەسەر جیهانی 26 یاسای مامەڵەکردن تاقی بکەنەوە، 78 تاقیکردنەوەتان ئەنجام داوە و لە ئاستی ماناداری 5 لەسەد، بە شێوەی هەڕەمەکی چاوەڕوانی 3.9 ئەنجامی «مانادار»ی ساختە دەکرێت. ئەمە هەمان لایەنگرییە کە ڕێگەی Reality Check بۆ کۆنترۆڵکردنی دیزاین کراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕژێمی سیاسەتی نەختینەیی بە دواکەوتنەوە دەناسرێتەوە و لە ڕۆژی کۆبوونەوەدا دەکرێت لەناکاو بگۆڕێت؛ لە هەفتەی 9ی دیسەمبەر، قازانجی 10 ساڵە سەرەڕای بەرزکردنەوەی ڕێژە دابەزی. پاڵێوی ڕژێمی دەبێت یاسای ڕوونی بۆ ماوەی گواستنەوە هەبێت.",
+      "کێشی 0.5 و مەترسی 1 لەسەد لەم نموونە گریمانەییەدان. بەڵگەکانی Cooper و هاوکارانی لە بازاڕی پشکی ئەمریکا لە ماوەی 1929 تا 1995 بەدەست هاتووە و گواستنەوەی بۆ دراو، کاغەزەکان یان کریپتۆ پێویستی بە تاقیکردنەوەی جیاواز هەیە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سێ نیشانەی ئاراستە، چاوەڕوانی و چەماوە دوای هەر کۆبوونەوەیەکی بانکی ناوەندی نوێ بکەنەوە.",
+    "جیاوازی ڕێژەی زەمینی ئاییندە و ڕێژەی ئێستا بگۆڕن بۆ ژمارەی هەنگاوەکانی 25 یەکەی بنچینەیی.",
+    "یاسای کێشی ئاماژە لە هەر ڕژێمێکدا پێش تاقیکردنەوەی مێژوویی بنووسن.",
+    "هەفتەی کۆبوونەوەکانی سیاسەتی نەختینەیی لە تاقیکردنەوەی جیاوازدا لێکۆڵینەوە بکەن.",
+    "ژمارەی کۆی تاقیکردنەوەکان تۆمار بکەن و ئەنجامەکان بۆ گەڕان بەدوای داتادا ڕێک بخەن."
+   ],
+   "mistakes": [
+    "پێناسەکردنی ڕژێم دوای بینینی ئەنجامی تاقیکردنەوەی مێژوویی.",
+    "جێبەجێکردنی یەکسانی ئاماژەکانی کڕین و فرۆشتن، لە کاتێکدا بەڵگەکان ڕەفتاری جیاوازی ئەوان نیشان دەدەن.",
+    "پشت بەستن بە ئاراستەی بڕیاری ئێستا و پشتگوێخستنی ڕێڕەوی چاوەڕوانکراو لە بازاڕی ئاییندە.",
+    "گشتاندنی ئەنجامی بازاڕێک و ماوەیەک بۆ هەموو بازاڕەکان."
+   ],
+   "terms": [
+    [
+     "Regime Filter",
+     "یاسایەک کە کێش یان جێبەجێکردنی ئاماژەی تەکنیکی بە دۆخی ماکرۆ، وەک ئاراستەی سیاسەتی نەختینەیی، مەرجدار دەکات."
+    ],
+    [
+     "Time Series Momentum",
+     "بەردەوامی قازانجی هەر داراییەک بەرامبەر بە ڕابردووی خۆی؛ لە ئامێرەکانی ئاییندەی پشک، دراو، کاڵا و کاغەزەکان بەڵگەدار کراوە."
+    ],
+    [
+     "Data Snooping",
+     "لایەنگری بەهۆی تاقیکردنەوەی یاسا و پێناسە جۆراوجۆرەکان لەسەر داتایەکی مێژوویی و ڕاپۆرتکردنی باشترین ئەنجام."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2128,5 +2294,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:55+00:00"
+  }
  }
 }

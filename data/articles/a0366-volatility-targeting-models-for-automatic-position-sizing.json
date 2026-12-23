@@ -479,6 +479,184 @@
      "حداقل تغییر وزن لازم برای انجام معامله، برای کنترل هزینهٔ تعدیل."
     ]
    ]
+  },
+  "en": {
+   "title": "Volatility Targeting models for automated position sizing",
+   "dek": "Theoretical and practical guide to volatility targeting: learn how to automatically adjust position size with the inverse of estimated volatility, what research evidence says about the Sharpe ratio and the left tail, and how the weights of the S&P 500 and Bitcoin are calculated in a hypothetical account using this week's data.",
+   "sections": [
+    {
+     "h": "Context: The week implied volatility dropped by a third",
+     "t": [
+      "According to the site's data, the VIX closed at 17.0 on December 21 with a weekly change of -30.92 percent; simultaneously, the S&P 500 rose 5.22 percent for the week to 7349.16. Over one month, the VIX change was -52.63 percent.",
+      "In the crypto market, the picture is different: Bitcoin closed at 48033.77 on December 22, with a 1-day change of 6.63 percent and a 1-month change of -21.6 percent. The Crypto Fear & Greed Index remained below 10 for 14 consecutive days, and Bitcoin surged nearly 8 percent in a single day.",
+      "For a trader who keeps position size constant, this means the portfolio's actual risk changed dramatically over a single week without any active decision on their part. Volatility targeting is designed precisely to automate this adjustment."
+     ]
+    },
+    {
+     "h": "Concept: Weight equals target volatility divided by estimated volatility",
+     "t": [
+      "In volatility targeting, the asset weight in each period equals the target volatility (σ*) divided by the estimated conditional volatility (σ̂). As Harvey et al. state, the scaled return is proportional to the inverse of the estimated conditional volatility; they used a target volatility of 10 percent annualized throughout their study.",
+      "Consequently, when volatility rises, position size decreases automatically, and when it falls, it increases. This rule does not forecast returns; it merely keeps the input risk to the portfolio approximately constant. The estimation of σ̂ can be realized volatility (e.g., exponentially weighted moving average of squared returns), GARCH output, or implied volatility such as the VIX.",
+      "Three operational parameters complete this model: the leverage cap (maximum allowed weight), the adjustment band (minimum weight change required to execute a trade), and the volatility estimation horizon; all three directly impact transaction costs and reaction speed.",
+      "“A correct prediction executed with the wrong size is still a loss.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Higher Sharpe and thinner left tail",
+     "t": [
+      "Fleming, Kirby, and Ostdiek in the Journal of Finance (2001), analyzing conditional mean-variance, showed that volatility timing strategies outperform static unconditional efficient portfolios with the same return and target volatility, and this result is robust against estimation risk and transaction costs.",
+      "Moreira and Muir in the Journal of Finance (2017) demonstrated that portfolios taking less risk in high volatility generate a large alpha and a higher Sharpe ratio, because volatility changes are not offset by proportionally changing expected returns.",
+      "Barroso and Santa-Clara in the Journal of Financial Economics (2015) showed that the risk of the momentum strategy is time-varying and predictable, and managing it virtually eliminates crashes and nearly doubles the Sharpe ratio.",
+      "Harvey et al. in the Journal of Portfolio Management (2018) found that volatility scaling for risky assets (stocks and credit) increases the Sharpe ratio; for equities, from 0.40 to 0.48-0.51, and consistently reduces the probability of tail returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five decisions before automating position size",
+     "t": [
+      "Determine target volatility based on account drawdown tolerance rather than desired return; 10 percent annualized is a common research benchmark.",
+      "Choose the volatility estimator: implied volatility reacts faster but carries a risk premium; realized volatility is slower but derived directly from asset returns.",
+      "Set a leverage cap so that during extremely calm periods, the weight does not grow dangerously large.",
+      "Define an adjustment band so that minor weight changes do not turn into trades and costs; the economic value of the result depends on its persistence after transaction costs.",
+      "Estimate volatility separately for each asset; a single rule for equities and crypto results in vastly different weights."
+     ]
+    },
+    {
+     "h": "Example using today's data: S&P 500 and Bitcoin weights in a hypothetical account",
+     "t": [
+      "Step 1, today's weight for the S&P 500 with the VIX as the annualized volatility estimate: 10 ÷ 17.0 ≈ 0.59.",
+      "Step 2, weight one week ago: the VIX at that time was approximately 17.0 ÷ (1 + (-30.92) ÷ 100) ≈ 24.61, and the weight was 10 ÷ 24.61 ≈ 0.41. Without any forecasting, the model increased the weight by (0.59 ÷ 0.41 − 1) × 100, or about 43.9 percent.",
+      "Step 3, converting to size: in a hypothetical $100,000 account, the nominal position size goes from $41,000 to $59,000; with the index at 7349.16, this equates to about 8.03 nominal index units. The weight change is 0.18, and if the hypothetical adjustment band is 0.1, the adjustment is executed.",
+      "Step 4, Bitcoin with a hypothetical realized volatility of 60 percent annualized: weight is 10 ÷ 60 ≈ 0.17, meaning about $17,000 of that same account, equivalent to about 0.35 Bitcoins at a price of 48033.77.",
+      "Step 5, interpreting the daily surge under the same assumption: daily volatility is 60 ÷ 19.105 ≈ 3.14 percent (19.105 is the square root of 365), and the 6.63 percent move on December 22 was about 6.63 ÷ 3.14 ≈ 2.11 standard deviations.",
+      "Step 6, scale of improvement in evidence: the increase in the equity Sharpe ratio from 0.40 to 0.48-0.51 represents a ratio of 1.2 to 1.275, or roughly a 20 to 27.5 percent improvement in that historical sample."
+     ]
+    },
+    {
+     "h": "Risk execution and pitfalls to avoid",
+     "t": [
+      "Volatility estimation is lagging: the model shrinks after a shock, not before it. Sudden jumps, such as Bitcoin's nearly 8 percent single-day move, apply to the previous size before the estimator can react.",
+      "A sharp drop in implied volatility, such as the VIX's -30.92 percent weekly change, quickly drives up the weight; without a leverage cap, the portfolio holds its largest size right before volatility rebounds.",
+      "The Sharpe ratio improvement in research represents long-term historical sample averages and is not identical across all assets; Harvey et al. reported a strong effect for risky assets such as equities and credit.",
+      "Volatility targeting is a risk-control tool, not a market-direction forecasting method; the numbers in the example are hypothetical and do not constitute any recommendation to buy or sell a specific asset. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Derive target volatility from account drawdown tolerance.",
+    "Keep the volatility estimator and its horizon documented and consistent.",
+    "Define the leverage cap and adjustment band prior to execution.",
+    "Evaluate the outcome net of transaction costs.",
+    "Calculate the weight for each asset separately using its own volatility."
+   ],
+   "mistakes": [
+    "Adjusting position size after every minor volatility change and accumulating transaction costs.",
+    "Removing the leverage cap during periods of exceptionally low volatility.",
+    "Treating volatility targeting as a return-forecasting strategy.",
+    "Using an identical target volatility for both equities and crypto without calculating the implications."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "Adjusting the asset weight proportionally to the target volatility divided by the estimated volatility so that portfolio risk remains approximately constant."
+    ],
+    [
+     "Volatility-Managed Portfolio",
+     "A portfolio that takes less risk during high-volatility periods and more risk during low-volatility periods."
+    ],
+    [
+     "Rebalancing Band",
+     "The minimum weight change required to execute a trade, designed to control adjustment costs."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Volatility Targeting بۆ ڕێکخستنی خۆنەویستی قەبارەی پۆزشن",
+   "dek": "ڕێنمایی تیۆری و کرداریی ئامانجنیشاندانی نوسان: فێر ببن کە چۆن قەبارەی پۆزشن بە شێوەیەکی خۆنەویست لەگەڵ پێچەوانەی نوسانی مەمۆکەین (برآوردشده) ڕێک بخەن، بەڵگەی توێژینەوەکان لەبارەی ڕێژەی شارپ و لای چەپەوە چی دەڵێن، و کێشی S&P 500 و بیتکۆین لە هەژمارێکی گریمانەییدا بە داتای ئەم هەفتەیە چۆن دەژمێردرێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ئەو هەفتەیەی کە نوسانی ناڕوون (ضمنی) یەک لە سێی دابەزی",
+     "t": [
+      "بەگوێرەی داتای ماڵپەڕەکە، VIX لە ٢١ی کانوونی یەکەمدا لەسەر ١٧.٠ داخرا و گۆڕانکاریی هەفتانەی -٣٠.٩٢ درصد بوو؛ هاوکات S&P 500 بە گەشەی هەفتانەی ٥.٢٢ درصد گەیشتە ٧٣٤٩.١٦. لە ماوەی یەک مانگدا، گۆڕانکاریی VIX -٥٢.٦٣ درصد بووە.",
+      "لە بازاڕی کریپتۆدا دیمەنەکە جیاوازە: بیتکۆین لە ٢٢ی کانوونی یەکەمدا لەسەر ٤٨٠٣٣.٧٧ داخرا، بە گۆڕانکاریی یەک ڕۆژەی ٦.٦٣ درصد و یەک مانگەی -٢١.٦ درصد. پێوەرەی ترسنۆکی و چاونێجی کریپتۆ ١٤ ڕۆژی تەواو لەژێر ١٠ دا بوو و بیتکۆین لە یەک ڕۆژدا نزیکەی ٨ درصد بازی دا.",
+      "بۆ مامەڵەکارێک کە قەبارەی پۆزشن بە جێگیری دەهێڵێتەوە، ئەمە مانای ئەوەیە کە مەترسیی ڕاستەقینەی سەبەتە لە ماوەی یەک هەفتەدا بە توندی گۆڕاوە، بێ ئەوەی ئەو بڕیارێکی دابێت. ئامانجنیشاندانی نوسان (Volatility Targeting) بە وردی بۆ خۆنەویستکردنی همین تەدبیرە دیزاین کراوە."
+     ]
+    },
+    {
+     "h": "چەمک: کێشی یەکسان بە نوسانی ئامانج دابەش کراو لەسەر نوسانی مەمۆکەین",
+     "t": [
+      "لە ئامانجنیشاندانی نوساندا، کێشی سامان لە هەر ماوەیەکدا یەکسانە بە نوسانی ئامانج (σ*) دابەش کراو لەسەر نوسانی مەرجیی مەمۆکەین (σ̂). بە گوتەی هارڤێی و هاوکارانی، بەدەستهاتوو (بازده) پێوەرکراو لەگەڵ پێچەوانەی براوەی نوسانی مەرجی گونجاوە؛ ئەوان نوسانی ئامانجیان لە سەرجەم لێکۆڵینەوەکەدا ١٠ درصد ساڵانە وەرگرت.",
+      "لە ئەنجامدا، کاتێک نوسان بەرز دەبێتەوە قەبارەی پۆزشن بە شێوەیەکی خۆنەویست کەم دەبێتەوە و کاتێک دابەزێت زیاد دەبێت. ئەم بنەمایە بەدەستهاتوو پێشبینی ناکات؛ تەنها مەترسیی چوونەژوورەوە بۆ سەبەتە بە نزیکەیی بە جێگیری دەهێڵێتەوە. مەملەکەتی σ̂ دەتوانێت نوسانی بەدیهاتوو (بۆ نموونە ناوەندی جووڵاوی نمۆدەیی بەدەستهاتووە دووجارکراوەکان)، دەرچەی GARCH یان نوسانی ناڕوون وەک VIX بێت.",
+      "سێ پارامەتری جێبەجێکار ئەم مۆدێلە تەواو دەکەن: سەقفەی لێڤەرج (زۆرترین کێشی ڕێگەپێدراو)، باندی ڕێکخستن (کەمترین گۆڕانکاریی کێش بۆ ئەنجامدانی مامەڵە) و ئۆفقی مەملەکەتی نوسان؛ هەرسێکیان کاریگەریی ڕاستەوخۆیان لەسەر تێچووی مامەڵە و خێرایی کاردانەوە هەیە.",
+      "«پێشبینیی دروست ئەگەر بە قەبارەی هەڵە جێبەجێ بکرێت، هەر زیانە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەکان: شارپی بەرزتر و لای چەپی تەنک‌تر",
+     "t": [
+      "فلێمینگ، کیربی و ئۆستدیک لە Journal of Finance (2001) دا بە شیکردنەوەی ناوەند-ڤاریانسی مەرجی نیشانیان دا کە ستراتیژەکانی کاتدیاریکردنی نوسان لە سەبەتە جێگیرە کاراکانی بێمەرجی هەمان بەدەستهاتوو و نوسانی ئامانج باشتر کار دەکەن و ئەم ئەنجامە بەرامبەر مەترسیی برآورد و تێچووی مامەڵە جێگیرە.",
+      "مۆڕێرا و مویر لە Journal of Finance (2017) دا نیشانیان دا ئەو سەبەتانەی کە لە نوسانی بەرزدا مەترسیی کەمتر هەڵدەنیشێن، ئەلفای گەورە و ڕێژەی شارپی بەرزتر بەرهەم دەهێنن، چونکە گۆڕانکارییەکانی نوسان لەگەڵ گۆڕانکاریی گونجاوی بەدەستهاتووی چاوەڕوانکراودا قەرەبوو ناکرێنەوە.",
+      "بارۆزۆ و سانتا-کلارا لە Journal of Financial Economics (2015) دا نیشانیان دا مەترسیی ستراتیژی مۆمێنتۆم لە کاتدا گۆڕاو و پێشبینیپێکراوە و بەڕێوەبردنی، داڕمانەکان بە نزیکەیی دەسڕێتەوە و ڕێژەی شارپ نزیکەی دوو هێندە دەکات.",
+      "هارڤێی و هاوکارانی لە Journal of Portfolio Management (2018) دا بۆیان دەرکەوت کە پێوەرکردنی نوسان بۆ سامانە مەترسیدارەکان (پشک و متمانە) شارپ بەرز دەکاتەوە؛ بۆ پشک لە 0.40 بۆ 0.48 تا 0.51، و ئەگەری بەدەستهاتووە سنوردارییەکان بە شێوەیەکی گونجاو کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج بڕیار پێش خۆنەویستکردنی قەبارەی پۆزشن",
+     "t": [
+      "نوسانی ئامانج لەسەر بنەمای بەرگگرتنی زیانی هەژمار دیاری بکەن، نەک لەسەر بنەمای بەدەستهاتووی دڵخواز؛ ١٠ درصد ساڵانە سەرچاوەیەکی باوی توێژینەوەیە.",
+      "برآوردگەری نوسان هەڵبژێرن: نوسانی ناڕوون خێراتر کاردانەوەی دەبێت بەڵام قازانجی مەترسیی هەیە؛ نوسانی بەدیهاتوو خاوترە بەڵام ڕاستەوخۆ لە بەدەستهاتووی سامانەوەیە.",
+      "سەقفەی لێڤەرج دابنێن بۆ ئەوەی لە ماوە زۆر ئارامەکاندا، کێش بە شێوەیەکی مەترسیدار گەورە نەبێت.",
+      "باندی ڕێکخستن پێناسە بکەن بۆ ئەوەی گۆڕانکارییە بچووکەکانی کێش نەبنە مامەڵە و تێچووی؛ جێگیریی ئەنجام لە پاش تێچووی مامەڵە مەرجی بەهای ئابوورییە.",
+      "بۆ هەر سامانێک نوسانی جیاواز برآورد بکەن؛ بنەمایەکی یەکتا بۆ پشک و کریپتۆ دەگاتە کێشەگەلێکی زۆر جیاواز."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کێشی S&P 500 و بیتکۆین لە هەژماری گریمانەییدا",
+     "t": [
+      "هەنگاوی ١، کێشی ئەمڕۆی S&P 500 بە VIX وەک برآوردگەری نوسانی ساڵانە: ١٠ ÷ ١٧.٠ ≈ 0.59.",
+      "هەنگاوی ٢، کێشی هەفتەیەک لە پێش ئێستا: VIX لەو کاتەدا نزیکەی ١٧.٠ ÷ (1 + (-30.92) ÷ 100) ≈ 24.61 بوو و کێش ١٠ ÷ 24.61 ≈ 0.41. مۆدێلەکە بێ هیچ پێشبینییەک، کێشەکەی (0.59 ÷ 0.41 − 1) × 100 واتە نزیکەی 43.9 درصد زیاد کردووە.",
+      "هەنگاوی ٣، گۆڕان بۆ قەبارە: لە هەژماری گریمانەیی ١٠٠,٠٠٠ دۆلاریدا، قەبارەی ڕووکاریی پۆزشن لە ٤١,٠٠٠ بۆ ٥٩,٠٠٠ دۆلار بەرز دەبێتەوە؛ بە پێوەری ٧٣٤٩.١٦، هاوتای نزیکەی 8.03 یەکەی ڕووکاریی پێوەرەکەیە. گۆڕانکاریی کێش 0.18ە و ئەگەر باندی ڕێکخستنی گریمانەیی 0.1 بێت، ڕێکخستنەکە ئەنجام درێت.",
+      "هەنگاوی ٤، بیتکۆین بە نوسانی بەدیهاتووی گریمانەیی ٦٠ درصد ساڵانە: کێش ١٠ ÷ ٦٠ ≈ 0.17، واتە نزیکەی ١٧,٠٠٠ دۆلار لە هەمان هەژمار، هاوتای نزیکەی 0.35 بیتکۆین بە نرخی ٤٨٠٣٣.٧٧.",
+      "هەنگاوی ٥، خوێندنەوەی بازیدانی ڕۆژانە بە هەمان گریمانە: نوسانی ڕۆژانە ٦٠ ÷ 19.105 ≈ 3.14 درصدە (19.105 ڕەگی دووەمی ٣٦٥ە) و جووڵەی 6.63 درصدی ٢٢ی کانوونی یەکەم نزیکەی 6.63 ÷ 3.14 ≈ 2.11 لادانی پێوەر بووە.",
+      "هەنگاوی ٦، پێوەری باشتربوون لە بەڵگەکاندا: زیادبوونی شارپی پشک لە 0.40 بۆ 0.48 تا 0.51 واتە ڕێژەی 1.2 بۆ 1.275، یان نزیکەی ٢٠ تا 27.5 درصد باشتربوون لەو نموونە مێژووییەدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "برآوردگەری نوسان دواکەوتووە: مۆدێلەکە لە پاش شۆکەکە بچووک دەبێتەوە، نەک پێش ئەو. بازیدانە لەپڕەکان وەک جووڵەی نزیکەی 8 درصدی یەک ڕۆژەی بیتکۆین پێش ئەوەی برآوردگەرەکە کاردانەوەی هەبێت، لەسەر قەبارەی پێشوو جێبەجێ دەبن.",
+      "دابەزینی توندی نوسانی ناڕوون، وەک گۆڕانکاریی -30.92 درصدی هەفتانەی VIX، کێشەکە بە خێرایی بەرز دەکاتەوە؛ بێ سەقفەی لێڤەرج، سەبەتە ڕێک پێش گەڕانەوەی نوسان گەورەترین قەبارەی دەبێت.",
+      "باشتربوونی شارپ لە توێژینەوەکاندا ناوەندی درێژخایەنی نموونە مێژووییەکانە و بۆ هەموو سامانەکان یەکسان نییە؛ هارڤێی و هاوکارانی کاریگەریی بەهێزیان بۆ سامانە مەترسیدارەکان واتە پشک و متمانە ڕاگەیاندووە.",
+      "ئامانجنیشاندانی نوسان ئامرازی کۆنتڕۆڵی مەترسییە، نەک پێشبینیی ئاراستەی بازاڕ؛ ژمارەکانی نموونەی گریمانەیین و هیچ پێشنیارێک بۆ کڕین یان فرۆشتنی سامانی تایبەت نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسانی ئامانج لە بەرگگرتنی زیانی هەژمار دەربهێنن.",
+    "برآوردگەری نوسان و ئۆفقەکەی بە دیکۆمێنت بکەن و بە جێگیری بهێڵنەوە.",
+    "سەقفەی لێڤەرج و باندی ڕێکخستن پێش جێبەجێکردن دیاری بکەن.",
+    "ئەنجامەکە لە پاش لێدەرکردنی تێچووی مامەڵە هەڵسەنگێنن.",
+    "بۆ هەر سامانێک، کێش بە جیا لەگەڵ نوسانی خۆیدا هەژمار بکەن."
+   ],
+   "mistakes": [
+    "ڕێکخستنی قەبارە لە پاش هەر گۆڕانکارییەکی بچووکی نوسان و کۆبوونەوەی تێچووی مامەڵە.",
+    "لابردنی سەقفەی لێڤەرج لە ماوە زۆر کەم‌نوسانەکاندا.",
+    "وەرگرتنی ئامانجنیشاندانی نوسان وەک ستراتیژی پێشبینیی بەدەستهاتوو.",
+    "بەکارهێنانی نوسانی ئامانجی یەکسان بۆ پشک و کریپتۆ بێ هەژمارکردنی لێکەوتەکەی."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی کێشی سامان بە ڕێژەی نوسانی ئامانج بۆ نوسانی برآوردکراو بۆ ئەوەی مەترسیی سەبەتە بە نزیکەیی جێگیر بمێنێت."
+    ],
+    [
+     "Volatility-Managed Portfolio",
+     "سەبەتەیەک کە لە ماوە پرنوسانەکاندا مەترسیی کەمتر هەڵدەنیشێت و لە ماوە کەم‌نوسانەکاندا مەترسیی زیاتر."
+    ],
+    [
+     "Rebalancing Band",
+     "کەمترین گۆڕانکاریی پێویستی کێش بۆ ئەنجامدانی مامەڵە، بۆ کۆنتڕۆڵکردنی تێچووی ڕێکخستن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2151,5 +2329,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:23+00:00"
+  }
  }
 }

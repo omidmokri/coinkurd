@@ -392,6 +392,174 @@
      "درصد تقریبی تغییر قیمت اوراق به ازای یک واحد درصد تغییر بازدهی."
     ]
    ]
+  },
+  "en": {
+   "title": "US Credit Rating Downgrade: Market Reaction to S&P Actions in 2011 and Fitch in 2023",
+   "dek": "Understand why the US credit rating downgrades in 2011 and 2023 triggered different reactions in Treasuries, equities, and gold, and how to calculate event studies and bond portfolio sensitivity step-by-step using December 2026 deficit and yield data.",
+   "sections": [
+    {
+     "h": "Context: $588 Billion Deficit in Two Months and 10-Year Yield at 5 Percent",
+     "t": [
+      "The US federal budget deficit reached $588 billion in the first two months of fiscal year 2027; the November deficit alone was $184 billion. Federal debt interest increased by $32 billion, or 17 percent, to $216 billion. Simultaneously, Reuters reported that the debt ceiling will likely become binding in February.",
+      "The 10-year Treasury yield was 5.02 percent on December 21. The S&P 500 closed at 7349.16 points on the same day with a one-year return of 8.48 percent, and gold was at $3607.3 on December 22 with a one-year change of -17.78 percent. This combination of a high deficit, rising interest costs, and the debt ceiling dispute is the same set of factors that previously led to two historic downgrades.",
+      "Currently, none of the three major agencies grant the US an AAA rating: S&P downgraded the rating from AAA to AA+ on August 5, 2011, Fitch did the same on August 1, 2023, and Moody's lowered the rating from Aaa to Aa1 on May 16, 2025."
+     ]
+    },
+    {
+     "h": "Concept: Sovereign Credit Rating, Information Content, and Safe-Haven Asset",
+     "t": [
+      "A sovereign credit rating is an agency's assessment of a government's ability and willingness to repay debt. Cantor and Packer showed that six factors play a primary role in determining the rating: per capita income, GDP growth, inflation, external debt, level of economic development, and default history.",
+      "The key question for the market is whether a rating announcement contains \"new information\" or merely confirms what is already publicly known. If it contains new information, yields and spreads react; if not, the effect is short-lived and fades.",
+      "US Treasuries are unique: they are both the subject of the downgrade and the benchmark for the global \"safe-haven asset.\" In a risk shock, flight-to-safety demand may lower the yields of the very bonds that have been downgraded. This apparent paradox is at the heart of analyzing the market's reaction to a US downgrade."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Effect of Ratings on Yields, Especially in Negative Announcements",
+     "t": [
+      "Cantor and Packer (Federal Reserve Bank of New York Economic Policy Review, 1996), in the first systematic analysis of Moody's and S&P ratings, found that sovereign ratings have an effect on market yields independent of public information, and this effect is stronger for bonds below investment grade.",
+      "Afonso, Furceri, and Gomes (Journal of International Money and Finance, 2012), using daily bond spread and CDS data in the European Union, showed that spreads react significantly to rating and outlook changes, especially in negative announcements; announcements are not anticipated in a 1- to 2-month horizon, but there is bidirectional causality between ratings and spreads in a 1- to 2-week horizon, and the effects are more persistent for newly downgraded countries.",
+      "The US experience shows that these results should be generalized with caution for the issuer of a safe-haven asset: in 2011, the 10-year yield fell after the downgrade, but in 2023, it rose to a nearly nine-month high. The direction of the reaction depended on the macroeconomic context and the reason for the downgrade."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Event Study for Downgrades",
+     "t": [
+      "Define the event window: The last price before the announcement (usually the end of Friday or after market close) until the end of the first trading session thereafter.",
+      "Measure the simultaneous reaction of multiple assets: bond yields, equity indices, gold, and volatility indices; the \"flight-to-safety\" pattern is identified by falling yields and a spike in gold and volatility.",
+      "Isolate the information content: Was the reason for the announcement (e.g., governance or debt trajectory) already priced in?",
+      "Convert the financial impact into portfolio profit and loss using Duration.",
+      "Compare the first-day reaction with a 1- to 2-week interval; European evidence shows bidirectional feedback between ratings and spreads in this horizon."
+     ]
+    },
+    {
+     "h": "Data Example: Comparing 2011, 2023, and Today",
+     "t": [
+      "Step one, 2011 reaction: In the first session after the S&P action, the 10-year yield fell from 2.56 to 2.34 percent, a 22 basis point drop; the S&P 500 fell 6.7 percent, gold rose 3.7 percent, and the volatility index spiked 44 percent to reach 45.98. A perfect flight-to-safety pattern, toward the very bonds that were downgraded.",
+      "Step two, 2023 reaction: After the Fitch action, the S&P 500 fell 1.38 percent and the 10-year yield rose. The equity drop in 2023 was about 4.86 times smaller than in 2011; the second downgrade was seen more as a confirmation of a fiscal trend rather than a surprise shock.",
+      "Step three, interest cost: Fitch had pointed to $652 billion in interest payments in the first nine months of fiscal year 2023, a monthly average of $72.4 billion. In the first two months of fiscal year 2027, interest is $216 billion, or $108 billion per month; 49.2 percent higher than the benchmark at the time of the Fitch downgrade. The share of interest in the two-month deficit is also 36.7 percent.",
+      "Step four, portfolio sensitivity: Today's yield of 5.02 percent is 2.68 percentage points higher than the level after the 2011 downgrade. For a hypothetical $100,000 bond portfolio with a hypothetical modified duration of 7.8, a hypothetical 0.25 percentage point yield shock creates a loss of about 1.95 percent or $1950 in price; whereas the 22 basis point drop in 2011 resulted in a price gain of about 1.72 percent or $1716 for the same portfolio."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Simple analogy with the past: The 2011 and 2023 reactions were in different yield directions; assuming either pattern will repeat without analyzing the macroeconomic context is a mistake.",
+      "Generalizing European evidence: Results regarding EU member state spreads do not necessarily transfer to the issuer of the global benchmark asset.",
+      "Focusing on the rating instead of fundamentals: The rating is a summary of financial variables; track the deficit, interest costs, and the debt ceiling calendar directly. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define the event window precisely and before looking at the results.",
+    "Measure the reaction of yields, equities, gold, and volatility simultaneously.",
+    "Compare the agency's stated reasons with public data.",
+    "Convert the impact into profit and loss using portfolio duration.",
+    "Follow the debt ceiling calendar and deficit data releases."
+   ],
+   "mistakes": [
+    "Assuming that a downgrade always increases bond yields.",
+    "Measuring the reaction only on a single day and ignoring the following weeks.",
+    "Equating a one-notch downgrade with a real increase in default risk.",
+    "Comparing the percentage drop in equities without considering the yield level and macroeconomic context of each period."
+   ],
+   "terms": [
+    [
+     "Sovereign Credit Rating",
+     "The rating agency's assessment of a government's ability and willingness to repay debt."
+    ],
+    [
+     "Flight to Quality",
+     "Capital flight to safe-haven assets during a risk shock, which can lower government bond yields."
+    ],
+    [
+     "Modified Duration",
+     "The approximate percentage change in bond price for a one percentage point change in yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دابەزاندنی پلەی متمانەی ئەمریکا: کاردانەوەی بازاڕ بەرامبەر بە هەنگاوەکانی S&P لە 2011 و Fitch لە 2023",
+   "dek": "تێبگە لەوەی کە بۆچی دابەزاندنی پلەی متمانەی ئەمریکا لە ساڵانی 2011 و 2023 کاردانەوەی جیاوازی لە قەزاغەکانی خەزێنە، پشک و زێڕدا دروست کرد و چۆن بە داتای کورتهێنان و سوودی مانگی کانوونی یەکەمی 2026، لێکۆڵینەوەی ڕووداو و هەستیاریی پورتفۆلیۆی قەزاغەکان هەنگاو بە هەنگاو هەژمار بکەیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: کورتهێنانی 588 میلیارد دۆلاری لە ماوەی دوو مانگدا و سوودی 10 ساڵە لە ئاستی 5 درصد",
+     "t": [
+      "کورتهێنانی بودجەی فیدراڵی ئەمریکا لە دوو مانگی یەکەمی ساڵی دارایی 2027 گەیشتە 588 میلیارد دۆلار؛ کورتهێنانی مانگی تشرینی دووەم بەتەنیا 184 میلیارد دۆلار بوو. سوودی قەرزی فیدراڵی 32 میلیارد دۆلار یان 17 درصد زیاد بوو و گەیشتە 216 میلیارد دۆلار. هاوکات ڕۆیتەرز ڕاپۆرتی دا کە مەترسیی بنبەستی قەرز ئەگەرهەیە لە مانگی شوباتدا ببێتە ناچاریی یاسایی.",
+      "سوودی قەزاغە 10 ساڵییەکانی خەزێنە لە 21ی کانوونی یەکەمدا 5.02 درصد بوو. S&P 500 لە هەمان ڕۆژدا لەسەر 7349.16 خاڵ بە سوودی یەکساڵەی 8.48 درصد داخرا و زێڕ لە 22ی کانوونی یەکەمدا لەسەر 3607.3 دۆلار بوو لەگەڵ گۆڕانکاریی یەکساڵەی -17.78 درصد. ئەم تێکەڵەیەی کورتهێنانی بەرز، تێچووی گەشەسێنەوی سوود و ناکۆکیی بنبەستی قەرز، هەمان ئەو هۆکارانەن کە پێشتر بوونە هۆی دوو دابەزاندنی مێژوویی پلەی متمانە.",
+      "ئێستا هیچ کام لە سێ مؤسسە گەورەکەی پلەی AAA نادەنە ئەمریکا: S&P لە 5ی ئابی 2011 پلەکەی لە AAA بۆ AA+ دابەزاند، Fitch لە 1ی ئابی 2023 هەمان کارەی کرد و Moody's لە 16ی ئایاری 2025 پلەکەی لە Aaa بۆ Aa1 دابەزاند."
+     ]
+    },
+    {
+     "h": "چەمک: پلەی متمانەی حوکمڕانی، ناوەڕۆکی زانیاری و سامانەی پارێزراو",
+     "t": [
+      "پلەی متمانەی حوکمڕانی خەمڵاندنی مؤسسەیە بۆ توان و ئارەزووی دەوڵەت لە گەڕاندنەوەی قەرز. کانتۆر و پکر دەریانخست کە شەش هۆکار ڕۆژی سەرەکی دەگێڕن لە دیاریکردنی پلەکەدا: داهاتی تاکەکەسی، گەشەی بەرهەم، هەڵاوسان، قەرزی دەرەکی، ئاستی گەشەسەندنی ئابووری و مێژووی شایستەپەیوەندی نەکردن.",
+      "پرسیاری سەرەکی بۆ بازاڕ ئەوەیە کە ئایا ڕاگەیاندنی پلەکە «زانیاری نوێی» تێدایە یان تەنیا ئەوە پشتڕاست دەکاتەوە کە خەڵک دەیخوێننەوە. ئەگەر زانیاری نوێی تێدا بێت، سوود و سپرید کاردانەوەیان دەبێت؛ ئەگەر نا، کاریگەرییەکەی کورتە و پووک دەبێتەوە.",
+      "قەزاغەکانی خەزێنەی ئەمریکا دۆخێکی تایبەتیان هەیە: هم بابەتی دابەزاندنی پلەن و هم سەرچاوەی «سامانەی پارێزراوی» جیهانین. لە شۆکێکی مەترسیدا، خواست بۆ پەناگا لەوانەیە سوودی هەمان ئەو قەزاغانە دابەزێنێت کە پلەکەیان دابەزێنراوە. ئەم دژایەتییە ڕواڵەتییە دڵی شیکاریی کاردانەوەی بازاڕە بەرامبەر بە دابەزاندنی پلەی ئەمریکا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کاریگەریی پلە لەسەر سوود، بەتایبەت لە ڕاگەیاندنە نەرێنییەکاندا",
+     "t": [
+      "کانتۆر و پکر (Economic Policy Reviewی فیدراڵ رێزروی نیویۆرک، 1996) لە یەکەم شیکاریی ڕێکوپێکی پلەکانی Moody's و S&P بۆیان دەرکەوت کە پلە حوکمڕانییەکان، سەربخۆ لە زانیارییە گشتییەکان، کاریگەرییان لەسەر سوودی بازاڕ هەیە و ئەم کاریگەرییە بەتایبەت لە قەزاغەکانی خوار پلەی سەرمایەگوزاری بەهێزترە.",
+      "ئافۆنسۆ، فۆرتشێری و گۆمێز (Journal of International Money and Finance، 2012) بە داتای ڕۆژانەی سپریدی قەزاغەکان و CDS لە یەکێتیی ئەورووپادا دەریانخست کە سپریدەکان کاردانەوەی ماناداریان هەیە بۆ گۆڕانکاریی پلە و ئاڕاستە، بەتایبەت لە ڕاگەیاندنە نەرێنییەکاندا؛ ڕاگەیاندنەکان لە ئۆفقی 1 تا 2 مانگ پێشبینی ناکرێن، بەڵام لە ئۆفقی 1 تا 2 هەفتەدا پەیوەندیی دوولایەنە لە نێوان پلە و سپریددا هەیە و کاریگەرییەکان بۆ وڵاتە تازە دابەزێنراوەکان بەردەوامترن.",
+      "ئەزموونی ئەمریکا دەردەخات کە ئەم ئەنجامانە بۆ بڵاوکەرەوەی سامانەی پارێزراو دەبێت بە وریاییەوە درێژبکرێنەوە: لە 2011دا سوودی 10 ساڵە لە دوای دابەزاندنی پلە دابەزی، بەڵام لە 2023دا گەیشتە بەرزترین ئاستی نزیکەی نۆ مانگ. ئاڕاستەی کاردانەوە بەستراوە بوو بە ژینگەی کلان و هۆکاری دابەزاندنی پلە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لێکۆڵینەوەی ڕووداو بۆ دابەزاندنی پلە",
+     "t": [
+      "پەنجەرەی ڕووداو دیاری بکە: دوایین نرخ پێش ڕاگەیاندن (بەپێی باو کۆتایی هەینی یان دوای داخستنی بازاڕ) تا کۆتایی یەکەم دانیشتنی معاملاتی لە دوای ئەوەوە.",
+      "کاردانەوەی هاوکاتی چەند سامانەیەک هەڵسەنگێنە: سوودی قەزاغەکان، پێوەرەی پشک، زێڕ و پێوەرەی نوسان؛ شێوازی «پەناگا» بە دابەزینی سوود و هەڵسانی زێڕ و نوسان دەناسرێتەوە.",
+      "ناوەڕۆکی زانیاری جیا بکەرەوە: ئایا هۆکاری ڕاگەیاندن (بۆ نموونە حوکمڕانی یان ڕێڕەوی قەرز) پێشتر لە نرخدا هەبووە؟",
+      "کاریگەریی دارایی بە درێژی (Duration) بگۆڕە بۆ قازانج و زیانی پورتفۆلیۆی قەزاغەکان.",
+      "کاردانەوەی ڕۆژی یەکەم لەگەڵ مەودای 1 تا 2 هەفتە بەراورد بکە؛ بەڵگەی ئەورووپی کاردانەوەی دوولایەنەی پلە و سپرید لە هەمان ئۆفقدا دەردەخات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتا: بەراوردی 2011، 2023 و ئێستا",
+     "t": [
+      "هەنگاوی یەکەم، کاردانەوەی 2011: لە یەکەم دانیشتندا دوای هەنگاوی S&P، سوودی 10 ساڵە لە 2.56 بۆ 2.34 درصد کەمبوویەوە، واتە 22 خاڵی بنچینەیی دابەزی؛ S&P 500 بە ڕێژەی 6.7 درصد دابەمی، زێڕ 3.7 درصد بەرزبووەوە و پێوەرەی نوسان 44 درصد بازدانی کرد و گەیشتە 45.98. شێوازی تەواوی پەناگا، ئەویش بەرەو هەمان قەزاغە دابەزێنراوانە.",
+      "هەنگاوی دووەم، کاردانەوەی 2023: دوای هەنگاوی Fitch، S&P 500 بە ڕێژەی 1.38 درصد دابەزی و سوودی 10 ساڵە بەرزبووەوە. دابەزینی پشک لە 2023دا نزیکەی 4.86 ئەوێند بچووکتر بوو لە 2011؛ دابەزاندنی دووەمی پلە زیاتر وەک پشتڕاستکردنەوەی ڕێڕەوی دارایی ناسرا نەک وەک شۆکێکی پێشبینینەکراو.",
+      "هەنگاوی سێیەم، تێچووی سوود: Fitch ئاماژەی بە پێدانی سوودی 652 میلیارد دۆلاری لە نۆ مانگی یەکەمی ساڵی دارایی 2023 کردبوو، واتە تێکڕای مانگانە 72.4 میلیارد دۆلار. لە دوو مانگی یەکەمی ساڵی دارایی 2027دا، سوودەکە 216 میلیارد دۆلارە یان مانگانە 108 میلیارد دۆلار؛ 49.2 درصد بەرزترە لە پێوەری کاتی دابەزاندنی پلەی Fitch. پشکی سوود لە کورتهێنانی دوو مانگیشدا 36.7 درصدە.",
+      "هەنگاوی چوارەم، هەستیاریی پورتفۆلیۆ: سوودی ئەمڕۆ کە 5.02 درصدە، 2.68 خاڵی سەدی بەرزترە لە ئاستی دوای دابەزاندنی پلەی 2011. بۆ پورتفۆلیۆیەکی خەیاڵی 100000 دۆلاری لە قەزاغەکان بە درێژیی چاککراوی خەیاڵی 7.8، شۆکی خەیاڵی 0.25 خاڵی سەدیی سوود نزیکەی 1.95 درصد یان 1950 دۆلار زیانی نرخ دروست دەکات؛ لە کاتێکدا دابەزینی 22 خاڵی بنچینەیی 2011 بۆ هەمان پورتفۆلیۆ نزیکەی 1.72 درصد یان 1716 دۆلار قازانجی نرخی هەبوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "بەراوردی سادە لەگەڵ ڕابردوودا: کاردانەوەی 2011 و 2023 لە ڕووی ئاڕاستەی سوودەوە جیاواز بوو؛ گریمانەی دووبارەبوونەوەی هەرکامیان بێ شیکردنەوەی ژینگەی کلان هەڵەیە.",
+      "درێژکردنەوەی بەڵگەی ئەورووپا: ئەنجامەکانی پەیوەندیدار بە سپریدی وڵاتانی ئەندامی یەکێتیی ئەورووپا بە مەرج نییە بۆ بڵاوکەرەوەی سامانەی سەرچاوەی جیهانی بگوازرێنەوە.",
+      "تەرکیز لەسەر پلە لە جیاتی بناغەکان: پلە کورتکراوەی گۆڕاوە داراییەکانە؛ کورتهێنان، تێچووی سوود و خشتەی بنبەستی قەرز ڕاستەوخۆ بەدواداچوون بکە. ئەم بابەتە پەروەردەییە، نەکی ڕێنمایی دارایی."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەنجەرەی ڕووداو بە وردی و پێش سەیرکردنی ئەنجام دیاری بکە.",
+    "کاردانەوەی سوود، پشک، زێڕ و نوسان هاوکات هەڵسەنگێنە.",
+    "هۆکارە ڕاگەیەندراوەکانی مؤسسەکە لەگەڵ داتای گشتی بەراورد بکە.",
+    "کاریگەرییەکە بە درێژیی پورتفۆلیۆ بگۆڕە بۆ قازانج و زیان.",
+    "خشتەی بنبەستی قەرز و بڵاوکردنەوەی داتای کورتهێنان بەدواداچوون بکە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە دابەزاندنی پلە هەمیشە سوودی قەزاغەکان بەرز دەکاتەوە.",
+    "هەڵسەنگاندنی کاردانەوە تەنیا لە یەک ڕۆژدا و فەرامۆشکردنی هەفتەکانی دواتر.",
+    "یەکخستنی دابەزاندنی پلەیەکی تاکە لەگەڵ زیادبوونی ڕاستەقینەی مەترسیی شایستەپەیوەندی نەکردن.",
+    "بەراوردی ڕێژەی دابەزینی پشک بەبێ لەبەرچاوگرتنی ئاستی سوود و ژینگەی کلانی هەر سەردەمێک."
+   ],
+   "terms": [
+    [
+     "Sovereign Credit Rating",
+     "خەمڵاندنی مؤسسەی پلەبەندی بۆ توان و ئارەزووی دەوڵەت لە گەڕاندنەوەی قەرز."
+    ],
+    [
+     "Flight to Quality",
+     "گواستنەوەی سەرمایە بۆ سەر سامانە پارێزراوەکان لە کاتی شۆکی مەترسیدا کە دەتوانێت سوودی قەزاغە دەوڵەتییەکان دابەزێنێت."
+    ],
+    [
+     "Modified Duration",
+     "ڕێژەی نزیکەیی گۆڕانی نرخی قەزاغەکان لە بەرانبەر یەک خاڵی سەدی گۆڕانی سووددا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2106,5 +2274,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:34+00:00"
+  }
  }
 }

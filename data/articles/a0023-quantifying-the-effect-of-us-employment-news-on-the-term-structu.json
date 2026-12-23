@@ -439,6 +439,94 @@
      "ریسک‌ریورسال؛ اختلاف نوسان ضمنی اختیار خرید و فروش با دلتای 25 که چولگی انتظار بازار را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of U.S. Employment News on the Term Structure of Exchange Rates",
+   "dek": "Educational guide on quantifying how a surprise in the U.S. Non-Farm Payrolls report transmits from the spot rate to forward points and the currency's implied volatility curve, with step-by-step calculations using November report data and this week's rates.",
+   "sections": [
+    {
+     "h": "Context: The Negative November Report in a Market Expecting Rate Hikes",
+     "t": [
+      "The U.S. November employment report showed a non-farm payroll change of minus 6,000, while a Reuters poll expected around 90,000, with estimates ranging from 50,000 to 210,000. Additionally, September and October employment was collectively revised down by 78,000 from the prior estimate, and the unemployment rate reached 4.0 percent.",
+      "The initial reaction in the FX market was clear: the dollar index moved from 105.14 to 104.86, EUR/USD rose about 0.3 percent to 1.0832, and USD/JPY fell about 0.3 percent. However, the dollar index closed the week up by 0.86 percent; meaning the news impact on the spot rate was short-lived. Prior to the release, federal funds futures had priced in a 27 basis point hike in December and 84 basis points over the coming year.",
+      "Today, EUR/USD closed at 1.069, USD/JPY at 161.684, and the dollar index is at 106.16. In the interim, the European Central Bank raised its deposit rate to 2.75 percent and the Bank of Japan raised its policy rate to 1.50 percent; thus the rate differential, which drives the currency forward curve, has shifted at both ends of the equation."
+     ]
+    },
+    {
+     "h": "Concept: The Exchange Rate Term Structure in Two Layers: Forward and Volatility",
+     "t": [
+      "The term structure of exchange rates has two layers. The first layer is the forward rate curve, which, according to Covered Interest Parity, is derived from the spot rate and the interest rate differential of the two currencies at each maturity: F = S × (1 + r USD × t) ÷ (1 + r EUR × t). The second layer is the implied volatility curve of options across maturities ranging from one week to one year.",
+      "News on employment reaches these two layers through two channels. The rate channel: a surprise alters the expected path of the Federal Reserve rate, and since this change accumulates across longer maturities, long-term forward points shift more than short-term ones. The risk channel: prior to the release, short-term maturities encompassing the news day exhibit higher implied volatility, after which this event premium unwinds.",
+      "The surprise must be standardized: the difference between the actual figure and the expectation, divided by the dispersion of estimates. Without this step, comparing market reactions across different months is meaningless."
+     ]
+    },
+    {
+     "h": "Research Evidence: Mean Jump, Asymmetry, and Risk Premium",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega, using six years of tick-by-tick exchange rate data, expectations, and announced figures, demonstrated that surprises in macroeconomic announcements cause jumps in the conditional mean of the exchange rate, and the reaction is asymmetric: bad news has a larger impact than good news.",
+      "Faust et al. examined the high-frequency response of exchange rates and interest rates: a stronger-than-expected release strengthens the dollar on the same day, but simultaneously implies a significant drop in the expected future value of the dollar, alongside a decrease in the relative risk premium of holding foreign currency. That is, news does not merely shift the spot point; it also alters the slope of the expected path.",
+      "Fama showed that most changes in the forward rate stem from variations in the risk premium, and the risk premium is negatively correlated with the expected spot rate component; therefore, the forward rate is not an unbiased predictor of the future spot rate. Du, Tepper, and Verdelhan also documented large and persistent deviations from covered parity that are not explained by credit risk or transaction costs and become more severe at quarter-ends."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring News Impact Across Three Maturities",
+     "t": [
+      "Step one: Calculate the standardized surprise; for dispersion, if the standard deviation of estimates is unavailable, the range of estimates divided by 4 serves as a rule-of-thumb approximation.",
+      "Step two: Measure the reaction of the spot rate and the dollar index within the short post-release window and divide by the standardized surprise to obtain the sensitivity per unit of surprise.",
+      "Step three: Calculate forward points using the short-term rates of the two currencies at three-month and one-year maturities to see which maturity is shifted more by the change in Fed rate expectations.",
+      "Step four: Read the slope of the implied volatility curve and the 25-delta risk reversal across maturities from one week to one year to understand what premium the market is paying for the next event."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Negative Surprise to Forward Points",
+     "t": [
+      "Step 1, Surprise: The figure of minus 6,000 against the expectation of 90,000 represents a negative surprise of 96,000. The range of estimates is 160,000, and using the rule of thumb of dividing by 4, the approximate dispersion is 40,000 and the standardized surprise is minus 2.4.",
+      "Step 2, Spot Sensitivity: The change in the dollar index from 105.14 to 104.86 equals minus 0.2663 percent. Dividing this by the standardized surprise yields a sensitivity of approximately 0.111 percent per unit of surprise; a figure specific to this event alone, which must be averaged with other events.",
+      "Step 3, Three-Month Forward Rate: With EUR/USD at 1.069, a three-month Treasury bill yield of 4.30 percent as the dollar rate, and the ECB's 2.75 percent deposit rate as a proxy for the euro rate, the three-month forward rate is approximately 1.07311 and the forward points are about 41.1 pips. Treasury yields are on a discount basis and deposit rates are not identical to money market rates; thus, this figure is approximate.",
+      "Step 4, One-Year Maturity: With the same rates, the one-year forward rate is approximately 1.08513 and the forward points are about 161.3 pips. If a negative surprise hypothetically lowers the expected one-year dollar rate by 10 basis points, the one-year forward points decrease by about 10.4 pips, whereas at the three-month maturity this change has about one-quarter of this effect.",
+      "Step 5, Volatility Curve: EUR/USD implied volatility is 5.25 at the one-week maturity and 6.58 at one year; a positive slope of 1.33 units indicates that the short maturity is not currently pricing in a major event. Using the rule of thumb of dividing by 16, the one-week daily implied volatility is about 0.328 percent; the 0.3 percent move on the release day was approximately one daily standard deviation. The one-month risk reversal is −0.87, meaning EUR puts are more expensive than EUR calls."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "Revisions are part of the news: in November, employment for the prior two months was revised down by 78,000. If you only include the headline figure in the surprise, you will over- or under-estimate the true impact of the news.",
+      "Covered interest parity does not hold perfectly in practice, and its deviation widens at quarter-ends, of which late December is one; therefore, compare forward points calculated using policy rates with actual currency swap prices.",
+      "The forward rate is not a prediction of the future spot rate; most of its variation stems from the risk premium. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have standardized the surprise using the dispersion of estimates, not the raw figure.",
+    "You have incorporated prior-month revisions into your surprise calculation.",
+    "You have calculated forward points in at least two short and long maturities.",
+    "You have compared the slope of implied volatility and risk reversal before and after the release.",
+    "You have recorded federal funds futures pricing changes alongside the FX reaction."
+   ],
+   "mistakes": [
+    "Conflating the instantaneous spot rate reaction with the persistent impact of the news; the dollar index closed the week positively despite the weak report.",
+    "Using the policy rate instead of the money market rate in the forward formula without noting the approximation error.",
+    "Assuming a symmetric reaction to good and bad news, whereas evidence points to asymmetry.",
+    "Interpreting the forward rate as an unbiased forecast of the future rate."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity",
+     "Covered Interest Parity; the relationship between the forward rate, the spot rate, and the interest rate differential of two currencies, which exhibits persistent deviations in practice."
+    ],
+    [
+     "Forward Points",
+     "Forward Points; the difference between the forward and spot rates in pips, originating from interest rate differentials."
+    ],
+    [
+     "Announcement Surprise",
+     "Announcement Surprise; the gap between the released figure and market expectations, which induces jumps in exchange rates."
+    ],
+    [
+     "Risk Reversal",
+     "Risk Reversal; the difference in implied volatility between 25-delta call and put options, reflecting the skewness of market expectations."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2205,5 +2293,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:59+00:00"
+  }
  }
 }

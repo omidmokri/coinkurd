@@ -421,6 +421,170 @@
      "سوگیری معیار رایج سنجش وابستگی نتایج به رشته‌های قبلی در دنباله‌های کوتاه، که با طول رشته بزرگ‌تر می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Trader Behavior Following Consecutive Winning and Losing Streaks",
+   "dek": "Understand the extent to which consecutive winning and losing streaks stem from pure chance and how they alter a trader's risk appetite thereafter; by calculating the probability of a losing streak, the impact of position-sizing up after a win, and the statistical testing of post-streak performance on today's market data.",
+   "sections": [
+    {
+     "h": "Context: Extended Loss Streaks and Fear in the Crypto Market",
+     "t": [
+      "According to on-chain analyst Maartunn, Bitcoin holders have sold their coins at a loss for 45 consecutive days—the third-longest streak in network history, following the 58-day record at the 2015 cycle bottom and the 49-day streak after the 2022 bottom.",
+      "The Crypto Fear & Greed Index hit 5 on December 9 and remained in the extreme fear zone for at least 27 consecutive days; the index stayed below 10 every day from December 4 to December 17, whereas the previous longest single-digit streak was 8 days.",
+      "Exchange data shows Bitcoin at $48,033.77 on December 22 with a 1-day change of 6.63% and a 1-month change of -21.6%; the S&P 500 closed at 7,349.16 on December 21 with a 1-week change of 5.22%. A trader experiencing a losing streak in one market and a winning streak in another is precisely exposed to the biases examined in this article."
+     ]
+    },
+    {
+     "h": "Concept: Streaks, Chance, and Mental Editing of Prior Results",
+     "t": [
+      "A streak is a sequence of directional results. Even in a completely independent process, long streaks occur naturally; the issue is that the mind interprets them as a sign of changing skill or changing market conditions. Two opposing errors are relevant here: the Gambler's Fallacy, which expects a \"due win\" after several losses, and the Hot Hand belief, which assumes continued wins after several successes.",
+      "The second layer is the impact of prior outcomes on risk appetite. Thaler and Johnson proposed a mental accounting rule: following a gain, the \"house money effect\" increases risk appetite, and following a loss, options offering a chance to break even become especially attractive, whereas normative theory considers only incremental outcomes."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Laboratory to the Futures Trading Floor",
+     "t": [
+      "Liu et al. in Management Science (2010), using Taiwan stock exchange index options data, showed a strong positive relationship between past trading results and subsequent risk appetite: traders accept higher-than-average risk in afternoon trades following morning profits, and this pattern is observed across all three types of market-maker accounts.",
+      "Croson and Sundali in the Journal of Risk and Uncertainty (2005), using video footage of casino customer behavior, confirmed small but significant biases of the Gambler's Fallacy and Hot Hand in a real-world environment. Gervais and Odean in the Review of Financial Studies (2001) showed that a trader who learns ability from successes and failures attributes a greater share of success to themselves and becomes overconfident; a winning streak fuels this very process.",
+      "Miller and Sanjurjo in Econometrica (2018) demonstrated that the conventional measure for assessing outcome dependence on prior streaks exhibits significant bias in short sequences, which grows larger with streak length; once corrected, the classic hot-hand fallacy study's result was reversed. Practical takeaway: evaluating \"post-streak performance\" in a personal journal without statistical correction is misleading."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Streak Auditing in the Trading Journal",
+     "t": [
+      "First, establish the statistical expectation: calculate the probability of losing streaks using your actual win rate so as not to mistake a normal streak for a decline in skill.",
+      "Record the risk size of each trade separately after 3-win and 3-loss streaks; increasing position size after a win signals the house money effect, and increasing it after a loss signals the break-even effect.",
+      "Assess post-streak win rates with confidence intervals rather than raw numbers; a small post-sample size is almost always volatile.",
+      "Write down a fixed position-sizing rule in advance so that sizing decisions do not depend on the outcome of the previous trade."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Streak Probability and the Cost of Sizing Up",
+     "t": [
+      "Step 1, probability of a losing streak: with a hypothetical win rate of 55%, the loss probability is 0.45, and the probability of five consecutive losses from a specific point is 0.0185, or 1.85%. In 200 hypothetical trades, about 2.03 five-loss streaks or longer are expected; meaning such a streak is entirely normal in a high-frequency trading year.",
+      "Step 2, market comparison: Bitcoin's current losing sell streak is 45 days, representing 77.59% of the 58-day record; and the 14-day streak of the fear index below 10 is 1.75 times the previous record of 8 days. Market streaks, much like personal account streaks, do not predict the end or continuation of a trend by themselves.",
+      "Step 3, cost of the house money effect: Consider a hypothetical $20,000 account. If a trader increases each trade's risk from 1% to 2% following a winning streak and five consecutive losses subsequently occur, capital drops to $18,078.42 and drawdown reaches 9.61%; with a fixed 1% risk, capital would be $19,019.80 and drawdown 4.90%.",
+      "Step 4, break-even pressure: To recover a 9.61% drawdown, a 10.63% return is required. It is precisely this gap that makes high-risk options with a chance of breaking even attractive following a losing streak.",
+      "Step 5, post-streak win rate test: If a win rate of 70% is recorded across 20 hypothetical trades following three consecutive wins, the standard error with a 55% base rate is about 0.1112, or 11.12 percentage points, and the approximate two-standard-error interval becomes 22.24 percentage points. The 15-percentage-point difference is smaller than this interval; thus, there is no evidence of a \"hot hand.\""
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Stepping up position sizes after losses to recover deficits is the classical path to gambler's ruin: a player with limited capital in a fair game against an opponent with unlimited capital eventually loses everything, and in a game with negative mathematical expectation, the situation is worse.",
+      "Win rate, position size, and account size are hypothetical in this example. Streak probability calculations assume trade independence, which does not entirely hold in trending markets; nevertheless, it is a correct starting point for distinguishing normal streaks from abnormal ones. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate and note the probability of losing streaks using your actual win rate.",
+    "Record the risk percentage of each trade separately following winning and losing streaks.",
+    "Write down a fixed-sizing rule before beginning the period and do not tie it to the previous outcome.",
+    "Evaluate post-streak win rates using confidence intervals.",
+    "Explicitly examine the overconfidence hypothesis following a winning streak."
+   ],
+   "mistakes": [
+    "Scaling up position size after several wins under the illusion that prior profits are \"market money.\"",
+    "Expecting a guaranteed win after several consecutive losses.",
+    "Drawing conclusions from raw post-streak win rates in a small sample.",
+    "Interpreting every normal losing streak as a loss of skill or trading edge."
+   ],
+   "terms": [
+    [
+     "House Money Effect",
+     "Increasing risk appetite following profits because prior gains are mentally segregated from core account capital."
+    ],
+    [
+     "Break-even Effect",
+     "The distinct attractiveness of options that offer a chance to return to break-even following a loss."
+    ],
+    [
+     "Streak Selection Bias",
+     "Bias in the conventional measure for assessing outcome dependence on prior streaks in short sequences, which grows larger with streak length."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری مامەڵەکاران پاش زنجیرەی بردنەوە و دۆڕاندنی بەدوای یەک",
+   "dek": "تێبگە لەوەی کە زنجیرەی بردنەوە و دۆڕاندنی بەدوای یەک تا چ ڕادەیەک لە بەختێکی ڕووتەوە سەرچاوە دەگرن و چۆن ئاستی ئامادەیی بۆ مەترسی لەلای مامەڵەکار پاش ڕوودانیان دەگۆڕێت؛ بە ژماردنی ئەگەری زنجیرەی دۆڕاندن، کاریگەریی گەورەکردنی قەبارە پاش بردنەوە و تاقیکردنەوەی ئاماریی ئەنجامەکان پاش زنجیرەیەک، لەسەر داتای ئەمڕۆی بازاڕ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: زنجیرەی درێژی زیان و ترس لە بازاڕی کریپتۆ",
+     "t": [
+      "خاوەنانی بیتکۆین بەپێی ڕاپۆرتی شیکەرەوەی زنجیرەیی Maartunn، ٤٥ ڕۆژ بەدوای یەک کۆینەکانی خۆیان بە زیان فرۆشتووە؛ سێیەم درێژترین زنجیرەی مێژووی تۆڕەکە، پاش تۆماری ٥٨ ڕۆژە لە بنکەی سووڕی ٢٠١٥ و زنجیرەی ٤٩ ڕۆژە پاش بنکەی ٢٠٢٢.",
+      "پێوەرەی ترس و تەمای کریپتۆ لە ٩ی دیسەمبەر گەیشتە ٥ و لانیکەم ٢٧ ڕۆژ بەدوای یەک لە مەودای ترسی تونددا مایەوە؛ ئەم پێوەرە لە ٤ تا ١٧ی دیسەمبەر هەموو ڕۆژێک لە خوار ١٠ بوو، لە کاتێکدا درێژترین زنجیرەی تاک-ژمارەی پێشوو ٨ ڕۆژ بوو.",
+      "داتاکانی ماڵپەڕ، بیتکۆین لە ٢٢ی دیسەمبەر بە ٤٨٠٣٣.٧٧ دۆلار بە گۆڕانکاریی یەک-ڕۆژەی ٦.٦٣٪ و گۆڕانکاریی یەک-مانگەی ٢١.٦-٪ نیشان دەدات؛ پێوەرەی S&P 500 لە ٢١ی دیسەمبەر بە گۆڕانکاریی یەک-هەفتەیی ٥.٢٢٪ لە ٧٣٤٩.١٦ یەکە داخرا. ئەو مامەڵەکارەی لە بازاڕێکدا زنجیرەی دۆڕاندن و لە بازاڕێکی تردا زنجیرەی بردنەوەی ئەزموون کردووە، بە وردی لە بەرامبەر هەڵوێستە لایەنگرییەکانی ئەم وتارەدا دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: زنجیرە، بەخت و دەستکاریکردنی زەینیی ئەنجامەکانی پێشوو",
+     "t": [
+      "زنجیرە (Streak) بریتییە لە بەدوای یەک هاتنی ئەنجامەکان بە یەک ئاڕاستە. تەنانەت لە پرۆسەیەکی تەواو سەربەخۆشدا، زنجیرەی درێژ بە شێوەیەکی سروشتی ڕوودەدەن؛ کێشەکە ئەوەیە کە مێشک ئەوانە وەک نیشانەی گۆڕانی لێهاتوویی یان گۆڕانی بازاڕ لێکدەداتەوە. دوو هەڵەی پێچەوانە لێرەدا دەردەکەون: هەڵەی قومارچی (Gambler's Fallacy) کە پاش چەند دۆڕاندنێک چاوەڕێی «نۆرەی بردنەوە» دەکات، و باوەڕی دەستی گەرم (Hot Hand) کە پاش چەند بردنەوەیەک بەردەوامبوونی بردنەوە بە مسۆگەر دەزانێت.",
+      "چینەی دووەم، کاریگەریی ئەنجامی پێشووە لەسەر ئامادەیی بۆ مەترسی. Thaler و Johnson بنەمایەکی دەستکاریکردنی زەینییان پێشنیار کرد: پاش قازانج، «کاریگەریی پارەی ماڵ» (House Money) ئامادەیی بۆ مەترسی بەرز دەکاتەوە و پاش زیان، ئەو بژاردانەی کە ئەگەری گەیشتن بە خاڵی یەکسانبوون (Break-even) دەدەن، بە تایبەتی سەرنجڕاکێش دەبن؛ لە کاتێکدا تیۆریی پێوانەیی تەنها ئەنجامە زیادەکان بە گرنگ دەزانێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە تاقیگەوە تا هۆڵی مامەڵەی داهاتوو",
+     "t": [
+      "Liu و هاوکارانی لە Management Science (٢٠١٠) بە داتاکانی بازاڕی بژاردەی پێوەرەی بۆرسەی تایوان نیشانیان دا کە پەیوەندییەکی ئەرێنیی بەهێز لە نێوان ئەنجامی مامەڵەکانی پێشوو و ئامادەیی بۆ مەترسیی داهاتوودا هەیە: مامەڵەکاران پاش قازانجی بەیانیان، لە مامەڵەکانی پاشنیوەڕۆدا مەترسییەک لە تێکڕا بەرزتر قبوڵ دەکەن و ئەم نەخشەیە لە هەر سێ جۆرە هەژماری بازاڕسازاندا دەبینرێت.",
+      "Croson و Sundali لە Journal of Risk and Uncertainty (٢٠٠٥) بە ڤیدیۆی ڕەفتاری کڕیارانی کازینۆ، لایەنگرییە بچووک بەڵام واتادارەکانی هەڵەی قومارچی و دەستی گەرمیان لە ژینگەی ڕاستەقینەدا پشتڕاست کردەوە. Gervais و Odean لە Review of Financial Studies (٢٠٠١) نیشانیان دا مامەڵەکارێک کە لێهاتوویی خۆی لە سەرکەوتن و شکستەکانەوە فێر دەبێت، پشکێکی زیاتری سەرکەوتن بۆ خۆی دەگەڕێنێتەوە و تووشی متمانەی زیادە دەبێت؛ زنجیرەی بردنەوە سووتەمەنیی هەمان پرۆسەیە.",
+      "Miller و Sanjurjo لە Econometrica (٢٠١٨) نیشانیان دا پێوەری باوی پێوانەکردنی پەیوەندیی ئەنجام بە زنجیرەکانی پێشوو، لە زنجیرە کورتەکاندا لایەنگرییەکی بەرچاوی هەیە کە بە درێژبوونی زنجیرەکە گەورەتر دەبێت؛ پاش چاککردنی، ئەنجامی توێژینەوە کلاسیکییەکەی هەڵەی دەستی گەرم پێچەوانە بووەوە. پەیامی کردەیی: هەڵسەنگاندنی «ئەنجام پاش زنجیرە» لە ژۆرناڵی کەسیدا، بەبێ چاککردنی ئاماری، چەواشەکەرە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: وردبینیی زنجیرە لە ژۆرناڵی مامەڵەدا",
+     "t": [
+      "سەرەتا چاوەڕوانیی ئاماری دروست بکە: بە ڕێژەی بردنەوەی ڕاستەقینەی خۆت، ئەگەری زنجیرەی دۆڕاندن بژمێرە تا زنجیرەی ئاسایی لەگەڵ دابەزینی لێهاتوویی تێکەڵ نەکەیت.",
+      "قەبارەی مەترسیی هەر مامەڵەیەک پاش زنجیرەی ٣ بردنەوە و ٣ دۆڕاندن بە جیا تۆمار بکە؛ بەرزبوونەوەی قەبارە پاش بردنەوە نیشانەی کاریگەریی پارەی ماڵ و بەرزبوونەوەی پاش دۆڕاندن نیشانەی کاریگەریی یەکسانبوونە.",
+      "ڕێژەی بردنەوە پاش زنجیرە بە مەودای متمانە هەڵبسەنگێنە، نەک بە ژمارەی خاو؛ نموونەی بچووک پاش زنجیرە نزیکەی هەمیشە پڕ لە گۆڕانکارییە.",
+      "بنەمای جێگیریی قەبارە لە پێشەوە بنووسە تا بڕیاری قەبارە بە ئەنجامی مامەڵەی پێشوو نەبەسترێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەگەری زنجیرە و تێچووی گەورەکردنی قەبارە",
+     "t": [
+      "هەنگاوی ١، ئەگەری زنجیرەی دۆڕاندن: بە ڕێژەی بردنەوەی گریمانەیی ٥٥٪، ئەگەری دۆڕاندن ٠.٤٥ە و ئەگەری پێنج دۆڕاندنی بەدوای یەک لە خاڵێکی دیاریکراوەوە ٠.٠١٨٥ە، واتە ١.٨٥٪. لە ٢٠٠ مامەڵەی گریمانەییدا، چاوەڕوانیی نزیکەی ٢.٠٣ زنجیرەی پێنج-دۆڕاندنی یان درێژتر هەیە؛ واتە زنجیرەیەکی لەم شێوەیە لە ساڵێکی پڕ مامەڵەدا تەواو ئاساییە.",
+      "هەنگاوی ٢، بەراورد لەگەڵ بازاڕ: زنجیرەی ئێستای فرۆشتنی زیانبەخشی بیتکۆین ٤٥ ڕۆژە، واتە ٧٧.٥٩٪ی تۆماری ٥٨ ڕۆژە؛ و زنجیرەی ١٤ ڕۆژەی پێوەرەی ترس لە خوار ١٠، ١.٧٥ هێندەی تۆماری پێشووی ٨ ڕۆژەیە. زنجیرەکانی بازاڕیش، وەک زنجیرەکانی هەژماری کەسی، بە تەنها کۆتایی یان بەردەوامبوونی ڕەوتەکە پێشبینی ناکەن.",
+      "هەنگاوی ٣، تێچووی کاریگەریی پارەی ماڵ: هەژمارێکی گریمانەیی ٢٠,٠٠٠ دۆلاری لەبەرچاو بگرە. ئەگەر مامەڵەکار پاش زنجیرەی بردنەوە مەترسیی هەر مامەڵەیەک لە ١ بۆ ٢٪ بەرز بکاتەوە و پاشان پێنج دۆڕاندنی بەدوای یەک ڕووبدات، سەرمایەکە دەگاتە ١٨,٠٧٨.٤٢ دۆلار و دابەزین دەگاتە ٩.٦١٪؛ بە مەترسیی جێگیری ١٪، سەرمایەکە ١٩,٠١٩.٨٠ دۆلار و دابەزین ٤.٩٠٪ دەبوو.",
+      "هەنگاوی ٤، پەستانی یەکسانبوون: بۆ قەرەبووکردنی دابەزینی ٩.٦١٪، قازانجی ١٠.٦٣٪ پێویستە. هەر ئەم مەودایەیە کە پاش زنجیرەی دۆڕاندن، بژاردە پڕمەترسییەکان بە ئەگەری گەیشتن بە خاڵی یەکسانبوون سەرنجڕاکێش دەکات.",
+      "هەنگاوی ٥، تاقیکردنەوەی ڕێژەی بردنەوە پاش زنجیرە: ئەگەر لە ٢٠ مامەڵەی گریمانەییدا پاش سێ بردنەوەی بەدوای یەک، ڕێژەی بردنەوەی ٧٠٪ تۆمار کرابێت، هەڵەی پێوانەیی بە ڕێژەی بنەڕەتیی ٥٥٪ نزیکەی ٠.١١١٢، واتە ١١.١٢ یەکەی ڕێژەییە و مەودای نزیکەی دوو هەڵەی پێوانەیی دەبێتە ٢٢.٢٤ یەکەی ڕێژەیی. جیاوازیی ١٥ یەکەیی لەم مەودایە بچووکترە؛ کەواتە هیچ بەڵگەیەک لەسەر «دەستی گەرم» بوونی نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بەرزکردنەوەی پلەبەپلەی قەبارە پاش دۆڕاندن بۆ قەرەبووکردنی زیان، ڕێگای کلاسیکیی مایەپووچبوونی قومارچییە: یاریزانێک بە سەرمایەی سنووردار لە یارییەکی دادپەروەرانەدا بەرامبەر ڕکابەرێک بە سەرمایەی بێسنوور لە کۆتاییدا هەموو شتێک دەدۆڕێنێت، و لە یارییەکدا بە هیوای ئاماریی نەرێنی بارودۆخەکە خراپترە.",
+      "ڕێژەی بردنەوە، قەبارە و قەبارەی هەژمار لەم نموونە گریمانەییەدان. ژماردنی ئەگەری زنجیرە گریمانەی سەربەخۆیی مامەڵەکانی هەیە کە لە بازاڕە ڕەوتییەکاندا بە تەواوی جێبەجێ نابێت؛ لەگەڵ ئەوەشدا خاڵی دەستپێکی دروستە بۆ ناسینەوەی زنجیرەی ئاسایی لە زنجیرەی نائاسایی. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری زنجیرەکانی دۆڕاندن بە ڕێژەی بردنەوەی ڕاستەقینەی خۆت بژمێرە و تۆماری بکە.",
+    "ڕێژەی سەدیی مەترسیی هەر مامەڵەیەک پاش زنجیرەی بردنەوە و دۆڕاندن بە جیا تۆمار بکە.",
+    "بنەمای قەبارەی جێگیر پێش دەستپێکردنی خولەکە بنووسە و بە ئەنجامی پێشوو گرێی مەدەرەوە.",
+    "ڕێژەی بردنەوە پاش زنجیرە بە مەودای متمانە هەڵبسەنگێنە.",
+    "پاش زنجیرەی بردنەوە، گریمانەی متمانەی زیادە بە ڕاشکاوی تاوتوێ بکە."
+   ],
+   "mistakes": [
+    "گەورەکردنی قەبارە پاش چەند بردنەوەیەک بەو تێگەیشتنەی کە قازانجی پێشوو «پارەی بازاڕ»ە.",
+    "چاوەڕوانیی بردنەوەی مسۆگەر پاش چەند دۆڕاندنێکی بەدوای یەک.",
+    "دەرەنجامگرتن لە ڕێژەی بردنەوەی خاو پاش زنجیرە لە نموونەیەکی بچووکدا.",
+    "لێکدانەوەی هەر زنجیرەیەکی دۆڕاندنی ئاسایی وەک لەدەستدانی لێهاتوویی یان لێواری مامەڵە."
+   ],
+   "terms": [
+    [
+     "House Money Effect",
+     "بەرزکردنەوەی ئامادەیی بۆ مەترسی پاش قازانج، بەو هۆیەی قازانجی پێشوو لە زەیندا لە سەرمایەی سەرەکیی هەژمارەکە جیا دەکرێتەوە."
+    ],
+    [
+     "Break-even Effect",
+     "سەرنجڕاکێشیی تایبەتی ئەو بژاردانەی کە پاش زیان ئەگەری گەڕانەوە بۆ خاڵی یەکسانبوون دەدەن."
+    ],
+    [
+     "Streak Selection Bias",
+     "لایەنگریی پێوەری باوی پێوانەکردنی پەیوەندیی ئەنجام بە زنجیرەکانی پێشوو لە زنجیرە کورتەکاندا، کە بە درێژبوونی زنجیرەکە گەورەتر دەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1618,5 +1782,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:59+00:00"
+  }
  }
 }

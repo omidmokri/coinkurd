@@ -400,6 +400,184 @@
      "بیشینهٔ افت از سقف تاریخی در طول تاریخچهٔ یک متغیر یا حساب."
     ]
    ]
+  },
+  "en": {
+   "title": "Reference Point Adaptation: Account Peak as Anchor and Post-Drawdown Risk-Taking",
+   "dek": "Understand why the high-water mark of an account becomes a reference point in a trader's mind, how this anchor drives risk-taking toward \"recovery at any cost\" following a drawdown, and how to curb this bias by redefining the reference point and calculating risk based on current capital.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's Longest Bear Market and Accounts Still Seeing the Peak",
+     "t": [
+      "Bitcoin reached an all-time high of approximately 126,200 USD on October 6, 2025, and the subsequent decline has lasted about 425 days; intraday bottoms were recorded between 40,800 and 41,310 USD, representing a drawdown of roughly 62 to 68 percent, and the market suffered nine consecutive weeks of losses, marking the longest recorded streak.",
+      "Based on data recorded by the site, Bitcoin closed at 48,033.77 USD on December 22, 2026; despite a daily surge of 6.63 percent, the one-year return is still -45.8 percent. Ethereum also closed at 1,546.79 USD, down -48.6 percent over the year. The distance from the closing price to the peak is 61.94 percent.",
+      "For a trader whose capital peaked at the cycle high, this figure is not merely a statistic: every day the account screen reminds them of the distance to that peak. The question of this article is how that peak transforms into a mental reference point and shapes post-drawdown behavior."
+     ]
+    },
+    {
+     "h": "Concept: Reference Point, Value Function, and Non-Adaptation to the Peak",
+     "t": [
+      "In Prospect Theory, Kahneman and Tversky demonstrated that value is assigned to gains and losses relative to a reference point rather than to final wealth; the value function is typically concave in the domain of gains and convex in the domain of losses, which explains risk-taking behavior in the face of certain losses.",
+      "The cumulative version of the theory parameterized this function: the median exponent of the value function for gains and losses was estimated at 0.88, and the median loss aversion coefficient (λ) at 2.25; meaning a loss hurts approximately two and a quarter times as much as an equivalent gain.",
+      "Reference point adaptation refers to the shifting of this benchmark following a change in wealth. If a trader fails to move the reference point from the account peak to the current capital, they encode the entire distance to the peak as a \"loss\" and remain in the convex domain of the value function; a zone where gambling to break even is more attractive than accepting the current status."
+     ]
+    },
+    {
+     "h": "Empirical Research: The Break-Even Effect, the Realization Effect, and Field Evidence",
+     "t": [
+      "Thaler and Johnson showed that decision-makers, contrary to normative theory, are influenced by prior outcomes: the \"house money effect\" is observed following gains, and the \"break-even effect\" following losses, making options that offer a chance to break even particularly attractive.",
+      "Emas resolved the apparent contradiction in the literature: individuals avoid risk following realized losses, but if those same losses remain unrealized and paper-based, they take on greater risk. The drawdown from an account peak is in most cases a paper loss and falls squarely into the second category.",
+      "A field study on the Taiwan Stock Exchange options market found a strong positive relationship between prior outcomes and subsequent risk-taking: traders took higher-than-average risks in afternoon trades following morning gains. The authors emphasize that the direction of the effect is sensitive to parameters such as expected return, trading horizon, and the curvature of the value function.",
+      "The scale of historical drawdowns also matters: previous Bitcoin bear markets bottomed 363 to 406 days after the peak, with drawdowns ranging from 76 to over 85 percent. A trader who maintains the peak as a reference may remain in the mental loss domain for years."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating the Account Peak from the Decision Baseline",
+     "t": [
+      "Keep the account peak as a performance metric (to calculate maximum drawdown), but do not make it the basis for position sizing; maximum drawdown is the maximum decline from a peak over history and is a measurement tool, not a trading objective.",
+      "Define the risk of each trade as a percentage of current capital; as the account shrinks, the monetary risk automatically decreases, and the break-even effect finds less opportunity to inflate position size.",
+      "Record paper losses and realized losses separately in the trading journal; since evidence shows that paper losses increase risk-taking, make the decision to increase leverage only after closing the period's ledger.",
+      "Periodically reset the reference point (e.g., capital at the start of each quarter) and set the target in terms of return from that new reference rather than \"returning to the peak.\""
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: An Account Distanced from the Peak via Bitcoin",
+     "t": [
+      "Step 1: Consider a hypothetical account valued at 10,000 USD at the Bitcoin peak, moving entirely in tandem with the price. With the close at 48,033.77 USD, the current value is 3,806.16 USD.",
+      "Step 2: If the peak remains the reference point, 6,193.84 USD is encoded as a \"loss,\" and with a loss aversion coefficient of 2.25, its mental weight is equivalent to 13,936.14 USD of lost profit (this is a linear approximation ignoring the 0.88 exponent).",
+      "Step 3, the return required to return to the peak: 162.73 percent. This large figure is precisely where the break-even effect makes high-risk options look attractive.",
+      "Step 4: Assume the trader takes 3x leverage to \"recover quickly\" and the market moves against them by just 10 percent. The loss becomes 1,141.85 USD and the capital drops to 2,664.31 USD; now the required return to return to the peak is 275.33 percent.",
+      "Step 5, comparing the two baselines: risking 1 percent from the peak means 100 USD per trade, whereas 1 percent of current capital is 38.06 USD. A trader anchored to the peak effectively accepts 2.63 times the intended risk of their plan."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Resetting the reference point does not mean forgetting the drawdown; the maximum drawdown must remain in the performance report for an honest evaluation of the strategy. The sole objective is to prevent the next decision from being fueled by the distance to the peak.",
+      "The parameters 0.88 and 2.25 are medians from laboratory subjects and vary for each individual; Taiwan's evidence also shows that the direction of the effect depends on conditions. Therefore, rather than relying on a single number, establish position-sizing rules in writing prior to a drawdown.",
+      "Comparing the current cycle to previous ones provides context only and is not a prediction of the bottom or the timing of the recovery. This educational material is not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I record the account peak solely to calculate maximum drawdown, not to determine position size.",
+    "I calculate the risk of each trade as a percentage of current account capital.",
+    "I record paper losses and realized losses separately.",
+    "Prior to increasing leverage, I calculate and document the return required to return to the peak.",
+    "I reset the reference point at the beginning of each period."
+   ],
+   "mistakes": [
+    "Defining a trading objective as a \"return to the peak\" instead of a return on current capital.",
+    "Inflating position size following a paper loss to achieve a quick break-even.",
+    "Calculating the risk of each trade based on peak capital.",
+    "Interpreting past cycle averages as definitive market bottom timing."
+   ],
+   "terms": [
+    [
+     "Reference Point",
+     "The level against which gains and losses are measured; in prospect theory, value pertains to changes relative to this level rather than final wealth."
+    ],
+    [
+     "Loss Aversion",
+     "Greater sensitivity to losses than to equivalent gains; the median coefficient for this in Tversky and Kahneman's experiment was 2.25."
+    ],
+    [
+     "Break-Even Effect",
+     "The special attractiveness of options that offer a chance to break even following a loss."
+    ],
+    [
+     "Maximum Drawdown",
+     "The maximum decline from a historical peak over the history of a variable or account."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "گونجاندنی خاڵی وەرچەرخان: لوتکەی هەژمار وەک لەنگەر و ئاستی وەرگرتنی مەترسی دوای دابەزین",
+   "dek": "تێبگە لەوەی بۆچی بەرزترین ئاستی سەرمایەی هەژمار (High-Water Mark) لە مێشکی مامەڵەکاردا دەبێتە خاڵی وەرچەرخان، چۆن ئەم لەنگەرە دوای دابەزین، وەرگرتنی مەترسی بەرەو «قەرەبووکردنەوە بە هەر نرخێک» دەبات، و چۆن بە پێناسەکردنەوەی خاڵی وەرچەرخان و ژماردنی مەترسی لەسەر بنەمای سەرمایەی ئێستا، ئەم لادانە دەستەمۆ بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: درێژترین بازاڕی دابەزینی بیتکۆین و ئەو هەژمارانەی هێشتا لوتکەکە دەبینن",
+     "t": [
+      "بیتکۆین لە 6ی ئۆکتۆبەری 2025 گەیشتە لوتکەی مێژوویی نزیکەی 126,200 دۆلار و دابەزینی دوای ئەو نزیکەی 425 ڕۆژی خایاندووە؛ نزمترین ئاستەکانی ڕۆژانە لە نێوان 40,800 تا 41,310 دۆلار تۆمار کران، واتە دابەزینێکی نزیکەی 62 تا 68 لەسەد، و بازاڕ نۆ هەفتەی لەسەریەک زیانی هەفتانەی هەبوو کە درێژترین زنجیرەی تۆمارکراوە.",
+      "بەپێی ئەو داتایەی ماڵپەڕەکە تۆماری کردووە، بیتکۆین لە 22ی دیسەمبەری 2026 لە 48033.77 دۆلار داخرا؛ سەرەڕای بازدانێکی 6.63 لەسەدی ڕۆژانە، قازانجی ساڵانە هێشتا -45.8 لەسەدە. ئەتێریۆمیش بە داخستنی 1546.79 دۆلار، -48.6 لەسەد لە ساڵێکدا دابەزیوە. مەودای نێوان نرخی کۆتایی تا لوتکە 61.94 لەسەدە.",
+      "بۆ مامەڵەکارێک کە سەرمایەکەی لە لوتکەی سووڕەکەدا گەیشتووەتە ئەوپەڕی، ئەم ژمارەیە تەنها ئامارێک نییە: هەموو ڕۆژێک ڕوکاری هەژمارەکە، مەودای تا ئەو لوتکەیە بیر دەخاتەوە. پرسیاری ئەم وتارە هەر ئەوەیە کە ئەو لوتکەیە چۆن دەبێتە خاڵی وەرچەرخانی دەروونی و ڕەفتاری دوای دابەزین دیاری دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: خاڵی وەرچەرخان، فانکشنی بەها و نەگونجان لەگەڵ لوتکە",
+     "t": [
+      "لە تیۆریی پێشبینی (Prospect Theory) دا، کانمن و تورسکی نیشانیان دا کە بەها دەبەخشرێتە قازانج و زیان بەپێی خاڵێکی وەرچەرخان، نەک بەپێی سەرمایەی کۆتایی؛ فانکشنی بەها لە ناوچەی قازانجدا بەزۆری چەماوەیە و لە ناوچەی زیاندا هەڵاوساوە و هەر ئەمەش مەترسی وەرگرتن بەرامبەر زیانە یەکلاییبووەکان ڕوون دەکاتەوە.",
+      "وەشانی کۆکراوەی تیۆرییەکە بۆ ئەم فانکشنە پارامەتری دانا: ناوەندی توانای فانکشنی بەها بۆ قازانج و زیان 0.88 و ناوەندی هاوکۆلکەی زیان-نەویستی (λ) یەکسان بە 2.25 خەمڵێنرا؛ واتە زیان، نزیکەی دوو و چەند دەیەیەک هێندەی قازانجی هاوشێوە ئازاری هەیە.",
+      "گونجاندنی خاڵی وەرچەرخان (Reference Point Adaptation) واتە گواستنەوەی ئەم وەرچەرخانە دوای گۆڕانی سەرمایە. ئەگەر مامەڵەکار وەرچەرخانەکە لە لوتکەی هەژمارەوە بۆ سەرمایەی ئێستا نەگوازێتەوە، تەواوی مەودای تا لوتکەکە وەک «زیان» کۆد دەکات و لە ناوچەی هەڵاوساوی فانکشنی بەهادا دەمێنێتەوە؛ ناوچەیەک کە تێیدا قومارکردن بۆ گەڕانەوە سەرنجڕاکێشترە لە قبوڵکردنی دۆخەکە."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: کاریگەریی یەکسانبوون، کاریگەریی بەدیهاتن و بەڵگە مەیدانییەکان",
+     "t": [
+      "تالەر و جانسۆن نیشانیان دا کە بڕیاردەران، پێچەوانەی تیۆریی پێوانەیی، کاریگەرییان لەسەرە لە ئەنجامەکانی پێشوو: دوای قازانج «کاریگەریی پارەی بێ زەحمەت» (House Money) و دوای زیان «کاریگەریی یەکسانبوون» (Break-Even) دەبینرێت و ئەو بژاردانەی هەلی یەکسانبوونیان هەیە بەتایبەت سەرنجڕاکێشن.",
+      "ئایماس ناکۆکیی ڕواڵەتی ئەدەبیاتەکەی چارەسەر کرد: دوای زیانی بەدیهاتوو خەڵک لە مەترسی دوور دەکەونەوە، بەڵام ئەگەر هەمان زیان بەدی نەهاتبێت و کاغەزی مابێتەوە، مەترسی زیاتر وەردەگرن. دابەزین لە لوتکەی هەژمار لە زۆربەی حاڵەتەکاندا زیانێکی کاغەزییە و بە وردی دەکەوێتە گروپی دووەم.",
+      "توێژینەوەیەکی مەیدانی لەسەر بازاڕی بژاردەی مامەڵەی پێنوێنی بۆرسەی تایوان پەیوەندییەکی ئەرێنیی بەهێزی لە نێوان ئەنجامەکانی پێشوو و وەرگرتنی مەترسی داهاتوودا دۆزییەوە: مامەڵەکاران دوای قازانجی بەیانی، لە مامەڵەکانی پاشنیوەڕۆدا مەترسی بەرزتر لە ناوەندیان وەردەگرت. نووسەران جەخت دەکەنەوە کە ئاڕاستەی کاریگەرییەکە هەستیارە بە پارامەتری وەک قازانجی چاوەڕوانکراو، ماوەی مامەڵە و چەماوەیی فانکشنی بەها.",
+      "پێوانەی دابەزینە مێژووییەکانیش گرنگە: بازاڕە دابەزیوەکانی پێشووی بیتکۆین لە نێوان 363 تا 406 ڕۆژ دوای لوتکە گەیشتنە نزمترین ئاست و دابەزینیان لە 76 تا زیاتر لە 85 لەسەد هەبوو. مامەڵەکارێک کە لوتکەکە وەک وەرچەرخان بهێڵێتەوە، ڕەنگە ساڵانێک لە ناوچەی زیانی دەروونیدا بمێنێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی لوتکەی هەژمار لە بنەمای بڕیار",
+     "t": [
+      "لوتکەی هەژمار وەک پێوانەی ئەنجام بهێڵنەوە (بۆ ژماردنی زۆرترین دابەزین)، بەڵام بیکەنە بنەمای قەبارەی پۆزیسیۆن؛ زۆرترین دابەزین (Maximum Drawdown) زۆرترین دابەزینە لە لوتکە لە درێژایی مێژوودا و ئامێری پێوانەیە، نەک ئامانجی مامەڵە.",
+      "مەترسی هەر مامەڵەیەک بە ڕێژەیەک لە سەرمایەی ئێستا پێناسە بکەن؛ بە بچووکبوونەوەی هەژمار، مەترسی ڕیاڵی بەخۆکار کەم دەبێتەوە و کاریگەریی یەکسانبوون هەلی کەمتری بۆ گەورەکردنی پۆزیسیۆن دەست دەکەوێت.",
+      "زیانی کاغەزی و بەدیهاتوو لە دەفتەری مامەڵەکاندا بە جیا تۆمار بکەن؛ چونکە بەپێی بەڵگەکان، زیانی کاغەزی وەرگرتنی مەترسی بەرز دەکاتەوە، بڕیاری زیادکردنی ئەستۆ (Leverage) تەنها دوای داخستنی دەفتەری خولەکە بدەن.",
+      "وەرچەرخانەکە بە خولی (بۆ نموونە سەرمایەی سەرەتای هەر وەرزێک) دابنێنەوە و ئامانجەکە بەپێی قازانج لە هەمان وەرچەرخانی نوێ بنووسن، نەک «گەڕانەوە بۆ لوتکە»."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارێک کە بە بیتکۆین لە لوتکە دوور کەوتووەتەوە",
+     "t": [
+      "هەنگاوی 1: هەژمارێکی خەیاڵی لەبەرچاو بگرن کە لە لوتکەی بیتکۆین 10,000 دۆلار بەهای هەبووە و بەتەواوی هاوئاڕاستە لەگەڵ نرخ جووڵاوە. بە داخستنی 48033.77 دۆلار، بەهای ئێستا 3806.16 دۆلارە.",
+      "هەنگاوی 2: ئەگەر لوتکەکە وەک وەرچەرخان بمێنێتەوە، 6193.84 دۆلار وەک «زیان» کۆد دەکرێت و بە هاوکۆلکەی زیان-نەویستی 2.25، کێشی دەروونییەکەی بەرامبەرە بە 13936.14 دۆلار قازانجی لەدەستچوو (ئەمە خەمڵاندنێکی هێڵییە و توانای 0.88 پشتگوێ دەخات).",
+      "هەنگاوی 3، ئەو قازانجەی بۆ گەڕانەوە بۆ لوتکە پێویستە: 162.73 لەسەد. ئەم ژمارە گەورەیە هەر ئەو شوێنەیە کە کاریگەریی یەکسانبوون، بژاردە پڕمەترسییەکان سەرنجڕاکێش نیشان دەدات.",
+      "هەنگاوی 4: گریمانە بکەن مامەڵەکار بۆ «قەرەبووی خێرا» ئەستۆی 3 هێندە وەردەگرێت و بازاڕ تەنها 10 لەسەد پێچەوانەی ئاڕاستەی ئەو دەجووڵێت. زیان 1141.85 دۆلار و سەرمایە 2664.31 دۆلار دەبێت؛ ئێستا قازانجی پێویست بۆ گەڕانەوە بۆ لوتکە 275.33 لەسەدە.",
+      "هەنگاوی 5، بەراوردکردنی دوو بنەما: مەترسی 1 لەسەد لە لوتکە واتە 100 دۆلار لە هەر مامەڵەیەکدا، بەڵام 1 لەسەد لە سەرمایەی ئێستا 38.06 دۆلارە. مامەڵەکارێک کە لەنگەری بە لوتکەوە بەستووە بە کردەوە 2.63 هێندەی مەترسی ڕاستەقینەی بەرنامەکەی وەردەگرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دانانەوەی خاڵی وەرچەرخان بە مانای لەبیرکردنی دابەزین نییە؛ زۆرترین دابەزین دەبێت لە ڕاپۆرتی ئەنجامدا بمێنێتەوە تا هەڵسەنگاندنی ستراتیژەکە ڕاستگۆیانە بێت. ئامانج تەنها ئەوەیە کە بڕیاری داهاتوو لە مەودای تا لوتکە وزە وەرنەگرێت.",
+      "پارامەترەکانی 0.88 و 2.25 ناوەندی بەشداربووانی تاقیگەیین و بۆ هەر کەسێک جیاوازن؛ بەڵگەکانی تایوانیش نیشانی دەدەن کە ئاڕاستەی کاریگەرییەکە بەستراوەتەوە بە دۆخەکان. کەواتە لە جیاتی پشت بەستن بە ژمارەیەک، یاساکانی قەبارەی پۆزیسیۆن پێش دابەزین و بەشێوەی نووسراو دیاری بکەن.",
+      "بەراوردکردنی سووڕی ئێستا لەگەڵ سووڕەکانی پێشوو تەنها زەمینە دەدات و پێشبینیکردنی نزمترین ئاست یان کاتی گەڕانەوە نییە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لوتکەی هەژمار تەنها بۆ ژماردنی زۆرترین دابەزین تۆمار دەکەم، نەک بۆ دیاریکردنی قەبارەی پۆزیسیۆن.",
+    "مەترسی هەر مامەڵەیەک بە ڕێژەیەک لە سەرمایەی ئێستا دەژمێرم.",
+    "زیانی کاغەزی و زیانی بەدیهاتوو بە جیا تۆمار دەکەم.",
+    "پێش زیادکردنی ئەستۆ، قازانجی پێویست بۆ گەڕانەوە بۆ لوتکە دەژمێرم و دەینووسم.",
+    "خاڵی وەرچەرخان لە سەرەتای هەر خولێکدا دادەنێمەوە."
+   ],
+   "mistakes": [
+    "پێناسەکردنی ئامانجی مامەڵە بەشێوەی «گەڕانەوە بۆ لوتکە» لە جیاتی قازانج لە سەرمایەی ئێستا.",
+    "گەورەکردنی پۆزیسیۆن دوای زیانی کاغەزی بۆ یەکسانبوونی خێرا.",
+    "ژماردنی مەترسی هەر مامەڵەیەک لەسەر بنەمای سەرمایەی لوتکە.",
+    "لێکدانەوەی ناوەندی سووڕەکانی ڕابردوو وەک کاتدیاریکردنی یەکلاییبووەی نزمترین ئاستی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Reference Point",
+     "ئاستێک کە قازانج و زیانی پێ دەپێورێت؛ لە تیۆریی پێشبینیدا، بەها دەبەخشرێتە گۆڕان بەرامبەر ئەم ئاستە نەک بە سەرمایەی کۆتایی."
+    ],
+    [
+     "Loss Aversion",
+     "هەستیاری زیاتر بەرامبەر زیان بەراورد بە قازانجی هاوشێوە؛ ناوەندی هاوکۆلکەکەی لە تاقیکردنەوەی تورسکی و کانمن 2.25 بوو."
+    ],
+    [
+     "Break-Even Effect",
+     "سەرنجڕاکێشیی تایبەتی ئەو بژاردانەی دوای زیان، هەلی یەکسانبوونیان هەیە."
+    ],
+    [
+     "Maximum Drawdown",
+     "زۆرترین دابەزین لە لوتکەی مێژوویی لە درێژایی مێژووی گۆڕاوێک یان هەژمارێک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1592,5 +1770,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:15+00:00"
+  }
  }
 }

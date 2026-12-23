@@ -441,6 +441,172 @@
      "دوره‌ای که سطح نوسان تحقق‌یافته یا ضمنی در آن به‌طور پایدار بالا یا پایین است و رفتار استراتژی Carry را تغییر می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Strategies Based on Forward Discount Deviations Across Different Policy Regimes",
+   "dek": "Understand why the relationship between the forward discount and the actual change in the exchange rate is not fixed across volatility and monetary policy regimes, and calculate with this week's interest rates and prices the exact magnitude of the \"deviation\" from interest rate parity in practice.",
+   "sections": [
+    {
+     "h": "Context: Four Central Banks, Four Different Directions",
+     "t": [
+      "December 2026 was a rare example of policy divergence. The Federal Reserve raised rates by 25 basis points to a range of 4.00 to 4.25 percent; the Bank of Japan raised its rate from 1.25 to 1.50 percent; the European Central Bank raised its deposit rate from 2.50 to 2.75 percent; and the Swiss National Bank kept its rate at 0 percent.",
+      "Despite the rate hike in Tokyo, the yen initially strengthened by 0.5 percent against the dollar but gave back most of it, with USD/JPY trading at 161.29. According to website data, this currency pair closed on December 22 at 161.684 and EUR/USD at 1.069; the one-year change for the former is 3.41 percent and for the latter -9.14 percent.",
+      "At the same time, the volatility regime has shifted: the VIX, which had reached near 36 in its recent peak, closed at 17.0 on December 21, and its one-month change was -52.63 percent."
+     ]
+    },
+    {
+     "h": "Concept: Forward Discount and Deviations from Uncovered Interest Rate Parity",
+     "t": [
+      "According to Covered Interest Parity (CIP), the forward rate is approximately equal to the spot rate multiplied by the ratio of one plus the interest rates of the two currencies. The percentage difference between the forward and spot rates is called the forward discount or forward premium, and its magnitude is practically the interest rate differential.",
+      "Uncovered Interest Rate Parity (UIP) claims that the high-yielding currency should depreciate by this exact differential; meaning that in the regression of the exchange rate change on the forward discount, the slope should be one. Fama (1984) showed that most changes in the forward rate come from the risk premium, and this premium has a negative relationship with the expected component; this is the \"forward premium puzzle\".",
+      "The \"forward discount deviation\" refers to the distance between the realized exchange rate change and what the forward rate predicted. The carry trader bets precisely on this deviation."
+     ]
+    },
+    {
+     "h": "Research Evidence: Negative Slope as a Product of the Low-Volatility Regime",
+     "t": [
+      "Clarida, Davis, and Pedersen, using 18 years of daily returns for 5 carry portfolios, showed that the excess return of carry has a strong relationship with realized and implied volatility. Their key finding is that the negative slope of the Fama regression is a \"product of the volatility regime\": when volatility is in the upper quartile, the coefficient becomes positive and greater than one.",
+      "Brunnermeier, Nagel, and Pedersen showed that movement between high-yielding and low-yielding currencies has negative skewness, and this skewness stems from the sudden unwinding of carry positions during periods of declining risk appetite and funding liquidity.",
+      "Menkhoff et al. found that global FX volatility risk explains over 90 percent of the cross-sectional excess returns of the five carry portfolios, and this strategy performs very poorly during turbulent periods. Jurek, using options data, showed that the crash risk premium explains at most one-third of the carry excess return."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating the Policy Regime from the Volatility Regime",
+     "t": [
+      "Policy regime: Determine the direction of rate movements for both currencies; simultaneous rate hikes in both countries keep the rate differential constant but may increase volatility.",
+      "Volatility regime: Compare the current level of the VIX or implied FX volatility with historical quartiles; Clarida et al.'s findings show that the sign of the regression slope flips in the upper quartile.",
+      "Tail risk: Before calculating expected returns, express the magnitude of a sudden move in terms of \"carry days\".",
+      "Intervention: In currencies where the central bank has announced readiness to enter the foreign exchange market, such as the franc, the return distribution is more asymmetric."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Forward Discount of Three Currency Pairs",
+     "t": [
+      "Step 1, US dollar rate: The midpoint of the Fed's target range is 4.125 percent. With Japan's rate at 1.50 percent, the rate differential is 2.625 percent. The approximate one-year forward rate for USD/JPY is 157.608, and the dollar's forward discount is approximately -2.521 percent (policy rates are used in this calculation instead of interbank rates).",
+      "Step 2, Euro and franc: With a deposit rate of 2.75 percent, the rate differential with the dollar is 1.375 percent, and the approximate one-year forward rate for EUR/USD is 1.0833. For the franc with a 0 percent rate, the differential reaches 4.125 percent; the largest forward discount among the three.",
+      "Step 3, Three slope scenarios: If UIP holds (slope of one), the dollar should depreciate by 2.625 percent against the yen; the same as the forward rate. With a hypothetical slope of 1.5 in a high-volatility regime, the expected depreciation is 3.9375 percent and the implied level is 155.318. With a hypothetical slope of -1 in a low-volatility regime, the dollar reaches 165.928.",
+      "Step 4, Tail risk in days: For a hypothetical USD 100,000 position, the annual carry is USD 2,625. A 0.5 percent move in the yen on the day of the BOJ decision creates a USD 500 loss; that is 0.19 of the annual carry or about 69.35 days of income. The ratio of the recent VIX peak to the current level is 2.12 times, showing how much the volatility regime has changed in a month."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The forward discount is not an exchange rate prediction; it is merely the no-arbitrage price. Research shows that the regression slope changes sign across different regimes, so any fixed rule applied to it is fragile.",
+      "Carry returns exhibit negative skewness: profits accumulate slowly and are suddenly lost during periods of declining liquidity. Policy rates are also not precise substitutes for interbank rates and market forward points.",
+      "In currencies with a risk of official intervention, price gaps can render stop-losses ineffective. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the interest rate differential using money market rates, not just the policy rate.",
+    "Place the VIX level and implied FX volatility within historical quartiles.",
+    "Express unfavorable daily movements in terms of carry days.",
+    "Examine the future monetary policy direction of both countries separately.",
+    "Evaluate the risk of central bank intervention for each currency."
+   ],
+   "mistakes": [
+    "Interpreting the forward rate as the market's forecast of the future rate.",
+    "Generalizing the negative slope of the Fama regression to all volatility regimes.",
+    "Ignoring negative skewness and carry crash risk.",
+    "Equating a rate hike with the inevitable strengthening of a currency."
+   ],
+   "terms": [
+    [
+     "Forward Discount",
+     "The percentage difference between the forward rate and the spot rate, which, according to covered interest rate parity, is approximately equal to the interest rate differential of the two currencies."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "The hypothesis stating that a high-yielding currency will depreciate by the interest rate differential, and the slope of the Fama regression should be one."
+    ],
+    [
+     "Volatility Regime",
+     "A period during which the level of realized or implied volatility is persistently high or low, altering the behavior of the carry strategy."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای لادانی Forward Discount لە ڕژێمە سیاسەتییە جیاوازەکاندا",
+   "dek": "تێبگە لەوەی بۆچی پەیوەندی نێوان Forward Discount و گۆڕانی ڕاستەقینەی نرخی ئاڵوگۆڕ لە ڕژێمەکانی گۆڕانکاری و سیاسەتی نەختینەییدا جێگیر نییە، و بە بەکارهێنانی ڕێژەی سوود و نرخەکانی ئەم هەفتەیە حیسابی ئەوە بکە کە «لادان» لە یەکسانی سوود لە پراکتیکدا چەندە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: چوار بانکی ناوەندی، چوار ئاراستەی جیاواز",
+     "t": [
+      "کانوونی یەکەمی 2026 نموونەیەکی دەگمەنی جیاوازی سیاسەتی بوو. فیدراڵ ڕیزێڤ ڕێژەی سوودی 25 خاڵی بنەڕەتی بەرزکردەوە و گەیاندیە مەودای 4.00 بۆ 4.25 لەسەد؛ بانکی ناوەندی ژاپۆن ڕێژەکەی لە 1.25 بۆ 1.50 لەسەد بەرزکردەوە؛ بانکی ناوەندی ئەوروپا ڕێژەی سپاردنی لە 2.50 بۆ 2.75 لەسەد بەرزکردەوە؛ و بانکی نیشتمانی سویسرا ڕێژەکەی لە 0 لەسەد هێشتەوە.",
+      "سەرەڕای بەرزبوونەوەی ڕێژەی سوود لە تۆکیۆ، یەن سەرەتا 0.5 لەسەد بەرامبەر دۆلار بەهێز بوو بەڵام زۆربەی ئەو دەستکەوتەی لەدەستدا و USD/JPY لەسەر 161.29 مامەڵەی پێوەکرا. بەپێی داتاکانی ماڵپەڕەکە، ئەم جووتە دراوە لە 22ی کانوونی یەکەم لەسەر 161.684 و EUR/USD لەسەر 1.069 داخرا؛ گۆڕانی ساڵانەی یەکەمیان 3.41 لەسەد و دووەمیان -9.14 لەسەد بوو.",
+      "هاوکات ڕژێمی گۆڕانکاری (نوسان) گۆڕاوە: VIX کە لە لوتکەی ئەم دواییەدا نزیک ببووەوە لە 36، لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا و گۆڕانی مانگانەکەی -52.63 لەسەد بوو."
+     ]
+    },
+    {
+     "h": "چەمک: Forward Discount و لادان لە یەکسانی سوودی داپۆشراونەکراو",
+     "t": [
+      "بەپێی یەکسانی سوودی داپۆشراو (CIP)، نرخی سلف (Forward) بە نزیکەیی یەکسانە بە نرخی نەخت (Spot) لێکدراوی ڕێژەی یەک لەگەڵ ڕێژەی سوودی دوو دراوەکە. بە جیاوازی ڕێژەیی نرخی سلف و نەخت دەوترێت Forward Discount یان Forward Premium و قەبارەکەی بە کردەوە هەمان جیاوازی ڕێژەی سوودە.",
+      "یەکسانی سوودی داپۆشراونەکراو (UIP) بانگەشەی ئەوە دەکات کە دراوی خاوەن سوودی بەرز دەبێت بە ئەندازەی هەمان جیاوازی لاواز ببێت؛ واتە لە ڕێگرێسۆنی گۆڕانی نرخی ئاڵوگۆڕ لەسەر Forward Discount، لێژایی (Slope) دەبێت یەک بێت. Fama (1984) نیشانی دا کە زۆربەی گۆڕانکارییەکانی نرخی سلف لە قەرەبووی مەترسییەوە دێت و ئەم قەرەبووە پەیوەندییەکی پێچەوانەی لەگەڵ بەشی چاوەڕوانکراو هەیە؛ ئەمە هەمان «مەتەڵی قەرەبووی سلف»ە.",
+      "«لادانی Forward Discount» واتە مەودای نێوان گۆڕانی بەدیهاتووی نرخی ئاڵوگۆڕ لەگەڵ ئەوەی نرخی سلف پێشبینی دەکرد. مامەڵەکاری Carry ڕێک لەسەر هەمان ئەم لادانە بەڵێندەری دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لێژایی نەرێنی، بەرهەمی ڕژێمی کەم-گۆڕانکاری",
+     "t": [
+      "Clarida، Davis و Pedersen بە بەکارهێنانی قازانجی ڕۆژانەی 18 ساڵە بۆ 5 سەبەتەی Carry نیشانیان دا کە قازانجی زیادەی Carry پەیوەندییەکی بەهێزی لەگەڵ گۆڕانکاری بەدیهاتوو و ناڕاستەوخۆ هەیە. دۆزینەوە سەرەکییەکەیان ئەوەیە کە لێژایی نەرێنی ڕێگرێسۆنی Fama «بەرهەمی ڕژێمی گۆڕانکاری»یە: کاتێک گۆڕانکاری لە چارەکی سەرەوەدایە، کۆئەندامەکە ئەرێنی و گەورەتر لە یەک دەبێت.",
+      "Brunnermeier، Nagel و Pedersen نیشانیان دا جوڵەی نێوان دراوە خاوەن سوودە بەرزەکان و کەمەکان چەمانەوەیەکی (Skewness) نەرێنی هەیە و ئەم چەمانەوەیە لە داخستنی لەناکاوی پۆزیسیۆنەکانی Carry لە سەردەمانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی داراییەوە سەرچاوە دەگرێت.",
+      "Menkhoff و هاوکارانی دۆزییانەوە کە مەترسی گۆڕانکاری جیهانی دراو زیاتر لە 90 لەسەدی قازانجی زیادەی مەودایی پێنج سەبەتەی Carry ڕووندەکاتەوە و ئەم ستراتیژییە لە سەردەمانی ئاڵۆزیدا زۆر لاواز کار دەکات. Jurek بە داتای بژاردەی مامەڵە (Option) نیشانی دا کە قەرەبووی مەترسی کەوتنەخوارەوە بەرزترین ئاستی یەک لەسەر سێی قازانجی زیادەی Carry ڕووندەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی ڕژێمی سیاسەتی لە ڕژێمی گۆڕانکاری",
+     "t": [
+      "ڕژێمی سیاسەتی: ئاراستەی جوڵەی ڕێژەی سوود بۆ هەردوو دراوەکە دیاری بکە؛ بەرزکردنەوەی هاوکاتی ڕێژەی سوود لە هەردوو وڵاتدا، جیاوازی ڕێژەی سوودەکە جێگیر دەهێڵێتەوە بەڵام لەوانەیە گۆڕانکاری بەرز بکاتەوە.",
+      "ڕژێمی گۆڕانکاری: ئاستی ئێستای VIX یان گۆڕانکاری ناڕاستەوخۆی دراو لەگەڵ چارەکە مێژووییەکان بەراورد بکە؛ ئەنجامی Clarida و هاوکارانی نیشانی دەدات نیشانەی لێژایی ڕێگرێسۆن لە چارەکی سەرەوەدا دەگۆڕێت.",
+      "مەترسی دوماهیک (Tail Risk): پێش حیسابکردنی قازانجی چاوەڕوانکراو، قەبارەی جوڵەیەکی لەناکاو بەپێی «ڕۆژەکانی Carry» دەرببڕە.",
+      "دەستێوەردان: لەو دراوانەی کە بانکی ناوەندی ئامادەیی خۆی بۆ چوونە ناو بازاڕی دراو ڕاگەیاندووە، وەک فرانک، دابەشبوونی قازانج نایەکسانترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: Forward Discount سێ جووتە دراو",
+     "t": [
+      "هەنگاوی 1، نرخی دۆلار: ناوەندی مەودای فیدراڵ ڕیزێڤ 4.125 لەسەد. لەگەڵ ڕێژەی 1.50 لەسەدی ژاپۆن، جیاوازی ڕێژەی سوود 2.625 لەسەد. نرخی سلفی ساڵانەی نزیکەیی USD/JPY یەکسانە بە 157.608 و Forward Discount دۆلار نزیکەی -2.521 لەسەد (لەو حیسابەدا لە ڕێژەی سیاسەتی لەبری ڕێژەی نێوان بانکییەکان بەکارهاتووە).",
+      "هەنگاوی 2، یۆرۆ و فرانک: لەگەڵ ڕێژەی سپاردنی 2.75 لەسەد، جیاوازی ڕێژەی سوود لەگەڵ دۆلار 1.375 لەسەد و نرخی سلفی ساڵانەی نزیکەیی EUR/USD یەکسانە بە 1.0833. بۆ فرانک بە ڕێژەی 0 لەسەد، جیاوازییەکە دەگاتە 4.125 لەسەد؛ گەورەترین Forward Discount لەنێوان ئەم سێیانەدا.",
+      "هەنگاوی 3، سێ سیناریۆی لێژایی: ئەگەر UIP جێگیر بێت (لێژایی یەک)، دۆلار دەبێت 2.625 لەسەد بەرامبەر یەن لاواز ببێت؛ هەمان نرخی سلف. بە لێژایی گریمانەیی 1.5 لە ڕژێمی پڕ-گۆڕانکاریدا، چاوەڕوانی لاوازبوونی 3.9375 لەسەد و ئاستی ناڕاستەوخۆی 155.318 هەیە. بە لێژایی گریمانەیی -1 لە ڕژێمی کەم-گۆڕانکاریدا، دۆلار دەگاتە 165.928.",
+      "هەنگاوی 4، مەترسی دوماهیک بەپێی ڕۆژ: بۆ پۆزیسیۆنێکی گریمانەیی 100000 دۆلاری، Carry ساڵانە 2625 دۆلارە. جوڵەی 0.5 لەسەدی یەن لە ڕۆژی بڕیاری بانکی ژاپۆن 500 دۆلار زیان دروست دەکات؛ واتە 0.19 Carry ساڵانە یان نزیکەی 69.35 ڕۆژ داهات. ڕێژەی لوتکەی ئەم دواییەی VIX بۆ ئاستی ئێستا 2.12 هێندەیە و نیشانی دەدات ڕژێمی گۆڕانکاری لە مانگێکدا چەند گۆڕاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "Forward Discount پێشبینی نرخی ئاڵوگۆڕ نییە؛ تەنها نرخێکی بێ ئاربیتراژە. توێژینەوەکان نیشانی دەدەن لێژایی ڕێگرێسۆن لە ڕژێمە جیاوازەکاندا نیشانە دەگۆڕێت، بۆیە هەر یاسایەکی جێگیر لەسەری شکانپێکراوە.",
+      "قازانجی Carry چەمانەوەی نەرێنی هەیە: قازانج بە هێواشی کۆدەبێتەوە و لە سەردەمانی کەمبوونەوەی نەختینەییدا لەناکاو لەدەست دەچێت. ڕێژەی سیاسەتیش جێگرەوەی وردی ڕێژەی نێوان بانکی و خاڵە سلفەکانی بازاڕ نین.",
+      "لەو دراوانەی ئەگەری دەستێوەردانی فەرمییان هەیە، کەلێنی نرخ دەتوانێت سنووری زیان (Stop Loss) بێ کاریگەر بکات. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازی ڕێژەی سوود لەگەڵ ڕێژەی بازاڕی پارە، نەک تەنها ڕێژەی سیاسەتی، نوێ بکەرەوە.",
+    "ئاستی VIX و گۆڕانکاری ناڕاستەوخۆی دراو لە چارەکە مێژووییەکاندا دابنێ.",
+    "جوڵەی ڕۆژانەی نەخوازراو بەپێی ڕۆژەکانی Carry دەرببڕە.",
+    "ئاراستەی داهاتووی سیاسەتی نەختینەیی هەردوو وڵات بە جیا لێکۆڵینەوەی بۆ بکە.",
+    "مەترسی دەستێوەردانی بانکی ناوەندی بۆ هەر دراوێک هەڵسەنگێنە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی نرخی سلف وەک پێشبینی بازاڕ بۆ نرخی داهاتوو.",
+    "گشتاندنی لێژایی نەرێنی ڕێگرێسۆنی Fama بۆ هەموو ڕژێمەکانی گۆڕانکاری.",
+    "پشتگوێخستنی چەمانەوەی نەرێنی و مەترسی کەوتنەخوارەوەی Carry.",
+    "بە یەک زانینی بەرزکردنەوەی ڕێژەی سوود لەگەڵ بەهێزبوونی حەتمی دراو."
+   ],
+   "terms": [
+    [
+     "Forward Discount",
+     "جیاوازی ڕێژەیی نرخی سلف لە نرخی نەخت کە بەپێی یەکسانی سوودی داپۆشراو بە نزیکەیی لەگەڵ جیاوازی ڕێژەی سوودی دوو دراوەکە یەکسانە."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "گریمانەیەک کە دەڵێت دراوی خاوەن سوودی بەرز بە ئەندازەی جیاوازی ڕێژەی سوود لاواز دەبێت و لێژایی ڕێگرێسۆنی فاما دەبێت یەک بێت."
+    ],
+    [
+     "Volatility Regime",
+     "سەردەمێک کە ئاستی گۆڕانکاری بەدیهاتوو یان ناڕاستەوخۆ تێیدا بە شێوەیەکی جێگیر بەرز یان نزمە و ڕەفتاری ستراتیژی Carry دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2195,5 +2361,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:07+00:00"
+  }
  }
 }

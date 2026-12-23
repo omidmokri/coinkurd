@@ -438,6 +438,190 @@
      "میزانی که قیمت دو بازار در بلندمدت با هم حرکت می‌کنند و انحراف‌ها بسته می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Henry Hub and TTF Spread: The Impact of US LNG Exports on Gas Prices",
+   "dek": "Understand why US and European gas prices do not converge despite LNG exports, how the full cost of delivering one million BTU from Louisiana to Europe is constructed, and what this spread says today about liquefaction capacity and Henry Hub price risk.",
+   "sections": [
+    {
+     "h": "Context: TTF at a four-month low, Henry Hub under pressure from inventories",
+     "t": [
+      "According to Trading Economics, the European gas price (TTF) reached 66.25 EUR/MWh on December 22, the lowest level since August 2026. This index has fallen 25.84% in the last four weeks, but is still 140.37% higher than 12 months ago.",
+      "In the US, as reported by Energy News Beat, gas inventories are at 3,756 billion cubic feet, 219 billion cubic feet above the five-year average, and the January 2027 futures contract fell 7.44% in one day, closing at 3.607 USD/MMBtu. The American Gas Association (AGA) has also reported inventories 6.2% above the average.",
+      "The last recorded price on the site for US natural gas is 3.579 USD/MMBtu on December 22, with a weekly change of -7.09%. The EUR to USD reference rate on the same day was 1.069."
+     ]
+    },
+    {
+     "h": "Concept: Intercontinental spread and the full cost of LNG arbitrage",
+     "t": [
+      "The Henry Hub-TTF spread is the difference in gas prices at the Louisiana delivery hub and the Dutch virtual hub. For comparison, both must be converted to a single unit: TTF is priced in EUR/MWh and Henry Hub in USD/MMBtu. According to the EIA factor, each kWh is 3,412 BTU.",
+      "Supply cost: In common long-term US contracts, the cargo price is 115% of Henry Hub plus a 3 USD liquefaction fee; meaning the variable portion is tied to the US domestic price and the fixed portion is the capacity cost.",
+      "Transportation and conversion cost: Shipping freight, boil-off fuel during transit, and the cost of regasification at the destination, which are added to the delivered price.",
+      "Arbitrage rule: As long as TTF is higher than the full delivery cost, the exporter has an incentive to ship; however, if liquefaction capacity is full, further flow is not possible and the spread does not close. This is where the spread, instead of being a signal of efficiency, becomes a proxy for \"capacity shortage.\""
+     ]
+    },
+    {
+     "h": "Research evidence: Incomplete convergence across the Atlantic",
+     "t": [
+      "Siliverstovs, L'Hegaret, Neumann, and von Hirschhausen (Energy Economics, 2005), by analyzing principal components and the Johansen method for the mid-1990s to 2002 period, showed that European/Japanese and North American markets each have high internal integration, but are linked to each other to a much lesser extent.",
+      "Neumann (The Energy Journal, 2009), using 2,059 pairs of daily spot prices in North America and Europe and a Kalman filter, tested whether the increase in LNG trade has brought prices closer together; the result was increasing convergence of spot prices on both sides of the Atlantic basin.",
+      "Combining these two findings: LNG strengthens the link, but the speed and extent of convergence depend on physical export and shipping capacity. An Argus report in December 2025 shows an example of this constraint: when Henry Hub reached 5.06 USD, the delivered LNG price in Northwest Europe was 8.83 USD, and the exporter's margin was squeezed."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to reading the spread",
+     "t": [
+      "Convert TTF to USD/MMBtu using the daily EUR/USD exchange rate and the EIA BTU conversion factor.",
+      "Construct the delivery cost: 115% of Henry Hub plus the liquefaction fee and a transparent assumption for shipping and conversion.",
+      "Calculate the arbitrage margin and compare it with the TTF break-even price; the gap between these two is the export buffer against a European price drop.",
+      "Read the US side separately: When exports are running at full capacity, the Henry Hub price is determined more by domestic inventories and weather than by TTF.",
+      "Look at the time structure: According to the AGA, the price of further-out contracts on December 10 was 0.90 USD below the front month; this slope shows the market's expectation for the future, separate from the instantaneous shock."
+     ]
+    },
+    {
+     "h": "Example using today's data: Spread, delivery cost, and break-even price",
+     "t": [
+      "Step 1: Each MWh is 1,000 kWh and each MMBtu is 1,000,000 BTU; therefore, each MWh is equivalent to 3.412 MMBtu.",
+      "Step 2: TTF at 66.25 EUR with a rate of 1.069 is equivalent to 70.82 USD/MWh and consequently 20.76 USD/MMBtu.",
+      "Step 3: The spread with the 3.579 USD Henry Hub is 17.18 USD; meaning European gas is priced about 5.80 times higher than US gas.",
+      "Step 4: The cargo cost according to the 115% Henry Hub plus 3 USD formula is 7.116 USD. Assuming 1.5 USD for shipping and conversion at the destination (hypothetical), the delivery cost is 8.616 USD and the arbitrage margin is 12.144 USD/MMBtu; for a hypothetical cargo of 3,500,000 MMBtu, this is about 42.5 million USD.",
+      "Step 5: The TTF break-even price to continue exports with these same assumptions is 27.50 EUR/MWh. TTF today is more than double this level; therefore, US exports continue at full capacity from an economic perspective, and the Henry Hub price is determined primarily by domestic inventories, not by Europe.",
+      "Step 6: Contract risk size: Each Henry Hub futures contract is 10,000 MMBtu; at a price of 3.579 USD, its nominal value is 35,790 USD, and a 7.44% one-day drop, like the one recorded on December 17, reduces the value of a contract by about 2,662.78 USD."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The assumption of shipping and conversion costs in the example is not fixed; shipping freight can spike sharply during periods of tension and squeeze the margin, as Argus reported in December 2025.",
+      "A large spread does not necessarily mean an increase in US prices; when export capacity is full, the evidence from Siliverstovs et al. regarding the weak link between the two markets reminds us that each market can go its own way.",
+      "Unit conversion and exchange rates are a common source of error; a small error in the BTU factor or the EUR rate shifts the break-even price.",
+      "Shipping costs, cargo size, and conclusions based on them are hypothetical and only demonstrate the mechanism. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has TTF been converted to USD/MMBtu using the daily EUR rate and the BTU factor?",
+    "Does the delivery cost include 115% of Henry Hub, the liquefaction fee, and shipping?",
+    "Has the TTF break-even price been calculated and compared with the current price?",
+    "Have US domestic inventories been checked against the five-year average?",
+    "Has the time structure of futures contracts, not just the front month, been observed?"
+   ],
+   "mistakes": [
+    "Direct comparison of EUR/MWh with USD/MMBtu without unit conversion.",
+    "Assuming that a large spread is immediately closed by more exports, regardless of the capacity ceiling.",
+    "Ignoring the fixed portion of the liquefaction fee in margin calculation.",
+    "Generalizing a one-day spike or drop in a futures contract to the seasonal trend."
+   ],
+   "terms": [
+    [
+     "Henry Hub",
+     "The gas delivery hub in Louisiana and the pricing basis for US gas futures contracts."
+    ],
+    [
+     "TTF (Title Transfer Facility)",
+     "The Dutch virtual gas trading hub and the primary benchmark for European gas prices."
+    ],
+    [
+     "Liquefaction Fee",
+     "The fixed liquefaction fee in LNG export contracts, independent of gas prices."
+    ],
+    [
+     "Market Integration",
+     "The extent to which the prices of two markets move together in the long run and deviations are closed, as authored by Omid Dabbaghchi Mokri."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئەسپردی هێنری هەب و TTF: لێکەوتەی هەناردەی LNGی ئەمەریکا بۆ سەر نرخی گاز",
+   "dek": "تێبگە لەوەی کە بۆچی نرخی گازی ئەمەریکا و ئەورووپا سەرەڕای هەناردەی LNG یەکگرتوو نابن، تێچووی تەواوی گەیاندنی یەک ملیۆن BTU لە لویزیانایە بۆ ئەورووپا چۆن پێک دێت و ئەم ئەسپردەیە ئەمڕۆ چ شتێک لەبارەی توانای شلکردنەوە و مەترسیی نرخی هێنری هەبەوە دەڵێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: TTF لە بنکە کۆنەکەی چوار مانگدا، هێنری هەب لە ژێر پەستانی کۆگا دەستپێکدا",
+     "t": [
+      "بەپێی ڕاپۆرتی Trading Economics، نرخی گازی ئەورووپا (TTF) لە 22ی کانوونی یەکەمدا گەیشتە 66.25 یۆرۆ بۆ هەر مێگاوات-سەعاتێک کە نزمترین ئاستە لە ئابی 2026ـەوە. ئەم پێوەرە لە چوار هەفتەی ڕابردوودا 25.84 کۆنەکەی داشکاندووە، بەڵام بەراورد بە 12 مانگ لەمەوبەر هێشتا 140.37 کۆنەک بەرزترە.",
+      "لە ئەمەریکا، بە نووسینی Energy News Beat، کۆگاکانی گاز لە 3,756 ملیار فیت سێجا و 219 ملیار فیت سێجا لە سەرووی تێکڕای پێنج ساڵەدان و گرێبەستی داهاتووی کانونی دووەمی 2027 لە یەک ڕۆژدا 7.44 کۆنەک داشکانی بەخۆیەوە بینی و لەسەر 3.607 دۆلار بۆ هەر ملیۆن BTU داخرا. کۆمەڵەی گازی ئەمەریکاش (AGA) کۆگاکانی بە 6.2 کۆنەک لە سەرووی تێکڕا ڕاگەیاندووە.",
+      "دواین نرخی تۆمارکراو لە ماڵپەڕەکەدا بۆ گازی سروشتیی ئەمەریکا 3.579 دۆلار بۆ هەر ملیۆن BTU لە 22ی کانوونی یەکەمدا، لەگەڵ گۆڕانکاریی هەفتانەی -7.09 کۆنەک. ڕێژەی بڕگەی یۆرۆ بەرانبەر دۆلار لە هەمان ڕۆژدا 1.069 بوو."
+     ]
+    },
+    {
+     "h": "چەمک: ئەسپردی نێوان کیشوەرەکان و تێچووی تەواوی ئاربیترایژی LNG",
+     "t": [
+      "ئەسپردی هێنری هەب-TTF جیاوازیی نرخی گازە لە ناوەندی ڕادەستکردنی لویزیانا و ناوەندی ڤیراچوواڵی هۆڵەندا. بۆ بەراوردکردن دەبێت هەردوکیان بۆ یەک یەکە ببرێن: TTF بە یۆرۆ بۆ هەر مێگاوات-سەعاتێک و هێنری هەب بە دۆلار بۆ هەر ملیۆن BTU (MMBtu) نرخ دەکرێن. بەپێی هاوکێشەی EIA، هەر کیلووات-سەعاتێک 3,412 BTUـیە.",
+      "تێچووی دابینکردن: لە گرێبەستە درێژخایەنە باوەکانی ئەمەریکادا، نرخی بارەکردن 115 کۆنەکی هێنری هەب پڵووسی 3 دۆلار کرێی شلکردنەوەیە؛ واتە بەشی گۆڕاو بە نرخی ناوخۆی ئەمەریکا بەستراوەتەوە و بەشی جێگیر تێچووی توانایە.",
+      "تێچووی گواستنەوە و گۆڕین: کرێی کەشتی، سووتەمەنیی خەرجکراو لە ڕێگادا و تێچووی گۆڕینەوە بۆ گاز لە مەبەستدا کە دەخرێتە سەر نرخی ڕادەستکردن.",
+      "یاسای ئاربیترایژ: تا کاتێک TTF زیاتر بێت لە تێچووی تەواوی ڕادەستکردن، هەناردەکار پاڵنەری بۆ ناردن هەیە؛ بەڵام ئەگەر توانای شلکردنەوە پڕ بێت، ڕۆیشتنی زیاتر مەحاڵە و ئەسپردەکە داناخرێت. لێرەدایە کە ئەسپردەکە لەبری نیشانەی کارایی، دەبێتە نوێنەری «کەمیی توانا»."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: یەکگرتنی ناتەواوی هەردوو لای ئۆقیانووسی ئەتڵەس",
+     "t": [
+      "سیلیۆرس تۆڤس، لەگێڕ، نۆیمان و فۆن هیرشهاوزن (Energy Economics، 2005) بە شیکردنەوەی پێکهاتەی سەرەکی و ڕێبازی یۆهانسەن بۆ ماوەی ناوەڕاستی دەیەی 1990 بۆ 2002 پیشانیان دا کە بازاڕەکانی ئەورووپا/ژاپۆن و باکووری ئەمەریکا هەر یەکەیان لە ناوخۆیاندا یەکپارچەیییەکی بەرزیان هەیە، بەڵام لەگەڵ یەکتردا بە ڕێژەیەکی زۆر کەمتر پەیوەستن.",
+      "نۆیمان (The Energy Journal، 2009) بە 2,059 جووت نرخی نەقدیی ڕۆژانە لە باکووری ئەمەریکا و ئەورووپا و فیلتەری کالمان تاقی کردەوە کە ئایا زیادبوونی بازرگانیی LNG نرخەکانی لە یەک نزیک کردووەتەوە؛ ئەنجامەکە، یەکگرتنی پەرەسەندبووی نرخە نەقدییەکانی هەردوو لای حەوزی ئەتڵەس بوو.",
+      "کۆی ئەم دوو دۆزینەوانە: LNG پەیوەستبوون بەهێزتر دەکات، بەڵام خێرایی و ڕێژەی یەکگرتن بە توانای فیزیایی هەناردە و گواستنەوەوە بەستراوە. ڕاپۆرتی Argus لە کانوونی یەکەمی 2025 نموونەیەک لەم سنووردارکردنە نیشان دەدات: کاتێک هێنری هەب گەیشتە 5.06 دۆلار، نرخی ڕادەستکردنی LNG لە باکووری ڕۆژئاوای ئەورووپا 8.83 دۆلار بوو و پەراوێزی هەناردەکار تەنگ بووەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ خوێندنەوەی ئەسپردە",
+     "t": [
+      "TTF بە نرخی ڕۆژانەی یۆرۆ بەرانبەر دۆلار و هاوکێشەی گۆڕینی BTUی ڕێکخراوی EIA بگۆڕە بۆ دۆلار بۆ هەر MMBtu.",
+      "تێچووی ڕادەستکردن دروست بکە: 115 کۆنەکی هێنری هەب پڵووسی کرێی شلکردنەوە و مەزەندەیەکی ڕوون بۆ گواستنەوە و گۆڕین.",
+      "پەراوێزی ئاربیترایژ هەژمار بکە و بەراوردی بکە بە نرخی سەرەبەسەری TTF؛ مەودای نێوان ئەم دووانە، قەڵغانی هەناردەیە بەرانبەر دابەزینی نرخی ئەورووپا.",
+      "لایەنی ئەمەریکا بە جیایی بخوێنەوە: کاتێک هەناردە بە توانای تەواوەوە کار دەکات، نرخی هێنری هەب زیاتر بە کۆگاکان و کەشوهەوای ناوخۆوە دیاری دەکرێت نەک بە TTF.",
+      "پێکهاتەی کاتی ببینیە: بەپێی AGA، نرخی گرێبەستە دوورترەکان لە 10ی کانوونی یەکەمدا 0.90 دۆلار لە خوار مانگی نزیکەوە بوو؛ ئەم لاراییە، چاوەڕوانیی بازاڕ بۆ داهاتوو بە جیایی لە شوکی لەپڕ نیشان دەدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەسپردە، تێچووی ڕادەستکردن و نرخی سەرەبەسەر",
+     "t": [
+      "هەنگاوی 1: هەر مێگاوات-سەعاتێک 1000 کیلووات-سەعاتە و هەر MMBtu یەکسانە بە 1000000 BTU؛ کەواتە هەر مێگاوات-سەعاتێک بەرانبەرە بە 3.412 MMBtu.",
+      "هەنگاوی 2: TTF یەکسانە بە 66.25 یۆرۆ بە ڕێژەی 1.069 بەرانبەرە بە 70.82 دۆلار بۆ هەر مێگاوات-سەعاتێک و لە ئەنجامدا 20.76 دۆلار بۆ هەر MMBtu.",
+      "هەنگاوی 3: ئەسپردە لەگەڵ هێنری هەبی 3.579 دۆلاری یەکسانە بە 17.18 دۆلار؛ واتە گازی ئەورووپا نزیکەی 5.80 هێندەی گازی ئەمەریکا نرخ هەیە.",
+      "هەنگاوی 4: تێچووی بار بەپێی هاوکێشەی 115 کۆنەکی هێنری هەب پڵووسی 3 دۆلار، 7.116 دۆلارە. بە مەزەندەکردنی 1.5 دۆلار بۆ گواستنەوە و گۆڕین لە مەبەستدا (بۆ مەزەندە)، تێچووی ڕادەستکردن دەبێتە 8.616 دۆلار و پەراوێزی ئاربیترایژ دەبێتە 12.144 دۆلار بۆ هەر MMBtu؛ بۆ باری مەزەندەکراوی 3,500,000 ملیۆن BTU واتە نزیکەی 42.5 ملیۆن دۆلار.",
+      "هەنگاوی 5: نرخی سەرەبەسەری TTF بۆ بەردەوامبوونی هەناردە بە هەمان مەزەندەکان 27.50 یۆرۆیە بۆ هەر مێگاوات-سەعاتێک. TTFی ئەمڕۆ زیاتر لە دوو هێندەی ئەم ئاستەیە؛ کەواتە هەناردەی ئەمەریکا لە ڕووی ئابوورییەوە بە تەواوی تواناوە بەردەوام دەبێت و نرخی هێنری هەب بە پلەی یەکەم بە کۆگا ناوخۆییەکانەوە دیاری دەکرێت، نەک بە ئەورووپا.",
+      "هەنگاوی 6: قەبارەی مەترسیی گرێبەست: هەر گرێبەستێکی داهاتووی هێنری هەب 10,000 ملیۆن BTUیە؛ لە نرخی 3.579 دۆلاردا بەهای ڕووکاریی ئەو گرێبەستە 35,790 دۆلارە و دابەزینی 7.44 کۆنەکی یەک ڕۆژە، وەک ئەوەی لە 17ی کانوونی یەکەمدا تۆمار کرا، نزیکەی 2662.78 دۆلار لە بەهای یەک گرێبەست کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بە دوور بمێنرێت",
+     "t": [
+      "مەزەندەی تێچووی گواستنەوە و گۆڕین لە نموونەکەدا جێگیر نییە؛ کرێی کەشتی لە سەردەمەکانی گرژی و ئاڵۆزیدا دەکرێت بە توندی بەرز بێتەوە و پەراوێزەکە تەنگ بکاتەوە، هەروەک چۆن Argus لە کانوونی یەکەمی 2025 ڕاگەیاند.",
+      "ئەسپردەی گەورە بەو مانایە نییە کە نرخی ئەمەریکا بەرز دەبێتەوە؛ کاتێک توانای هەناردە پڕە، بەڵگەکانی سیلیۆرس تۆڤس و هاوکارانی لەبارەی پەیوەستبوونی لاوازی هەردوو بازاڕ بیر دەهێنێتەوە کە هەر بازاڕێک دەتوانێت ڕێگای خۆی بگرێتە بەر.",
+      "گۆڕینی یەکە و ڕێژەی دراو سەرچاوەیەکی باوی هەڵەیە؛ هەڵەیەکی بچووک لە هاوکێشەی BTU یان ڕێژەی یۆرۆدا، نرخی سەرەبەسەر دەگوازێتەوە.",
+      "تێچووی گواستنەوە، قەبارەی بار و ئەنجامگیرییە بنچینەیییەکان مەزەندەکراون و تەنها میکانیزمەکە نیشان دەەن. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا TTF بە نرخی ڕۆژانەی یۆرۆ و هاوکێشەی BTU گۆڕاوە بۆ دۆلار بۆ هەر MMBtu؟",
+    "ئایا تێچووی ڕادەستکردن 115 کۆنەکی هێنری هەب، کرێی شلکردنەوە و گواستنەوە لەخۆ دەگرێت؟",
+    "ئایا نرخی سەرەبەسەری TTF هەژمار کراوە و بەراورد کراوە بە نرخی ڕۆژ؟",
+    "ئایا کۆگاکانی ناوخۆی ئەمەریکا بەراورد بە تێکڕای پێنج ساڵە پشکنیون؟",
+    "ئایا پێکهاتەی کاتیی گرێبەستە داهاتووەکان، نەک تەنها مانگی نزیک، بینراوە؟"
+   ],
+   "mistakes": [
+    "بەراوردی ڕاستەوخۆی یۆرۆ بۆ هەر مێگاوات-سەعاتێک لەگەڵ دۆلار بۆ هەر MMBtu بێ گۆڕینی یەکە.",
+    "مەزەندەکردنی ئەوەی کە ئەسپردەی گەورە دەستبەجێ بە هەناردەی زیاتر دادەخرێت، بێگوێدانە سەقف و توانا.",
+    "پشتگوێخستنی بەشی جێگیری کرێی شلکردنەوە لە هەژمارکردنی پەراوێزدا.",
+    "گشتاندنی بەرزبوونەوەیەکی یەک ڕۆژە یان دابەزینێکی گرێبەستی داهاتوو بۆ ڕێڕەوی وەرزی."
+   ],
+   "terms": [
+    [
+     "Henry Hub",
+     "ناوەندی ڕادەستکردنی گاز لە لویزیانا و بنەمای نرخی گرێبەستە داهاتووەکانی گازی ئەمەریکا."
+    ],
+    [
+     "TTF (Title Transfer Facility)",
+     "ناوەندی ڤیراچوواڵی مامەڵەکردنی گازی هۆڵەندا و پێوەری سەرەکیی نرخی گازی ئەورووپا."
+    ],
+    [
+     "Liquefaction Fee",
+     "کرێی جێگیری شلکردنەوە لە گرێبەستەکانی هەناردەی LNGدا، سەربخۆ لە نرخی گاز."
+    ],
+    [
+     "Market Integration",
+     "ئەو ڕێژەیەی کە نرخی هەردوو بازاڕ لە ماوەی درێژخایەنیدا لەگەڵ یەکتردا دەجووڵێن و لادانەکان دەدەنەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1624,5 +1808,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:43+00:00"
+  }
  }
 }

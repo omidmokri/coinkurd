@@ -420,6 +420,184 @@
      "سرریز نوسان از یک بازار به بازار بعدی در طول شبانه‌روز معاملاتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Liquidity Gap Risk in Major Currency Pairs During Low-Liquidity Hours",
+   "dek": "A theoretical and practical guide to modeling liquidity gaps in major currency pairs: from Christmas holidays and Bank of Japan rate hikes to calculating stop-loss costs and adjusted position sizing in USD/JPY.",
+   "sections": [
+    {
+     "h": "Context: Christmas week, market closures, and the thin foreign exchange market",
+     "t": [
+      "The NYSE and Nasdaq close at 1:00 PM ET on Christmas Eve, three hours earlier than usual; the stock market is closed on December 25, and normal trading resumes on Monday, December 28. The over-the-counter (OTC) foreign exchange market does not close, but a large portion of market makers and client order flows are absent.",
+      "Reports this week regarding holiday trading recall the familiar pattern: as buyers and sellers decrease, the bid-ask spread widens, market orders are filled further away from the observed price, and the same trading volume carries higher risk.",
+      "The macro environment is also not calm: the Bank of Japan raised the policy rate by 25 basis points to 1.5 percent, and USD/JPY rebounded from a daily low of 161.00 to near 161.30 after the news. The reference rate for December 22 was recorded at 161.684 for USD/JPY, 1.069 for EUR/USD, and 1.2786 for GBP/USD."
+     ]
+    },
+    {
+     "h": "Concept: Liquidity gap and the actual execution cost of a stop-loss",
+     "t": [
+      "A liquidity gap refers to a jump in price where no trading occurs at intermediate levels because the order book depth is low. During low-liquidity hours, such as the interval between the New York close and the reopening of Wellington and Tokyo, or on holidays, an average order can consume several price levels.",
+      "The total cost of executing a stop-loss can be viewed as three components: half the spread, slippage due to low depth, and the price gap between the last price and the first tradable price. In normal hours, the third component is negligible, but during low-liquidity hours, it can become larger than the other two components.",
+      "The total volume of the foreign exchange market is misleading: the average daily turnover in April 2025 was about 9.6 trillion USD, with the yen accounting for 16.8 percent, but this volume is not distributed uniformly throughout the day, and only a small fraction is available during quiet hours."
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility spillover, liquidity spiral, and order flow toxicity",
+     "t": [
+      "Engle, Ito, and Lin (1990) tested two hypotheses in Econometrica: the \"heat wave,\" which considers volatility dependent only on the history of the same market, and the \"meteor shower,\" which spills volatility from one market to the next throughout the day. Evidence was generally against the heat wave; meaning, a shock from one session is transmitted to the next quiet session.",
+      "Brunnermeier and Pedersen (2009) showed that margin requirements can be destabilizing and that market liquidity and funding liquidity reinforce each other. Nagel (2012) also showed that the return on liquidity provision is predictable with the VIX and jumps during turbulence; the withdrawal of liquidity providers is the primary driver of liquidity \"evaporation.\"",
+      "Amihud (2002) introduced the ratio of absolute return to dollar volume as a measure of illiquidity and showed that unexpected illiquidity has a negative relationship with contemporaneous returns. Easley, López de Prado, and O'Hara (2012) also showed that \"toxic\" order flow subjects the market maker to adverse selection, and the VPIN metric indicates short-term volatility resulting from this toxicity."
+     ]
+    },
+    {
+     "h": "Analytical framework: The three-component model of stop-loss cost in quiet hours",
+     "t": [
+      "Calculate the value of each pip for the currency pair; for yen pairs, each pip equals one unit in the second decimal place of the rate, and its value must be converted to USD.",
+      "Define a \"stress gap\" for quiet hours; a simple metric is the range of movement that a recent significant news event has created in the short term.",
+      "Determine position size based on the sum of the stop-loss distance and the stress gap, not just the stop-loss distance; this is the same \"smaller size\" recommendation in a quiet market, converted into a number.",
+      "Follow intensification signals: VIX spikes, central bank announcements, and proximity to major market closures, which, according to evidence, increase the probability of liquidity evaporation."
+     ]
+    },
+    {
+     "h": "Example using today's data: Gap cost in USD/JPY before Christmas",
+     "t": [
+      "Step 1, news shock range: The movement of USD/JPY from 161.00 to 161.30 after the Bank of Japan news equals 0.30 yen or 30 pips. We take this number as the reference stress gap.",
+      "Step 2, pip value: At a rate of 161.684, the value of one pip for a (hypothetical) 100,000 USD position equals 1,000 yen, equivalent to 6.185 USD.",
+      "Step 3, gap cost: If a stop-loss is executed during quiet hours with a gap equal to 30 pips, the additional loss compared to the plan is approximately 185.55 USD.",
+      "Step 4, adjusted position sizing: A 10,000 USD account (hypothetical) with 1 percent risk, meaning 100 USD. With a technical stop-loss of 40 pips (hypothetical), the allowed pip value is 2.5 USD; by adding the 30-pip gap, it decreases to 1.429 USD, meaning the position size must be 42.84 percent smaller.",
+      "Step 5, volume equivalent: A pip value of 1.429 USD, considering 6.185 USD per 100,000 USD, means a position of about 23,104 USD instead of 40,420 USD without considering the gap.",
+      "Interpretation: The model does not say a gap will definitely occur; it says that if it does occur, the loss remains within the defined risk framework. Choosing 30 pips is only a reference metric and should be assumed larger on quieter days."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Daily reference rates are a snapshot of the closing price and do not show intraday ranges or overnight gaps; you need your broker's tick or minute data to estimate the gap.",
+      "A stop-loss in the OTC market is not a price guarantee; in the absence of depth, the order is filled at the first available price. A market order during quiet hours is executed further away from the observed price.",
+      "Margin and leverage turn a gap into a larger loss, and under stress conditions, margin requirements themselves can create selling pressure. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check the closing times and holidays of major markets before the holiday week.",
+    "Convert the pip value to the account currency using the current rate.",
+    "Determine a reference stress gap from recent news events.",
+    "Calculate position size based on the stop-loss plus the gap.",
+    "Observe the VIX status and the central bank calendar alongside quiet hours."
+   ],
+   "mistakes": [
+    "Assuming stop-loss execution exactly at the set price.",
+    "Generalizing the total daily foreign exchange market volume to all hours of the day.",
+    "Ignoring volatility spillover from the previous session to the next quiet session.",
+    "Using high leverage on days when market makers are absent."
+   ],
+   "terms": [
+    [
+     "Liquidity Gap",
+     "Price jump without trading at intermediate levels due to low order book depth."
+    ],
+    [
+     "Slippage",
+     "The distance of the actual execution price from the observed or set price."
+    ],
+    [
+     "Liquidity Spiral",
+     "Mutual reinforcement of market liquidity decline and funding liquidity via margin."
+    ],
+    [
+     "Meteor Shower Effect",
+     "Volatility spillover from one market to the next throughout the trading day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیی مەترسیی کەلێنی نقدینگی لە جفتارزە سەرەکییەکاندا لە کاتژمێرە کەمبازاڕەکاندا",
+   "dek": "ڕێنمایی تیۆری و کردەیی بۆ مۆدێل‌سازیی کەلێنی نقدینگی لە جفتارزە سەرەکییەکاندا: لە پشووەکانی کریسمس و بەرزکردنەوەی سوودی بانکی ژاپۆنەوە تاوەکو هەژمارکردنی تێچووی ستۆپ لۆس و قەبارەی پێگەی ڕێکخراو لە دۆلار/یەن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: هەفتەی کریسمس، پشووی بازاڕەکان و بازاڕی دراوی نیوەچۆڵ",
+     "t": [
+      "بۆرسەی نیویۆرک و ناسداک لە ئێوارەی کریسمسدا کاتژمێر 1ی پاشنیوەڕۆ بە کاتی ڕۆژھەڵاتی ئەمەریکا، سێ کاتژمێر زووتر لە کاتی ئاسایی دادەخرێن؛ 25ی کانونی یەکەم بازاڕی پشک داخراوە و مامەڵەی ئاسایی لە ڕۆژی دووشەممە 28ی کانونی یەکەمەوە دەستپێدەکاتەوە. بازاڕی دراوی دەرەوەی بۆرسە (OTC) داخراو نابێت، بەڵام بەشێکی گەورەی بازاڕگەڕەکان و ڕژانی داواکاریی کڕیاران ئامادە نیین.",
+      "ڕاپۆرتەکانی ئەم هەفتەیە سەبارەت بە مامەڵەکانی پشووەکان هەمان مۆدێلی ناسراو بیردەخەنەوە: لەگەڵ کەمبوونەوەی کڕیاران و فرۆشیاران، مەودای کڕین و فرۆشتن (Spread) فراوان دەبێت، داواکارییەکانی بازاڕ دوورتر لەو نرخەی دەبینرێن جێبەجێ دەبن و هەمان قەبارەی مامەڵە مەترسیی زیاتری دەبێت.",
+      "زەمینەی ماکڕۆش هێمن نیین: بانکی ناوەندیی ژاپۆن ڕێژەی سیاسەتی مەتەڵیی بە 25 خاڵی بنەڕەتی گەیاندە 1.5 سەدە و دۆلار/یەن دوای هەواڵەکە لە نزمترین ئاستی ڕۆژانەی 161.00ـەوە بۆ نزیکەی 161.30 گەڕایەوە. نرخی سەرچاوەی 22ی کانونی یەکەم بۆ دۆلار/یەن 161.684، بۆ یۆرۆ/دۆلار 1.069 و بۆ پاوەند/دۆلار 1.2786 تۆمار کرا."
+     ]
+    },
+    {
+     "h": "چەمک: کەلێنی نقدینگی و تێچووی جێبەجێکردنی ڕاستەقینەی ستۆپ لۆسێک",
+     "t": [
+      "کەلێنی نقدینگی (Liquidity Gap) بەو بازدانە دەوترێت کە نرخ بەبێ مامەڵە لە ئاستە ناوەندەکاندا تێیدەپەڕێنێت، چونکە قووڵایی دەفتەری داواکاری کەمە. لە کاتژمێرە کەمبازاڕەکاندا، بۆ نموونە مەودای داخستنی نیویۆرک تاوەکو کرانەوەی وێلینگتۆن و تۆکیۆ یان ڕۆژە پشووەکان، داواکارییێکی ناونجی دەتوانێت چەند ئاستێکی نرخ بەکاربهێنێت.",
+      "تێچووی گشتیی جێبەجێکردنی ستۆپ لۆسێک دەکرێت بە سێ بەش ببینرێت: نیوەی سپڕەد، لغژان (Slippage) بەهۆی کەمبوونی قووڵایی و کەلێنی نرخ لە نێوان دوایین نرخ و یەکەم نرخی شیاوی مامەڵە. لە کاتژمێرە ئاساییەکاندا بەشی سێیەم ناچیزە، بەڵام لە کاتژمێرە کەمبازاڕەکاندا دەتوانێت لە دوو بەشەکەی تر گەورەتر بێت.",
+      "قەبارەی گشتیی بازاڕی دراو هەڵخەڵەتێنەرە: تێکڕای گەڕانی ڕۆژانە لە نیسانی 2025دا نزیکەی 9.6 تریلیۆن دۆلار بوو و پشکی یەن 16.8 سەدەی بوو، بەڵام ئەم قەبارەیە لە ماوەی شەو و ڕۆژدا بە یەکسانی دابەش نابێت و لە کاتژمێرە چۆڵەکاندا بەشێکی بچووک لەو قەبارەیە لەبەردەستدایە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لێشاوی نوسان، خوڕێسی نقدینگی و ژەهراویبوونی لێشاوی داواکاری",
+     "t": [
+      "ئینگڵ، ئیتۆ و لێن (1990) لە گۆڤاری Econometrica دوو گریمانەیان تاقی کردەوە: «شەپۆلی گەرما» کە نوسان تەنها بە مێژووی هەمان بازاڕەوە گرێ دەدات، و «بارانی مۆریشک» کە نوسان لە بازاڕێکەوە بۆ بازاڕی داهاتوو لە درێژایی ڕۆژدا دەلەرێنێتەوە. بەڵگاکان بە گشتی دژی شەپۆلی گەرما بوون؛ واتە شۆکی کۆبوونەوەیەک بۆ کۆبوونەوە چۆڵەکەی دواتر دەگوازرێتەوە.",
+      "برۆنەرمایر و پیدەرسەن (2009) نیشانیان دا کە مەرجەکانی بارمتە (ڤۆڕمۆڵ) دەتوانن ناسەقامگیرکنەر بن و نقدینگی بازاڕ و نقدینگی دابینکردنی دارایی یەکدی بەهێزتر دەکەن. ناگڵ (2012)یش نیشانی دا کە بەرهەمی دابینکردنی نقدینگی لەگەڵ VIX پێشبینیکراو دەبێت و لە ئاڵۆزییەکاندا دەبازێت؛ پاشەکشەکردنی دابینکەرانی نقدینگی هۆکاری سەرەکیی «بەبڵق‌بوون و هەڵچوون»ی نقدینگییە.",
+      "ئامیهود (2002) ڕێژەی بەهای ڕەهای بەرهەم بە قەبارەی دۆلاری وەک پێوەری نەنقدینگی ناساند و نیشانی دا کە نەنقدینگی چاوەڕواننەکراو پەیوەندییەکی نەرێنی لەگەڵ بەرهەمی هاوکاتدا هەیە. ئێزلی، لۆپێز دە پڕادۆ و ئۆهارا (2012)یش نیشانیان دا کە لێشاوی داواکاریی «ژەهراوی» بازاڕگەڕ تووشی هەڵبژاردنی نادروست دەکات و پێوەری VPIN نوسانی کورتخایەنی بەرهەماتوو لەم ژەهراویبوونە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: مۆدێلی سێ بەشیی تێچووی ستۆپ لۆس لە کاتژمێرە چۆڵەکاندا",
+     "t": [
+      "بەهای هەر پیپێک بۆ جفتارزەکە هەژمار بکە؛ بۆ جفتەکانی یەن، هەر پیپێک یەکسانە بە یەک یەکە لە دووەمین خانەی ناودێری نرخ و بەهایەکەی دەبێت بگۆڕدرێت بۆ دۆلار.",
+      "بۆ کاتژمێرە چۆڵەکان «کەلێنی فشار»ێک دیاری بکە؛ پێوەری ئاسایی، مەودای جولانەوەیە کە هەواڵێکی گرنگی ئەم دواییە لە کورتخایەندا دروستی کردووە.",
+      "قەبارەی پێگە لەسەر بنەمای کۆی مەودای ستۆپ لۆس و کەلێنی فشار دیاری بکە، نەک تەنها مەودای ستۆپ لۆس؛ ئەمە هەمان ڕێنمایی «قەبارەی بچووکتر»ە لە بازاڕی چۆڵدا کە گۆڕدراوە بۆ ژمارە.",
+      "ئاگادارکەرەوەکانی پەرەسەندن بەدواداچوون بکە: هەڵچوونی VIX، ڕاگەیاندنەکانی بانکی ناوەندی و نزیکبوونەوە لە داخستنی بازاڕە گەورەکان، کە بەپێی بەڵگەکان ئەگەری هەڵچوونی نقدینگی بەرز دەکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی کەلێن لە دۆلار/یەن پێش کریسمس",
+     "t": [
+      "هەنگاوی 1، مەودای شۆکی هەواڵ: جووڵەی دۆلار/یەن لە 161.00 بۆ 161.30 دوای هەواڵی بانکی ژاپۆن یەکسانە بە 0.30 یەن یان 30 پیپ. ئەم ژمارەیە بە کەلێنی فشاری سەرچاوە دەبینین.",
+      "هەنگاوی 2، بەهای پیپ: بە نرخی 161.684، بەهای یەک پیپ بۆ پێگەی 100000 دۆلاری (خەیاڵی) یەکسانە بە 1000 یەن و بەرامبەرە بە 6.185 دۆلار.",
+      "هەنگاوی 3، تێچووی کەلێن: ئەگەر ستۆپ لۆس لە کاتژمێرە چۆڵەکاندا بە کەلێنێکی یەکسان بە 30 پیپ جێبەجێ بکرێت، زیانی زیادە بەراورد بە پلاندانان نزیکەی 185.55 دۆلارە.",
+      "هەنگاوی 4، پێوانەکردنی پێگەی ڕێکخراو: هەژماری 10000 دۆلاری (خەیاڵی) بە مەترسیی 1 سەدە، واتە 100 دۆلار. بە ستۆپ لۆسی تەکنیکیی 40 پیپ (خەیاڵی)، بەهای ڕێگەپێدراوی پیپ 2.5 دۆلارە؛ بە زیادکردنی 30 پیپ کەلێن، کەم دەبێتەوە بۆ 1.429 دۆلار، واتە قەبارەی پێگە دەبێت 42.84 سەدە بچووکتر بێت.",
+      "هەنگاوی 5، بەرامبەری قەبارەیی: بەهای پیپ 1.429 دۆلار، بە ڕەچاوکردنی 6.185 دۆلار بۆ هەر 100000 دۆلار، واتە پێگەیەک بە نزیکەی 23104 دۆلار لە جێگەی 40420 دۆلار بەبێ لەبەرچاوگرتنی کەلێن.",
+      "لێکدانەوە: مۆدێلەکە ناڵێت کەلێنەکە حەتمەن ڕوودەدات؛ دەڵێت ئەگەر ڕووبدات، زیانەکە لە چوارچێوەی مەترسییە دیاریکراوەکەدا دەمێنێتەوە. هەڵبژاردنی 30 پیپ تەنها پێوەرێکی سەرچاوەیە و لە ڕۆژە چۆڵترەکاندا دەبێت گەورەتر مەملەکە بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگرین",
+     "t": [
+      "نرخە سەرچاوە ڕۆژانەکان نرخی داخستنی ساتێکن و مەودای ناو ڕۆژ یان کەلێنە شەوانەکان نیشان نادەن؛ بۆ مەزەندەکردنی کەلێن پێویستت بە داتای تیک یان دەقیقەیی کارگزارەکەت هەیە.",
+      "ستۆپ لۆس لە بازاڕی OTCدا گەرەنتی نرخ نییە؛ لە نەبوونی قووڵاییدا، داواکاری لە یەکەم نرخی بەردەستدا پڕ دەبێتەوە. داواکاریی بازاڕ لە کاتژمێرە چۆڵەکاندا دوورتر لەو نرخەی کە دەبینرێت جێبەجێ دەبێت.",
+      "بارمتە و لێڤەرێج، کەلێنەکە دەگۆڕن بۆ زیانێکی گەورەتر و لە دۆخی فشاردا، مەرجەکانی بارمتە خۆیان دەتوانن پەستانی فرۆشتن دروست بکەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتژمێرەکانی داخستن و پشووی بازاڕە گەورەکان پێش هەفتەی پشووەکان بکنە.",
+    "بەهای پیپ بە نرخی ئێستا بۆ دراوی هەژمار بگۆڕە.",
+    "کەلێنێکی فشاری سەرچاوە لە ڕووداوە هەواڵییەکانی ئەم دواییە دیاری بکە.",
+    "قەبارەی پێگە لەسەر بنەمای ستۆپ لۆس کۆکراوەی کەلێن هەژمار بکە.",
+    "دۆخی VIX و خشتەی بانکی ناوەندییەکان لە تەنیشت کاتژمێرە چۆڵەکانەوە ببینە."
+   ],
+   "mistakes": [
+    "گریمانەی جێبەجێکردنی ستۆپ لۆس بە وردی لە نرخی دیاریکراودا.",
+    "گشتاندنی قەبارەی گشتیی ڕۆژانەی بازاڕی دراو بۆ هەموو کاتژمێرەکانی شەو و ڕۆژ.",
+    "فەرامۆشکردنی لێشاوی نوسان لە کۆبوونەوەی پێشوو بۆ کۆبوونەوە چۆڵەکەی دواتر.",
+    "بەکارهێنانی لێڤەرێجی بەرز لەو ڕۆژانەی کە بازاڕگەڕەکان ئامادە نیین."
+   ],
+   "terms": [
+    [
+     "Liquidity Gap",
+     "بازدانی نرخ بەبێ مامەڵە لە ئاستە ناوەندەکاندا بەهۆی کەمیی قووڵایی دەفتەری داواکاری."
+    ],
+    [
+     "Slippage",
+     "مەودای نرخی جێبەجێکردنی ڕاستەقینە لە نرخی بینراو یان دیاریکراو."
+    ],
+    [
+     "Liquidity Spiral",
+     "بەهێزکردنی یەکدیی دابەزینی نقدینگی بازاڕ و نقدینگی دابینکردنی دارایی لە ڕێگەی بارمتەوە."
+    ],
+    [
+     "Meteor Shower Effect",
+     "لێشاوی نوسان لە بازاڕێکەوە بۆ بازاڕی داهاتوو درێژایی کاتژمێرەکانی مامەڵەی شەو و ڕۆژ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2154,5 +2332,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:19+00:00"
+  }
  }
 }

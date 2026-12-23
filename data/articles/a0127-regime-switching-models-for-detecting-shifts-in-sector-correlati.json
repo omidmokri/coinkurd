@@ -456,6 +456,96 @@
      "مدل انگل برای همبستگی متغیر با زمان که به‌طور پیوسته به‌روز می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting changes in sectoral correlation regimes",
+   "dek": "Understand how a two-state Markov model converts the dispersion of stock market sector returns into the probability of being in a \"high correlation\" or \"low correlation\" regime, and the impact of this probability on the risk estimation of a multi-sector portfolio.",
+   "sections": [
+    {
+     "h": "Context: Growth across all sectors, but with unprecedented dispersion",
+     "t": [
+      "In the five sessions ending December 18, all 11 U.S. stock market sectors were positive, but the gap between them was significant: the Technology Select Sector SPDR Fund (XLK) rose 7.32% and outperformed the total market by 5.1 percentage points, while the Consumer Staples Select Sector SPDR Fund (XLP) fell 2.10% and the SPY grew only 2.22%. The spread between the best and worst performing sectors in this observation is 9.42 percentage points.",
+      "The same divergence is observed at the index level: according to site data, the Nasdaq 100 grew 7.5% in one week, while the Russell 2000 grew only 2.87%; a 4.63 percentage point gap between large-cap tech and small-cap stocks. The S&P 500 rose 5.22% in the same period.",
+      "Simultaneously, the VIX index closed at 17.0 on December 21; with a one-week change of -30.92% and a one-month change of -52.63%. The decline in implied volatility, accompanied by high sectoral dispersion, is a classic sign of a transition from an \"all-together\" regime to a \"sector selection\" regime. Interestingly, in the StockCharts weekly ranking in mid-December, technology was in 11th place."
+     ]
+    },
+    {
+     "h": "Concept: Correlation as a regime-dependent variable",
+     "t": [
+      "Hamilton (1989) introduced a method in which a time series shifts between several hidden states, and there exists an algorithm for inferring these unobserved shifts and estimating parameters using maximum likelihood. In his original application, he used this tool as an objective criterion for defining recessions, finding that a typical recession is associated with a permanent 3% drop in the level of production.",
+      "If we take correlation or sectoral dispersion as the dependent variable instead of the growth rate, we have two regimes: Regime 1 with high correlation where all sectors move with the market factor, and Regime 2 with low correlation where sector returns diverge. The transition matrix provides the probability of remaining in each regime, and the expected duration of each regime is equal to one divided by one minus the probability of remaining.",
+      "The difference between this method and Engle's Dynamic Conditional Correlation (DCC) is that DCC updates correlation continuously and smoothly, whereas the regime model assumes correlation jumps between several discrete levels; the DCC model combines the flexibility of univariate GARCH with a parsimonious parametric model for correlation."
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation rises in a bear market",
+     "t": [
+      "Longin and Solnik rejected the multivariate normality assumption for the negative tail but not for the positive tail, and showed that correlation depends not on volatility itself, but on the market trend: it increases in a bear market and not in a bull market.",
+      "Ang and Bekaert solved the dynamic allocation problem with a regime-switching process where correlation and volatility are higher in bad times. Conclusion: Diversification remains valuable and the cost of ignoring regimes for an all-equity portfolio is small, but it increases when a conditionally risk-free asset is available.",
+      "The practical message of these two studies for sectors: The high-correlation regime is usually associated with a market decline; therefore, the simultaneous growth of all sectors with high dispersion, like the recent week, is more consistent with a low-correlation regime than a crisis regime."
+     ]
+    },
+    {
+     "h": "Analytical framework: From sectoral dispersion to regime probability",
+     "t": [
+      "Step 1, observation variable: Calculate the spread between the best and worst sector or the cross-sectional standard deviation of the 11 sector returns each week.",
+      "Step 2, model fitting: Using historical data, estimate the mean and variance of this variable in each regime and the transition probabilities using the Hamilton algorithm.",
+      "Step 3, filter: Project the previous week's regime probability using the transition matrix and then update it with the likelihood of the new observation in each regime.",
+      "Step 4, application: Take the correlation used in portfolio risk estimation as the weighted average of the two regimes' correlations, weighted by the filtered probability.",
+      "Compare the regime model with DCC; if both change in the same direction, confidence in the detection is higher."
+     ]
+    },
+    {
+     "h": "Example using today's data: A one-step filter with a dispersion of 9.42 percentage points",
+     "t": [
+      "Step 1, hypothetical transition matrix: The probability of remaining in the high-correlation regime is 0.9 and in the low-correlation regime is 0.95. The expected duration of the first regime is 10 weeks and the second is 20 weeks, and the long-term probability of the high-correlation regime becomes 0.33.",
+      "Step 2, forecast: If the filtered probability of the high-correlation regime in the previous week was 0.6 (hypothetical, after the November volatility), the prior probability for this week is 0.56 and the probability of the low-correlation regime is 0.44.",
+      "Step 3, update: Assume the fitted model gives the density of the 9.42 percentage point dispersion observation as 0.2 in the high-correlation regime and 0.8 in the low-correlation regime (hypothetical). The posterior probability of the high-correlation regime falls to 0.24.",
+      "Step 4, combined correlation: With a hypothetical correlation of 0.9 in the high regime and 0.5 in the low regime, the effective correlation is 0.596.",
+      "Step 5, risk of an equal-weighted two-sector portfolio with a hypothetical annual volatility of 20% for each sector: The variance is 400; the portfolio variance with effective correlation becomes 319.2, in the crisis regime 380, and in the dispersion regime 300. The error of the \"always crisis\" assumption in this example is 60.8 variance units."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Sensitivity to likelihood: If the densities in step 3 were 0.4 and 0.6 instead of 0.2 and 0.8, the posterior probability of the high regime would be 0.46; meaning the result is highly dependent on the quality of the fit.",
+      "Rapid rotation: According to Longin and Solnik, correlation depends on the market trend; a bearish week can reverse the regime, and the filtered probability may react with a lag.",
+      "A weekly observation is a small sample, and the dispersion of a dominant sector (here, technology) can distort the picture of the entire market.",
+      "The model output is the regime probability, not a forecast of market direction. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have pre-defined the observation variable (dispersion or average correlation).",
+    "I have estimated the transition probabilities and calculated the expected duration of each regime.",
+    "I have updated the regime probability using a filter, not a simple threshold.",
+    "I have calculated the portfolio risk using the weighted correlation of the regimes as well as the crisis scenario.",
+    "I have compared the result with the DCC model."
+   ],
+   "mistakes": [
+    "Using a constant historical correlation for all periods.",
+    "Equating a drop in VIX with the definitive end of a crisis regime.",
+    "Ignoring the asymmetry of correlation in bear and bull markets.",
+    "Interpreting the filtered probability as a definitive trading signal."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "A model in which time series parameters shift between several hidden states with specified transition probabilities."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in each regime using information up to the present moment."
+    ],
+    [
+     "Asymmetric Correlation",
+     "Increase in correlation in a bear market without a corresponding increase in a bull market."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "Engle's model for time-varying correlation that is updated continuously."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2152,5 +2242,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:02+00:00"
+  }
  }
 }

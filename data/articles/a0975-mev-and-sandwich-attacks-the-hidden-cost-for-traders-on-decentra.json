@@ -528,6 +528,96 @@
      "ڕکابەریی بۆتەکان بە بەرزکردنەوەی کرێ بۆ جێگیربوونی زووتر لە ڕیزبەندیی بلۆکدا."
     ]
    ]
+  },
+  "en": {
+   "title": "MEV and Sandwich Attacks: The Trader's Hidden Cost on Decentralized Exchanges",
+   "dek": "An educational guide on quantifying the hidden cost that MEV bots inflict through sandwich attacks on your swaps in decentralized exchanges; from the constant product formula to step-by-step calculations of victim losses and attacker profits at today's Ethereum prices.",
+   "sections": [
+    {
+     "h": "Context: Growth of Decentralized Exchange Volume in a Bear Market",
+     "t": [
+      "According to Crypto Briefing on December 10, 2026, and based on CoinGecko data, Uniswap ranked second in spot trading volume from January to November 2026 with 0.67 trillion USD, trailing Binance at 2.94 trillion USD and even surpassing Bybit at 0.65 trillion USD. This means a substantial share of spot order flow now routes through smart contracts.",
+      "Simultaneously, according to website data, Ethereum closed at 1546.79 USD on December 22, marking an 11.99 percent weekly gain but a -48.6 percent annual change. Solana stood at 60.41 USD with a 10.06 percent weekly gain. Amid such short-term surges, larger orders and wider slippage tolerances become more common, creating a fertile ground for value-extraction bots."
+     ]
+    },
+    {
+     "h": "Concept: MEV and the Mechanics of the Sandwich Attack",
+     "t": [
+      "Maximal/Miner Extractable Value (MEV) is the profit derived by anyone who has the power to determine transaction ordering within a block, achieved by reordering, adding, or deleting transactions. Daian et al. (2019) documented this phenomenon through bot competition in Priority Gas Auctions.",
+      "A sandwich attack consists of three steps: a bot spots a pending victim transaction in the mempool; it front-runs the trade by purchasing the same asset to drive up the pool price; the victim executes the trade at a worse price; and the bot immediately back-runs the transaction by selling. Zhou et al. defined this attack precisely as the execution of transactions preceding and following a victim's transaction.",
+      "The engine driving this attack is the constant product formula: in a pool where x·y=k, any purchase reduces the reserve of the acquired asset and drives up the price, with larger trades relative to pool depth generating greater price impact. The attacker's profit ceiling is determined by the victim's slippage tolerance, which defaults to 0.5 percent in the Uniswap v2 interface."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Flash Boys 2.0 to EigenPhi Data",
+     "t": [
+      "Daian et al. demonstrated that arbitrage bots front-run regular user transactions, and the high gas fees paid for ordering priority pose a systemic risk to consensus layer security.",
+      "Simulating on an exchange with over 5 million USD in daily volume as of June 2020, Zhou et al. showed that a single attacking trader could generate several thousand dollars in daily revenue.",
+      "Qin, Zhou, and Gervais estimated the extracted value over 32 months at 540.54 million USD, with the single largest instance reaching 4.1 million USD, equivalent to 616.6 times the block reward. According to their findings, a miner with 10 percent hash power has an incentive to fork the chain if extraction opportunities exceed 4 times the block reward.",
+      "EigenPhi data published by Cointelegraph Research in December 2025 indicates that annual trader losses from sandwiching amount to approximately 60 million USD, with monthly attacks ranging between 60,000 and 90,000. Monthly extraction fell from nearly 10 million USD in late 2024 to about 2.5 million USD in October 2025. Nonetheless, the net profit per attack averages just over 3 USD, with an attacker profit margin of only 5 percent, as block builders capture the bulk of this value through fees.",
+      "Concentration is also striking: roughly 70 percent of attacks are attributed to a single entity. The bot jaredfromsubway.eth has extracted over 117,000 Ether (approximately 295 million USD) since March 2023, and over 90 percent of Ethereum validators outsource block construction to the out-of-protocol MEV-Boost auction."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measure Hidden Cost Like a Fee",
+     "t": [
+      "Total swap execution cost = pool fee + own trade price impact + MEV cost. The third component is invisible on the receipt and must be assessed by comparing actual output with expected output.",
+      "Calculate the ratio of order size to pool depth prior to submission; the larger this ratio, the greater the price impact and the attacker's profit space.",
+      "Set slippage tolerance to the absolute minimum required; the attacker shifts the price precisely to the edge of this figure. A 0.5 percent default for a large order in a shallow pool practically leaves the door open for attacks.",
+      "Low-volatility pools are not immune either: roughly 38 percent of attacks target low-volatility pools, and about 12 percent target stablecoin exchanges.",
+      "Private transaction submission paths and auction-based orders conceal transactions from the public mempool; however, given block-building centralization, this replaces mempool risk with reliance on a limited number of intermediaries."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Sandwiching a 50k USD Ether Purchase",
+     "t": [
+      "Step 1, Constructing a Hypothetical Pool: A pool with 1,000 hypothetical Ether and today's price of 1546.79 USD holds 1,546,790 USDC on the other side, yielding a pool constant k of 1,546,790,000 (with fees assumed zero for simplicity).",
+      "Step 2, Trade Without Attack: The victim buys Ether with 50,000 hypothetical USDC and receives 31.3128 Ether. With a 0.5 percent slippage tolerance, the minimum acceptable output is 31.1562 Ether.",
+      "Step 3, Front-running: The attacker buys ahead of the victim using 3,000 hypothetical USDC and acquires 1.9357 Ether. Now the victim receives only 31.1936 Ether; 99.62 percent of the initial output, which remains above the 31.1562 minimum, allowing the transaction to execute without failing.",
+      "Step 4, Victim Loss: The victim receives 0.1192 less Ether, equivalent to 184.38 USD or 0.38 percent of the output, without any trace appearing on the transaction receipt.",
+      "Step 5, Post-Victim Sale: The attacker sells 1.9357 Ether back to the pool—which now holds 966.8707 Ether and 1,599,790 USDC—and receives 3196.50 USDC, yielding a gross profit of 196.50 USD. Accounting for gas costs and a hypothetical 30 USD payment to the block builder, net profit is 166.50 USD.",
+      "Step 6, Comparison with Lower Slippage Tolerance: If the victim had set slippage to 0.1 percent, the minimum output would be 31.2815 Ether, and this same 3,000 USD front-run would cause the victim's transaction to revert, nullifying the attack."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "An overly tight slippage tolerance in a volatile market increases the probability of transaction reverts and paying gas fees without completing the trade; a genuine trade-off exists between sandwich security and execution probability.",
+      "Example numbers, reserves, and amounts are hypothetical, with pool fees assumed to be zero; in a real pool, fees and concentrated liquidity alter the outcome. Private routing pathways also do not eliminate block-building centralization risk. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the ratio of the order amount to pool depth prior to submission?",
+    "Have you adjusted slippage tolerance according to order size and volatility rather than using the default?",
+    "Do you compare actual output against expected output and record the difference as execution cost?",
+    "For large orders, have you considered order splitting or private routing paths?",
+    "During price surge days when bots are more active, do you review your swap size?"
+   ],
+   "mistakes": [
+    "Equating trading cost solely with pool fees while ignoring MEV costs.",
+    "Leaving slippage tolerance at a high setting for the sake of 'guaranteed execution' on a large order.",
+    "Assuming stablecoin or low-volatility pools are immune to sandwich attacks.",
+    "Placing blind trust in a private route without regard for block builder centralization."
+   ],
+   "terms": [
+    [
+     "MEV (Maximal Extractable Value)",
+     "The profit derived by the controller of transaction ordering within a block from reordering, adding, or deleting transactions."
+    ],
+    [
+     "Sandwich Attack",
+     "Buying ahead of a victim's transaction and selling immediately afterward to exploit the price impact of their order."
+    ],
+    [
+     "Slippage Tolerance",
+     "The maximum permissible distance between the quoted price and execution price specified by a user for a swap."
+    ],
+    [
+     "Priority Gas Auction",
+     "Bot competition driven by higher gas fees to secure an earlier position in the block sequence."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1723,6 +1813,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:27:21+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:35:39+00:00"
   }
  }
 }

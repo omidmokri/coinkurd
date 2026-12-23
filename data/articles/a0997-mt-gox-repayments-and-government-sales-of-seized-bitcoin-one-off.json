@@ -434,6 +434,176 @@
      "پایان دورهٔ ممنوعیت فروش سهام یا توکن دارندگان داخلی که معمولاً با افزایش حجم و فشار فروش همراه است."
     ]
    ]
+  },
+  "en": {
+   "title": "Mt. Gox Repayments and Sales of Confiscated Government Bitcoins: One-Off Supply Pressure on the Market",
+   "dek": "Education on Quantifying One-Off Supply Pressure: Learn what weight the remaining Mt. Gox Bitcoins and the U.S. government confiscated stockpile hold against the market absorption capacity, and what research says about the price impact of pre-announced supply.",
+   "sections": [
+    {
+     "h": "Context: Two Large Bitcoin Stockpiles Awaiting Decision",
+     "t": [
+      "The Mt. Gox bankruptcy trustee has extended the creditor repayment deadline by another year, to October 31, 2027. According to Decrypt, wallets associated with Mt. Gox still hold approximately 34,388 Bitcoins, compared to about 141,686 Bitcoins held at the time the distribution start was announced in 2024. By the previous extension, approximately 19,500 of the roughly 24,000 creditors had received their funds.",
+      "Alongside this, the U.S. government holds 127,271 confiscated Bitcoins, valued at approximately $6.37 billion as of December 9. CryptoSlate explains that early sales of these assets prior to the finalization of confiscation face legal constraints; however, the market closely tracks every transfer from government wallets.",
+      "These two stockpiles exist in a market that remains under pressure: Bitcoin closed at $48,033.77 on December 22, 21.6% lower than a month ago and 45.8% lower than a year ago, while short-term holders registered $14.48 billion in realized losses over three days. Ethereum also closed at $1,546.79 on the same day and is 48.6% lower than a year ago."
+     ]
+    },
+    {
+     "h": "Concept: One-Off Supply Price Pressure vs. Information Effect",
+     "t": [
+      "Supply overhang is the volume of an asset that the market knows may be sold in the future. Its effect on price operates through two channels: \"price pressure,\" which is temporary and resolved as buyers absorb the supply, and the \"information effect,\" which is permanent and occurs when a sale conveys fresh information about the asset's value.",
+      "The key point is that even pre-announced supply is not without effect. In a perfect and frictionless market, anticipated supply should be priced in beforehand; however, when buyers' balance sheet capacity and market depth are limited, prices decline ahead of the event and recover after the supply is absorbed.",
+      "In Bitcoin, \"exchange inflows\" are the primary signal: a transfer from a trustee or government wallet to an exchange or custodial provider is more likely to be interpreted as a sale than a transfer between cold wallets."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Treasury Auctions to Token Unlocks",
+     "t": [
+      "Lou, Yan, and Zhang (2013) in the Review of Financial Studies showed that U.S. Treasury bond prices drop significantly in the few days leading up to an auction and recover shortly thereafter, even though the timing and size of the auction are announced in advance; the hidden cost was estimated at 9 to 18 basis points of the auction size.",
+      "Field and Hanka (2001) in the Journal of Finance, examining 1,948 post-IPO lockup agreements, reported a three-day abnormal negative return of 1.5% and a permanent 40% increase in trading volume at the lockup expiration; the effect was larger when potential sellers had incentives for more aggressive selling.",
+      "Research in Finance Research Letters examining 2,132 transactions of at least 500 Bitcoins showed that the outcome is not definitive for all transactions, but when the size and potential motivation of the transfer are disaggregated based on known exchange addresses, the price impact is significant, meaning the market recognizes the nature of the transfer.",
+      "In the token market, Keyrock's analysis of over 16,000 unlock events showed that 90% of unlocks generate negative price pressure, the effect begins about 30 days prior to the event, and prices typically return to neutral within about 14 days. These findings are from an industry analysis, not a peer-reviewed paper."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing Supply Pressure in Four Steps",
+     "t": [
+      "Calculate the size of the stockpile in Bitcoin and USD at current prices and compare it with market-absorbing flows, such as net ETF flows.",
+      "Disaggregate the probability of sale: distribution to creditors does not mean full liquidation; a portion will be held. Government sales also depend on the legal status of the confiscation.",
+      "Track on-chain transfers to exchanges and compare them with transfers from other holder cohorts, such as long-term holders moving to exchanges.",
+      "Measure market depth at the time of the transfer; selling during low-depth hours, such as weekends, can result in an execution price significantly worse than the displayed price."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Dimensions of the Two Stockpiles vs. Market Absorption Capacity",
+     "t": [
+      "Step 1, Current Value: At a price of $48,033.77, the 34,388 Mt. Gox Bitcoins are worth approximately $1.65 billion and the 127,271 U.S. government Bitcoins are worth approximately $6.11 billion; the total of 161,659 Bitcoins equals $7.77 billion.",
+      "Step 2, Comparison with Fund Flows: The six-week outflow of U.S. Bitcoin funds was approximately $7.78 billion, roughly equal to the total of both stockpiles. Last week's weekly inflow of $570.9 million is sufficient to absorb the remaining Mt. Gox balance in about 2.89 weeks.",
+      "Step 3, Comparison with Holder Behavior: Long-term holders transferred nearly 99,000 Bitcoins to exchanges between December 3 and 5; the entire remaining Mt. Gox balance equals 34.74% of this three-day volume. Since then, 107,298 Bitcoins, or 75.73% of the inventory, have left Mt. Gox wallets.",
+      "Step 4, Hypothetical Scenario: If 20% of the remaining Mt. Gox balance reaches the market in one week, 6,877.6 Bitcoins valued at approximately $330.36 million will be supplied, representing 57.87% of weekly fund inflows.",
+      "Step 5, Sensitivity and History: Every $1,000 change in price alters the value of the government stockpile by approximately $127.3 million. In 2024, the expectation of creditor selling following the announcement of the distribution start was accompanied by a 6.5% drop in Bitcoin in a single day; the same percentage applied to today's price equals $3,122.20."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Every transfer from a trustee or government wallet is not a sale; it may be custodial relocation or distribution to creditors who will hold the asset. Concluding a sale from a transaction without disaggregating its destination is a common error.",
+      "Evidence of price pressure shows that the effect is typically temporary and diminishes after supply is absorbed; generalizing a daily reaction to a long-term price trend lacks research support.",
+      "The estimates in this article depend on single-day prices and media reports and will change with any shift in price or legal status. This article is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the stockpile size in Bitcoin and USD at current prices.",
+    "I have compared it with net fund flows and holder transfer volumes.",
+    "I have separated the probability of an actual sale from the mere probability of transfer.",
+    "I have examined the destination of each on-chain transfer.",
+    "I have measured market depth at the hour of transfer."
+   ],
+   "mistakes": [
+    "Equating every wallet transfer with a definitive sale.",
+    "Assessing stockpile size without comparing it to market-absorbing flows.",
+    "Ignoring the legal constraints on selling confiscated assets.",
+    "Generalizing short-term price reactions to the long-term trend."
+   ],
+   "terms": [
+    [
+     "Supply Overhang",
+     "The volume of an asset that the market expects to be supplied in the future and that can exert pressure on prices prior to delivery."
+    ],
+    [
+     "Price Pressure",
+     "The temporary effect of a large purchase or sale on price that dissipates once supply or demand is absorbed."
+    ],
+    [
+     "Lockup Expiration",
+     "The end of the restriction period on selling shares or tokens by insiders, which is typically accompanied by increased volume and selling pressure."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێدانەوەکانی Mt. Gox و فرۆشتنی بیتکۆینە دەستبەسەرداگیراوەکانی حکوومەتەکان: پەستانی خستنەڕووی لەناکاو بۆ سەر بازاڕ",
+   "dek": "فێرکاریی پێوانەکردنی پەستانی خستنەڕووی لەناکاو: فێربن کە پاشماوەی بیتکۆینەکانی Mt. Gox و کۆگای دەستبەسەرداگیراوی حکوومەتی ئەمریکا بەرامبەر بە توانای مژینی بازاڕ چ کێشێکیان هەیە و توێژینەوەکان سەبارەت بە کاریگەریی نرخی خستنەڕووی پێشوەختە ڕاگەیەندراو چی دەڵێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو کۆگای گەورەی بیتکۆین چاوەڕێی بڕیارن",
+     "t": [
+      "ئەمینی مایەپووچبوونی بۆرسەی Mt. Gox وادەی پێدانەوەی قەرزەکانی بۆ قەرزداران یەک ساڵی دیکە، تا ٣١ی ئۆکتۆبەری ٢٠٢٧، درێژ کردووەتەوە. بەپێی ڕاپۆرتی Decrypt، ئەو کێسانەی پەیوەستن بە Mt. Gox هێشتا نزیکەی ٣٤,٣٨٨ بیتکۆین هەڵدەگرن؛ لە کاتێکدا لە کاتی ڕاگەیاندنی دەستپێکی دابەشکردنەکان لە ٢٠٢٤ نزیکەی ١٤١,٦٨٦ بیتکۆینیان لەبەردەستدا بوو. تا کاتی درێژکردنەوەی پێشوو، نزیکەی ١٩,٥٠٠ کەس لە کۆی نزیکەی ٢٤,٠٠٠ قەرزدار پارەکانیان وەرگرتبووەوە.",
+      "لە پاڵ ئەوەدا، حکوومەتی ئەمریکا ١٢٧,٢٧١ بیتکۆینی دەستبەسەرداگیراوی لەبەردەستدایە کە بە نرخی ٩ی دیسەمبەر نزیکەی ٦.٣٧ ملیار دۆلار بەهاکەی بوو. CryptoSlate ڕوونی دەکاتەوە کە فرۆشتنی پێشوەختەی ئەم سەروەتانە پێش یەکلاکردنەوەی دەستبەسەرداگرتنەکە ڕووبەڕووی سنووردارکردنی یاسایی دەبێتەوە؛ بەڵام بازاڕ هەر گواستنەوەیەک لە کێسە حکوومەتییەکانەوە بە وردی چاودێری دەکات.",
+      "ئەم دوو کۆگایە لە بازاڕێکدان کە هێشتا لەژێر پەستاندایە: بیتکۆین لە ٢٢ی دیسەمبەر لە ٤٨٠٣٣.٧٧ دۆلار داخرا، ٢١.٦٪ نزمتر لە مانگێک لەمەوبەر و ٤٥.٨٪ نزمتر لە ساڵێک لەمەوبەر؛ خاوەنە کورتخایەنەکانیش لە ماوەی سێ ڕۆژدا ١٤.٤٨ ملیار دۆلار زیانیان تۆمار کردووە. ئەتێریۆمیش لە هەمان ڕۆژدا لە ١٥٤٦.٧٩ دۆلار داخرا و ٤٨.٦٪ نزمترە لە ساڵێک لەمەوبەر."
+     ]
+    },
+    {
+     "h": "چەمک: پەستانی نرخی خستنەڕووی لەناکاو بەرامبەر بە زانیاری",
+     "t": [
+      "خستنەڕووی لەناکاو (Supply Overhang) بڕێک لە سەروەتە کە بازاڕ دەیزانێت لەوانەیە لە داهاتوودا بفرۆشرێت. کاریگەرییەکەی لەسەر نرخ بە دوو ڕێگادا تێدەپەڕێت: «پەستانی نرخ» (Price Pressure) کە کاتییە و بە مژینی خستنەڕووەکە لەلایەن کڕیارانەوە چارەسەر دەبێت، و «کاریگەریی زانیاری» کە هەمیشەیییە و کاتێک ڕوودەدات کە فرۆشتنەکە هەواڵێکی نوێ سەبارەت بە بەهای سەروەتەکە دەگوازێتەوە.",
+      "خاڵی سەرەکی ئەوەیە کە تەنانەت خستنەڕووی پێشوەختە ڕاگەیەندراویش بێکاریگەر نییە. لە بازاڕێکی تەواو و بێ کێشەدا، خستنەڕووی پێشبینیکراو دەبێت لە پێشەوە لە نرخدا ڕەچاو بکرێت؛ بەڵام کاتێک توانای باڵانسی کڕیاران و قووڵایی بازاڕ سنووردارە، نرخ پێش ڕووداوەکە دادەبەزێت و دوای مژینی خستنەڕووەکە دەگەڕێتەوە.",
+      "لە بیتکۆیندا، «گواستنەوە بۆ بۆرسە» نیشانەی سەرەکییە: گواستنەوە لە کێسی ئەمین یان حکوومەتەوە بۆ بۆرسەیەک یان دابینکەرێکی ئەمانەت، بە ئەگەرێکی زیاترەوە بە فرۆشتن لێکدەدرێتەوە نەک گواستنەوە لە نێوان کێسە ساردەکاندا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە زیادکردنی ئاشکرای قەواڵە داراییەکانەوە تا ئازادکردنی تۆکن",
+     "t": [
+      "لۆ، یان و ژانگ (Lou, Yan & Zhang, 2013) لە Review of Financial Studies نیشانیاندا کە نرخی قەواڵە داراییەکانی ئەمریکا لە چەند ڕۆژی پێش زیادکردنی ئاشکرا بە شێوەیەکی بەرچاو دادەبەزێت و کەمێک دواتر دەگەڕێتەوە، لەگەڵ ئەوەی کات و قەبارەی زیادکردنەکە لە پێشەوە ڕاگەیەندراوە؛ تێچووی شاراوەی ئەوە ٩ تا ١٨ یەکەی بنەڕەتی لە قەبارەی زیادکردنەکە مەزەندە کرا.",
+      "فێڵد و هانکا (Field & Hanka, 2001) لە Journal of Finance بە لێکۆڵینەوە لە ١,٩٤٨ گرێبەستی قفڵکردنی پشکەکان دوای خستنەڕووی سەرەتایی، قازانجی نائاسایی سێ ڕۆژەی نێگەتیڤی ١.٥٪ و بەرزبوونەوەی هەمیشەیی ٤٠٪ی قەبارەی مامەڵەکانیان لە کاتی کۆتاییهاتنی قفڵەکە ڕاگەیاند؛ کاریگەرییەکە کاتێک گەورەتر بوو کە فرۆشیارە ئەگەرییەکان هاندەری فرۆشتنی توندوتیژتریان هەبوو.",
+      "توێژینەوەیەک لە Finance Research Letters بە لێکۆڵینەوە لە ٢,١٣٢ مامەڵەی لانیکەم ٥٠٠ بیتکۆینی نیشانی دا کە ئەنجامەکە بۆ هەموو مامەڵەکان یەکلاکەرەوە نییە، بەڵام کاتێک قەبارە و هاندەری ئەگەریی گواستنەوەکە لەسەر بنەمای ناونیشانە ناسراوەکانی بۆرسەکان جیا دەکرێتەوە، کاریگەریی نرخەکە بەرچاوە؛ واتە بازاڕ سروشتی گواستنەوەکە دەناسێتەوە.",
+      "لە بازاڕی تۆکنەکاندا، شیکاریی Keyrock لە زیاتر لە ١٦,٠٠٠ ڕووداوی ئازادکردن نیشانی دا کە ٩٠٪ی ئازادکردنەکان پەستانی نرخی نێگەتیڤ دروست دەکەن، کاریگەرییەکە لە نزیکەی ٣٠ ڕۆژ پێش ڕووداوەکە دەست پێ دەکات و نرخ بەزۆری لە ماوەی نزیکەی ١٤ ڕۆژدا بۆ دۆخی بێلایەن دەگەڕێتەوە. ئەم دۆزینەوانە لە شیکارییەکی پیشەسازیدایە، نەک وتارێکی پێداچوونەوەکراو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی پەستانی خستنەڕوو لە چوار هەنگاودا",
+     "t": [
+      "قەبارەی کۆگاکە بە بیتکۆین و بە دۆلار بە نرخی ڕۆژ حیساب بکەن و بەراوردی بکەن بە ڕەوتە مژەرەکانی بازاڕ، وەک ڕەوتی پوختی سندووقەکانی ETF.",
+      "ئەگەری فرۆشتن جیا بکەنەوە: دابەشکردن بەسەر قەرزداران بە مانای فرۆشتنی تەواو نییە؛ بەشێکی هەڵدەگیرێت. فرۆشتنی حکوومەتیش بە دۆخی یاسایی دەستبەسەرداگرتنەکە بەستراوەتەوە.",
+      "گواستنەوەکانی ناو زنجیرە بۆ بۆرسەکان بەدواداچوون بکەن و بەراوردیان بکەن بە گواستنەوەکانی گرووپەکانی دیکەی خاوەنەکان، وەک گواستنەوەی درێژخایەنەکان بۆ بۆرسە.",
+      "قووڵایی بازاڕ لە کاتی گواستنەوەدا بپێون؛ فرۆشتن لە کاتژمێرە کەم قووڵاییەکاندا، وەک کۆتایی هەفتە، دەتوانێت نرخی جێبەجێکردنی زۆر خراپتری لە نرخی نیشاندراو هەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی دوو کۆگاکە بەرامبەر بە توانای مژینی بازاڕ",
+     "t": [
+      "هەنگاوی ١، بەهای ڕۆژ: بە نرخی ٤٨٠٣٣.٧٧ دۆلار، ٣٤,٣٨٨ بیتکۆینی Mt. Gox نزیکەی ١.٦٥ ملیار دۆلار و ١٢٧,٢٧١ بیتکۆینی حکوومەتی ئەمریکا نزیکەی ٦.١١ ملیار دۆلار دەکات؛ کۆی ١٦١,٦٥٩ بیتکۆین یەکسانە بە ٧.٧٧ ملیار دۆلار.",
+      "هەنگاوی ٢، بەراورد بە ڕەوتی سندووقەکان: دەرچوونی شەش هەفتەیی سندووقەکانی بیتکۆینی ئەمریکا نزیکەی ٧.٧٨ ملیار دۆلار بوو؛ نزیکەی هاوقەبارەی کۆی دوو کۆگاکە. هاتنەژوورەوەی هەفتانەی ٥٧٠.٩ ملیۆن دۆلاری هەفتەی ڕابردوو، بۆ مژینی پاشماوەی Mt. Gox نزیکەی ٢.٨٩ هەفتە بەسە.",
+      "هەنگاوی ٣، بەراورد بە ڕەفتاری خاوەنەکان: درێژخایەنەکان لە نێوان ٣ تا ٥ی دیسەمبەر نزیکەی ٩٩,٠٠٠ بیتکۆینیان بۆ بۆرسەکان گواستەوە؛ کۆی پاشماوەی Mt. Gox یەکسانە بە ٣٤.٧٤٪ی هەمان قەبارەی سێ ڕۆژە. لەو کاتەوە تا ئێستاش ١٠٧,٢٩٨ بیتکۆین، واتە ٧٥.٧٣٪ی کۆگاکە، لە کێسەکانی Mt. Gox دەرچووە.",
+      "هەنگاوی ٤، سیناریۆی گریمانەیی: ئەگەر ٢٠٪ی پاشماوەی Mt. Gox لە یەک هەفتەدا بگاتە بازاڕ، ٦,٨٧٧.٦ بیتکۆین بە بەهای نزیکەی ٣٣٠.٣٦ ملیۆن دۆلار دەخرێتەڕوو؛ واتە ٥٧.٨٧٪ی هاتنەژوورەوەی هەفتانەی سندووقەکان.",
+      "هەنگاوی ٥، هەستیاری و پێشینە: هەر ١,٠٠٠ دۆلار گۆڕانی نرخ، بەهای کۆگای حکوومەتی نزیکەی ١٢٧.٣ ملیۆن دۆلار دەگۆڕێت. لە ٢٠٢٤، چاوەڕوانی فرۆشتنی قەرزداران دوای ڕاگەیاندنی دەستپێکی دابەشکردن لەگەڵ دابەزینی ٦.٥٪ی بیتکۆین لە یەک ڕۆژدا هاوڕێ بوو؛ هەمان ڕێژە لەسەر نرخی ئەمڕۆ یەکسانە بە ٣,١٢٢.٢٠ دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "هەر گواستنەوەیەک لە کێسی ئەمین یان حکوومەتەوە فرۆشتن نییە؛ لەوانەیە گواستنەوەی ئەمانەتی یان دابەشکردن بێت بەسەر قەرزدارانێکدا کە سەروەتەکە هەڵدەگرن. دەرەنجامگرتن لە مامەڵەیەک بەبێ جیاکردنەوەی مەبەستەکەی، هەڵەیەکی باوە.",
+      "بەڵگەی پەستانی نرخ نیشانی دەدات کە کاریگەرییەکە بەزۆری کاتییە و دوای مژینی خستنەڕووەکە کەم دەبێتەوە؛ گشتاندنی کاردانەوەیەکی ڕۆژانە بۆ ڕەوتی درێژخایەنی نرخ پشتگیریی توێژینەوەیی نییە.",
+      "مەزەندەکانی ئەم بابەتە بەستراوەتەوە بە نرخی ڕۆژێک و ڕاپۆرتە میدیاییەکان و بە هەر گۆڕانێکی نرخ یان دۆخی یاسایی دەگۆڕێت. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قەبارەی کۆگاکەم بە بیتکۆین و دۆلار بە نرخی ڕۆژ حیساب کردووە.",
+    "بەراوردم کردووە بە ڕەوتی پوختی سندووقەکان و قەبارەی گواستنەوەی خاوەنەکان.",
+    "ئەگەری فرۆشتنی ڕاستەقینەم لە ئەگەری تەنها گواستنەوە جیا کردووەتەوە.",
+    "مەبەستی هەر گواستنەوەیەکی ناو زنجیرەم پشکنیوە.",
+    "قووڵایی بازاڕ لە کاتژمێری گواستنەوەدا پێوانە کردووە."
+   ],
+   "mistakes": [
+    "یەکسان دانانی هەر گواستنەوەیەکی کێس لەگەڵ فرۆشتنی یەکلاکەرەوە.",
+    "پێوانەکردنی قەبارەی کۆگا بەبێ بەراوردکردن بە ڕەوتە مژەرەکانی بازاڕ.",
+    "پشتگوێخستنی سنووردارکردنە یاساییەکانی فرۆشتنی سەروەتە دەستبەسەرداگیراوەکان.",
+    "گشتاندنی کاردانەوەی کورتخایەنی نرخ بۆ ڕەوتی درێژخایەن."
+   ],
+   "terms": [
+    [
+     "Supply Overhang",
+     "قەبارەی سەروەتێک کە بازاڕ چاوەڕێی خستنەڕووی دەکات لە داهاتوودا و دەتوانێت پێش خستنەڕوو پەستان بخاتە سەر نرخ."
+    ],
+    [
+     "Price Pressure",
+     "کاریگەریی کاتیی کڕین یان فرۆشتنی گەورە لەسەر نرخ کە دوای مژینی خستنەڕوو یان داواکاری چارەسەر دەبێت."
+    ],
+    [
+     "Lockup Expiration",
+     "کۆتاییهاتنی ماوەی قەدەغەی فرۆشتنی پشک یان تۆکنی خاوەنە ناوخۆییەکان کە بەزۆری لەگەڵ بەرزبوونەوەی قەبارە و پەستانی فرۆشتندا هاوڕێیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1651,5 +1821,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:44+00:00"
+  }
  }
 }

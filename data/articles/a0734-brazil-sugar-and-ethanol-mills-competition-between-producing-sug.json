@@ -393,6 +393,92 @@
      "قیمت معادل شکری که در آن درآمد تولید شکر و اتانول برای کارخانه برابر می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Brazil Sugar and Ethanol: Mill Competition Between Sugar and Fuel Production",
+   "dek": "Understand how Brazil's Center-South sugarcane mills choose between sugar and ethanol, why oil reaches sugar prices via ethanol, and how to quantify the 'mix' shift pressure using weekly ethanol prices and the ethanol-to-gasoline ratio.",
+   "sections": [
+    {
+     "h": "Context: Sugar Near the Floor and Brent Oil Accelerating",
+     "t": [
+      "Raw sugar futures traded at approximately 17.6 cents per pound on December 16, 2026, remaining near their lowest level since November; meanwhile, Center-South Brazilian sugar production reached 1.60 million tons in the second half of November, which was 109.9% higher than the previous year.",
+      "On the energy side, Brent closed at 93.9 USD in the site data through December 22, with a year-on-year change of 55.28%; WTI oil was recorded at 77.73 USD on December 15. This gap between cheap sugar and expensive fuel is at the heart of Brazilian mill decisions.",
+      "The producer price for hydrous ethanol during the week of December 7-11, according to the Brazilian Ministry of Agriculture, was 2.987 BRL per liter, and anhydrous ethanol was 3.507 BRL (excluding freight and taxes)."
+     ]
+    },
+    {
+     "h": "Concept: The Sugar 'Mix' and the Opportunity Cost per Ton of Sugarcane",
+     "t": [
+      "Brazilian mills typically possess both production lines and divide sugarcane juice between sugar and ethanol. The share of sugarcane allocated to sugar is called the 'sugar mix.' The decision is based on relative returns: if ethanol yields more revenue per unit of recoverable sugar, the mix shifts toward fuel, and global sugar supply decreases.",
+      "Ethanol prices are themselves tied to gasoline, as Brazilian flex-fuel vehicles choose between the two fuels. The common belief is that ethanol is worth refueling as long as it is 70% of the gasoline price; an empirical study found this threshold to be 68% on average.",
+      "Remember the transmission chain as follows: Oil ← Domestic Gasoline ← Ethanol ← Sugar Opportunity Cost ← Mix ← Global Sugar Supply and Price."
+     ]
+    },
+    {
+     "h": "Research Evidence: Oil as the Long-Term Driver of Brazilian Sugar",
+     "t": [
+      "Balcombe and Rapsomanikis, using nonlinear vector error correction models, demonstrated that the long-term drivers of Brazilian sugar prices are oil prices; the adjustment of sugar and ethanol to oil is nonlinear, but the adjustment between ethanol and sugar is linear.",
+      "Serra, Zilberman, and Gil examined price volatility transmission in the Brazilian ethanol industry and found a strong link between food and energy markets, both in price levels and volatility; meaning an energy shock does not just shift the sugar price level, it also transmits its risk.",
+      "Data from the previous season is a concrete example of this mechanism: the sugar mix in the second half of November 2025 fell for the seventh consecutive bi-weekly period, reaching 35.5% compared to 44.6% the previous year; a 9.1 percentage point drop that indicates a clear shift by mills toward ethanol. Analysts wrote in April 2026 that ethanol had become competitive again since late 2025, estimating the sugar price floor at approximately 13.5 cents based on an ex-mill ethanol price near 2.2 BRL."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Indicators for Monitoring Sugar and Fuel Competition",
+     "t": [
+      "Ethanol-to-gasoline price ratio at the pump: Below the empirical threshold means strong demand for hydrous ethanol.",
+      "Sugar-ethanol parity: Convert the ex-mill ethanol price into sugar-equivalent cents per pound and compare it with sugar futures.",
+      "UNICA bi-weekly reports: The mix, sugar production, and the share of corn ethanol, which provides part of the fuel supply without consuming sugarcane.",
+      "Oil and the BRL rate: Oil affects mill choices through gasoline, and the BRL affects them through the dollar-denominated revenue of sugar exports."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Is Ethanol Still a Serious Competitor to Sugar?",
+     "t": [
+      "Step 1, Anhydrous ethanol premium: The ratio of 3.507 to 2.987 is 1.1741, meaning ethanol blended with gasoline is paid 17.41% more than hydrous ethanol.",
+      "Step 2, Scaling the sugar floor: Today's hydrous ethanol price is 1.3577 times the 2.2 BRL reference from April. If we scale the 13.5-cent floor linearly and with a constant exchange rate (a simplifying assumption), the parity floor reaches approximately 18.33 cents; higher than the 17.6 cents traded on December 16. Thus, by this approximation, ethanol is more attractive to the mill than sugar.",
+      "Step 3, Pump demand: In the 2026 parity table of the Brazilian Ministry of Agriculture, the last recorded ratio is 66.11%, and the annual range has been between 60.18% and 73.65%; the last value is 1.89 points below the 68% empirical threshold.",
+      "Step 4, Supply growth: If production in the second half of November was 1.60 million tons and 109.9% higher than last year, the previous year's figure was approximately 0.7623 million tons; meaning the jump in sugar production, despite the attractiveness of ethanol, indicates supply pressure. The share of corn in ethanol in the first half of December of the previous season was 54.14%, and the sugarcane share was 45.86%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Linear scaling of the sugar floor ignores changes in the BRL rate, freight costs, taxes, and the technical capacity of mills; the capacity to shift the mix is also limited and does not change rapidly at the peak of the season.",
+      "The growth of corn ethanol can weaken the link between ethanol and sugarcane, and weather shocks can dominate the sugarcane crop. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Weekly hydrous and anhydrous ethanol prices recorded from official sources.",
+    "Ethanol-to-gasoline ratio compared with the empirical threshold.",
+    "Sugar-ethanol parity updated with the daily exchange rate.",
+    "Bi-weekly mix report and corn ethanol share examined.",
+    "Brent oil trend and Brazilian domestic gasoline tracked."
+   ],
+   "mistakes": [
+    "Analyzing sugar without looking at the Brazilian fuel market.",
+    "Confusing figures from two different seasons in UNICA reports.",
+    "Assuming the 70 percent threshold is an exact rule.",
+    "Ignoring the limited capacity to shift the mix in the middle of the season."
+   ],
+   "terms": [
+    [
+     "Sugar Mix",
+     "The share of crushed sugarcane allocated to sugar production; the remainder goes to ethanol."
+    ],
+    [
+     "Hydrous Ethanol",
+     "Hydrous ethanol, which is consumed directly in flex-fuel vehicles."
+    ],
+    [
+     "Anhydrous Ethanol",
+     "Anhydrous ethanol, which is blended with gasoline."
+    ],
+    [
+     "Ethanol Parity",
+     "The sugar-equivalent price at which the revenue from sugar and ethanol production becomes equal for the mill."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1593,5 +1679,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:43+00:00"
+  }
  }
 }

@@ -395,6 +395,176 @@
      "اختلاف بازده اوراق اسمی و تورم‌محور هم‌سررسید؛ برآوردی بازاری از تورم میانگین آینده."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of real interest rate changes on growth versus value stocks",
+   "dek": "An educational guide on quantifying why growth stocks, like long-term bonds, are more sensitive to real interest rates; using the equity duration model, research evidence, and a step-by-step calculation based on this week's 10-year real yield.",
+   "sections": [
+    {
+     "h": "Context: Real yields near 3% and the rotation to value stocks",
+     "t": [
+      "The real yield on 10-year U.S. Treasury Inflation-Protected Securities (TIPS) reached 2.90% in the December 6 report, rising 28 basis points since the beginning of November; at that time, the 10-year nominal yield was 5.01% and the breakeven inflation rate was 2.11%. The latest FRED data shows the 10-year real yield at 2.84% on December 18 and the 10-year breakeven inflation rate at 2.16% on December 22.",
+      "In the equity market, the Russell 1000 Value index has outperformed the Russell 1000 Growth index by more than 28 percentage points, while the price-to-earnings ratio of value (17.0) is only 5.0% lower than that of growth (17.9). Meanwhile, the Nasdaq 100 rose 5.8% in the week ending December 18, even though the 10-year yield was 4.98%; site data also recorded a 7.5% weekly gain for the Nasdaq 100 and 5.22% for the S&P 500."
+     ]
+    },
+    {
+     "h": "Concept: Equity duration and the real discount rate",
+     "t": [
+      "The value of a stock is the present value of future cash flows. The larger the share of these cash flows occurring in the distant future, the longer the equity duration and the greater the price sensitivity to the discount rate. Growth stocks, a large portion of whose value depends on future earnings, behave similarly to long-term bonds.",
+      "In the simple Gordon model, price is proportional to 1 ÷ (r − g), where r is the discount rate and g is the long-term cash flow growth; and duration is approximately 1 ÷ (r − g). Since the nominal discount rate is composed of the real rate and inflation, and corporate cash flows also grow to some extent with inflation, the key variable for valuation is the real rate.",
+      "The book-to-market (B/M) ratio is only a crude measure of duration; two stocks with similar B/M ratios can have very different durations."
+     ]
+    },
+    {
+     "h": "Research evidence: Duration, market sentiment, and the unstable relationship with rates",
+     "t": [
+      "Dechow, Sloan, and Soliman (2004) showed that stock volatility and beta are both positively correlated with equity duration, and that a more precise measure of duration captures the Fama-French B/M factor in stock returns.",
+      "Weber (2018) found that stocks with high cash-flow duration return 1.10% less per month than short-duration stocks, factor models explain only 50% of this gap, and this difference is three times larger following periods of high investor sentiment.",
+      "Conversely, Maloney and Moskowitz (2021) emphasized that the relationship between value and interest rates is theoretically ambiguous, empirical links are modest and unstable, and value factor timing strategies based on interest rate signals are likely to underperform. Arnott et al. (2021) also attributed the 55% decline in the HML factor through mid-2020 primarily to a decline in relative valuation and the neglect of intangible assets.",
+      "The transmission mechanism of monetary policy to the real rate is also incomplete: Hanson and Stein (2015) showed that a 100 basis point increase in the 2-year nominal yield on the day of a Federal Reserve announcement is associated with a 42 basis point increase in the 10-year forward real rate."
+     ]
+    },
+    {
+     "h": "Analytical framework: From real rate change to relative price change",
+     "t": [
+      "Decompose the nominal yield into the real rate and breakeven inflation; only the real component directly enters the equity duration discount rate.",
+      "For each portfolio (growth and value), write down an explicit long-term growth assumption g and an equity risk premium, and calculate the implied duration of 1 ÷ (r − g).",
+      "Estimate the approximate shock effect by multiplying duration by the rate change, and for large shocks, use direct price calculation to avoid ignoring convexity.",
+      "Evaluate the result against evidence: The calculated sensitivity is a theoretical bound, not a forecast; changes in relative valuation and market sentiment can amplify or neutralize it."
+     ]
+    },
+    {
+     "h": "Example using today's data: A 28 basis point shock on two hypothetical portfolios",
+     "t": [
+      "Step 1, yield decomposition: The 2.84% real yield plus 2.16% breakeven inflation equals 5.00%, which is close to the 5.02% nominal yield recorded on the site (the difference arises from date discrepancies).",
+      "Step 2, discount rate: With a hypothetical equity risk premium of 4%, the real discount rate r is 2.84 + 4, or 6.84%. We assume a long-term real growth of 1% for the value portfolio and 4% for the growth portfolio (both hypothetical).",
+      "Step 3, implied duration: For the value portfolio, 1 ÷ (6.84% − 1%) is about 17.12 years, and for the growth portfolio, 1 ÷ (6.84% − 4%) is about 35.21 years; the growth portfolio's duration is nearly double.",
+      "Step 4, shock: A 28 basis point increase in the real yield (the same jump since the beginning of November) brings the discount rate to 7.12%. The price coefficient for the value portfolio reaches 16.34 and for the growth portfolio 32.05.",
+      "Step 5, result: The value portfolio has a theoretical decline of about 4.58% and the growth portfolio about 8.97%; the gap is about 4.39 percentage points. The linear approximation (duration × 0.28) gives 4.79% and 9.86% respectively, which overstates the effect due to convexity.",
+      "These numbers only show the mechanical effect of the discount rate. This same week, the Nasdaq 100 rose despite the high 10-year yield; this means that changes in earnings expectations and market sentiment can mask the rate effect."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The Gordon model is very sensitive to the r − g assumption; when g approaches r, the duration and calculated decline become explosive. Always build multiple scenarios for g and the risk premium.",
+      "The \"growth\" or \"value\" label of indices is not a substitute for actual duration; index composition changes and B/M is only a crude measure of duration.",
+      "Timing the rotation between growth and value based on rate forecasts has no solid backing in existing evidence. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have decomposed the nominal yield into the real rate and breakeven inflation.",
+    "You have written the g and risk premium assumptions explicitly and labeled them as hypothetical.",
+    "You have measured the shock effect using both linear approximation and direct calculation.",
+    "You have read the result alongside relative valuation and market sentiment.",
+    "You have ensured all data dates are the same or noted their differences."
+   ],
+   "mistakes": [
+    "Using the nominal yield instead of the real rate to measure growth stock sensitivity.",
+    "Equating duration with B/M or index style labels.",
+    "Directly generalizing theoretical sensitivity to forecast next week's price.",
+    "Ignoring convexity in large rate shocks."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "The weighted average time of receiving a stock's cash flows; a measure of a stock's price sensitivity to changes in the discount rate."
+    ],
+    [
+     "Real Yield",
+     "The yield on inflation-protected bonds or nominal yield minus expected inflation; the base rate for discounting real cash flows."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and inflation-protected bond yields of the same maturity; a market-based estimate of future average inflation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی گۆڕانکارییەکانی سوودی ڕاستەقینە لەسەر پشکەکانی گەشە لە بەرامبەر پشکەکانی بەهادا",
+   "dek": "پەروەردەی کەمکردنەوەی ئەوەی بۆچی پشکەکانی گەشە، وەک قەرزە درێژخایەنەکان، هەستیارترن بەرامبەر سوودی ڕاستەقینە؛ بە مۆدێلی ماوەی پشک (دیرش)، بەڵگەکانی توێژینەوە و ژمێرکارییەکی هەنگاو بە هەنگاو لەسەر سوودی ڕاستەقینەی 10 ساڵەی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی ڕاستەقینەی نزیکەی 3 سەد و گەڕانەوەی پشکەکانی بەها",
+     "t": [
+      "سوودی ڕاستەقینەی قەرزە 10 ساڵییە تورم-تەوەرەکانی ئەمەریکا (TIPS) لە ڕاپۆرتی 6ی کانوونی یەکەمدا گەیشتە 2.90 سەد و لە سەرەتای تشرینی دووەمەوە 28 خاڵی بنکەیی بەرز بووەوە؛ لە هەمان کاتدا سوودی ناسمی 10 ساڵە 5.01 سەد و هەڵاوسانی سەر بە سەر 2.11 سەد بوو. داتا نوێیەکانی FRED سوودی ڕاستەقینەی 10 ساڵە لە 18ی کانوونی یەکەمدا بە 2.84 سەد و هەڵاوسانی سەر بە سەری 10 ساڵە لە 22ی کانوونی یەکەمدا بە 2.16 سەد پیشان دەدەن.",
+      "لە بازاڕی پشکدا، پێوەرەی Russell 1000 Value زیاتر لە 28 خاڵی سەدی لە Russell 1000 Growth پێش کەوتووە، لە کاتێکدا ڕێژەی نرخ بە قازانجی بەها (17.0) تەنها 5.0 سەد نزمترە لە گەشە (17.9). هاوکات، ناسداک 100 لە هەفتەی کۆتایی هاتوو لە 18ی کانوونی یەکەمدا 5.8 سەد گەشەی کرد، لەگەڵ ئەوەی سوودی 10 ساڵە 4.98 سەد بوو؛ داتاکانی ماڵپەڕەکە گەشەی هەفتانەی 7.5 سەدی ناسداک 100 و 5.22 سەدی S&P 500یان تۆمار کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: ماوەی پشک (دیرش) و سوودی داشکاندنی ڕاستەقینە",
+     "t": [
+      "بەهای پشکێک، بەهای ئێستای قەزافی پارەی داهاتووە. هەرچەندە پشکی زیاتر لەم قەزافیانە لە ساڵانی دووردا بێت، ماوەی پشکەکە (Equity Duration) درێژترە و هەستیاریی نرخ بەرامبەر سوودی داشکاندن زیاترە. پشکەکانی گەشە، کە بەشێکی گەورەی بەهایان بەستراوەتەوە بە قازانجەکانی داهاتوو، ڕەفتارێکی هاوشێوەی قەرزە درێژخایەنەکان هەیە.",
+      "لە مۆدێلی ئاسانی گۆردۆندا، نرخ گونجاوە لەگەڵ 1 ÷ (r − g) کە تێیدا r سوودی داشکاندن و g گەشەی درێژخایەنی قەزافی پارەیە؛ و ماوەی پشکەکە بە نزیکەیی هەمان 1 ÷ (r − g)ـیە. لەبەر ئەوەی سوودی ناسمی لە سوودی ڕاستەقینە و هەڵاوسان دروست دەبێت و قەزافی پارەی کۆمپانیاکانیش تا ڕادەیەک لەگەڵ هەڵاوساندا گەشە دەکەن، گۆڕاوی سەرەکی بۆ بەهایۆکی، سوودی ڕاستەقینەیە.",
+      "ڕێژەی بەهای دەفتەری بە بازاڕ (B/M) تەنها پێوەرێکی خاوی ماوەی پشکە؛ دوو پشک بە B/Mـی هاوشێوە دەتوانن ماوەی پشکی زۆر جیاوازیان هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ماوەی پشک، هەستەوەرەکانی بازاڕ و پەیوەندیی نەگیرفاو لەگەڵ سوودەکان",
+     "t": [
+      "دەچو، ئێسلۆن و سولەیمان (2004) پیشانیان دا کە ناسەقامگیری و بێتای پشکەکان هەردووکیان لەگەڵ ماوەی پشکدا پەیوەندییەکی ئەرێنییان هەیە و پێوەری وردتری ماوەی پشک، هۆکاری B/Mی فاما-فرنچ لە گەڕانەوەی پشکەکاندا دەپۆشێت.",
+      "وێبەر (2018) دۆزیەوە کە پشکەکانی خاوەن ماوەی بەرزی قەزافی پارە مانگانە 1.10 سەد کەمتر لە پشکەکانی کورتباو گەڕانەوە دەدەن، مۆدێلە هۆکارییەکان تەنها 50 سەدی ئەم کەلێنە ڕوون دەکەنەوە و ئەم جیاوازییە لە دوای قۆناغەکانی هەستی بەرزی وەبەرهێنەرانەوە سێ هێندە گەورەترە.",
+      "لە بەرامبەردا، مالۆنی و مۆسکۆڤیتز (2021) جەختیان لەوە کردەوە کە پەیوەندیی بەها و سوودی قەرز لە ڕووی تیۆرییەوە نادیارە، گرێبەستە تاقیکارییەکان مامناوەند و نەگیرفاون و ڕێبازەکانی کاتدانانی هۆکاری بەها لەسەر بنەمای ئاماژەکانی سوودی قەرز ئەگەر هەیە کارکردنیان لاواز بێت. ئارنوت و هاوکارانیش (2021) دابەزینی 55 سەدی هۆکاری HML تا ناوەڕاستی 2020ی بە سەرەکی گەڕاندەوە بۆ دابەزینی بەهایۆکی ڕێژەیی و پشتگوێخستنی سامانی نەبیندراو.",
+      "ڕێڕەوی گواستنەوەی سیاسەتی دراوی بۆ سوودی ڕاستەقینەش تەواو نییە: هەنسۆن و ستەین (2015) پیشانیان دا کە بەرزبوونەوەی 100 خاڵی بنکەیی سوودی ناسمی 2 ساڵە لە ڕۆژی راگەیاندنی بڕیاری فیدراڵی ڕێزەو لەگەڵ بەرزبوونەوەی 42 خاڵی بنکەیی سوودی ڕاستەقینەی داهاتووی 10 ساڵەدا هاوڕێیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە گۆڕانی سوودی ڕاستەقینە تا گۆڕانی نرخی ڕێژەیی",
+     "t": [
+      "سوودی ناسمی شیکار بکە بۆ سوودی ڕاستەقینە و هەڵاوسانی سەر بە سەر؛ تەنها بەشی ڕاستەقینە بە شێوەیەکی ڕاستەوخۆ دەچێتە ناو سوودی داشکاندنی ماوەی پشکەوە.",
+      "بۆ هەر سەبەتەیەک (گەشە و بەها) مەرجێکی گەشەی درێژخایەنی g و قەرەبووی مەترسیی پشک بە ڕوونی بنووسە و ماوەی پشکی تێوەگلاوی 1 ÷ (r − g) هەژمار بکە.",
+      "کاریگەریی نزیکەی شۆکەکە بە ماوەی پشک لێکدراوی گۆڕانی سوود هەڵسەنگێنە و بۆ شۆکە گەورەکان ژمێرکاری ڕاستەوخۆی نرخ بەکاربهێنە تاوەکو چەماوەیی (convexity) لانەچێت.",
+      "ئەنجامەکە لەگەڵ بەڵگەکاندا هەڵسەنگێنە: هەستیاریی هەژمارکراو سنورێکی تیۆرییە، نەک پێشبینی؛ گۆڕانی بەهایۆکی ڕێژەیی و هەستەوەرەکانی بازاڕ دەتوانن بەهێزی بکەن یان پووچەڵی بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شۆکی 28 خاڵی بنکەیی لەسەر دوو سەبەتەی مەفرض",
+     "t": [
+      "هەنگاوی 1، شیکردنەوەی گەڕانەوە: سوودی ڕاستەقینەی 2.84 سەد لەگەڵ هەڵاوسانی سەر بە سەری 2.16 سەد یەکسانە بە 5.00 سەد کە لەگەڵ سوودی ناسمی 5.02 سەدی تۆمارکراو لە ماڵپەڕەکەدا نزیکە (جیاوازییەکە لە ئەنجامی جیاوازی مێژووەکانەوەیە).",
+      "هەنگاوی 2، سوودی داشکاندن: بە قەرەبووی مەترسیی پشکی مەفرض 4 سەد، سوودی داشکاندنی ڕاستەقینەی r یەکسانە بە 2.84 + 4 واتە 6.84 سەد. گەشەی ڕاستەقینەی درێژخایەنی سەبەتەی بەها بە 1 سەد و سەبەتەی گەشە بە 4 سەد دەزانین (هەردووکیان مەفرضن).",
+      "هەنگاوی 3، ماوەی پشکی تێوەگلاو: بۆ سەبەتەی بەها 1 ÷ (6.84% − 1%) واتە بە نزیکەیی 17.12 ساڵ و بۆ سەبەتەی گەشە 1 ÷ (6.84% − 4%) واتە بە نزیکەیی 35.21 ساڵ؛ ماوەی پشکی سەبەتەی گەشە بە نزیکەیی دوو هێندەیە.",
+      "هەنگاوی 4، شۆک: بەرزبوونەوەی 28 خاڵی بنکەیی سوودی ڕاستەقینە (هەمان بازدان لە سەرەتای تشرینی دووەمەوە) سوودی داشکاندن دەگەیەنێتە 7.12 سەد. ضریبی نرخی سەبەتەی بەها دەگاتە 16.34 و سەبەتەی گەشە دەگاتە 32.05.",
+      "هەنگاوی 5، ئەنجام: سەبەتەی بەها بە نزیکەیی 4.58 سەد و سەبەتەی گەشە بە نزیکەیی 8.97 سەد دابەزینی تیۆرییان هەیە؛ کەلێنەکە بە نزیکەیی 4.39 خاڵی سەدییە. نزیککردنەوەی هێڵی (ماوەی پشک × 0.28) بە ڕیزبەندی 4.79 و 9.86 سەد دەدات کە بەهۆی چەماوەییەوە کاریگەرییەکە زیاتر لە ڕاستی پیشان دەدات.",
+      "ئەم ژمارانە تەنها کاریگەریی میکانیکیی سوودی داشکاندن پیشان دەدەن. لە هەمان هەفتەدا ناسداک 100 سەرەڕای سوودی بڵندی 10 ساڵە گەشەی کرد؛ واتە گۆڕانی چاوەڕوانیی قازانج و هەستەوەرەکانی بازاڕ دەتوانن کاریگەریی سوود بشارنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدوور بگریت",
+     "t": [
+      "مۆدێلی گۆردۆن زۆر هەستیارە بەرامبەر مەرجی r − g؛ کاتێک g نزیک دەبێتەوە لە r، ماوەی پشک و دابەزینی هەژمارکراو تەقینەوەیی دەبن. هەمیشە چەند سیناریۆیەک بۆ g و قەرەبووی مەترسی دروست بکە.",
+      "نیشانەی «گەشە» یان «بەها»ی پێوەرەکان شوێنبیری ماوەی پشکی ڕاستەقینە ناگرێتەوە؛ تێکەڵەی پێوەرەکان دەگۆڕێت و B/M تەنها پێوەرێکی خاوی ماوەی پشکە.",
+      "کاتدانانی زڤڕین لە نێوان گەشە و بەهادا لەسەر بنەمای پێشبینیی سوودەکان لە بەڵگە بەردەستەکاندا پشتگیرییەکی بەهێزی نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی ناسمی ت بۆ سوودی ڕاستەقینە و هەڵاوسانی سەر بە سەر شیکار کردووە.",
+    "مەرجەکانی g و قەرەبووی مەترسی بە ڕوونی و بە نیشانەی مەفرضەوە نووسیوە.",
+    "کاریگەریی شۆکەکەت هەم بە نزیککردنەوەی هێڵی و هەم بە ژمێرکاریی ڕاستەوخۆ هەڵسەنگاندووە.",
+    "ئەنجامەکەت لە تەنیشت بەهایۆکیی ڕێژەیی و هەستەوەرەکانی بازاڕەوە خوێندووەتەوە.",
+    "مێژووی هەموو داتاکانت یەکخستووە یان جیاوازییەکەیان ئاماژە پێ کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی سوودی ناسمی لە شوێنی سوودی ڕاستەقینە بۆ هەڵسەنگاندنی هەستیاریی پشکەکانی گەشە.",
+    "یەکخستنی ماوەی پشک لەگەڵ B/M یان نیشانەی شێوازی پێوەر.",
+    "فراوانکردنی ڕاستەوخۆی هەستیاریی تیۆری بۆ پێشبینیی نرخی هەفتەی داهاتوو.",
+    "پشتگوێخستنی چەماوەیی لە شۆکە گەورەکانی سووددا."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "ناوەندی کێشکراوی کاتی وەرگرتنی قەزافی پارەی پشک؛ پێوەری هەستیاریی نرخی پشک بەرامبەر گۆڕانی سوودی داشکاندن."
+    ],
+    [
+     "Real Yield",
+     "سوودی قەرزە تورم-تەوەرەکان یان سوودی ناسمی کەمتر لە هەڵاوسانی چاوەڕوانکراو؛ سوودی بنکەیی داشکاندنی قەزافی پارەی ڕاستەقینە."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی سوودی قەرزە ناسمییەکان و تورم-تەوەرە هاوماوەکان؛ هەڵسەنگاندنێکی بازاڕی بۆ هەڵاوسانی ناوناوەندی داهاتوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2143,5 +2313,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:11+00:00"
+  }
  }
 }

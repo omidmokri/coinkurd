@@ -434,6 +434,182 @@
      "دوره‌های نادر و پیاپی زیان شدید استراتژی مومنتوم که معمولاً پس از افت بازار و در نوسان بالا رخ می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Signal Filtering Strategies with Risk-Adjusted Metrics",
+   "dek": "Learn how to screen trading signals rather than accepting every one, using risk-adjusted metrics such as the expected return-to-volatility ratio, inverse volatility weighting, and the deflated Sharpe ratio, and test these filters on today's VIX and Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: A 52% Drop in the VIX in One Month and the Changing Meaning of Signals",
+     "t": [
+      "The Cboe Volatility Index (VIX) closed at approximately 26 on December 10, with its recent peak reaching roughly 36 on November 20, whereas its 12-month average has been reported at around 18.5. In other words, just two weeks ago the market was in a zone of \"high fear.\"",
+      "Since then the picture has shifted: the S&P 500 closed the week ending December 19 up 3.33 percent at 7301.33, and the VIX dropped to 17.39. According to site data, the S&P 500 closed at 7349.16 on December 21, and the VIX registered 17.0 units, recording a −30.92 percent change over one week and a −52.63 percent change over one month.",
+      "This turnaround followed a correction that brought the S&P 500 down 11.6 percent from its October 6 record through November 20. In the crypto market as well, Bitcoin stands at $48033.77, with a −21.6 percent return over one month and a −45.8 percent return over one year; that is, its one-month movement range has been 21.6 percent. The practical question is: Does a signal issued when the VIX is 26 hold the same value as one issued when the VIX is 17?"
+     ]
+    },
+    {
+     "h": "Concept: Raw Signal vs. Risk-Adjusted Signal",
+     "t": [
+      "A raw signal only tells the direction and magnitude of the expected movement. The risk-adjusted filter divides that expectation by the expected volatility over the signal horizon; that is, instead of asking \"How much profit?\", it asks \"How much profit per unit of risk?\". This is the exact logic of the Sharpe ratio applied at the single-signal level.",
+      "Signal-to-Noise Ratio: The expected return of the signal divided by the expected standard deviation of the price over the holding horizon. If this ratio falls below a predetermined threshold, the signal is discarded.",
+      "Volatility Scaling: An accepted signal is executed with a size that is inversely proportional to the forecasted volatility; Moreira and Muir demonstrated that this raises the Sharpe ratio because volatility changes are not offset by proportional changes in expected return.",
+      "Market Regime Filter: Certain signals systematically perform worse in specific regimes (following market declines and during high volatility) and should be scaled down or eliminated in those regimes.",
+      "Statistical Reliability of the Metric Itself: The Sharpe ratio is an estimate subject to statistical error, and when testing numerous signals, an adjustment must be made for multiple testing."
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility Management, Momentum Crashes, and Sharpe Ratio Inflation",
+     "t": [
+      "Moreira and Muir (Journal of Finance) showed that managed portfolios that take less risk in high volatility generate large alphas and significantly increase the Sharpe ratio of factors. Barroso and Santa-Clara (Journal of Financial Economics) also found that the risk of the momentum strategy is highly variable and predictable over time, and managing it practically eliminates crashes and roughly doubles the Sharpe ratio.",
+      "Daniel and Moskowitz (Journal of Financial Economics) showed that momentum crashes are somewhat predictable: they occur in panic states, following market declines, and in high volatility, coinciding with market rebounds. A dynamic strategy relying on forecasting the mean and variance of momentum approximately doubled the alpha and Sharpe ratio of the static version.",
+      "On the validation side, Lo (Financial Analysts Journal) demonstrated that the autocorrelation of monthly returns can upwardly bias the annualized Sharpe ratio by up to 65 percent. Harvey and Liu argued that a fixed 50 percent fraction for multiple testing is erroneous and that this fraction is non-linear: overly lenient for small Sharpe ratios (less than 0.4) and overly strict for large ones (greater than 1.0). Bailey and López de Prado also proposed the Deflated Sharpe Ratio to correct for selection bias and the non-normality of returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Stage Signal Filtering Funnel",
+     "t": [
+      "Stage One, Normalization: Convert annualized implied volatility to the signal horizon. Because variance grows linearly with time, volatility scales with the square root of time; for a three-month horizon (one-quarter of a year), the annualized volatility is divided by 2.",
+      "Stage Two, Threshold: Divide the expected return of the signal by the horizon volatility and retain only signals that exceed a fixed threshold established prior to testing. Do not alter the threshold after seeing the results, otherwise the filter itself becomes a source of overfitting.",
+      "Stage Three, Sizing: Execute the accepted signal with a weight of \"target volatility divided by forecasted volatility\"; this is the exact mechanism that improved the Sharpe ratio in the research of Moreira and Muir and Barroso and Santa-Clara.",
+      "Stage Four, Regime Filter: For trend signals, treat the combination of \"prior market decline + high volatility + beginning of a rebound\" as a high-risk regime and reduce the size.",
+      "Adjust any Sharpe ratio improvement gained from adding a filter by the number of filters tested; ten filters tested and one selected is not equivalent to a single predetermined filter."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: One Signal, Two Volatility Regimes",
+     "t": [
+      "Step 1: Estimate the three-month implied volatility of the S&P 500 from the VIX. With the VIX at 17 on December 21, the horizon volatility is 8.5 percent; with the VIX around 26 on December 10, this figure was 13 percent.",
+      "Step 2: Assume a hypothetical signal forecasts a 4 percent expected return for three months and our hypothetical threshold is 0.4. Today's signal-to-noise ratio is 0.47 and the signal is accepted; that same signal on December 10 had a ratio of 0.31 and would have been discarded.",
+      "Step 3: With a hypothetical target volatility of 15 percent and a hypothetical account of $10000, today's weight is 0.88 and the position size is $8824; at a VIX around 26, the weight would be 0.58 and the size $5769. That means the exact same signal in the high-volatility regime would receive about two-thirds of the size.",
+      "Step 4: That same 4 percent target on Bitcoin against a one-month movement of 21.6 percent yields a ratio of approximately 0.19; meaning the signal target is less than one-fifth of the normal one-month movement, and without risk adjustment, the result would largely be noise.",
+      "Step 5: If the backtest of this filter over four years of hypothetical data yields a Sharpe ratio of 0.8 and part of it stems from autocorrelation, with the maximum 65 percent inflation reported by Lo, the true ratio could be 0.48. The approximate t-statistic (Sharpe ratio multiplied by the square root of four years) comes out to 0.96, which is far below the conventional significance level of 2."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The VIX is the thirty-day implied volatility of the stock index, not the volatility of a specific stock or cryptocurrency; using it to filter Bitcoin signals without a volatility metric specific to that asset drastically overestimates the signal-to-noise ratio.",
+      "The rapid decline of the VIX following a panic period is precisely the regime in which Daniel and Moskowitz documented momentum crashes; a filter that only looks at the current level of volatility and ignores the trajectory conceals this risk.",
+      "Inverse volatility weighting in illiquid markets increases position size precisely when liquidity may suddenly dry up; place a cap on the weight.",
+      "Do not report backtested Sharpe ratios without a deduction for multiple testing and autocorrelation. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you converted annualized volatility to the signal horizon?",
+    "Is the signal-to-noise ratio threshold established prior to testing?",
+    "Is the position size calculated using the target volatility and weight cap?",
+    "Has the market regime (prior decline, high volatility, beginning of rebound) been evaluated?",
+    "Has the Sharpe ratio been adjusted for autocorrelation and the number of tests?"
+   ],
+   "mistakes": [
+    "Accepting all signals with a fixed size, regardless of the volatility regime.",
+    "Using stock index implied volatility for another asset such as Bitcoin.",
+    "Adjusting the filter threshold after viewing backtest results.",
+    "Reporting raw Sharpe ratios without the t-statistic and multiple-selection adjustment."
+   ],
+   "terms": [
+    [
+     "Volatility Scaling",
+     "Adjusting position size inversely to forecasted volatility so that the risk of each signal remains approximately constant."
+    ],
+    [
+     "Deflated Sharpe Ratio",
+     "A Sharpe ratio corrected for selection bias in multiple tests and the non-normality of returns."
+    ],
+    [
+     "Momentum Crash",
+     "Rare and consecutive periods of severe losses in the momentum strategy that typically occur following market declines and in high volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژەکان بە پێوەرەکانی مەترسیی ڕێکخراو",
+   "dek": "فێربە چۆن لە جیاتی قبوڵکردنی هەر ئاماژەیەکی بازرگانی، بە پێوەرەکانی مەترسیی ڕێکخراو وەک ڕێژەی قازانجی چاوەڕوانکراو بۆ گۆڕانکاری، کێشکردنی پێچەوانەی گۆڕانکاری و ڕێژەی شارپی ڕێکخراو، ئاماژەکان بپاڵێویت و ئەم پاڵێورانە لەسەر داتای ئەمڕۆی پێنوێنی VIX و بیتکۆین تاقی بکەیتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی 52 لەسەدی VIX لە یەک مانگدا و گۆڕانی واتای ئاماژەکان",
+     "t": [
+      "پێنوێنی ترسی بازاڕی پشکەکانی ئەمریکا (VIX) لە 10ی کانوونی یەکەم بە نزیکەی 26 داخرا و لوتکەی ئەم دواییەی بە نزیکەی 36 لە 20ی تشرینی دووەم بوو؛ لە کاتێکدا تێکڕای 12 مانگەی ئەم پێنوێنە بە نزیکەی 18.5 ڕاگەیەندراوە. بە واتایەکی تر، تەنها دوو هەفتە لەمەوبەر بازاڕ لە ناوچەی «ترسی بەرز»دا بوو.",
+      "لەو کاتەوە دیمەنەکە گۆڕاوە: S&P 500 هەفتەی کۆتاییهاتوو بە 19ی کانوونی یەکەم بە 3.33 لەسەد گەشە بە 7301.33 داخرا و VIX گەیشتە 17.39. بەپێی داتای ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 داخرا و VIX بە 17.0 یەکە، گۆڕانی −30.92 لەسەد لە یەک هەفتە و −52.63 لەسەد لە یەک مانگدا تۆمار کردووە.",
+      "ئەم گۆڕانکارییە دوای ڕاستکردنەوەیەک ڕوویدا کە S&P 500ی لە تۆماری 6ی تشرینی یەکەم تا 20ی تشرینی دووەم 11.6 لەسەد دابەزاند. لە بازاڕی کریپتۆشدا بیتکۆین بە 48033.77 دۆلار، قازانجی −21.6 لەسەد لە یەک مانگ و −45.8 لەسەد لە یەک ساڵدا هەیە؛ واتە مەودای جوڵەی یەک مانگەی 21.6 لەسەد بووە. پرسیاری کردەیی ئەوەیە: ئایا ئەو ئاماژەیەی لە VIX یەکسان بە 26 دەرچووە لەگەڵ ئەو ئاماژەیەی لە VIX یەکسان بە 17 دەرچووە، هەمان بەهایان هەیە؟"
+     ]
+    },
+    {
+     "h": "چەمک: ئاماژەی خاو بەرامبەر ئاماژەی مەترسیی ڕێکخراو",
+     "t": [
+      "ئاماژەی خاو تەنها ئاڕاستە و قەبارەی جوڵەی چاوەڕوانکراو دەڵێت. پاڵێوری مەترسیی ڕێکخراو هەمان چاوەڕوانی دابەش دەکات بەسەر گۆڕانکاریی چاوەڕوانکراو لە ئاسۆی ئاماژەکەدا؛ واتە لە جیاتی «چەند قازانج؟» دەپرسێت «بەرامبەر هەر یەکەیەک مەترسی، چەند قازانج؟». ئەمە هەمان لۆژیکی ڕێژەی شارپ (Sharpe Ratio)ە کە لە ئاستی تاک-ئاماژەدا بەکاردێت.",
+      "ڕێژەی ئاماژە بۆ ژاوەژاو: قازانجی چاوەڕوانکراوی ئاماژە دابەش بە لادانی پێوانەیی چاوەڕوانکراوی نرخ لە ئاسۆی هەڵگرتندا. ئەگەر ئەم ڕێژەیە لە ئاستێکی دیاریکراوی پێشوەختە کەمتر بێت، ئاماژەکە دەسڕدرێتەوە.",
+      "کێشکردنی پێچەوانەی گۆڕانکاری (Volatility Scaling): ئاماژەی قبوڵکراو بە قەبارەیەک جێبەجێ دەکرێت کە لەگەڵ گۆڕانکاریی پێشبینیکراو پەیوەندیی پێچەوانەی هەیە؛ مۆرێرا و مویر نیشانیان دا ئەم کارە لەبەر ئەوە ڕێژەی شارپ بەرز دەکاتەوە کە گۆڕانکارییەکانی گۆڕانکاری بە گۆڕانێکی گونجاو لە قازانجی چاوەڕوانکراودا قەرەبوو ناکرێتەوە.",
+      "پاڵێوری دۆخی بازاڕ: هەندێک ئاماژە لە دۆخی تایبەتدا (دوای دابەزینی بازاڕ و لە گۆڕانکاریی بەرزدا) بە شێوەیەکی سیستماتیک خراپتر کار دەکەن و دەبێت لەو دۆخانەدا بچووک بکرێنەوە یان بسڕدرێنەوە.",
+      "متمانەی ئاماریی خودی پێوەرەکە: ڕێژەی شارپ خەمڵاندنێکە بە هەڵەی ئاماری و لە ئەگەری تاقیکردنەوەی ئاماژەی زۆردا، دەبێت بۆ هەڵبژاردنی فرەیی ڕێک بخرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بەڕێوەبردنی گۆڕانکاری، داڕمانی مۆمێنتەم و تورمی ڕێژەی شارپ",
+     "t": [
+      "مۆرێرا و مویر (Journal of Finance) نیشانیان دا پۆرتفۆلیۆ بەڕێوەبراوەکانی کە لە گۆڕانکاریی بەرزدا مەترسیی کەمتر وەردەگرن، ئاڵفای گەورە بەرهەم دەهێنن و ڕێژەی شارپی فاکتەرەکان بە شێوەیەکی بەرچاو بەرز دەکەنەوە. بارۆسۆ و سانتا-کلارا (Journal of Financial Economics)یش بۆیان دەرکەوت مەترسیی ستراتیژیی مۆمێنتەم بە درێژایی کات زۆر گۆڕاو و پێشبینیکراوە و بەڕێوەبردنی بە کردەیی داڕمانەکان دەسڕێتەوە و ڕێژەی شارپ بە نزیکەیی دوو هێندە دەکات.",
+      "دانیێل و ماسکۆویتز (Journal of Financial Economics) نیشانیان دا داڕمانەکانی مۆمێنتەم تا ڕادەیەک پێشبینیکراون: لە دۆخی ترسدا، دوای دابەزینی بازاڕ و لە گۆڕانکاریی بەرزدا ڕوودەدەن و هاوکات لەگەڵ گەڕانەوەی بازاڕدان. ستراتیژیی دینامیکی کە پشت بە پێشبینیکردنی تێکڕا و ڤاریانسی مۆمێنتەم دەبەستێت، ئاڵفا و ڕێژەی شارپی وەشانی جێگیری بە نزیکەیی دوو هێندە کردووە.",
+      "لە لایەنی پشتڕاستکردنەوەدا، لۆ (Financial Analysts Journal) نیشانی دا خۆبەستەیی قازانجە مانگانەکان دەتوانێت ڕێژەی شارپی ساڵانە تا 65 لەسەد زیاتر لە ڕاستی نیشان بدات. هارڤی و لیو مشتومڕیان کرد کە بڕینی جێگیری 50 لەسەد بۆ تاقیکردنەوە فرەییەکان هەڵەیە و ئەم بڕینە نا-هێڵییە: بۆ ڕێژەی شارپی بچووک (کەمتر لە 0.4) زۆر نەرمە و بۆ ڕێژە گەورەکان (زیاتر لە 1.0) زۆر توندە. بەیلی و لۆپێز دێ پرادۆش ڕێژەی شارپی دابەزێنراو (Deflated Sharpe Ratio)یان بۆ ڕاستکردنەوەی لایەنگریی هەڵبژاردن و نا-ئاساییبوونی قازانجەکان پێشنیار کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: قووچی سێ قۆناغی پاڵێوری ئاماژە",
+     "t": [
+      "قۆناغی یەکەم، ئاساییکردنەوە: گۆڕانکاریی تێگەیشتراوی ساڵانە بۆ ئاسۆی ئاماژە بگۆڕە. چونکە ڤاریانس لەگەڵ کات بە هێڵی گەشە دەکات، گۆڕانکاری بە ڕەگی کات پێوانە دەکرێت؛ بۆ ئاسۆی سێ مانگە (چارەکێکی ساڵ) گۆڕانکاریی ساڵانە بەسەر 2 دابەش دەکرێت.",
+      "قۆناغی دووەم، ئاستی دیاریکراو: قازانجی چاوەڕوانکراوی ئاماژە دابەش بە گۆڕانکاریی ئاسۆ بکە و تەنها ئەو ئاماژانە بهێڵەرەوە کە لە ئاستێکی جێگیری پێش تاقیکردنەوە دیاریکراوە بەرزترن. ئاستەکە دوای بینینی ئەنجامەکان مەگۆڕە، ئەگینا خودی پاڵێورەکە دەبێتە سەرچاوەی زیاد-گونجاندن.",
+      "قۆناغی سێیەم، پێوانەکردن: ئاماژەی قبوڵکراو بە کێشی «گۆڕانکاریی ئامانج دابەش بە گۆڕانکاریی پێشبینیکراو» جێبەجێ بکە؛ ئەمە هەمان میکانیزمە کە لە توێژینەوەی مۆرێرا و مویر و بارۆسۆ و سانتا-کلارادا ڕێژەی شارپی باشتر کرد.",
+      "قۆناغی چوارەم، پاڵێوری دۆخ: بۆ ئاماژە ڕەوتییەکان، تێکەڵەی «دابەزینی پێشووی بازاڕ + گۆڕانکاریی بەرز + دەستپێکی گەڕانەوە» بە دۆخی پڕ مەترسی بزانە و قەبارەکە کەم بکەرەوە.",
+      "هەر باشتربوونێکی ڕێژەی شارپ کە لە زیادکردنی پاڵێور بەدەست دێت، لەگەڵ ژمارەی پاڵێورە تاقیکراوەکان ڕێک بخە؛ دە پاڵێوری تاقیکراو و یەکێکی هەڵبژێردراو، لەگەڵ یەک پاڵێوری پێشوەختە دیاریکراو یەکسان نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک ئاماژە، دوو ڕژێمی گۆڕانکاری",
+     "t": [
+      "هەنگاوی 1: گۆڕانکاریی سێ مانگەی تێگەیشتراوی S&P 500 لە VIX دەخەمڵێنین. بە VIX یەکسان بە 17 لە 21ی کانوونی یەکەم، گۆڕانکاریی ئاسۆ یەکسان بە 8.5 لەسەدە؛ بە VIX نزیکەی 26 لە 10ی کانوونی یەکەم، ئەم ژمارەیە 13 لەسەد بوو.",
+      "هەنگاوی 2: گریمانە بکە ئاماژەیەکی خەیاڵی قازانجی چاوەڕوانکراوی 4 لەسەد بۆ سێ مانگ پێشبینی دەکات و ئاستی خەیاڵیی ئێمە 0.4ە. ڕێژەی ئاماژە بۆ ژاوەژاو ئەمڕۆ 0.47ە و ئاماژەکە قبوڵ دەکرێت؛ هەمان ئاماژە لە 10ی کانوونی یەکەم ڕێژەی 0.31ی هەبوو و دەسڕدرایەوە.",
+      "هەنگاوی 3: بە گۆڕانکاریی ئامانجی 15 لەسەد و هەژماری خەیاڵی 10000 دۆلاری، کێشی ئەمڕۆ 0.88 و قەبارەی پۆستەکە 8824 دۆلارە؛ لە VIX نزیکەی 26 کێشەکە 0.58 و قەبارەکە 5769 دۆلار دەبوو. واتە هەمان ئاماژە لە ڕژێمی پڕ گۆڕانکاریدا نزیکەی دوو لەسەر سێی قەبارەکەی وەردەگرت.",
+      "هەنگاوی 4: هەمان ئامانجی 4 لەسەدی لەسەر بیتکۆین بەرامبەر جوڵەی یەک مانگەی 21.6 لەسەدی، ڕێژەیەکی نزیکەی 0.19ی هەیە؛ واتە ئامانجی ئاماژەکە کەمترە لە یەک لەسەر پێنجی جوڵەی ئاسایی یەک مانگ و بەبێ ڕێکخستنی مەترسی، ئەنجامەکە زیاتر بەرهەمی ژاوەژاو دەبێت.",
+      "هەنگاوی 5: ئەگەر بک-تێستی ئەم پاڵێورە لەسەر چوار ساڵ داتای خەیاڵی ڕێژەی شارپی 0.8 بدات و بەشێکی بەهۆی خۆبەستەییەوە بێت، بە زۆرترین تورمی 65 لەسەد کە لۆ ڕایگەیاندووە، ڕێژەی ڕاستەقینە دەتوانێت 0.48 بێت. ئامارەی tی خەمڵێنراو (ڕێژەی شارپ لێکدانی ڕەگی چوار ساڵ) 0.96 دەبێت کە لە ئاستی متمانەی باوی 2 زۆر کەمترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "VIX گۆڕانکاریی تێگەیشتراوی سی ڕۆژەی پێنوێنی پشکەکانە، نەک گۆڕانکاریی پشکێک یان دراوێکی دیجیتاڵی تایبەت؛ بەکارهێنانی بۆ پاڵێوری ئاماژەی بیتکۆین بەبێ پێوانەی گۆڕانکاریی تایبەت بە هەمان دارایی، ڕێژەی ئاماژە بۆ ژاوەژاو بە توندی زیاد لە پێویست دەخەمڵێنێت.",
+      "دابەزینی خێرای VIX دوای ماوەی ترس، بە وردی ئەو دۆخەیە کە دانیێل و ماسکۆویتز داڕمانی مۆمێنتەمیان تێدا تۆمار کردووە؛ پاڵێورێک کە تەنها ئاستی ئێستای گۆڕانکاری دەبینێت و ڕێڕەوەکە پشتگوێ دەخات، ئەم مەترسییە دەشارێتەوە.",
+      "کێشکردنی پێچەوانەی گۆڕانکاری لە بازاڕە کەم-قوڵەکاندا، قەبارەی پۆستەکە دروست کاتێک گەورە دەکات کە نەقدینەیی لەوانەیە لەناکاو کەم ببێتەوە؛ بۆ کێشەکە بنمیچ دابنێ.",
+      "ڕێژەی شارپی بک-تێست بەبێ بڕین بۆ تاقیکردنەوە فرەییەکان و خۆبەستەیی ڕامەگەیەنە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا گۆڕانکاریی ساڵانەت بۆ ئاسۆی ئاماژە گۆڕیوە؟",
+    "ئایا ئاستی ڕێژەی ئاماژە بۆ ژاوەژاو پێش تاقیکردنەوە دیاریکراوە؟",
+    "ئایا قەبارەی پۆستە بە گۆڕانکاریی ئامانج و بنمیچی کێش هەژمار کراوە؟",
+    "ئایا دۆخی بازاڕ (دابەزینی پێشوو، گۆڕانکاریی بەرز، دەستپێکی گەڕانەوە) لێکۆڵینەوەی بۆ کراوە؟",
+    "ئایا ڕێژەی شارپ بۆ خۆبەستەیی و ژمارەی تاقیکردنەوەکان ڕێکخراوە؟"
+   ],
+   "mistakes": [
+    "قبوڵکردنی هەموو ئاماژەکان بە قەبارەی جێگیر، بەبێ ڕەچاوکردنی ڕژێمی گۆڕانکاری.",
+    "بەکارهێنانی گۆڕانکاریی تێگەیشتراوی پێنوێنی پشکەکان بۆ داراییەکی تر وەک بیتکۆین.",
+    "ڕێکخستنی ئاستی پاڵێور دوای بینینی ئەنجامی بک-تێست.",
+    "ڕاگەیاندنی ڕێژەی شارپی خاو بەبێ ئامارەی t و ڕێکخستنی هەڵبژاردنی فرەیی."
+   ],
+   "terms": [
+    [
+     "Volatility Scaling",
+     "ڕێکخستنی قەبارەی پۆستە بە ڕێژەی پێچەوانەی گۆڕانکاریی پێشبینیکراو تا مەترسیی هەر ئاماژەیەک بە نزیکەیی جێگیر بمێنێتەوە."
+    ],
+    [
+     "Deflated Sharpe Ratio",
+     "ڕێژەی شارپێک کە بۆ لایەنگریی هەڵبژاردن لە تاقیکردنەوە فرەییەکان و نا-ئاساییبوونی قازانجەکان ڕاست کراوەتەوە."
+    ],
+    [
+     "Momentum Crash",
+     "ماوە دەگمەن و یەک لە دوای یەکەکانی زیانی قورسی ستراتیژیی مۆمێنتەم کە بەزۆری دوای دابەزینی بازاڕ و لە گۆڕانکاریی بەرزدا ڕوودەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2170,5 +2346,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:44+00:00"
+  }
  }
 }

@@ -434,6 +434,184 @@
      "هزینهٔ اسپرد و لغزشی که با هر تغییر موقعیت پرداخت می‌شود و از بازده ناخالص کم می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Time-Series Momentum in G10 Currencies: Choosing the Lookback Period and Turnover Costs",
+   "dek": "Theoretical and Practical Guide to Time-Series Momentum in G10 Currencies: Learn how the length of the lookback period determines signal direction, position flip count, and turnover costs, and test this selection on today's EUR, JPY, and GBP data.",
+   "sections": [
+    {
+     "h": "Context: The Eighth Week of Dollar Gains and the Intervention Zone",
+     "t": [
+      "The U.S. dollar is on the verge of its eighth consecutive week of gains, with the dollar index surpassing 106.6 this week. According to an investingLive report, EUR/USD has declined in 13 out of the past 14 weeks (since September)—a rare trend that carries direct implications for trend-following strategies.",
+      "According to the site's data, EUR/USD stands at 1.069 on December 22 with a 1-month return of −2.28% and a 1-year return of −9.14%; GBP/USD stands at 1.2786 with −2.2% and −5.18%; and USD/JPY stands at 161.684 with 1.64% and 3.41%. On December 16, the yen fell below 162 against the dollar, near the July lows when the yen dropped below 163; Al Jazeera recalls that Japan and the U.S. previously coordinated to buy over 15 trillion yen.",
+      "On the monetary policy front, the Bank of Japan raised its rate from 1.25% to 1.50%, and the European Central Bank raised its deposit rate from 2.50% to 2.75%. The simultaneous rate changes and prolonged trends raise the classic question: what period should we use to construct the trend signal, and what cost should we pay to shift it?"
+     ]
+    },
+    {
+     "h": "Concept: Time-Series Signal, Lookback Period, and Turnover",
+     "t": [
+      "In time-series momentum (Time-Series Momentum), each currency is examined independently: a long position is taken if its return in the lookback period is positive, and a short position if negative. This differs from cross-sectional momentum, which ranks currencies relative to one another and is always both long and short.",
+      "Short period (one week to one month): Rapid response to trend changes, but more sign flips and higher turnover.",
+      "Long period (twelve months): More stable signal and lower turnover, but delayed at reversal points.",
+      "Turnover cost: Every sign change moves the position from one unit of buy to one unit of sell, meaning two units of trade and paying the spread and slippage costs twice.",
+      "Carry return: In currencies, part of the return comes from interest rate differentials; Koijen et al. showed that carry predicts returns in both time-series and cross-sectional settings, so it must be separated from the trend effect."
+     ]
+    },
+    {
+     "h": "Research Evidence: Persistence up to Twelve Months and Arbitrage Limits",
+     "t": [
+      "Moskowitz, Ooi, and Pedersen (Journal of Financial Economics, 2012) found significant time-series momentum in equity index, currency, commodity, and bond futures contracts across all 58 liquid instruments studied. Returns persist from 1 to 12 months and partially reverse over longer horizons; a diversified portfolio of these strategies generated substantial abnormal performance and performed best in extreme markets.",
+      "Menkhoff, Sarno, Schmeling, and Schrimpf (Journal of Financial Economics, 2012) found additional return spreads of up to 10% per year between winners and losers in cross-sectional currency momentum, but part of it was explained by transaction costs, and in their view, effective arbitrage limits prevent easy exploitation. They also showed that currency momentum exhibits characteristics very different from carry trading.",
+      "Daniel and Moskowitz (Journal of Financial Economics, 2016) warned that despite positive average returns across asset classes, momentum strategies occasionally experience streaks of consecutive and severe losses that occur during panic states and concurrently with market reversals."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Selecting the Period Using Net Return Criteria",
+     "t": [
+      "For each currency pair, calculate the return sign across several lookback periods (one week, one month, twelve months) and record their agreement or conflict; agreement between periods indicates a stable trend, while conflict indicates a high probability of costly sign changes.",
+      "Count the annual number of sign flips for each period in historical data, multiply it by two (trade units per change) and the cost per unit to obtain the annual turnover cost.",
+      "Select the period based on net return after costs rather than gross return, and do not repeatedly change the period after seeing the results to avoid overfitting.",
+      "Combining multiple periods (e.g., the average sign of three periods) reduces turnover without becoming entirely dependent on a sluggish signal.",
+      "The foreign exchange market is deep with a daily turnover of approximately $9.6 trillion, but trading costs rise during low-liquidity hours and around monetary policy events or interventions; assume costs for those exact conditions."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Three Periods, Three Currencies, Two Costs",
+     "t": [
+      "Step 1: We compare the 1-year monthly average return with the most recent month's return. EUR/USD: −9.14 divided by 12 equals −0.76% per month, whereas the recent month is −2.28%, meaning 3.0 times the average. GBP: −0.43 versus −2.2 (5.12 times). USD/JPY: 0.28 versus 1.64 (5.86 times). In all three, the monthly and annual periods share the same sign, and the recent trend is steeper than the annual average.",
+      "Step 2: The 1-week period for USD/JPY has a return of −0.22% and does not share the same sign as the monthly and annual periods (which are positive); the 1-week signal flips the position right now, whereas the 12-month signal makes no change. For EUR/USD (−0.4) and GBP/USD (−0.3), all three periods share the same sign.",
+      "Step 3: Suppose in historical data, the 1-month period flipped its sign 6 times annually and the 12-month period flipped 2 times (hypothetical numbers), and the cost per trade unit for major currencies is 0.02%. The annual turnover cost is 0.24% versus 0.08%. With a hypothetical gross return of 3% for both, the net return becomes 2.76% versus 2.92%.",
+      "Step 4: If in low-liquidity conditions or around an intervention the cost per unit reaches a hypothetical 0.15%, the annual cost of the 1-month period becomes 1.8% and the net return becomes 1.2%, meaning 60% of the gross return is consumed by turnover; for the 12-month period, the cost is 0.6%.",
+      "Step 5: EUR's decline in 13 out of 14 weeks means 92.86% of the weeks were negative; in such a uniform trend, short and long signals point in the same direction, and the difference between periods appears primarily in costs rather than direction."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Intervention risk: A trend position in USD/JPY near previous intervention levels is vulnerable to a sudden counter-trend spike; previous coordinated yen buying volume exceeded 15 trillion yen.",
+      "Momentum crash: According to Daniel and Moskowitz, severe momentum losses occur concurrently with market reversals; a trend that has persisted for eight weeks is no exception to this rule.",
+      "Conflating trend and carry: Part of the return you attribute to the trend may stem from interest rate differentials; with rate changes in Japan and Europe, this component also changes.",
+      "Sign flip counts and costs in the hypothetical example are illustrative. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated and compared the return sign across multiple lookback periods?",
+    "Have you counted the annual number of sign flips for each period from historical data?",
+    "Have you assumed transaction costs per unit separately for low-liquidity conditions and events?",
+    "Have you selected the period based on net return?",
+    "Have you separated the carry component from the trend component?",
+    "Have you evaluated central bank intervention risk for each currency pair?"
+   ],
+   "mistakes": [
+    "Selecting the shortest period for quick response without calculating turnover costs.",
+    "Equating time-series momentum with cross-sectional momentum.",
+    "Assuming constant transaction costs across all market conditions.",
+    "Ignoring official intervention levels in currencies like the yen."
+   ],
+   "terms": [
+    [
+     "Time-Series Momentum",
+     "Taking a position in the direction of an asset's own past return over a specific period, independently of other assets."
+    ],
+    [
+     "Lookback Period",
+     "The length of the period over which past returns are measured to determine the signal sign."
+    ],
+    [
+     "Turnover Cost",
+     "The spread and slippage cost paid with each position change, deducted from the gross return."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆمێنتۆمی ڕیزەای کاتی لە دراوەکانی G10: هەڵبژاردنی ماوەی گەڕانەوە دواوە و تێچووی سووڕانەوەی مامەڵەکان",
+   "dek": "ڕێنمایی تیۆری و کرداریی مۆمێنتۆمی ڕیزەای کاتی لە دراوەکانی G10: فێر ببە کە چۆن درێژیی ماوەی گەڕانەوە دواوە ئاراستەی نیشاندەر، ژمارەی گۆڕینی پێگەکە و تێچووی سووڕانەوەی مامەڵەکان دەستنیشان دەکات و ئەم هەڵبژاردنە لەسەر داتای ئەمڕۆی یۆرۆ، یێن و پاوەند بپێوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتی: هەفتەی هەشتەمی گەشەی دۆلار و یێن لە ناوچەی دەوەردان",
+     "t": [
+      "دۆلاری ئەمەریکی لە لێواری هەشتەمی هەفتەی بەدوای یەکی گەشەدایە و پاوەند/دۆلار لەم هەفتەیەدا لە 106.6 تێپەڕی. یۆرۆ/دۆلار بەپێی ڕاپۆرتی investingLive لە 13 هەفتە لە 14 هەفتەی ڕابردوودا (لە مانگی سێپتەمبەرەوە) دابەزینی بەخۆیەوە بینیوە؛ ڕەوتێکی دەگمەن کە بۆ ستراتیژە ڕەوتییەکان مانای ڕاستەوخۆی هەیە.",
+      "بەپێی داتای ماڵپەڕەکە، یۆرۆ/دۆلار لە 22ی کانوونی یەکەم لەسەر 1.069ـە بە قازانجی یەک مانگیی −2.28 و یەک ساڵەی −9.14 درصد؛ پاوەند/دۆلار لەسەر 1.2786 بە −2.2 و −5.18 درصد؛ و دۆلار/یێن لەسەر 161.684 بە 1.64 و 3.41 درصد. یێن لە 16ی کانوونی یەکەمدا دابەزی بۆ خوار 162 بەرانبەر بە دۆلار؛ نزیک بە بنی تەممووز کە یێن بۆ خوار 163 دابەزیبوو؛ جەزیرە بیر دەخاتەوە کە ژاپۆن و ئەمەریکا پێشتر بۆ کڕینی زیاتر لە 15 تریلیۆن یێن بە هەماهەنگی کاریان کردووە.",
+      "لە لایەنی سیاسەتی نەخزەییەوە، بانکی ناوەندیی ژاپۆن ڕێژەکەی لە 1.25 بۆ 1.50 درصد و بانکی ناوەندیی ئەورووپا ڕێژەی سوودی سپاردەی لە 2.50 بۆ 2.75 درصد بەرز کردەوە. گۆڕانی هاوکاتی ڕێژەکان و ڕەوتە درێژخایەنەکان، پرسیارە کلاسیکییەکە دەهێنێتە پێشەوە: نیشاندەری ڕەوت بە چ ماوەیەک دروست بکەین و چ تێچوویەک بۆ گواستنەوەکەی بدەین؟"
+     ]
+    },
+    {
+     "h": "چەمک: نیشاندەری ڕیزەای کاتی، ماوەی گەڕانەوە دواوە و سووڕانەوە",
+     "t": [
+      "لە مۆمێنتۆمی ڕیزەای کاتیدا (Time-Series Momentum) هەر دراوێک بە جیا لێکۆڵینەوەی لەسەر دەکرێت: ئەگەر قازانجەکەی لە ماوەی گەڕانەوە دواوەدا (Lookback) ئەرێنی بێت پێگەی کڕین و ئەگەر نەرێنی بێت پێگەی فرۆشتن دەگیرێت. ئەمە جیاوازە لە مۆمێنتۆمی پەڕەڕۆیی کە دراوەکان بەرانبەر بە یەکتری ڕێزبەند دەکات و هەمیشە هەم کڕین و هەم فرۆشتنی تێدایە.",
+      "ماوەی کورتی (یەک هەفتە تا یەک مانگ): کاردانەوەی خێرا بە گۆڕانی ڕەوت، بەڵام گۆڕانی نیشانەی زیاتر و سووڕانەوەی بەرزتر.",
+      "ماوەی درێژ (دوازدە مانگ): نیشاندەری سەقامگیرتر و سووڕانەوەی کەمتر، بەڵام دواکەوتن لە خاڵەکانی گەڕانەوەدا.",
+      "تێچووی سووڕانەوە: هەر گۆڕانێکی نیشانە، پێگەکە لە یەک یەکەی کڕینەوە دەگوازێتەوە بۆ یەک یەکەی فرۆشتن؛ واتە دوو یەکەی مامەڵە و دوو جار پێدانی تێچووی سپرید و خزین.",
+      "قازانجی هەڵگرتن (Carry): لە دراوەکاندا بەشێک لە قازانج لە جیاوازیی ڕێژەی سوودەوە دێت؛ کوێجین و هاوکارانی نیشانیان دا کە هەڵگرتن لە ڕیزەای کاتی و پەڕەڕۆییدا قازانج پێشبینی دەکات، کەواتە دەبێت ئەوە لە کاریگەریی ڕەوت جیا بکرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەقامگیری تا دوازدە مانگ و سنورداربوونی ئاربیتراتژ",
+     "t": [
+      "مۆسکۆڤیتز، ئوویی و پیدرسن (Journal of Financial Economics، 2012) مۆمێنتۆمی ڕیزەای کاتیی ماناداریان لە گرێبەستە ئایندەییەکانی نیشاندەری پشک، دراو، کاڵا و قەواڵەکاندا بۆ هەر یەک لە 58 ئامرازی شلەوەی لێکۆڵینەوەکە دۆزییەوە. قازانجەکان لە یەک تا 12 مانگ سەقامگیر دەبن و لە ماوە درێژخایەنەکاندا تا ڕادەیەک دەگەڕێنەوە دواوە؛ پورتفۆلیۆی هەمەچەشنی ئەم ستراتیژانە قازانجی نائاسایی بەرچاوی هەبوو و لە بازاڕە سنوردارەکاندا باشترین ئاکامی نیشان دا.",
+      "مێنکهۆف، سارنۆ، شێملینگ و شریمپف (Journal of Financial Economics، 2012) لە مۆمێنتۆمی پەڕەڕۆیی دراوەکاندا جیاوازییەکی قازانجی زیادە تا 10 درصد لە ساڵێکدا لە نێوان براوەکان و دۆڕاوەکاندا دۆزییەوە، بەڵام بەشێکی بە تێچووی مامەڵەکان ڕوون دەکرایەوە و بە لای ئەوانەوە سنوردارکردنە کاریگەرەکانی ئاربیتراتژ ڕێگرن لە سوودوەرگرتنی ئاسان لەو بارەیەوە. ئەوان هەروەها نیشانیان دا کە مۆمێنتۆمی دراوی تایبەتمەندییەکی زۆر جیاوازی لە مامەڵەی هەڵگرتن هەیە.",
+      "دانیل و مۆسکۆڤیتز (Journal of Financial Economics، 2016) هۆشداردانیان دا کە ستراتیژە مۆمێنتۆمییەکان سەرەڕای قازانجی تێکڕای ئەرێنی لە چینە جیاوازەکانی دارایی، هەندێک جار زنجیرەیەک زیانی بەدوای یەک و توند ئەزموون دەکەن کە لە دۆخەکانی ترس و هاوکات لەگەڵ گەڕانەوەی بازاڕدا ڕوو دەدەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: هەڵبژاردنی ماوە بە پێوەری قازانجی خاوێن",
+     "t": [
+      "بۆ هەر جووتە دراوێک، نیشانەی قازانج لە چەند ماوەیەکی گەڕانەوە دواوەدا (یەک هەفتە، یەک مانگ، دوازدە مانگ) هەژمار بکە و هاوڕایی یان ناکۆکیی ئەوان تۆمار بکە؛ هاوڕایی ماوەکان نیشانەی ڕەوتی سەقامگیر و ناکۆکی نیشانەی ئەگەری گۆڕانی نیشانە تێچووزۆرەکانە.",
+      "ژمارەی گۆڕینی نیشانەی ساڵانەی هەر ماوەیەکت لە داتای مێژووییدا بشژمێرە و بێخە ئەوە لە دوو (یەکەی مامەڵە لە هەر گۆڕانێکدا) و تێچووی هەر یەکەیەک بدە تا تێچووی ساڵانەی سووڕانەوە بەدەست بێت.",
+      "ماوەکە لەسەر بنەمای قازانجی خاوێن دوای تێچوو هەڵبژێرە، نەک قازانجی ناخاوێن؛ و ماوەکە دوای بینینی ئاکامەکان چەندین جار مەکە بە گۆڕانکاری تیایدا تاوەکوو زیاتردارشتن دروست نەبێت.",
+      "تێکەڵکردنی چەند ماوەیەکی (بۆ نموونە تێکڕای نیشانەی سێ ماوە) سووڕانەوە کەم دەکاتەوە بە بێ ئەوەی بە تەواوی پشت بە نیشاندەری خاو ببەستیت.",
+      "بازاڕی دراو بە سووڕانەوەی ڕۆژانەی نزیکەی 9.6 تریلیۆن دۆلار قووڵە، بەڵام تێچووی مامەڵە لە کاتژمێرە کەمقەرەباڵغەکاندا و دەوروبەری ڕووداوەکانی سیاسەتی نەخزەیی یان دەوەردان بەرز دەبێتەوە؛ تێچووەکە بۆ هەمان دۆخ دابنێ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ ماوە، سێ دراو، دوو تێچوو",
+     "t": [
+      "گامی 1: تێکڕای مانگانەی قازانجی یەک ساڵە لەگەڵ قازانجی مانگی ڕابردوو بەراورد دەکەین. یۆرۆ/دۆلار: −9.14 دابەشکراو بەسەر 12 یەکسانە بە −0.76 درصد لە مانگێکدا، لە کاتێکدا مانگی ڕابردوو −2.28 بووە؛ واتە 3.0 هێندەی تێکڕا. پاوەند: −0.43 بەرانبەر بە −2.2 (5.12 هێندە). دۆلار/یێن: 0.28 بەرانبەر بە 1.64 (5.86 هێندە). لە هەرسێکیاندا، ماوە مانگانە و ساڵانەکان هاونیشانن و ڕەوتی ڕابردوو توندترە لە تێکڕای ساڵانە.",
+      "گامی 2: ماوەی یەک هەفتەیی بۆ دۆلار/یێن قازانجی −0.22 درصدی هەەیە و لەگەڵ ماوە مانگانە و ساڵانەکاندا (ئەرێنی) هاونیشان نییە؛ نیشاندەری یەک هەفتەیی هەر ئێستا پێگەکە دەگێڕێتەوە دواوە، لە کاتێکدا نیشاندەری دوازدە مانگی هیچ گۆڕانکارییەک ناکات. بۆ یۆرۆ/دۆلار (−0.4) و پاوەند/دۆلار (−0.3) هەرسێ ماوەکە هاونیشانن.",
+      "گامی 3: دابنێ کە لە داتای مێژووییدا، ماوەی یەک مانگی ساڵانە 6 جار و ماوەی دوازدە مانگی 2 جار نیشانەی گۆڕیبێت (ژمارەی خەیاڵی) و تێچووی هەر یەکەی مامەڵە بۆ دراوە سەرەکییەکان 0.02 درصد بێت. تێچووی ساڵانەی سووڕانەوە 0.24 درصد بەرانبەر بە 0.08 درصدە. بە قازانجی ناخاوەنی خەیاڵی 3 درصد بۆ هەردووکیان، قازانجی خاوێن دەبێتە 2.76 بەرانبەر بە 2.92 درصد.",
+      "گامی 4: ئەگەر لە دۆخی کەمقەرەباڵغدا یان دەوروبەری دەوەرداندا تێچووی هەر یەکەیەک بگاتە 0.15 درصدی خەیاڵی، تێچووی ساڵانەی ماوەی یەک مانگی دەبێتە 1.8 درصد و قازانجی خاوێن دەبێتە 1.2 درصد، واتە 60 درصدی قازانجی ناخاوێن بۆ سووڕانەوە سەرف دەبێت؛ بۆ ماوەی دوازدە مانگی تێچووەکە 0.6 درصدە.",
+      "گامی 5: دابەزینی یۆرۆ لە 13 هەفتە لە 14 هەفتەدا واتە 92.86 درصدی هەفتەکان نەرێنی بوون؛ لە ڕەوتێکی وەها یەکتەریبدا، نیشاندەری کورتی و درێژی هاوڕەوتن و جیاوازیی ماوەکان سەرەکییانە لە تێچوودا دەردەکەوێت، نەک لە ئاراستەدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "مەترسی دەوەردان: پێگەی ڕەوتی لە دۆلار/یێن لە نزیک ئاستەکانی دەوەردانی پێشوودا، بەرانبەر بە بازدانی لەسەرخۆ دژ بە ڕەوت برینداره؛ کڕینی هەماهەنگی پێشووی یێن زیاتر لە 15 تریلیۆن یێن قەبارەی هەبوو.",
+      "ڕووخانی مۆمێنتۆم: بەپێی دانیل و مۆسکۆڤیتز، زیانە توندەکانی مۆمێنتۆم هاوکات لەگەڵ گەڕانەوەی بازاڕدا ڕوو دەدەن؛ ئەو ڕەوتەی کە هەشت هەفتە بەردەوام بووە، لەم بنەمایە بەدەر نییە.",
+      "تێکەڵکردنی ڕەوت و هەڵگرتن: بەشێک لە قازانج کە دەیخەیتە پاڵ ڕەوت لەوانەیە لە جیاوازیی ڕێژەی سوودەوە بێت؛ بە گۆڕانی ڕێژەکانی ژاپۆن و ئەورووپا، ئەم بەشەش دەگۆڕێت.",
+      "ژمارەکانی گۆڕینی نیشانە و تێچوو لە نموونە خەیاڵییەکاندان. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نیشانەی قازانت لە چەند ماوەیەکی گەڕانەوە دواوەدا هەژمار کردووە و بەراوردت کردووە؟",
+    "ژمارەی گۆڕینی نیشانەی ساڵانەی هەر ماوەیەکت لە داتای مێژووییدا شژماردووە؟",
+    "تێچووی هەر یەکەی مامەڵەت بۆ دۆخی کەمقەرەباڵغ و ڕووداوەکان بە جیا داناوە؟",
+    "ماوەکەت لەسەر بنەمای قازانجی خاوێن هەڵبژاردووە؟",
+    "بەشی هەڵگرتنت لە بەشی ڕەوت جیا کردووەتەوە؟",
+    "مەترسیی دەوەردانی بانکی ناوەندیت بۆ هەر جووتە دراوێک لێکۆڵینەوەی لەسەر کردووە؟"
+   ],
+   "mistakes": [
+    "هەڵبژاردنی کورتترین ماوە لەبەر کاردانەوەی خێرا، بە بێ هەژمارکردنی تێچووی سووڕانەوە.",
+    "یەک دانانی مۆمێنتۆمی ڕیزەای کاتی و پەڕەڕۆیی.",
+    "دانانی تێچووی جێگیری مامەڵە لە هەموو دۆخەکانی بازاڕدا.",
+    "گوێنەدان بە ئاستەکانی دەوەردانی فەرمی لە دراوەکاندا وەک یێن."
+   ],
+   "terms": [
+    [
+     "Time-Series Momentum",
+     "گرتنی پێگە بە ئاراستەی قازانجی ڕابردووی خودی داراییەکە لە ماوەیەکی دیاریکراودا، سەربخۆ لە داراییەکانی تر."
+    ],
+    [
+     "Lookback Period",
+     "درێژیی ئەو ماوەیەی کە قازانجی ڕابردوو بۆ دەستنیشانکردنی نیشانەی نیشاندەر تێیدا دەپێورێت."
+    ],
+    [
+     "Turnover Cost",
+     "تێچووی سپرید و خزین کە لەگەڵ هەر گۆڕانێکی پێگەدا دەدرێت و لە قازانجی ناخاوێن کەم دەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2180,5 +2358,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:58+00:00"
+  }
  }
 }

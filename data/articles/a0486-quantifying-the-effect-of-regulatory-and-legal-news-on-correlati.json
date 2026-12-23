@@ -418,6 +418,94 @@
      "انتقال نوسان از یک بازار به بازار دیگر که در بحران‌ها شدت می‌گیرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Regulatory and Legal News on the Correlation Structure",
+   "dek": "Educational Guide on Quantifying the Impact of Regulatory News on Cryptocurrency Correlation: Learn how to separate the common channel from the idiosyncratic channel using event study, Forbes–Rigobon volatility adjustment, and factor decomposition, and evaluate its impact on portfolio variance in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Regulation Has Shifted from Congress to Regulatory Bodies",
+     "t": [
+      "The US crypto market structure bill failed to pass cloture in the Senate on September 15, 2026, by a vote of 49 to 50, and rulemaking has since been delegated to regulatory agencies. The SEC proposed new crypto asset custody rules on October 1, with the comment period ending on December 7; the FDIC also finalized stablecoin rules under the GENIUS Act on December 10.",
+      "At the same time, the market's price action is visible in the site's data: in the week ending December 22, Bitcoin rose 8.41 percent, Ethereum 11.99 percent, and Solana 10.06 percent, while their one-year changes stand at -45.8, -48.6, and -52.03 percent, respectively. The strong co-movement of these three assets raises the core question: does regulatory news alter the common component of movement or the idiosyncratic component of each asset?"
+     ]
+    },
+    {
+     "h": "Concept: Correlation Structure and the Two Channels of Regulatory News Impact",
+     "t": [
+      "Correlation structure is the set of correlation coefficients among asset returns and its pattern of change over time. In crypto, this structure can be explained by one market factor and several idiosyncratic factors; Liu, Tsyvinski, and Wu showed that three factors—market, size, and momentum—explain the cross-sectional expected returns of cryptocurrencies.",
+      "Regulatory news impacts through two channels. Common Channel: News that alters the legal status of all crypto assets affects the market factor and drives up correlations. Idiosyncratic Channel: News that targets a specific group, such as stablecoins or privacy coins, widens the return gap between groups and reduces correlation.",
+      "An important statistical pitfall is that correlation is dependent on volatility. Forbes and Rigobon showed that heteroskedasticity biases correlation-based contagion tests; after adjustment, during the 1997 Asian crisis, the 1994 peso devaluation, and the 1987 crash, virtually no increase in unconditional correlation was observed, and what remained was termed \"interdependence\"."
+     ]
+    },
+    {
+     "h": "Research Evidence: Magnitude, Direction, and Asymmetry of Reactions",
+     "t": [
+      "Auer and Claessens at the BIS examined a total of 151 regulatory news events. Favorable events were associated with an average return of 0.33 percent in 120 minutes and 1.52 percent in the 24-hour window, while unfavorable events were associated with returns 0.32 and 3.12 percent lower. The largest economic impact belonged to news concerning the legal status of cryptocurrencies, while warnings from government agencies had no significant effect. Ethereum also showed a significant reaction, and Monero showed a stronger reaction than Bitcoin; meaning the idiosyncratic channel is real.",
+      "The study \"Taming the blockchain beast?\" with 120 regulatory events across five categories and panel estimates for 300 coins and tokens showed that stricter regulations and a more active government role depress cryptocurrency prices.",
+      "Conversely, Feinstein and Werbach, using a wide range of models for the impact of regulations on crypto trading markets, found results that were almost entirely null, and did not prioritize capital flight concerns as first-order. Combining these two findings: the price impact is observed in the short window, but the sustained impact on market activity is not certain.",
+      "Diebold and Yilmaz also showed that volatility spillover across markets was limited prior to the financial crisis and intensified as the crisis deepened; the market linkage structure is not constant and shifts during shocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Event Study for Correlation",
+     "t": [
+      "News Classification: Legal status, anti-money laundering, asset custody, stablecoins, or general warning. The legal status category had the largest impact, and general warnings had no significant effect.",
+      "Two Windows: Estimate daily return correlation separately in the pre- and post-news windows, keeping the window lengths equal.",
+      "Volatility Adjustment: Before drawing conclusions, adjust the correlation of the high-volatility window using the Forbes–Rigobon method.",
+      "Factor Decomposition: Divide each asset's return into a market factor and a residual, and observe which component the news has shifted.",
+      "Portfolio Impact: Recalculate portfolio variance using pre- and post-news correlations."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Event Reaction to Portfolio Variance",
+     "t": [
+      "Step 1, Reaction Asymmetry: The ratio of the 24-hour impact of an unfavorable event to a favorable one is 3.12 divided by 1.52, which is approximately 2.05 times. For a hypothetical USD 10,000 portfolio, the average impact of an unfavorable event is USD 312 and of a favorable event is USD 152.",
+      "Step 2, Instability of Movement Ratios: The weekly movement ratio of Ethereum to Bitcoin is 1.43 and Solana to Bitcoin is 1.20; however, in the one-day price action of December 22, these ratios were 0.60 and 0.62. The sensitivity coefficient estimated from the short window is highly unstable.",
+      "Step 3, Forbes and Rigobon Adjustment with Hypothetical Data: Assume the correlation between Bitcoin and Ethereum in the post-news window is measured at 0.6 and volatility has increased by 150 percent relative to the calm window; delta is 1.5. The adjustment denominator is 1.96 and its square root is 1.4, so the adjusted correlation is approximately 0.4286. If the hypothetical calm-window correlation was 0.45, this is not evidence of a true increase in correlation.",
+      "Step 4, Impact on Portfolio Variance: In a hypothetical equal-weighted portfolio with assumed daily volatilities of 3 and 4 percent, the variance with a 0.45 correlation is 8.95 and with a 0.9 correlation is 11.65; meaning 30.17 percent higher. If the news truly activates the common channel, diversification benefits diminish to that exact extent."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The reaction at the moment of announcement can be extremely sharp; in one of the BIS-examined events, Bitcoin's price dropped 16 percent within five minutes around the announcement. A tight stop-loss at such a moment suffers from execution slippage.",
+      "Do not label every increase in correlation as contagion; without volatility adjustment, a large portion of it may be the mechanical effect of heteroskedasticity.",
+      "Research findings on the impact of regulations are not uniform and null findings have also been reported; do not establish a general rule from a single isolated event. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Classify every piece of regulatory news into one of the designated categories prior to analysis.",
+    "Estimate pre- and post-news correlations using equal-length windows.",
+    "Adjust the high-volatility window correlation for volatility prior to drawing conclusions.",
+    "Recalculate portfolio variance using the stress-adjusted correlation.",
+    "Track the regulatory calendar, such as comment deadlines and rule implementation dates."
+   ],
+   "mistakes": [
+    "Labeling any increase in correlation during a high-volatility period as contagion.",
+    "Equating the impact of a general warning with legal status news.",
+    "Estimating the sensitivity coefficient from a multi-day window and extrapolating it.",
+    "Assuming a sustained regulatory impact on trading market activity without statistical evidence."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "Measuring returns or correlations in a short window around an event and comparing it to a benchmark window."
+    ],
+    [
+     "Contagion vs Interdependence",
+     "Distinguishing between a genuine increase in market linkage after a shock and persistently high co-movement that merely becomes more visible during high-volatility periods."
+    ],
+    [
+     "Market Factor",
+     "The common factor that explains a large portion of the returns of all cryptocurrencies."
+    ],
+    [
+     "Volatility Spillover",
+     "The transmission of volatility from one market to another, which intensifies during crises."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2126,5 +2214,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:24+00:00"
+  }
  }
 }

@@ -390,6 +390,180 @@
      "قیودی مانند سرمایه، ریسک و ظرفیت فیزیکی که مانع بسته شدن کامل اختلاف قیمت می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "LNG Arbitrage Between European TTF and Asian JKM: Shipping Costs and Cargo Direction",
+   "dek": "An educational guide to quantifying a liquefied natural gas (LNG) exporter's decision between the European and Northeast Asian markets: from destination price spreads and vessel charter rates to the netback margin per cargo, using gas market data from December 2026.",
+   "sections": [
+    {
+     "h": "Market Context: Low Shipping Rates, Low European Storage, and Reduced Transit Through Hormuz",
+     "t": [
+      "In early December, the average price of January-delivery cargoes to Northeast Asia was estimated at 27 USD per million British thermal units (MMBtu), while the Northwest European LNG benchmark for the same month stood at 25.175 USD. Concurrently, daily LNG vessel charter rates in the Atlantic basin reached 11,500 USD—the lowest seasonal level on record—while reaching 40,750 USD in the Pacific basin.",
+      "European Union gas storage was 64.49 percent full on December 1, compared to 67.84 percent a week earlier. In the week ending December 18, TTF fell from 23.7 to 22.5 USD, and weekly reports indicated a decline in the number of vessels transiting the Strait of Hormuz; Brent also rose by 12.9 percent over the week, closing at 93.9 USD on December 22.",
+      "Across the Atlantic, Henry Hub fell from 4.0 to 3.6 USD during the same week, and US gas futures closed at 3.579 USD on December 22. US storage inventories stood at 3,756 billion cubic feet, 219 billion cubic feet above the five-year average."
+     ]
+    },
+    {
+     "h": "Concept: Destination Arbitrage and the Role of Shipping Costs",
+     "t": [
+      "LNG arbitrage refers to selecting the destination that yields the highest netback: the destination price minus shipping costs, cargo boil-off en route, canal tolls, and regasification. A flexible-destination cargo is directed to where this figure is higher.",
+      "Consequently, the JKM-TTF spread alone is not the decision criterion; the criterion is the difference between the spread and the shipping cost differential of the two routes. When vessel charter rates rise or routes lengthen, the required spread threshold for shipping to Asia also increases.",
+      "To grasp cargo scale, each Henry Hub futures contract is equivalent to 10,000 MMBtu of gas; a full LNG cargo equals hundreds of contracts, and a difference of a few tens of cents in shipping costs translates to millions of dollars in value."
+     ]
+    },
+    {
+     "h": "Research Evidence: Arbitrage Constraints and the Role of Inventories",
+     "t": [
+      "Ritz (2014) demonstrated that global gas prices diverge significantly despite LNG trade, and a model incorporating market power can explain observed prices and trade flows; he provided estimates of Qatar's market power in short-term sales to Japan and the UK. Thus, a persistent spread is not necessarily a sign of a risk-free opportunity.",
+      "Shleifer and Vishny (1997) explained that true arbitrage requires capital, entails risk, and may fail under extreme conditions when prices deviate furthest from fundamental value. In LNG, vessel shortages and terminal capacity constitute the capital constraints that keep spreads open.",
+      "Gorton, Hayashi, and Rouwenhorst (2013), using data on 31 commodities, showed that the convenience yield is a declining, non-linear function of inventories. This finding explains why low European inventories and high US inventories, despite cheap shipping, have maintained a wide gap between TTF and Henry Hub."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps for Destination Decisions",
+     "t": [
+      "1) Construct destination spreads with identical maturities; comparing different delivery months, especially during contract rollovers, generates false spreads.",
+      "2) Convert the shipping cost of each route into USD per MMBtu by multiplying the daily charter rate by round-trip travel days and dividing by cargo volume.",
+      "3) Calculate the netback value for each destination and compare it with the origin gas feedstock cost to determine export margins.",
+      "4) Assess route risk separately: disruptions in straits or canals alter both travel costs and times, and can invert the spread within a few days."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: A Hypothetical Cargo from the Gulf of Mexico",
+     "t": [
+      "1) Destination spread in early December: Asia minus Northwest Europe equals 1.825 USD per MMBtu.",
+      "2) Shipping costs under simplifying assumptions: a hypothetical cargo of 3,500,000 MMBtu, an assumed 30-day round-trip voyage to Europe at the Atlantic rate, and a 70-day voyage to Asia at the Pacific rate. Charter costs are 0.099 USD per MMBtu for Europe and 0.815 USD for Asia, resulting in a difference of 0.716 USD.",
+      "3) Asia's net advantage prior to boil-off and canal tolls is 1.109 USD, or approximately 3,881,500 USD for the entire cargo—a volume equivalent to 350 Henry Hub futures contracts.",
+      "4) US export margin using the TTF of the week of December 18: 22.5 minus shipping of 0.099, an assumed regasification cost of 0.5, an assumed liquefaction fee of 2.5, and Henry Hub at 3.6 yields a margin of 15.80 USD. Therefore, the primary question is not \"whether to export,\" but rather \"which destination.\"",
+      "5) Sensitivity: TTF fell by 1.2 USD or 5.06 percent in a single week; a drop of this magnitude exceeds the total net advantage of Asia calculated in step 3. Destination spreads can invert within a few days."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Voyage figures and cargo volumes in this example are hypothetical; actual routing, canal tolls, vessel speed, and cargo boil-off can multiply Asian shipping costs several times over. Furthermore, many cargoes are sold under long-term contracts with fixed destinations and lack destination flexibility.",
+      "Low European inventories in winter can drive TTF up rapidly in the event of a cold snap, while high US inventories keep Henry Hub depressed; both can push spreads beyond the analyst's control. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed destination spreads using identical delivery months.",
+    "I have converted shipping costs into USD per MMBtu using daily rates, travel days, and cargo volume.",
+    "I have accounted for cargo boil-off, canal tolls, and regasification costs.",
+    "I have examined European and US inventory levels.",
+    "I have assessed the risk of disruptions in straits and canals."
+   ],
+   "mistakes": [
+    "Making decisions based on raw spreads without deducting shipping cost differentials.",
+    "Comparing prices across different delivery months during contract rollovers.",
+    "Assuming destination freedom for long-term contract cargoes.",
+    "Treating a persistent spread between two markets as risk-free."
+   ],
+   "terms": [
+    [
+     "Netback",
+     "Netback value; destination price minus shipping and delivery costs back to the point of origin."
+    ],
+    [
+     "TTF / JKM",
+     "European gas price benchmarks (Dutch Title Transfer Facility) and Northeast Asian LNG."
+    ],
+    [
+     "Charter Rate",
+     "Daily LNG vessel charter rates in the Atlantic and Pacific basins."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Constraints such as capital, risk, and physical capacity that prevent price differentials from closing completely."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاربیترایژی LNG لە نێوان TTF-ی ئەوروپا و JKM-ی ئاسیا: تێچووی گواستنەوە و ئاڕاستەی بارەکان",
+   "dek": "فێرکاریی پێوانەکردنی بڕیاری هەناردەکارێکی گازی سروشتیی شل (LNG) لە نێوان بازاڕی ئەوروپا و باکووری ڕۆژهەڵاتی ئاسیا: لە جیاوازیی نرخی مەبەستەکان و نرخی کرێی کەشتییەوە تا قازانجی پوختی هەر بارێک، بە بەکارهێنانی داتاکانی بازاڕی گاز لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کرێی هەرزانی کەشتی، کەمیی کۆگاکانی ئەوروپا و کەمبوونەوەی هاتوچۆ لە هورمز",
+     "t": [
+      "لە سەرەتای کانوونی یەکەمدا، تێکڕای نرخی بارەکانی گەیەنراو بۆ کانوونی دووەم بۆ باکووری ڕۆژهەڵاتی ئاسیا بە 27 دۆلار بۆ هەر ملیۆن بی‌تی‌یو (MMBtu) خەمڵێنرا و پێوەری LNG-ی باکووری ڕۆژئاوای ئەوروپا بۆ هەمان مانگ 25.175 دۆلار بوو. هاوکات نرخی کرێی ڕۆژانەی کەشتیی LNG لە حەوزی ئەتڵەسی گەیشتە 11500 دۆلار، کە نزمترین ئاستی وەرزیی تۆمارکراوە، و لە حەوزی ئارام گەیشتە 40750 دۆلار.",
+      "کۆگاکانی گازی یەکێتیی ئەوروپا لە 1ی کانوونی یەکەمدا 64.49 لەسەد پڕ بوون، بەرامبەر بە 67.84 لەسەد لە هەفتەیەک پێشتر. لە هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم، TTF لە 23.7 بۆ 22.5 دۆلار دابەزی و ڕاپۆرتی هەفتانە باسی لە کەمبوونەوەی ژمارەی کەشتییە تێپەڕبووەکان لە گەرووی هورمز کرد؛ برێنت-یش لە هەفتەیەکدا 12.9 لەسەد بەرز بووەوە و لە 22ی کانوونی یەکەمدا لەسەر 93.9 دۆلار داخرا.",
+      "لە ئەوبەری ئەتڵەسی، هێنری هاب لە هەمان هەفتەدا لە 4.0 بۆ 3.6 دۆلار دابەزی و داهاتووی گازی ئەمریکا لە 22ی کانوونی یەکەمدا لەسەر 3.579 دۆلار داخرا. کۆگاکانی ئەمریکا بە 3756 ملیار پێ سێجا، 219 ملیار پێ سێجا لە سەرووی تێکڕای پێنج ساڵەدان."
+     ]
+    },
+    {
+     "h": "چەمک: ئاربیترایژی مەبەست و ڕۆڵی تێچووی گواستنەوە",
+     "t": [
+      "ئاربیترایژی LNG واتە هەڵبژاردنی ئەو مەبەستەی کە زۆرترین «نرخی گەڕاوە» (Netback) دەدات: نرخی مەبەست کەمکردنەوەی تێچووی گواستنەوە، هەڵمبوونی بار لە ڕێگە (Boil-off)، باجی کەناڵەکان و گۆڕانەوەی شل بۆ گاز (Regasification). بارێک بە مەبەستی نەرم (ئازاد) دەچێتە ئەو لایەی کە ئەم ژمارەیە گەورەتر بێت.",
+      "کەواتە جیاوازیی (سپرید)ی JKM و TTF بە تەنیا پێوەری بڕیاردان نییە؛ پێوەرەکە، جیاوازیی سپریدەکە لەگەڵ جیاوازیی تێچووی گواستنەوەی دوو ڕێگاکەیە. کاتێک نرخی کرێی کەشتی بەرز دەبێتەوە یان ڕێگاکە دوورتر دەبێت، ئاستی سپریدی پێویست بۆ ناردن بۆ ئاسیاش بەرز دەبێتەوە.",
+      "بۆ تێگەیشتن لە قەبارەی بارەکە، هەر گرێبەستێکی داهاتووی هێنری هاب بەرامبەرە بە 10000 ملیۆن بی‌تی‌یو گاز؛ بارێکی تەواوی LNG بەرامبەرە بە سەدان گرێبەست و جیاوازیی چەند سەنتێک لە تێچووی گواستنەوە، ملیۆنان دۆلاری بەهایە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سنوورداربوونی ئاربیترایژ و ڕۆڵی کۆگاکان",
+     "t": [
+      "ریتز (2014) نیشانی دا نرخی گاز لە جیهاندا سەرەڕای بازرگانیی LNG جیاوازییەکی زۆری هەیە و ئەو مۆدێلەی کە هێزی بازاڕ لەبەرچاو بگرێت، دەتوانێت نرخەکان و ڕەوتی بازرگانیی بینراو ڕوون بکاتەوە؛ ئەو خەمڵاندنێکی لەسەر هێزی بازاڕی قەتەر لە فرۆشتنی کورتخایەن بۆ ژاپۆن و بەریتانیا پێشکەش کرد. کەواتە سپریدی بەردەوام بە مەرج نییە نیشانەی دەرفەتی بێ مەترسی بێت.",
+      "شلایفەر و ویشنی (1997) ڕوونیان کردەوە ئاربیترایژی ڕاستەقینە سەرمایەی دەوێت، مەترسیی هەیە و لە دۆخی تونددا، کاتێک نرخەکان زۆرترین دوورییان لە بەهای بنەڕەتی هەیە، لەوانەیە بێکاریگەر بێت. لە LNG-دا، کەمیی کەشتی و توانای وێستگەکان هەمان بەربەستی سەرمایەییە کە سپریدەکە بە کراوەیی دەهێڵێتەوە.",
+      "گۆرتۆن، هایاشی و ڕۆڤێنھۆرست (2013) بە داتای 31 کاڵا نیشانیان دا کە قازانجی خۆشگوزەرانی (Convenience Yield) کارکردێکی دابەزێن و ناخەتییە لە کۆگاکان. ئەم دۆزینەوەیە ڕوونی دەکاتەوە بۆچی کەمیی کۆگاکانی ئەوروپا و پڕبوونی کۆگاکانی ئەمریکا، سەرەڕای گواستنەوەی هەرزان، کەلێنێکی گەورەی لە نێوان TTF و هێنری هاب هێشتووەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی بڕیاری مەبەست",
+     "t": [
+      "1) سپریدی مەبەستەکان بە هەمان وادەی گەیاندن دروست بکەن؛ بەراوردکردنی مانگی گەیاندنی جیاواز، بەتایبەت کاتی گواستنەوەی گرێبەست بۆ مانگی داهاتوو، سپریدی هەڵە دروست دەکات.",
+      "2) تێچووی گواستنەوەی هەر ڕێگایەک لە نرخی کرێی ڕۆژانە لێکدانی ڕۆژانی گەشتی چوون و هاتن، دابەشکردنی بەسەر قەبارەی بارەکە بە دۆلار بۆ هەر ملیۆن بی‌تی‌یو بگۆڕن.",
+      "3) نرخی گەڕاوەی هەر مەبەستێک حیساب بکەن و بە تێچووی گازی خاو لە سەرچاوەکە بەراوردی بکەن تا قازانجی هەناردەکردن دیار بێت.",
+      "4) مەترسیی ڕێگاکە بە جیا هەڵبسەنگێنن: تێکچوون لە گەرووەکان یان کەناڵەکان هەم تێچوو و هەم کاتی گەشتەکە دەگۆڕێت و لەوانەیە سپریدەکە لە چەند ڕۆژێکدا پێچەوانە بکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بارێکی گریمانەیی لە کەنداوی مەکسیک",
+     "t": [
+      "1) سپریدی مەبەست لە سەرەتای کانوونی یەکەمدا: ئاسیا کەمکردنەوەی باکووری ڕۆژئاوای ئەوروپا بەرامبەرە بە 1.825 دۆلار بۆ هەر ملیۆن بی‌تی‌یو.",
+      "2) تێچووی گواستنەوە بە گریمانە سادەکارەکان: باری گریمانەیی 3500000 ملیۆن بی‌تی‌یو، گەشتی چوون و هاتنی گریمانەیی 30 ڕۆژە بۆ ئەوروپا بە نرخی ئەتڵەسی و 70 ڕۆژە بۆ ئاسیا بە نرخی ئارام. تێچووی کرێ بۆ ئەوروپا 0.099 و بۆ ئاسیا 0.815 دۆلار بۆ هەر ملیۆن بی‌تی‌یوە؛ جیاوازیی 0.716 دۆلار.",
+      "3) سوودی پوختی ئاسیا پێش هەڵمبوون و باجی کەناڵەکان 1.109 دۆلارە، واتە نزیکەی 3881500 دۆلار بۆ کۆی بارەکە؛ بارێک بەرامبەر بە 350 گرێبەستی داهاتووی هێنری هاب.",
+      "4) قازانجی هەناردەکردنی ئەمریکا لەگەڵ TTF-ی هەفتەی 18ی کانوونی یەکەم: 22.5 کەمکردنەوەی گواستنەوەی 0.099، تێچووی گریمانەیی گۆڕانەوە بۆ گاز 0.5 و کرێی گریمانەیی شلکردنەوە 2.5 و هێنری هاب 3.6، قازانجێکی 15.80 دۆلاری دەدات. کەواتە پرسیاری سەرەکی «هەناردەکردن یان نەکردن» نییە، بەڵکو «کام مەبەست»ە.",
+      "5) هەستیاری: TTF لە هەفتەیەکدا 1.2 دۆلار یان 5.06 لەسەد دابەزی؛ دابەزینێک بەم قەبارەیە لە کۆی سوودی پوختی ئاسیا لە هەنگاوی 3 گەورەترە. سپریدی مەبەست لە چەند ڕۆژێکدا دەتوانێت پێچەوانە ببێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەکانی گەشت و قەبارەی بار لەم نموونەیەدا گریمانەیین؛ ڕێگای ڕاستەقینە، باجی کەناڵەکان، خێرایی کەشتی و هەڵمبوونی بار دەتوانێت تێچووی گواستنەوەی ئاسیا چەند بەرامبەر بکات. هەروەها زۆرێک لە بارەکان لە گرێبەستە درێژخایەنەکاندا بە مەبەستی جێگیر دەفرۆشرێن و ئازادیی هەڵبژاردنی مەبەستیان نییە.",
+      "کەمیی کۆگاکانی ئەوروپا لە زستاندا دەتوانێت بە شەپۆلێکی سەرما TTF بەخێرایی بەرز بکاتەوە و کۆگاکانی زۆری ئەمریکا هێنری هاب نزم ڕابگرێت؛ هەردووکیان، سپریدەکە لە کۆنترۆڵی شیکارکار دەردەهێنن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپریدی مەبەستەکانم بە هەمان مانگی گەیاندن دروست کردووە.",
+    "تێچووی گواستنەوەم لە نرخی ڕۆژانە، ڕۆژانی گەشت و قەبارەی بار بۆ دۆلار بۆ هەر ملیۆن بی‌تی‌یو گۆڕیوە.",
+    "هەڵمبوونی بار، باجی کەناڵەکان و تێچووی گۆڕانەوە بۆ گازم لەبەرچاو گرتووە.",
+    "ئاستی کۆگاکانی ئەوروپا و ئەمریکام پشکنیوە.",
+    "مەترسیی تێکچوون لە گەرووەکان و کەناڵەکانم هەڵسەنگاندووە."
+   ],
+   "mistakes": [
+    "بڕیاردان لەسەر بنەمای سپریدی خاو بەبێ لێدەرکردنی جیاوازیی تێچووی گواستنەوە.",
+    "بەراوردکردنی نرخەکان لەگەڵ مانگی گەیاندنی جیاواز کاتی گواستنەوەی گرێبەست.",
+    "گریمانەی ئازادیی مەبەست بۆ بارەکانی گرێبەستی درێژخایەن.",
+    "بێ مەترسی زانینی سپریدی بەردەوام لە نێوان دوو بازاڕدا."
+   ],
+   "terms": [
+    [
+     "Netback",
+     "نرخی گەڕاوە؛ نرخی مەبەست کەمکردنەوەی تێچووی گواستنەوە و گەیاندن تا خاڵی سەرچاوە."
+    ],
+    [
+     "TTF / JKM",
+     "پێوەرەکانی نرخی گازی ئەوروپا (هابی هۆڵەندا) و LNG-ی باکووری ڕۆژهەڵاتی ئاسیا."
+    ],
+    [
+     "Charter Rate",
+     "نرخی کرێی ڕۆژانەی کەشتیی گواستنەوەی LNG لە حەوزەکانی ئەتڵەسی و ئارام."
+    ],
+    [
+     "Limits to Arbitrage",
+     "بەربەستەکانی وەک سەرمایە، مەترسی و توانای فیزیکی کە ڕێگری دەکەن لە داخستنی تەواوی جیاوازیی نرخەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1574,5 +1748,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:43+00:00"
+  }
  }
 }

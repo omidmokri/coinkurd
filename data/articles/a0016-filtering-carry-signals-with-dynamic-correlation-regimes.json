@@ -419,6 +419,182 @@
      "هم‌حرکتی بالای پایدار بازارها در همهٔ دوره‌ها، متمایز از سرایت در زمان بحران."
     ]
    ]
+  },
+  "en": {
+   "title": "Filtering Carry Signals Using Dynamic Correlation Regimes",
+   "dek": "Learn how to filter the raw carry signal (interest rate differential) using dynamic conditional correlation estimation and the global volatility regime to reduce position sizing during periods of rising co-movement, ahead of classical carry crashes.",
+   "sections": [
+    {
+     "h": "Market Context: Three Rate Hikes in One Week and a Yen That Did Not Strengthen",
+     "t": [
+      "In December 2026, three major central banks raised rates simultaneously: the Federal Reserve increased the target range by 25 basis points to 4.00 to 4.25 percent, the European Central Bank moved the deposit rate from 2.50 to 2.75 percent, and the Bank of Japan raised its policy rate from 1.25 to 1.50 percent.",
+      "Despite the rate hike in Japan, the USD/JPY interest rate differential remains wide and the yen stayed weak: the USD/JPY rate closed at 161.684 on 2026-12-22, up 1.64 percent over the month. The yen fell below 162 against the dollar in mid-December, a level close to the drop below 163 in July that triggered coordinated purchases of over 15 trillion yen (approximately 96 billion USD).",
+      "On the other hand, BNY analysis shows that emerging market currency positioning is at its weakest level since the first half of 2020, and the main obstacle for the carry basket is realized volatility exceeding implied volatility; per the bank's estimation, the market will not return to carry until Federal Reserve pricing stabilizes. This situation raises the core question of this article: When is a carry signal reliable and when should it be filtered?"
+     ]
+    },
+    {
+     "h": "Concept: Carry Signal, Co-Movement, and Dynamic Conditional Correlation",
+     "t": [
+      "Within the framework of Koijen et al., the expected return of any asset is decomposed into \"carry\"—meaning the ex-ante, model-independent characteristic—and expected price appreciation. In the foreign exchange market, carry is effectively the interest rate differential between two currencies, and the raw signal is constructed by comparing these differentials.",
+      "The problem is that the raw signal is not sensitive to market regimes. Brunnermeier et al. showed that high-yield and low-yield currencies move with negative skewness, sudden position unwinding occurs during periods of declining risk appetite and funding liquidity, and currencies with similar interest rates exhibit \"excess co-movement.\"",
+      "The measurement tool for this co-movement is Engle's Dynamic Conditional Correlation (DCC) model: a combination of univariate GARCH model flexibility with a parsimonious parametric model for correlations, easily estimated via two-step methods. The idea of the filter is simple: when the conditional correlation of carry basket returns with risk assets and among high-yield currencies rises, diversification is lost and the carry signal should be executed with a lower weight."
+     ]
+    },
+    {
+     "h": "Research Evidence: Global Volatility, Crash Risk, and Correlation Bias",
+     "t": [
+      "Menkhoff et al. showed that high-yield currency returns are negatively related to global FX volatility shocks, and the global volatility factor explains over 90 percent of the cross-sectional excess return of five carry portfolios; carry performs poorly especially during periods of market turbulence.",
+      "Jurek, using out-of-the-money options, demonstrated that G10 currency carry trades in the 1990 to 2012 period had a Sharpe ratio equal to or greater than equity market factors, but the crash risk premium explains at most one-third of the excess return. This means full crash risk hedging does not eliminate profits, and a regime filter can be a cheaper alternative.",
+      "Koijen et al. also reported that carry strategies across all asset classes are exposed to global recession, liquidity, and volatility risks, although none fully explains the carry premium.",
+      "An important methodological warning comes from Forbes and Rigobon: correlation coefficients are conditional on market volatility, and heteroskedasticity biases contagion tests. Therefore, a jump in correlation on volatile days is not necessarily a structural change, and the filter must interpret correlation alongside volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Three-Layer Filter for the Carry Signal",
+     "t": [
+      "The first layer is the raw signal: the policy rate differential between two currencies. The second layer is the carry-to-volatility ratio: the rate differential divided by the annualized volatility of the currency pair; this ratio shows how much carry is bought per unit of risk.",
+      "The third layer is the correlation regime: the DCC conditional correlation between the daily returns of the carry basket and the equity index should be estimated, alongside monitoring the VIX level relative to its one-year average. In a calm regime (low correlation and VIX below average) full weight is applied, in a transition regime half weight, and in a stress regime (high correlation and VIX above average) the signal is turned off.",
+      "Thresholds must be determined from out-of-sample data; the numbers in the following example are hypothetical and educational. Furthermore, the realized-to-implied volatility gap, which BNY identified as the main obstacle for the emerging market carry basket, is added to the filter as a supplementary condition."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: USD/JPY from Raw Signal to Final Weight",
+     "t": [
+      "Step 1, midpoint of the Fed target range: (4.00 + 4.25) / 2 = 4.125 percent. Step 2, differential with the Bank of Japan rate: 4.125 − 1.50 = 2.625 percent per annum. Step 3, monthly carry: 2.625 / 12 = 0.22 percent.",
+      "Step 4, annualized break-even point: if the yen strengthens over a year by more than the carry amount, carry profit is wiped out; 161.684 × (1 − 0.02625) = 157.44. Step 5, distance to the 163 level that triggered intervention in July: 163 − 161.684 = 1.316 yen, meaning 1.316 / 161.684 × 100 = 0.81 percent.",
+      "Step 6, carry-to-volatility ratio with two hypothetical annualized volatilities: in a calm regime with a hypothetical 8 percent volatility, 2.625 / 8 = 0.33, and in a stress regime with a hypothetical 12 percent volatility, 2.625 / 12 = 0.22. With a hypothetical threshold of 0.3, the signal passes the second layer only in the calm regime.",
+      "Step 7, current regime: VIX closed at 17.0 on 2026-12-21 and its one-month change was −52.63 percent; its 12-month average is around 18.5 and its recent peak was near 36 on November 20. The ratio 17 / 18.5 = 0.92, meaning VIX is below average. The S&P 500 index is also up 5.22 percent over the week.",
+      "Step 8, final weight: with a hypothetical DCC correlation of 0.25 (below the hypothetical threshold of 0.4) and VIX below average, the regime is calm, and for a hypothetical capital of 10000 USD with a target risk of 10 percent, the nominal size is 10000 × 10 / 8 = 12500 USD. If the hypothetical correlation reaches 0.6, a stress regime is declared and the weight becomes zero; in a transition regime, 12500 × 0.5 = 6250 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Conditional correlation reacts with a lag; carry crashes, as Brunnermeier et al. showed, are sudden and negatively skewed and may occur before the filter turns. Therefore, the filter is not a substitute for stop-losses and leverage caps.",
+      "In USD/JPY, intervention risk is independent of the correlation regime: the 0.81 percent distance to the level that previously triggered coordinated purchases of over 15 trillion yen is a price gap risk that no GARCH model captures.",
+      "Optimizing thresholds on the very data being tested creates retrospective results. This article is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the policy rate differential from the official statement of each central bank with its implementation date.",
+    "Calculate the carry-to-volatility ratio using realized and implied volatilities separately.",
+    "Update the DCC correlation of the carry basket with the equity index daily and read its changes alongside volatility changes.",
+    "Evaluate the VIX level relative to its one-year average, not in absolute terms.",
+    "Monitor the distance to previous intervention levels separately from the statistical filter."
+   ],
+   "mistakes": [
+    "Executing the raw carry signal without regard to the global volatility regime, while this factor explains the bulk of the cross-sectional return of carry.",
+    "Interpreting every correlation jump on a volatile day as contagion; correlation coefficients are conditional on volatility.",
+    "Assuming that the Bank of Japan's rate hike automatically ends USD/JPY carry; the rate differential remains wide.",
+    "Setting filter thresholds using in-sample optimization without out-of-sample testing."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "The ex-ante, model-independent component of expected return; in FX, the interest rate differential between two currencies."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "Engle's multivariate model that estimates correlation at any given moment from GARCH volatilities and a parsimonious dynamic."
+    ],
+    [
+     "Crash Risk",
+     "The risk of sudden unwinding of carry positions that leads to negative skewness in high-yield currency returns."
+    ],
+    [
+     "Interdependence",
+     "Persistent high co-movement of markets across all periods, distinct from crisis-time contagion."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فیلتەرکردنی نیشانەکانی هەڵگرتن (Carry) بە بەکارهێنانی رژێمەکان بۆ پەیوەندیی پۆشاکی پویا",
+   "dek": "فێربە کە چۆن نیشانەی خامی هەڵگرتن (جیاوازیی ڕێژەی سوود) لەگەڵ خەمڵاندنی پەیوەندیی مەرجدار و رژێمی ناسەقامگیریی جیهانی فیلتەر بکەیت تاوەکو کێشی پێگەکە لە ماوەکانی زیادبوونی جووڵەی هاوبەشدا، پێش روودانی داڕمانە کلاسیکییەکانی هەڵگرتن، کەمبکرێتەوە.",
+   "sections": [
+    {
+     "h": "بستری بابەتی: سێ بەرزکردنەوەی ڕێژە لە هەفتەیەکدا و یەنێک کە بەهێز نەبوو",
+     "t": [
+      "لە کانوونی یەکەمی 2026دا سێ بانکی ناوەندیی گەورە لە یەک کاتدا ڕێژەیان بەرز کردەوە: فیدراڵ رێرۆڤ مەودای ئامانجی 25 خاڵی بنچینەیی زیاد کرد و گەیاندە 4.00 بۆ 4.25 سەدا، بانکی ناوەندیی ئەورووپا ڕێژەی سپاردەی لە 2.50 بۆ 2.75 سەدا بەرز کردەوە و بانکی ژاپۆنیش ڕێژەی سیاسەتی لە 1.25 بۆ 1.50 سەدا زیاد کرد.",
+      "سەرەڕای بەرزکردنەوەی ڕێژە لە ژاپۆندا، جیاوازیی ڕێژەی دۆلار و یەن هێشتا گەورەیە و یەن لاواز ماوەوە: ڕێژەی دۆلار/یەن لە 2026-12-22دا لەسەر 161.684 داخرا و لە ماوەی مانگێکدا 1.64 سەدا بەرز بووەوە. یەن لە ناوەڕاستی کانوونی یەکەمدا دابەزی بۆ خوار 162 بەرانبەر بە دۆلار؛ ئاستێک نزیک لە دابەزین بۆ خوار 163 لە تەممووزدا کە بووە هۆی کڕینی هاوئاهەنگی زیاتر لە 15 تریلیۆن یەن (نزیکەی 96 ملیار دۆلار).",
+      "لە لایەکی ترەوە، شیکاریی BNY دەردەخات کە پێگەکردن لە دراوە پەرەسەندنووەکاندا لە لاوازترین ئاستیدایە لە نیوەی یەکەمی 2020وە و بەربەستی سەرەکیی سەبەتەی هەڵگرتن، بەرزتربوونی ناسەقامگیریی بەدیهاتوو لە ناسەقامگیریی شاراوەیە؛ بە خەمڵاندنی ئەم بانکە، تاوەکو نرخاندنی فیدراڵ جێگیر نەبێت بازار ناگەڕێتەوە بۆ هەڵگرتن. ئەم بارودۆخە پرسیارە سەرەکییەکەی ئەم بابەتە دەوروژێنێت: کە یەک لە چ کاتێکدا نیشانەی هەڵگرتن شایەنی متمانەیە و لە چ کاتێکدا دەبێت فیلتەر بکرێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: نیشانەی هەڵگرتن، جووڵەی هاوبەش و پەیوەندیی مەرجداری پویا",
+     "t": [
+      "لە چوارچێوەی کوئیجین و هاوکارەکانیدا، گەڕانەوەی چاوەڕوانکراوی هەر سامانێک دابەش دەبێت بەسەر «هەڵگرتن» (Carry)، واتە تایبەتمەندیی پێشین و سەربەخۆ لە مۆدێل، و بەرزبوونەوەی چاوەڕوانکراوی نرخ. لە بازاڕی دراودا، هەڵگرتن بە پراکتیکی هەمان جیاوازیی ڕێژەی سوودی دوو دراوە و نیشانەی خام لە بەراوردکردنی ئەم جیاوازییانە دروست دەبێت.",
+      "کێشەکە ئەوەیە کە نیشانەی خام هەستیار نییە بە رژێمی بازار. برۆنەرمایر و هاوکارەکانیان دەرخست کە دراوە ڕێژە بەرزەکان و ڕێژە نزمەکان بەلارێیەکی نەرێنییەوە دەجووڵێن، کردنەوەی لەناکاوی پێگەکان لە ماوەکانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی تەمویلکردن ڕوودەدات و دراوەکانی خاوەن ڕێژەی سوودی هاوشێوە «جووڵەی هاوبەشی زیادە»یان هەیە.",
+      "ئامرازی پێوانەکردنی ئەم جووڵەیە، مۆدێلی پەیوەندیی مەرجداری پویای (DCC) ئنگڵە: تێکەڵەیەک لە نەرمبونی مۆدێلەکانی GARCHی یەک گۆڕەکی لەگەڵ مۆدێلێکی پارامەتریی پاشەکەوتکەر بۆ پەیوەندییەکان کە بە شێوازە دوو قۆناغییەکان بە ئاسانی دەخەمڵێنرێت. بیرۆکەی فیلتەرەکە ئاسانە: کاتێک پەیوەندیی مەرجداری گەڕانەوەی سەبەتەی هەڵگرتن لەگەڵ سامانە مەترسیدارەکان و لە نێوان دراوە ڕێژە بەرزەکاندا بەرز دەبێتەوە، هەمەجۆرکردن لەناو دەچێت و نیشانەی هەڵگرتن دەبێت بە کێشێکی کەمترەوە جێبەجێ بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ناسەقامگیریی جیهانی، مەترسیی داڕمان و لاریی پەیوەندی",
+     "t": [
+      "مەنخوف و هاوکارەکانیان نیشانیان دا کە گەڕانەوەی دراوە ڕێژە بەرزەکان پەیوەندییەکی نەرێنییان هەیە لەگەڵ شوۆکەکانی ناسەقامگیریی جیهانیی دراودا و هۆکاری ناسەقامگیریی جیهانی زیاتر لە 90 سەدای گەڕانەوەی زیادەی بڕگەییی پێنج پۆرتفۆلیۆی هەڵگرتن ڕوون دەکاتەوە؛ هەڵگرتن بەتایبەت لە ماوەکانی ئااژاوەی بازاردا ئەنجامێکی لاوازی دەبێت.",
+      "یۆرک بە بەکارهێنانی هەڵبژاردەکانی دەرەوەی پارە نیشانی دا کە مامەڵەکانی هەڵگرتنی دراوەکانی G10 لە ماوەی 1990 تا 2012دا ڕێژەیەکی شارپیی یەکسان یان زیاتریان هەبووە بەراورد بە هۆکارەکانی بازاڕی پشک، بەڵام قەرەبووی مەترسیی داڕمان زۆرترین یەک لە سێی گەڕانەوەی زیادە ڕوون دەکاتەوە. واتە داپۆشینی تەواوی مەترسیی داڕمان سودەکە لەنانابێت و فیلتەری رژێم دەکرێت جێگرەوەیەکی هەرزانتر بێت.",
+      "کوئیجین و هاوکارەکانیشیان ڕایانگەیاند کە ستراتیژەکانی هەڵگرتن لە هەموو چینە سامانەکاندا لەبەردەم مەترسیی پاشەکشەی جیهانی، نەختینەیی و ناسەقامگیرییدان، هەرچەندە هیچ کامێکیان قەرەبووی هەڵگرتن بە تەواوی ڕوون ناکاتەوە.",
+      "ئاگادارکردنەوەیەکی گرنگی ڕێبازی لە فۆربز و ریگوبونەوەیە: ڕێژە وەراروەکانی پەیوەندی بەستراونەتەوە بە ناسەقامگیریی بازارەوە و جیاوازیی گۆڕاو، تاقیکردنەوەکانی پەرەسەندن دەکاتە خاوەن لارێ. کەواتە بازدانی پەیوەندی لە ڕۆژە ناسەقامگیرەکاندا بە مەرج گۆڕانی پێکهاتەیی نییە و فیلتەر دەبێت پەیوەندییەکە لەپاڵ ناسەقامگیرییدا لێک بداتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: فیلتەری سێ چین بۆ نیشانەی هەڵگرتن",
+     "t": [
+      "چینی یەکەم، نیشانەی خام: جیاوازیی ڕێژەی سیاسەتی دوو دراو. چینی دووەم، ڕێژەی هەڵگرتن بۆ ناسەقامگیری: جیاوازیی ڕێژە دابەشکراو بەسەر ناسەقامگیریی ساڵانەی جووتە دراوەکەدا؛ ئەم ڕێژەیە دەردەخات هەر یەکەیەک لە مەترسی چەند هەڵگرتنێک دەکرێت.",
+      "چینی سێیەم، رژێمی پەیوەندی: پەیوەندیی مەرجداری DCC لە نێوان گەڕانەوەی ڕۆژانەی سەبەتەی هەڵگرتن و پێوەرەی پشکدا بخەمڵێنرێت و لەپاڵ ئەوەشدا ئاستی VIX بەراورد بە تێکڕای یەک ساڵەی خۆی چاودێری بکرێت. لە رژێمی ئارامدا (پەیوەندیی نزم و VIX لە خوار تێکڕاوە) کێشی تەواو، لە رژێمی گواستنەوەدا کێشی نیوە و لە رژێمی قەیراندا (پەیوەندیی بەرز و VIX بەرزتر لە تێکڕا) نیشانە دەکوژێتەوە.",
+      "ئاراستەکان دەبێت لە داتای دەرەوەی نموونە دیاری بکرێن؛ ئەو ژمارەیانەی لە نموونەی خوارەوەدا دەهێنرێن خەیاڵی و پەروەردەیین. لە سەرووی ئەمانەشەوە، کەلێنی ناسەقامگیریی بەدیهاتوو و شاراوە، کە BNY بە بەربەستی سەرەکیی سەبەتەی هەڵگرتنی دراوە پەرەسەندنووەکان دانووە، وەک مەرجی تەواوکەر بۆ فیلتەرەکە زیاد دەکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دۆلار/یەن لە نیشانەی خامیەوە بۆ کێشی کۆتایی",
+     "t": [
+      "هەنگاوی 1، ناوەڕاستی مەودای فیدراڵ: (4.00 + 4.25) / 2 = 4.125 سەدا. هەنگاوی 2، جیاوازی لەگەڵ ڕێژەی بانکی ژاپۆن: 4.125 − 1.50 = 2.625 سەدا لە ساڵێکدا. هەنگاوی 3، هەڵگرتنی مانگانە: 2.625 / 12 = 0.22 سەدا.",
+      "هەنگاوی 4، خاڵی یەکسانبوونی ساڵانە: ئەگەر یەن لە ساڵێکدا زیاتر لە قەبارەی هەڵگرتن بەهێز ببێت، سوودی هەڵگرتن لەناو دەچێت؛ 161.684 × (1 − 0.02625) = 157.44. هەنگاوی 5، مەودا تا ئاستی 163 کە لە تەممووزدا بووە هۆی دەوەردان: 163 − 161.684 = 1.316 یەن، واتە 1.316 / 161.684 × 100 = 0.81 سەدا.",
+      "هەنگاوی 6، ڕێژەی هەڵگرتن بۆ ناسەقامگیری لەگەڵ دوو ناسەقامگیریی ساڵانەی خەیاڵی: لە رژێمی ئارامدا بە ناسەقامگیریی خەیاڵی 8 سەدا، 2.625 / 8 = 0.33 و لە رژێمی قەیراندا بە ناسەقامگیریی خەیاڵی 12 سەدا، 2.625 / 12 = 0.22. بە ئاراستەی خەیاڵی 0.3، نیشانە تەنها لە رژێمی ئارامدا لە چینی دووەم دەردەچێت.",
+      "هەنگاوی 7، رژێمی ئێستا: VIX لە 2026-12-21دا لەسەر 17.0 داخرا و گۆڕانی مانگێکەی −52.63 سەدا بوو؛ تێکڕای 12 مانگەی نزیکەی 18.5 بووە و بەرزترین ئاستی دوایی نزیکەی 36 بووە لە 20ی تشرینی دووەمدا. ڕێژەی 17 / 18.5 = 0.92، واتە VIX لە خوار تێکڕا دەدۆزریتەوە. پێوەری S&P 500یش لە هەفتەیەکدا 5.22 سەدا بەرز بووەوە.",
+      "هەنگاوی 8، کێشی کۆتایی: بە پەیوەندیی DCCی خەیاڵی 0.25 (لە خوار ئاراستەی خەیاڵی 0.4) و VIX لە خوار تێکڕا، رژێمەکە ئارامە و بۆ سەرمایەی خەیاڵی 10000 دۆلار بە ئامانجی مەترسیی خەیاڵی 10 سەدا، قەبارەی ناوی یەکسانە بە 10000 × 10 / 8 = 12500 دۆلار. ئەگەر پەیوەندیی خەیاڵی بگاتە 0.6، رژێمی قەیران ڕادەگەیەنرێت و کێشەکە دەبێتە سفر؛ لە رژێمی گواستنەوەدا، 12500 × 0.5 = 6250 دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "پەیوەندیی مەرجدار بە دواکەوتنەوە وەڵام دەداتەوە؛ داڕمانەکانی هەڵگرتن، وەک چۆن برۆنەرمایر و هاوکارەکانیان نیشانیان دا، لەناکاوند و بە لارییەکی نەرێنییەوەن و دەکرێت پێش سووڕانەوەی فیلتەر ڕووبدەن. بۆیە فیلتەر جێگرەوەی سنووری زیان و سەقف نییە.",
+      "لە دۆلار/یەن مەترسیی دەوەردان سەربەخۆیە لە رژێمی پەیوەندی: مەودای 0.81 سەدایی تا ئەو ئاستەی کە پێشتر بووە هۆی کڕینی هاوئاهەنگی زیاتر لە 15 تریلیۆن یەن، مەترسییەکی پچڕانی نرخە کە لە هیچ مۆدێلێکی GARCHدا نابینرێت.",
+      "باشترکردنی ئاراستەکان لەسەر هەمان ئەو داتایەی کە تاقی دەکرێتەوە، ئەنجامێکی پاشگەردان دروست دەکات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی ڕێژەی سیاسەت لە ڕاگەیاندنی فەرمیی هەر بانکی ناوەندی و بە ڕێکەوتی جێبەجێکردن تۆمار بکە.",
+    "ڕێژەی هەڵگرتن بۆ ناسەقامگیری بە ناسەقامگیریی بەدیهاتوو و شاراوە بە جیا هەژمار بکە.",
+    "پەیوەندیی DCCی سەبەتەی هەڵگرتن لەگەڵ پێوەری پشک ڕۆژانە نوێ بکەرەوە و گۆڕانەکەی لەگەڵ گۆڕانی ناسەقامگیریدا بخوێنەوە.",
+    "ئاستی VIX بەراورد بە تێکڕای یەک ساڵەی هەڵسەنگێنە، نەک بە شێوەی ڕەها.",
+    "مەودا تا ئاستەکانی دەوەردانی پێشوو بە جیا لە فیلتەری ئامارییەوە چاودێری بکە."
+   ],
+   "mistakes": [
+    "جێبەجێکردنی نیشانەی خامی هەڵگرتن بێ گوێدانە رژێمی ناسەقامگیریی جیهانی، لە کاتێکدا ئەم هۆکارە بەشێکی زۆری گەڕانەوەی بڕگەییی هەڵگرتن ڕوون دەکاتەوە.",
+    "لێکدانەوەی هەر بازدانێکی پەیوەندی لە ڕۆژێکی ناسەقامگیردا وەک پەرەسەندن؛ ڕێژە وەراروەکانی پەیوەندی بەستراونەتەوە بە ناسەقامگیرییەوە.",
+    "دانانی گریمانەی ئەوەی کە بەرزکردنەوەی ڕێژەی بانکی ژاپۆن بەخۆڕسکی هەڵگرتنی دۆلار/یەن کۆتایی پێدەهێنێت؛ جیاوازیی ڕێژە هێشتا گەورە ماوەتەوە.",
+    "دیاریکردنی ئاراستەکانی فیلتەر بە باشترکردنی ناوخۆیی و بێ تاقیکردنەوەی دەرەوەی نموونە."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "بەشی پێشین و سەربەخۆ لە مۆدێلی گەڕانەوەی چاوەڕوانکراو؛ لە دراودا، جیاوازیی ڕێژەی سوودی دوو دراو."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلی فرەگۆڕەکی ئنگڵ کە پەیوەندی لە هەر ساتێکدا لەسەر بنەمای ناسەقامگیرییەکانی GARCH و پویایییەکی پاشەکەوتکەر دەخەمڵێنێت."
+    ],
+    [
+     "Crash Risk",
+     "مەترسیی کردنەوەی لەناکاوی پێگەکانی هەڵگرتن کە دەبێتە هۆی لاریی نەرێنیی گەڕانەوەی دراوە ڕێژە بەرزەکان."
+    ],
+    [
+     "Interdependence",
+     "جووڵەی هاوبەشی بەرزی بەردەوامی بازارەکان لە هەموو ماوەکاندا، جیاواز لە پەرەسەندن لە کاتی قەیراندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2185,5 +2361,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:31+00:00"
+  }
  }
 }

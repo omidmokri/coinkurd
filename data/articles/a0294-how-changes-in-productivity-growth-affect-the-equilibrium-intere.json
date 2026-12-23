@@ -363,6 +363,178 @@
      "بخشی از بازدهی بلندمدت که جبران ریسک نگهداری اوراق است و به انتظار نرخ کوتاه مربوط نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the impact of productivity growth changes on the equilibrium interest rate",
+   "dek": "Understand why trend productivity growth is the cornerstone of the equilibrium interest rate (r*), the extent to which research evidence supports this link, and how to interpret the Q3 2026 productivity jump and the Federal Reserve's neutral rate revision step-by-step.",
+   "sections": [
+    {
+     "h": "Context: Productivity jump and the rise of the neutral rate",
+     "t": [
+      "On December 8, the U.S. Bureau of Labor Statistics announced that nonfarm business sector labor productivity grew at an annualized rate of 4.9% in Q3 2026; output rose by 4.9% while hours worked remained unchanged. Four-quarter productivity growth was 2.4%, and unit labor costs decreased by 2.0%.",
+      "One day later, alongside a rate hike, the Federal Reserve raised its long-term neutral rate estimate from 3.2% to 3.4%. In the Summary of Economic Projections, the median federal funds rate for 2026 is 4.1% and 3.4% for the long run, with core PCE inflation reaching 2.0% by the 2029 horizon.",
+      "The market also sees higher rate levels: the 10-year Treasury yield was 5.02% on December 21, and the U.S. Dollar Index strengthened by 7.85% over one year to 106.16. Meanwhile, net migration has turned negative and the labor force is shrinking; economists are speaking of \"jobless growth.\""
+     ]
+    },
+    {
+     "h": "Concept: The equilibrium rate as a function of trend growth",
+     "t": [
+      "The equilibrium or natural interest rate (r*), as defined by Laubach and Williams, is \"the real interest rate consistent with output at its natural level and stable inflation.\" This rate is unobservable and must be extracted from data.",
+      "The theoretical logic is simple: when potential output trend growth rises, the return on investment and households' propensity to borrow against higher future income increase, pushing the natural rate higher. In the Laubach and Williams model, r* equals a coefficient of trend growth plus a component capturing other factors, such as savings and demand for safe assets.",
+      "Trend growth itself is composed of two parts: productivity growth and labor force growth. If the labor force shrinks, the entire burden of trend growth falls on productivity."
+     ]
+    },
+    {
+     "h": "Research evidence: Strong link, imprecise estimate",
+     "t": [
+      "Laubach and Williams used the Kalman filter to simultaneously estimate the natural rate of interest, potential output, and trend growth, finding \"a close link between the natural rate of interest and the trend growth rate, as theory predicts.\" However, they warned that estimates are highly imprecise and subject to significant real-time measurement error.",
+      "Williams wrote in a Federal Reserve Bank of San Francisco report that the final estimate of the natural rate for mid-2002 was about 3%, but it fluctuated in other periods from slightly above 1% in the early 1990s to over 5% in the late 1960s; a range that itself shows r* is not constant.",
+      "Holston, Laubach, and Williams applied the same method to the U.S. and three other advanced economies, showing that trend output growth and natural rates have declined sharply in all four economies over the past 25 years and exhibit significant co-movement; a sign of the role of global factors in shaping trend growth.",
+      "Implication: A strong productivity data point only raises r* if it translates into sustained trend growth; and because global factors are also at play, the U.S. natural rate cannot decouple from the global path on its own."
+     ]
+    },
+    {
+     "h": "Analytical framework / Application: From productivity data to r*",
+     "t": [
+      "Compare the annualized quarterly figure with four-quarter growth and the multi-year average; quarterly productivity volatility is high, and only its persistent component contributes to trend growth.",
+      "Decompose trend growth into productivity and labor force, and estimate the effect of negative migration separately.",
+      "Convert the change in trend growth into a change in r* using a hypothetical coefficient and test the sensitivity of the result to this coefficient.",
+      "Convert the nominal neutral rate to a real rate by subtracting the inflation target and assess the monetary policy stance by the distance of the real policy rate from it.",
+      "Decompose the long-term yield into short-rate expectations and the term premium; only the former is directly related to r*."
+     ]
+    },
+    {
+     "h": "Example using today's data: The 0.2 unit revision and the productivity jump",
+     "t": [
+      "Neutral rate revision: 3.4 minus 3.2 equals 0.2 percentage points. Subtracting 2.0% inflation, the implied real neutral rate is 1.4%.",
+      "The gap between quarterly and four-quarter productivity growth is 2.5 percentage points; the 4.9% figure is more than double the four-quarter trend (2.04 times), so it should not be assumed to be the new trend growth.",
+      "Hypothetical scenario: If the link coefficient between trend growth and r* is 1 and the labor force does not grow, a 0.5 unit increase in trend productivity growth raises r* by 0.5 units. The Federal Reserve's 0.2 unit revision is only 40% of this amount; meaning the Committee has assumed only a small portion of the productivity jump is persistent.",
+      "Policy stance: The median 2026 rate (4.1%) is 0.7 units above the long-term neutral rate (3.4%). In the bond market, the 10-year yield of 5.06% equals 3.74% expected average overnight rate plus 1.32% term premium; the overnight rate expectation is 0.34 units higher than the Committee's neutral rate.",
+      "This gap can be read in two ways: either the market sees r* higher than the Committee does, or it expects rates to remain above the neutral level for a long time. Distinguishing between these is not possible without a formal model."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "r* is an imprecise estimate with real-time error; relying on a definitive number to determine the fair value of bonds or stocks is dangerous.",
+      "Do not confuse the term premium with r*: Kim and Wright showed that a large part of the movement in long-term yields can stem from changes in the term premium, not changes in short-rate expectations.",
+      "Jobless growth may indicate a temporary cycle rather than a sustained productivity jump; with a breakeven employment rate of about 20,000 per month and negative net migration, future data will be revised. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have compared the quarterly productivity figure with four-quarter growth and the long-term average.",
+    "I have decomposed trend growth into productivity and labor force.",
+    "I have converted the nominal neutral rate to a real rate.",
+    "I have decomposed the long-term yield into rate expectations and the term premium.",
+    "I have assessed the sensitivity of the result to the growth-to-r* link coefficient."
+   ],
+   "mistakes": [
+    "Directly converting one quarter of strong productivity into new trend growth.",
+    "Equating a rise in the 10-year yield with a rise in r*.",
+    "Forgetting the role of global factors in a country's natural rate.",
+    "Treating r* as a precise number rather than an uncertain range."
+   ],
+   "terms": [
+    [
+     "Natural Rate of Interest (r*)",
+     "The real interest rate consistent with output at its potential level and stable inflation."
+    ],
+    [
+     "Trend Growth",
+     "The sustainable growth rate of potential output, composed of productivity and labor force growth."
+    ],
+    [
+     "Term Premium",
+     "The portion of the long-term yield that compensates for the risk of holding bonds and is not related to short-rate expectations."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی کاریگەریی گۆڕانکارییەکانی گەشەی بەرهەمداری لەسەر سوودی ڕێژەی هاوسەنگ",
+   "dek": "تێبگەن لەوەی کە بۆچی گەشەی ڕێڕەوی بەرهەمداری کۆڵەکەی سەرەکیی ڕێژەی سوودی هاوسەنگ (r*)ـە، شایەتیدانی توێژینەوەکان تا چەند وردە، و بازدانی بەرهەمداریی چارەکی سێیەمی 2026 و پێداچوونەوە بە ڕێژەی خەسێنەری فیدرال ڕەزرو چون دەکرێت هەنگاو بە هەنگاو لێکبدرێتەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بازدانی بەرهەمداری و بەرزبوونەوەی ڕێژەی خەسێنەر",
+     "t": [
+      "دەستەی ئاماری کار لە ئەمریکا لە 8ی کانوونی یەکەم ڕایگەیاند کە بەرهەمداریی هێزی کار لە کەرتی بازرگانیی نەکشتوکاڵیدا لە چارەکی سێیەمی 2026 بە ڕێژەی ساڵانەکراوی 4.9 کۆتا گەشەی کردووە؛ بەرهەمهێنانی 4.9 کۆتا بەرز بووەتەوە و کاتژمێرەکانی کار بە نەگۆڕی ماونەتەوە. گەشەی چوار چارەکی بەرهەمداری 2.4 کۆتا و تێچووی یەکەەی هێزی کار 2.0 کۆتا دابەزیوە.",
+      "ڕۆژێک دوای ئەوە، فیدرال ڕەزرو هاوکات لەگەڵ بەرزکردنەوەی ڕێژەی سوود، خەمڵاندنی درێژخایەنی ڕێژەی خەسێنەری لە 3.2 بۆ 3.4 کۆتا بەرز کردەوە. لە خشتەی پێشبینییەکاندا، میانەی ڕێژەی قەرزەکانی فیدرال بۆ 2026 بریتییە لە 4.1 کۆتا و بۆ درێژخایەن 3.4 کۆتا و هەڵاوسانی ناوەکیی PCE لە ئاسۆی 2029 دا دەگاتە 2.0 کۆتا.",
+      "بازاڕیش ئاستی ڕێژەی سوودەکان بە بەرز دەبینێت: سوودی 10 ساڵەی گەنجینە لە 21ی کانوونی یەکەمدا 5.02 کۆتا بوو و پێوەرەی دۆلار بە 106.16 یەکە لە ماوەی یەک ساڵدا 7.85 کۆتا بەهێز بووەتەوە. هاوکات کۆچبەریی پاک بووەتەوە بە نەرێنی و هێزی کار لە کەمبوونەوەدایە؛ ئابووریناسان باسی «گەشەی بێ کار» دەکەن."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی هاوسەنگ وەکو کارکردێکی گەشەی ڕێڕەو",
+     "t": [
+      "ڕێژەی سوودی هاوسەنگ یان سروشتی (r*) بە پێناسەی لەباخ و ویلیامز بریتییە لە «ڕێژەی سوودی ڕاستەقینە کە گونجاوە لەگەڵ بەرهەمهێنان لە ئاستی سروشتی و هەڵاوسانی جێگیردا». ئەم ڕێژەیە بینراو نییە و دەبێت لە داتاکان دەربهێنرێت.",
+      "لۆژیکی تیۆری سادەیە: کاتێک گەشەی ڕێڕەوی بەرهەمهێنانی توانا بەرز دەبێتەوە، قازانجی وەبەرهێنان و ئارەزووی خێزانەکان بۆ قەرزکردن لە داهاتی بەرزتری داهاتوودا زیاد دەکات و ڕێژەی سروشتیش بەرز دەبێتەوە. لە مۆدێلی لەباخ و ویلیامزدا، r* بریتییە لە هاوکۆلکەیەک لە گەشەی ڕێڕەو کۆ بە بەشێک کە هۆکارەکانی تر، وەک پاشەکەوت و داواکاریی دارایی سەلامەت، لەخۆ دەگرێت.",
+      "گەشەی ڕێڕەو خۆی لە دوو بەش پێکهاتووە: گەشەی بەرهەمداری و گەشەی هێزی کار. ئەگەر هێزی کار بچووک ببێتەوە، تەواوی باری گەشەی ڕێڕەو دەکەوێتە سەر شانی بەرهەمداری."
+     ]
+    },
+    {
+     "h": "شایەتیدانی توێژینەوەکان: پەیوەندیی پتەو، خەمڵاندنی ناتەواو",
+     "t": [
+      "لەباخ و ویلیامز بە بەکارهێنانی فلتەری کالمان، ڕێژەی سروشتی سوود، بەرهەمهێنانی توانا و گەشەی ڕێڕەویان پێکەوە خەمڵاند و «پەیوەندییەکی نزیکیان لە نێوان ڕێژەی سروشتی سوود و ڕێژەی گەشەی ڕێڕەودا، بەو شێوەیەی کە تیۆری پێشبینی دەکات» دۆزییەوە. بەڵام هۆشدارییان دا کە خەمڵاندنەکان زۆر ناتەواون و لە کاتی ڕاستەقینەدا هەڵەی پێوانەکردنی بەرچاویان هەیە.",
+      "ویلیامز لە ڕاپۆرتی فیدرال ڕەزروی سانفرانسیسکۆدا نووسی کە خەمڵاندنی کۆتایی ڕێژەی سروشتی بۆ میانەی 2002 نزیکەی 3 کۆتا بوو، بەڵام لە ماوەکانی تریدا لە کەمتر لە 1 کۆتا لە سەرەتای دەیەی 1990ـەکانەوە تا زیاتر لە 5 کۆتا لە کۆتایی دەیەی 1960ـەکاندا دەگۆڕا؛ مەودایەک کە خۆی دەردەخات r* نەگۆڕ نییە.",
+      "هالستۆن، لەباخ و ویلیامز هەمان ڕێبازیان بۆ ئەمریکا و سێ ئابووری پێشکەوتووی تریش جێبەجێ کرد و دەریانخست کە گەشەی ڕێڕەوی بەرهەمهێنان و ڕێژە سروشتییەکان لە 25 ساڵی ڕابردوودا لە هەردوو چوار ئابوورییەکەدا بە توندی دابەزیوە و هاوڕەویەکی بەرچاویان هەیە؛ نیشانەیەکە لە ڕۆڵی هۆکارە جیهانییەکان لە داڕشتنی گەشەی ڕێڕەودا.",
+      "دەرئەنجام: داتایەکی بەهێزی بەرهەمداری تەنها کاتێک r* بەرز دەکاتەوە کە ببێتە گەشەی ڕێڕەوی پایەدار؛ و لەبەر ئەوەی هۆکارە جیهانییەکانیش لە کاردان، ڕێژەی سروشتی ئەمریکا ناتوانێت بە تەنها لە ڕێڕەوی جیهانی جیا ببێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری / بەکاربردن: لە داتای بەرهەمدارییەوە بۆ r*",
+     "t": [
+      "ژمارەی چارەکیی ساڵانەکراو لەگەڵ گەشەی چوار چارەکی و میانەی چەند ساڵە بەراورد بکەن؛ نوسانی چارەکیی بەرهەمداری زۆرە و تەنها بەشی پایەداری دەگاتە گەشەی ڕێڕەو.",
+      "گەشەی ڕێڕەو دابەش بکەن بەسەر بەرهەمداری و هێزی کاردا و کاریگەریی کۆچبەریی نەرێنی بە جیا خەمڵێنن.",
+      "گۆڕانکاریی گەشەی ڕێڕەو بگۆڕن بۆ گۆڕانکاریی r* بە هاوکۆلکەیەکی خەیاڵی و هەستیاریی دەرئەنجامەکە بەم هاوکۆلکەیە هەڵسەنگێنن.",
+      "ڕێژەی خەسێنەری اسمی بگۆڕن بۆ ڕێژەی ڕاستەقینە بە کەمکردنەوەی ئامانجی هەڵاوسان و دۆخی سیاسەتی دراوی بە مەودای ڕێژەی ڕاستەقینەی سیاسەتی لەگەڵیدا هەڵسەنگێنن.",
+      "سوودی درێژخایەن دابەش بکەن بەسەر پێشبینیی ڕێژەی کورتخایەن و قازانجی کاتیدا؛ تەنها بەشی یەکەم ڕاستەوخۆ پەیوەندیی بە r*ـەوە هەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێداچوونەوە بە 0.2 یەکە و بازدانی بەرهەمداری",
+     "t": [
+      "پێداچوونەوە بە ڕێژەی خەسێنەردا: 3.4 کەمکردنی 3.2 یەکسانە بە 0.2 یەکەی لەسەد. بە دەرکردنی هەڵاوسانی 2.0 کۆتا، ڕێژەی خەسێنەری ڕاستەقینەی ناڕاستەوخۆ 1.4 کۆتایە.",
+      "مەودای گەشەی چارەکی و چوار چارەکیی بەرهەمداری 2.5 یەکەی لەسەدە؛ ژمارەی 4.9 کۆتا زیاتر لە دوو هێندەی ڕێڕەوی چوار چارەکییە (2.04 هێندە)، کەواتە نابێت ئەوە وەکو گەشەی ڕێڕەوی نوێ دابنرێت.",
+      "سیناریۆی خەیاڵی: ئەگەر هاوکۆلکەی پەیوەندیی گەشەی ڕێڕەو و r* یەکسان بێت بە 1 و هێزی کار گەشە نەکات، زیادبوونی 0.5 یەکەی گەشەی ڕێڕەوی بەرهەمداری، r* بە 0.5 کۆتا بەرز دەکاتەوە. پێداچوونەوەی 0.2 یەکەی فیدرال ڕەزرو تەنها 40 کۆتای ئەم بڕەیە؛ واتە کۆمیتە تەنها بەشێکی بچووکی بازدانی بەرهەمداری بە پایەدار دادەنێت.",
+      "دۆخی سیاسەت: میانەی ڕێژەی سوودی 2026 (4.1 کۆتا) 0.7 کۆتا بەرزترە لە ڕێژەی خەسێنەری درێژخایەن (3.4 کۆتا). لە بازاڕی قەرزەکاندا، سوودی 10 ساڵەی 5.06 کۆتا یەکسانە بە 3.74 کۆتا میانەی ڕێژەی شەوانەی پێشبینیکراو کۆ بە 1.32 کۆتا قازانجی کاتی؛ پێشبینیی ڕێژەی شەوانە 0.34 کۆتا بەرزترە لە ڕێژەی خەسێنەری کۆمیتە.",
+      "ئەم مەودایە دەکرێت بە دوو شێوە بخوێنرێتەوە: یان بازاڕ r* لە کۆمیتە بەرزتر دەبینێت، یان چاوەڕوانە کە ڕێژەی سوودەکان بۆ ماوەیەکی درێژ لە سەروو ئاستی خەسێنەرەوە بمێننەوە. جیاکردنەوەی ئەم دووانە بێ مۆدێلی فەرمی مەحاڵە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەوینەوە",
+     "t": [
+      "r* خەمڵاندنێکی ناتەواوە لەگەڵ هەڵەی کاتی ڕاستەقینەدا؛ پشتبەستن بە ژمارەیەکی یەکجاری بۆ دیاریکردنی بەهای دادپەروەرانەی قەرزەکان یان پشکەکان مەترسیدارە.",
+      "قازانجی کاتی لەگەڵ r* تێکەڵ مەکەن: کیم و ڕایت دەریانخست کە بەشێکی گەورەی جووڵەی سوودە درێژخایەنەکان دەکرێت لە گۆڕانی قازانجی کاتیدا بێت، نەک گۆڕانی پێشبینیی ڕێژەی کورتخایەن.",
+      "گەشەی بێ کار ڕەنگە نیشانەی سووڕێکی کاتی بێت نەک بازدانی پایەداری بەرهەمداری؛ بە ڕێژەی سەرەبەسرەوەی کار کە نزیکەی 20,000 کەسە لە مانگێکدا و کۆچبەریی پاک بە نەرێنی، داتاکانی داهاتوو پێداچوونەوەیان بۆ دەکرێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی بەرهەمداریی چارەکی لەگەڵ گەشەی چوار چارەکی و میانەی درێژخایەن بەراورد کردووە.",
+    "گەشەی ڕێڕەو دابەش کردووە بەسەر بەرهەمداری و هێزی کاردا.",
+    "ڕێژەی خەسێنەری اسمی گۆڕیوە بۆ ڕێژەی ڕاستەقینە.",
+    "سوودی درێژخایەن دابەش کردووە بەسەر پێشبینیی ڕێژە و قازانجی کاتیدا.",
+    "هەستیاریی دەرئەنجامەکەی بە هاوکۆلکەی پەیوەندیی گەشە و r* هەڵسەنگاندووە."
+   ],
+   "mistakes": [
+    "گۆڕینی ڕاستەوخۆی یەک چارەکی بەرهەمداری بەهێز بۆ گەشەی ڕێڕەوی نوێ.",
+    "بە یەک زانینی بەرزبوونەوەی سوودی 10 ساڵە لەگەڵ بەرزبوونەوەی r*.",
+    "لەبیرکردنی ڕۆڵی هۆکارە جیهانییەکان لە ڕێژەی سروشتیی وڵاتێکدا.",
+    "هەڵسوکەوت کردن لەگەڵ r* وەکو ژمارەیەکی ورد لە جیاتی مەودایەکی ناتەواو."
+   ],
+   "terms": [
+    [
+     "Natural Rate of Interest (r*)",
+     "ڕێژەی سوودی ڕاستەقینە کە گونجاوە لەگەڵ بەرهەمهێنان لە ئاستی توانا و هەڵاوسانی جێگیردا."
+    ],
+    [
+     "Trend Growth",
+     "ڕێژەی گەشەی پایەداری بەرهەمهێنانی توانا کە لە گەشەی بەرهەمداری و هێزی کار دروست دەبێت."
+    ],
+    [
+     "Term Premium",
+     "بەشێک لە سوودی درێژخایەن کە قەرەبووی مەترسیی ڕاگرتنی قەرزەکانە و پەیوەندیی بە پێشبینیی ڕێژەی کورتخایەنەوە نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1568,5 +1740,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:11+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:23+00:00"
+  }
  }
 }

@@ -387,6 +387,172 @@
      "نظریه‌ای که تفاوت قیمت آتی و نقدی کالاهای ذخیره‌پذیر را با هزینهٔ نگهداری و بازده رفاهی ذخیره توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Extreme Weather Events on Natural Gas and Electricity Prices",
+   "dek": "Educational Guide on Quantifying the Transmission of Extreme Weather Shocks to the Natural Gas and Electricity Markets: Learn why storage moderates cold shocks in gas but not in electricity, and how to calculate surplus storage, contract value, power plant fuel costs, and the scarcity premium using this December's data.",
+   "sections": [
+    {
+     "h": "Context: Mid-December Cold Wave and Storage at Ten-Year Highs",
+     "t": [
+      "Natural gas prices reached USD 3.97 per million Btu on December 10, marking an eleven-month high, before pulling back to USD 3.90 by December 16. However, on December 17, the January 2027 contract dropped by USD 29.00 cents—or 7.44 percent—moving from USD 3.897 to USD 3.607, its lowest settlement since December 8.",
+      "The catalyst for this reversal was storage: weekly withdrawals stood at 55 billion cubic feet, bringing total working gas storage to 3,756 billion cubic feet—219 billion cubic feet above the five-year average and above the five-year historical range. Data from the pricing website shows natural gas at USD 3.579 on December 22, with a one-day gain of 2.29 percent and a one-week drop of -7.09 percent.",
+      "In the electricity market, extreme tail events were more pronounced: during the winter storm, ERCOT day-ahead prices exceeded USD 1,800 per megawatt-hour, and during the summer heatwave, PJM average spot prices reached USD 348 between July 1 and 3, compared to a year-to-date average of USD 64."
+     ]
+    },
+    {
+     "h": "Concept: Weather Shocks, Storability, and Price Skewness",
+     "t": [
+      "An extreme weather shock is primarily a demand shock: abnormal cold drives up heating demand and, according to the CME Group, pushes natural gas prices higher during colder-than-normal winters. However, the transmission intensity of this shock to prices depends on a key variable: the storability of the commodity.",
+      "Natural gas is storable; therefore, storage surpluses act as a buffer, and the Theory of Storage links the futures-spot price differential to the carrying cost and the convenience yield of storage. Electricity cannot be stored efficiently; thus, any demand surge must be met simultaneously with generation, and its price distribution exhibits severe positive skewness.",
+      "The linkage between the two markets passes through gas-fired power plants: gas supplied over 40 percent of the grid load during peak periods. Consequently, a cold shock simultaneously increases heating gas demand and power-generation gas demand."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Weather Surprises, Volatility, and Futures Risk Premia",
+     "t": [
+      "Mu in Energy Economics (2007) demonstrated that the weather surprise variable has a significant impact on the conditional volatility of natural gas prices, with this effect present in both the conditional mean and conditional volatility. Furthermore, volatility is significantly higher on Mondays and on the days storage reports are released—a pattern consistent with the 7.44 percent drop on the storage report date of December 17.",
+      "Bessembinder and Lemmon in the Journal of Finance (2002), arguing that electricity is not economically storable, showed that the equilibrium risk premium in electricity futures increases when expected demand or demand variance is high, driven by the positive skewness of the spot price distribution, with this premium peaking in summer months.",
+      "Fama and French in the Journal of Business (1987) found evidence that the commodity basis changes in response to interest rates and the seasonality of the convenience yield, confirming the predictive power of futures prices for 10 out of 21 commodities. For gas, this means the shape of the futures curve in winter reflects the value of storage against cold weather."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers for Assessing the Impact of Weather Shocks",
+     "t": [
+      "Storage Layer: Evaluate the storage surplus or deficit relative to the five-year average; the larger the surplus, the greater the cold-shock absorption capacity and the smaller the price reaction.",
+      "Surprise Layer: It is not temperature itself, but the forecast error relative to actual prices that drives movement; in recent events, forecasted peak hours deviated by 5 to 12 percent from actuals.",
+      "Power Conversion Layer: Derive the fuel cost of gas-fired power plants by multiplying the heat rate by the gas price and compare it to electricity prices; a large gap indicates a scarcity premium rather than fuel costs.",
+      "Calendar Layer: Treat storage report release days and Mondays as periods of higher volatility and adjust position sizing accordingly."
+     ]
+    },
+    {
+     "h": "Data-Driven Example: From Storage Surpluses to Electricity Scarcity Premia",
+     "t": [
+      "Step 1, Storage Surplus: Storage of 3,756 minus the five-year average of 3,537 equals 219 billion cubic feet; representing 6.19 percent above the average, which is consistent with the reported 6.2 percent figure.",
+      "Step 2, Hypothetical Cold Scenario: If a hypothetical cold wave causes an additional 100 billion cubic feet of withdrawals compared to normal, the surplus drops to 119 billion cubic feet—or 3.36 percent above the average; the buffer shrinks but remains positive.",
+      "Step 3, Dollar Value of the Shock per Contract: Each Henry Hub futures contract represents 10,000 million Btu. The USD 0.29 drop on December 17 equated to USD 2,900 per contract. At a price of USD 3.579, the notional contract value is USD 35,790, and a one-day gain of 2.29 percent generates a shift of approximately USD 819.59 per contract.",
+      "Step 4, Weather Premium in the Curve: The forecasted average Henry Hub spot price for the winter of 2026-2027 is USD 3.03; the current futures price of USD 3.579 is 18.12 percent higher than this forecast. Part of this spread may represent a severe-cold risk premium.",
+      "Step 5, From Gas to Electricity: Assuming a hypothetical heat rate of 7.5 million Btu per megawatt-hour, the fuel cost of a gas-fired plant is USD 26.84 per megawatt-hour. The ERCOT price of USD 1,800 during the storm implies a heat rate of 502.93, with the gap between it and the fuel cost standing at USD 1,773.16—meaning virtually the entire price reflects a scarcity premium. In the PJM heatwave, the spot average was also 5.44 times the annual average."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "In electricity, positive skewness means that short position losses during a few extreme hours can wipe out months of profits; ERCOT prices during this year's storm were only a fraction of the USD 9,000 cap seen during Uri, yet they still amounted to hundreds of times the fuel cost.",
+      "Storage surpluses are a buffer, not an insurance policy; a prolonged cold wave can deplete them in a matter of weeks. The heat rates and additional withdrawals in this hypothetical example are illustrative and vary by power plant and region. Furthermore, the difference between futures prices and spot price forecasts should not be entirely attributed to a risk premium, as forecasts themselves contain errors. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update gas storage surpluses or deficits relative to the five-year average on a weekly basis.",
+    "Track weather forecast errors relative to actuals rather than absolute temperatures.",
+    "Isolate storage report release days and Mondays when calculating volatility.",
+    "Calculate the notional value and dollar shift of each contract prior to entry.",
+    "Compare electricity prices to gas-fired plant fuel costs to uncover the scarcity premium."
+   ],
+   "mistakes": [
+    "Equating the reaction of gas and electricity to a cold shock despite differences in storability.",
+    "Ignoring storage surpluses when interpreting cold weather forecasts.",
+    "Selling options or electricity contracts during peak seasons without accounting for positive price skewness.",
+    "Extrapolating annual average prices to peak demand hours."
+   ],
+   "terms": [
+    [
+     "Weather Surprise",
+     "The difference between actual weather conditions and prior forecasts; a variable that significantly impacts the conditional mean and conditional volatility of gas prices."
+    ],
+    [
+     "Heat Rate",
+     "The amount of fuel required to generate one megawatt-hour of electricity; the bridge between gas prices and power generation costs."
+    ],
+    [
+     "Theory of Storage",
+     "The theory explaining the futures-spot price differential of storable commodities through carrying costs and the convenience yield of storage."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی گۆڕانکارییە توندەکانی کەشوهەوا لەسەر نرخی گاز سروشتی و کارەبا",
+   "dek": "فێربوونی کەمکردنەوەی گواستنەوەی شوکە توندەکانی کەشوهەوا بۆ بازاڕی گاز سروشتی و کارەبا: فێربە کە بۆچی پاشەکەوتکردن، شوکی سەرما لە گازدا ڕێکدەخات بەڵام لە کارەبادا نەخێر، و چۆن پاشکۆیەکی پاشەکەوت، بەهای گرێبەست، تێچووی سووتەمەنی وێستگە و سودی دەگمەنی بە داتای مانگی کانونی یەکەمی ئەم ساڵ هەژمار بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سەرماکەی ناوەڕاستی مانگی کانونی یەکەم و ئەو پاشەکەوتانەی لە بەرزترین ئاستی دە ساڵدان",
+     "t": [
+      "نرخی گاز سروشتی لە ١٠ی کانونی یەکەم گەیشتە ٣.٩٧ دۆلار بۆ هەر ملیۆن بی تی یو کە بەرزترین ئاستی یازدە مانگی بوو و تا ١٦ی کانونی یەکەم گەڕایەوە بۆ ٣.٩٠ دۆلار. بەڵام لە ١٧ی کانونی یەکەم گرێبەستی کانوونی دووەمی ٢٠٢٧ بە دابەزینی ٢٩.٠٠ سەنت، واتە ٧.٤٤٪، لە ٣.٨٩٧ بۆ ٣.٦٠٧ دۆلار دابەزی؛ نزمترین داخستن لە ٨ی کانونی یەکەمەوە.",
+      "هۆکاری ئەم گۆڕانکارییە، پاشەکەوتەکان بوون: دەرھێنانی هەفتانە ٥٥ ملیار فوت سێجا بوو و کۆی پاشەکەوتی گازی کارا گەیشتە ٣,٧٥٦ ملیار فوت سێجا؛ ٢١٩ ملیار فوت سێجا سەرووی تێکڕای پێنج ساڵە و سەرووی مەودای مێژوویی پێنج ساڵە. داتاکانی ماڵپەڕی نرخ گاز، لە ٢٢ی کانونی یەکەمدا نرخەکە بە ٣.٥٧٩ دۆلار بە گەشەی یەک ڕۆژەی ٢.٢٩٪ و دابەزینی یەک هەفتەیی -٧.٠٩٪ پیشان دەدەن.",
+      "لە بازاڕی کارەبادا، ئەم ساڵ ڕووداوی ڕێژەیی توندتر بینران: لەگەردەلوولی زستانەدا، نرخی ڕۆژ-پێشوەختەی ERCOT لە ١,٨٠٠ دۆلار بۆ هەر مێگاوات-کاتژمێر تێپەڕی و لە شەپۆلی گەرمای هاویندا، تێکڕای نرخی خێرای PJM لە ١ تا ٣ی تەممووز گەیشتە ٣٤٨ دۆلار، لە بەرامبەر تێکڕای ٦٤ دۆلار لە سەرەتای ساڵەوە."
+     ]
+    },
+    {
+     "h": "چەمک: شوکی کەشوهەوا، پاشەکەوتکردن و لێژی نرخ",
+     "t": [
+      "شوکە توندی کەشوهەوا لە بنەڕەتدا شوکێکی خواستە: سەرما نائاساییەکان خواستی گەرمکردن بەرز دەکەنەوە و بە پێی بۆرسەی CME، لە زستانە ساردترەکاندا لە ئاسایی نرخی گاز بەرز دەکەنەوە. بەڵام توندی گواستنەوەی ئەم شوکە بۆ نرخ بەندە بە گۆڕاوێکی سەرەکییەوە: پاشەکەوتکردنی کاڵاکە.",
+      "گازی سروشتی دەکرێت پاشەکەوت بکرێت; کەواتە پاشکۆیەکی پاشەکەوت وەک قەڵغان کار دەکات و تیۆری پاشەکەوتکردن (Theory of Storage) جیاوازی نرخی داهاتوو و کاش بە تێچووی پاراستن و قازانجی خۆشگوزەرانی پاشەکەوت دەبەستێتەوە. کارەبا ناتوانرێت بە شێوازێکی بەسوود پاشەکەوت بکرێت; کەواتە هەر بەرزبوونەوەیەکی خواست دەبێت هاوکات لەگەڵ بەرهەمهێنان وەڵام بدرێتەوە و دابەشبوونی نرخی ئەو لێژییەکی ئەرێنی توند (Positive Skewness) بەدەست دەهێنێت.",
+      "پەیوەندی نێوان هەردوو بازاڕ بە وێستگەی گازی دەڕوات: گاز زیاتر لە ٤٠٪ باری تۆڕەکەی لە ماوەی لووتکەدا دابین کرد. کەواتە شوکی سەرما هاوکات خواستی گازی گەرمکردن و خواستی گازی وێستگەکان بەرز دەکەنەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەرسوڕمانی کەشوهەوا، هەوسەنگ و قازانجی نرخی داهاتوو",
+     "t": [
+      "Mu لە Energy Economics (٢٠٠٧) نیشانی دا گۆراوی سەرسوڕمانی کەشوهەوا (Weather Surprise) کاریگەرییەکی وادارکەری لەسەر هەوسەنگی مەرجی نرخی گاز سروشتی هەیە و ئەم کاریگەرییە هەم لە تێکڕای مەرجی و هەم لە هەوسەنگی مەرجیدا دەبینرێت. هەروەها هەوسەنگ لە ڕۆژی دووشەممە و ڕۆژی بڵاوکردنەوەی ڕاپۆرتی پاشەکەوتەکاندا بە شێوازێکی بەرچاو بەرزترە؛ ئەو نەخشەیەی کە دابەزینی ٧.٤٤٪ی ڕۆژی ڕاپۆرتی پاشەکەوتەکان لە ١٧ی کانونی یەکەمدا لەگەڵیدا گونجاوە.",
+      "Bessembinder و Lemmon لە Journal of Finance (٢٠٠٢) بەم پاساوەی کە کارەبا توانای پاشەکەوتکردنی ئابووری نییە، پیشانیان دا کە قازانجی هاوسەنگی نرخی داهاتووی کارەبا کاتێک خواستی چاوەڕوانکراو یان گۆڕاوی خواست بەرزە بەرز دەبێتەوە، بەهۆی لێژی ئەرێنی دابەشبوونی نرخی کاش، و ئەم قازانجی لە مانگەکانی هاویندا زۆرترین بڕی هەیە.",
+      "Fama و French لە Journal of Business (١٩٨٧) ئەو بەڵگانەیان دۆزییەوە کە بنەمای نرخ (Basis) کاڵاکان لە کاردانەوە بەرانبەر ڕێژەی سوود و وەرزی بوونی قازانجی خۆشگوزەرانی دەگۆڕێت و بۆ ١٠ کاڵا لە ٢١ کاڵا توانای پێشبینیکردنی نرخی داهاتووی پەسەند کرد. بۆ گاز، ئەمە واتای ئەوەیە کە شێوەی چەماوەی داهاتوو لە زستاندا نیشاندەری بەهای پاشەکەوت لە بەرانبەر سەرماکەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چین بۆ پێوانەکردنی کاریگەری شوکی کەشوهەوا",
+     "t": [
+      "چینی پاشەکەوت: پاشکۆ یان کورتهێنانی پاشەکەوتەکان لە بەرانبەر تێکڕای پێنج ساڵە هەڵسەنگێنە؛ هەرچەندە پاشکۆ گەورەتر بێت، توانای هەڵمژینی شوکی سەرما زیاترە و کاردانەوەی نرخ کەمترە.",
+      "چینی سەرسوڕمان: نەک خۆی پلەی گەرمی، بەڵکو مەودای پێشبینی لەگەڵ راستی نرخ بجووڵێنە؛ لە ڕووداوە تازەکاندا کاتژمێرە لووتکە پێشبینیکراوەکان ٥ تا ١٢٪ لە ڕاستییەوە دوور بوون.",
+      "چینی گۆڕین بۆ کارەبا: تێچووی سووتەمەنی وێستگەی گازی لە لێدانی ڕێژەی گەرمی لە نرخی گاز بەدەست بهێنە و نرخی کارەبا لەگەڵیدا بەراورد بکە؛ مەودای گەورە نیشاندەری سودی دەگمەنییە نەک تێچووی سووتەمەنی.",
+      "چینی ڕۆژژمێر: ڕۆژی بڵاوکردنەوەی ڕاپۆرتی پاشەکەوتەکان و دووشەممەکان بە ڕۆژی پڕهەوسەنگتر لەبەر بگرە و قەبارەی پێگە لەگەڵیدا ڕێکبخە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە پاشکۆی پاشەکەوتەکانەوە تا سودی دەگمەنی کارەبا",
+     "t": [
+      "هەنگاوی ١، پاشکۆی پاشەکەوتەکان: پاشەکەوتی ٣,٧٥٦ کەمکردنەوەی تێکڕای پێنج ساڵەی ٣,٥٣٧ یەکسانە بە ٢١٩ ملیار فوت سێجا؛ واتە ٦.١٩٪ بەرزتر لە تێکڕا، کە لەگەڵ ڕێژەی ڕاگەیەندراوی ٦.٢٪ هاوتەریبە.",
+      "هەنگاوی ٢، سیناریۆی گریمانەیی سەرما: ئەگەر شەپۆلێکی سەرما گریمانەیی ١٠٠ ملیار فوت سێجا دەرھێنانی زیادە بەراورد بە ئاسایی دروست بکات، پاشکۆ بۆ ١١٩ ملیار فوت سێجا، واتە ٣.٣٦٪ سەرووی تێکڕا، کەم دەبێتەوە؛ قەڵغان بچووکتر دەبێتەوە بەڵام هێشتا ئەرێنییە.",
+      "هەنگاوی ٣، بەهای دۆلاری شوک بۆ هەر گرێبەستێک: هەر گرێبەستێکی داهاتووی هنری هاب ١٠,٠٠٠ ملیۆن بی تی یویە. دابەزینی ٠.٢٩ دۆلاری ڕۆژی ١٧ی کانوونی یەکەم بەرامبەر بوو بە ٢,٩٠٠ دۆلار بۆ هەر گرێبەستێک. لە نرخی ٣.٥٧٩ دۆلاردا، بەهای ڕووپۆشی گرێبەستەکە ٣٥,٧٩٠ دۆلارە و گەشەی یەک ڕۆژەی ٢.٢٩٪ نزیکەی ٨١٩.٥٩ دۆلار بۆ هەر گرێبەستێک گواستنەوە دروست دەکات.",
+      "هەنگاوی ٤، سودی کەشوهەوا لە چەماوەکەدا: پێشبینی تێکڕای نرخی کاشی هنری هاب بۆ زستانی ٢٠٢٦-٢٠٢٧ یەکسانە بە ٣.٠٣ دۆلار؛ نرخی داهاتووی ئێستا ٣.٥٧٩ دۆلار، ١٨.١٢٪ بەرزترە لەم پێشبینییە. بەشێک لەم مەودایە دەتوانێت سودی مەترسی سەرما توند بێت.",
+      "هەنگاوی ٥، لە گازەوە بۆ کارەبا: بە ڕێژەی گەرمی گریمانەیی ٧.٥ ملیۆن بی تی یو بۆ هەر مێگاوات-کاتژمێر، تێچووی سووتەمەنی وێستگەی گازی ٢٦.٨٤ دۆلار بۆ هەر مێگاوات-کاتژمێرە. نرخی ١,٨٠٠ دۆلاری ERCOT لە گەردەلوولدا، ڕێژەی گەرمی ناڕاستەوخۆی ٥٠٢.٩٣ نیشان دەدات و مەوداکەی لەگەڵ تێچووی سووتەمەنی ١,٧٧٣.١٦ دۆلارە؛ واتە نزیکەی هەموو نرخەکە, سودی دەگمەنی بووە. لە شەپۆلی گەرمای PJM ش تێکڕای خێرای ٥.٤٤ ئەوەندەی تێکڕای ساڵ بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "لە کارەبادا، لێژی ئەرێنی واتە زیانی پێگەی فرۆشتن لە چەند کاتژمێرێکی تونددا دەتوانێت سوودی مانگەکان لەناو ببات؛ نرخی ERCOT لە گەردەلوولی ئەم ساڵدا تەنها بەشێک بوو لە بنکەی ٩,٠٠٠ دۆلاری سەردەمی گەردەلوولی Uri، بەڵام هەمان شت چەند سەد ئەوەندەی تێچووی سووتەمەنی بوو.",
+      "پاشکۆی پاشەکەوتەکان قەڵغانە، نەک بیمە؛ شەپۆلێکی درێژخایەنی سەرما دەتوانێت لە چەند هەفتەیەکدا بەکاری بهێنێت. ڕێژەی گەرمی و دەرھێنانی زیادەی ئەم نموونەیە گریمانەیین و بۆ هەر وێستگەیەک و هەر ناوچەیەک جیاوازن. هەروەها جیاوازی نرخی داهاتوو و پێشبینی نرخی کاش دەبێت بە هەموو شێوەیەک بە سودی مەترسی نەزانرێت، چونکە پێشبینییەکان خۆیان هەڵەیان تێدایە. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پاشکۆ یان کورتهێنانی پاشەکەوتی گاز بەرانبەر تێکڕای پێنج ساڵە هەموو هەفتەیەک نوێ بکەرەوە.",
+    "لە جیاتی پلەی گەرمای ڕەهایی، مەودای پێشبینی کەشوهەوا لەگەڵ ڕاستی بەدواداچوون بکە.",
+    "ڕۆژی ڕاپۆرتی پاشەکەوتەکان و دووشەممەکان لە هەژمارکردنی هەوسەنگدا جیا بکەرەوە.",
+    "بەهای ڕووپۆش و گواستنەوەی دۆلاری هەر گرێبەستێک پێش چوونەژوورەوە هەژمار بکە.",
+    "نرخی کارەبا لەگەڵ تێچووی سووتەمەنی وێستگەی گازی بەراورد بکە بۆ ئەوەی سودی دەگمەنی ئاشکرا بێت."
+   ],
+   "mistakes": [
+    "یەکدەنگ زانینی کاردانەوەی گاز و کارەبا بۆ شوکێکی سەرما سەرەڕای جیاوازی لە توانای پاشەکەوتکردن.",
+    "گوێنەدانی بە پاشکۆی پاشەکەوتەکان کاتێک شیکردنەوە بۆ پێشبینی هوای سارد دەکرێت.",
+    "فرۆشتنی هەڵبژاردە یان گرێبەستی کارەبا لە وەرزی لووتکەدا بە بێ لەبەرچاوگرتنی لێژی ئەرێنی نرخ.",
+    "گشتاندنی تێکڕای نرخی ساڵانە بۆ کاتژمێرەکانی لووتکەی خواست."
+   ],
+   "terms": [
+    [
+     "Weather Surprise",
+     "جیاوازی دۆخی ڕاستەقینەی کەشوهەوا لەگەڵ پێشبینی پێشوو؛ ئەو گۆراوەی کە کاریگەرییەکی وادارکەری لەسەر تێکڕا و هەوسەنگی مەرجی نرخی گاز هەیە."
+    ],
+    [
+     "Heat Rate",
+     "بڕی سووتەمەنی پێویست بۆ بەرهەمهێنانی یەک مێگاوات-کاتژمێر کارەبا؛ پردی نێوان نرخی گاز و تێچووی بەرهەمهێنانی کارەبا."
+    ],
+    [
+     "Theory of Storage",
+     "ئەو تیۆرییەی کە جیاوازی نرخی داهاتوو و کاشی کاڵا پاشەکەوتکراوەکان بە تێچووی پاراستن و قازانجی خۆشگوزەرانی پاشەکەوت ڕوون دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1037,5 +1203,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:01+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:08+00:00"
+  }
  }
 }

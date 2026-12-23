@@ -384,6 +384,95 @@
      "نسبت فشار جریان: جریان خالص ETF تقسیم بر تقاضای فیزیکی همان بازار و دوره."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Gold ETF Flows on the Physical Market Premium",
+   "dek": "An educational guide on quantifying the relationship between gold exchange-traded fund (ETF) inflows/outflows and the Shanghai physical market premium relative to the global price; from the precise definition of the premium and arbitrage thresholds to step-by-step calculations using November and December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Outflows from Chinese ETFs Amid Strong Physical Demand",
+     "t": [
+      "The World Gold Council reported that Chinese gold exchange-traded funds (ETFs) lost 8.5 tons of gold in November, halting a four-month streak of capital inflows; meanwhile, physical withdrawals from the Shanghai Gold Exchange (SGE) rose to 144 tons, up 53 percent month-on-month and 71 percent year-on-year, while a positive domestic price premium drove imports higher on most days of the month.",
+      "According to the same reports, the assets of Chinese ETFs reached 302 tons and the value of assets under management decreased by 11 percent; the People's Bank of China also added 20 tons of gold in November, marking its 25th consecutive month of purchases.",
+      "Globally, COMEX gold futures closed at 3607.3 USD on December 22, representing a -17.78 percent change from a year ago, while the US Dollar Index rose by 7.85 percent. The World Gold Council reported the LBMA PM price at 3692 USD on the Friday prior to the December 14 report and a year-to-date decline of 15.5 percent."
+     ]
+    },
+    {
+     "h": "Concept: Physical Premium, Arbitrage Threshold, and the Role of ETF Flows",
+     "t": [
+      "The China market premium (or discount), according to the World Gold Council methodology, equals the Shanghai gold benchmark price converted to USD per ounce minus the LBMA price; gold imports into China are exempt from tariffs and taxes, and the local price is determined by local supply and demand.",
+      "A positive premium makes shipping bullion to China profitable, and an unfavorable discount can return gold to the global market. The LBMA defines an \"event\" threshold as a premium of at least 1 percent or a discount of at least 0.2 percent, each representing one standard deviation from the mean.",
+      "ETF flow is a component of investment demand: inflows lock bullion into fund vaults, while outflows return it to the market. Therefore, the impact of ETF flow on the premium must be assessed relative to the total physical demand of that market, rather than in isolation."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price Discovery, Flow Transmission, and Storage Theory",
+     "t": [
+      "In the Chinese gold market, price discovery occurs primarily in the futures market: the informational share of the spot market in the full sample is 31.90 percent and that of the futures market is 68.10 percent, rising to 19.40 and 80.60 percent during the night session. Globally as well, New York futures contracts, despite having a volume of less than one-tenth of the London spot market, hold a larger share in price discovery.",
+      "Ben-David, Franzoni, and Moussawi (2018) showed that higher ETF ownership is associated with greater volatility and stronger negative price autocorrelation; meaning that non-fundamental shocks from fund flows are transmitted to the underlying asset price and subsequently partially reversed. Implication for gold: flow-driven premiums are more temporary than premiums driven by consumption demand.",
+      "Fama and French (1987) explained via storage theory that the difference between futures and spot prices varies with the interest rate and convenience yield; another study showed that gold's convenience yield is better approximated by the lease rate, and the lease rate has a negative relationship with inventories. When ETFs absorb bullion, free inventories decline, driving up the lease rate and the physical premium."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Flow Pressure Ratio and Distance to Threshold",
+     "t": [
+      "1) Construct the premium using simultaneous prices: each Shanghai auction must be compared with the global price of that exact minute and the exchange rate of that same auction, with its percentage calculated based on the global price.",
+      "2) Define the \"flow pressure ratio\": net ETF flow divided by physical withdrawals or investment demand over the same period. A small ratio indicates that physical demand, not funds, determines the premium.",
+      "3) Compare the premium against LBMA event thresholds to determine the distance to arbitrage flows.",
+      "4) Convert the premium value into USD per ton to compare it with assumed freight, insurance, and financing costs.",
+      "5) Derive price discovery signals from the futures market, as the spot premium typically lags behind futures."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The December 18 Premium and November Flows",
+     "t": [
+      "1) The Shanghai afternoon auction premium on December 18: the converted price of 3703.83 USD minus the global price of 3674.73 USD equals 29.10 USD per ounce, or 0.79 percent. The morning auction had a premium of only 0.06 percent.",
+      "2) The distance to the 1 percent LBMA event threshold is 0.21 percentage points; thus, despite being positive, the premium remains within the one-standard-deviation band.",
+      "3) Flow pressure ratio in China: the 8.5-ton ETF outflow accounts for only 5.90 percent of the 144-ton SGE withdrawal, leaving net physical demand at 135.5 tons after deduction. Therefore, November's positive physical premium was driven by physical demand, with ETF outflows only slightly dampening it.",
+      "4) Comparison with the global market in the third quarter: ETF inflows of 211 tons accounted for 44.05 percent of the 479-ton investment demand, increasing fund inventories by 5.22 percent from the previous level to a record 4256 tons; a ratio eight times larger than China's, indicating that ETF flows are a more dominant factor in the London market.",
+      "5) Premium value per ton: one ton equals 32150.75 troy ounces (one million grams divided by 31.1034768); multiplying by 29.10 USD yields approximately 935587 USD per ton. Assuming freight, insurance, and financing costs equal 0.5 percent of the price, the net arbitrage margin is 0.29 percent."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The premium is sensitive to the auction exchange rate: in November, the LBMA price in USD fell by 6.6 percent while the Shanghai price in yuan dropped by 8.2 percent; part of the premium change stems from the yuan, not gold flows.",
+      "The 7.47x ratio in the example compares two different periods (one month versus one quarter) and two different markets; causal inference requires assessing flow and premium at the same frequency while controlling for central bank purchases.",
+      "Fund-flow-driven premiums can quickly vanish if flows reverse, and actual arbitrage costs may exceed the assumed figure. This content is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the premium using same-minute prices and the exchange rate of the corresponding auction.",
+    "Divide net ETF flows by the physical demand of the same market and period.",
+    "Evaluate the distance of the premium from event thresholds.",
+    "Compare the premium value per ton against full arbitrage costs.",
+    "Control for central bank purchases and the impact of exchange rates separately."
+   ],
+   "mistakes": [
+    "Comparing the Shanghai price with the global price at different times.",
+    "Attributing the entire premium to ETF flows without assessing physical demand.",
+    "Ignoring the yuan's effect on the dollar-denominated premium.",
+    "Assuming that every positive premium is immediately closed by arbitrage."
+   ],
+   "terms": [
+    [
+     "Physical Premium",
+     "Physical premium: the difference between the local gold price and the global benchmark price, expressed in USD per ounce or as a percentage."
+    ],
+    [
+     "Price Discovery",
+     "Price discovery: the share of each market in absorbing new information into prices."
+    ],
+    [
+     "Lease Rate",
+     "Gold lease rate: the cost of borrowing bullion, which has a negative relationship with free inventories."
+    ],
+    [
+     "Flow Pressure Ratio",
+     "Flow pressure ratio: net ETF flow divided by the physical demand of the same market and period."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1623,5 +1712,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:46+00:00"
+  }
  }
 }

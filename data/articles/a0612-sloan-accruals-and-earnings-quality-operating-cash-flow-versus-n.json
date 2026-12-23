@@ -347,6 +347,180 @@
      "نسبت جریان نقدی عملیاتی به سود خالص؛ میزان پشتیبانی نقدی سود."
     ]
    ]
+  },
+  "en": {
+   "title": "Sloan Accruals and Earnings Quality: Operating Cash Flow vs. Net Income",
+   "dek": "Educational guide on quantifying earnings quality with Sloan accruals: Learn how the gap between net income and operating cash flow is measured and scaled by average assets, what empirical evidence says about earnings persistence, and why this metric alone does not give the full picture on Oracle's latest quarter data.",
+   "sections": [
+    {
+     "h": "Context: Positive Net Income, Negative Free Cash Flow, and the AI Earnings Season",
+     "t": [
+      "The latest technology earnings season has brought the old question of earnings quality back into focus. Oracle reported that in the quarter ended November 30, 2026, total revenue increased by 38% to USD 22.1 billion and operating cash flow grew by 210% to USD 6.4 billion, but free cash flow for the quarter dropped to negative USD 24.4 billion.",
+      "This same gap is visible in the market as well: according to website data, the Nasdaq 100 index closed at 27897.92 on 2026-12-21, rising 7.5% in a week, and the S&P 500 closed at 7349.16. When valuations are justified by accounting earnings, it becomes important to question what fraction of those earnings has been converted into cash.",
+      "Oracle itself attributed the negative free cash flow to accelerating capital expenditures, and media outlets reported cash burn as much deeper than the market expectation of negative USD 14.5 billion."
+     ]
+    },
+    {
+     "h": "Concept: Net Income = Operating Cash Flow + Accruals",
+     "t": [
+      "Net income is composed of two parts: the cash component, which appears on the statement of cash flows as operating cash flow (CFO), and the accrual component (Accruals), which records revenue or expenses before cash changes hands, such as an increase in accounts receivable, inventory, or a decrease in deferred revenue.",
+      "Accruals via the cash flow method: Net income minus operating cash flow.",
+      "Sloan Accrual Ratio: Accruals divided by average total assets at the beginning and end of the period; this scaling makes comparison of large and small firms possible.",
+      "Cash Conversion Rate: Operating cash flow divided by net income; a number greater than one means earnings are supported by cash.",
+      "The core idea is that the accrual component is more dependent on management estimates and judgment and therefore has lower persistence; earnings built more on the accrual component have a higher probability of reversal in subsequent periods."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Earnings Persistence and Delayed Price Response",
+     "t": [
+      "Sloan showed in 1996 that the persistence of current earnings depends on the relative magnitude of their cash and accrual components, but stock prices behave as if investors are \"fixated\" on the earnings figure and do not fully reflect the information in these two components until it manifests in future earnings.",
+      "In the same study, a hedged portfolio that bought the lowest accruals decile and shorted the highest accruals decile for an equal value yielded a return of 10.4% with a t-statistic of t=4.71; subsequent matching returns declined to 4.8% (t=3.15) and 2.9% (t=1.64), meaning the effect fades over time and ultimately becomes statistically weak.",
+      "Fama and French estimated in 2000 that profitability reverts to the mean at a rate of about 38% per year, and this reversion is faster for off-center profitability levels; high earnings built from accruals are precisely the ones exposed to this reversion.",
+      "Asness, Frazzini, and Pedersen defined quality as a composite of profitability, growth, and safety, showing that the QMJ portfolio had a monthly abnormal return of 39 to 60 basis points in the long-term US sample; Novy-Marx also showed that gross profits-to-assets has power on par with the book-to-market ratio in explaining returns. Both findings emphasize that the quality and origin of earnings, not just their quantity, are priced."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Read Earnings Quality",
+     "t": [
+      "Step One: Take net income and operating cash flow for the same period from the official report, not from media summaries.",
+      "Step Two: Calculate accruals and scale them by average total assets; for quarterly data, interpret the figure on a quarterly basis and compare it with the same quarter of the previous year.",
+      "Step Three: Put the cash conversion rate alongside the accrual ratio; severe fluctuation of this rate across quarters is usually a sign of deferred revenue or receivables collection timing.",
+      "Step Four: Examine free cash flow and total asset growth as a complementary metric; Sloan's definition does not include capital expenditures, whereas heavy investment can also decouple accounting earnings from cash.",
+      "A low or negative accrual ratio by itself is not a \"high quality\" label; combine it with profit margin persistence and asset growth."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Sloan Accrual Ratio for Oracle's Q2 Fiscal 2027",
+     "t": [
+      "Data (USD millions): quarterly net income 4958, operating cash flow 6407, capital expenditures 30825, and negative free cash flow 24418; total assets on November 30, 2026 were 339586 and on May 31, 2026 were 261759.",
+      "Steps One and Two: Accruals equal -1449 million USD. Average assets equal 300672.5 million USD, and the quarterly accrual ratio becomes -0.48%; meaning operating cash flow exceeded net income, and according to Sloan's criterion, this quarter's earnings are \"low-accrual\". The cash conversion rate is also 1.292.",
+      "Step Three, comparison with the prior year: In Q2 fiscal 2026, net income was 6135 and operating cash flow was 2066; accruals were 4069 and the cash conversion rate was only 0.337. This means the cash quality of earnings shifted drastically within a year, and interpreting a single quarter is misleading.",
+      "Step Four, broader view: The gap between net income and free cash flow is 29376 million USD, which is 9.77% of average assets in a single quarter, and total assets grew by 29.73% over six months. Thus, Sloan's operational criterion shows cash earnings, but rapid asset growth and capital expenditures have created a large gap between earnings and distributable cash."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The accrual effect in Sloan's data weakened over time and is no longer strong in the third reported digit with t=1.64; mechanical use of this metric as a trading strategy, without considering transaction costs and market regime shifts, lacks sufficient backing.",
+      "Quarterly data are sensitive to the timing of funds: deferred revenue from large cloud contracts or the bulk collection of receivables can cause a quarter's operating cash flow to jump and reverse the next quarter. Also, the definition of operating cash flow differs across accounting standards; for instance, the classification of interest paid.",
+      "None of the numbers in this article constitute a valuation of Oracle stock or a trading signal; the example merely illustrates the calculation method. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Take net income and operating cash flow from official financial statements and for the exact same period.",
+    "Scale accruals by average total assets, not by sales or earnings.",
+    "Compare the quarterly result with the same quarter of the previous year.",
+    "Read the cash conversion rate and free cash flow alongside the accrual ratio.",
+    "Examine total asset growth as an indicator of extensive accruals."
+   ],
+   "mistakes": [
+    "Equating positive operating cash flow with positive free cash flow.",
+    "Drawing conclusions from a single quarter without considering deferred revenue and seasonality.",
+    "Comparing a company's accrual ratio with entirely different industries and investment cycles.",
+    "Directly converting Sloan's historical finding into a long-short trading strategy without out-of-sample testing."
+   ],
+   "terms": [
+    [
+     "Accruals",
+     "The portion of net income not yet converted into cash; net income minus operating cash flow."
+    ],
+    [
+     "Earnings Persistence",
+     "The degree of persistence of current earnings in future periods; earnings with a high accrual component have lower persistence."
+    ],
+    [
+     "Cash Conversion",
+     "The ratio of operating cash flow to net income; the degree of cash support for earnings."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بڕگە قەرەبووکراوەکانی Sloan و کوالێتیی قازانج: تەوژمی پارەی کارکردی بەرامبەر بە قازانجی پوخت",
+   "dek": "فێرکاریی پێوانەکردنی کوالێتیی قازانج بە بەکارهێنانی بڕگە قەرەبووکراوەکانی Sloan: فێربە چۆن جیاوازیی نێوان قازانجی پوخت و تەوژمی پارەی کارکردی دەپێورێت و بە تێکڕای سەرمایەکان دەپێورێت، بەڵگەی توێژینەوەکان لەسەر بەردەوامیی قازانج چی دەڵێن، و بۆچی لەسەر داتاکانی وەرزی ڕابردووی Oracle ئەم پێوەرە بە تەنیا وێنەیەکی تەواو نادات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی ئەرێنی، تەوژمی پارەی ئازادی نەرێنی و وەرزی ڕاپۆرتەکانی زیرەکیی دەستکرد",
+     "t": [
+      "وەرزی ڕابردووی ڕاپۆرتە داراییەکانی کۆمپانیا تەکنەلۆژییەکان، پرسیاری کۆنی کوالێتیی قازانجی هێناوەتەوە سەنتەری سەرنج. کۆمپانیای Oracle لە وەرزی کۆتاییهاتوو لە 30ی نۆڤەمبەری 2026 کۆی داهاتی 38% بەرزکردەوە و گەیاندیە 22.1 ملیار دۆلار و تەوژمی پارەی کارکردییەکەی بە گەشەی 210% گەیشتە 6.4 ملیار دۆلار، بەڵام تەوژمی پارەی ئازادی وەرزەکە گەیشتە نەرێنی 24.4 ملیار دۆلار.",
+      "هەمان جیاوازی لە بازاڕیشدا دەبینرێت: بەپێی داتاکانی ماڵپەڕەکە، پێوەرەی Nasdaq 100 لە ڕۆژی 2026-12-21 لە 27897.92 داخرا و لە یەک هەفتەدا 7.5% بەرزبووەوە، و پێوەرەی S&P 500 لە 7349.16 داخرا. کاتێک نرخاندنەکان بە قازانجی ژمێریاری پاساو دەدرێن، ئەم پرسیارە گرنگ دەبێت کە چ بەشێکی ئەو قازانجە گۆڕاوە بۆ پارەی کاش.",
+      "خودی Oracle تەوژمی پارەی ئازادی نەرێنی بۆ خێراکردنی خەرجییە سەرمایەییەکان گەڕاندووەتەوە و میدیاکانیش سووتانی نەختینەیان زۆر قووڵتر لە چاوەڕوانیی بازاڕ، واتە نەرێنی 14.5 ملیار دۆلار، ڕاگەیاند."
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی پوخت = تەوژمی پارەی کارکردی + بڕگە قەرەبووکراوەکان",
+     "t": [
+      "قازانجی پوخت لە دوو بەش پێکهاتووە: بەشی نەختینەیی کە لە لیستی تەوژمی پارەدا بە شێوەی تەوژمی پارەی کارکردی (CFO) دەردەکەوێت، و بەشی قەرەبووکراوە (Accruals) کە داهات یان خەرجی پێش گواستنەوەی پارە تۆمار دەکات؛ وەک زیادبوونی حیساباتی وەرگیراو، کۆگای کاڵا یان کەمبوونەوەی پێشەکیی داهات.",
+      "بڕگە قەرەبووکراوەکان بە ڕێگەی تەوژمی پارە: قازانجی پوخت کەمکردنەوەی تەوژمی پارەی کارکردی.",
+      "ڕێژەی قەرەبووکراوەی Sloan: بڕگە قەرەبووکراوەکان دابەشکردن بەسەر تێکڕای کۆی سەرمایەکانی سەرەتا و کۆتایی خولەکە؛ ئەم پێوانەکردنە ڕێگە بە بەراوردکردنی کۆمپانیا گەورە و بچووکەکان دەدات.",
+      "ڕێژەی گۆڕینی نەختینەیی: تەوژمی پارەی کارکردی دابەشکردن بەسەر قازانجی پوخت؛ ژمارەی سەرووی یەک واتە قازانجەکە بە پارەی کاش پاڵپشتی کراوە.",
+      "بیرۆکەی سەرەکی ئەوەیە کە بەشی قەرەبووکراوە زیاتر بەستراوەتەوە بە خەمڵاندن و بڕیاری بەڕێوەبەرایەتی و بۆیە بەردەوامیی کەمترە؛ قازانجێک کە زیاتر لە بەشی قەرەبووکراوە دروست بووبێت، لە خولەکانی داهاتوودا ئەگەری گەڕانەوەی زیاترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەکان: بەردەوامیی قازانج و کاردانەوەی ناتەواوی نرخەکان",
+     "t": [
+      "سڵۆن (Sloan) لە ساڵی 1996 نیشانی دا کە بەردەوامیی قازانجی ئێستا بەستراوەتەوە بە ڕێژەی بەشە نەختینەیی و قەرەبووکراوەکان، بەڵام نرخی پشکەکان بە جۆرێک ڕەفتار دەکەن کە وەبەرهێنەران لەسەر ژمارەی قازانجەکە «جێگیر» بوون و زانیارییەکانی ئەم دوو بەشە تا ئەو کاتەی لە قازانجی داهاتوودا ئاشکرا نەبێت، ڕەنگدانەوەی نابێت.",
+      "لە هەمان توێژینەوەدا، سەبەتەی پۆشراو کە لە نزمترین دەیەی بڕگە قەرەبووکراوەکان کڕینی هەبوو و لە بەرزترین دەیەی بە هەمان بەها فرۆشتنی قەرزداری هەبوو، قازانجی 10.4% بە ئامارەی t=4.71 هەبوو؛ قازانجە هاوتایەکانی دواتر بۆ 4.8% (t=3.15) و 2.9% (t=1.64) کەم بووەوە، واتە کاریگەرییەکە بە تێپەڕبوونی کات کاڵ دەبێتەوە و لە کۆتاییدا لە ڕووی ئامارییەوە لاواز دەبێت.",
+      "فاما و فەرەنچ لە ساڵی 2000 خەمڵاندیان کە قازانجکردن بە ڕێژەی نزیکەی 38% لە ساڵێکدا بۆ تێکڕا دەگەڕێتەوە و ئەم گەڕانەوەیە لە قازانجکردنە دوورەکان لە تێکڕا خێراترە؛ قازانجی بەرز کە لە بڕگە قەرەبووکراوەکان دروست بووە، بە وردی هەمان ئەو قازانجەیە کە لە بەرامبەر ئەم گەڕانەوەیەدا ڕاوەستاوە.",
+      "ئەسنس، فراتزینی و پەدێرسن کوالێتییان وەک تێکەڵەیەک لە قازانجکردن، گەشە و سەلامەتی پێناسە کرد و نیشانیان دا سەبەتەی QMJ لە نموونەی درێژخایەنی ئەمریکادا قازانجی نائاسایی 39 تا 60 یەکەی بنچینەیی لە مانگێکدا هەبووە؛ نۆڤی-مارکسیش نیشانی دا قازانجی گشتی بۆ سەرمایەکان، هێزێکی هاوتای ڕێژەی بەهای دەفتەری بۆ بازاڕ لە ڕوونکردنەوەی قازانجدا هەیە. هەردوو دۆزینەوەکە جەخت دەکەنەوە کە کوالێتی و سەرچاوەی قازانج، نەک تەنیا بڕەکەی، نرخاندنی بۆ دەکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ خوێندنەوەی کوالێتیی قازانج",
+     "t": [
+      "هەنگاوی یەک: قازانجی پوخت و تەوژمی پارەی کارکردی بۆ خولێکی یەکسان لە ڕاپۆرتی فەرمی وەربگرە، نەک لە کورتکراوە میدیاییەکان.",
+      "هەنگاوی دوو: بڕگە قەرەبووکراوەکان حیساب بکە و بە تێکڕای کۆی سەرمایەکان بیپێوە؛ بۆ داتاکانی وەرزی، ژمارەکە بە وەرزی لێک بدەرەوە و لەگەڵ هەمان وەرزی ساڵی پێشوو بەراوردی بکە.",
+      "هەنگاوی سێ: ڕێژەی گۆڕینی نەختینەیی لە تەنیشت ڕێژەی قەرەبووکراوە دابنێ؛ نوسانی توندی ئەم ڕێژەیە لە نێوان وەرزەکاندا بەزۆری نیشانەی پێشەکیی داهات یان کاتبەندیی وەرگرتنی قەرزەکانە.",
+      "هەنگاوی چوار: تەوژمی پارەی ئازاد و گەشەی کۆی سەرمایەکان وەک پێوەری تەواوکەر لێک بدەرەوە؛ پێناسەی سڵۆن خەرجییە سەرمایەییەکان ناگرێتەوە، لە کاتێکدا وەبەرهێنانی قورسیش دەتوانێت قازانجی ژمێریاری لە پارەی کاش جیا بکاتەوە.",
+      "ڕێژەی قەرەبووکراوەی نزم یان نەرێنی بە تەنیا نیشانەی «کوالێتیی بەرز» نییە؛ لەگەڵ بەردەوامیی حاشییەی قازانج و گەشەی سەرمایەکان تێکەڵی بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی قەرەبووکراوەی Sloan بۆ وەرزی دووەمی دارایی 2027ی Oracle",
+     "t": [
+      "داتاکان (ملیۆن دۆلار): قازانجی پوختی وەرز 4958، تەوژمی پارەی کارکردی 6407، خەرجییە سەرمایەییەکان 30825 و تەوژمی پارەی ئازادی نەرێنی 24418؛ کۆی سەرمایەکان لە 30ی نۆڤەمبەری 2026 بەرامبەر 339586 و لە 31ی مەی 2026 بەرامبەر 261759 بووە.",
+      "هەنگاوی یەکەم و دووەم: بڕگە قەرەبووکراوەکان بەرامبەر -1449 ملیۆن دۆلارە. تێکڕای سەرمایەکان 300672.5 ملیۆن دۆلار و ڕێژەی قەرەبووکراوەی وەرزی -0.48% دەبێت؛ واتە تەوژمی پارەی کارکردی زیاتر لە قازانجی پوخت بووە و بەپێی پێوەری سڵۆن، قازانجی ئەم وەرزە «کەم قەرەبووکراوە»یە. ڕێژەی گۆڕینی نەختینەییش 1.292یە.",
+      "هەنگاوی سێیەم، بەراورد لەگەڵ ساڵی پێشوو: لە وەرزی دووەمی دارایی 2026 قازانجی پوخت 6135 و تەوژمی پارەی کارکردی 2066 بوو؛ بڕگە قەرەبووکراوەکان 4069 و ڕێژەی گۆڕینی نەختینەیی تەنیا 0.337 بوو. واتە کوالێتیی نەختینەیی قازانج لە یەک ساڵدا بە توندی گۆڕاوە و لێکدانەوەی یەک وەرز بە تەنیا هەڵخەڵەتێنەرە.",
+      "هەنگاوی چوارەم، ڕوانگەی فراوانتر: جیاوازیی قازانجی پوخت و تەوژمی پارەی ئازاد بەرامبەر 29376 ملیۆن دۆلارە، واتە 9.77%ی تێکڕای سەرمایەکان لە یەک وەرزدا، و کۆی سەرمایەکان لە شەش مانگدا 29.73% گەشەی کردووە. کەواتە پێوەری کارکردیی سڵۆن قازانجەکە بە نەختینەیی نیشان دەدات، بەڵام گەشەی خێرای سەرمایەکان و خەرجییە سەرمایەییەکان جیاوازییەکی گەورەیان لە نێوان قازانج و پارەی کاشی دابەشکراو دروست کردووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کاریگەریی بڕگە قەرەبووکراوەکان لە داتاکانی سڵۆن بە تێپەڕبوونی کات لاواز بوو و لە ژمارەی سێیەمی ڕاگەیەندراودا بە t=1.64 ئیتر بەهێز نییە؛ بەکارهێنانی میکانیکیی ئەم پێوەرە وەک ستراتیژیی مامەڵەکردن، بەبێ لەبەرچاوگرتنی تێچووی مامەڵە و گۆڕانی ڕژێمی بازاڕ، پاڵپشتیی پێویستی نییە.",
+      "داتاکانی وەرزی هەستیارن بە کاتبەندیی پارەکان: پێشەکیی داهاتی گرێبەستە گەورە هەورییەکان یان وەرگرتنی یەکجاریی قەرزەکان دەتوانێت تەوژمی پارەی کارکردیی وەرزێک باز بدات و وەرزی دواتر پێچەوانەی بکاتەوە. هەروەها پێناسەی تەوژمی پارەی کارکردی لە نێوان ستانداردەکانی ژمێریاریدا جیاوازی هەیە؛ بۆ نموونە پۆلێنکردنی سووی دراو.",
+      "هیچ کام لە ژمارەکانی ئەم وتارە نرخاندنی پشکەکانی Oracle یان نیشانەی مامەڵەکردن نییە؛ نموونەکە تەنیا ڕێگەی حیسابکردنەکە نیشان دەدات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی پوخت و تەوژمی پارەی کارکردی لە لیستە داراییە فەرمییەکان و بۆ خولێکی یەکسان وەربگرە.",
+    "بڕگە قەرەبووکراوەکان بە تێکڕای کۆی سەرمایەکان بپێوە، نەک بە فرۆشتن یان قازانج.",
+    "ئەنجامی وەرزی لەگەڵ هەمان وەرزی ساڵی پێشوو بەراورد بکە.",
+    "ڕێژەی گۆڕینی نەختینەیی و تەوژمی پارەی ئازاد لە تەنیشت ڕێژەی قەرەبووکراوە بخوێنەرەوە.",
+    "گەشەی کۆی سەرمایەکان وەک نیشانەی قەرەبووکراوەی فراوان لێک بدەرەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی تەوژمی پارەی کارکردیی ئەرێنی لەگەڵ تەوژمی پارەی ئازادی ئەرێنی.",
+    "دەرەنجامگرتن لە یەک وەرز بەبێ سەرنجدان بە پێشەکیی داهاتەکان و وەرزیبوون.",
+    "بەراوردکردنی ڕێژەی قەرەبووکراوەی کۆمپانیاکان لەگەڵ پیشەسازی و سووڕی وەبەرهێنانی تەواو جیاواز.",
+    "گۆڕینی ڕاستەوخۆی دۆزینەوە مێژووییەکەی سڵۆن بۆ ستراتیژیی کڕین و فرۆشتن بەبێ تاقیکردنەوەی دەرەکی."
+   ],
+   "terms": [
+    [
+     "Accruals",
+     "بەشێک لە قازانجی پوخت کە هێشتا نەگۆڕاوە بۆ پارەی کاش؛ قازانجی پوخت کەمکردنەوەی تەوژمی پارەی کارکردی."
+    ],
+    [
+     "Earnings Persistence",
+     "ڕێژەی بەردەوامیی قازانجی ئێستا لە خولەکانی داهاتوودا؛ قازانج بە بەشی قەرەبووکراوەی بەرز بەردەوامیی کەمترە."
+    ],
+    [
+     "Cash Conversion",
+     "ڕێژەی تەوژمی پارەی کارکردی بۆ قازانجی پوخت؛ ڕێژەی پاڵپشتیی نەختینەیی قازانج."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1509,5 +1683,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:43+00:00"
+  }
  }
 }

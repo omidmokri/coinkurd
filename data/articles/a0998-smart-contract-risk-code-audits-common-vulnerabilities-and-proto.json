@@ -392,6 +392,186 @@
      "بررسی مستقل و نظام‌مند کد قرارداد برای یافتن خطاهای امنیتی و منطقی پیش یا پس از استقرار."
     ]
    ]
+  },
+  "en": {
+   "title": "Smart Contract Risk: Code Audit, Common Vulnerabilities, and Protocol Assessment",
+   "dek": "Understand that smart contract risk is not merely code bugs, and why audits, oracles, and flash loans must be evaluated together; featuring a numerical autopsy of the 12-second Hylo attack and research evidence on vulnerability exploitation.",
+   "sections": [
+    {
+     "h": "Context: The 12-Second Hylo Attack and the Record Year of Theft",
+     "t": [
+      "On December 12, 2026, an attacker on the Solana network exploited a discrepancy between two conversion rates used by the Hylo protocol to value the hyloSOL token: a live rate tracking the staking pool and a stored rate updated only at the beginning of each epoch. Using 11 flash loan transactions, the attacker borrowed approximately 322,000 SOL (nearly 18 million USD) from Kamino and Solend, netting about 5.19 million USD in net profit within 12 seconds.",
+      "This event occurred during a year when, according to Cointelegraph based on Chainalysis data, cryptocurrency theft more than doubled to a record 10 billion USD; more than 350 attacks on crypto services were recorded, with nearly 8 billion USD lost in just 41 attacks, accounting for 86 percent of the loss in service attacks.",
+      "Simultaneously, according to website data, Solana closed at 60.41 USD on December 22 with an annual return of -52.03 percent, and Ethereum at 1546.79 USD with an annual return of -48.6 percent. In a bear market, collateral values and protocol fee revenues decline concurrently, making every security flaw more costly."
+     ]
+    },
+    {
+     "h": "Concept: Smart Contract Risk in Three Layers",
+     "t": [
+      "Smart contract risk is the probability of loss arising from the unanticipated behavior of on-chain code—code that is typically immutable after deployment and directly holds user funds. Three layers must be viewed separately: coding errors (such as Reentrancy, improper access control, and arithmetic errors), economic logic errors (such as price oracle manipulation or rate discrepancies, as occurred in Hylo), and infrastructure risk (administrative keys, cross-chain bridges, and contract upgradeability).",
+      "A smart contract audit is a systematic review of the code by an independent team, but it only covers the version reviewed and typically misses economic logic errors that surface when interacting with other protocols. Flash loans have made this gap more dangerous: because the borrow and repayment occur within a single atomic transaction, an attacker gains access to massive liquidity without initial capital.",
+      "“Blockchain did not remove trust; it lifted it from human faces and set it in the logic of code. Now we must ask who wrote the code.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Vulnerability, Exploitation, and Oracle Manipulation",
+     "t": [
+      "Zhou et al. (2023), in a systematic review of DeFi attacks, examined 77 academic papers, 30 audit reports, and 181 real-world incidents, estimating total losses at least 3.24 billion USD since April 2018. They found 28 incidents (15 percent) of on-chain oracle manipulation on Ethereum and BSC, demonstrating that academic research has under-addressed oracle attacks.",
+      "Qin et al. (2020) provided the first analysis of transaction atomicity and flash loans, reconstructing two real-world attacks with returns on investment exceeding 500k percent and showing that those same attacks, with optimization, could have yielded 829.5k and 1.1M USD in profit.",
+      "Perez and Livshits (2021, USENIX Security) tracked 23,327 vulnerable contracts reported by six academic projects and found that only 1.98 percent of them were exploited post-deployment, resulting in a maximum loss of 8,487 ethers, or merely 0.27 percent of the 3 million ethers at risk. The message of this finding is that the count of vulnerabilities is a poor metric for risk; risk is concentrated where liquidity is concentrated.",
+      "According to TRM Labs, by the end of August 2026, the number of price manipulation attacks reached 32, compared to the annual record of 12 in 2025; these attacks constituted about one-eighth of all hacks, and the median loss per hack in the first half of the year was approximately 219,000 USD."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Protocol Assessment Prior to Deposit",
+     "t": [
+      "Audit: Compare the number and dates of reports with the currently deployed version; an audit of an old version holds no validity for upgraded code.",
+      "Oracles and Rates: Inquire where the price or conversion rate originates, how many sources it has, and whether two rates with different update frequencies are used simultaneously; this was the pattern of the Hylo attack.",
+      "Flash Loan Resistance: Deem any mechanism that can be moved by a large, atomic transaction (such as instant pool balances or the price of a shallow market) as high risk.",
+      "Keys and Upgrades: Who is authorized to upgrade the contract, and are timelocks and multisig present?",
+      "Capital Concentration: Because exploitation concentrates in capital-heavy contracts, consider the size of the total value locked both as a factor attracting attackers and as a factor determining risk significance."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Numerical Autopsy of the Hylo Attack",
+     "t": [
+      "Step 1, The Dual-Rate Gap: Donating 25,000 SOL pushed the live hyloSOL rate from 1.09 to 1.23, while the stored rate remained fixed; the discrepancy equals 12.84 percent, consistent with the report's figure of \"about 13 percent.\"",
+      "Step 2, Trade Price Gap: Selling hyloSOL to the protocol at approximately 70 USD and repurchasing via the xSOL route at approximately 62 USD created a discrepancy of 12.9 percent.",
+      "Step 3, Return on Borrowed Capital: A net profit of 5.19 million USD against a loan of approximately 18 million USD equates to 28.83 percent in 12 seconds; and the donated SOL accounted for 7.76 percent of the total loan.",
+      "Step 4, Present Value of Donation: 25,000 SOL at today's closing price of 60.41 USD equals 1,510,250 USD; meaning the cost of rate manipulation was less than one-third of the net profit.",
+      "Step 5, Fat-Tailed Losses: The average loss across the 41 major attacks of 2026 is approximately 195.1 million USD, compared to TRM's median of 219,000 USD; the ratio between the two is roughly 891 times. Smart contract risk exhibits a heavily fat-tailed distribution.",
+      "Step 6, Hypothetical Risk Budget: A hypothetical 10,000 USD capital with an assumed annual exploitation probability of 2 percent and total loss yields an expected loss of 200 USD. Splitting it among four independent protocols does not alter the expected loss, but limits the maximum loss of a single incident to 2,500 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "An audit report is not an insurance policy. The Hylo attack stemmed from an economic logic error in the interaction of two rates rather than a classic bug, and 15 percent of the incidents reviewed in Zhou et al.'s survey involved oracle manipulation; this type of risk is less visible in single-contract audits.",
+      "The probabilities in Step 6 are hypothetical and protocol independence does not hold in practice: protocols share oracles, collateral, and lending pools, and a single attack can simultaneously affect multiple protocols. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Does the date and scope of the latest audit match the current version of the contract?",
+    "Is the protocol's price or conversion rate source clearly defined and multi-sourced?",
+    "Is there a mechanism that can be shifted by a large flash loan in a single transaction?",
+    "Is upgrade authority restricted by a timelock and multisig?",
+    "Is each protocol's capital allocation consistent with tolerable maximum losses?"
+   ],
+   "mistakes": [
+    "Equating \"audited\" with \"secure\"; an audit only covers the reviewed version.",
+    "Measuring risk by the count of vulnerabilities; only a small fraction of vulnerable contracts are exploited, and risk is concentrated in capital-heavy contracts.",
+    "Ignoring economic logic and oracle risks alongside code bugs.",
+    "Relocating reliance on the median of losses while neglecting the fat tail of the distribution."
+   ],
+   "terms": [
+    [
+     "Flash Loan",
+     "An uncollateralized loan that is borrowed and repaid within a single atomic transaction, which reverts the entire transaction if repayment fails."
+    ],
+    [
+     "Oracle Manipulation",
+     "Manipulation of the price source or rate relied upon by a smart contract in order to trade at an incorrect price."
+    ],
+    [
+     "Reentrancy",
+     "A vulnerability where a contract yields control to another contract before updating its state, and that external contract recursively calls the function again."
+    ],
+    [
+     "Smart Contract Audit",
+     "Independent and systematic examination of contract code to find security and logical errors prior to or after deployment."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی گرێبەستە زیرەکەکان: وردبینیی کۆد، لاوازییە باوەکان و هەڵسەنگاندنی پرۆتۆکۆڵ",
+   "dek": "تێبگە کە مەترسیی گرێبەستی زیرەک تەنیا بریتی نییە لە باگی کۆد و بۆچی وردبینی، ئۆراکڵ و قەرزی ساتەوەختی (Flash Loan) دەبێت پێکەوە هەڵبسەنگێندرێن؛ لەگەڵ شیکاریی ژمارەیی بۆ هێرشی ١٢ چرکەییی Hylo و بەڵگە توێژینەوەییەکان لەسەر کەڵک وەرگرتن لە لاوازییەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێرشی ١٢ چرکەییی Hylo و ساڵی پێوانەییی دزین",
+     "t": [
+      "لە ١٢ی کانوونی یەکەمی ٢٠٢٦، هێرشبەرێک لە تۆڕی سولانا کەڵکی لە جیاوازیی نێوان دوو نرخی گۆڕینەوە وەرگرت کە پرۆتۆکۆڵی Hylo بۆ بەهای توکەنی hyloSOL بەکاری دەهێنا: نرخێکی زیندوو کە چاودێریی حەوزی ستەیکینگ (Staking pool)ی دەکرد و نرخێکی هەڵگیراو کە تەنیا لە سەرەتای هەر epochێکدا نوێ دەکرایەوە. هێرشبەرەکە بە ١١ مامەڵەی قەرزی ساتەوەختی (Flash Loan) نزیکەی ٣٢٢,٠٠٠ SOL (نزیکەی ١٨ ملیۆن دۆلار)ی لە Kamino و Solend قەرز کرد و لە ماوەی ١٢ چرکەدا نزیکەی ٥.١٩ ملیۆن دۆلار قازانجی پوختی کرد.",
+      "ئەم ڕووداوە لە ساڵێکدا ڕوویدا کە بەپێی ڕاپۆرتی Cointelegraph لەسەر بنەمای داتای Chainalysis، دزینی دراوی کریپتۆ بە زیاتر لە دوو هێندە بوون گەیشتە ڕیکۆردی ١٠ ملیار دۆلار؛ زیاتر لە ٣٥٠ هێرش بۆ سەر خزمەتگوزارییە کریپتۆییەکان تۆمار کرا و نزیکەی ٨ ملیار دۆلار تەنیا لە ٤١ هێرشدا لەدەست چوو کە ٨٦٪ی زیانی هێرش بۆ سەر خزمەتگوزارییەکان بوو.",
+      "هاوکات بەپێی داتای سایتەکە، سولانا لە ٢٢ی کانوونی یەکەم لەسەر ٦٠.٤١ دۆلار داخرا بە قازانجی ساڵانەی -٥٢.٠٣٪، و ئەتێریۆم لەسەر ١٥٤٦.٧٩ دۆلار بە قازانجی ساڵانەی -٤٨.٦٪. لە بازاڕی دابەزیندا، بەهای بارمتەکان و داهاتی کرێی پرۆتۆکۆڵەکان هاوکات کەم دەبێتەوە و هەر کەلێنێکی ئەمنیی گرانتر تەواو دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی گرێبەستی زیرەک لە سێ چیندا",
+     "t": [
+      "مەترسیی گرێبەستی زیرەک (Smart Contract Risk) ئەگەری زیانێکە کە لە ڕەفتاری پێشبینی نەکراوی کۆد لەسەر زنجیرە (on-chain) سەرچاوە دەگرێت؛ کۆدێک کە دوای جێگیرکردن بەزۆری نەگۆڕە و دارایی بەکارهێنەران ڕاستەوخۆ دەپارێزێت. سێ چین دەبێت بە جیا ببینرێن: هەڵەی کۆد (وەک Reentrancy، کۆنتڕۆڵی دەستڕاگەیشتنی ناتەواو و هەڵەی ژمێریاریی ژمارەیی)، هەڵەی لۆژیکی ئابووری (وەک دەستکاریکردنی ئۆراکڵی نرخ یان ناتەبایی دوو نرخ، هەمان شتێک کە لە Hylo ڕوویدا) و مەترسیی ژێرخان (کلیلە بەڕێوەبەرییەکان، پردە نێوان-زنجیرەییەکان و توانای نوێکردنەوەی گرێبەست).",
+      "وردبینیی کۆد (Smart Contract Audit) پشکنینی ڕێکخراوانەی کۆدە لەلایەن تیمێکی سەربەخۆوە، بەڵام تەنیا ئەو وەشانە دەگرێتەوە کە پشکنراوە و بەزۆری هەڵەی لۆژیکی ئابووری کە لە کارلێک لەگەڵ پرۆتۆکۆڵەکانی تردا دەردەکەوێت، کەمتر دەبینێت. قەرزی ساتەوەختی ئەم کەلێنەی مەترسیدارتر کردووە: چونکە قەرز و دانەوەکە لە یەک مامەڵەی ئەتۆمیدا ئەنجام دەدرێت، هێرشبەر بەبێ سەرمایەی سەرەتایی دەستی بە نەختینەی زەبەلاح دەگات.",
+      "«بلۆکچەین متمانەی نەسڕییەوە؛ تەنها لە ڕووخساری مرۆڤەکان هەڵیگرت و لە لۆژیکی کۆددا دایمەزراند. ئێستا دەبێت بپرسین: کۆدەکە کێ نووسیویەتی؟» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لاوازی، کەڵک وەرگرتن و دەستکاریکردنی ئۆراکڵ",
+     "t": [
+      "Zhou و هاوکارانی (٢٠٢٣) لە پێداچوونەوەیەکی ڕێکخراوانەی هێرشەکانی DeFi، ٧٧ وتاری ئەکادیمی، ٣٠ ڕاپۆرتی وردبینی و ١٨١ ڕووداوی ڕاستەقینەیان لێکۆڵینەوە کرد و کۆی زیانەکەیان بە کەمترین ئاست ٣.٢٤ ملیار دۆلار لە نیسانی ٢٠١٨ مەزەندە کرد. ئەوان ٢٨ ڕووداوی (١٥٪) دەستکاریکردنی ئۆراکڵ لەسەر زنجیرە لە ئەتێریۆم و BSC دۆزییەوە و نیشانیان دا توێژینەوەی ئەکادیمی کەمتر باسی هێرشەکانی ئۆراکڵی کردووە.",
+      "Qin و هاوکارانی (٢٠٢٠) یەکەم شیکاریی ئەتۆمی بوونی مامەڵە و قەرزی ساتەوەختییان پێشکەش کرد؛ دوو هێرشی ڕاستەقینەیان بە قازانجی سەرمایەی زیاتر لە ٥٠٠k٪ دووبارە دروست کردەوە و نیشانیان دا هەمان هێرشەکان بە باشترکردن (Optimization) دەیانتوانی ٨٢٩.٥k و ١.١M دۆلار قازانج بدەن.",
+      "Perez و Livshits (٢٠٢١، USENIX Security) ٢٣,٣٢٧ گرێبەستی لاوازیان کە لەلایەن شەش پرۆژەی ئەکادیمییەوە ڕاپۆرت کرابوون، بەدواداچوونیان بۆ کرد و بۆیان دەرکەوت تەنیا ١.٩٨٪یان دوای جێگیرکردن کەڵکیان لێ وەرگیراوە؛ زیانێکی زۆرترین ٨,٤٨٧ ئەتەر، واتە تەنیا ٠.٢٧٪ی ٣ ملیۆن ئەتەری لە مەترسیدا. پەیامی ئەم دۆزینەوەیە ئەوەیە کە ژمارەی لاوازییەکان پێوەرێکی باش نییە بۆ مەترسی؛ مەترسی لەوێ چڕ بووەتەوە کە نەختینە چڕ بووەتەوە.",
+      "بەپێی ڕاپۆرتی TRM Labs، تا کۆتایی ئابی ٢٠٢٦ ژمارەی هێرشەکانی دەستکاریکردنی نرخ گەیشتە ٣٢، بەرامبەر بە ڕیکۆردی ساڵانەی ١٢ لە ٢٠٢٥؛ ئەم هێرشانە نزیکەی یەک لەسەر هەشتی کۆی هاکەکان بوون و ناوەندی زیانی هەر هاکێک لە نیوەی یەکەمی ساڵدا نزیکەی ٢١٩,٠٠٠ دۆلار بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی پرۆتۆکۆڵ پێش سپاردن",
+     "t": [
+      "وردبینی: ژمارە و مێژووی ڕاپۆرتەکان لەگەڵ وەشانی جێگیرکراوی ئێستا بەراورد بکەن؛ وردبینیی وەشانی کۆن بۆ کۆدی نوێکراوە متمانەی نییە.",
+      "ئۆراکڵ و نرخەکان: بپرسن نرخی گۆڕینەوە لە کوێوە دێت، چەند سەرچاوەی هەیە و ئایا دوو نرخ بە خێرایی نوێکردنەوەی جیاواز هاوکات بەکاردەهێنرێن؛ ئەمە هەمان نەخشی هێرشی Hylo بوو.",
+      "بەرگری لە بەرامبەر قەرزی ساتەوەختی: هەر سازوکارێک کە بە مامەڵەیەکی گەورە و ئەتۆمی جێگۆڕکێی پێ بکرێت (موجوودی ساتەوەختیی حەوز، نرخی بازاڕێکی قووڵایی کەم) بە مەترسیدار بزانن.",
+      "کلیلەکان و نوێکردنەوە: کێ مۆڵەتی نوێکردنەوەی گرێبەستی هەیە، ئایا قوفڵی کاتی (Timelock) و واژۆی فرەجۆر (Multi-sig) هەیە؟",
+      "چڕیی سەرمایە: چونکە کەڵک وەرگرتن لە گرێبەستە سەرمایەدارەکاندا چڕ بووەتەوە، قەبارەی بەهای قفڵکراو (TVL) هەم وەک هۆکاری سەرنجڕاکێشی بۆ هێرشبەر و هەم وەک هۆکاری گرنگیی مەترسی لەبەرچاو بگرن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکاریی ژمارەییی هێرشی Hylo",
+     "t": [
+      "هەنگاوی ١، کەلێنی دوو نرخ: بەخشینی ٢٥,٠٠٠ SOL نرخی زیندووی hyloSOLی لە ١.٠٩ بۆ ١.٢٣ بەرز کردەوە، لە کاتێکدا نرخی هەڵگیراو جێگیر مایەوە؛ جیاوازییەکە یەکسانە بە ١٢.٨٤٪ کە لەگەڵ ژمارەی «نزیکەی ١٣٪»ی ڕاپۆرتەکەدا دەگونجێت.",
+      "هەنگاوی ٢، کەلێنی نرخی مامەڵە: فرۆشتنی hyloSOL بە پرۆتۆکۆڵەکە بە نزیکەی ٧٠ دۆلار و کڕینەوەی لە ڕێگەی xSOL بە نزیکەی ٦٢ دۆلار، جیاوازییەکی یەکسان بە ١٢.٩٪ی دروست کرد.",
+      "هەنگاوی ٣، قازانج لەسەر سەرمایەی قەرزکراو: قازانجی پوختی ٥.١٩ ملیۆن دۆلار بەرامبەر بە قەرزی نزیکەی ١٨ ملیۆن دۆلار واتە ٢٨.٨٣٪ لە ١٢ چرکەدا؛ و پشکی SOLی بەخشراو لە کۆی قەرزەکە ٧.٧٦٪ بوو.",
+      "هەنگاوی ٤، بەهای ئەمڕۆیی بەخشین: ٢٥,٠٠٠ SOL بە نرخی داخستنی ٦٠.٤١ دۆلاری ئەمڕۆ یەکسانە بە ١,٥١٠,٢٥٠ دۆلار؛ واتە تێچووی دەستکاریکردنی نرخ کەمتر لە یەک لەسەر سێی قازانجی پوخت بوو.",
+      "هەنگاوی ٥، کلکی پان (Fat tail)ی زیانەکان: تێکڕای زیان لە ٤١ هێرشی گەورەی ٢٠٢٦ نزیکەی ١٩٥.١ ملیۆن دۆلارە، بەرامبەر بە ناوەندی ٢١٩,٠٠٠ دۆلاری TRM؛ ڕێژەی ئەم دووانە نزیکەی ٨٩١ هێندەیە. مەترسیی گرێبەستی زیرەک دابەشبوونێکی کلک زۆر پانی هەیە.",
+      "هەنگاوی ٦، بودجەی مەترسیی گریمانەیی: سەرمایەی گریمانەییی ١٠,٠٠٠ دۆلاری بە ئەگەری ساڵانەی گریمانەییی کەڵک وەرگرتن ٢٪ و زیانی تەواو، زیانی چاوەڕوانکراوی ٢٠٠ دۆلاری هەیە. دابەشکردنی بەسەر چوار پرۆتۆکۆڵی سەربەخۆدا زیانی چاوەڕوانکراو ناگۆڕێت، بەڵام زۆرترین زیانی یەک ڕووداو بۆ ٢,٥٠٠ دۆلار سنووردار دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "ڕاپۆرتی وردبینی بیمەنامە نییە. هێرشی Hylo لە هەڵەی لۆژیکی ئابووری لە کارلێکی دوو نرخەوە هات، نەک لە باگێکی کلاسیک، و ١٥٪ی ڕووداوە پشکنراوەکان لە پێداچوونەوەی Zhou و هاوکاراندا دەستکاریکردنی ئۆراکڵ بوو؛ ئەم جۆرە مەترسییە لە وردبینیی تاک-گرێبەستیدا کەمتر دەبینرێت.",
+      "ئەگەرەکانی هەنگاوی ٦ گریمانەیین و سەربەخۆیی پرۆتۆکۆڵەکان لە کردەدا بوونی نییە: پرۆتۆکۆڵەکان ئۆراکڵ، بارمتە و حەوزی قەرزی هاوبەشیان هەیە و یەک هێرش دەتوانێت چەند پرۆتۆکۆڵێک هاوکات تووش بکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژوو و مەودای دوایین وردبینی لەگەڵ وەشانی ئێستای گرێبەستەکەدا دەگونجێت؟",
+    "سەرچاوەی نرخ یان نرخی گۆڕینەوەی پرۆتۆکۆڵ دیار و فرە-سەرچاوەییە؟",
+    "سازوکارێک هەیە کە بە قەرزێکی ساتەوەختیی گەورە لە یەک مامەڵەدا جێگۆڕکێی پێ بکرێت؟",
+    "دەسەڵاتی نوێکردنەوە بە قوفڵی کاتی و واژۆی فرەجۆر سنووردار کراوە؟",
+    "پشکی هەر پرۆتۆکۆڵێک لە سەرمایە لەگەڵ زۆرترین زیانی بەرگەگیراو دەگونجێت؟"
+   ],
+   "mistakes": [
+    "یەک زانینی «وردبینی کراو» لەگەڵ «ئەمن»؛ وردبینی تەنیا ئەو وەشانە دەگرێتەوە کە پشکنراوە.",
+    "پێوانی مەترسی بە ژمارەی لاوازییەکان؛ تەنیا بەشێکی کەمی گرێبەستە لاوازەکان کەڵکیان لێ وەردەگیرێت و مەترسی لە گرێبەستە سەرمایەدارەکاندا چڕ بووەتەوە.",
+    "پشتگوێخستنی مەترسیی لۆژیکی ئابووری و ئۆراکڵ لە تەنیشت باگەکانی کۆد.",
+    "پشت بەستن بە ناوەندی زیانەکان و غەفڵەت لە کلکی پانی دابەشبوونەکە."
+   ],
+   "terms": [
+    [
+     "Flash Loan",
+     "قەرزێک بەبێ بارمتە کە وەرگرتن و دانەوەکەی لە یەک مامەڵەی ئەتۆمیدا ئەنجام دەدرێت و لە حاڵەتی نەدانەوەی کۆی مامەڵەکە هەڵدەوەشێتەوە."
+    ],
+    [
+     "Oracle Manipulation",
+     "دەستکاریکردنی سەرچاوەی نرخ یان نرخێک کە گرێبەستی زیرەک پشتی پێ دەبەستێت، بۆ مامەڵەکردن بە نرخێکی هەڵە."
+    ],
+    [
+     "Reentrancy",
+     "لاوازییەک کە تێیدا گرێبەست پێش نوێکردنەوەی دۆخی خۆی، کۆنتڕۆڵ دەداتە گرێبەستێکی تر و ئەو گرێبەستە دیسان تابعەکە بانگ دەکات."
+    ],
+    [
+     "Smart Contract Audit",
+     "پشکنینی سەربەخۆ و ڕێکخراوانەی کۆدی گرێبەست بۆ دۆزینەوەی هەڵە ئەمنییەکان و لۆژیکییەکان پێش یان دوای جێگیرکردن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1553,5 +1733,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:23+00:00"
+  }
  }
 }

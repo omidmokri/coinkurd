@@ -445,6 +445,94 @@
      "احتمال حرکت شدید و ناگهانی خلاف معاملهٔ حمل که در قیمت اختیارها و صرف ریسک منعکس می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk Management of Cross-Currency Positions Under Monetary Policy Divergence",
+   "dek": "A theoretical and practical guide to cross-currency pair risk management: Learn how to assess the common JPY leg, variable correlation, and intervention risk step-by-step against the latest rates from the Federal Reserve, the European Central Bank, and the Bank of Japan.",
+   "sections": [
+    {
+     "h": "Context: Three central banks, three different paths, and the JPY in the intervention zone",
+     "t": [
+      "In December 2026, three major central banks raised rates simultaneously, but from three completely different starting points: the Federal Reserve raised the target range to 4.00%–4.25% on December 9, the ECB moved the deposit rate from 2.50% to 2.75%, and the Bank of Japan increased the policy rate from 1.25% to 1.50%; a decision made by a 7-to-2 vote.",
+      "However, the JPY remained weak: USD/JPY closed at 161.684 on December 22, and EUR/USD at 1.069; the Dollar Index has also risen 7.85% in one year. The JPY fell below 162 on December 16, and Japanese officials are monitoring the market with a \"high sense of urgency\"; the same area that triggered intervention in 2024 when the pair crossed 160.",
+      "The market also views the divergence as persistent: according to an MUFG report, about 80% probability of a 25 bp Fed rate hike on January 27 is priced in. In such an environment, a trader holding both EUR/JPY and USD/JPY is effectively placing a large bet on the JPY, not two independent bets."
+     ]
+    },
+    {
+     "h": "Concept: Cross-currency position, common leg, and hidden correlation",
+     "t": [
+      "A cross-currency pair is a pair that does not include the USD, such as EUR/JPY; however, its price is derived from the product of two USD-based pairs: EUR/JPY equals EUR/USD multiplied by USD/JPY. Therefore, the risk of a cross-currency position is a combination of the risk of the two USD legs and the correlation between them.",
+      "The \"common leg\" is the most important concept in this discussion. Buying EUR/JPY and buying USD/JPY are both selling the JPY; if the JPY suddenly strengthens, both positions will lose simultaneously. Monetary policy divergence highlights this common leg precisely because the low-yield currency (JPY) becomes the funding currency for all carry trades.",
+      "The correlation between pairs is not constant; it is low during calm periods and rises during crises. For this reason, the true risk of a currency portfolio must be measured using time-varying correlation, not historical averages."
+     ]
+    },
+    {
+     "h": "Research evidence: Negative skewness, global volatility risk, and disaster",
+     "t": [
+      "Brunnermeier, Nagel, and Pedersen (NBER Macroeconomics Annual, 2008) showed that exchange rate movements between high-yield and low-yield currencies exhibit negative skewness, and this skewness stems from the sudden unwinding of carry trades during periods of declining risk appetite and funding liquidity; they also documented excess co-movement between currencies with similar interest rates.",
+      "Menkhoff, Sarno, Schmeling, and Schrimpf (Journal of Finance, 2012) found that the returns of high-yield currencies are negatively related to global FX volatility shocks, and this factor explains more than 90% of the cross-sectional return differences of five carry trade portfolios; carry trades perform particularly poorly during periods of market turmoil.",
+      "Lustig, Roussanov, and Verdelhan identified a global \"slope\" factor in exchange rates that explains most of the excess return differences, and Farhi et al. estimated that disaster risk accounts for more than one-third of the currency risk premium in developed countries. Practical conclusion: Cross-currency positions that rely on a common factor will fail together in a crisis."
+     ]
+    },
+    {
+     "h": "Analytical framework: Risk management in four layers",
+     "t": [
+      "Layer 1, Position Decomposition: Break down each cross pair into two USD legs and sum the net exposure of each currency; for example, net JPY short across the entire account.",
+      "Layer 2, Risk Budgeting per currency, not per trade: Set a loss limit for the sum of positions that share a common leg.",
+      "Layer 3, Dynamic Correlation: Update correlation using a short window or Dynamic Conditional Correlation (DCC) models, and in a high-volatility regime, assume it approaches 1.",
+      "Layer 4, Event Risk: The proximity of USD/JPY to the 2024 intervention zone implies the probability of a price gap that bypasses stop-losses; stress-test position size for the gap scenario as well."
+     ]
+    },
+    {
+     "h": "Example using today's data: EUR/JPY, rate differential, and JPY strengthening scenario",
+     "t": [
+      "Step 1: The EUR/JPY cross rate is derived from the two reference rates of December 22, equaling 172.84. The policy rate differential between the EUR and JPY is 1.25 percentage points, and the difference between the Fed's median range (4.125) and the JPY is 2.625 percentage points.",
+      "Step 2: We construct the one-month change in EUR/JPY from the two legs: USD/JPY changed by 1.64% and EUR/USD by -2.28%, so the combined coefficient is 0.9932 and the EUR/JPY change is approximately -0.68%. The two legs have offset each other; this is the correlation effect that can reverse in a crisis.",
+      "Step 3: Position sizing. With a hypothetical $10,000 account and 1% risk, the allowable loss is $100 or 16,168.4 JPY. If the hypothetical stop-loss is 2% of the price, its distance is 3.4568 JPY, and the allowable volume is 4,677.3 EUR, meaning a nominal value of about $5,000.",
+      "Step 4: The annual carry income of this position with a 1.25% differential is about $62.5; meaning less than the loss of one stop-loss activation ($100).",
+      "Step 5: If a trader simultaneously holds a similar position with a nominal value of $5,000 in USD/JPY and the JPY strengthens by a hypothetical 3% in an intervention, the loss per position is $150 and the total is $300; three times the planned risk of each trade. The July experience, where Japan and the US bought more than 15 trillion JPY, shows this scenario is not imaginary."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Assess total account risk based on the net exposure of each currency; two positions with a common JPY leg are one large position in terms of risk and must have a shared limit.",
+      "During periods of extreme divergence and official warnings about intervention, a stop-loss does not guarantee that the loss will be closed at that level; reduce position size for the gap scenario and do not consider carry income as compensation for tail risk.",
+      "This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have decomposed each cross pair into two USD legs and calculated the net exposure of each currency.",
+    "I have set a single loss limit for the sum of positions that share a common leg.",
+    "I have updated the correlation of pairs with fresh data and tested the scenario of correlation approaching 1.",
+    "I have reviewed the central bank meeting calendar and intervention warnings.",
+    "I have compared the loss of the price gap scenario with the annual carry income."
+   ],
+   "mistakes": [
+    "Counting EUR/JPY and USD/JPY as two independent trades and doubling the risk without awareness.",
+    "Relying on historical average correlation in a regime where global volatility has risen.",
+    "Assuming that a Bank of Japan rate hike has automatically eliminated the risk of sudden JPY strengthening.",
+    "Ignoring the negative carry cost in short positions of high-yield currencies."
+   ],
+   "terms": [
+    [
+     "Cross-Currency Pair",
+     "A currency pair without the USD whose price is constructed from the product of two USD-based pairs."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing a low-yield currency and holding a high-yield currency to earn the rate differential; with negative return skewness."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "A model that estimates the correlation between assets as time-varying."
+    ],
+    [
+     "Crash Risk",
+     "The probability of a severe and sudden move against the carry trade, which is reflected in option prices and risk premiums."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2221,5 +2309,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:22+00:00"
+  }
  }
 }

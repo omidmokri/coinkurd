@@ -402,6 +402,174 @@
      "بستن اجباری پوزیشن اهرمی پس از رسیدن وثیقه به حداقل لازم، که جریان سفارش اجباری می‌سازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of institutional and retail flows on short-term movements",
+   "dek": "An educational guide on quantifying institutional (ETF and Coinbase) and retail (global exchanges and leverage) flows, and assessing the contribution of each to short-term Bitcoin movements, using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The December 5th bottom and flow divergence",
+     "t": [
+      "Bitcoin reached an annual low of $40,832 on December 5 and traded around $44,700 by December 18; net outflows from ETFs year-to-date through mid-December were $6.93 billion. Site data shows the December 22 close at $48,033.77 with an 8.41% weekly change, and Ethereum at $1,546.79 with an 11.99% weekly change.",
+      "In the week ending December 12, US spot Bitcoin ETFs saw $570.9 million in net inflows, breaking a six-week outflow streak that had seen approximately $7.78 billion leave the funds. However, on December 17, the price rose about 7.4% in 24 hours, while ETFs had $281.6 million in outflows the previous day, the fifth consecutive day of outflows.",
+      "This divergence raises the core question: over a multi-day horizon, which flow impacts price more—the slow and voluminous institutional flow or the fast and leveraged retail flow?"
+     ]
+    },
+    {
+     "h": "Concept: Order flow, signal, and intensity",
+     "t": [
+      "Order flow is the net of buyer-initiated buys minus seller-initiated sells. It is not directly visible in crypto and must be constructed from proxies: net ETF inflows and net Coinbase flows for the US institutional side, and net deposits on exchanges like Binance and liquidation volume for the retail and leveraged side.",
+      "Two quantities must be separated: the sign of the flow (inflow or outflow) and its intensity relative to market size or normal volume. A large but slow flow may have a diffused price impact, while a small, concentrated flow during low-liquidity hours can create sharp movements.",
+      "Interpret net exchange flows with caution: outflows from Coinbase are often interpreted as transfers to institutional custody, and inflows to an exchange as preparation for selling or collateralization; neither is a trade, just a change in inventory."
+     ]
+    },
+    {
+     "h": "Research evidence: Flow brings information, retail follows attention",
+     "t": [
+      "Evans and Lyons (2002) showed in the FX market that order flow is price-determining because it carries information: their daily model had an R² above 60%, and $1 billion in net dollar buying moved the rate by 0.5%.",
+      "Kogan et al., using data from 200,000 retail traders on eToro, showed that the same individuals trade as contrarians in stocks and gold but exhibit momentum-like behavior in cryptocurrencies; meaning retail flow in crypto reinforces short-term movements rather than neutralizing them.",
+      "Barber and Odean (2008) showed that retail investors are net buyers of attention-grabbing assets, and Barber et al. (2022) found that the average 20-day abnormal return for the most-bought stocks by Robinhood users daily is -4.7%; an effect consistent with price reversal following the attention surge."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three ratios to separate the two flows",
+     "t": [
+      "Concentration ratio: The share of the largest day in the weekly flow. If most of the flow is in one day, it is an event, not a trend.",
+      "Institutional-to-retail ratio: The dollar flow of Coinbase and ETFs versus the dollar flow of global exchanges in the same period.",
+      "Leverage ratio: The liquidation volume of the current quarter to the previous quarter; its growth means a higher share of forced flow in movements.",
+      "The time frame for all three ratios must be identical, and the reference price for converting BTC to USD must be taken from the same date."
+     ]
+    },
+    {
+     "h": "Example using today's data: Week of December 2 to 8",
+     "t": [
+      "Step 1, Concentration: The seven-day net outflow from Coinbase was about 36.8k BTC, of which 30.6k occurred on December 5 alone; its share for that day is 0.83, and the other six days had an average outflow of 1,033 BTC per day.",
+      "Step 2, Conversion to USD at the $47,288 price on December 8: The seven-day Coinbase outflow of 36,757 BTC is about $1,738.2 million, and the net Binance deposit of 16,149 BTC is about $763.7 million.",
+      "Step 3, Institutional-to-retail ratio: The representative institutional flow (Coinbase outflow plus weekly ETF inflow) is $2,309.1 million, and its ratio to Binance deposits is 3.02. Simultaneously, the price rose from the $40,832 low to $47,288, about 15.81%.",
+      "Step 4, Leverage: Liquidation of long positions from the start of Q4 is $9.97 billion versus $3.09 billion in Q3, i.e., 3.23 times higher; and the seven-day average of short liquidations on Binance reached 1,131 BTC by December 11.",
+      "Interpretation: The recovery from the December 5 low was accompanied by institutional flow about three times the retail flow, but the December 17 jump occurred with ETF outflows, a few days after short liquidations on Binance reached their highest level since August. Thus, over a multi-day horizon, forced leveraged flow can temporarily override the impact of institutional flow. The ratio of Ethereum's weekly change to Bitcoin's is also 1.43, which is consistent with the higher sensitivity of the more volatile asset to this same wave."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Proxies are imperfect: Internal exchange wallet movements, changes in custody, and transfers between funds can change net flow without any trades. The 0.5% coefficient of Evans and Lyons was estimated for the FX market and is not directly transferable to Bitcoin.",
+      "Flows and price are simultaneous, and the direction of causality is unclear; ETF inflows may themselves be a reaction to price increases. Also, weekend liquidity is lower, and the same flow has a larger impact on Saturday.",
+      "None of these ratios are price predictions; they only describe the combination of forces behind the movement. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For each period, record ETF flow, net Coinbase and Binance flows, and liquidations together.",
+    "Convert BTC flow to USD using the price of the same day.",
+    "Calculate the concentration ratio so as not to mistake a one-day event for a trend.",
+    "Assess the ratio of current-quarter to previous-quarter liquidations to measure the share of forced flow.",
+    "Report the result with a specific time horizon (daily or weekly)."
+   ],
+   "mistakes": [
+    "Equating exchange outflows with buying; this is just a change in inventory.",
+    "Interpreting one day of ETF inflows as an institutional trend shift.",
+    "Ignoring leveraged flow and liquidations when explaining sharp jumps.",
+    "Directly transferring FX market price-impact coefficients to cryptocurrencies."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "Net buyer-initiated buys minus seller-initiated sells; carries information and determines price in the short horizon."
+    ],
+    [
+     "Exchange Netflow",
+     "Deposits minus withdrawals on an exchange; a negative number means net outflow of assets from the exchange."
+    ],
+    [
+     "Liquidation",
+     "Forced closing of a leveraged position after collateral reaches the required minimum, which creates forced order flow."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی تەوژمە دامەزراویی و خردەکان لەسەر جووڵە کورت‌خایەنەکان",
+   "dek": "فێرکاریی پێوانەکردنی تەوژمە دامەزراوییەکان (ETF و کۆین‌بیس) و خردەکان (صرافە جیهانییەکان و لێڤەرێج) و هەڵسەنگاندنی پشکی هەر یەکێک لە جووڵە کورت‌خایەنەکانی بیت‌کۆین، بە داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: کفّی 5ی کانوونی یەکەم و جیاوازیی تەوژمەکان",
+     "t": [
+      "بیت‌کۆین لە 5ی کانوونی یەکەمدا گەیشتە کفّی ساڵانەی 40,832 دۆلار و تا 18ی کانوونی یەکەم بە نزیکەی 44,700 دۆلار مامەڵەی پێوە دەکرا؛ دەرچوونی خاوێنی سندوقەکانی ETF لە ساڵدا تا نیوەی کانوونی یەکەم بریتی بوو لە 6.93 ملیار دۆلار. داتاکانی ماڵپەڕەکە داخستنی 22ی کانوونی یەکەم بە 48033.77 دۆلار لەگەڵ گۆڕانکاریی هەفتانەی 8.41 سەدە و ایتەریۆم بە 1546.79 دۆلار لەگەڵ گۆڕانکاریی هەفتانەی 11.99 سەدەی پیشان دەدەن.",
+      "لەو هەفتەیەی کە بە 12ی کانوونی یەکەم کۆتایی هات، ETFـە سپاتەکانی بیت‌کۆینی ئەمەریکا 570.9 ملیۆن دۆلار هاتنەژوورەوەی خاوێنیان بۆ هات و زنجیرەی شەش هەفتەیی دەرچوونیان شکاند؛ زنجیرەیەک کە نزیکەی 7.78 ملیار دۆلاری لە سندوقەکان دەرکردبوو. بەڵام لە 17ی کانوونی یەکەمدا نرخەکە لە 24 کاتژمێردا نزیکەی 7.4 سەدە بەرز بووەوە لە کاتێکدا ETFـەکان لە ڕۆژی پێشوودا 281.6 ملیۆن دۆلار دەرچوونیان هەبوو، کە پێنجەمین ڕۆژی بەدوای یەکی دەرچوون بوو.",
+      "ئەم جیاوازییە پرسیاری سەرەکی دروست دەکات: لە ئۆفقی چەند ڕۆژێکدا، نرخەکە لە کام تەوژم زیاتر کاریگەری وەردەگرێت، تەوژمی خاو و قەبە دامەزراویی یان تەوژمی خێرا و لێڤەرێجکراوی خرد؟"
+     ]
+    },
+    {
+     "h": "چەمک: تەوژمی فەرمان، نیشانە و چڕی",
+     "t": [
+      "تەوژمی فەرمان (Order Flow) بریتییە لە کڕینە خاوێنە دەستپێکراوەکان لەلایەن کڕیارەوە کەمکردنەوەی فرۆشتنە دەستپێکراوەکان لەلایەن فرۆشیارەوە. لە کریپتۆدا ڕاستەوخۆ نابینرێت و دەبێت لە ڕێگەی نوێنەرەکانەوە (Proxy) دروست بکرێت: هاتنەژوورەوەی خاوێنی ETF و تەوژمی خاوێنی کۆین‌بیس بۆ لایەنی دامەزراویی ئەمەریکا، دانانی خاوێن لە صرافەکاندا وەک بایەنس و قەبارەی لیکوییدیشن بۆ لایەنی خرد و لێڤەرێج.",
+      "دوو بڕ باید جیا ببنەوە: نیشانەی تەوژم (هاتنەژوورەوە یان دەرچوون) و چڕییەکەی بەراورد بە قەبارەی بازاڕ یان قەبارەی ئاسایی. تەوژمێکی گەورە بەڵام خاو ڕەنگە کاریگەرییەکی تیشکاوەری بەسەر نرخدا هەبێت، بەڵام تەوژمێکی بچووک و چڕبووەوە لە کاتژمێرە کەم‌نەقدینەییەکاندا دەتوانێت جووڵەیەکی توند دروست بکات.",
+      "تەوژمی خاوێنی صرافە بە وریاوە لێک بدەنەوە: دەرچوون لە کۆین‌بیس زۆر جار بۆ گواستنەوە بۆ پارێزگاریی دامەزراویی لێک دەدرێتەوە و هاتنەژوورەوە بۆ صرافە بۆ ئامادەکاری بۆ فرۆشتن یان بارمتەدان؛ هیچ کامێکیان مامەڵە نییە، تەنها گواستنەوەی هاوسەنگییە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: تەوژم زانیاری دەهێنێت، خرد بەدوای سەرنجدا دەڕوات",
+     "t": [
+      "ایڤانز و لیۆنز (2002) لە بازاڕی دراودا پیشانیان دا کە تەوژمی فەرمان دیاریکەری نرخە چونکە زانیاری هەڵگرتووە: مۆدێلی ڕۆژانەیان R²ـی سەرووی 60 سەدەی هەبوو و 1 ملیار دۆلار کڕینی خاوێنی دۆلار، ڕێژەکەی 0.5 سەدە دەجووڵاند.",
+      "کۆگان و هاوکاران بە داتای 200,000 مامەڵەکەری خرد لە eToro پیشانیان دا کە هەمان کەسەکان لە پشک و زێڕدا پێچەوانەی ڕەوت (Contrarian) مامەڵە دەکەن بەڵام لە دراوە دیجیتاڵییەکاندا ڕەفتارێکی هاوشێوەی مۆمێنتۆمیان هەیە؛ واتە تەوژمی خرد لە کریپتۆدا جووڵە کورت‌خایەنەکان بەهێز دەکات، نەک بێلایەن.",
+      "باربەر و ئۆدین (2008) پیشانیان دا کە وەبەرهێنەرانی خرد کڕیاری خاوێنی داراییە سەرنجڕاکێشەکانن و باربەر و هاوکاران (2022) بۆیان دەرکەوت کە تێکڕای گەڕانەوەی نائاسایی 20 ڕۆژە بۆ پشکە پڕکڕدراوەکانی ڕۆژانەی بەکارهێنەرانی ڕابین‌هود -4.7 سەدەیە؛ کاریگەرییەک کە لەگەڵ گەڕانەوەی نرخ دوای هێرشی سەرنج گونجاوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ڕێژە بۆ جیاکردنەوەی دوو تەوژم",
+     "t": [
+      "ڕێژەی چڕی: پشکی گەورەترین ڕۆژ لە تەوژمی هەفتانە. ئەگەر زۆربەی تەوژمەکە لە ڕۆژێکدا بێت، ئەوا ڕووداوە نەک ڕەوت.",
+      "ڕێژەی دامەزراویی بۆ خرد: تەوژمی دۆلاری کۆین‌بیس و ETF بەرانبەر بە تەوژمی دۆلاری صرافە جیهانییەکان لە هەمان مەودادا.",
+      "ڕێژەی لێڤەرێج: قەبارەی لیکوییدیشنی وەرزەی ئێستا بۆ وەرزەی پێشوو؛ گەشەکردنی واتە پشکی زیاتری تەوژمی ناچاری لە جووڵەکاندا.",
+      "مەودای کاتیی هەرسێ ڕێژەکە دەبێت یەک بن و نرخی بنەمایی گۆڕینی BTC بۆ دۆلار لە هەمان ڕێکەوتەوە وەربگیرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەفتەی 2 تا 8ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی 1، چڕی: دەرچوونی خاوێنی حەوت ڕۆژەی کۆین‌بیس نزیکەی 36.8 هەزار BTC بوو کە 30.6 هەزاری تەنها لە 5ی کانوونی یەکەمدا ڕووی دا؛ پشکی ئەو ڕۆژە 0.83یە و شەش ڕۆژەکەی تر بە تێکڕا 1033 BTC لە ڕۆژێکدا دەرچوونیان هەبوو.",
+      "هەنگاوی 2، گۆڕین بۆ دۆلار بە نرخی 47,288 دۆلار لە 8ی کانوونی یەکەمدا: دەرچوونی حەوت ڕۆژەی کۆین‌بیس 36757 BTC واتە نزیکەی 1738.2 ملیۆن دۆلار، و دانانی خاوێنی بایەنس 16149 BTC واتە نزیکەی 763.7 ملیۆن دۆلار.",
+      "هەنگاوی 3، ڕێژەی دامەزراویی بۆ خرد: تەوژمی دامەزراویی نوێنەر (دەرچوونی کۆین‌بیس لەگەڵ هاتنەژوورەوەی ETFـی هەفتە) 2309.1 ملیۆن دۆلار و ڕێژەکەی بۆ دانانی بایەنس 3.02ە. هاوکات نرخ لە کفّی 40,832 تا 47,288 دۆلار نزیکەی 15.81 سەدە بەرز بووەوە.",
+      "هەنگاوی 4، لێڤەرێج: لیکوییدیشنی پۆزیشنەکانی کڕین لە سەرەتای وەرزەی چوارەمەوە 9.97 ملیار دۆلار بەرانبەر بە 3.09 ملیار دۆلاری وەرزەی سێیەمە، واتە 3.23 هێندە؛ و تێکڕای حەوت ڕۆژەی لیکوییدیشنی فرۆشتن لە بایەنس تا 11ی کانوونی یەکەم گەیشتە 1,131 BTC.",
+      "لێکدانەوە: گەڕانەوە لە کفّی 5ی کانوونی یەکەم لەگەڵ تەوژمی دامەزراویی نزیکەی سێ هێندەی تەوژمی خرد هاوڕێ بوو، بەڵام بازدانی 17ی کانوونی یەکەم بە دەرچوونی ETF ڕووی دا، چەند ڕۆژ دوای ئەوەی کە لیکوییدیشنی پۆزیشنەکانی فرۆشتن لە بایەنس گەیشتبووە بەرزترین ئاست لە ئابەوە. کەواتە لە ئۆفقی چەند ڕۆژەدا، تەوژمی ناچاریی لێڤەرێج دەتوانێت کاریگەریی تەوژمی دامەزراویی بە کاتی بشموسێت. ڕێژەی گۆڕانکاریی هەفتانەی ایتەریۆم بۆ بیت‌کۆینیش 1.43ە کە لەگەڵ هەستیاریی زیاتری داراییە پڕنوسانەکە بۆ هەمان شەپۆل گونجاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور بکەوینەوە",
+     "t": [
+      "نوێنەرەکان کەموکوڕیان هەیە: گواستنەوەی جزدانە ناوخۆییەکانی صرافە، گۆڕینی پارێزگاری و گواستنەوە لە نێوان سندوقەکاندا دەتوانێت تەوژمی خاوێن بێ هیچ مامەڵەیەک بگۆڕێت. پێوەرەی 0.5 سەدەی ایڤانز و لیۆنز بۆ بازاڕی دراو خەمڵێنراوە و ناگوێزرێتەوە راستەوخۆ بۆ بیت‌کۆین.",
+      "تەوژمەکان و نرخ هاوکاتن و ئاراستەی هۆکاربوون ڕوون نییە؛ هاتنەژوورەوەی ETF ڕەنگە خۆی کاردانەوە بێت بۆ بەرزبوونەوەی نرخ. هەروەها نەقدینەی کۆتایی هەفتە کەمترە و هەمان تەوژم لە ڕۆژی شەممەدا کاریگەرییەکی گەورەتری هەیە.",
+      "هیچ کام لەم ڕێژانە پێشبینیی نرخ نییە و تەنها پێکهاتەی هێزەکانی پشت جووڵەکە وەسف دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر مەودایەک، تەوژمی ETF، تەوژمی خاوێنی کۆین‌بیس و بایەنس و لیکوییدیشنەکان بەیەکەوە تۆمار بکەن.",
+    "تەوژمی BTC بە نرخی هەمان ڕۆژ بگۆڕن بۆ دۆلار.",
+    "ڕێژەی چڕی ئەژمار بکەن بۆ ئەوەی ڕووداوی یەک ڕۆژە لەگەڵ ڕەوتدا تێکەڵ نەکەن.",
+    "ڕێژەی لیکوییدیشنی وەرزەی ئێستا بۆ وەرزەی پێشوو بۆ هەڵسەنگاندنی پشکی تەوژمی ناچاری هەڵسەنگێنن.",
+    "ئەنجامەکە بە ئۆفقی کاتیی دیاریکراو (ڕۆژانە یاخود هەفتانە) ڕاگەیەنن."
+   ],
+   "mistakes": [
+    "بەکەسزانینی دەرچوون لە صرافە لەگەڵ کڕین؛ ئەمە تەنها گواستنەوەی هاوسەنگییە.",
+    "لێکدانەوەی یەک ڕۆژی هاتنەژوورەوەی ETF وەکو گۆڕانی ڕەوتی دامەزراویی.",
+    "پەراوێزخستنی تەوژمی لێڤەرێج و لیکوییدیشنەکان لە ڕوونکردنەوەی بازدانە توندەکاندا.",
+    "گواستنەوەی ڕاستەوخۆی پێوەرەکانی کاریگەریی نرخی بازاڕی دراو بۆ دراوی دیجیتاڵی."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "کڕینە خاوێنە دەستپێکراوەکان لەلایەن کڕیارەوە کەمکردنەوەی فرۆشتنە دەستپێکراوەکان لەلایەن فرۆشیارەوە؛ هەڵگری زانیاری و دیاریکەری نرخ لە ئۆفقی کورتدا."
+    ],
+    [
+     "Exchange Netflow",
+     "دانانەکان کەمکردنەوەی کشاندنەوەکان لە صرافەیەکدا; ژمارەی نەرێنی واتە دەرچوونی خاوێنی دارایی لە صرافەوە."
+    ],
+    [
+     "Liquidation",
+     "داخستنی ناچاریی پۆزیشنی لێڤەرێج دوای گەیشتنی بارمتە بە کەمترین ئاستی پێویست، کە تەوژمی فەرمانی ناچاری دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1635,5 +1803,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:39+00:00"
+  }
  }
 }

@@ -361,6 +361,168 @@
      "اریبی ناشی از آزمودن قواعد زیاد روی یک مجموعه داده و گزارش بهترین آن‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering technical signals with inventory data",
+   "dek": "A theoretical and practical guide to filtering commodity technical signals using seasonal inventory deviations, inventory report surprises, and release timing, with a step-by-step calculation based on this week's oil and gas reports.",
+   "sections": [
+    {
+     "h": "Context: Gas-filled storage and oil-draining storage",
+     "t": [
+      "In the week ending December 11, withdrawals from U.S. underground gas storage were 55 billion cubic feet (Bcf), bringing inventories to 3,756 Bcf; 219 Bcf above the five-year average of 3,537 and above the five-year historical range. The January gas contract fell 7.44% on December 17, from $3.897 to $3.607 per million BTU.",
+      "The oil picture is the opposite: U.S. commercial crude oil inventories fell by 2.1 million barrels in the week ending December 11 to 422.5 million barrels, while a Reuters poll expected an increase of 860,000 barrels. The International Energy Agency also reported a 38 million barrel decline in global observed stocks in November.",
+      "At the latest site update, natural gas is at $3.579, WTI oil at $77.73, and Brent at $93.9 with a 12.9% weekly gain. In the metals market, aluminum inventory in LME warehouses is reported at approximately 210,000 tons."
+     ]
+    },
+    {
+     "h": "Concept: Inventory as a technical signal filter",
+     "t": [
+      "A technical signal, such as a moving average breakout or range breakout, is constructed solely from price. An inventory filter adds a fundamental condition: a bullish signal is only accepted when inventory is scarce relative to the seasonal average, and a bearish signal is only accepted when there is an inventory surplus.",
+      "The theoretical basis for this filter is the Theory of Storage: the difference between futures and spot prices (basis) is explained by interest rates, storage costs, and convenience yield, where convenience yield is a non-linear, decreasing function of inventory. This means when storage is empty, the holder of the physical commodity receives a higher reward, and the futures curve shifts toward backwardation.",
+      "Always evaluate inventory relative to the seasonal average of the same week, not as an absolute number; gas inventory in late autumn is naturally at its annual peak."
+     ]
+    },
+    {
+     "h": "Research evidence: Commodity risk premium depends on storage status",
+     "t": [
+      "Gorton, Hayashi, and Rouwenhorst (Review of Finance, 2013), using data from 31 commodity futures contracts and physical inventories between 1971 and 2010, showed that the commodity futures risk premium varies depending on the level of physical inventory, and price metrics such as basis, past futures and spot returns, and spot price volatility reflect the inventory status. According to them, part of the returns of momentum and backwardation strategies comes from selecting low-inventory commodities.",
+      "Fama and French (1987, Journal of Business) found evidence of basis changes in response to interest rates and the seasonality of convenience yield, and confirmed the predictive power of futures prices for 10 out of 21 commodities. Mu (2007) also showed that natural gas volatility is significantly higher on the day of the storage report release, and temperature surprises affect both the mean and the conditional volatility of prices.",
+      "Regarding the technical signal itself, Brock, Lakonishok, and LeBaron (1992, Journal of Finance), using Dow Jones data from 1897 to 1986, observed that returns following moving average and range breakout buy signals were higher and less volatile than returns following sell signals. However, Sullivan, Timmermann, and White (1999), using the Reality Check test, showed that data-mining bias must be accounted for in the entire set of tested rules; adding a new filter adds another rule to this set."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers of filtering for each signal",
+     "t": [
+      "First layer, seasonal deviation: Inventory minus the five-year average of the same week, divided by the historical standard deviation of that same week (z-score).",
+      "Second layer, report surprise: Actual change minus the change expected by the poll; a negative surprise is consistent with a bullish signal, and a positive surprise is consistent with a bearish signal.",
+      "Third layer, timing: Avoid entering during the storage report release window, as volatility on that day is structurally higher.",
+      "Determine filter thresholds before backtesting and record the number of tested combinations so that data-mining bias remains measurable."
+     ]
+    },
+    {
+     "h": "Example using today's data: Natural gas and crude oil",
+     "t": [
+      "Natural gas: The 219 Bcf inventory surplus is approximately 6.19% above the five-year average, which is consistent with the American Gas Association's 6.2% figure. With a hypothetical seasonal standard deviation of 150 Bcf, the z-score is 1.46; with a hypothetical threshold of 1, the status is 'surplus'.",
+      "The $0.29 drop in the January contract creates a hypothetical bearish breakout signal. The inventory filter confirms this bearish signal but rejects any simultaneous bullish signal, because in a surplus state, the convenience yield is low and the fundamental support for growth is weaker. If such a breakout occurs on the day of the weekly storage report release, according to the third layer, entry should be postponed until after that day, as part of the movement may be the structural volatility of that day.",
+      "Crude oil: The expected 860,000 barrel increase means 0.86 million barrels, so the report surprise is a 2.96 million barrel decrease, which is about 0.70% of total inventory. Simultaneously, WTI grew from $76.08 to $78.06, about 2.60%. If a hypothetical technical rule gives a bullish signal at this point, the second layer confirms it, and the global decline in inventories in November is also consistent with it."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Inventory does not always act slowly; when storage capacity is full, the non-linear effect is severe. In April 2020, as 76% of Cushing's working capacity was filled and liquidity was low, WTI fell to -$40.32. Also, in periods where geopolitical risk drives prices, such as the 12.9% weekly jump in Brent, the inventory filter may become completely ineffective.",
+      "The filter reduces the number of trades and shrinks the statistical sample; therefore, interpret backtest results with greater caution and enter report data into the test using the actual release date, not the reference date. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare inventory with the five-year average of the same week.",
+    "Evaluate the report surprise relative to the poll expectation.",
+    "Determine the z-score threshold before testing.",
+    "Do not enter on the day of the storage report release.",
+    "Record the number of tested combinations."
+   ],
+   "mistakes": [
+    "Comparing today's inventory with an absolute number, without seasonal adjustment.",
+    "Using report data in a backtest before its actual release date.",
+    "Ignoring the non-linear effect of storage capacity near full or empty states.",
+    "Relying on the inventory filter during periods where geopolitical shocks drive prices."
+   ],
+   "terms": [
+    [
+     "Theory of Storage",
+     "A theory that explains the basis using interest rates, storage costs, and convenience yield."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding a physical commodity; it increases non-linearly as inventory decreases."
+    ],
+    [
+     "Data-Snooping Bias",
+     "Bias resulting from testing many rules on a single dataset and reporting the best ones."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژە تەکنیکییەکان بە بەکارهێنانی داتاکانی کۆگاکراو",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ ئەوەی ئاماژە تەکنیکییەکانی کاڵاکان بە بەکارهێنانی لادانی وەرزیی کۆگاکراو، شۆکی ڕاپۆرتی یەدەگەکان و کاتبەندی بڵاوکردنەوەکەیان بپاڵێون، بە ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر ڕاپۆرتەکانی گاز و نەوتی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کۆگاکانی پڕ لە گاز و کۆگاکانی نەوت کە لە حاڵی بەتاڵبوونەوەدان",
+     "t": [
+      "لەو هەفتەیەی کە لە ١١ی کانوونی یەکەم کۆتایی هات، بڕی بەکارهێنانی یەدەگە ژێرزەمینییەکانی گازی ئەمریکا ٥٥ ملیار پێ سێجا (Bcf) بوو و کۆگاکراو گەیشتە ٣,٧٥٦ Bcf؛ کە ٢١٩ Bcf لە سەرووی تێکڕای پێنج ساڵەی ٣,٥٣٧ و لە سەرووی مەودای مێژوویی پێنج ساڵە بوو. گرێبەستی کانوونی دووەمی گاز لە ١٧ی کانوونی یەکەم بە دابەزینی ٧.٤٤ لەسەدی لە ٣.٨٩٧ گەیشتە ٣.٦٠٧ دۆلار بۆ هەر ملیۆن بی‌تی‌یو.",
+      "دۆخی نەوت پێچەوانەیە: یەدەگە بازرگانییەکانی نەوتی خاوی ئەمریکا لەو هەفتەیەی کە لە ١١ی کانوونی یەکەم کۆتایی هات ٢.١ ملیۆن بەرمیل کەمی کرد و گەیشتە ٤٢٢.٥ ملیۆن بەرمیل، لە کاتێکدا ڕاپرسییەکەی ڕۆیتەرز چاوەڕوانی زیادبوونی ٨٦٠,٠٠٠ بەرمیلی دەکرد. ئاژانسی نێودەوڵەتیی وزەش دابەزینی ٣٨ ملیۆن بەرمیلی لە یەدەگە جیهانییەکان لە مانگی تشرینی دووەم ڕاگەیاند.",
+      "لە دوایین تۆماری ماڵپەڕەکەدا، گازی سروشتی لەسەر ٣.٥٧٩ دۆلار، نەوتی WTI لەسەر ٧٧.٧٣ دۆلار و برێنت لەسەر ٩٣.٩ دۆلار بە گەشەی هەفتانەی ١٢.٩ لەسەد جێگیر بوون. لە بازاڕی کانزاکانیشدا کۆگاکراوی ئەلەمنیۆم لە کۆگاکانی LME بە نزیکەی ٢١٠,٠٠٠ تەن ڕاگەیەندراوە."
+     ]
+    },
+    {
+     "h": "چەمک: کۆگاکراو وەک پاڵێوەری ئاماژەی تەکنیکی",
+     "t": [
+      "ئاماژەی تەکنیکی، وەک شکانی تێکڕای جووڵاو یان شکانی مەودا، تەنها لە نرخ دروست دەبێت. پاڵێوەری کۆگاکراو (Inventory Filter) مەرجێکی بنەڕەتی زیاد دەکات: ئاماژەی بەرزبوونەوە تەنها کاتێک پەسەند دەکرێت کە کۆگاکراو بەراورد بە تێکڕای وەرزی کەم بێت، و ئاماژەی دابەزین تەنها کاتێک کە کۆگاکراو زیادە بێت.",
+      "پشتیوانیی تیۆری ئەم پاڵێوەرە، تیۆریی کۆگاکردن (Theory of Storage)ە: جیاوازی نرخی داهاتوو و نەخت (بێیس) بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی سوودمەندی (Convenience Yield) ڕوون دەکرێتەوە، و قازانجی سوودمەندی کارکردێکی دابەزەر و ناهێڵیی کۆگاکراوە. واتە کاتێک کۆگا بەتاڵە، خاوەنی کاڵای فیزیکی پاداشتی زیاتر وەردەگرێت و چەماوەی داهاتوو بەرەو بک‌وارڈیشن دەچێت.",
+      "کۆگاکراو هەمیشە بەراورد بە تێکڕای وەرزیی هەمان هەفتە هەڵبسەنگێنن، نەک ژمارەی ڕەها؛ کۆگاکراوی گاز لە کۆتایی پاییزدا بە شێوەیەکی سروشتی لە لووتکەی ساڵانەدایە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی مەترسیی کاڵا بە دۆخی کۆگا دەبەسترێتەوە",
+     "t": [
+      "گۆرتۆن، هایاشی و ڕوونهۆرست (Review of Finance، ٢٠١٣) بە بەکارهێنانی داتای ٣١ گرێبەستی داهاتووی کاڵا و کۆگاکراوی فیزیکی لە نێوان ١٩٧١ و ٢٠١٠ نیشانیان دا کە قازانجی مەترسیی داهاتووی کاڵاکان بەپێی ئاستی کۆگاکراوی فیزیکی دەگۆڕێت و پێوەرە نرخییەکان وەک بێیس، قازانجی ڕابردووی داهاتوو و نەخت و نائارامیی نرخی نەخت، دۆخی کۆگاکراو ڕەنگ دەدەنەوە. بە وتەی ئەوان، بەشێک لە قازانجی ستراتیژییەکانی مۆمێنتۆم و بک‌وارڈیشن لە هەڵبژاردنی کاڵاکانی کەم‌کۆگاکراو دێت.",
+      "فاما و فەرەنچ (١٩٨٧، Journal of Business) بەڵگەیان لەسەر گۆڕانی بێیس لە وەڵام بە ڕێژەی سوو و وەرزیبوونی قازانجی سوودمەندی دۆزییەوە و بۆ ١٠ کاڵا لە ٢١ کاڵا توانای پێشبینیکردنی نرخی داهاتوویان پشتڕاست کردەوە. مۆ (٢٠٠٧)یش نیشانی دا کە نائارامیی گازی سروشتی لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتی یەدەگەکان بە شێوەیەکی بەرچاو بەرزترە و شۆکی پلەی گەرمیش کاریگەریی لەسەر تێکڕا و نائارامیی مەرجدارکراوی نرخ هەیە.",
+      "سەبارەت بە خودی ئاماژەی تەکنیکی، بروک، لاکۆنیشاک و لەبارۆن (١٩٩٢، Journal of Finance) بە داتاکانی داوجۆنز لە ١٨٩٧ تا ١٩٨٦ بینییان کە قازانجی دوای ئاماژەکانی کڕینی تێکڕای جووڵاو و شکانی مەودا بەرزتر و کەم‌نائارامترە لە قازانجی دوای ئاماژەکانی فرۆشتن. بەڵام سالیڤان، تیمەرمان و وایت (١٩٩٩) بە تاقیکردنەوەی Reality Check نیشانیان دا کە دەبێت لارایی داتاکۆڵینەوە لە کۆی کۆمەڵەی یاساکانی تاقیکراوەدا لەبەرچاو بگیرێت؛ زیادکردنی پاڵێوەرێکی نوێش یاسایەکی تر بۆ هەمان کۆمەڵە زیاد دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی پاڵێوەر بۆ هەر ئاماژەیەک",
+     "t": [
+      "چینی یەکەم، لادانی وەرزی: کۆگاکراو کەمکردنەوەی تێکڕای پێنج ساڵەی هەمان هەفتە، دابەشکردن بەسەر لادانی پێوانەیی مێژوویی هەمان هەفتە (خاڵی z).",
+      "چینی دووەم، شۆکی ڕاپۆرت: گۆڕانی ڕاستەقینە کەمکردنەوەی گۆڕانی چاوەڕوانکراوی ڕاپرسی؛ شۆکی کەمبوونەوە لەگەڵ ئاماژەی بەرزبوونەوە و شۆکی زیادبوون لەگەڵ ئاماژەی دابەزین گونجاوە.",
+      "چینی سێیەم، کاتبەندی: لە چوونەژوورەوە لە پەنجەرەی بڵاوکردنەوەی ڕاپۆرتی یەدەگەکان خۆ بەدوور بگرن، چونکە نائارامیی ئەو ڕۆژە بە شێوەیەکی پێکهاتەیی بەرزترە.",
+      "ئاستەنگەکانی پاڵێوەر پێش تاقیکردنەوەی مێژوویی دیاری بکەن و ژمارەی تێکەڵە تاقیکراوەکان تۆمار بکەن تا لارایی داتاکۆڵینەوە بە هەڵسەنگێندراوی بمێنێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گازی سروشتی و نەوتی خاو",
+     "t": [
+      "گازی سروشتی: زیادەی کۆگاکراوی ٢١٩ Bcf یەکسانە بە نزیکەی ٦.١٩ لەسەد لە سەرووی تێکڕای پێنج ساڵە، کە لەگەڵ ژمارەی ٦.٢ لەسەدی ئەنجومەنی گازی ئەمریکا هاوتایە. بە لادانی پێوانەیی وەرزیی گریمانەیی ١٥٠ Bcf، خاڵی z یەکسان دەبێت بە ١.٤٦؛ بە ئاستەنگی گریمانەیی ١، دۆخەکە «زیادە»یە.",
+      "دابەزینی ٠.٢٩ دۆلاری گرێبەستی کانوونی دووەم ئاماژەیەکی شکانی دابەزینی گریمانەیی دروست دەکات. پاڵێوەری کۆگاکراو ئەم ئاماژەی دابەزینە پشتڕاست دەکات، بەڵام هەر ئاماژەیەکی بەرزبوونەوەی هاوکات ڕەت دەکاتەوە؛ چونکە لە دۆخی زیادەدا، قازانجی سوودمەندی نزمە و پشتیوانیی بنەڕەتی بۆ گەشە کەمترە. ئەگەر شکستێکی وا لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتی هەفتانەی یەدەگەکان ڕوو بدات، بەپێی چینی سێیەم چوونەژوورەوە دەبێت تا دوای ئەو ڕۆژە دوابخرێت، چونکە بەشێک لە جووڵەکە ڕەنگە نائارامیی پێکهاتەیی هەمان ڕۆژ بێت.",
+      "نەوتی خاو: چاوەڕوانی زیادبوونی ٨٦٠,٠٠٠ بەرمیل واتە ٠.٨٦ ملیۆن بەرمیل، کەواتە شۆکی ڕاپۆرت یەکسانە بە ٢.٩٦ ملیۆن بەرمیل کەمبوونەوە، واتە نزیکەی ٠.٧٠ لەسەدی کۆی کۆگاکراو. هاوکات WTI لە ٧٦.٠٨ گەیشتە ٧٨.٠٦ دۆلار، واتە نزیکەی ٢.٦٠ لەسەد گەشەی کرد. ئەگەر یاسای تەکنیکیی گریمانەیی لەم خاڵەدا ئاماژەی بەرزبوونەوە بدات، چینی دووەم پشتڕاستی دەکاتەوە و کەمبوونەوەی جیهانیی یەدەگەکان لە تشرینی دووەمیش لەگەڵی گونجاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "کۆگاکراو هەمیشە بە هێواشی کار ناکات؛ کاتێک توانای کۆگا پڕ دەبێت کاریگەریی ناهێڵیی توندە. لە نیسانی ٢٠٢٠ بە پڕبوونی ٧٦ لەسەدی توانای کاری کوشینگ و نەختینەیی نزم، WTI تا نێگەتیڤ ٤٠.٣٢ دۆلار دابەزی. هەروەها لەو ماوانەی کە مەترسیی جیۆپۆلیتیک نرخ دەجووڵێنێت، وەک بازدانی ١٢.٩ لەسەدی هەفتانەی برێنت، پاڵێوەری کۆگاکراو ڕەنگە بە تەواوی بێکاریگەر بێت.",
+      "پاڵێوەر ژمارەی مامەڵەکان کەم دەکاتەوە و نموونەی ئاماری بچووکتر دەکات؛ کەواتە ئەنجامی تاقیکردنەوەی مێژوویی بە وریاییەکی زیاترەوە لێک بدەنەوە و داتاکانی ڕاپۆرت بە مێژووی بڵاوکردنەوەی ڕاستەقینە، نەک مێژووی سەرچاوە، بخەنە ناو تاقیکردنەوەکە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆگاکراو بە تێکڕای پێنج ساڵەی هەمان هەفتە بەراورد بکەن.",
+    "شۆکی ڕاپۆرت بەراورد بە چاوەڕوانیی ڕاپرسی هەڵبسەنگێنن.",
+    "ئاستەنگی خاڵی z پێش تاقیکردنەوە دیاری بکەن.",
+    "لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتی یەدەگەکان مەچنە ناو بازاڕ.",
+    "ژمارەی تێکەڵە تاقیکراوەکان تۆمار بکەن."
+   ],
+   "mistakes": [
+    "بەراوردکردنی کۆگاکراوی ئەمڕۆ بە ژمارەی ڕەها، بەبێ ڕێکخستنی وەرزی.",
+    "بەکارهێنانی داتای ڕاپۆرت لە تاقیکردنەوەی مێژوویی پێش مێژووی بڵاوکردنەوەی ڕاستەقینەی.",
+    "پشتگوێخستنی کاریگەریی ناهێڵیی توانای کۆگا لە نزیک پڕبوون یان بەتاڵبوونەوە.",
+    "پشت بەستن بە پاڵێوەری کۆگاکراو لەو ماوانەی کە شۆکی جیۆپۆلیتیک نرخ دەجووڵێنێت."
+   ],
+   "terms": [
+    [
+     "Theory of Storage",
+     "تیۆرییەک کە بێیس بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی سوودمەندی ڕوون دەکاتەوە."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجی هەڵگرتنی کاڵای فیزیکی؛ بە کەمبوونەوەی کۆگاکراو بە شێوەیەکی ناهێڵیی زیاد دەکات."
+    ],
+    [
+     "Data-Snooping Bias",
+     "لارایی بەهۆی تاقیکردنەوەی یاسای زۆر لەسەر کۆمەڵە داتایەک و ڕاگەیاندنی باشترینیان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2112,5 +2274,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:17+00:00"
+  }
  }
 }

@@ -424,6 +424,186 @@
      "افزایش خودکار نسبت بدهی زمانی که نرخ بهره از نرخ رشد اسمی بیشتر است."
     ]
    ]
+  },
+  "en": {
+   "title": "US Government Debt Interest Cost at a 5% Rate: Debt Dynamics and the r-minus-g Rule",
+   "dek": "Understand why the effective rate on US debt is still below 4% while the 10-year yield has surpassed 5%, and how the gradual convergence of these two rates changes the sign of the r-minus-g rule and the trajectory of the debt ratio.",
+   "sections": [
+    {
+     "h": "Context: 3.627% Effective Rate vs. 5% Market Yield",
+     "t": [
+      "Based on US Treasury data, the average interest rate on interest-bearing federal debt reached 3.627% in November 2026, the highest level since March 2009. This rate has risen by 4.7 basis points compared to October and approximately 27.9 basis points compared to November 2025. Treasury Bills cost an average of 4.101%, Notes 3.451%, and Bonds 3.495%.",
+      "In contrast, the \"marginal\" rate—the rate the government pays for new debt today—is higher: the 10-year yield closed at 5.02% on December 21, 2026; the 10-year auction in the week ending December 13 was conducted at a yield of 4.977%, the 30-year auction at 5.30%, and 13-week bills were sold at a rate of 4.255%. Simultaneously, the Dollar Index closed at 106.16, having risen 7.85% over the year; the combination of high rates and a strong dollar keeps financing costs in the spotlight.",
+      "The result of this gap is visible in the budget: in the first two months of fiscal year 2027, federal debt interest costs increased by $32 billion or 17% to reach $216 billion, while total outlays grew by 10% to reach $1.3 trillion."
+     ]
+    },
+    {
+     "h": "Concept: The Debt Dynamics Equation with the Effective Rate, Not the Marginal Rate",
+     "t": [
+      "If d is the debt-to-GDP ratio, r is the nominal interest rate, and g is the nominal economic growth, the annual change in the debt ratio is equal to (r − g)/(1 + g) × d minus the Primary Balance. The first component is called the \"snowball effect\": if r is greater than g, the debt grows larger relative to the economy even without a primary deficit.",
+      "The key point of this article is that r in this equation is the effective rate of total debt, not the daily yield. The effective rate only approaches the market rate to the extent that a portion of the debt matures and is refinanced at the new rate. With Treasury Bills accounting for 23.4% of total marketable securities at the end of November, a significant portion of the debt is repriced within a year, but Notes and Bonds follow with a multi-year lag.",
+      "Blanchard (2019) argued that when safe rates remain below the growth rate for a long period, public debt may have no fiscal cost, and debt rollover is possible without subsequent tax increases. The reverse is also true: if a sustained marginal r remains above g, this safety margin is eroded by gradual repricing."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Effect of Debt on Rates and the Effect of Rates on Debt",
+     "t": [
+      "Laubach (2009) showed that every one percentage point increase in the projected deficit-to-GDP ratio adds about 25 basis points to long-term rates, and the effect of the debt-to-GDP ratio is about 3 to 4 basis points per percentage point, with these effects being statistically significant. This channel makes r dependent on d itself, creating a feedback loop.",
+      "The Congressional Budget Office (CBO), in its baseline scenario, projects the debt-held-by-the-public-to-GDP ratio to rise from 100.6% in 2026 to 120.2% in 2036. If all rates are 50 basis points higher, this ratio reaches 124.4%, and with 150 basis points higher rates, it reaches 133.1%; that is 4.2 and 12.9 percentage points above the baseline scenario.",
+      "The ratio of these two effects is 3.07, almost the same as the 3x ratio of the rate shock; meaning that over a ten-year horizon, debt sensitivity to rates is almost linear, and every 50 basis points of more sustained rates adds about 4 percentage points to the 2036 debt."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Measure Interest Cost Pressure",
+     "t": [
+      "Step 1: Read the effective rate from the monthly Treasury data and track its monthly and annual change; this is the actual r in the debt equation.",
+      "Step 2: Calculate the marginal and effective rate gap separately for each maturity; the rate of recent auctions shows at what rate each segment of debt is being refinanced.",
+      "Step 3: Construct nominal growth approximately from real growth and inflation and state your assumption explicitly, as the sign of r − g is sensitive to this assumption.",
+      "Step 4: Calculate the snowball effect once with the effective rate and once with the marginal rate; the distance between the two is the pressure that will be gradually released in the coming years.",
+      "Step 5: Compare the result with the CBO's higher-rate scenarios to determine which scenario your assumptions fall into."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Effective Rate to the Sign of r-minus-g",
+     "t": [
+      "1) Interest share in outlays: $216 billion in interest out of $1.3 trillion in two-month outlays equals 16.62%. The interest level for the same period last year was $184 billion.",
+      "2) Rate gap: The 10-year yield is 5.02% and the effective rate is 3.627%; a gap of 1.393 percentage points. For Notes, the difference between the 10-year auction rate (4.977%) and the existing average (3.451%) is 1.526 percentage points, but for Treasury Bills, the difference between the 13-week auction rate (4.255%) and the average (4.101%) is only 0.154 percentage points.",
+      "3) Approximate nominal growth: Q4 real growth according to GDPNow is 1.7% and core PCE inflation in Q3 is 2.5%; their sum gives an approximate nominal growth of 4.2%. This figure is an approximation and does not replace official nominal growth statistics.",
+      "4) Snowball with effective rate: With r at 3.627, g at 4.2%, and a debt ratio of 100.6%, the component (r − g)/(1 + g) × d equals -0.553 percentage points of GDP; meaning that for now, economic growth is reducing part of the debt burden.",
+      "5) Snowball with marginal rate: If all debt is gradually refinanced at 5.02%, the same component reaches 0.792 percentage points of GDP. The shift from -0.553 to 0.792 means a 1.345 percentage point of GDP swing in annual debt pressure, without any change in the primary deficit.",
+      "6) Break-even point: The sign of r − g changes when the effective rate exceeds 4.2%; with the current rate of 3.627%, the distance is 0.573 percentage points, which, at the increase speed of 27.9 basis points last year, takes about 2.05 years."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Using the 10-year yield instead of the effective rate exaggerates current debt pressure, and using the effective rate alone underestimates future pressure; report both together.",
+      "The approximate nominal growth in this example is constructed from the combination of Q4 real growth and Q3 core inflation and can change with data revisions; the sign of r − g is very sensitive to this number.",
+      "Annualizing two-month budget data is error-prone due to the seasonality of payments, and the feedback effect of debt on rates, which Laubach estimated, is not included in the simple example. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the effective rate and the marginal rate separately.",
+    "I have considered the share of short-term bills to estimate the speed of repricing.",
+    "I have written the nominal growth assumption explicitly and with a source.",
+    "I have calculated the snowball effect with both rates.",
+    "I have compared the result with the CBO's higher-rate scenarios."
+   ],
+   "mistakes": [
+    "Equating the daily yield with the actual cost of debt.",
+    "Concluding from the sign of r − g without sensitivity analysis of nominal growth.",
+    "Ignoring the feedback loop of debt on interest rates.",
+    "Simplistic annualization of monthly budget data."
+   ],
+   "terms": [
+    [
+     "r − g",
+     "The difference between the nominal interest rate on debt and nominal economic growth, which determines the automatic direction of the debt ratio movement."
+    ],
+    [
+     "Effective Interest Rate",
+     "The average rate paid on total existing debt, which follows market rates with a lag."
+    ],
+    [
+     "Primary Balance",
+     "Budget balance excluding interest payments."
+    ],
+    [
+     "Snowball Effect",
+     "Automatic increase in the debt ratio when the interest rate is higher than the nominal growth rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تێچووی سووی قەرزی دەوڵەتی ئەمریکا لە ڕێژەی 5 لەسەد: داینامیکی قەرز و یاسای r کەمکردنەوەی g",
+   "dek": "تێبگە لەوەی بۆچی ڕێژەی کاریگەری قەرزی ئەمریکا هێشتا لە خوار 4 لەسەدەوەیە لە کاتێکدا سوودی 10 ساڵە لە 5 لەسەد تێپەڕیوە، و چۆن یەکگرتنی هێواشی ئەم دوو ڕێژەیە، نیشانەی یاسای r کەمکردنەوەی g و ڕێڕەوی ڕێژەی قەرز دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژەی کاریگەری 3.627 لەسەد بەرامبەر بە سوودی بازاڕی 5 لەسەدی",
+     "t": [
+      "بەپێی داتاکانی خەزێنەی ئەمریکا، تێکڕای ڕێژەی سووی قەرزی سوودداری حکومەتی فیدراڵی لە تشرینی دووەمی 2026 گەیشتە 3.627 لەسەد کە بەرزترین ئاستە لە ئازاری 2009ەوە. ئەم ڕێژەیە بەراورد بە تشرینی یەکەم 4.7 خاڵی بنەڕەتی و بەراورد بە تشرینی دووەمی 2025 نزیکەی 27.9 خاڵی بنەڕەتی بەرز بووەتەوە. سەنەدەکانی خەزێنە (Bills) بە تێکڕا 4.101 لەسەد، قەواڵە مامناوەندییەکان (Notes) 3.451 لەسەد و قەواڵە درێژخایەنەکان (Bonds) 3.495 لەسەد تێچوویان هەیە.",
+      "لە بەرامبەردا، ڕێژەی «پەراوێزی» واتە ئەو ڕێژەیەی حکومەت ئەمڕۆ بۆ قەرزی نوێ دەیدات بەرزترە: سوودی 10 ساڵە لە 21ی کانوونی یەکەمی 2026 لەسەر 5.02 لەسەد داخرا، زیادکردنی قەواڵەی 10 ساڵە لە هەفتەی کۆتایی 13ی کانوونی یەکەم بە سوودی 4.977 لەسەد و زیادکردنی 30 ساڵە بە 5.30 لەسەد ئەنجام درا و سەنەدەکانی 13 هەفتەیی بە ڕێژەی 4.255 لەسەد فرۆشران. هاوکات پێوەرەی دۆلار لە 106.16 خاڵ داخرا و لە ماوەی ساڵێکدا 7.85 لەسەد بەرز بووەتەوە؛ تێکەڵەیەک لە ڕێژەی بەرز و دۆلاری بەهێز کە تێچووی دابینکردنی دارایی لە چەقی سەرنجدا دەهێڵێتەوە.",
+      "ئەنجامی ئەم کەلێنە لە بودجەدا دەبینرێت: لە دوو مانگی یەکەمی ساڵی دارایی 2027، تێچووی سووی قەرزی فیدراڵی 32 ملیار دۆلار یان 17 لەسەد زیادی کرد و گەیشتە 216 ملیار دۆلار، لە کاتێکدا کۆی تێچووەکان 10 لەسەد گەشەی کرد و گەیشتە 1.3 تریلیۆن دۆلار."
+     ]
+    },
+    {
+     "h": "چەمک: هاوکێشەی داینامیکی قەرز بە ڕێژەی کاریگەر، نەک ڕێژەی پەراوێزی",
+     "t": [
+      "ئەگەر d ڕێژەی قەرز بە بەرهەمی ناوخۆیی گشتی، r ڕێژەی سووی ناوی و g گەشەی ناوی ئابووری بێت، گۆڕانی ساڵانەی ڕێژەی قەرز یەکسانە بە (r − g)/(1 + g) × d کەمکردنەوەی هاوسەنگی سەرەتایی (Primary Balance). بەشە یەکەمەکە بە «کاریگەری تۆپەڵە بەفر» ناودەبرێت: ئەگەر r لە g گەورەتر بێت، قەرز تەنانەت بەبێ کورتهێنانی سەرەتایی بەراورد بە ئابووری گەورەتر دەبێت.",
+      "خاڵی سەرەکی ئەم وتارە ئەوەیە کە r لەم هاوکێشەیەدا ڕێژەی کاریگەری کۆی قەرزە، نەک سوودی ڕۆژانە. ڕێژەی کاریگەر تەنها بە ئەندازەی ئەو بەشەی قەرز کە وادەکەی تەواو دەبێت و بە ڕێژەی نوێ نوێ دەکرێتەوە، نزیک دەبێتەوە لە ڕێژەی بازاڕ. بە پشکی 23.4 لەسەدی سەنەدەکانی خەزێنە لە کۆی قەواڵە مامەڵەپێکراوەکان لە کۆتایی تشرینی دووەمدا، بەشێکی بەرچاوی قەرز لە ماوەی ساڵێکدا نرخەکەی نوێ دەکرێتەوە، بەڵام قەواڵە مامناوەندی و درێژخایەنەکان بە دواکەوتنی چەند ساڵە بەدوایدا دێن.",
+      "بلانشارد (2019) مشتومڕی ئەوەی کرد کە کاتێک ڕێژە سەلامەتەکان بۆ ماوەیەکی درێژ لە خوار ڕێژەی گەشەوە دەمێننەوە، قەرزی گشتی ڕەنگە تێچووی دارایی نەبێت و نوێکردنەوەی قەرز بەبێ بەرزکردنەوەی داهاتووی باجەکان مومکین بێت. پەیامی پێچەوانەش ڕاستە: ئەگەر r پەراوێزی بەردەوام لە g بەرزتر بمێنێتەوە، ئەم پەراوێزی سەلامەتییە بە نوێکردنەوەی هێواشی نرخەکان لەناو دەچێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کاریگەری قەرز لەسەر ڕێژە و کاریگەری ڕێژە لەسەر قەرز",
+     "t": [
+      "لاوباخ (2009) نیشانی دا هەر یەک یەکەی لەسەد بەرزبوونەوە لە ڕێژەی کورتهێنانی پێشبینیکراو بۆ بەرهەم، نزیکەی 25 خاڵی بنەڕەتی بۆ ڕێژە درێژخایەنەکان زیاد دەکات و کاریگەری ڕێژەی قەرز بۆ بەرهەم نزیکەی 3 بۆ 4 خاڵی بنەڕەتییە بەرامبەر بە هەر یەکەی لەسەد و ئەم کاریگەریانە لە ڕووی ئامارییەوە مانادارن. ئەم کەناڵە، r بە خودی dەوە دەبەستێتەوە و بازنەی کاردانەوە دروست دەکات.",
+      "نووسینگەی بودجەی کۆنگرێس (CBO) لە سیناریۆی بنەڕەتیدا، ڕێژەی قەرز لە دەستی خەڵک بۆ بەرهەم لە 100.6 لەسەدی بەرهەم لە 2026 بۆ 120.2 لەسەد لە 2036 پێشبینی دەکات. ئەگەر هەموو ڕێژەکان 50 خاڵی بنەڕەتی بەرزتر بن ئەم ڕێژەیە بۆ 124.4 لەسەد و بە 150 خاڵی بنەڕەتی ڕێژەی بەرزتر بۆ 133.1 لەسەد دەگات؛ واتە 4.2 و 12.9 یەکەی لەسەد زیاتر لە سیناریۆی بنەڕەتی.",
+      "ڕێژەی ئەم دوو کاریگەرییە 3.07ە، نزیکەی هەمان ڕێژەی 3 هێندەی شۆکی ڕێژە؛ واتە لە ئاسۆی دە ساڵەدا، هەستیاری قەرز بە ڕێژە نزیکەی هێڵییە و هەر 50 خاڵی بنەڕەتی ڕێژەی بەردەوامتر، نزیکەی 4 یەکەی لەسەد بۆ قەرزی 2036 زیاد دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ پێوانی فشاری تێچووی سوو",
+     "t": [
+      "هەنگاوی 1: ڕێژەی کاریگەر لە داتای مانگانەی خەزێنە بخوێنەرەوە و گۆڕانی مانگانە و ساڵانەکەی بەدواداچوون بکە؛ ئەمە هەمان rی ڕاستەقینەی هاوکێشەی قەرزە.",
+      "هەنگاوی 2: کەلێنی ڕێژەی پەراوێزی و کاریگەر بۆ هەر وادەیەک بە جیا حیساب بکە؛ ڕێژەی زیادکردنەکانی ئەم دواییە نیشان دەدات هەر بەشێکی قەرز بە چ ڕێژەیەک نوێ دەکرێتەوە.",
+      "هەنگاوی 3: گەشەی ناوی بە شێوەی خەمڵێنراو لە گەشەی ڕاستەقینە و هەڵاوسان دروست بکە و گریمانەکەت بە ڕوونی بنووسە، چونکە نیشانەی r − g بۆ ئەم گریمانەیە هەستیارە.",
+      "هەنگاوی 4: کاریگەری تۆپەڵە بەفر جارێک بە ڕێژەی کاریگەر و جارێک بە ڕێژەی پەراوێزی حیساب بکە؛ مەودای ئەم دووانە، ئەو فشارەیە کە لە ساڵانی داهاتوودا بە هێواشی ئازاد دەبێت.",
+      "هەنگاوی 5: ئەنجامەکە لەگەڵ سیناریۆکانی ڕێژەی بەرزتری CBO بەراورد بکە تا دەربکەوێت گریمانەکانی تۆ لە کام سیناریۆدا جێگیر دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ڕێژەی کاریگەرەوە تا نیشانەی r کەمکردنەوەی g",
+     "t": [
+      "1) پشکی سوو لە تێچووەکان: 216 ملیار دۆلار سوو لە 1.3 تریلیۆن دۆلار تێچووی دوو مانگە یەکسانە بە 16.62 لەسەد. ئاستی سووی هەمان ماوە لە ساڵی پێشوو 184 ملیار دۆلار بووە.",
+      "2) کەلێنی ڕێژەکان: سوودی 10 ساڵە 5.02 لەسەد و ڕێژەی کاریگەر 3.627 لەسەدە؛ کەلێنی 1.393 یەکەی لەسەد. بۆ قەواڵە مامناوەندییەکان، جیاوازی ڕێژەی زیادکردنی 10 ساڵە (4.977 لەسەد) لەگەڵ تێکڕای موجود (3.451 لەسەد) یەکسانە بە 1.526 یەکەی لەسەد، بەڵام بۆ سەنەدەکانی خەزێنە، جیاوازی ڕێژەی زیادکردنی 13 هەفتەیی (4.255 لەسەد) لەگەڵ تێکڕا (4.101 لەسەد) تەنها 0.154 یەکەی لەسەدە.",
+      "3) گەشەی ناوی خەمڵێنراو: گەشەی ڕاستەقینەی وەرزی چوارەم بەپێی GDPNow یەکسانە بە 1.7 لەسەد و هەڵاوسانی ناوەکی PCE لە وەرزی سێیەم 2.5 لەسەدە؛ کۆی ئەوانە گەشەی ناوی خەمڵێنراوی 4.2 لەسەد دەدات. ئەم ژمارەیە خەمڵاندنە و جێگرەوەی ئاماری فەرمی گەشەی ناوی نییە.",
+      "4) تۆپەڵە بەفر بە ڕێژەی کاریگەر: بە r یەکسان بە 3.627 و g یەکسان بە 4.2 لەسەد و ڕێژەی قەرزی 100.6 لەسەد، بەشی (r − g)/(1 + g) × d یەکسانە بە -0.553 یەکەی لەسەدی بەرهەم؛ واتە ئێستا گەشەی ئابووری بەشێک لە باری قەرز کەم دەکاتەوە.",
+      "5) تۆپەڵە بەفر بە ڕێژەی پەراوێزی: ئەگەر کۆی قەرز بە هێواشی بە 5.02 لەسەد نوێ بکرێتەوە، هەمان بەش دەگاتە 0.792 یەکەی لەسەدی بەرهەم. گواستنەوە لە -0.553 بۆ 0.792 واتە 1.345 یەکەی لەسەدی بەرهەم سووڕانەوە لە فشاری ساڵانەی قەرز، بەبێ هیچ گۆڕانێک لە کورتهێنانی سەرەتایی.",
+      "6) خاڵی سەربەسەر: نیشانەی r − g کاتێک دەگۆڕێت کە ڕێژەی کاریگەر لە 4.2 لەسەد تێپەڕێت؛ بە ڕێژەی ئێستای 3.627 لەسەد، مەوداکە 0.573 یەکەی لەسەدە کە بە خێرایی بەرزبوونەوەی 27.9 خاڵی بنەڕەتی لە ساڵی ڕابردوودا، نزیکەی 2.05 ساڵ دەخایەنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەیەک کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بەکارهێنانی سوودی 10 ساڵە لە جیاتی ڕێژەی کاریگەر، فشاری ئێستای قەرز گەورە دەکات و بەکارهێنانی ڕێژەی کاریگەر بە تەنها، فشاری داهاتوو بچووک نیشان دەدات؛ هەردووکیان پێکەوە ڕاپۆرت بکە.",
+      "گەشەی ناوی خەمڵێنراوی ئەم نموونەیە لە تێکەڵەی گەشەی ڕاستەقینەی وەرزی چوارەم و هەڵاوسانی ناوەکی وەرزی سێیەم دروست کراوە و دەکرێت بە پێداچوونەوەی ئامار بگۆڕێت؛ نیشانەی r − g بۆ ئەم ژمارەیە زۆر هەستیارە.",
+      "ساڵانەکردنی داتای دوو مانگەی بودجە بە هۆی وەرزی بوونی پێدانەکان هەڵە دروست دەکات و کاریگەری کاردانەوەی قەرز لەسەر ڕێژە، کە لاوباخ خەمڵاندوویەتی، لە نموونە سادەکەدا لەبەرچاو نەگیراوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی کاریگەر و ڕێژەی پەراوێزیم بە جیا تۆمار کردووە.",
+    "پشکی سەنەدەکانی کورتخایەنم بۆ خەمڵاندنی خێرایی نوێکردنەوەی نرخەکان لەبەرچاو گرتووە.",
+    "گریمانەی گەشەی ناویم بە ڕوونی و بە سەرچاوەوە نووسیوە.",
+    "کاریگەری تۆپەڵە بەفرم بە هەردوو ڕێژەکە حیساب کردووە.",
+    "ئەنجامەکەم لەگەڵ سیناریۆکانی ڕێژەی بەرزتری CBO بەراورد کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی سوودی ڕۆژانە لەگەڵ تێچووی ڕاستەقینەی قەرز.",
+    "ئەنجامگرتن لە نیشانەی r − g بەبێ هەستیاریناسینی گەشەی ناوی.",
+    "پشتگوێخستنی بازنەی کاردانەوەی قەرز لەسەر ڕێژەی سوو.",
+    "ساڵانەکردنی سادەکارانەی داتای مانگانەی بودجە."
+   ],
+   "terms": [
+    [
+     "r − g",
+     "جیاوازی ڕێژەی سووی ناوی قەرز و گەشەی ناوی ئابووری کە ئاراستەی خۆکاری جووڵەی ڕێژەی قەرز دیاری دەکات."
+    ],
+    [
+     "Effective Interest Rate",
+     "تێکڕای ڕێژەی پێدراو لەسەر کۆی قەرزی موجود کە بە دواکەوتنەوە لە ڕێژەکانی بازاڕ شوێن دەکەوێت."
+    ],
+    [
+     "Primary Balance",
+     "هاوسەنگی بودجە بەبێ لەبەرچاوگرتنی پێدانی سوو."
+    ],
+    [
+     "Snowball Effect",
+     "بەرزبوونەوەی خۆکاری ڕێژەی قەرز کاتێک ڕێژەی سوو لە ڕێژەی گەشەی ناوی بەرزترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1611,5 +1791,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:49+00:00"
+  }
  }
 }

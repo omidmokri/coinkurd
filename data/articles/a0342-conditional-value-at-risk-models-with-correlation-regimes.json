@@ -438,6 +438,186 @@
      "تمایز Forbes و Rigobon میان افزایش واقعی پیوند بازارها و افزایش ظاهری همبستگی ناشی از بالا رفتن نوسان."
     ]
    ]
+  },
+  "en": {
+   "title": "Conditional Value-at-Risk Models Incorporating Correlation Regimes",
+   "dek": "A Theoretical and Practical Guide to Conditional Value-at-Risk (VaR): Learn why VaR built with average correlation understates risk during stress regimes, and how to quantify the simultaneous shift in volatility and correlation regimes step-by-step using VIX data and a stock-gold portfolio.",
+   "sections": [
+    {
+     "h": "Context: From a VIX Near 36 to 17 in Less Than a Month",
+     "t": [
+      "The VIX volatility index closed at 17.0 on December 21, 2026; its one-week change is -30.92% and its one-month change is -52.63%. The S&P 500 closed at 7349.16 units on the same day, rising 5.22% over the week. Gold (COMEX futures) also closed at 3607.3 USD on December 22, with a one-week change of -3.5%.",
+      "This is recent calm. According to a market report published on December 11, the VIX had reached a peak near 36 on November 20 and surged 26.5% to around 26 on December 10 amid concerns over AI infrastructure financing—a figure well above its 12-month average of approximately 18.5. According to Trefis, the S&P 500 had dropped 11.6% from its October 6 record to November 20, and by last Friday, as reported by Journal Arta, it closed at 7301.33 with a five-day gain of 3.33%.",
+      "Thus, the market has transitioned from a tense regime to a calm one within a few weeks. The question of this article is strictly quantitative: if VaR inputs are taken from the current regime rather than the long-term average, by what multiple does the potential loss of a portfolio change?"
+     ]
+    },
+    {
+     "h": "Concept: Conditional VaR When Both Volatility and Correlation Depend on the Regime",
+     "t": [
+      "Value-at-Risk (VaR) is the loss that, at a given horizon and confidence level, is exceeded with only a small probability. In the parametric method assuming normally distributed returns, a 1-day VaR at the 97.5% confidence level equals 1.96 times the portfolio's daily standard deviation multiplied by its value, because 1.96 is the 97.5th percentile of the standard normal distribution.",
+      "For two assets with weights w1 and w2, standard deviations σ1 and σ2, and correlation ρ, the portfolio variance is the sum of the squared share of each asset plus the cross-term multiplied by ρ. Thus, VaR has three inputs: the volatility of each asset, the weights, and the correlation. Conditional VaR in this article refers to VaR whose volatility and correlation are derived from the current market regime; this concept should not be conflated with CVaR or Expected Shortfall (the average loss beyond VaR).",
+      "The Dynamic Conditional Correlation (DCC) model introduced by Engle accomplishes this by combining the flexibility of univariate GARCH models with a parsimonious parametric model for correlation, and is easily estimated via two-step methods. The alternative approach is the regime-switching model, which possesses a separate volatility and correlation matrix for each market state."
+     ]
+    },
+    {
+     "h": "Empirical Research: Correlation Rises in Bear Markets, But Must Be Measured Accurately",
+     "t": [
+      "Longin and Solnik showed using extreme value theory that the multivariate normality assumption is rejected for the negative return tail but not for the positive tail. Their key finding is that correlation is linked not to volatility per se, but to market direction: correlation increases in bear markets and not in bull markets.",
+      "Ang and Bekaert demonstrated through a regime-switching process that correlations and volatilities of international stock markets increase during bad periods. Nonetheless, diversification remains valuable, and the cost of ignoring regimes is small for an all-stock portfolio, but becomes large when a conditional risk-free asset is available.",
+      "Forbes and Rigobon warn that heteroskedasticity biases correlation-based contagion tests; after adjusting for this bias, almost no increase in unconditional correlation was observed, and they termed this linkage \"interdependence.\" The practical takeaway is that part of the correlation spike during volatile periods is statistical, and regime estimation must separate it from a genuine structural shift.",
+      "Regarding gold, Baur and Lucey found that gold is on average a hedge against stocks and a safe haven under extreme stock market conditions, but the safe haven property is short-lived. This means the stock-gold correlation is itself regime-dependent, and assuming a single constant number for it makes VaR misleading in either direction."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps of Regime-Conditional VaR",
+     "t": [
+      "Regime Identification: Choose a clear state variable, such as the VIX level relative to its 12-month average or the regime probability from a Markov model, and document the entry and exit rules for the stress regime before it occurs.",
+      "Conditional Volatility: Update each asset's standard deviation using GARCH or, in a simplified version, scale it by the ratio of the volatility index's current level to its benchmark level.",
+      "Conditional Correlation: Construct two separate matrices for the calm regime and the stress regime, and in the stress scenario, push the correlation of risky assets toward the upper limit, as Longin and Solnik's evidence shows increased correlation in bear markets.",
+      "Dual Reporting and Risk Ceiling: Report the VaR of both regimes side by side and limit position sizing using the stress regime's VaR rather than the weighted average of the two regimes; because losses occur precisely in the regime that the average conceals."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Stock-Gold Portfolio in Two Regimes",
+     "t": [
+      "Consider a hypothetical 100,000 USD portfolio split evenly between the S&P 500 and gold; assume a hypothetical daily standard deviation of 1.2% for stocks and 1.6% for gold. Step 1: Each component's share of the portfolio standard deviation is 0.6 and 0.8 percentage points. Step 2: In the calm regime with a hypothetical zero correlation, the portfolio variance is 1.00 and its standard deviation is 1%. Step 3: The 97.5% 1-day VaR is 1960 USD.",
+      "Step 4, the stress regime with a limit correlation of 1: the portfolio standard deviation equals the simple sum of 1.4% and VaR reaches 2744 USD; that is, 1.4 times—or 40% higher than—the calm regime, without any change in the volatility of either asset.",
+      "Step 5, adding the volatility regime: today's VIX is 17.0 and its one-month change is -52.63%; thus, the level one month ago was approximately 35.89, consistent with the peak near 36 on November 20. The ratio of the two levels is 2.11. If the volatility of both assets increases by this same ratio, the portfolio standard deviation in the stress regime becomes 2.95% and its VaR reaches 5782 USD; 2.95 times the calm regime VaR.",
+      "Step 6, sensitivity to the correlation assumption: if the stress regime correlation is a hypothetical 0.5 instead of 1, the portfolio variance (with unchanged volatility) becomes 1.48; thus, the standard deviation lies between 1 and 1.4%, and VaR lies between 1960 and 2744 USD. The wide gap in this range indicates that correlation estimation error is itself a source of risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Non-Normal Tails: Longin and Solnik rejected normality for the negative tail; parametric normal VaR understates extreme losses in the stress regime and must be complemented with Expected Shortfall or historical simulation.",
+      "Correlation Bias: According to Forbes and Rigobon, the raw correlation of a volatile period is overestimated; do not build the stress regime matrix without adjusting for this bias, and compare it with a separate limit scenario.",
+      "Scaling with VIX: The VIX is the implied volatility of the S&P 500, not gold; scaling gold's volatility by the VIX ratio is merely a scenario assumption and does not replace a separate GARCH estimation.",
+      "Regime Recognition Lag: Regime models confirm shifts with a lag; make risk ceilings conservative before the stress regime is fully confirmed, and reduce them gradually after calm returns.",
+      "None of the numbers in this example are market forecasts, and the hypothetical inputs are solely for demonstrating the methodology. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you identified the current regime using a written, pre-determined rule?",
+    "Is each asset's volatility derived from the current regime rather than a multi-year average?",
+    "Do you have a separate correlation matrix or limit correlation scenario for the stress regime?",
+    "Do you report the VaR of both regimes side by side and size positions using the stress regime VaR?",
+    "Have you compared parametric VaR with Expected Shortfall or historical simulation?"
+   ],
+   "mistakes": [
+    "Using a single long-term constant correlation for all regimes; the exact error that understated VaR by 40% in the example above.",
+    "Interpreting every correlation spike in a volatile period as genuine contagion, without adjusting for the heteroskedasticity bias.",
+    "Assuming gold is always a stock hedge; its safe haven property is short-lived according to evidence.",
+    "Treating conditional VaR as synonymous with CVaR and failing to report losses beyond the threshold."
+   ],
+   "terms": [
+    [
+     "Conditional VaR (regime-based)",
+     "VaR whose volatility and correlation inputs are derived from the current market regime rather than the long-term average."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "Engle's multivariate model combining univariate GARCH with a parsimonious model for time-varying correlation."
+    ],
+    [
+     "Regime Switching",
+     "A model describing the market across several hidden states with differing volatility and correlation, estimating the probability of each state."
+    ],
+    [
+     "Interdependence vs Contagion",
+     "Forbes and Rigobon's distinction between a genuine increase in market linkage and an apparent rise in correlation caused by elevated volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلە مەرجدارەکانی Value-at-Risk بە ڕەچاوکردنی ڕێژمەکانی هاوکۆکی",
+   "dek": "ڕێبەری تیۆری و پراکتیکیی بەهای لە مەترسیدا (VaR)ی مەرجدار: فێر ببە کە بۆچی VaRی دروستکراو بە هاوکۆکیی تێکڕا لە ڕێژمی گوشاردا مەترسی کەمتر لە قەبارەی خۆی خەمڵاندووە و چۆن بە داتای VIX و پورتفۆلیۆیەکی پشک-زێڕ، کاریگەریی گۆڕانکاریی هاوکاتی ڕێژمی ناسەقامگیری و ڕێژمی هاوکۆکی هەنگاو بە هەنگاو بە قەبارە بکەیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: لە VIXی نزیک ٣٦ بۆ ١٧ لە کەمتر لە مانگێکدا",
+     "t": [
+      "پێوەرەی ناسەقامگیریی VIX لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لە ١٧.٠ داخرا؛ گۆڕانی یەک حەفتەی ئەم پێوەرەیە -٣٠.٩٢ درصد و گۆڕانی یەک مانگەی -٥٢.٦٣ درصدە. پێوەرەی S&P 500 لە هەمان ڕۆژدا لە ٧٣٤٩.١٦ یەکە داخرا و لە یەک حەفتەدا ٥.٢٢ درصد بەرز بووەوە. زێڕیش (گرێبەستی داهاتووی COMEX) لە ٢٢ی کانوونی یەکەمدا لە ٣٦٠٧.٣ دۆلار داخرا و گۆڕانی یەک حەفتەی -٣.٥ درصد بوو.",
+      "ئەمە ئارامییەکی نوێیە. بەپێی ڕاپۆرتی بازاڕ کە ١١ی کانوونی یەکەم بڵاو کرایەوە، VIX لە ٢٠ی تشرینی دووەمدا گەیشتبووە لووتکەیەک نزیک ٣٦ و لە ١٠ی کانوونی یەکەمدا، هاوکات لەگەڵ نیگەرانی لە دابینکردنی دارایی ژێرخانی هۆشی دەستکرد، بە بازدانی ٢٦.٥ درصدی گەیشتە نزیکەی ٢٦؛ ژمارەیەک کە زۆر بەرزترە لە تێکڕای ١٢ مانگەی نزیکەی ١٨.٥. بەپێی Trefis، S&P 500 لە تۆمارەی ٦ی تشرینی یەکەم تا ٢٠ی تشرینی دووەم ١١.٦ درصد دابەزیبوو و لە ڕۆژی هەینیی حەفتەی ڕابردوودا، بەپێی ڕاپۆرتی Journal Arta، بە گەشەی ٣.٣٣ درصدی پێنج ڕۆژە لە ٧٣٠١.٣٣ داخرا.",
+      "کەواتە بازاڕ لە چەند حەفتەدا لە ڕێژمێکی پڕگوشارەوە بۆ ڕێژمێکی ئارام گواستراوەتەوە. پرسیاری ئەم وتارە تەواو بڕییە: ئەگەر بڕگەکانی چوونەژوورەوەی VaR لە ڕێژمی ئێستا وەربگیرێن و نەک لە تێکڕای ماوەدرێژ، زیانی ئەگەریی پورتفۆلیۆیەک چەند هێندە دەگۆڕێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: VaRی مەرجدار کاتێک ناسەقامگیری و هاوکۆکی هەردووکیان وابەستەی ڕێژمن",
+     "t": [
+      "بەهای لە مەترسیدا (Value-at-Risk) ئەو زیانەیە کە لە ئۆفق و ئاستی متمانەی دیاریکراودا، تەنها بە ئەگەری بچووک تێی دەپەڕێنین. لە شێوازی پارامەتریدا بە مەرجی ئاساییبوونی قازانج، VaRی یەک ڕۆژە لە ئاستی ٩٧.٥ درصد یەکسانە بە ١.٩٦ هێندەی لادانی پێوەری ڕۆژانەی پورتفۆلیۆ لێدراو لە بەهاکەی، چونکە ١.٩٦ سەدەکەگی ٩٧.٥ی دابەشبوونی ئاسایی ستانداردە.",
+      "بۆ دوو سامان بە کێشەکانی w1 و w2، لادانە پێوەرییەکانی σ1 و σ2 و هاوکۆکیی ρ، ڤاریانسی پورتفۆلیۆ یەکسانە بە کۆمەڵەی چوارگۆشەی پشکی هەر سامانێک سەرەڕای ڕستەی پەڕەڕۆ کە لە ρ دەدرێت. کەواتە VaR سێ بڕگەی چوونەژوورەوەی هەیە: ناسەقامگیریی هەر سامانێک، کێشەکان و هاوکۆکی. مەبەست لە VaRی مەرجدار لە ئەم وتارەدا، ئەو VaRـەیە کە ناسەقامگیری و هاوکۆکییەکەی لە ڕێژمی ئێستای بازاڕ وەربگیرێت؛ دەبێت ئەم چەمکە لەگەڵ CVaR یان Expected Shortfall (تێکڕای زیانی سەرەوەی VaR) تێکەڵ نەکرێت.",
+      "مۆدێلی هاوکۆکیی مەرجداری پووک (DCC) کە ئینگڵ (Engle) پێشکەشی کرد، ئەم کارە بە تێکەڵکردنی نەرمی مۆدێلەکانی GARCHی تاکگۆڕە و مۆدێلێکی پارامتریی پاشەکەوتکەر بۆ هاوکۆکی ئەنجام دەدات و بە شێوازە دوو قۆناغییەکان بە ئاسانی دەخەمڵێنرێت. ڕێبازی جێگرەوە، مۆدێلی گۆڕانی ڕێژم (regime-switching)ـە کە بۆ هەر دۆخێکی بازاڕ ماتریکسی ناسەقامگیری و هاوکۆکیی جیاوازی هەیە."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: هاوکۆکی لە بازاڕی دابەزیندا بەرز دەبێتەوە، بەڵام دەبێت بە دروستی هەڵسەنگێندرێت",
+     "t": [
+      "لۆنگین (Longin) و سۆلنیک (Solnik) بە تیۆریی بەها توندەکان نیشانیان دا کە فەرزی ئاساییبوونی فرەگۆڕە بۆ دوای هەڵگەڕاوەی نێگەتیڤ ڕەت دەکرێتەوە بەڵام بۆ دوای هەڵگەڕاوەی پۆزەتیڤ ڕەت ناکرێتەوە. دۆزینەوە سەرەکییەکەیان ئەوەیە کە هاوکۆکی نەک بە ناسەقامگیری بەخۆیەوە، بەڵکو بە ئاڕاستەی بازاڕەوە بەستراوەتەوە: هاوکۆکی لە بازاڕە دابەزینەکاندا زیاد دەکات و لە بازاڕە بەرزبوونەوەکاندا نە.",
+      "ئانگ (Ang) و بێکاڕت (Bekaert) بە پرۆسەیەکی گۆڕانی ڕێژم نیشانیان دا کە هاوکۆکییەکان و ناسەقامگیرییەکانی بازاڕە پشکییە نێودەوڵەتییەکان لە ماوە خراپەکاندا زیاد دەکەن. لەگەڵ ئەوەشدا هەمەجۆرکردن هەر بە بەنرخ دەمێنێتەوە و تێچووی فەرامۆشکردنی ڕێژمەکان بۆ پورتفۆلیۆی هەموو پشک بچووکە، بەڵام کاتێک سامانی بێ مەترسیی مەرجدار بەردەست بێت گەورە دەبێت.",
+      "فۆربس (Forbes) و ڕیگۆبۆن (Rigobon) هۆشداری دەدەن کە جیاوازیپۆشیی ناسەکان (heteroskedasticity) تاقیکردنەوەکانی پەرەسەندن کە لەسەر بنەمای ضریبی هاوکۆکی دامەزراون هەڵە دەکات؛ لە پاش ڕاستکردنەوەی ئەم هەڵەیە، نزیکەی هیچ زیادبوونێک لە هاوکۆکیی نەمرجداردا نەبینرا و ئەوان ئەم پەیوەندییەیان ناونا «پەیوەندیی متقابل». پەیامی پراکتیکی ئەوەیە که بەشێک لە بازدانی هاوکۆکی لە ماوەی پڕناسەقامگیریدا ئامارییە و خەمڵاندنی ڕێژمی دەبێت ئەوە لە گۆڕانی ڕاستەقینەی پێکهاتە جیا بکاتەوە.",
+      "لەبارەی زێڕەوە، باوەر (Baur) و لووسی (Lucey) بۆیان دەرکەوت کە زێڕ بە تێکڕا داپۆشەرێکە لە بەرامبەر پشکدا و لە بارودۆخە توندەکانی بازاڕی پشکدا پەناگەیەکی سەلامە، بەڵام تایبەتمەندیی پەناگەی سەلام کورتخایەنە. واتە هاوکۆکیی پشک-زێڕ خۆی ڕێژمییە و فەرزی یەک ژمارەی جێگیر بۆ ئەو، VaR لە هەردوو ئاڕاستەدا هەڵخەڵەتێنەر دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی VaRی مەرجداری ڕێژمی",
+     "t": [
+      "دیاریکردنی ڕێژم: گۆڕاوێکی دۆخی ڕوون هەڵبژێرە، بۆ نموونە ئاستی VIX بەراورد بە تێکڕای ١٢ مانگە یان ئەگەری ڕێژم لە مۆدێلی مارکۆف، و یاسای چوونەژوورەوە و هاتنەدەرەوە لە ڕێژمی گوشار پێش ڕوودانی بنووسە.",
+      "ناسەقامگیریی مەرجدار: لادانی پێوەریی هەر سامانێک بە GARCH نوێ بکەرەوە یان، لە وەشانی ئاسانتردا، بە ڕێژەی ئاستی ئێستای پێوەرەی ناسەقامگیری بۆ ئاستی سەرچاوە قەبارە بکە.",
+      "هاوکۆکیی مەرجدار: بۆ ڕێژمی ئارام و ڕێژمی گوشار دوو ماتریکسی جیاواز دروست بکە و لە سیناریۆی گوشاردا، هاوکۆکیی سامانە مەترسیدارەکان بەرەو سنووری سەرەوە ببە، چونکە بەڵگەکانی لۆنگین (Longin) و سۆلنیک (Solnik) زیادبوونی هاوکۆکی لە بازاڕی دابەزیندا نیشان دەدەن.",
+      "ڕاپۆرتی دووانە و سەقفەی مەترسی: VaRی هەردوو ڕێژمەکە تەنیشت یەکدی ڕاپۆرت بکە و قەبارەی پۆزیشن بە VaRی ڕێژمی گوشار سنوردار بکە، نەک بە تێکڕای کێشکراوی هەردوو ڕێژمەکە؛ چونکە زیانەکان بە وردی لە هەمان ڕێژمدا روو دەدەن کە تێکڕاکەی ئەوان دەشارێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پورتفۆلیۆی پشک-زێڕ لە دوو ڕێژمدا",
+     "t": [
+      "پورتفۆلیۆی خەیاڵی ١٠٠٠٠٠ دۆلاری لە بەرچاو بگرە کە نیوەی لە S&P 500 و نیوەی لە زێڕە؛ لادانی پێوەری ڕۆژانەی خەیاڵی پشک ١.٢ درصد و زێڕ ١.٦ درصدە. هەنگاوی ١: پشکی هەر بەشێک لە لادانی پێوەریی پورتفۆلیۆ ٠.٦ و ٠.٨ یەکەی درصدە. هەنگاوی ٢: لە ڕێژمی ئارامدا لەگەڵ هاوکۆکیی خەیاڵی سفر، ڤاریانسی پورتفۆلیۆ ١.٠٠ و لادانی پێوەرییەکەی دەبێتە ١ درصد. هەنگاوی ٣: VaRی یەک ڕۆژەی ٩٧.٥ درصد یەکسانە بە ١٩٦٠ دۆلار.",
+      "هەنگاوی ٤، ڕێژمی گوشار لەگەڵ هاوکۆکیی سنووریی ١: لادانی پێوەریی پورتفۆلیۆ یەکسانە بە کۆمەڵەی سادەی ١.٤ درصد و VaR دەگاتە ٢٧٤٤ دۆلار؛ واتە ١.٤ هێندە، یان ٤٠ درصد زیاتر لە ڕێژمی ئارام، بێ ئەوەی ناسەقامگیریی هیچ کام لە دوو سامانەکە گۆڕابێت.",
+      "هەنگاوی ٥، زیادکردنی ڕێژمی ناسەقامگیری: VIXی ئەمڕۆ ١٧.٠ و گۆڕانی یەک مانگەی -٥٢.٦٣ درصدە؛ کەواتە ئاستی یەک مانگ لەمەوبەر نزیکەی ٣٥.٨٩ بووە کە لەگەڵ لووتکەی نزیک ٣٦ لە ٢٠ی تشرینی دووەمدا گونجاوە. ڕێژەی دوو ئاستەکە ٢.١١ـە. ئەگەر ناسەقامگیریی هەردوو سامانەکە بە هەمان ڕێژم بەرز ببێتەوە، لادانی پێوەریی پورتفۆلیۆ لە ڕێژمی گوشاردا ٢.٩٥ درصد و VaRـەکەی دەبێتە ٥٧٨٢ دۆلار؛ ٢.٩٥ هێندەی VaRی ڕێژمی ئارام.",
+      "هەنگاوی ٦، هەستیاری بە فەرزی هاوکۆکی: ئەگەر هاوکۆکیی ڕێژمی گوشار لە جیاتی ١ بڕی خەیاڵی ٠.٥ بێت، ڤاریانسی پورتفۆلیۆ (بێ گۆڕانی ناسەقامگیری) دەبێتە ١.٤٨؛ کەواتە لادانی پێوەری لە نێوان ١ و ١.٤ درصد و VaR لە نێوان ١٩٦٠ و ٢٧٤٤ دۆلاردا دەبێت. مەودای گەورەی ئەم مەودایە نیشان دەدات که هەڵەی خەمڵاندنی هاوکۆکی خۆی سەرچاوەیەکی مەترسییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "دوای نا-ئاسایی: لۆنگین (Longin) و سۆلنیک (Solnik) ئاساییبوونی دوای نێگەتیوی ڕەت کردەوە؛ VaRی پارامتریی ئاسایی لە ڕێژمی گوشاردا زیانە سنوورییەکان کەمتر لە قەبارە دەخەمڵێنێت و دەبێت بە Expected Shortfall یاخود هاوشێوەسازیی مێژوویی تەواو بکرێت.",
+      "هەڵەی هاوکۆکی: بەپێی فۆربس (Forbes) و ڕیگۆبۆن (Rigobon)، هاوکۆکیی خامی ماوەی پڕناسەقامگیری زیاتر لە قەبارە دەخەمڵێنرێت؛ ماتریکسی ڕێژمی گوشار بێ ڕاستکردنەوەی ئەم هەڵەیە دروست مەکە و بەراوردی بکە لەگەڵ سیناریۆی سنووریی جیاوازدا.",
+      "قەبارەکردن بە VIX: VIX ناسەقامگیریی پێشبینیکراوی S&P 500ـە، نەک زێڕ؛ لێدانی ناسەقامگیریی زێڕ لە ڕێژەی VIX تەنها فەرزێکی سیناریۆییە و جێگەی خەمڵاندنی جیای GARCH ناگرێت.",
+      "دواکەوتنی ناسینەوەی ڕێژم: مۆدێلە ڕێژمییەکان گۆڕانکاری بە دواکەوتنەوە پشتڕاست دەکەنەوە؛ سەقفی مەترسی پێش پشتڕاستکردنەوەی تەواوی ڕێژمی گوشار پارێزکارانە بکە و لە پاش گەڕانەوەی ئارامی، کەمکردنەوەکەی بە شێوەی ڕێژەیی ئەنجام بدە.",
+      "هیچ کام لە ژمارەکانی ئەم نموونەیە پێشبینی بازاڕ نین و بڕگەکانی چوونەژوورەوەی خەیاڵی تەنها بۆ نیشاندانی شێوازەکەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژمی ئێستات بە یاسایەکی نووسراو و پێشوەختە دیاریکراو دیاری کردووە؟",
+    "ناسەقامگیریی هەر سامانێک لە ڕێژمی ئێستا وەگیراوە، نەک لە تێکڕای چەند ساڵە؟",
+    "بۆ ڕێژمی گوشار ماتریکسی هاوکۆکیی جیاواز یان سیناریۆی هاوکۆکیی سنووریت هەیە؟",
+    "VaRی هەردوو ڕێژمەکە تەنیشت یەکدی ڕاپۆرت دەکەیت و قەبارە بە VaRی ڕێژمی گوشار هەڵدەسەنگێنیت؟",
+    "VaRی پارامتریت لەگەڵ Expected Shortfall یان هاوشێوەسازیی مێژوویی بەراورد کردووە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی هاوکۆکییەکی جێگیری ماوەدرێژ بۆ هەموو ڕێژمەکان؛ هەمان ئەو هەڵەیەی کە لە نموونەی سەرەوەدا VaRـی بە ڕێژەی ٤٠ درصد کەمتر لە قەبارە خەمڵاند.",
+    "لێکدانەوەی هەر بازدانێکی هاوکۆکی لە ماوەی پڕناسەقامگیریدا وەک پەرەسەندنی ڕاستەقینە، بێ ڕاستکردنەوەی هەڵەی جیاوازیپۆشیی ناسەکان.",
+    "فەرزی ئەوەی کە زێڕ هەمیشە داپۆشەری پشکە؛ تایبەتمەندیی پەناگەی سەلامی بەپێی بەڵگەکان کورتخایەنە.",
+    "تێکەڵکردنی VaRی مەرجدار لەگەڵ CVaR و ڕاپۆرتنەکردنی زیانی سەرەوەی ئاست."
+   ],
+   "terms": [
+    [
+     "Conditional VaR (regime-based)",
+     "VaRـێک کە بڕگەکانی چوونەژوورەوەی ناسەقامگیری و هاوکۆکییەکەی لە ڕێژمی ئێستای بازاڕەوە وەگیراون، نەک لە تێکڕای ماوەدرێژ."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلی فرەگۆڕەی ئینگڵ (Engle) کە GARCHی تاکگۆڕە لەگەڵ مۆدێلێکی پاشەکەوتکەر بۆ هاوکۆکیی گۆڕاو لە کاتدا تێکەڵ دەکات."
+    ],
+    [
+     "Regime Switching",
+     "مۆدێلێک کە بازاڕ لە چەند دۆخی شاراوەدا بە ناسەقامگیری و هاوکۆکیی جیاوازەوە وەسف دەکات و ئەگەری هەر دۆخێک دەخەمڵێنێت."
+    ],
+    [
+     "Interdependence vs Contagion",
+     "جیاکاریی فۆربس (Forbes) و ڕیگۆبۆن (Rigobon) لە نێوان زیادبوونی ڕاستەقینەی پەیوەندیی بازاڕەکان و زیادبوونی ڕوکەشی هاوکۆکیی بەهۆی بەرزبوونەوەی ناسەقامگیرییەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2171,5 +2351,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:06+00:00"
+  }
  }
 }

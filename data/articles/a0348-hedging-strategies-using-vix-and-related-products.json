@@ -435,6 +435,184 @@
      "پوششی که سود آن در حرکت‌های بزرگ بیش از متناسب رشد می‌کند، مانند اختیار خرید."
     ]
    ]
+  },
+  "en": {
+   "title": "Hedging strategies using VIX and related products",
+   "dek": "A theoretical and practical guide to hedging equity portfolios with VIX futures and call options: allocation size, negative carry, convexity bias and hedge linearity, and step-by-step calculation based on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The fear index that dropped from 25 to 17 in one week",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, following a 26.5% jump; a figure that sat at the 93.8th percentile of the past year and above the twelve-month average of approximately 18.5. The recent peak was near 36 on November 20.",
+      "One week later, the picture reversed: VIX dropped from 25.40 on December 15 to 17.00 on December 21, and the S&P 500 index closed at 7301.33 on December 18 with a weekly gain of 3.33%. According to the site's data, the S&P 500 closed at 7349.16 and the VIX at 17.0 on December 21, and the one-month change in VIX was -52.63%.",
+      "This extreme volatility of the volatility index itself highlights a practical investor question: Does hedging with VIX products make sense when it is cheap (now), and how much of the portfolio should be allocated to it?"
+     ]
+    },
+    {
+     "h": "Concept: Volatility hedging, negative correlation, and carry cost",
+     "t": [
+      "VIX extracts the market's expectation of short-term volatility from the prices of equity index options. Since a drop in equity indices is usually accompanied by a jump in VIX, a long position on volatility can offset portfolio losses during a crisis.",
+      "VIX futures: Linear hedging; profit and loss are proportional to the change in the futures price (not the spot index itself), and in a calm market, it usually incurs costs due to rolling contracts.",
+      "VIX call options: Convex hedging; losses are limited to the premium paid, and it provides multi-fold returns during large spikes.",
+      "Variance Risk Premium: The difference between implied and realized variance, which is typically positive; meaning the volatility buyer is, on average, buying an insurance policy more expensive than its expected value.",
+      "Another alternative is direct risk reduction: A portfolio that takes less risk during high volatility plays part of the hedging role without paying a premium."
+     ]
+    },
+    {
+     "h": "Research evidence: Hedging profit in crisis, cost in calm",
+     "t": [
+      "In a hypothetical study of the 2008 crisis period, Szado showed that adding 2.5% VIX futures to a stock-bond-alternative asset portfolio improved the period return from -20% to -16%, and adding 10% improved it to -4%; the maximum drawdown decreased from -32% to -27% and then to -14%.",
+      "In the same study, at-the-money (ATM) VIX call options improved the period return from -20% to +21% and halved the maximum drawdown from -32% to -15%; a sign of the convexity of option hedging versus linear hedging.",
+      "Bollerslev, Tauchen, and Zhou showed that the difference between implied and realized variance explains a non-negligible portion of equity market return variations after 1990. In the Treasury market, selling variance swaps has also had an annual Sharpe ratio of nearly two; the other side of this coin is the structural cost of continuously buying volatility.",
+      "Bekaert, Hoerova, and Lo Duca decomposed the VIX into two components: risk aversion and \"uncertainty,\" and showed that expansionary monetary policy reduces both; therefore, a low VIX can reflect low risk aversion, not necessarily low risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four decisions in designing a VIX hedge",
+     "t": [
+      "Define the goal: Reducing maximum drawdown in a crisis (requires convexity) or reducing daily volatility (linear hedging or reducing equity weight).",
+      "Choose the instrument: VIX futures for more continuous hedging with roll costs; out-of-the-money call options for disaster insurance with a defined premium budget.",
+      "Determine size by scenario: Compensating for losses in a stress scenario, not minimizing historical variance, which underestimates the hedge ratio during calm periods.",
+      "View the cost budget annually: A small monthly premium accumulates over twelve months and must be compared with the avoidable loss in a crisis.",
+      "A VIX level lower than the average makes hedging cheaper, but as the VIX decomposition evidence shows, it does not necessarily mean lower risk."
+     ]
+    },
+    {
+     "h": "Example using today's data: Size and cost of hedging a one-million-dollar portfolio",
+     "t": [
+      "Step 1: The ratio of today's VIX to the twelve-month average is 0.919, and the peak near 36 in November was 2.12 times the current level; meaning hedging is now cheaper than it was a month ago.",
+      "Step 2: The square root of 12 is approximately 3.4641 (3.4641 multiplied by itself is 12.00). A VIX of 17.0 implies a 30-day implied standard deviation of 4.91%, equivalent to about 360.84 points of the S&P 500 at the 7349.16 level.",
+      "Step 3: From Szado's results, every 1% allocation to VIX futures in both 2.5% and 10% sizes added about 1.6 percentage points to the crisis return; meaning the futures effect is almost linear. In contrast, ATM call options improved the period return by 41 percentage points, more than two and a half times the 16-point improvement of the 10% futures allocation; a difference that numerically demonstrates convexity.",
+      "Step 4 (Scenario): For a hypothetical $1,000,000 equity portfolio, a drop of two implied standard deviations means a 9.82 percent or $98,200 loss. If VIX returns from 17.0 to 36, its growth is 111.76 percent; with a hypothetical $25,000 allocation that supposedly captures this entire growth, the hedge profit is $27,940 and the hedge covers 28.45 percent of the loss.",
+      "Step 5 (Cost): If the hypothetical call option budget is 0.5 percent of the portfolio per month and it expires worthless in a calm market, the annual cost is 6 percent or $60,000; more than half of the loss in the Step 4 scenario."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "VIX futures do not move with the spot index: The Step 4 assumption that the hedge captures the entire 111.76 percent growth is optimistic, because the futures contract usually jumps less than the spot index.",
+      "Negative carry: A positive variance risk premium means that continuously buying volatility is, on average, loss-making in the long run; permanent hedging without a budget erodes portfolio returns.",
+      "Timing: Szado's results relate to a single crisis and are hypothetical; the same allocation has had costs in calm years and should not be generalized from one period to all periods.",
+      "Leveraged and inverse products based on VIX are not designed for long-term holding due to daily rolling and may lose a large part of their value over long periods. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written down the hedging goal (reducing drawdown in a crisis or reducing daily volatility).",
+    "I have factored the price difference between VIX futures and the spot index into the scenarios.",
+    "I have compared the annual premium budget with the avoidable loss.",
+    "I have determined the hedge size based on a stress scenario, not the historical average.",
+    "I have specified the expiration time and the contract rolling schedule in advance."
+   ],
+   "mistakes": [
+    "Holding leveraged VIX products as a permanent hedge.",
+    "Interpreting a low VIX as an absence of risk.",
+    "Generalizing the results of one crisis to all market periods.",
+    "Ignoring the cumulative cost of premiums in calm years."
+   ],
+   "terms": [
+    [
+     "VIX",
+     "An index that extracts the market's expectation of short-term volatility from the prices of equity index options."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between implied variance and realized variance; the reward for the seller of volatility insurance."
+    ],
+    [
+     "Convex Hedge",
+     "A hedge whose profit grows more than proportionally in large moves, such as a call option."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراناتیژییەکانی هێجینگ بە بەکارهێنانی VIX و بەرهەمە پەیوەندیدارەکان",
+   "dek": "ڕێبەری تیۆری و کرداری بۆ پۆشینی مەترسیی سەبەتەی پشک بە گرێبەستە داهاتووەکان و ئۆپشنەکانی کڕینی VIX: قەبارەی تەرخانکردن، تێچووی هەڵگرتنی نەرێنی، جیاوازیی چەماوەیی و هێڵیبوونی پۆشین، و هەژمارکردنی هەنگاوبەهەنگاو لەسەر داتای کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: ئەو پێوەرەی ترسی کە لە ماوەی یەک هەفتەدا لە 25ـەوە گەیشتە 17",
+     "t": [
+      "پێوەری VIX لە 10ی کانوونی یەکەمدا بە بەرزبوونەوەی 26.5 کۆتایی هات نزیکەی 26؛ ژمارەیەک کە لە سەدکی 93.8ی ساڵی ڕابردوودا بوو و لە سەرووی تێکڕای دوازدە مانگەی نزیکەی 18.5ەوە بوو. لووتکەی نزیکەی دوایی نزیکەی 36 بوو لە 20ی تشرینی دووەمدا.",
+      "هەفتەیەک دواتر دیمەنەکە پێچەوانە بووەوە: VIX لە 25.40 لە 15ی کانوونی یەکەمەوە گەیشتە 17.00 لە 21ی کانوونی یەکەمدا و پێوەری S&P 500 لە 18ی کانوونی یەکەمدا بە گەشەی هەفتانەی 3.33 درصد لە 7301.33 داخرا. بەپێی داتای ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەمدا لە 7349.16 و VIX لە 17.0 داخراون و گۆڕانکاریی یەک مانگەی VIX بریتی بوو لە -52.63 درصد.",
+      "ئەم نوسانە تووندەی خودی پێوەری نوسان، پرسیاری کرداریی سەرمایەگوزار دەخاتە ڕوو: ئایا پۆشین بە بەرهەمەکانی VIX لە کاتێکدا هەرزانە (ئێستا) مانای هەیە، و چەند لە سەبەتەکە دەبێت بۆی تەرخان بکرێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: پۆشین بە نوسان، هاوکێشەی نەرێنی و تێچووی هەڵگرتن",
+     "t": [
+      "VIX چاوەڕوانیی بازاڕ بۆ نوسانی کورتخایەن لە نرخی ئۆپشنەکانی پێوەری پشک دەردەهێنێت. لەبەر ئەوەی دابەزینی پێوەری پشک بە شێوەیەکی گشتی لەگەڵ بەرزبوونەوەی VIXدایە، پێگەی کڕین لەسەر نوسان دەکرێت زیانی سەبەتەی پشک لە قەیراندا قەرەبوو بکاتەوە.",
+      "گرێبەستی داهاتووی VIX: پۆشینی نزیکەی هێڵی؛ قازانج و زیان لەگەڵ گۆڕانکاریی نرخی داهاتوو (نەک خودی پێوەری نەقد) گونجاوە و لە بازاڕی ئارامدا بە شێوەیەکی گشتی بە گواستنەوەی گرێبەستەکە تێچوو دروست دەکات.",
+      "ئۆپشنی کڕینی VIX: پۆشینی چەماوەیی؛ زیان سنووردارە بەو پریمیۆمەی دراوە و لە بەرزبوونەوە گەورەکاندا بازدە بە چەند هێندە دەدات.",
+      "قازانجی مەترسیی واریانس (Variance Risk Premium): جیاوازیی واریانسی ضمنی و بەدیهاتوو کە بە شێوەیەکی گشتی ئەرێنییە؛ واتە کڕیاری نوسان بە تێکڕا بیمەنامەیەک بە نرختر لە بەهای چاوەڕوانکراوی دەکڕێت.",
+      "جێگرەوەی دیکە کەمکردنەوەی ڕاستەوخۆی مەترسییە: ئەو سەبەتەیەی کە لە کاتی نوسانی بەرزدا مەترسیی کەمتر دەگرێت، بێدانانی پریمیۆم، بەشێک لە ڕۆڵی پۆشین دەگێڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی پۆشین لە قەیراندا، تێچوو لە ئارامیدا",
+     "t": [
+      "سادو لە لێکۆڵینەوە لە سەردەمی قەیرانی 2008دا دەرخست کە زیادکردنی 2.5%ی گرێبەستی داهاتووی VIX بۆ سەبەتەی پشک-قەرزەکان-سامانی جێگرەوە، بازدەی سەردەمەکەی لە -20%ـەوە بۆ -16% و زیادکردنی 10%ی بۆ -4% بەرزکردەوە؛ زۆرترین دابەزینی سەرمایە لە -32%ـەوە بۆ -27% و پاشان -14% کەمبووەوە.",
+      "لە هەمان لێکۆڵینەوەدا، ئۆپشنی کڕینی VIX لە نرخدا (ATM) بازدەی سەردەمەکەی لە -20%ـەوە گەیاندە +21% و زۆرترین دابەزینی لە -32%ـەوە بۆ -15% نیوە کردەوە؛ نیشانەی چەماوەیی پۆشینی ئۆپشن لە بەرامبەر پۆشینی هێڵی.",
+      "بولێرسلۆ، تاوچەن و ژو دەرخستن کە جیاوازیی واریانسی ضمنی و بەدیهاتوو بەشێکی کەم ناگرێت لە گۆڕانکارییەکانی بازدەی بازاڕی پشک دوای ساڵی 1990 ڕوون دەکاتەوە. لە بازاڕی قەرزی خەزێنەشدا فرۆشتنی سووپی واریانس ڕێژەی شارپی ساڵانەی نزیکەی دووی هەبووە؛ دیوەکەی تر ئەم سکەیە، تێچووی پێکهاتەیی کڕینی بەردەوامی نوسانە.",
+      "بەکەرت، هوێڕوا و لودوکا VIXـیان بۆ سەر دوو بەشی مەترسی-ترسان و «نادیاری» شیکردەوە و دەرخستن کە سیاسەتی دراوی فراوانخواز هەردووکیان کەم دەکاتەوە; کەواتە VIXی نزم دەکرێت ئاوێنەی مەترسی-ترسانی کەم بێت، نەک بە مەرجێک مەترسیی کەم."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار بڕیار لە داڕشتنی پۆشینی VIX",
+     "t": [
+      "ئامانج دیاری بکەن: کەمکردنەوەی زۆرترین دابەزین لە قەیراندا (پێویستی بە چەماوەیی هەیە) یان کەمکردنەوەی نوسانی ڕۆژانە (پۆشینی هێڵی یان کەمکردنەوەی کێشی پشک).",
+      "ئامراز هەڵبژێرن: داهاتووی VIX بۆ پۆشینی بەردەوامتر لەگەڵ تێچووی گواستنەوە؛ ئۆپشنی کڕینی دەرەوەی پارە بۆ بیمەی کارەسات بە بودجەی پریمیۆمی دیاریکراو.",
+      "قەبارە بە سیناریۆ دیاری بکەن: قەرەبووکردنەوەی زیان لە سیناریۆی گرژی، نەک کەمکردنەوەی واریانسی مێژوویی کە لە سەردەمە ئارامەکاندا ضریبی پۆشین کەمتر مەزەندە دەکات.",
+      "بودجەی تێچوو بە ساڵانە ببینن: پریمیۆمی مانگانەی بچووک لە دوازدە مانگدا کۆ دەبێتەوە و دەبێت لەگەڵ زیانی لێخۆشبوو لە قەیراندا بەراورد بکرێت.",
+      "ئاستی VIX نزمتر لە تێکڕا، پۆشین هەرزانتر دەکات، بەڵام هەروەک شایەتحاڵی شیکردنەوەی VIX دەریخستووە، بە مەرجێک بە مانای مەترسیی کەمتر نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارە و تێچووی پۆشینی سەبەتەی یەک ملیۆن دۆلاری",
+     "t": [
+      "هەنگاوی 1: ڕێژەی VIXی ئەمڕۆ بە تێکڕای دوازدە مانگە 0.919ـە و لووتکەی نزیکەی 36 لە تشرینی دووەمدا 2.12 هێندەی ئاستی ئێستا بوو؛ واتە پۆشین ئێستا بەراورد بە مانگێکی پێشتر هەرزانترە.",
+      "هەنگاوی 2: ڕەگی 12 نزیکەی 3.4641ـە (3.4641 لێکهەڵبژاردەی خۆی 12.00). VIX یەکسانە بە 17.0 واتە لادانی پێوانەیی ضمنی سی ڕۆژەی 4.91 درصد، هاوتای نزیکەی 360.84 یەکە لە S&P 500 لە ئاستی 7349.16.",
+      "هەنگاوی 3: لە ئەنجامەکانی سادو، هەر 1 درصد تەرخانکردن بۆ داهاتووی VIX لە هەردوو قەبارەی 2.5% و 10%دا نزیکەی 1.6 یەکەی درصد بۆ بازدەی قەیران زیاد کردووە؛ واتە کاریگەریی داهاتوو نزیکەی هێڵییە. لە بەرامبەردا، ئۆپشنی کڕینی ATM بازدەی سەردەمەکەی 41 یەکەی درصد باشتر کرد، زیاتر لە دوو نیوە هێندەی باشتربوونی 16 یەکەیی تەرخانکردنی 10%ی داهاتوو؛ جیاوازییەک کە چەماوەیی بە ژمارە دەردەخات.",
+      "هەنگاوی 4 (سیناریۆ): بۆ سەبەتەی خەیاڵی 1000000 دۆلاری پشک، دابەزینی دوو لادانی پێوانەیی ضمنی واتە 9.82 درصد یان 98200 دۆلار زیان. ئەگەر VIX لە 17.0ـەوە بۆ 36 بگەڕێتەوە، گەشەکەی 111.76 درصدە؛ بە تەرخانکردنی خەیاڵی 25000 دۆلاری کە بە گریمانە تەواوی ئەم گەشەیە بگرێت، قازانجی پۆشین 27940 دۆلار و پۆشین 28.45 درصدی زیانەکەیە.",
+      "هەنگاوی 5 (تێچوو): ئەگەر بودجەی خەیاڵی ئۆپشنی کڕین 0.5 درصدی سەبەتە بێت لە مانگێکدا و لە بازاڕی ئارامدا بێبەها بەسەر بچێت، تێچووی ساڵانە 6 درصد یان 60000 دۆلارە؛ زیاتر لە نیوەی زیانی سیناریۆی هەنگاوی 4."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوەرینەوە",
+     "t": [
+      "داهاتووی VIX لەگەڵ پێوەری نەقد جووڵە ناکات: گریمانەی هەنگاوی 4 کە پۆشینی تەواوی گەشەی 111.76 درصدی بگرێت گەشبینانەیە، لەبەر ئەوەی گرێبەستی داهاتوو بە شێوەیەکی گشتی کەمتر لە پێوەری نەقد هەڵدەبەزێت.",
+      "تێچووی هەڵگرتنی نەرێنی: قازانجی مەترسیی واریانسی ئەرێنی واتە کڕینی بەردەوامی نوسان لە درێژخایەنیدا بە تێکڕا زیانبەخشە؛ پۆشینی هەمیشەیی بێ بودجە، بازدەی سەبەتە دەڕزێنێت.",
+      "کاتی دانان: ئەنجامەکانی سادو پەیوەستە بە قەیرانێک و گریمانەیییە؛ هەمان تەرخانکردن لە ساڵە ئارامەکاندا تێچووی هەبووە و نابێت لە سەردەمێکەوە بۆ هەموو سەردەمەکان گشتگیر بکرێت.",
+      "بەروبوومە هێزی و پێچەوانەکانی بنەڕەت لەسەر VIX بەهۆی گواستنەوەی ڕۆژانە بۆ هەڵگرتنی درێژخایەن دیاری نەکراون و دەکرێت لە سەردەمە درێژەکاندا بەشێکی گەورەی بەهای خۆیان لەدەست بدەن. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئامانجی پۆشین (کەمکردنەوەی دابەزین لە قەیراندا یان کەمکردنەوەی نوسانی ڕۆژانە)م نووسیوە.",
+    "جیاوازیی نرخی داهاتووی VIX لەگەڵ پێوەری نەقد لە سیناریۆکاندا ڕەچاو کردووە.",
+    "بودجەی ساڵانەی پریمیۆم لەگەڵ زیانی لێخۆشبوو بەراورد کردووە.",
+    "قەبارەی پۆشینم بە سیناریۆی گرژی، نەک تێکڕای مێژوویی، دیاری کردووە.",
+    "کاتی بەسەرچوون و بەرنامەی گواستنەوەی گرێبەستەکانم لە پێشەوە دیاری کردووە."
+   ],
+   "mistakes": [
+    "هەڵگرتنی درێژخایەنی بەرهەمە هێزییەکانی VIX وەک پۆشینی هەمیشەیی.",
+    "وەرگرتنی VIXی نزم وەک نەبوونی مەترسی.",
+    "گشتگیرکردنی ئەنجامەکانی قەیرانێک بۆ هەموو سەردەمەکانی بازاڕ.",
+    "گوێنەدان بە تێچووی کۆبووەوەی پریمیۆم لە ساڵە ئارامەکاندا."
+   ],
+   "terms": [
+    [
+     "VIX",
+     "ئەو پێوەرەی کە چاوەڕوانیی بازاڕ بۆ نوسانی کورتخایەن لە نرخی ئۆپشنەکانی پێوەری پشک دەردەهێنێت."
+    ],
+    [
+     "Variance Risk Premium",
+     "جیاوازیی نێوان واریانسی ضمنی و واریانسی بەدیهاتوو؛ پاداشتی فرۆشیاری بیمەی نوسان."
+    ],
+    [
+     "Convex Hedge",
+     "ئەو پۆشینەی کە قازانجی لە جووڵە گەورەکاندا زیاترە لە گەشەی گونجاو، وەک ئۆپشنی کڕین."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1628,5 +1806,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:57+00:00"
+  }
  }
 }

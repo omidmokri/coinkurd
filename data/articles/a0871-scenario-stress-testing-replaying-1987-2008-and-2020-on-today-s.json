@@ -508,6 +508,178 @@
      "هم‌حرکتی بالای بازارها در همهٔ دوره‌ها که با سرایت ناشی از بحران متفاوت است."
     ]
    ]
+  },
+  "en": {
+   "title": "Scenario Stress Testing: Reconstructing 1987, 2008, and 2020 on the Current Portfolio",
+   "dek": "A theoretical and practical guide to historical stress testing: apply peak-to-trough shocks from three major crises step by step to a multi-asset portfolio at today's S&P 500 level and determine which factor generates the largest loss.",
+   "sections": [
+    {
+     "h": "Context: A calm market sitting on high leverage and credit spreads",
+     "t": [
+      "The S&P 500 closed at 7349.16 on December 21, and the VIX volatility index stands at 17, with a one-month change of -52.63%. The 10-year Treasury yield is 5.02% and gold is at $3607.3. The market appears calm on the surface, but the underlying layers reveal a different picture.",
+      "U.S. margin account debt has dropped by $119.3 billion over two months following a record $1.50 trillion peak, falling by $87.6 billion in November alone, the largest one-month dollar decline in FINRA records. Concurrently, the CCC-to-BB bond risk premium has reached 1150 basis points, the highest level in three years, and the high-yield bond total spread has widened by 71 basis points since late October.",
+      "In such an environment, the risk manager's question is not where the market goes tomorrow, but how much today's portfolio would lose if one of the known crises were to repeat. Historical scenario stress testing addresses precisely this question."
+     ]
+    },
+    {
+     "h": "Concept: Historical Scenario, Multi-Factor Shock, and its Position Alongside VaR",
+     "t": [
+      "In historical stress testing, the price change of each asset class during a specific crisis period, from peak to trough, is applied as a \"shock\" to the current portfolio weights. The advantage of this method is that correlations and the direction of asset movements derive from reality rather than model assumptions.",
+      "Berkowitz (FEDS, 1999) articulates the primary critique of standard practice: stress testing is conducted outside the core risk model and no probabilities are assigned to the scenarios; thus, the significance of the outcome remains unclear. His proposal is to integrate scenarios into the risk model by assigning a probability to each scenario.",
+      "Breuer et al. (IJCB, 2009) operationalize the three Basel Committee requirements: a scenario must be plausible, severe, and guide risk-mitigation action, defining the \"plausible\" region in terms of the distribution of risk factors."
+     ]
+    },
+    {
+     "h": "Research Evidence: Crisis Correlation and Funding Fragility",
+     "t": [
+      "Forbes and Rigobon (JF, 2002) demonstrated that the correlation coefficient is dependent on market volatility; after adjusting for this bias, during the 1987 U.S. crash, the 1994 peso devaluation, and the 1997 Asian crisis, no increase in unconditional correlation was observed, yet market co-movement was high across all periods. Practical takeaway: correlations calculated in a calm market overestimate true diversification during a crisis day.",
+      "Krutli et al. (FEDS, 2021) showed that during the COVID crisis, hedge funds active in Treasury securities experienced an average negative return of 7% and reduced their positions by nearly 20%; meaning that even the world's safest market loses liquidity at the moment of funding pressure.",
+      "Cambridge Associates data shows that asset behavior was not uniform across crises: commodity futures delivered +1.8% in 1987 and -53.4% between 2007 and 2009, while the dollar changed by -8.4% once and +15.3% another time. In 2020 as well, gold, unlike the previous two crises, dropped by nearly 4%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps for Implementing Stress Testing on the Current Portfolio",
+     "t": [
+      "Portfolio Mapping: Map each asset to a factor with a historical record (U.S. equities, Treasuries, gold, commodity futures, the dollar).",
+      "Scenario Selection: Cover at least one sudden shock (1987), a protracted credit crisis (2007 to 2009), and a rapid liquidity shock (2020).",
+      "Applying Shocks: Multiply the peak-to-trough return of each factor by its dollar weight and sum the results.",
+      "Assessing Plausibility: Compare current conditions, such as leverage levels and credit spreads, with the background of each crisis and assign a subjective, documented probability to each scenario.",
+      "Action: If the scenario loss exceeds the predetermined tolerance threshold, identify the primary driver of the loss."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Reconstructing Three Crises on a Hypothetical Portfolio",
+     "t": [
+      "Hypothetical $100,000 portfolio: $60,000 in U.S. equities, $25,000 in Treasuries, $10,000 in gold, and $5,000 in commodity futures.",
+      "Step 1, 1987 Scenario (August 31 to November 30): Equities -29.6%, Treasuries +2.4%, gold +8.6%, and commodities +1.8%. Equity loss -$17,760, Treasury gain $600, gold $860, and commodities $90; total -$16,210 or -16.21%.",
+      "Step 2, 2007–2009 Scenario (October 31, 2007 to February 28, 2009): Equities -50.9%, Treasuries +13.3%, gold +20.4%, and commodities -53.4%. Result: -30540 + 3325 + 2040 - 2670 = -$27,845 or -27.85%.",
+      "Step 3, 2020 Scenario (February 19 to March 23): Equities -34%, 7-to-10-year Treasuries roughly +6%, gold roughly -4%, and commodities -25%. Result: -20400 + 1500 - 400 - 1250 = -$20,550 or -20.55%.",
+      "Step 4, Translating to Today's Level: The same equity shocks take the S&P 500 from 7349.16 to 5173.81 (1987), 3608.44 (2008), and 4850.45 (2020). The worst-case scenario is the credit crisis, in which the equity share of the loss alone exceeds the total portfolio loss; meaning Treasuries and gold offset $5,365 of the loss."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Repeating history with the same composition is not guaranteed: a hedge that worked in one crisis, such as gold in 1987 and 2008, generated losses itself in 2020. Each historical scenario is a sample, not a distribution, and without probability assignment, ranking their significance is not feasible.",
+      "The time windows of the three scenarios are unequal, and ETF or index returns differ from the actual portfolio due to fees, leverage, and currency conversion. The CCC spread at a three-year high serves as a reminder that today's credit shock could differ from the pattern of all three crises.",
+      "“The future of analysis is not predicting price; it is mapping scenarios. Whoever believes in only one future is unarmed for all the others.” — Omid Dabbaghchi Mokri",
+      "The calculations in this article are not a prediction of crises or price levels and merely demonstrate a methodology for assessing vulnerability. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Assign an equivalent historical factor to each portfolio asset and record its data source.",
+    "Test at least three types of crises (sudden, credit, liquidity).",
+    "Assign a subjective probability to each scenario so that the result gains meaning alongside the risk model.",
+    "Determine the tolerable loss threshold prior to running the test, rather than after viewing the result.",
+    "Re-run the test by altering weights or credit conditions such as the CCC spread."
+   ],
+   "mistakes": [
+    "Relying on calm-period correlations to evaluate diversification on a crisis day.",
+    "Assuming that gold or Treasuries provide a hedge in every crisis.",
+    "Reporting scenario losses without specifying the time window and data source.",
+    "Ignoring liquidity: during a crisis, selling assets may not be feasible at the historical scenario price."
+   ],
+   "terms": [
+    [
+     "Historical Stress Test",
+     "Applying actual historical asset price changes from a past crisis to current portfolio weights."
+    ],
+    [
+     "Plausibility",
+     "Plausibility of the scenario based on the distribution of risk factors; one of the three Basel Committee requirements."
+    ],
+    [
+     "Interdependence",
+     "High market co-movement across all periods, which differs from crisis-induced contagion."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تاقیکردنەوەی پەستانی سیناریۆیی: دووبارە بنیاتنانەوەی ساڵانی 1987، 2008 و 2020 لەسەر پۆرتفۆلیۆی ئێستا",
+   "dek": "ڕێبەری تیۆری و کردەیی تاقیکردنەوەی پەستانی مێژوویی: شۆکەکانی لووتکە بۆ بنکەی سێ قەیرانی گەورە بە شێوەی هەنگاو بە هەنگاو لەسەر پۆرتفۆلیۆیەکی فرەدارایی و ئاستی ئەمڕۆی S&P 500 جێبەجێ بکەن و ببینن کام هۆکار زۆرترین زیان دروست دەکات.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بازاڕێکی ئارام لەسەر ئاستێکی بەرزی قەرز و کەلێنی کرێدیت",
+     "t": [
+      "پێوەرەی S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 خاڵ داخرا و پێوەرەی گۆڕانکاری VIX لەسەر 17 خاڵە، بە گۆڕانکارییەکی مانگانەی ‎-52.63 لەسەد. سوودی 10 ساڵەی خەزێنە 5.02 لەسەد و زێڕ 3607.3 دۆلارە. دەرکەوتەی بازاڕ ئارامە، بەڵام چینەکانی ژێرەوە وێنەیەکی دیکەیان هەیە.",
+      "قەرزی هەژمارەکانی مارجینی ئەمریکا دوای تۆمارکردنی 1.50 تریلیۆن دۆلار، لە ماوەی دوو مانگدا 119.3 ملیار دۆلار کەمی کردووە و تەنیا لە تشرینی دووەمدا 87.6 ملیار دۆلار دابەزیوە، کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRA. هاوکات، جیاوازی مەترسی (spread) بۆندەکانی CCC بەراورد بە BB گەیشتووەتە 1150 خاڵی بنەڕەتی، کە بەرزترین ئاستە لە سێ ساڵی ڕابردوودا، و جیاوازی گشتی بۆندە پڕسوودەکان لە کۆتاییەکانی تشرینی یەکەمەوە 71 خاڵی بنەڕەتی فراوانتر بووە.",
+      "لە واقیعێکی وادا، پرسیاری بەڕێوەبەری مەترسی ئەوە نییە کە بازاڕی سبەی بەرەو کوێ دەچێت؛ ئەوەیە کە ئەگەر یەکێک لە قەیرانە ناسراوەکان دووبارە ببێتەوە، پۆرتفۆلیۆی ئەمڕۆ چەند زیان دەکات. تاقیکردنەوەی پەستانی سیناریۆیی مێژوویی بە وردی وەڵامی ئەم پرسیارە دەداتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سیناریۆی مێژوویی، شۆکی فرەهۆکار و پێگەکەی لە تەنیشت VaR",
+     "t": [
+      "لە تاقیکردنەوەی پەستانی مێژوویی، گۆڕانکاری نرخی هەر چینێکی دارایی لە ماوەیەکی قەیراناوی دیاریکراودا، لە لووتکە بۆ بنکە، وەک «شۆک» لەسەر کێشەکانی ئێستای پۆرتفۆلیۆ جێبەجێ دەکرێت. سوودی ئەم ڕێگەیە ئەوەیە کە پەیوەندییەکان و ئاراستەی جووڵەی داراییەکان لە واقیعەوە سەرچاوە دەگرن، نەک لە گریمانەی مۆدێل.",
+      "بێرکۆویتز (FEDS، 1999) ڕەخنە سەرەکییەکەی سەر ڕێکارە باوەکە دەخاتە ڕوو: تاقیکردنەوەی پەستان لە دەرەوەی مۆدێلی سەرەکی مەترسی ئەنجام دەدرێت و هیچ ئەگەرێک بۆ سیناریۆکان دیاری ناکرێت؛ کەواتە دیار نییە ئەنجامەکە چی گرنگییەکی هەیە. پێشنیاری ئەو تێکەڵکردنی سیناریۆکانە لە مۆدێلی مەترسیدا بە تەرخانکردنی ئەگەر بۆ هەر سیناریۆیەک.",
+      "بڕۆوەر و هاوکارانی (IJCB، 2009) سێ مەرجەکەی کۆمیتەی باڵ جێبەجێ دەکەن: سیناریۆ دەبێت ئەگەری ڕوودانی هەبێت، توند بێت و ڕێنماییەک بێت بۆ کردەی کەمکردنەوەی مەترسی، و ناوچەی «ئەگەری ڕوودان» بەپێی دابەشبوونی هۆکارەکانی مەترسی پێناسە دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پەیوەندی لە قەیراندا و لاوازی دابینکردنی دارایی",
+     "t": [
+      "فۆربس و ڕیگۆبۆن (JF، 2002) نیشانیان دا کە کۆئێفیسیێنتی پەیوەندی بە گۆڕانکاری بازاڕەوە بەستراوەتەوە؛ دوای ڕاستکردنەوەی ئەم لادانە، لە داڕمانی 1987ی ئەمریکا، دابەزینی بەهای پێزۆی 1994 و قەیرانی ئاسیایی 1997 هیچ بەرزبوونەوەیەک لە پەیوەندی بێمەرجدا نەبینرا، بەڵام هاوجووڵیی بازاڕەکان لە هەموو خولەکاندا بەرز بوو. ئەنجامی کردەیی: ئەو پەیوەندییەی لە بازاڕی ئارامدا حیساب دەکرێت، جۆراوجۆری ڕاستەقینە لە ڕۆژی قەیراندا زیاتر لە ڕادەی پێویست نیشان دەدات.",
+      "کرۆتلی و هاوکارانی (FEDS، 2021) نیشانیان دا لە قەیرانی کۆڤیددا، سندوقەکانی پاراستنی مەترسی (Hedge Funds) کە لە بۆندەکانی خەزێنە چالاک بوون، بە تێکڕا بازگێڕانێکی نەرێنی 7 لەسەدییان هەبوو و پێگەی خۆیان نزیکەی 20 لەسەد کەم کردەوە؛ واتە تەنانەت سەلامەتترین بازاڕی جیهانیش لە ساتەوەختی فشاری دابینکردنی داراییدا، شلێتی (Liquidity) خۆی لەدەست دەدات.",
+      "داتاکانی کامبریج ئەسۆشیەیتس نیشانی دەدات ڕەفتاری داراییەکان لە دوو قەیراندا وەک یەک نەبووە: ئاتی کاڵا لە 1987 بازگێڕانی 1.8+ لەسەد و لە 2007 تا 2009 بازگێڕانی ‎-53.4 لەسەدی هەبوو و دۆلار جارێک ‎-8.4 لەسەد و جارێکی دیکە 15.3+ لەسەد گۆڕانکاری بەسەردا هات. لە 2020یشدا زێڕ، پێچەوانەی دوو قەیرانەکەی پێشوو، نزیکەی 4 لەسەد دابەزی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی جێبەجێکردنی تاقیکردنەوەی پەستان لەسەر پۆرتفۆلیۆی ئێستا",
+     "t": [
+      "نەخشەکێشانی پۆرتفۆلیۆ: هەر داراییەک بە هۆکارێکی خاوەن مێژووی دیاریکراو (پشکی ئەمریکا، بۆندی خەزێنە، زێڕ، ئاتی کاڵا، دۆلار) ببەستنەوە.",
+      "هەڵبژاردنی سیناریۆ: لانیکەم شۆکێکی لەناکاو (1987)، قەیرانێکی کرێدیتی درێژخایەن (2007 تا 2009) و شۆکێکی شلێتی خێرا (2020) لەبەرچاو بگرن.",
+      "جێبەجێکردنی شۆک: بازگێڕانی لووتکە بۆ بنکەی هەر هۆکارێک لە کێشی دۆلارییەکەی بدەن و کۆی بکەنەوە.",
+      "پێوانی ئەگەری ڕوودان: بارودۆخی ئەمڕۆ، وەک ئاستی قەرز و جیاوازییەکانی کرێدیت، بەراورد بە پاشخانی هەر قەیرانێک بکەن و بۆ هەر سیناریۆیەک ئەگەرێکی زەینی و بەڵگەیی بنووسن.",
+      "کردە: ئەگەر زیانی سیناریۆ لە ئاستی بەرگەی پێشوەختە دیاریکراو زیاتر بوو، هۆکاری سەرەکی زیانەکە دەستنیشان بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دووبارە بنیاتنانەوەی سێ قەیران لەسەر پۆرتفۆلیۆیەکی گریمانەیی",
+     "t": [
+      "پۆرتفۆلیۆی گریمانەیی 100000 دۆلاری: 60000 دۆلار پشکی ئەمریکا، 25000 دۆلار بۆندی خەزێنە، 10000 دۆلار زێڕ و 5000 دۆلار ئاتی کاڵا.",
+      "هەنگاوی 1، سیناریۆی 1987 (31ی ئاب تا 30ی تشرینی دووەم): پشک ‎-29.6، خەزێنە 2.4+، زێڕ 8.6+ و کاڵا 1.8+ لەسەد. زیانی پشک ‎-17760 دۆلار، قازانجی خەزێنە 600، زێڕ 860 و کاڵا 90 دۆلار؛ کۆی گشتی ‎-16210 دۆلار یان ‎-16.21 لەسەد.",
+      "هەنگاوی 2، سیناریۆی 2007 تا 2009 (31ی تشرینی یەکەم 2007 تا 28ی شوبات 2009): پشک ‎-50.9، خەزێنە 13.3+، زێڕ 20.4+ و کاڵا ‎-53.4 لەسەد. ئەنجام: ‎-30540 + 3325 + 2040 ‎-2670 = ‎-27845 دۆلار یان ‎-27.85 لەسەد.",
+      "هەنگاوی 3، سیناریۆی 2020 (19ی شوبات تا 23ی ئازار): پشک ‎-34، بۆندی خەزێنەی 7 تا 10 ساڵە نزیکەی 6+، زێڕ نزیکەی ‎-4 و کاڵا ‎-25 لەسەد. ئەنجام: ‎-20400 + 1500 ‎-400 ‎-1250 = ‎-20550 دۆلار یان ‎-20.55 لەسەد.",
+      "هەنگاوی 4، وەرگێڕان بۆ ئاستی ئەمڕۆ: هەمان شۆکەکانی پشک، S&P 500 لە 7349.16 دەباتە 5173.81 (1987)، 3608.44 (2008) و 4850.45 (2020). خراپترین سیناریۆ قەیرانی کرێدیتە و تێیدا پشکی پشکەکان لە زیان بە تەنیا لە کۆی زیانی پۆرتفۆلیۆ زیاترە؛ واتە خەزێنە و زێڕ 5365 دۆلار لە زیانەکەیان قەرەبوو کردووەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "دووبارەبوونەوەی مێژوو بە هەمان پێکهاتە مسۆگەر نییە: ئەو پاراستنەی لە قەیرانێکدا کاری کرد، وەک زێڕ لە 1987 و 2008، لە 2020 خۆی زیانی دا. هەر سیناریۆیەکی مێژوویی نموونەیەکە، نەک دابەشبوون، و بەبێ تەرخانکردنی ئەگەر، ڕیزبەندی گرنگییان ناکرێت.",
+      "پەنجەرە کاتییەکانی سێ سیناریۆکە یەکسان نین و بازگێڕانی ETF یان پێوەر لەگەڵ پۆرتفۆلیۆی ڕاستەقینە، کرێی کارگێڕی، قەرز و گۆڕینەوەی دراو جیاوازە. جیاوازی CCC لە بەرزترین ئاستی سێ ساڵی ڕابردوودا بیرمان دەخاتەوە کە شۆکی کرێدیتی ئەمڕۆ دەکرێت لە ئەڵگۆری هەر سێ قەیرانەکە جیاواز بێت.",
+      "«داهاتووی شیکاری پێشبینیی نرخ نییە؛ نەخشەکێشانی سیناریۆکانە. ئەوەی تەنها باوەڕی بە یەک داهاتوو هەبێت، بۆ داهاتووەکانی تر بێچەکە.» — ئومێد دەباغچی مکری",
+      "حیساباتی ئەم وتارە پێشبینی قەیران یان ئاستی نرخ نین و تەنیا ڕێگەی پێوانی لاوازی نیشان دەدەن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر داراییەکی پۆرتفۆلیۆ هۆکارێکی مێژوویی هاوتای دیاریکراو دابنێ و سەرچاوەی داتاکەی تۆمار بکە.",
+    "لانیکەم سێ جۆر قەیران (لەناکاو، کرێدیت، شلێتی) تاقی بکەرەوە.",
+    "بۆ هەر سیناریۆیەک ئەگەرێکی زەینی بنووسە تا ئەنجامەکە لە تەنیشت مۆدێلی مەترسیدا واتای پەیدا بکات.",
+    "ئاستی زیانی بەرگەگیراو پێش جێبەجێکردنی تاقیکردنەوەکە دیاری بکە، نەک دوای بینینی ئەنجامەکە.",
+    "تاقیکردنەوەکە بە گۆڕینی کێشەکان یان بارودۆخی کرێدیت وەک جیاوازی CCC دووبارە جێبەجێ بکە."
+   ],
+   "mistakes": [
+    "پشت بەستن بە پەیوەندییەکانی خولی ئارام بۆ هەڵسەنگاندنی جۆراوجۆری لە ڕۆژی قەیراندا.",
+    "گریمانەی ئەوەی کە زێڕ یان بۆندی خەزێنە لە هەر قەیرانێکدا پاراستنی مەترسی دابین دەکەن.",
+    "ڕاپۆرتکردنی زیانی سیناریۆ بەبێ دیاریکردنی پەنجەرەی کاتی و سەرچاوەی داتا.",
+    "پشتگوێخستنی شلێتی: لە قەیراندا، فرۆشتنی دارایی لەوانەیە بە نرخی مێژوویی سیناریۆکە مومکین نەبێت."
+   ],
+   "terms": [
+    [
+     "Historical Stress Test",
+     "جێبەجێکردنی گۆڕانکارییە ڕاستەقینەکانی نرخی داراییەکان لە قەیرانێکی ڕابردوودا لەسەر کێشەکانی ئێستای پۆرتفۆلیۆ."
+    ],
+    [
+     "Plausibility",
+     "ئەگەری ڕوودانی سیناریۆ بەپێی دابەشبوونی هۆکارەکانی مەترسی؛ یەکێک لە سێ مەرجەکەی کۆمیتەی باڵ."
+    ],
+    [
+     "Interdependence",
+     "هاوجووڵیی بەرزی بازاڕەکان لە هەموو خولەکاندا کە لەگەڵ بڵاوبوونەوەی (سرایەت) ناشی لە قەیران جیاوازە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2239,5 +2411,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:34+00:00"
+  }
  }
 }

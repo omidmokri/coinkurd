@@ -417,6 +417,170 @@
      "زمان لازم برای میراشدن نیمی از انحراف نرخ ارز واقعی از برابری قدرت خرید؛ برآورد اجماعی سه تا پنج سال."
     ]
    ]
+  },
+  "en": {
+   "title": "Real Effective Exchange Rate (REER): Calculation Method, Data Sources, and Application in Currency Valuation",
+   "dek": "A theoretical and practical guide to constructing and interpreting the Real Effective Exchange Rate; from Federal Reserve trade weights to comparing the real dollar index with the DXY during the eight-week rally of December 2026.",
+   "sections": [
+    {
+     "h": "Context: The dollar rally and the question of \"expensive or cheap?\"",
+     "t": [
+      "The US dollar headed for its eighth consecutive weekly gain in the week ending December 17, with the dollar index remaining above 106.6. Data show the DXY closing at 106.16 on December 21 with a one-year change of 7.85%; EUR/USD closed at 1.069 on December 22 with a one-year change of -9.14%, and USD/JPY closed at 161.684.",
+      "Scotiabank wrote in its December 17 report that the DXY is clearly above fair value estimates based on interest rate differentials. However, the DXY only measures six currencies and ignores inflation; the standard tool for judging valuation is the Real Effective Exchange Rate."
+     ]
+    },
+    {
+     "h": "Concept: From bilateral nominal rate to multilateral real index",
+     "t": [
+      "The bilateral real exchange rate adjusts the nominal rate by the ratio of price levels: if a currency remains nominally constant but domestic inflation is higher than that of a trading partner, it has become effectively more expensive. The Effective Exchange Rate (EER) is the weighted average of bilateral rates with trade weights, and its real version (REER) is adjusted by price indices.",
+      "A common formulation is the geometric weighted average: REER equals the product of (nominal rate × domestic price ÷ foreign price) raised to the power of each partner's weight. The BIS constructs its new indices for 52 economies with a uniform methodology and a time-varying weighting pattern. The Federal Reserve also publishes broad trade weights; for 2026, the Euro Area is 21.007, Mexico 14.801, Canada 12.769, and China 10.891.",
+      "Data sources: The Federal Reserve's broad real dollar index (monthly, January 2006 base equals 100), the daily broad nominal index, and BIS series for cross-country comparison. An increase in the index means the currency in question has become effectively more expensive."
+     ]
+    },
+    {
+     "h": "Research evidence: Slow reversion, shifting fundamentals",
+     "t": [
+      "Rogoff (1996), in his review of the \"Purchasing Power Parity puzzle,\" showed that consensus estimates consider the half-life of deviations from PPP to be three to five years, meaning deviations decay at an approximate rate of 15% per year. Thus, the REER does not have a strong mean-reverting force in the short horizon.",
+      "Cashin, Céspedes, and Sahay (2004), using monthly commodity export price indices for 58 commodity-exporting countries, showed that for about one-third of them, there is a long-term relationship between the real exchange rate and real commodity prices; meaning the REER \"equilibrium\" is not constant. Amano and van Norden also found cointegration of the real exchange rate with the terms of trade for Canada and considered the effect of monetary factors to be secondary.",
+      "Jiang, Krishnamurthy, and Lustig (2021) showed that the convenience yield that foreign investors derive from holding safe US assets can be extracted from the Treasury base, and its expansion is simultaneous with immediate strengthening and subsequent weakening of the dollar; a factor not seen in any simple PPP model."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps of valuation with REER",
+     "t": [
+      "Assess the level relative to a reference period, not relative to the number 100; the index base is arbitrary.",
+      "Place the REER change alongside the nominal index change to separate the share of relative inflation and the composition of the partner basket.",
+      "For deviations from the reference, take the speed of reversion from the literature and calculate the expected deviation over a multi-year horizon.",
+      "Examine shifting fundamentals (terms of trade, safe-asset convenience yield) before labeling the deviation as \"overvaluation.\""
+     ]
+    },
+    {
+     "h": "Example using today's data: Real dollar index versus DXY",
+     "t": [
+      "Step 1, one-year REER change: The broad real dollar index reached 117.4099 in November 2026 from 115.4969 in November 2025, meaning 1.66%. In the same horizon, the DXY has risen about 7.85%; the ratio of the two numbers is 4.73.",
+      "Step 2, level relative to reference: The REER is about 9.91% higher relative to January 2020 and about 17.41% higher relative to the 2006 base. The ratio of the December 18 nominal index (125.8799) to the November real index is 1.0721, which shows that part of the dollar's nominal strength has come from higher inflation of partners.",
+      "Step 3, expected reversion: If the 2020 level is the reference and the deviation decays at 15% per year, after three years the remaining coefficient is 0.614 and the expected deviation is about 6.08%; meaning even assuming reversion, most of the deviation remains three years later.",
+      "Step 4, bilateral version: With the one-year EUR/USD change equal to -9.14%, the nominal euro index reaches 90.86 from 100. With US inflation at 3.7% and hypothetical inflation of 2% in the Euro Area, the real euro index becomes 89.37, meaning a real decline of 10.63%. The 59.468% weight of the first four partners shows why the movement of the euro and the peso dominates the broad REER."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Data asynchrony: The REER is monthly and published with a lag, while the nominal index is daily; the 1.0721 ratio is constructed from two different dates and is only approximate. The choice of price index (consumer, producer, or unit labor cost) also changes the result.",
+      "A three-to-five-year half-life means the REER is not a short-term timing tool; and because its equilibrium shifts with the terms of trade and safe-asset demand, deviation from the historical mean is not necessarily overvaluation.",
+      "Trade weights are revised every year and do not measure financial flows. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Obtain the REER index and the equivalent nominal index from a single source.",
+    "Choose and record the reference period explicitly, not the index base number.",
+    "Examine the weighted share of major partners before interpreting index movement.",
+    "Apply the speed of reversion from the literature in calculating the expected deviation.",
+    "Assess changes in terms of trade and safe-asset yield as equilibrium-shifting factors."
+   ],
+   "mistakes": [
+    "Equating the DXY with the Real Effective Exchange Rate.",
+    "Comparing the index level with 100 as \"fair value.\"",
+    "Using the REER to predict the movement of the next few weeks.",
+    "Ignoring relative inflation when comparing multi-year nominal rates."
+   ],
+   "terms": [
+    [
+     "REER",
+     "The geometric weighted average of bilateral exchange rates adjusted by the ratio of domestic and foreign price indices."
+    ],
+    [
+     "Trade Weights",
+     "The share of each trading partner in the effective index; in the Federal Reserve's broad index, the largest weight belongs to the Euro Area."
+    ],
+    [
+     "PPP Half-life",
+     "The time required for half of the real exchange rate's deviation from Purchasing Power Parity to decay; consensus estimate of three to five years."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نرخی ئاڵوگۆڕی ڕاستەقینەی کاریگەر (REER): ڕێگای حیسابکردن، سەرچاوەی داتا و بەکارهێنان لە هەڵسەنگاندنی دراودا",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دروستکردن و خوێندنەوەی نرخی ئاڵوگۆڕی ڕاستەقینەی کاریگەر؛ لە کێشە بازرگانییەکانی فیدراڵ ڕیزێڤەوە تا بەراوردکردنی پێوەرە ڕاستەقینەکەی دۆلار لەگەڵ DXY لە ڕالی هەشت هەفتەیی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕالی دۆلار و پرسیاری «گران یان هەرزان؟»",
+     "t": [
+      "دۆلاری ئەمریکی لە هەفتەی کۆتاییهاتوو بە 17ی کانوونی یەکەم بەرەو هەشتەمین بەرزبوونەوەی هەفتانەی بەدوای یەکدا چوو و پێوەری دۆلار لە سەرووی 106.6 جێگیر بوو. داتاکانی ماڵپەڕەکە داخستنی DXY لە 21ی کانوونی یەکەم بە 106.16 بە گۆڕانکاری ساڵانەی 7.85 لەسەد نیشان دەدەن؛ EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069 بە گۆڕانکاری ساڵانەی -9.14 لەسەد و USD/JPY لەسەر 161.684 داخرا.",
+      "ئێسکۆشیا بانک لە ڕاپۆرتی 17ی کانوونی یەکەم نووسیویەتی DXY بە ڕوونی لە سەرووی خەمڵاندنەکانی نرخی دادپەروەرانەی پشت بەستوو بە جیاوازی نرخی سوودەوەیە. بەڵام DXY تەنها شەش دراو دەپێوێت و هەڵاوسان پشتگوێ دەخات؛ بۆ بڕیاردان لەسەر هەڵسەنگاندن، ئامێری ستاندارد نرخی ئاڵوگۆڕی ڕاستەقینەی کاریگەرە."
+     ]
+    },
+    {
+     "h": "چەمک: لە نرخی ناوی دوولایەنەوە تا پێوەری ڕاستەقینەی فرەلایەن",
+     "t": [
+      "نرخی ئاڵوگۆڕی ڕاستەقینەی دوولایەنە، نرخی ناوی بە ڕێژەی ئاستی نرخەکان ڕێکدەخات: ئەگەر دراوێک بە ناوی جێگیر بمێنێتەوە بەڵام هەڵاوسانی ناوخۆیی لە هاوبەشی بازرگانی زیاتر بێت، بە ڕاستەقینە گرانتر بووە. نرخی ئاڵوگۆڕی کاریگەر (EER) تێکڕای کێشدارکراوی نرخە دوولایەنەکانە بە کێشە بازرگانییەکان و وەشانی ڕاستەقینەکەی (REER) بە پێوەرەکانی نرخ ڕێکدەخرێت.",
+      "یەکێک لە فۆرمولە باوەکان، تێکڕای ئەندازەیی کێشدارکراوە: REER یەکسانە بە ئەنجامی لێکدانی (نرخی ناوی × نرخی ناوخۆیی ÷ نرخی دەرەکی) بە توانای کێشی هەر هاوبەشێک. BIS پێوەرە نوێیەکانی خۆی بۆ 52 ئابووری بە میتۆدۆلۆژیای یەکگرتوو و مۆدێلی کێشی گۆڕاو لە کاتدا دروست کرد. فیدراڵ ڕیزێڤیش کێشەکانی کۆی بازرگانی بڵاودەکاتەوە؛ بۆ 2026 ناوچەی یۆرۆ 21.007، مەکسیک 14.801، کەنەدا 12.769 و چین 10.891.",
+      "سەرچاوەی داتا: پێوەری ڕاستەقینەی بەرفراوانی دۆلاری فیدراڵ ڕیزێڤ (مانگانە، بنەمای کانوونی دووەمی 2006 یەکسان بە 100)، پێوەری ناوی بەرفراوانی ڕۆژانە، و زنجیرەکانی BIS بۆ بەراوردکردنی نێوان وڵاتان. بەرزبوونەوەی پێوەر واتە دراوی مەبەست بە ڕاستەقینە گرانتر بووە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: گەڕانەوەی خاو، هۆکارە بنەڕەتییە گۆڕاوەکان",
+     "t": [
+      "ڕۆگۆف (1996) لە پێداچوونەوەی «مەتەڵی یەکسانی هێزی کڕین» نیشانی دا خەمڵاندنە کۆدەنگەکان نیوەتەمەنی لادان لە PPP بە سێ بۆ پێنج ساڵ دەزانن، واتە لادانەکان بە ڕێژەی نزیکەی 15 لەسەد لە ساڵێکدا لەناو دەچن. کەواتە REER لە ئاسۆی کورتدا هێزێکی گەڕێنەرەوەی بەهێزی نییە.",
+      "کاشین، سێسپێدس و ساهای (2004) بە پێوەرە مانگانەکانی نرخی هەناردەی کاڵا بۆ 58 وڵاتی هەناردەکاری کاڵا نیشانیان دا بۆ نزیکەی یەک لەسەر سێی ئەوان پەیوەندییەکی درێژخایەن لە نێوان نرخی ئاڵوگۆڕی ڕاستەقینە و نرخی ڕاستەقینەی کاڵاکان هەیە؛ واتە «هاوسەنگی» REER جێگیر نییە. ئامانۆ و ڤان نۆردنیش بۆ کەنەدا هاو-کۆبوونەوەی نرخی ئاڵوگۆڕی ڕاستەقینە لەگەڵ پەیوەندی ئاڵوگۆڕیان دۆزییەوە و کاریگەری هۆکارە دراوییەکانیان بە لاوەکی زانی.",
+      "جیانگ، کریشنامۆرتی و لاستیک (2021) نیشانیان دا قازانجی ئاسانکاری (Convenience Yield) کە وەبەرهێنەرانی بیانی لە هەڵگرتنی سەروەتە سەلامەتەکانی ئەمریکا بەدەستی دەهێنن دەکرێت لە بنەمای قەواڵە خەزێنەییەکان دەربهێنرێت و فراوانبوونی لەگەڵ بەهێزبوونی دەستبەجێ و لاوازبوونی دواتری دۆلار هاوکاتە؛ هۆکارێک کە لە هیچ مۆدێلێکی سادەی PPP دا نابینرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی هەڵسەنگاندن بە REER",
+     "t": [
+      "ئاستەکە بەراورد بە قۆناغێکی ڕێپێدراو هەڵسەنگێنن، نەک بەراورد بە ژمارە 100؛ بنەمای پێوەرەکە گرێبەستییە.",
+      "گۆڕانکاری REER لە تەنیشت گۆڕانکاری پێوەری ناوی دابنێن تا پشکی هەڵاوسانی ڕێژەیی و پێکهاتەی سەبەتەی هاوبەشەکان جیا بکرێتەوە.",
+      "بۆ لادان لە ڕێپێدراو، خێرایی گەڕانەوە لە ئەدەبیات وەربگرن و لادانی چاوەڕوانکراو لە ئاسۆی چەند ساڵەدا حیساب بکەن.",
+      "هۆکارە بنەڕەتییە گۆڕاوەکان (پەیوەندی ئاڵوگۆڕ، قازانجی ئاسانکاری سەروەتی سەلامەت) لێکۆڵینەوە بکەن پێش ئەوەی لادانەکە بە «بەرزهەڵسەنگاندن» ناوببەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوەری ڕاستەقینەی دۆلار بەرامبەر DXY",
+     "t": [
+      "هەنگاوی 1، گۆڕانکاری ساڵانەی REER: پێوەری ڕاستەقینەی بەرفراوانی دۆلار لە 115.4969 لە تشرینی دووەمی 2025 بۆ 117.4099 لە تشرینی دووەمی 2026 گەیشت، واتە 1.66 لەسەد. لە هەمان ئاسۆدا DXY نزیکەی 7.85 لەسەد بەرز بووەتەوە؛ ڕێژەی دوو ژمارەکە 4.73 ە.",
+      "هەنگاوی 2، ئاست بەراورد بە ڕێپێدراو: REER بەراورد بە کانوونی دووەمی 2020 نزیکەی 9.91 لەسەد و بەراورد بە بنەمای 2006 نزیکەی 17.41 لەسەد بەرزترە. ڕێژەی پێوەری ناوی 18ی کانوونی یەکەم (125.8799) بۆ پێوەری ڕاستەقینەی تشرینی دووەم 1.0721 ە، کە نیشان دەدات بەشێک لە هێزی ناوی دۆلار لە هەڵاوسانی بەرزتری هاوبەشەکانەوە هاتووە.",
+      "هەنگاوی 3، گەڕانەوەی چاوەڕوانکراو: ئەگەر ئاستی 2020 ڕێپێدراو بێت و لادان 15 لەسەد لە ساڵێکدا لەناو بچێت، دوای سێ ساڵ کۆئێفیسیێنتی ماوە 0.614 و لادانی چاوەڕوانکراو نزیکەی 6.08 لەسەد دەبێت؛ واتە تەنانەت بە گریمانەی گەڕانەوەش، زۆربەی لادانەکە سێ ساڵ دواتریش ماوە.",
+      "هەنگاوی 4، وەشانی دوولایەنە: بە گۆڕانکاری ساڵانەی EUR/USD یەکسان بە -9.14 لەسەد، پێوەری ناوی یۆرۆ لە 100 بۆ 90.86 دەگات. بە هەڵاوسانی ئەمریکا 3.7 لەسەد و هەڵاوسانی گریمانەیی 2 لەسەد لە ناوچەی یۆرۆ، پێوەری ڕاستەقینەی یۆرۆ 89.37 دەبێت، واتە دابەزینی ڕاستەقینەی 10.63 لەسەد. کێشی 59.468 لەسەدی چوار هاوبەشە یەکەمەکە نیشان دەدات بۆچی جوڵەی یۆرۆ و پێزۆ بەسەر REER ی بەرفراواندا زاڵە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "نەگونجاوی کاتی داتا: REER مانگانەیە و بە دواکەوتنەوە بڵاودەکرێتەوە، لە کاتێکدا پێوەری ناوی ڕۆژانەیە؛ ڕێژەی 1.0721 لە دوو ڕێکەوتی جیاواز دروست کراوە و تەنها نزیکەییە. هەڵبژاردنی پێوەری نرخ (بەکارهێنەر، بەرهەمهێنەر یان تێچووی یەکەی کار)یش ئەنجامەکە دەگۆڕێت.",
+      "نیوەتەمەنی سێ بۆ پێنج ساڵە واتە REER ئامێری کاتدانانی کورتخایەن نییە؛ و چونکە هاوسەنگییەکەی لەگەڵ پەیوەندی ئاڵوگۆڕ و داواکاری سەروەتی سەلامەت دەگۆڕێت، لادان لە تێکڕای مێژوویی بە مەرج نییە بەرزهەڵسەنگاندن بێت.",
+      "کێشە بازرگانییەکان هەر ساڵێک پێداچوونەوەیان بۆ دەکرێت و ڕەوتی دارایی ناپێون. ئەم بابەتە پەروەردەییە، ڕاسپاردەی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەری REER و پێوەری ناوی هاوتەریب لە یەک سەرچاوەوە وەربگرن.",
+    "قۆناغی ڕێپێدراو بە ڕوونی هەڵبژێرن و تۆماری بکەن، نەک ژمارەی بنەمای پێوەرەکە.",
+    "پشکی کێشدارکراوی هاوبەشە سەرەکییەکان پێش لێکدانەوەی جوڵەی پێوەرەکە بپشکنن.",
+    "خێرایی گەڕانەوە لە ئەدەبیات لە حیسابکردنی لادانی چاوەڕوانکراودا بەکاربهێنن.",
+    "گۆڕانکارییەکانی پەیوەندی ئاڵوگۆڕ و قازانجی سەروەتی سەلامەت وەک هۆکارەکانی گۆڕینی هاوسەنگی هەڵسەنگێنن."
+   ],
+   "mistakes": [
+    "یەکزانینی DXY لەگەڵ نرخی ئاڵوگۆڕی ڕاستەقینەی کاریگەر.",
+    "بەراوردکردنی ئاستی پێوەر لەگەڵ 100 وەک «نرخی دادپەروەرانە».",
+    "بەکارهێنانی REER بۆ پێشبینیکردنی جوڵەی چەند هەفتەی داهاتوو.",
+    "پشتگوێخستنی هەڵاوسانی ڕێژەیی کاتی بەراوردکردنی نرخە ناوییە چەند ساڵییەکان."
+   ],
+   "terms": [
+    [
+     "REER",
+     "تێکڕای ئەندازەیی کێشدارکراوی نرخەکانی ئاڵوگۆڕی دوولایەنە کە بە ڕێژەی پێوەرەکانی نرخی ناوخۆیی و دەرەکی ڕێکخراوە."
+    ],
+    [
+     "Trade Weights",
+     "پشکی هەر هاوبەشێکی بازرگانی لە پێوەری کاریگەردا؛ لە پێوەری بەرفراوانی فیدراڵ ڕیزێڤ گەورەترین کێش هی ناوچەی یۆرۆیە."
+    ],
+    [
+     "PPP Half-life",
+     "کاتی پێویست بۆ لەناوچوونی نیوەی لادانی نرخی ئاڵوگۆڕی ڕاستەقینە لە یەکسانی هێزی کڕین؛ خەمڵاندنی کۆدەنگ سێ بۆ پێنج ساڵە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2177,5 +2341,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:39+00:00"
+  }
  }
 }

@@ -397,6 +397,180 @@
      "توجه گزینشی؛ تمایل سرمایه‌گذار به توجه بیشتر به اطلاعات خوشایند و اجتناب از اطلاعات ناخوشایند."
     ]
    ]
+  },
+  "en": {
+   "title": "Notifications and Screens: The Impact of Attention Interruption on Trading Decision Quality",
+   "dek": "Understand how phone and screen notifications reduce trading decision quality through attention interruption, and how the expected cost can be quantified using laboratory evidence and market data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: An 8% Bitcoin Jump Amidst Peak Fear and a Thin Holiday Market",
+     "t": [
+      "Bitcoin rose nearly 8% on Wednesday of last week (December 2026), while the Crypto Fear & Greed Index stood at 8, having remained below 10 for 14 consecutive days; the longest period of extreme fear since the index's inception. The price had dropped to approximately 42,450 USD the day prior.",
+      "On December 22, Bitcoin also closed at 48,033.77 USD with a 6.63% daily gain, while the S&P 500 had changed by only 0.66% the previous day and the VIX was at 17.0. Simultaneously, the holiday season has thinned the market: the bid-ask spread is widening, and market orders are executed further from the observed price.",
+      "On such days, a trader's phone and screen are filled with notifications: price alerts, breaking news, group messages, and social media. The question this article addresses is what cost each attention interruption imposes on decision quality and how it can be quantified."
+     ]
+    },
+    {
+     "h": "Concept: Attention as a Limited Resource and the Cost of Context Switching",
+     "t": [
+      "Attention is a limited resource. Every notification, even if not responded to, diverts a portion of mental capacity from the current task, after which the mind must return to the previous context. In cognitive psychology literature, this phenomenon is called Interruption Cost and Context Switching.",
+      "In the financial market, this cost takes two forms. The individual form is execution error: wrong orders, missed stop-losses, or entering without reviewing the plan. The collective form is market under-reaction or over-reaction to information; when investors' attention is divided among numerous events, prices absorb important information more slowly.",
+      "The third factor is the combination of attention and emotion. Notifications accompanied by significant price movement capture a larger share of attention and shift the decision from a pre-determined plan toward a reactive impulse.",
+      "“Information is cheap today and attention is expensive. In tomorrow's market, the winner is whoever knows what not to look at.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Cognitive Laboratory to Trader Data",
+     "t": [
+      "Stothart, Mitchum, and Yehnert (2015) showed that mobile phone notifications alone significantly impair performance on an attention-demanding task, even when participants do not directly interact with the phone during the task. In the same experiment, those who received a phone call notification performed worse than those who received a text message notification.",
+      "Hirshleifer, Lim, and Teoh (2009) tested the investor distraction hypothesis: when more firms announce earnings on a single day, the immediate price and volume reaction to each firm's earnings surprise is weaker, and the post-announcement drift is stronger. DellaVigna and Pollet also showed that for Friday announcements, the delayed reaction is 60% of the total reaction, whereas it is 40% on other days.",
+      "Barber, Huang, Odean, and Schwartz (2022) found in Robinhood user data that the average 20-day abnormal return for stocks that were most bought each day is -4.7%, and app interruptions disproportionately reduce trading in high-attention stocks. Sicherman et al. (2016) also showed that investor logins to accounts decrease by 9.5% after market declines; meaning attention is selective and changes with market sentiment."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Four-Layer Attention Management Protocol",
+     "t": [
+      "Notification Layer: Keep only those alerts active that are defined in the trading plan, such as price reaching an entry level or stop-loss. Turn off general news and social media notifications during trading hours, because even an unresponded notification impairs performance.",
+      "Screen Layer: The order execution screen should be separate from the news and chat screen, and no other windows should be open over it at the moment of order placement.",
+      "Time Layer: News should be reviewed at fixed, batched times, not continuously. After every attention interruption, a short pause and a review of the plan's checklist should be mandatory before placing an order.",
+      "Execution Layer: In a thin holiday market, using a Limit order instead of a market order and smaller position sizes limits the impact of errors caused by haste.",
+      "Recording and Measurement: In the trading journal, record for every decision whether a notification was received in the 10 minutes prior; after a few weeks, compare the error rates of the two groups."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Expected Cost of Notifications for a Hypothetical Account",
+     "t": [
+      "Step 1, Lost Time: A hypothetical trader receives 40 notifications in a 240-minute session, and returning to focus after each takes 30 seconds (hypothetical). The lost time is 40 × 30 ÷ 60 = 20 minutes, which is 20 ÷ 240 × 100 = 8.3% of the session.",
+      "Step 2, Cost of Error: Assume the trader makes 20 execution decisions daily, the probability of error with notifications off is 2% and with notifications on is 5%, and each error costs an average of 40 USD (hypothetical). The difference in expected daily cost is 20 × (0.05 − 0.02) × 40 = 24 USD.",
+      "Step 3, Cumulative Effect: Over 20 trading days, this difference becomes 24 × 20 = 480 USD; for a 10,000 USD hypothetical account, this means 480 ÷ 10,000 × 100 = 4.8% of capital in one month, without any analysis having been wrong.",
+      "Step 4, Why It Is More Expensive Today: Bitcoin's daily change on December 22 was 6.63% and the S&P 500's change on December 21 was 0.66%; the ratio is 6.63 ÷ 0.66 = 10.05. Therefore, an attention interruption of the same duration in the crypto market on such a day could have moved the price about ten times more than in the stock market.",
+      "Step 5, Approximating Movement During Lost Time: If the 6.63% movement were distributed uniformly over 24 hours (a simplifying assumption), the movement per hour would be 6.63 ÷ 24 = 0.276%, and the movement in the 20 lost minutes would be 0.276 × 20 ÷ 60 = 0.092%; for a 10,000 USD hypothetical position, about 10,000 × 0.092 ÷ 100 = 9.2 USD. In practice, movements are not uniform, and the actual cost during high-volatility minutes is much higher."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Turning off critical alerts: The goal is not to eliminate all notifications; stop-loss and plan-level alerts must remain active, otherwise uncontrolled risk replaces distraction.",
+      "Selective attention: The tendency to look at the account less after a market decline eliminates the very moment when risk review is necessary; the protocol must have a fixed review time, not one dependent on mood.",
+      "Following the most-attended asset: Evidence shows that buying stocks that have captured the most attention is associated with negative abnormal returns; the \"top daily gainer\" notification is not a decision driver.",
+      "Hasty execution in a thin market: On holidays, the widening of the bid-ask spread and price slippage make the cost of every error caused by attention interruption larger. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have limited the list of active alerts to the levels defined in the trading plan.",
+    "I have turned off news and social media notifications during trading hours.",
+    "I have separated the order execution screen from the news and chat screen.",
+    "I have defined a pause and checklist review before placing an order after every attention interruption.",
+    "In the trading journal, I record the receipt of a notification before every decision."
+   ],
+   "mistakes": [
+    "Assuming that not responding to a notification means it had no effect.",
+    "Placing a market order immediately after seeing breaking news.",
+    "Avoiding looking at the account after a market decline and reviewing it only on good days.",
+    "Following the list of most-attended assets as a source of ideas."
+   ],
+   "terms": [
+    [
+     "Interruption Cost",
+     "Interruption cost; the reduction in accuracy and speed in the primary task after receiving an external stimulus such as a notification."
+    ],
+    [
+     "Investor Distraction Hypothesis",
+     "Investor distraction hypothesis; irrelevant news weakens the market's reaction to relevant news."
+    ],
+    [
+     "Selective Attention",
+     "Selective attention; the investor's tendency to pay more attention to pleasant information and avoid unpleasant information."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاگادارکردنەوەکان و شاشەکان: کاریگەریی پچڕانی سەرنج لەسەر کوالێتیی بڕیاری مامەڵەکردن",
+   "dek": "تێبگە لەوەی کە چۆن ئاگادارکردنەوەکانی تەلەفۆن و شاشەکان بە پچڕانی سەرنج، کوالێتیی بڕیاری مامەڵەکردن کەمدەکەنەوە و چۆن دەکرێت تێچووی چاوەڕوانکراوی ئەوە بە بەڵگەی تاقیگەیی و داتاکانی بازاڕ لە کانوونی یەکەمی 2026 پێوانە بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانی 8 لەسەدیی بیتکۆین لە لووتکەی ترس و بازاڕی تەنکی پشووەکان",
+     "t": [
+      "بیتکۆین لە ڕۆژی چوارشەممەی هەفتەی ڕابردوو (کانوونی یەکەمی 2026) نزیکەی 8 لەسەد بەرزبووەوە، لە کاتێکدا پێوەرەکانی ترس و تەمای کریپتۆ لەسەر 8 بوو و بۆ ماوەی 14 ڕۆژی لەسەریەک لە خوار 10 مایەوە؛ ئەمەش درێژترین ماوەی ترسی توندە لە کاتی دروستبوونی ئەم پێوەرەوە. نرخەکەی ڕۆژێک پێشتر بۆ نزیکەی 42450 دۆلار دابەزیبوو.",
+      "لە 22ی کانوونی یەکەمیشدا بیتکۆین بە 6.63 لەسەد گەشەی ڕۆژانە لە 48033.77 دۆلار داخرا، لە کاتێکدا S&P 500 ڕۆژی پێشتر تەنها 0.66 لەسەد گۆڕانکاریی بەخۆیەوە بینیبوو و VIX لە 17.0 بوو. هاوکات، وەرزی پشووەکان بازاڕی تەنک کردووە: جیاوازیی نرخی کڕین و فرۆشتن فراوانتر دەبێت و فەرمانەکانی بازاڕ دوورتر لەو نرخەی بینراوە جێبەجێ دەکرێن.",
+      "لەو جۆرە ڕۆژانەدا، تەلەفۆن و شاشەی مامەڵەکار پڕە لە ئاگادارکردنەوە: هۆشداریی نرخ، هەواڵی بەپەلە، پەیامی گرووپەکان و تۆڕە کۆمەڵایەتییەکان. پرسیاری ئەم وتارە ئەوەیە کە هەر پچڕانێکی سەرنج چ تێچوویەکی بۆ کوالێتیی بڕیار هەیە و چۆن دەکرێت پێوانە بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: سەرنج وەک سەرچاوەیەکی سنووردار و تێچووی گۆڕینی ژینگەی کار",
+     "t": [
+      "سەرنج سەرچاوەیەکی سنووردارە. هەر ئاگادارکردنەوەیەک، تەنانەت ئەگەر وەڵامیش نەدرێتەوە، بەشێک لە توانای مێشکی لە کاری ئێستا دادەبڕێت و دوای ئەوە مێشک دەبێت دیسان بگەڕێتەوە سەر ژینگەی پێشوو. لە ئەدەبیاتی دەروونناسیی ناسینیدا بەم دیاردەیە دەڵێن تێچووی پچڕانی سەرنج (Interruption Cost) و گۆڕینی ژینگەی کار (Context Switching).",
+      "لە بازاڕی داراییدا ئەم تێچووە دوو شێوەی هەیە. شێوەی تاکەکەسی، هەڵەی جێبەجێکردنە: فەرمانی هەڵە، سنووری زیانی لەبیرچوو یان چوونەژوورەوە بەبێ پێداچوونەوەی پلان. شێوەی کۆمەڵیش، کاردانەوەی کەم یان کاردانەوەی زۆر لە بازاڕ بەرامبەر بە زانیارییەکانە؛ کاتێک سەرنجی وەبەرهێنەران لە نێوان ڕووداوە جۆراوجۆرەکاندا دابەش دەبێت، نرخەکان زانیارییە گرنگەکان بە خاویی وەردەگرن.",
+      "هۆکاری سێیەم، تێکەڵبوونی سەرنج و هەستەکانە. ئەو ئاگادارکردنەوەیانەی کە لەگەڵ جوڵەی توندی نرخدا دەبن، پشکی زیاتری سەرنج ڕادەکێشن و بڕیارەکە لە پلانە پێشوەختە دیاریکراوەکە بەرەو کاردانەوەی ساتەوەختی دەبەن.",
+      "«ئەمڕۆ زانیاری هەرزانە و سەرنج گران. لە بازاڕی داهاتوودا ئەو کەسە دەباتەوە کە بزانێت سەیری چی نەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە تاقیگەی ناسینییەوە تا داتاکانی مامەڵەکاران",
+     "t": [
+      "ستۆتارت، میچام و ینێرت (2015) نیشانیاندا کە ئاگادارکردنەوەکانی تەلەفۆنی مۆبایل بە تەنیا کارکردن لە ئەرکێکی پێویست بە سەرنج بە شێوەیەکی بەرچاو تێکدەدەن، تەنانەت کاتێک بەشداربووان لە درێژایی ئەرکەکەدا ڕاستەوخۆ کار بە تەلەفۆن ناکەن. لە هەمان تاقیکردنەوەدا، ئەوانەی ئاگادارکردنەوەی پەیوەندیی تەلەفۆنییان پێگەیشت خراپتر لەوانە کارایان بوو کە ئاگادارکردنەوەی کورتەنامەیان پێگەیشت.",
+      "هیرشڵایفەر، لیم و تێۆ (2009) گریمانەی سەرلێشێواویی وەبەرهێنەریان تاقیکردەوە: کاتێک کۆمپانیای زیاتر لە ڕۆژێکدا قازانج ڕادەگەیەنن، کاردانەوەی دەستبەجێی نرخ و قەبارە بەرامبەر بە سەرسوڕمانیی قازانجی هەر کۆمپانیایەک لاوازترە و ڕاکێشانی دوای ڕاگەیاندن بەهێزترە. دێلاڤیگنا و پۆلێت نیشانیاندا بۆ ڕاگەیاندنەکانی ڕۆژی هەینی، کاردانەوەی دواخراو 60 لەسەدی کۆی کاردانەوەکەیە لە کاتێکدا لە ڕۆژانی تردا 40 لەسەد بووە.",
+      "باربەر، هوانگ، ئۆدین و شوارتز (2022) لە داتاکانی بەکارهێنەرانی ڕابینهووددا بۆیان دەرکەوت کە تێکڕای قازانجی نائاسایی 20 ڕۆژە بۆ ئەو پشکانەی کە هەر ڕۆژ زۆرترین کڕینیان هەبووە -4.7 لەسەد بووە و پچڕانەکانی ئەپڵیکەیشنەکە، مامەڵەکردن لە پشکە پڕسەرنجەکاندا بە شێوەیەکی ناهاوسەنگ کەمدەکاتەوە. سیکەرمان و هاوکارانی (2016) نیشانیاندا کە چوونەژوورەوەی وەبەرهێنەران بۆ هەژمارەکانیان دوای دابەزینی بازاڕ 9.5 لەسەد کەمدەبێتەوە؛ واتە سەرنج هەڵبژێردراوە و بەپێی کەشوهەوای بازاڕ دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پڕۆتۆکۆڵی بەڕێوەبردنی سەرنج لە چوار چیندا",
+     "t": [
+      "چینی ئاگادارکردنەوە: تەنها ئەو هۆشدارییانە چالاک بمێننەوە کە لە پلانی مامەڵەکردندا دیاریکراون، وەک گەیشتنی نرخ بە ئاستی چوونەژوورەوە یان سنووری زیان. ئاگادارکردنەوە گشتییەکانی هەواڵ و تۆڕە کۆمەڵایەتییەکان لە کاتەکانی مامەڵەکردندا بکوژێنرێنەوە، چونکە تەنانەت ئاگادارکردنەوەی وەڵامنەدراویش کارایی تێکدەدات.",
+      "چینی شاشە: شاشەی جێبەجێکردنی فەرمان لە شاشەی هەواڵ و گفتوگۆ جیا بێت و لە ساتەوەختی تۆمارکردنی فەرماندا هیچ پەنجەرەیەکی تر لەسەری کراوە نەبێت.",
+      "چینی کات: هەواڵەکان لە کاتی جێگیر و بە کۆمەڵدا پێداچوونەوەیان بۆ بکرێت، نەک بەردەوام. دوای هەر پچڕانێکی سەرنج، پێش تۆمارکردنی فەرمان پشوویەکی کورت و خوێندنەوەی لیستی پشکنینی پلان ناچاری بکرێت.",
+      "چینی جێبەجێکردن: لە بازاڕی تەنکی پشووەکاندا، فەرمانی سنووردار (Limit) لە جیاتی فەرمانی بازاڕ و قەبارەی بچووکتر بۆ پۆزیسیۆن، کاریگەریی هەڵەکانی بەهۆی پەلەکردنەوە سنووردار دەکات.",
+      "تۆمارکردن و پێوانەکردن: لە دەفتەری مامەڵەکاندا بۆ هەر بڕیارێک تۆمار بکرێت کە ئایا لە 10 خولەکی پێش ئەوەدا ئاگادارکردنەوەیەک وەرگیراوە؛ دوای چەند هەفتەیەک، ڕێژەی هەڵەی دوو گرووپەکە بەراورد بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی چاوەڕوانکراوی ئاگادارکردنەوەکان بۆ هەژمارێکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، کاتی لەدەستچوو: مامەڵەکارێکی گریمانەیی لە دانیشتنێکی 240 خولەکیدا 40 ئاگادارکردنەوە وەردەگرێت و گەڕانەوەی سەرنج دوای هەر کامیان 30 چرکە (گریمانەیی) دەخایەنێت. کاتی لەدەستچوو 40 × 30 ÷ 60 = 20 خولەکە، واتە 20 ÷ 240 × 100 = 8.3 لەسەدی دانیشتنەکە.",
+      "هەنگاوی 2، تێچووی هەڵە: گریمانە بکە مامەڵەکار ڕۆژانە 20 بڕیاری جێبەجێکردن دەدات، ئەگەری هەڵە بە ئاگادارکردنەوەی کوژاوە 2 لەسەد و بە ئاگادارکردنەوەی کراوە 5 لەسەد بێت و هەر هەڵەیەک بە تێکڕا 40 دۆلار (گریمانەیی) تێچووی هەبێت. جیاوازیی تێچووی چاوەڕوانکراوی ڕۆژانە 20 × (0.05 − 0.02) × 40 = 24 دۆلارە.",
+      "هەنگاوی 3، کاریگەریی کۆکراوە: لە 20 ڕۆژی مامەڵەکردندا ئەم جیاوازییە 24 × 20 = 480 دۆلار دەبێت؛ بۆ هەژمارێکی گریمانەیی 10000 دۆلاری واتە 480 ÷ 10000 × 100 = 4.8 لەسەدی سەرمایە لە مانگێکدا، بەبێ ئەوەی هیچ شیکارییەک هەڵە بووبێت.",
+      "هەنگاوی 4، بۆچی ئەمڕۆ گرانترە: گۆڕانی ڕۆژانەی بیتکۆین لە 22ی کانوونی یەکەم 6.63 لەسەد و گۆڕانی S&P 500 لە 21ی کانوونی یەکەم 0.66 لەسەد بوو؛ ڕێژەی 6.63 ÷ 0.66 = 10.05. کەواتە پچڕانێکی سەرنج بە هەمان قەبارە لە بازاڕی کریپتۆدا لەو جۆرە ڕۆژەدا دەکرێت نزیکەی دە هێندە زیاتر لە بازاڕی پشک نرخەکەی جوڵاندبێت.",
+      "هەنگاوی 5، نزیککردنەوەی جوڵە لە کاتی لەدەستچوودا: ئەگەر جوڵەی 6.63 لەسەدییەکە بە شێوەیەکی یەکسان لە 24 کاتژمێردا دابەش بووبێت (گریمانەی ئاسانکار)، جوڵەی هەر کاتژمێرێک 6.63 ÷ 24 = 0.276 لەسەد و جوڵە لە 20 خولەکی لەدەستچوودا 0.276 × 20 ÷ 60 = 0.092 لەسەد دەبێت؛ بۆ پۆزیسیۆنی گریمانەیی 10000 دۆلاری نزیکەی 10000 × 0.092 ÷ 100 = 9.2 دۆلار. لە کردەدا جوڵەکان یەکسان نین و تێچووی ڕاستەقینە لە خولەکە پڕخێراکاندا زۆر زیاترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کوژاندنەوەی هۆشدارییە گرنگەکان: ئامانج سڕینەوەی هەموو ئاگادارکردنەوەکان نییە؛ هۆشداریی سنووری زیان و ئاستەکانی پلان دەبێت چالاک بمێننەوە، ئەگەرنا مەترسیی کۆنتڕۆڵنەکراو جێگەی سەرلێشێواوییەکە دەگرێتەوە.",
+      "سەرنجی هەڵبژێردراو: ئارەزووی کەمتر سەیرکردنی هەژمار دوای دابەزینی بازاڕ، هەمان ئەو ساتە دەسڕێتەوە کە پێداچوونەوەی مەترسی پێویستە؛ پڕۆتۆکۆڵ دەبێت کاتی پێداچوونەوەی جێگیری هەبێت، نەک بەپێی کەشوهەوا بێت.",
+      "دووکەوتنی پڕسەرنجترین دارایی: بەڵگەکان نیشانی دەدەن کڕینی ئەو پشکانەی کە زۆرترین سەرنجیان ڕاکێشاوە لەگەڵ قازانجی نائاسایی نەرێنیدا بووە؛ ئاگادارکردنەوەی «زۆرترین گەشەی ڕۆژ» پاڵنەری بڕیار نییە.",
+      "جێبەجێکردنی پەلەپەل لە بازاڕی تەنکدا: لە ڕۆژانی پشووەکاندا، فراوانبوونی جیاوازیی کڕین و فرۆشتن و خلیسکانی نرخ، تێچووی هەر هەڵەیەکی بەهۆی پچڕانی سەرنجەوە گەورەتر دەکات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لیستی هۆشدارییە چالاکەکانم بۆ ئاستە دیاریکراوەکانی پلانی مامەڵەکردن سنووردار کردووە.",
+    "ئاگادارکردنەوەکانی هەواڵ و تۆڕە کۆمەڵایەتییەکانم لە کاتەکانی مامەڵەکردندا کوژاندووەتەوە.",
+    "شاشەی جێبەجێکردنی فەرمانم لە شاشەی هەواڵ و گفتوگۆ جیا کردووەتەوە.",
+    "بۆ دوای هەر پچڕانێکی سەرنج، پشوو و خوێندنەوەی لیستی پشکنین پێش فەرمانم دیاری کردووە.",
+    "لە دەفتەری مامەڵەکاندا، وەرگرتنی ئاگادارکردنەوە پێش هەر بڕیارێک تۆمار دەکەم."
+   ],
+   "mistakes": [
+    "وەڵامنەدانەوەی ئاگادارکردنەوە بە یەکسان بە بێکاریگەرییەکەی زانین.",
+    "تۆمارکردنی فەرمانی بازاڕ دەستبەجێ دوای بینینی هەواڵێکی بەپەلە.",
+    "خۆبەدوورگرتن لە بینینی هەژمار دوای دابەزینی بازاڕ و پێداچوونەوەی تەنها لە ڕۆژە باشەکاندا.",
+    "دووکەوتنی لیستی پڕسەرنجترین داراییەکان وەک سەرچاوەی بیرۆکە."
+   ],
+   "terms": [
+    [
+     "Interruption Cost",
+     "تێچووی پچڕانی سەرنج؛ کەمبوونەوەی وردبینی و خێرایی لە کاری سەرەکیدا دوای وەرگرتنی پاڵنەرێکی دەرەکی وەک ئاگادارکردنەوە."
+    ],
+    [
+     "Investor Distraction Hypothesis",
+     "گریمانەی سەرلێشێواویی وەبەرهێنەر؛ هەواڵە پەیوەندی نەبووەکان کاردانەوەی بازاڕ بەرامبەر بە هەواڵە پەیوەندیدارەکان لاواز دەکات."
+    ],
+    [
+     "Selective Attention",
+     "سەرنجی هەڵبژێردراو؛ ئارەزووی وەبەرهێنەر بۆ سەرنجدانی زیاتر بە زانیارییە دڵخۆشکەرەکان و خۆبەدوورگرتن لە زانیارییە ناخۆشەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2117,5 +2291,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:08+00:00"
+  }
  }
 }

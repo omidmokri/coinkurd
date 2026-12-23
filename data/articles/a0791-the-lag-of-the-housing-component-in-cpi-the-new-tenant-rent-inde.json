@@ -388,6 +388,89 @@
      "تورم خدمات بدون انرژی و بدون مسکن که به بازار کار حساس‌تر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Shelter Lag in CPI: New Tenant Rent Index and Services Inflation Forecasting",
+   "dek": "Understand why the CPI shelter component lags behind market rents and how the shelter share in services inflation and its convergence scenario can be quantitatively estimated using the November 2026 CPI table weights.",
+   "sections": [
+    {
+     "h": "Context: Shelter Inflation at 3.7 Percent and the Suspension of the New Tenant Rent Index",
+     "t": [
+      "According to the December 10 report by the U.S. Bureau of Labor Statistics (BLS), headline annual CPI inflation in November was 3.7 percent, and the Shelter index also grew by 3.7 percent year-over-year. Monthly shelter growth reached 0.4 percent following 0.3 percent in October; Owners' Equivalent Rent (OER) rose by 0.3 percent and rent by 0.2 percent. Annual services inflation less energy was recorded at 3.6 percent.",
+      "In the same report, the energy index grew by 13.9 percent and food by 3.4 percent over the year, while CPI excluding food and energy stands at 2.9 percent. On December 9, the Federal Reserve raised the benchmark interest rate target range by a quarter of a percentage point and emphasized that inflation remains elevated; the University of Michigan consumer inflation expectations for December stood at 3.5 percent, following 3.7 percent the previous month.",
+      "Key Forecasting Note: The BLS suspended the publication of the experimental New Tenant Rent Index (R-CPI-NTR) in April 2026, meaning today's analyst lacks the most important official leading indicator for the shelter component and must model the lag logic independently. The 10-year yield is at 5.02 percent, and any services inflation forecast error directly impacts interest rate expectations; the Dollar Index at 106.16 points is 7.85 percent higher than a year ago, and the S&P 500 closed at 7349.16 points."
+     ]
+    },
+    {
+     "h": "Concept: Why CPI Shelter Lags Behind Market Rents",
+     "t": [
+      "The CPI rent index measures all rents: new contracts, renewals, and rents in the middle of a lease term. However, the new tenant index captures only the first observation after a fresh tenant enters a sample unit. Because most contracts are annual, changes in market rent are transmitted to the total rent inventory only upon renewal or tenant turnover.",
+      "Furthermore, each sample rent unit in the CPI is priced once every six months, and the monthly change is derived from the six-month change; this methodology introduces additional smoothing. The result is a \"distributed lag\": CPI rent is a weighted average of market rent changes from past quarters.",
+      "Owners' Equivalent Rent is constructed from the same rent data and, with a weight of 25.892 versus 7.713 for rent, accounts for approximately 73.49 percent of the shelter weight; therefore, the rent lag is effectively the total shelter lag."
+     ]
+    },
+    {
+     "h": "Research Evidence: New Rents Contain Information on Future CPI",
+     "t": [
+      "Adams, Loewenstein, Montag, and Verbrugge (2024) in the American Economic Review: Insights showed that the CPI rent index often diverges from alternative measures of rent inflation, and this discrepancy is primarily explained by differences in rent growth for new tenants relative to all tenants. Their practical finding is that new tenant rent inflation contains information regarding future rent inflation for all tenants.",
+      "Ambrose, Coulson, and Yoshida (2015) in the Review of Economics and Statistics constructed quarterly indices using a weighted \"repeat rent\" estimator and demonstrated that following the onset of the housing crisis in 2007, rents declined in many cities, while the divergence between their index and the BLS index stemmed from sampling methodology and index construction. The shared message of both studies: index divergence is not measurement error, but rather a difference in scope and timing that can be modeled.",
+      "Because the new tenant index was published with a one-quarter lag and is now discontinued, the analyst must either rely on private market rent indices or use a simplified pass-through model; in both cases, forecasting uncertainty is higher than during the period when official data was published."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Services into Shelter and \"Supercore\"",
+     "t": [
+      "Divide services less energy into two components using the relative weights of Table 1: shelter and remaining services (Supercore). Shelter weight in services = shelter weight ÷ services less energy weight.",
+      "Derive implied inflation for remaining services from the difference between total services inflation and the shelter contribution; this figure is more sensitive to wage stickiness.",
+      "For the shelter component, construct convergence scenarios: if new rents have decelerated, CPI shelter will move toward them over several quarters rather than all at once.",
+      "Annualize recent monthly growth and compare it with 12-month inflation: if the annualized monthly rate is higher than annual inflation, the trend is accelerating rather than converging."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Shelter's Share in Services Inflation and a Convergence Scenario",
+     "t": [
+      "Step 1, weight: The share of shelter in services less energy is 58.55 percent. Step 2, implied inflation of remaining services: the product of weight and services inflation is 216.64, the shelter contribution is 130.36, and the remaining services weight is 24.946; thus, the annual inflation of remaining services is estimated at approximately 3.46 percent (approximate, as weights correspond to October).",
+      "Step 3, acceleration: The recent 0.4 percent monthly shelter growth translates to a simple annualized rate of 4.8 percent, which is higher than the 12-month inflation of 3.7 percent; the same calculation yields 3.6 for OER and 2.4 percent for rent. This means the monthly acceleration originates from OER, not rent.",
+      "Step 4, pass-through pattern (hypothetical): If all contracts are 12-month and evenly distributed, and market rent changes by 5 percent overnight, after 3 months only 1.25 percent and after 6 months 2.5 percent of it is reflected in total rent, with complete pass-through taking 12 months.",
+      "Step 5, scenario (hypothetical): If shelter inflation converges over the coming year to the current rent inflation level of 3.0 percent, and remaining services remain at 3.46 percent, services less energy inflation reaches 3.19 percent; this 0.41 percentage point decline equals the product of the 0.7 percentage point drop in shelter inflation and its 58.55 percent share; meaning each percentage point of shelter deceleration brings services inflation down by about 0.59 points."
+     ]
+    },
+    {
+     "h": "Execution Risks and Mistakes to Avoid",
+     "t": [
+      "The suspension of the new tenant index means any shelter component forecast now relies on unofficial data or simplified assumptions; report the error band explicitly.",
+      "Relative weights are not static, and the above decomposition is approximate; furthermore, annualizing one month of data magnifies seasonal noise and revisions.",
+      "Shelter convergence to market rents does not guarantee that services inflation will decline if remaining services accelerate; monitor the two components separately. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have separated the shelter component from remaining services.",
+    "You have compared annualized monthly growth with 12-month inflation.",
+    "You have identified the new rent data source given the suspension of its official publication.",
+    "You have constructed the convergence scenario with a multi-quarter horizon rather than a one-time adjustment.",
+    "You have examined the impact of OER and rent separately."
+   ],
+   "mistakes": [
+    "Directly comparing the market rent index with CPI rent without accounting for the lag.",
+    "Concluding from one month of growth and annualizing it without caution.",
+    "Assuming that declining shelter inflation alone will drive down services inflation.",
+    "Ignoring the large weight of Owners' Equivalent Rent within shelter."
+   ],
+   "terms": [
+    [
+     "New Tenant Rent Index",
+     "The BLS experimental index that measures only the rent of the first observation following a new tenant's arrival."
+    ],
+    [
+     "Owners' Equivalent Rent",
+     "The rent that an owner-occupant would receive if they were to rent out their home; the largest component of shelter in the CPI."
+    ],
+    [
+     "Supercore Inflation",
+     "Services inflation excluding energy and excluding shelter, which is more sensitive to the labor market."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2087,5 +2170,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:48+00:00"
+  }
  }
 }

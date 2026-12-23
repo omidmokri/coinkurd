@@ -445,6 +445,170 @@
      "شرط‌بندی با کسری از کسر Kelly، برای مبادلهٔ بخشی از رشد با امنیت بیشتر."
     ]
    ]
+  },
+  "en": {
+   "title": "Pre-determined position sizing strategies to reduce emotional intervention",
+   "dek": "Learn how to determine position size before entry using fixed fractional risk, volatility scaling, and the Kelly criterion, so that fear and overconfidence do not dictate decisions at the moment of execution.",
+   "sections": [
+    {
+     "h": "Context: Fourteen days of extreme fear and forced leveraged selling",
+     "t": [
+      "The crypto Fear & Greed Index has been below 10 every day from December 4 to 17; the previous longest single-digit streak lasted only eight days, from June 14 to 21, 2022. In the same interval, Bitcoin ETFs saw over $1 billion in outflows across five sessions. Bitcoin is now at $48033.77 as of the December 22 close, with an 8.41% weekly gain and a -21.6% monthly change; volatility that makes real-time decision-making highly emotional.",
+      "In the US stock market, margin debt fell by $87.6 billion in November to $1.36 trillion; the largest one-month dollar decline in FINRA records. The VIX index closed at about 26 on December 10 and is now at 17.0. Forced leveraged selling is a clear example of a position size that was not properly determined before entry and was instead determined by the market for the trader."
+     ]
+    },
+    {
+     "h": "Concept: Pre-commitment in position sizing",
+     "t": [
+      "Pre-determining position size means that the sizing rule, stop-loss, and risk ceiling are written down before entry in a calm state and automated as much as possible, leaving no room for mental bargaining at the moment of execution. The three common templates are: fixed fraction of capital at risk, inverse volatility scaling, and a fraction of the Kelly criterion.",
+      "The primary goal of these rules is to curb three biases: the Disposition Effect, i.e., selling winners early and holding losers, named by Shefrin and Statman in 1985; escalation of commitment to a previous decision after a loss; and overconfidence after a few successful trades."
+     ]
+    },
+    {
+     "h": "Research evidence: Automated commitment, overconfidence, and total risk",
+     "t": [
+      "Fischbacher, Hoffmann, and Schudy (2017, Review of Financial Studies) showed in a controlled experiment that automated selling tools (stop-loss and take-profit) significantly reduce the disposition effect, but 'reminders' of a selling plan have no such effect. Their causal conclusion: the possibility of pre-commitment to automated selling in a loss reduces bias; meaning writing a rule is not enough, it must be implemented.",
+      "Barber and Odean (2001), using data from over 35,000 households, showed that men trade 45% more than women, and trading reduces their net annual return by 2.65 percentage points, compared to 1.72 percentage points for women. Gervais and Odean (2001) explained that a trader attributes an excessive share of successes to their own ability and therefore becomes overconfident.",
+      "Staw (1976), in an experiment with 240 management students, showed that individuals allocated the most resources to the same previous path when they were personally responsible for a negative outcome; the behavioral equivalent of 'adding to a losing position'. MacLean, Thorp, and Ziemba (2010) also warned that the Kelly criterion can be very risky in the short term and one should never bet more than it; because by exceeding it, risk rises and long-term growth decreases. Busseti, Ryu, and Boyd (2016) added the drawdown probability constraint directly to the Kelly problem."
+     ]
+    },
+    {
+     "h": "Analytical framework: The pre-trading session sizing rulebook",
+     "t": [
+      "Write the risk of each trade as a fixed percentage of capital and derive the size by dividing the risk amount by the stop-loss distance, not from a sense of certainty.",
+      "Register the stop-loss as a real order simultaneously with entry; empirical evidence shows automated tools have an effect, while reminders do not.",
+      "Prepare the volatility scaling table before the session so that the size automatically shrinks on high-volatility days.",
+      "If using Kelly, base it on a fraction of it (e.g., half), because the estimate of win probability always contains error.",
+      "Write the 'no adding to a losing position' rule and the daily trade count ceiling; both directly counter escalation of commitment and overtrading."
+     ]
+    },
+    {
+     "h": "Example on today's data: Fixed size, volatility scale, and losing streak",
+     "t": [
+      "Step 1, fixed fraction on Bitcoin: Hypothetical account of $10,000 and 1% risk, i.e., $100. A hypothetical stop-loss 5% below the $48033.77 close is placed at 45632.08, and the risk per Bitcoin is $2401.69. The allowed size is 0.04164 Bitcoin and its nominal value is about $2000, i.e., 20% of the account.",
+      "Step 2, volatility scaling on S&P 500: A hypothetical base nominal value of $5000 is defined at a reference VIX of 20. With today's VIX of 17.0, the size would be $5882.35, and with the VIX of about 26 on December 10, it would be $3846.15; a 34.62% difference that the rule, not emotion, has determined.",
+      "Step 3, Kelly and estimation error: With a hypothetical win probability of 0.55 and a hypothetical profit-to-loss ratio of 1.5, the Kelly fraction is 0.25 and half of it is 0.125. If the actual probability is 0.50, the correct Kelly is 0.1667; meaning the calculated full fraction is 1.5 times the correct value and falls into a region where risk is high and growth is low.",
+      "Step 4, sequence of ten consecutive losses: With 1% risk, capital reaches 0.9044 of the initial amount, i.e., a 9.56% drawdown. With 5% risk, it reaches 0.5987 and a 40.13% drawdown, and to recover it, a 67.03% gain is required; pressure that multiplies the probability of an emotional decision."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A stop-loss in a shallow market may be filled with slippage; the actual risk of each trade can be higher than the planned 1%, so leave a margin of safety in size calculation.",
+      "A rule that changes in the middle of a session is no longer pre-commitment. Full Kelly with an optimistic estimate creates the same excessive leverage that the margin debt forced selling wave showed.",
+      "Review sizing rules periodically and outside of trading hours, not after a large loss. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written the risk percentage of each trade and the daily risk ceiling before the session.",
+    "I have calculated the size by dividing the risk amount by the stop-loss distance.",
+    "The stop-loss has been registered as a real order, not just in the mind.",
+    "I have taken today's volatility scaling coefficient from the pre-prepared table.",
+    "I have reread the rule of not adding to a losing position."
+   ],
+   "mistakes": [
+    "Increasing size after a few consecutive wins due to personal confidence.",
+    "Moving the stop-loss in the hope of a price reversal.",
+    "Using full Kelly with a win probability estimated from a small sample.",
+    "Overtrading on high-emotion days which reduces net return."
+   ],
+   "terms": [
+    [
+     "Pre-commitment",
+     "Pre-commitment to a rule whose execution at the moment of decision does not depend on willpower, such as an automated stop-loss order."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell winning positions early and hold losing positions."
+    ],
+    [
+     "Fractional Kelly",
+     "Betting with a fraction of the Kelly fraction, to trade a portion of growth for greater security."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پێشوەختە دیاریکردنی قەبارەی پۆزیشن بۆ کەمکردنەوەی دەستێوەردانی سۆزداری",
+   "dek": "فێربن چۆن بە بەکارهێنانی ڕێژەی جێگیری مەترسی، پێوانەکردن بەپێی گۆڕانکاری (نوسان) و ڕێژەی Kelly، قەبارەی پۆزیشن پێش چوونەژوورەوە دیاری بکەن بۆ ئەوەی ترس و متمانەی زیاد لە پێویست لە کاتی جێبەجێکردندا بڕیار نەدەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: چواردە ڕۆژ لە ترسی توند و فرۆشتنی ناچاری بە قەرز",
+     "t": [
+      "پێوەرەکانی ترس و تەمای دراوە دیجیتاڵییەکان لە ٤ تا ١٧ی کانوونی یەکەم هەموو ڕۆژێک لە خوار ١٠ بووە؛ درێژترین ماوەی تاکە ژمارەی پێشوو تەنها هەشت ڕۆژ بوو، لە ١٤ تا ٢١ی حوزەیرانی ٢٠٢٢. لەم ماوەیەدا سندوقەکانی ETFی بیتکۆین لە پێنج دانیشتندا زیاتر لە ١ ملیار دۆلار دەرچوونی سەرمایەیان هەبوو. ئێستا بیتکۆین بە داخستنی ٤٨٠٣٣.٧٧ دۆلار لە ٢٢ی کانوونی یەکەم، ٨.٤١٪ گەشەی هەفتانە و گۆڕانکاری مانگانەی -٢١.٦٪ی هەیە؛ گۆڕانکارییەک کە بڕیاردانی لەناکاو زۆر سۆزداری دەکات.",
+      "لە بازاڕی پشکەکانی ئەمریکا قەرزی مارجین لە مانگی تشرینی دووەمدا ٨٧.٦ ملیار دۆلار کەمی کرد و گەیشتە ١.٣٦ تریلیۆن دۆلار؛ گەورەترین دابەزینی دۆلاری لە ماوەی یەک مانگدا لە تۆمارەکانی FINRA. پێوەری VIX لە ١٠ی کانوونی یەکەم نزیکەی ٢٦ داخرا و ئێستا لەسەر ١٧.٠یە. فرۆشتنی ناچاری بە قەرز نموونەیەکی ڕوونی قەبارەی پۆزیشنە کە پێش چوونەژوورەوە بە دروستی دیاری نەکراوە و بازاڕ بۆ بازرگانەکەی دیاری کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: پێشوەختە پابەندبوون (Pre-commitment) لە قەبارەی پۆزیشن",
+     "t": [
+      "پێشوەختە دیاریکردنی قەبارەی پۆزیشن واتە یاسای قەبارە، سنووری زیان و سەقفی مەترسی پێش چوونەژوورەوە و لە دۆخێکی ئارامدا بنووسرێت و تا دەکرێت ئۆتۆماتیکی بکرێت، بۆ ئەوەی لە کاتی جێبەجێکردندا جێگەیەک بۆ دانوستانی مێشکی نەمێنێت. سێ شێوازی باو بریتین لە: ڕێژەی جێگیر لە سەرمایەی مەترسیدار، پێوانەکردنی پێچەوانە لەگەڵ گۆڕانکاری، و بەشێک لە پێوەری Kelly.",
+      "ئامانجی سەرەکی ئەم یاسایانە کۆنترۆڵکردنی سێ لایەنگرییە: کاریگەری ئارەزوو (Disposition Effect)، واتە فرۆشتنی زووی قازانجەکان و هێشتنەوەی زیانەکان کە Shefrin و Statman لە ١٩٨٥ ناویان لێنا؛ توندکردنی پابەندبوون بە بڕیاری پێشوو دوای زیان؛ و متمانەی زیاد لە پێویست دوای چەند مامەڵەیەکی سەرکەوتوو."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پابەندبوونی ئۆتۆماتیکی، متمانەی زیاد لە پێویست و مەترسی گشتی",
+     "t": [
+      "Fischbacher، Hoffmann و Schudy (٢٠١٧، Review of Financial Studies) لە تاقیکردنەوەیەکی کۆنترۆڵکراودا نیشانیاندا ئامێری فرۆشتنی ئۆتۆماتیکی (سنووری زیان و سنووری قازانج) کاریگەری ئارەزوو بە شێوەیەکی بەرچاو کەم دەکاتەوە، بەڵام «بیرخستنەوەی» پلانی فرۆشتن هیچ کاریگەرییەکی وای نییە. ئەنجامی لێکەوتەییان: ئەگەری پابەندبوونی پێشوەختە بە فرۆشتنی ئۆتۆماتیکی لە کاتی زیاندا، لایەنگری کەم دەکاتەوە؛ واتە نووسینی یاسا بەس نییە و دەبێت جێبەجێ بکرێت.",
+      "Barber و Odean (٢٠٠١) بە داتای زیاتر لە ٣٥,٠٠٠ خێزان نیشانیاندا پیاوان ٤٥٪ زیاتر لە ژنان مامەڵە دەکەن و مامەڵەکردن قازانجی پوختی ساڵانەیان ٢.٦٥ یەکەی سەدی کەم دەکاتەوە، بەرامبەر بە ١.٧٢ یەکەی سەدی بۆ ژنان. Gervais و Odean (٢٠٠١) ڕوونیان کردەوە بازرگان بەشێکی زۆری سەرکەوتنەکان دەبەستێتەوە بە توانای خۆی و بەو هۆیەوە متمانەی زیاد لە پێویست پەیدا دەکات.",
+      "Staw (١٩٧٦) لە تاقیکردنەوەیەکدا لەگەڵ ٢٤٠ خوێندکاری بەڕێوەبردن نیشانی دا کەسەکان کاتێک بە شێوەیەکی کەسی بەرپرسیاری دەرەنجامی نەرێنی بوون، زۆرترین سەرچاوەیان تەرخان کرد بۆ هەمان ڕێڕەوی پێشوو؛ هاوتای ڕەفتاری «زیادکردن بۆ پۆزیشنی زیانبەخش». MacLean، Thorp و Ziemba (٢٠١٠) هەروەها هۆشدارییان دا کە پێوەری Kelly لە کورتخایەندا دەکرێت زۆر مەترسیدار بێت و هەرگیز نابێت زیاتر لەوە بەشداری تێدا بکرێت؛ چونکە بە تێپەڕاندنی، مەترسی بەرز دەبێتەوە و گەشەی درێژخایەن کەم دەبێتەوە. Busseti، Ryu و Boyd (٢٠١٦) مەرجی ئەگەری دابەزینی سەرمایەیان ڕاستەوخۆ بۆ کێشەی Kelly زیاد کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەفتەری یاساکانی قەبارە پێش دانیشتنی مامەڵە",
+     "t": [
+      "مەترسی هەر مامەڵەیەک بە شێوەی ڕێژەی سەدی جێگیر لە سەرمایە بنووسن و قەبارەکە لە دابەشکردنی بڕی مەترسی بەسەر مەودای سنووری زیاندا بەدەست بهێنن، نەک لە هەستی دڵنیایی.",
+      "سنووری زیان هاوکات لەگەڵ چوونەژوورەوە بە شێوەی فەرمانی ڕاستەقینە تۆمار بکەن؛ بەڵگەی ئەزموونی نیشانی دەدات ئامێری ئۆتۆماتیکی کاریگەری هەیە و بیرخەرەوە نییە.",
+      "خشتەی پێوانەکردن بەپێی گۆڕانکاری پێش دانیشتنەکە ئامادە بکەن بۆ ئەوەی لە ڕۆژە پڕ گۆڕانکارییەکاندا قەبارەکە بە خۆکاری بچووک ببێتەوە.",
+      "ئەگەر لە Kelly بەکاردەهێنن، بەشێک لەوە (بۆ نموونە نیوەی) بکەنە بنەما، چونکە خەمڵاندنی ئەگەری بردنەوە هەمیشە هەڵەی تێدایە.",
+      "یاسای «زیادکردن قەدەغەیە بۆ پۆزیشنی زیانبەخش» و سەقفی ژمارەی مامەڵە لە ڕۆژێکدا بنووسن؛ هەردووکیان ڕاستەوخۆ ڕووبەڕووی توندکردنی پابەندبوون و زۆر مامەڵەکردن دەبنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی جێگیر، پێوانەی گۆڕانکاری و زنجیرەی زیان",
+     "t": [
+      "هەنگاوی ١، ڕێژەی جێگیر لەسەر بیتکۆین: هەژماری گریمانەیی ١٠,٠٠٠ دۆلار و مەترسی ١٪، واتە ١٠٠ دۆلار. سنووری زیانی گریمانەیی ٥٪ لە خوار داخستنی ٤٨٠٣٣.٧٧ دۆلار، لە ٤٥٦٣٢.٠٨ دادەنرێت و مەترسی هەر بیتکۆینێک ٢٤٠١.٦٩ دۆلارە. قەبارەی ڕێگەپێدراو ٠.٠٤١٦٤ بیتکۆینە و بەهای ئەسمییەکەی نزیکەی ٢٠٠٠ دۆلارە، واتە ٢٠٪ی هەژمارەکە.",
+      "هەنگاوی ٢، پێوانە بە گۆڕانکاری لەسەر S&P 500: بەهای ئەسمیی بنەڕەتی گریمانەیی ٥٠٠٠ دۆلار لە VIXی سەرچاوەی گریمانەیی ٢٠ دیاری کراوە. بە VIXی ئەمڕۆ ١٧.٠ قەبارەکە ٥٨٨٢.٣٥ دۆلار و بە VIXی نزیکەی ٢٦ی ڕۆژی ١٠ی کانوونی یەکەم، ٣٨٤٦.١٥ دۆلار دەبوو؛ جیاوازییەکی ٣٤.٦٢٪ کە یاسا، نەک سۆز، دیاری کردووە.",
+      "هەنگاوی ٣، Kelly و هەڵەی خەمڵاندن: بە ئەگەری بردنەوەی گریمانەیی ٠.٥٥ و ڕێژەی قازانج بە زیانی گریمانەیی ١.٥، ڕێژەی Kelly یەکسانە بە ٠.٢٥ و نیوەکەی ٠.١٢٥ە. ئەگەر ئەگەری ڕاستەقینە ٠.٥٠ بێت، Kelly بە دروستی ٠.١٦٦٧ە؛ واتە ڕێژەی تەواوی ژمێردراو ١.٥ هێندەی بڕی دروستە و لە ناوچەیەکدا جێگیر دەبێت کە مەترسی بەرز و گەشە کەمە.",
+      "هەنگاوی ٤، زنجیرەی دە زیانی یەک لە دوای یەک: بە مەترسی ١٪، سەرمایە دەگاتە ٠.٩٠٤٤ی بڕی سەرەتایی، واتە ٩.٥٦٪ دابەزین. بە مەترسی ٥٪ دەگاتە ٠.٥٩٨٧ و دابەزینی ٤٠.١٣٪ و بۆ قەرەبووکردنەوەی ٦٧.٠٣٪ قازانج پێویستە؛ فشارێک کە ئەگەری بڕیاری سۆزداری چەند هێندە دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "سنووری زیان لە بازاڕی کەم قووڵاییدا لەوانەیە بە خلیسکان پڕ ببێتەوە؛ مەترسی ڕاستەقینەی هەر مامەڵەیەک دەکرێت لە ١٪ی پلاندانراو زیاتر بێت، بۆیە لە ژماردنی قەبارەدا حاشییەی دڵنیایی دابنێن.",
+      "یاسایەک کە لە ناوەڕاستی دانیشتنەکەدا بگۆڕێت ئیتر پێشوەختە پابەندبوون نییە. Kellyی تەواو بە خەمڵاندنی گەشبینانە، هەمان قەرزی زیاد لە پێویست دروست دەکات کە شەپۆلی فرۆشتنی ناچاری قەرزی مارجین نیشانی دا.",
+      "یاساکانی قەبارە بە شێوەی خولی و لە دەرەوەی کاتەکانی مامەڵە پێداچوونەوەیان بۆ بکەن، نەک دوای زیانێکی گەورە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی سەدی مەترسی هەر مامەڵەیەک و سەقفی مەترسی ڕۆژانەم پێش دانیشتنەکە نووسیوە.",
+    "قەبارەکەم لە دابەشکردنی بڕی مەترسی بەسەر مەودای سنووری زیاندا ژماردووە.",
+    "سنووری زیان بە شێوەی فەرمانی ڕاستەقینە تۆمار کراوە، نەک تەنها لە مێشکدا.",
+    "کۆفیسیێنتی پێوانەی گۆڕانکاری ئەمڕۆم لە خشتەی پێشوەختە ئامادەکراو وەرگرتووە.",
+    "یاسای زیادنەکردن بۆ پۆزیشنی زیانبەخشم خوێندووەتەوە."
+   ],
+   "mistakes": [
+    "گەورەکردنی قەبارە دوای چەند بردنەوەیەکی یەک لە دوای یەک بەهۆی دڵنیایی کەسی.",
+    "گواستنەوەی سنووری زیان بە هیوای گەڕانەوەی نرخ.",
+    "بەکارهێنانی Kellyی تەواو بە ئەگەری بردنەوەی خەمڵێنراو لە نموونەی بچووک.",
+    "زۆر مامەڵەکردن لە ڕۆژە پڕ سۆزەکاندا کە قازانجی پوخت کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Pre-commitment",
+     "پابەندبوونی پێشوەختە بە یاسایەک کە جێبەجێکردنی لە کاتی بڕیاردا بە ویستەوە بەند نییە، وەک فەرمانی سنووری زیانی ئۆتۆماتیکی."
+    ],
+    [
+     "Disposition Effect",
+     "ئارەزووی فرۆشتنی زووی پۆزیشنە قازانجدارەکان و هێشتنەوەی پۆزیشنە زیانبەخشەکان."
+    ],
+    [
+     "Fractional Kelly",
+     "بەشداریکردن بە بەشێک لە ڕێژەی Kelly، بۆ ئاڵوگۆڕی بەشێک لە گەشە لەگەڵ ئاسایشی زیاتر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2209,5 +2373,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:47+00:00"
+  }
  }
 }

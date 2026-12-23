@@ -365,6 +365,180 @@
      "زیان‌گریزی؛ وزن بیشتر زیان نسبت به سود هم‌اندازه که می‌تواند به ریسک‌پذیری برای جبران زیان بینجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "Systematic trade review strategies for identifying destructive patterns",
+   "dek": "Training on quantifying trade reviews: Learn how to tag trades based on the 'pre-entry state', calculate the expected value of each segment separately, and use simple statistical testing to determine if a performance drop after a loss is a real pattern or just sample noise.",
+   "sections": [
+    {
+     "h": "Context: The month that pushed the trader to the next trade after a loss",
+     "t": [
+      "According to site data, Bitcoin closed at $48,033.77 on December 22; with a daily change of 6.63%, but a monthly drop of -21.6% and an annual drop of -45.8%. As reported by Trade Brains, the Binance BTC/USDT perpetual contract fell from $58,900 on December 2 to $45,474 on December 4; a 22.8% drop in two days.",
+      "According to Cointribune, the liquidation of Bitcoin long positions reached $9.97 billion since the beginning of the fourth quarter, more than three times the $3.09 billion of the previous quarter; however, after the latest crash, open interest increased by 9%. This means a portion of the market re-entered with leverage after a heavy loss.",
+      "According to Crypto Briefing, the Fear and Greed Index remained below 10 for 14 consecutive days, and Bitcoin jumped nearly 8% in one day. Such an environment is a natural laboratory for destructive patterns: loss recovery, position sizing up, and unplanned entry."
+     ]
+    },
+    {
+     "h": "Concept: Conditional review instead of total average",
+     "t": [
+      "Systematic review means evaluating performance not as a total number, but broken down by 'pre-entry state': after a profit, after a loss, after several consecutive losses, at specific hours, or after news. The destructive pattern hides where the total average has combined it with good trades.",
+      "A better unit of measurement is 'R', meaning profit or loss divided by planned risk. The expected value of each segment is equal to the win rate multiplied by the average win minus the loss rate multiplied by the average loss. If the expected value of a segment is negative and persistent, that segment is a destructive pattern, not bad luck.",
+      "The second step is testing: the difference in win rates of two segments must be compared with sampling error. The Two-Proportion Z-Test shows whether the observed difference is larger than random fluctuation or not."
+     ]
+    },
+    {
+     "h": "Research evidence: Morning loss, afternoon risk",
+     "t": [
+      "Coval and Shumway (2005) in the Journal of Finance, using data from Chicago proprietary traders, showed that these traders are highly loss-averse and, to recover morning losses, regularly accept higher-than-average risk in the afternoon; the market also distinguishes these risk-seeking trades from informed trades.",
+      "Liu et al. (2010) in Management Science, using Taiwan index options market data, found a strong positive relationship between the outcome of previous trades and subsequent risk-taking: traders take higher-than-average risk in the afternoon after a morning profit. Thus, both profit and loss can distort subsequent behavior.",
+      "Barber and Odean (2001), using data from over 35,000 households, showed that men trade 45% more than women, and trading reduces the net returns of men by 2.65 percentage points annually and women by 1.72 percentage points. Gervais and Odean (2001) explained that because a trader attributes a large share of success to themselves, they suffer from overconfidence.",
+      "Fischbacher et al. (2017) showed in an experiment that automated selling tools (stop-loss and take-profit) significantly reduce the disposition effect, but mere reminders of the plan do not; meaning, pre-commitment is more effective than a reminder."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four-layer review protocol",
+     "t": [
+      "Pre-outcome tagging: For every trade, record the previous state (after profit, after loss), setup, time, and risk size at entry so that the review is not contaminated by hindsight bias.",
+      "Conditional expected value: For each tag, calculate the win rate, average R of wins and losses, and the expected value separately, and mark the negative segments.",
+      "Significance testing: Evaluate the difference of each segment from the rest using the two-proportion test; as long as the statistic is less than the critical value, call the result a 'hypothesis', not a 'proof'.",
+      "Commitment rule: For a confirmed pattern, set a mechanical rule, such as stopping after two consecutive losses or keeping the risk size constant; evidence shows that an automated mechanism is more effective than a reminder.",
+      "Perform the review periodically and with a pre-determined sample size, not immediately after a bad day; emotional review is itself a destructive pattern."
+     ]
+    },
+    {
+     "h": "Example on today's data: Hypothetical journal of 200 trades in the Bitcoin drop month",
+     "t": [
+      "Step 1 (Conditional win rate): In the hypothetical journal, out of 120 trades after a profitable or neutral day, 54 trades were winners, and out of 80 trades after a loss, 28 trades. The win rates of the two segments are 0.45 and 0.35.",
+      "Step 2 (Expected value): If in the normal segment the hypothetical average win is 1.6R and the loss is 1R, the expected value is 0.17R. In the post-loss segment, closing profits early and moving the stop-loss has brought the average win to 1.3R and the loss to 1.2R, and the expected value has become -0.325R.",
+      "Step 3 (Pattern cost): 80 trades with an expectation of -0.325R means -26R; with a hypothetical risk of $100 for each R, this pattern has cost $2,600.",
+      "Step 4 (Cumulative ratio): The total win ratio is 0.41, and the variance of the difference between the two ratios is calculated as 0.00504.",
+      "Step 5 (Z-statistic): With the square root of 0.00504 equal to 0.071, the statistic is 1.41, which is less than the critical value of 1.96 at the 5% level. So with this sample, the difference in win rate is not yet proven; however, the negative expected value and the pattern recorded in research are sufficient reason to continue recording and testing the stop rule."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Over-segmentation creates a false pattern: With dozens of tags, some differences appear significant purely by chance. Limit and pre-determine the number of tests.",
+      "Market regime is confused with personal behavior: In a month where Bitcoin changed by -21.6%, the drop in win rate may be caused by the market, not the trader's psychology; compare segments under similar market conditions.",
+      "Incomplete recording or recording after the outcome invalidates the entire review; the tag must be recorded before the trade is closed.",
+      "The journal numbers in this example are hypothetical and are not a prescription for any real account. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For every trade, I have recorded the pre-entry state at the time of entry.",
+    "I have calculated the expected value separately for post-profit and post-loss.",
+    "I have measured the difference between segments with statistical testing and not by feeling.",
+    "For the confirmed pattern, I have set a mechanical and automated rule.",
+    "I have pre-determined the review time and the necessary sample size."
+   ],
+   "mistakes": [
+    "Judging the system only by the total average and without separating the state.",
+    "Increasing volume to recover a previous loss, the same behavior seen in professional traders.",
+    "Drawing conclusions from small differences in a small sample.",
+    "Relying on reminders instead of an automated mechanism."
+   ],
+   "terms": [
+    [
+     "Expectancy (R)",
+     "Expected value in terms of risk unit; win rate multiplied by average win minus loss rate multiplied by average loss."
+    ],
+    [
+     "Two-Proportion Z-Test",
+     "Test for comparing two win rates with cumulative sampling error."
+    ],
+    [
+     "Loss Aversion",
+     "Loss aversion; the greater weight of a loss compared to an equal-sized profit, which can lead to risk-taking to recover the loss."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پێداچوونەوەی سیستەماتیکی مامەڵەکان بۆ ناسینەوەی نەخشە زیانبەخشەکان",
+   "dek": "فێربوونی پێوانەکردنی پێداچوونەوەی مامەڵەکان: فێرببن چۆن مامەڵەکان لەسەر بنەمای «دۆخی پێش چوونەژوورەوە» تاگ بکەن، ئومێدی بیرکاریانەی هەر بەشێک بە جیا هەژمار بکەن و بە تاقیکردنەوەیەکی سادەی ئاماری دەستنیشانی بکەن کە ئایا دابەزینی ئاستی کارایی دوای زیان، نەخشەیەکی ڕاستەقینەیە یان تەنها ڕێکەوتێکی نموونەییە.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: ئەو مانگەی کە زیان، مامەڵەکارەکەی بۆ مامەڵەی داهاتوو پاڵ پێوەنا",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، بیتکۆین لە ٢٢ی کانوونی یەکەم لە ٤٨٠٣٣.٧٧ دۆلار داخرا؛ بە گۆڕانکاری ڕۆژانەی ٦.٦٣%، بەڵام دابەزینی مانگانەی -٢١.٦% و ساڵانەی -٤٥.٨%. بەپێی ڕاپۆرتی Trade Brains، گرێبەستی بەردەوامی BTC/USDT لە بایننس لە ٥٨,٩٠٠ دۆلار لە ٢ی کانوونی یەکەم گەیشتە ٤٥,٤٧٤ دۆلار لە ٤ی کانوونی یەکەم؛ دابەزینێکی ٢٢.٨ لەسەدی لە دوو ڕۆژدا.",
+      "بەپێی ڕاپۆرتی Cointribune، لیکوێدبوونی پۆزیسیۆنەکانی کڕینی بیتکۆین لە سەرەتای وەرزی چوارەم گەیشتە ٩.٩٧ ملیار دۆلار، زیاتر لە سێ هێندەی ٣.٠٩ ملیار دۆلاری وەرزی پێشوو؛ لەگەڵ ئەوەشدا دوای دواین دابەزین، پۆزیسیۆنە کراوەکان ٩% زیادی کرد. واتە بەشێک لە بازاڕ دوای زیانی قورس، دیسان بە قەرز (Leverage) چووەتە بازاڕەوە.",
+      "بەپێی ڕاپۆرتی Crypto Briefing، پێوەرەی ترس و تەمایی ١٤ ڕۆژی بەدوای یەک لە خوار ١٠ مایەوە و بیتکۆین لە یەک ڕۆژدا نزیکەی ٨% بەرزبووەوە. ئەم جۆرە ژینگەیە، تاقیگەیەکی سروشتیی نەخشە زیانبەخشەکانە: قەرەبووکردنەوەی زیان، گەورەکردنی قەبارە و چوونەژوورەوە بەبێ بەرنامە."
+     ]
+    },
+    {
+     "h": "چەمک: پێداچوونەوەی مەرجدار لە جیاتی تێکڕای گشتی",
+     "t": [
+      "پێداچوونەوەی سیستەماتیک واتە پێوانەکردنی کارایی نەک وەک ژمارەیەکی گشتی، بەڵکو بە جیاکردنەوەی «دۆخی پێش چوونەژوورەوە»: دوای قازانج، دوای زیان، دوای چەند زیانێکی بەدوای یەک، لە کاتژمێرە دیاریکراوەکان یان دوای هەواڵەکان. نەخشە زیانبەخشەکە لەوێدا خۆی حەشار دەدات کە تێکڕای گشتی لەگەڵ مامەڵە باشەکان تێکەڵی کردووە.",
+      "یەکەی پێوانەکردنی باشتر «R»ـە، واتە قازانج یان زیان دابەش بەو مەترسییەی کە پلانی بۆ دانراوە. ئومێدی بیرکاریانەی هەر بەشێک یەکسانە بە ڕێژەی بردنەوە لێکدانی تێکڕای بردنەوە کەمکردنەوەی ڕێژەی دۆڕاندن لێکدانی تێکڕای دۆڕاندن. ئەگەر ئومێدی بیرکاریانەی بەشێک نەرێنی و جێگیر بێت، ئەو بەشە نەخشەیەکی زیانبەخشە، نەک بەدبەختی.",
+      "هەنگاوی دووەم، تاقیکردنەوەیە: جیاوازی ڕێژەی بردنەوەی دوو بەش دەبێت لەگەڵ هەڵەی نموونەگیری بەراورد بکرێت. تاقیکردنەوەی دوو ڕێژەیی (Two-Proportion Z-Test) نیشان دەدات ئایا جیاوازییە بینراوەکە لە گۆڕانکارییەکی هەڕەمەکی گەورەترە یان نا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: زیانی بەیانیان، مەترسیی پاشنیوەڕۆیان",
+     "t": [
+      "Coval و Shumway (٢٠٠٥) لە Journal of Finance بە داتای مامەڵەکارە تایبەتەکانی بۆرسەی شیکاگۆ نیشانیان دا ئەم مامەڵەکارانە زۆر لە زیان دەترسن و بۆ قەرەبووکردنەوەی زیانی بەیانیان، بە شێوەیەکی ڕێکخراو لە پاشنیوەڕۆدا مەترسییەکی بەرزتر لە تێکڕا قبوڵ دەکەن؛ بازاڕیش ئەم مامەڵە مەترسیدارانە لە مامەڵە هۆشیارانەکان جیا دەکاتەوە.",
+      "Liu و هاوکارانی (٢٠١٠) لە Management Science بە داتای بازاڕی بژاردەی پێوەری تایوان پەیوەندییەکی ئەرێنیی بەهێزیان لە نێوان ئەنجامی مامەڵەکانی پێشوو و مەترسی قبوڵکردنی داهاتوو دۆزییەوە: مامەڵەکاران دوای قازانجی بەیانیان، لە پاشنیوەڕۆدا مەترسی بەرزتر لە تێکڕا وەردەگرن. کەواتە هەم قازانج و هەم زیان دەتوانێت ڕەفتاری داهاتوو لابدات.",
+      "Barber و Odean (٢٠٠١) بە داتای زیاتر لە ٣٥,٠٠٠ خێزان نیشانیان دا پیاوان ٤٥ لەسەد زیاتر لە ژنان مامەڵە دەکەن و مامەڵەکردن، قازانجی پوختی پیاوان ساڵانە ٢.٦٥ یەکەی لەسەدی و ژنان ١.٧٢ یەکەی لەسەدی کەمدەکاتەوە. Gervais و Odean (٢٠٠١) ڕوونیان کردەوە مامەڵەکار چونکە بەشێکی زۆری سەرکەوتنەکە بۆ خۆی دەگەڕێنێتەوە، تووشی متمانەی زیاد لە پێویست دەبێت.",
+      "Fischbacher و هاوکارانی (٢٠١٧) لە تاقیکردنەوەیەکدا نیشانیان دا ئامێری فرۆشتنی خۆکار (سنووری زیان و سنووری قازانج) کاریگەریی هەڵوێست (Disposition Effect) بە شێوەیەکی بەرچاو کەمدەکاتەوە، بەڵام تەنها بیرخستنەوەی بەرنامەکە ئەم کارە ناکات؛ واتە پابەندبوونی پێشوەختە کاریگەرترە لە ئاگادارکردنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پڕۆتۆکۆڵی پێداچوونەوەی چوار چین",
+     "t": [
+      "تاگکردن پێش ئەنجام: بۆ هەر مامەڵەیەک، دۆخی پێشوو (دوای قازانج، دوای زیان)، سێت-ئەپ، کاتژمێر و قەبارەی مەترسی لە کاتی چوونەژوورەوە تۆمار بکەن تا پێداچوونەوەکە تووشی لایەنگریی پاشبینین (Hindsight Bias) نەبێت.",
+      "ئومێدی بیرکاریانەی مەرجدار: بۆ هەر تاگێک، ڕێژەی بردنەوە، تێکڕای Rـی بردنەوە و دۆڕاندن و ئومێدی بیرکاریانە بە جیا هەژمار بکەن و بەشە نەرێنییەکان نیشانە بکەن.",
+      "تاقیکردنەوەی ماناداری: جیاوازی هەر بەشێک لەگەڵ ئەوانی تر بە تاقیکردنەوەی دوو ڕێژەیی بپێون؛ تا ئەو کاتەی ئامارەکە لە بڕی ڕەخنەیی کەمترە، ئەنجامەکە بە «گریمانە» ناوببەن، نەک «سەلماندن».",
+      "یاسای پابەندبوون: بۆ نەخشەی سەلمێنراو، یاسایەکی میکانیکی دابنێن، وەک وەستان دوای دوو زیانی بەدوای یەک یان جێگیر مانەوەی قەبارەی مەترسی؛ بەڵگەکان نیشانی دەدەن میکانیزمی خۆکار لە بیرخستنەوە کاریگەرترە.",
+      "پێداچوونەوەکە بە خولی و بە قەبارەی نموونەی پێشوەختە دیاریکراو ئەنجام بدەن، نەک دەستبەجێ دوای ڕۆژێکی خراپ؛ پێداچوونەوەی هەستیاری خۆی نەخشەیەکی زیانبەخشە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ژۆرناڵی گریمانەیی ٢٠٠ مامەڵە لە مانگی دابەزینی بیتکۆین",
+     "t": [
+      "هەنگاوی ١ (ڕێژەی بردنەوەی مەرجدار): لە ژۆرناڵی گریمانەییدا، لە ١٢٠ مامەڵە دوای ڕۆژی قازانج یان بێ ئەنجام، ٥٤ مامەڵە براوە بووە و لە ٨٠ مامەڵە دوای زیان، ٢٨ مامەڵە. ڕێژەی بردنەوەی دوو بەشەکە ٠.٤٥ و ٠.٣٥ـە.",
+      "هەنگاوی ٢ (ئومێدی بیرکاریانە): ئەگەر لە بەشی ئاساییدا تێکڕای بردنەوەی گریمانەیی ١.٦R و دۆڕاندن ١R بێت، ئومێدی بیرکاریانە ٠.١٧Rـە. لە بەشی دوای زیان، داخستنی زووی قازانج و گواستنەوەی سنووری زیان تێکڕای بردنەوەی گەیاندووەتە ١.٣R و دۆڕاندنی گەیاندووەتە ١.٢R و ئومێدی بیرکاریانە بووەتە -٠.٣٢٥R.",
+      "هەنگاوی ٣ (تێچووی نەخشە): ٨٠ مامەڵە بە ئومێدی -٠.٣٢٥R واتە -٢٦R؛ بە مەترسیی گریمانەیی ١٠٠ دۆلار بۆ هەر R، ئەم نەخشەیە ٢٦٠٠ دۆلار تێچووی هەبووە.",
+      "هەنگاوی ٤ (ڕێژەی کۆکراوە): ڕێژەی بردنەوەی گشتی ٠.٤١ـە و گۆڕانکاری (Variance) جیاوازی دوو ڕێژەکە ٠.٠٠٥٠٤ بەدەست دێت.",
+      "هەنگاوی ٥ (ئامارەی Z): بە ڕەگی دووجای ٠.٠٠٥٠٤ یەکسان بە ٠.٠٧١، ئامارەکە ١.٤١ـە کە لە بڕی ڕەخنەیی ١.٩٦ لە ئاستی ٥ لەسەد کەمترە. کەواتە بەم نموونەیە، جیاوازی ڕێژەی بردنەوە هێشتا نەسەلمێنراوە؛ بەڵام ئومێدی بیرکاریانەی نەرێنی و نەخشەی تۆمارکراو لە توێژینەوەکاندا، هۆکاری پێویستە بۆ بەردەوامبوون لە تۆمارکردن و تاقیکردنەوەی یاسای وەستان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "بەشکردنی زیاد لە پێویست، نەخشەی ساختە دروست دەکات: بە دەیان تاگ، هەندێک جیاوازی تەنها بە شێوەیەکی هەڕەمەکی مانادار دەردەکەون. ژمارەی تاقیکردنەوەکان سنووردار و پێشوەختە دیاری بکەن.",
+      "ڕژێمی بازاڕ لەگەڵ ڕەفتاری کەسی تێکەڵ دەبێت: لەو مانگەی کە بیتکۆین -٢١.٦% گۆڕا، دابەزینی ڕێژەی بردنەوە ڕەنگە بەهۆی بازاڕەوە بێت نەک دەروونی مامەڵەکار؛ بەشەکان لە دۆخی بازاڕی هاوشێوەدا بەراورد بکەن.",
+      "تۆماری ناتەواو یان تۆمارکردن دوای ئەنجام، هەموو پێداچوونەوەکە بێ متمانە دەکات؛ تاگەکە دەبێت پێش داخستنی مامەڵەکە تۆمار بکرێت.",
+      "ژمارەکانی ژۆرناڵەکە گریمانەیین و بۆ هیچ ئەژمارێکی ڕاستەقینە دەرمان نین. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر مامەڵەیەک، دۆخی پێش چوونەژوورەوەم لە کاتی چوونەژوورەوە تۆمار کردووە.",
+    "ئومێدی بیرکاریانەم بە جیاکردنەوەی دوای قازانج و دوای زیان هەژمار کردووە.",
+    "جیاوازی بەشەکانم بە تاقیکردنەوەی ئاماری و نەک بە هەست پێوانە کردووە.",
+    "بۆ نەخشەی سەلمێنراو، یاسای میکانیکی و خۆکارم داناوە.",
+    "کاتی پێداچوونەوە و قەبارەی نموونەی پێویستم پێشوەختە دیاری کردووە."
+   ],
+   "mistakes": [
+    "دادگاییکردنی سیستەمەکە تەنها بە تێکڕای گشتی و بەبێ جیاکردنەوەی دۆخ.",
+    "زیادکردنی قەبارە بۆ قەرەبووکردنەوەی زیانی پێشوو، هەمان ئەو ڕەفتارەی کە لە مامەڵەکارە پیشەییەکاندا بینراوە.",
+    "دەرەنجامگرتن لە جیاوازییە بچووکەکان لە نموونەی کەمدا.",
+    "تەنها پشت بەستن بە بیرخستنەوە لە جیاتی میکانیزمی خۆکار."
+   ],
+   "terms": [
+    [
+     "Expectancy (R)",
+     "ئومێدی بیرکاریانە بەپێی یەکەی مەترسی؛ ڕێژەی بردنەوە لێکدانی تێکڕای بردنەوە کەمکردنەوەی ڕێژەی دۆڕاندن لێکدانی تێکڕای دۆڕاندن."
+    ],
+    [
+     "Two-Proportion Z-Test",
+     "تاقیکردنەوەی بەراوردکردنی دوو ڕێژەی بردنەوە لەگەڵ هەڵەی نموونەگیری کۆکراوە."
+    ],
+    [
+     "Loss Aversion",
+     "زیان-ترسی؛ کێشی زیاتری زیان بەراورد بە قازانجی هاوتەریب کە دەتوانێت ببێتە هۆی مەترسی قبوڵکردن بۆ قەرەبووکردنەوەی زیان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1031,5 +1205,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:52+00:00"
+  }
  }
 }

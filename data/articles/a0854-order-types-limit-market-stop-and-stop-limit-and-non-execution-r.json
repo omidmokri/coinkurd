@@ -384,6 +384,174 @@
      "سفارشی که پس از رسیدن به قیمت توقف، به‌جای سفارش بازار یک سفارش محدود ثبت می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Order types: limit, market, stop, and stop-limit, and the risk of non-execution",
+   "dek": "Understand what each order type guarantees and what it does not; by calculating step-by-step slippage and non-execution risk based on the Bitcoin price of December 22, 2026.",
+   "sections": [
+    {
+     "h": "Context: The shallow holiday market and Bitcoin's 6.63% single-day surge",
+     "t": [
+      "Bitcoin closed at $48033.77 on December 22, 2026, with a 6.63% one-day gain, while its one-month change is -21.6%. In such volatility, the order type determines at what price a trader executes, or if they execute at all.",
+      "A report on December 18 regarding holiday markets noted that as buyers and sellers thin out, the bid-ask spread widens and market orders are filled further from the observed price. Previously, a Goldman Sachs note estimated the depth of the best level of the S&P 500 E-mini futures order book at $1.5 million, compared to the long-term average of $13 to $18 million.",
+      "In the crypto market, $9.97 billion in long positions have been liquidated since the beginning of Q4; liquidation is, in practice, a forced market order at the worst possible moment."
+     ]
+    },
+    {
+     "h": "Concept: Trading execution certainty for price certainty",
+     "t": [
+      "A market order is an immediate buy or sell: it guarantees execution but not the execution price, and the last traded price is not necessarily its execution price. A limit order is executed only at the specified price or better; it controls the price but does not guarantee execution.",
+      "A stop order remains inactive until the price reaches the stop level, after which it becomes a market order; for this reason, its execution price can differ significantly from the stop price. A stop-limit order has the features of both: after activation, a limit order is placed, and if the price moves away from the set limit, it may not execute at all.",
+      "Non-execution risk is precisely the cost paid for price control: a limit order misses an entry opportunity, and a stop-limit may not exit you from a position at the necessary moment."
+     ]
+    },
+    {
+     "h": "Research evidence: The hidden cost of each order type",
+     "t": [
+      "Handa and Schwartz (1996) in the Journal of Finance formulated two risks of limit orders; first, that an adverse information event can trigger unwanted execution, meaning your order is filled exactly when it should not be. They showed that a lack of limit orders leads to intensified short-term volatility, which is the limit order trader's reward, and in their tests, trading with limit orders outperformed market orders.",
+      "Osler (2005) showed that in the FX market, trends accelerate abnormally when the rate reaches levels where stop-loss orders are concentrated, and these orders sometimes trigger a wave that contributes to a price cascade.",
+      "Kaminski and Lo (2014) showed that the value of stop-loss rules depends on the return process, and at longer frequencies, some policies can increase expected returns and reduce volatility. Fischbacher et al. (2017) also showed in an experiment that the possibility of a prior commitment to automatic selling reduces the disposition effect."
+     ]
+    },
+    {
+     "h": "Practical framework: Choosing an order based on objective and market conditions",
+     "t": [
+      "If the goal is definitive exit (risk management), a market stop is more appropriate, and slippage must be factored into the position size.",
+      "If the goal is price control (patient entry), a limit order is appropriate, and one must accept that the move might be missed.",
+      "Use stop-limit only when non-execution is more tolerable than bad execution, and adjust the limit distance based on recent volatility width.",
+      "Reduce volume during low-volume hours and holidays; the same number of units carries more risk in a wider spread.",
+      "Do not place stop levels on round numbers and obvious levels, where order concentration creates cascades."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three orders on Bitcoin at $48033.77",
+     "t": [
+      "A hypothetical limit buy order is placed 2% below the closing price at $47073.09. If the price does not reach this level, the order is not executed; this is the risk of non-execution.",
+      "For a hypothetical 0.1 Bitcoin position, a hypothetical sell stop is placed 3% lower at $46592.76. The planned loss is $144.10. The stop-limit version with a hypothetical limit 0.5% below the stop sets the execution price floor at $46359.80.",
+      "Hypothetical gap scenario: Assume the price jumps down suddenly by yesterday's move, i.e., 6.63%, reaching $44849.13. The market stop fills near this level; the slippage is $1743.63 per Bitcoin and the actual loss is $318.46, which is about 2.21 times the planned loss.",
+      "In the same scenario, the stop-limit does not execute because the price is below $46359.80, and the position remains with an open loss of $318.46, which can grow larger. In the stock market, the Goldman note also showed that not-so-large orders moved futures by 0.4 to 0.6%; 0.6% of the S&P 500 at the 7349.16 level is about 44.09 points."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "A stop-loss is not a price guarantee: a stop order is a market order after activation, and the execution price can differ significantly from the stop price. Calculate volume assuming slippage, not at the stop price.",
+      "A trailing stop is triggered by short-term volatility; a tight distance in a volatile market means frequent and unnecessary exits.",
+      "A limit order is not free: its execution usually occurs after adverse news, the very thing Handa and Schwartz called the risk of unwanted execution. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before placing an order, determine whether the priority is definitive execution or price control.",
+    "For every stop, calculate the gap scenario and weigh the actual loss against the planned loss.",
+    "Adjust the limit distance in a stop-limit based on recent volatility width.",
+    "Observe the spread and reduce volume during low-volume hours and holidays.",
+    "Keep stop locations away from round and obvious levels."
+   ],
+   "mistakes": [
+    "Assuming the stop price is the same as the execution price.",
+    "Using a stop-limit for emergency exit and remaining in a losing position.",
+    "A large market order in a shallow order book.",
+    "A very tight trailing stop in a volatile market."
+   ],
+   "terms": [
+    [
+     "Slippage",
+     "The distance of the execution price from the expected price or stop price."
+    ],
+    [
+     "Non-execution Risk",
+     "The risk that a limit or stop-limit order may not be filled at all."
+    ],
+    [
+     "Stop-Limit Order",
+     "An order that, after reaching the stop price, places a limit order instead of a market order."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "جۆرەکانی فەرمان: سنووردار، بازاڕ، وەستان و وەستان-سنووردار و مەترسیی جێبەجێنەکردن",
+   "dek": "تێبگە کە هەر جۆرە فەرمانێک چی مسۆگەر دەکات و چی نا؛ بە هەژمارکردنی هەنگاو بە هەنگاوی خلیسکانی نرخ و مەترسیی جێبەجێنەکردن لەسەر نرخی ٢٢ی دیسەمبەری ٢٠٢٦ی بیتکۆین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازاڕی تەنکی پشووەکان و بازدانی ٦.٦٣ لەسەدیی بیتکۆین لە یەک ڕۆژدا",
+     "t": [
+      "بیتکۆین لە ٢٢ی دیسەمبەری ٢٠٢٦ لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا؛ بە گەشەی ٦.٦٣ لەسەد لە یەک ڕۆژدا، لە کاتێکدا گۆڕانی مانگانەکەی -٢١.٦ لەسەد بوو. لەم جۆرە گۆڕانکارییەدا، جۆری فەرمان دیاری دەکات کە بازرگان بە چ نرخێک، یان هەر جێبەجێ دەبێت یان نا.",
+      "ڕاپۆرتێک لە ١٨ی دیسەمبەر سەبارەت بە بازاڕەکانی پشوو ئاماژەی بەوە کرد کە بە کەمبوونەوەی کڕیار و فرۆشیار، جیاوازیی نرخی کڕین و فرۆشتن (Bid-Ask Spread) پانتر دەبێتەوە و فەرمانەکانی بازاڕ لە نرخێکی دوورتر لەوەی بینراوە، پڕ دەبنەوە. پێشتریش تێبینییەک لە گۆڵدمان ساکس قووڵایی باشترین ئاستی دەفتەری فەرمانی لە داهاتووی E-miniی پێنوێنی S&P 500 بە ١.٥ ملیۆن دۆلار خەمڵاندبوو، بەرامبەر بە تێکڕای درێژخایەنی ١٣ تا ١٨ ملیۆن دۆلار.",
+      "لە بازاڕی کریپتۆشدا لە سەرەتای وەرزی چوارەمەوە ٩.٩٧ ملیار دۆلار پۆزیشنی کڕین بە زۆر پاکتاو کراوە؛ پاکتاوکردن لە کرداردا واتە فەرمانی بازاڕی ناچاری لە خراپترین ساتدا."
+     ]
+    },
+    {
+     "h": "چەمک: ئاڵوگۆڕی دڵنیایی جێبەجێکردن لەگەڵ دڵنیایی نرخ",
+     "t": [
+      "فەرمانی بازاڕ (Market Order) کڕین یان فرۆشتنی دەستبەجێیە: جێبەجێکردن مسۆگەر دەکات بەڵام نرخی جێبەجێکردن نا، و دوایین نرخی مامەڵەکراو بە مەرج نییە نرخی جێبەجێکردنی ئەو بێت. فەرمانی سنووردار (Limit Order) تەنها لە نرخی دیاریکراو یان باشتر جێبەجێ دەبێت؛ نرخ کۆنتڕۆڵ دەکات بەڵام جێبەجێکردن مسۆگەر ناکات.",
+      "فەرمانی وەستان (Stop Order) تا گەیشتنی نرخ بە ئاستی وەستان ناچالاکە و دوای ئەوە دەبێتە فەرمانی بازاڕ؛ هەر بۆیە نرخی جێبەجێکردنی دەکرێت بە شێوەیەکی بەرچاو لە نرخی وەستان دوور بێت. فەرمانی وەستان-سنووردار (Stop-Limit) تایبەتمەندی هەردووکی هەیە: دوای چالاکبوون، فەرمانی سنووردار تۆمار دەکرێت و ئەگەر نرخ لە سنووری دیاریکراو دوور بکەوێتەوە، لەوانەیە هەر جێبەجێ نەبێت.",
+      "مەترسیی جێبەجێنەکردن (Non-execution Risk) بە وردی هەمان ئەو تێچووەیە کە بۆ کۆنتڕۆڵکردنی نرخ دەدرێت: فەرمانی سنووردار دەرفەتی چوونەژوورەوە لەدەست دەدات و وەستان-سنووردار لەوانەیە لە ساتی پێویستدا تۆ لە پۆزیشینەکە دەرنەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تێچووی شاراوەی هەر جۆرە فەرمانێک",
+     "t": [
+      "هاندا و شوارتز (١٩٩٦) لە Journal of Finance دوو مەترسیی فەرمانی سنوورداریان داڕشت؛ یەکەم ئەوەی کە ڕووداوێکی زانیاریی نەرێنی دەکرێت جێبەجێکردنی نەخوازراو چالاک بکات، واتە فەرمانەکەت بە وردی کاتێک پڕ دەبێتەوە کە نابێت. ئەوان نیشانیان دا کە کەمیی فەرمانی سنووردار دەبێتە هۆی گۆڕانکاریی کورتخایەنی توند کە پاداشتی بازرگانی فەرمانی سنووردارە، و لە تاقیکردنەوەکانیاندا مامەڵەکردن بە فەرمانی سنووردار لەسەر فەرمانی بازاڕ سەرکەوتووتر بوو.",
+      "ئۆسلەر (٢٠٠٥) نیشانی دا لە بازاڕی دراودا، ڕەوتەکان کاتێک نرخ دەگاتە ئەو ئاستەی کە فەرمانەکانی وەستانی زیان تێیدا چڕ بوونەتەوە، بە شێوەیەکی نائاسایی خێرا دەبن و ئەم فەرمانانە هەندێک جار شەپۆلێک دروست دەکەن و یارمەتی داڕمانی نرخ دەدەن.",
+      "کامینسکی و لۆ (٢٠١٤) نیشانیان دا بەهای یاساکانی وەستانی زیان بە پرۆسەی قازانجەوە بەندە و لە فرێکوێنسییە درێژترەکاندا هەندێک سیاسەت دەتوانن قازانجی چاوەڕوانکراو زیاد بکەن و گۆڕانکاری کەم بکەنەوە. فیشباخەر و هاوکارانیش (٢٠١٧) لە تاقیکردنەوەدا نیشانیان دا توانای بەڵێنی پێشوەختە بۆ فرۆشتنی خۆکار، کاریگەریی ئارەزوو (Disposition Effect) کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کرداری: هەڵبژاردنی فەرمان لەسەر بنەمای ئامانج و بارودۆخی بازاڕ",
+     "t": [
+      "ئەگەر ئامانج دەرچوونی یەکلاکەرەوەیە (بەڕێوەبردنی مەترسی)، وەستانی بازاڕ گونجاوترە و دەبێت خلیسکانی نرخ لە قەبارەی پۆزیشینەکەدا لەبەرچاو بگیرێت.",
+      "ئەگەر ئامانج کۆنتڕۆڵکردنی نرخە (چوونەژوورەوەی ئارام)، فەرمانی سنووردار گونجاوە و دەبێت قبووڵ بکرێت کە لەوانەیە جووڵەکە لەدەست بچێت.",
+      "وەستان-سنووردار تەنها کاتێک بەکار بهێنە کە جێبەجێنەکردن لە جێبەجێکردنی خراپ قبووڵکراوتر بێت و مەودای سنوورەکە لەگەڵ پانیی گۆڕانکاریی ئەم دواییە ڕێک بخە.",
+      "لە کاتژمێرە کەم قەبارەکان و پشووەکاندا قەبارەکە بچووک بکەرەوە؛ هەمان ژمارەی یەکە لە سپرێدی پانتردا مەترسیی زیاتری هەیە.",
+      "ئاستەکانی وەستان لەسەر ژمارە خڕەکان و ئاستە ئاشکراکان دامەنێ، ئەو شوێنەی کە چڕیی فەرمانەکان شەپۆل دروست دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ فەرمان لەسەر بیتکۆینی ٤٨٠٣٣.٧٧ دۆلاری",
+     "t": [
+      "فەرمانی کڕینی سنوورداری گریمانەیی ٢ لەسەد ژێر نرخی داخستن لە ٤٧٠٧٣.٠٩ دۆلار تۆمار دەکرێت. ئەگەر نرخ نەگاتە ئەم ئاستە، فەرمانەکە جێبەجێ نابێت؛ ئەمە هەمان مەترسیی جێبەجێنەکردنە.",
+      "بۆ پۆزیشنی گریمانەیی ٠.١ بیتکۆین، وەستانی فرۆشتنی گریمانەیی ٣ لەسەد نزمتر لە ٤٦٥٩٢.٧٦ دۆلار دادەنرێت. زیانی پلاندانراو ١٤٤.١٠ دۆلارە. وەشانی وەستان-سنووردار بە سنووری گریمانەیی ٠.٥ لەسەد ژێر وەستان، بنمیچی نرخی جێبەجێکردن لە ٤٦٣٥٩.٨٠ دۆلار دادەنێت.",
+      "سیناریۆی گریمانەیی گەپ: گریمانە بکە نرخ بە ئەندازەی جووڵەی دوێنێ، واتە ٦.٦٣ لەسەد، لەناکاو دابەزێت و بگاتە ٤٤٨٤٩.١٣ دۆلار. وەستانی بازاڕ نزیک ئەم ئاستە پڕ دەبێتەوە؛ خلیسکانی نرخ ١٧٤٣.٦٣ دۆلارە بۆ هەر بیتکۆینێک و زیانی ڕاستەقینە ٣١٨.٤٦ دۆلارە، واتە نزیکەی ٢.٢١ هێندەی زیانی پلاندانراو.",
+      "لە هەمان سیناریۆدا، وەستان-سنووردار چونکە نرخ لە ژێر ٤٦٣٥٩.٨٠ دایە جێبەجێ نابێت و پۆزیشینەکە بە زیانی کراوەی ٣١٨.٤٦ دۆلار دەمێنێتەوە کە دەکرێت گەورەتر ببێت. لە بازاڕی پشکیشدا تێبینییەکەی گۆڵدمان نیشانی دا فەرمانە نەک زۆر گەورەکانی داهاتوو، ٠.٤ تا ٠.٦ لەسەد جێگۆڕکێیان پێ کردووە؛ ٠.٦ لەسەد لە S&P 500 لە ئاستی ٧٣٤٩.١٦ نزیکەی ٤٤.٠٩ یەکەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سنووری زیان مسۆگەری نرخ نییە: فەرمانی وەستان دوای چالاکبوون فەرمانی بازاڕە و نرخی جێبەجێکردن دەکرێت بە شێوەیەکی بەرچاو لە نرخی وەستان دوور بکەوێتەوە. قەبارەکە بە گریمانەی خلیسکانی نرخ هەژمار بکە، نەک بە نرخی وەستان.",
+      "وەستانی جووڵاو (Trailing Stop) بە گۆڕانکارییە کورتخایەنەکان چالاک دەبێت؛ مەودای کەمی لە بازاڕی پڕ گۆڕانکاریدا واتە دەرچوونی دووبارە و بێ هۆکار.",
+      "فەرمانی سنووردار بێ بەرامبەر نییە: جێبەجێکردنی بەزۆری دوای هەواڵی نەرێنی ڕوو دەدات، هەمان شتێک کە هاندا و شوارتز مەترسیی جێبەجێکردنی نەخوازراویان ناونا. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش تۆمارکردن، دیاری بکە کە پێشینە جێبەجێکردنی یەکلاکەرەوەیە یان کۆنتڕۆڵکردنی نرخ.",
+    "بۆ هەر وەستانێک، سیناریۆی گەپ هەژمار بکە و زیانی ڕاستەقینە لەگەڵ زیانی پلاندانراو بەراورد بکە.",
+    "مەودای سنوور لە وەستان-سنوورداردا لەگەڵ پانیی گۆڕانکاریی ئەم دواییە ڕێک بخە.",
+    "لە کاتژمێرە کەم قەبارەکان و پشووەکاندا سپرێدەکە ببینە و قەبارەکە کەم بکەرەوە.",
+    "شوێنی وەستان لە ئاستە خڕەکان و ئاشکراکان دوور ڕاگرە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە نرخی وەستان هەمان نرخی جێبەجێکردنە.",
+    "بەکارهێنانی وەستان-سنووردار بۆ دەرچوونی بەپەلە و مانەوە لە پۆزیشینی دۆڕاودا.",
+    "فەرمانی بازاڕی گەورە لە دەفتەری فەرمانی تەنکدا.",
+    "وەستانی جووڵاوی زۆر نزیک لە بازاڕی پڕ گۆڕانکاریدا."
+   ],
+   "terms": [
+    [
+     "Slippage",
+     "مەودای نرخی جێبەجێکردن لە نرخی چاوەڕوانکراو یان نرخی وەستان."
+    ],
+    [
+     "Non-execution Risk",
+     "مەترسیی ئەوەی کە فەرمانی سنووردار یان وەستان-سنووردار هەر پڕ نەبێتەوە."
+    ],
+    [
+     "Stop-Limit Order",
+     "فەرمانێک کە دوای گەیشتن بە نرخی وەستان، لە جیاتی فەرمانی بازاڕ فەرمانێکی سنووردار تۆمار دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1588,5 +1756,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:38+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:45+00:00"
+  }
  }
 }

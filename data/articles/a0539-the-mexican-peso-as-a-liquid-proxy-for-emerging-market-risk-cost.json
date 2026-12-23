@@ -412,6 +412,182 @@
      "احتمال افت ناگهانی و بزرگ ارزهای پربهره هنگام بسته شدن جمعی معاملات کری."
     ]
    ]
+  },
+  "en": {
+   "title": "The Mexican Peso as a Liquid Proxy for Emerging Market Risk: Cost and Effectiveness of Hedging with MXN",
+   "dek": "An educational guide on quantifying the cost and effectiveness of proxy hedging emerging market risk with the Mexican Peso; from the Banxico-Fed interest rate differential and three-month forward rates to the optimal hedge ratio, with research evidence on carry trade crash risk.",
+   "sections": [
+    {
+     "h": "Context: The Banxico Pause and the 19.93 Peso",
+     "t": [
+      "The Bank of Mexico (Banxico) kept the reference interest rate unchanged at 6.25% on December 17, 2026; four board members voted for a pause, and one member called for a hike to 6.50%. The Peso closed at 19.93 against the dollar that same day, compared to 16.89 on September 4.",
+      "The Federal Reserve had raised interest rates by 25 bp a week earlier, bringing them to the 4% to 4.25% range. According to site data, the Dollar Index closed at 106.16 on December 21 with a one-year growth of 7.85%, and the VIX stood at 17.0; the S&P 500 also closed at 7349.16 with a weekly growth of 5.22%, signaling a return of risk appetite in the stock market. BNY also reported on December 9 that investor positioning in emerging market currencies is at its weakest level since the first half of 2020, and the realized volatility of carry currencies has been higher than implied volatility."
+     ]
+    },
+    {
+     "h": "Concept: Proxy Hedging with the Most Liquid Emerging Market Currency",
+     "t": [
+      "A proxy hedge means hedging the risk of an illiquid or unhedgeable asset with a liquid instrument that is correlated with it. An investor holding bonds or stocks in several emerging markets often cannot hedge each currency cheaply; therefore, they use a short position in the Mexican Peso as a general hedge for emerging market risk.",
+      "The reason for choosing the Peso is liquidity: CME, citing the 2019 BIS triennial survey, considers the Peso the most traded emerging market currency and the 15th most traded currency in the world, and the BIS in 2013 introduced it as the top traded currency of emerging economies and a common target for carry trades, whose growth mainly came from the derivatives market in the US (41%). Quartz referred to the Peso as a \"leading indicator of volatility in emerging markets\" during the Brexit shock.",
+      "The cost of this hedge has two components: carry cost, because selling a currency with a higher interest rate against the dollar means paying the rate differential, and basis risk, which is the probability that the Peso and the underlying asset do not move in the same direction at a critical moment.",
+      "“On ordinary days, correlations make us hopeful about diversification; on the day of crisis, everything runs the same way.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Crash Risk of High-Yield Currencies",
+     "t": [
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that exchange rate movements between high-interest and low-interest currencies have negative skewness because carry trades are suddenly unwound during periods of reduced risk appetite and funding liquidity; they also documented excess co-movement among currencies with similar interest rates. This is the same mechanism that makes the Peso an efficient hedge on risk-off days.",
+      "Menkhoff et al. (2012, Journal of Finance) found that the returns of high-interest currencies have a negative relationship with global currency volatility shocks, and this factor explains more than 90% of the cross-sectional excess returns of five carry portfolios; carry trades perform particularly poorly during periods of market turmoil.",
+      "Jurek (2014, Journal of Financial Economics), using currency option data, showed that the crash risk premium is at most one-third of the excess return of carry trades. For a hedger, the meaning of this finding is that crash insurance with the Peso is expensive, but the larger part of the carry cost is a reward for other risks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Cost and Effectiveness",
+     "t": [
+      "Carry cost: Multiply the Banxico-Fed interest rate differential by the hedge horizon; the forward rate is derived from interest rate parity.",
+      "Hedge ratio: The optimal ratio equals the correlation multiplied by the ratio of portfolio volatility to Peso volatility; variance reduction equals the square of the correlation.",
+      "Regime testing: Estimate correlation separately in calm and turbulent periods; Menkhoff's evidence shows that the behavior of high-interest currencies changes during turmoil.",
+      "Specific Mexico risk: Banxico's decision, trade policy, and domestic data can move the Peso independently of the rest of the emerging markets."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three-month hedge of an emerging portfolio with MXN",
+     "t": [
+      "Step 1, recent movement: USD/MXN went from 16.89 to 19.93, meaning an 18% dollar growth; from the Peso holder's perspective, the currency value decreased by 15.25%.",
+      "Step 2, rate differential: The midpoint of the Fed range is 4.125%, and its difference with the 6.25% Banxico rate is 2.125 percentage points per year.",
+      "Step 3, three-month forward rate: With interest rate parity, the forward rate is 20.035; meaning the hedger sells the Peso about 0.105 units more expensive than the spot rate.",
+      "Step 4, carry cost: For a hypothetical $1,000,000 portfolio, a three-month hedge has about $5,313 in carry cost.",
+      "Step 5, effectiveness: With a hypothetical correlation of 0.6, hypothetical portfolio volatility of 18%, and hypothetical Peso volatility of 12%, the optimal hedge ratio is 0.9 and variance is reduced by 36%; the remaining volatility, with the square root of 0.64 (i.e., 0.8), is 14.4%.",
+      "Step 6, cost versus reduced risk: A 3.6 percentage point reduction in annual volatility is purchased with an annual carry cost of 2.125%; each unit of volatility reduction costs about 0.59 units."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The correlation and volatilities in Step 5 are hypothetical. Basis risk is real: if the shock comes from Mexico itself, the Peso can crash without the portfolio moving, or vice versa, and the hedge can turn into a source of loss. The realized volatility higher than implied, which BNY reported, means historical volatility estimates may be underestimations.",
+      "The forward rate in Step 3 is only an approximation of interest rate parity and ignores spreads, rollover costs, and margins. Proxy hedging reduces risk, it does not eliminate it. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has the Banxico-Fed interest rate differential been calculated for the hedge horizon?",
+    "Has the portfolio's correlation with the Peso been estimated separately during the turbulent period?",
+    "Is the hedge ratio derived from correlation and volatility ratios, rather than guesswork?",
+    "Have the Banxico calendar and specific Mexico events been reviewed for the hedge horizon?",
+    "Have the rollover cost and margin of the futures or forward contract been included in the budget?"
+   ],
+   "mistakes": [
+    "Hedging with a one-to-one ratio without regard to correlation and volatility ratios.",
+    "Ignoring the carry cost of selling a high-interest currency over long horizons.",
+    "Assuming correlation stability; in turmoil, the behavior of high-interest currencies changes.",
+    "Forgetting the specific Mexico risk that has nothing to do with the rest of the emerging markets."
+   ],
+   "terms": [
+    [
+     "Proxy Hedge",
+     "Hedging the risk of an asset with another liquid instrument that is correlated with it."
+    ],
+    [
+     "Carry",
+     "The interest rate differential of two currencies that the holder of the high-interest currency receives and the seller pays."
+    ],
+    [
+     "Basis Risk",
+     "The risk of a mismatch in the movement of the hedging instrument with the underlying asset."
+    ],
+    [
+     "Crash Risk",
+     "The probability of a sudden and large drop in high-interest currencies when carry trades are collectively unwound."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پزۆی مەکسیک وەکو بریکاری نەقدشونداوەی مەترسیی سەرهەڵداو: تێچوو و کاریگەریی پۆشین بە MXN",
+   "dek": "فێرکاریی پێوانەکردنی تێچوو و کاریگەریی پۆشینی جێگرەوەی مەترسیی بازاڕە سەرهەڵداوەکان بە پزۆی مەکسیک؛ لە جیاوازیی ڕێژەی Banxico و فیدراڵی و ڕێژەی ئایندەی سێ مانگەوە تاوەکو ڕێژەی باشترینی پۆشین، لەگەڵ بەڵگەی تووێژینەوەییی مەترسیی داڕمانی مامەڵەکانی کری.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕاوەستانی Banxico و پزۆی 19.93",
+     "t": [
+      "بانکی ناوەندیی مەکسیک (Banxico) لە ١٧ی کانوونی یەکەمی ٢٠٢٦ ڕێژەی سوودی سەرەکیی لە ٦.٢٥ درصد جێگیر ڕاگرت؛ چوار ئەندامی دەستە دەنگیان بە ڕاوەستان دا و ئەندامێک داوای بەرزکردنەوەی بۆ ٦.٥٠ درصدی کرد. پزۆ لە هەمان ڕۆژدا لەسەر 19.93 بەرانبەر دۆلار داخرا، لە کاتێکدا لە ٤ی ئەیلوولدا 16.89 بوو.",
+      "فیدراڵ ڕەزەڤ هەفتەیەک پێشتر ڕێژەی سوودی ٢٥ خاڵی بنەمایی بەرز کردەوە و گەیاندە مەودای ٤ تا ٤.٢٥ درصد. بەپێی داتای ماڵپەڕەکە، پێوەرەی دۆلار لە ٢١ی کانوونی یەکەمی ٢٠٢٦دا لەسەر 106.16 بە گەشەی ساڵانەی 7.85 درصد داخرا و VIX لەسەر 17.0 وەستا؛ S&P 500یش لەسەر 7349.16 بە گەشەی هەفتانەی 5.22 درصد داخرا کە نیشانەی گەڕانەوەی ئارەزووی مەترسییە لە بازاڕی پشکدا. BNYیش لە ٩ی کانوونی یەکەمی ڕای گەیاند کە پێگەی سەرمایەگوزاران لە دراوە سەرهەڵداوەکاندا لە لاوازترین ئاستیدایە لە نیوەی یەکەمی ٢٠٢٠وە و نوسانی تحقق‌یافتەی دراوە کریکان لە نوسانی ضمنی بەرزتر بووە."
+     ]
+    },
+    {
+     "h": "چەمک: پۆشینی جێگرەوە لەگەڵ نەقدشونداوترین دراوی سەرهەڵداو",
+     "t": [
+      "پۆشینی جێگرەوە (Proxy Hedge) واتە پۆشینی مەترسیی داراییی کەم‌نقدشۆندراو یان نەپۆشراو بە ئامرازێکی نەقدشۆندراو کە هاوکێشە لەگەڵیدا. سەرمایەگوزارێک کە لە چەند بازاڕێکی سەرهەڵداودا قەبالە یان پشکی هەبێت، زۆرجار ناتوانێت تاکتاکی دراوەکان بە هەرزانی بپۆشێت؛ کەواتە پێگەی فرۆشتن لە پزۆی مەکسیکدا وەکو پۆشینی گشتیی مەترسیی سەرهەڵداو بەکار دەهێنێت.",
+      "هۆکاری هەڵبژاردنی پزۆ نەقدشۆندنەوەیە: CME بە پشتبەستن بە ڕاپرسیی سێساڵانەی BIS لە ٢٠١٩دا پزۆ بە پەڕترین دراوی مامەڵەکراوی سەرهەڵداو و پازدەهەمین دراوی پەڕترین مامەڵەی جیهان دەناسێنێت، و BIS لە ٢٠١٣دا ئەوەی وەکو یەکەم دراوی پەڕترین مامەڵەی ئابوورییە سەرهەڵداوەکان و یەکێک لە ئامانجە باوەکانی مامەڵەی کری ناساند کە گەشەکەی بە پلەی یەکەم لە بازاڕی مشتقات لە ئەمریکا (٤١ درصد)ـەوە هاتبوو. Quartz لەمیانی شۆکی برێگزیتدا لە پزۆ وەکو «پێوەری پێشڕەوی نوسان لە بازاڕە سەرهەڵداوەکاندا» یاد کرد.",
+      "تێچووی ئەم پۆشینە دوو بەشی هەیە: تێچووی هەڵگرتن (Carry) چونکە فرۆشتنی دراوێک بە ڕێژەی سوودی بەرزتر بەرانبەر دۆلار بە مانای پێدانی جیاوازیی ڕێژەکەیە، و مەترسیی بنەما (Basis Risk) واتە ئەگەری ئەوەی کە پزۆ و داراییی سەرەکی لە کاتی گرنگدا هاوڕێ نەکەون.",
+      "«پەیوەندییەکانی نێوان دارایییەکان لە ڕۆژانی ئاساییدا هیوای فرەچەشنیمان پێدەدەن و لە ڕۆژی قەیراندا هەموویان بەرەو یەک لا ڕادەکەن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی تووێژینەوەیی: مەترسیی داڕمانی دراوە قازانج‌پەڕەکان",
+     "t": [
+      "Brunnermeier، Nagel و Pedersen (2008) نیشانیان دا جووڵەی ڕێژەی دراو لە نێوان دراوە سوودبەرز و سوودکەمەکاندا لێژیی نەرێنیی هەیە، چونکە مامەڵەکانی کری لە ماوەکانی کەمبوونەوەی ئارەزووی مەترسی و نقدینەتیی دابینکردن بە شێوازێکی لەناکاو دادەخرێن؛ ئەوان هاوڕێیەتیی زیاتریش لە نێوان دراوەکان بە ڕێژەی سوودی هاوشێوەدا بەڵگەدار کرد. ئەمە هەمان ئەو کارکردەیە کە پزۆ لە ڕۆژەکانی مەترسی‌گریزیدا دەکاتە پۆشینێکی کارا.",
+      "Menkhoff و هاوکارانی (2012، Journal of Finance) بۆیان دەرکەوت قازانجی دراوە سوودبەرزەکان پەیوەندیی نەرێنییان لەگەڵ شۆکەکانی نوسانی جیهانیی دراودا هەیە و ئەم هۆکارە زیاتر لە 90 درصدی قازانجی زیادەی مقطعیی پێنج سەبەتەی کری ڕوون دەکاتەوە؛ مامەڵەکانی کری لە ماوەکانی ئاژاوەی بازاڕدا کارکردێکی بەتایبەت لاوازیان هەیە.",
+      "Jurek (2014، Journal of Financial Economics) بە داتای بژاردەی دراو نیشانی دا پرێمیومی مەترسیی داڕمان بەوپەڕی یەک لە سێی قازانجی زیادەی مامەڵەکانی کری پێکهاتووە. بۆ پۆشینکەر، مانای ئەم دۆزینەوەیە ئەوەیە کە بیمەی داڕمان بە پزۆ گرانە بەڵام بەشە گەورەکەی تێچووی هەڵگرتن، پاداشتی مەترسییەکانی ترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی تێچوو و کاریگەری",
+     "t": [
+      "تێچووی هەڵگرتن: جیاوازیی ڕێژەی سوودی Banxico و فیدراڵی لە ئاسۆی پۆشیندا لێک بدەن؛ ڕێژەی ئایندە (Forward) لە یەکسانیی ڕێژەی سوود بەدەست دێت.",
+      "رێژەی پۆشین: رێژەی باشترین یەکسانە بە هاوکێشە لێکتردراوی ڕێژەی نوسانی سەبەتە بە نوسانی پزۆ؛ کەمبوونەوەی ڤاریانس یەکسانە بە دووجای هاوکێشە.",
+      "تاقیکردنەوەی ڕژێم: هاوکێشە بە جیا لە ماوە ئارام و پڕئاژاوەکاندا مەزەندە بکەن؛ بەڵگەی Menkhoff نیشان دەدات ڕفتاری دراوە سوودبەرزەکان لە ئاژاوەدا جیاوازە.",
+      "مەترسیی تایبەتی مەکسیک: بڕیاری Banxico، سیاسەتی بازرگانی و داتای ناوخۆیی دەتوانن پزۆ سەربخەن لە بازاڕە سەرهەڵداوەکانی تر."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆشینی سێمانەی سەبەتەی سەرهەڵداو بە MXN",
+     "t": [
+      "گامی 1، جووڵەی دوایی: USD/MXN لە 16.89وە گەیشتە 19.93، واتە 18 درصدی گەشەی دۆلار؛ لە دیدی خاوەن پزۆوە، بەهای دراو 15.25 درصد کەمی کرد.",
+      "گامی 2، جیاوازیی ڕێژە: ناوەڕاستی مەودای فیدراڵی 4.125 درصدە و جیاوازییەکەی لەگەڵ ڕێژەی 6.25 درصدی Banxicoدا یەکسانە بە 2.125 خاڵی بنەمایی لە ساڵێکدا.",
+      "گامی 3، ڕێژەی ئایندەی سێ مانگ: بە یەکسانیی ڕێژەی سوود، ڕێژەی ئایندە یەکسانە بە 20.035؛ واتە پۆشینکەر پزۆ بە نزیکەی 0.105 خاڵ گرانتر لە ڕێژەی نەقد دەفرۆشێت.",
+      "گامی 4، تێچووی هەڵگرتن: بۆ سەبەتەی خەیاڵی 1,000,000 دۆلاری، پۆشینی سێ مانگ نزیکەی 5,313 دۆلار تێچووی هەڵگرتنی هەیە.",
+      "گامی 5، کاریگەری: بە هاوکێشەی خەیاڵی 0.6، نوسانی خەیاڵی سەبەتە 18 درصد و نوسانی خەیاڵی پزۆ 12 درصد، ڕێژەی پۆشینی باشترین 0.9ە و ڤاریانس 36 درصد کەم دەبێتەوە؛ نوسانی ماوەوە بە ڕەگی دووەمی 0.64 واتە 0.8، یەکسانە بە 14.4 درصد.",
+      "گامی 6، تێچوو بەرانبەر مەترسیی کەمکراوە: کەمبوونەوەی 3.6 خاڵی بنەمایی نوسانی ساڵانە بە تێچووی هەڵگرتنی ساڵانەی 2.125 درصد دەکڕدرێت؛ هەر خاڵێکی کەمبوونەوەی نوسان نزیکەی 0.59 خاڵ تێچووی هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "هاوکێشە و نوسانەکانی گامی 5 خەیاڵین. مەترسیی بنەما ڕاستەقینەیە: ئەگەر شۆک لە خودی مەکسیکەوە بێت، پزۆ دەتوانێت بێ جووڵەی سەبەتە داڕمێت یان بە پێچەوانەوە، و پۆشین ببێتە سەرچاوەی زیان. نوسانی تحقق‌یافتەی بەرزتر لە ضمنی کە BNY ڕای گەیاند، واتە مەزەندە مێژووییەکانی نوسان لەوانەیە کەممەزەندە بن.",
+      "ڕێژەی ئایندەی گامی 3 تەنها نزیکەیی یەکسانیی ڕێژەی سوودە و سپرید، تێچووی درێژکردنەوە و مارجین پشتگوێ دەخات. پۆشینی جێگرەوە مەترسی کەم دەکاتەوە، لەناو نابات. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی ڕێژەی سوودی Banxico و فیدراڵی بۆ ئاسۆی پۆشین هەژمار کراوە؟",
+    "هاوکێشەی سەبەتە لەگەڵ پزۆ لە ماوەی پڕئاژاوەدا بە جیا مەزەندە کراوە؟",
+    "ڕێژەی پۆشین لە هاوکێشە و ڕێژەی نوسانەکانەوە بەدەست هاتووە، نەک خەملاندن؟",
+    "خشتەی Banxico و رووداوە تایبەتەکانی مەکسیک لە ئاسۆی پۆشیندا لێک دراونەتەوە؟",
+    "تێچووی درێژکردنەوە و مارجینی گرێبەستی ئایندە یان Forward لە بودجەدا بینراوە؟"
+   ],
+   "mistakes": [
+    "پۆشین بە ڕێژەی یەک بە یەک بێ گرنگیدان بە هاوکێشە و ڕێژەی نوسان.",
+    "پشتگوێخستنی تێچووی هەڵگرتنی فرۆشتنی دراوی سوودبەرز لە ئاسۆ درێژەکاندا.",
+    "خەیاڵی بەردەوامیی هاوکێشە؛ لە ئاژاوەدا ڕفتاری دراوە سوودبەرزەکان دەگۆڕێت.",
+    "لەبیرکردنی مەترسیی تایبەتی مەکسیک کە هیچ پەیوەندییەکی بە بازاڕە سەرهەڵداوەکانی ترەوە نییە."
+   ],
+   "terms": [
+    [
+     "Proxy Hedge",
+     "پۆشینی مەترسیی دارایییەک بە ئامرازی نەقدشۆندراوی تری کە هاوکێشەی لەگەڵیدا هەیە."
+    ],
+    [
+     "Carry",
+     "جیاوازیی ڕێژەی سوودی دوو دراو کە خاوەنی دراوی سوودبەرز وەری دەگرێت و فرۆشیارەکەی دەیدات."
+    ],
+    [
+     "Basis Risk",
+     "مەترسیی نائاگاییی جووڵەی ئامرازی پۆشین لەگەڵ داراییی سەرەکی."
+    ],
+    [
+     "Crash Risk",
+     "أگەری داڕمانی لەناکاوی گەورەی دراوە سوودبەرزەکان لە کاتی داخستنی کۆمەڵی مامەڵەکانی کری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2146,5 +2322,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:51+00:00"
+  }
  }
 }

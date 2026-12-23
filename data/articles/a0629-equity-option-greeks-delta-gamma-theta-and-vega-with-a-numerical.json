@@ -499,6 +499,172 @@
      "کاهش ارزش اختیار با گذر زمان، با فرض ثابت ماندن سایر عوامل."
     ]
    ]
+  },
+  "ckb": {
+   "title": "یۆنانەکانی بژاردەی پشک: دلتا، گاما، تتا و وگا لەگەڵ نموونەیەکی ژمارەیی لەسەر پشکێک",
+   "dek": "ڕێنمایی تیۆری و کرداریی ژمێرکاریی دلتا، گاما، تتا و وگا لە مۆدێلی Black-Scholes، ھەنگاو بە ھەنگاو لەگەڵ خشتەی ئاسایی ستاندارد لەسەر بژاردەی کڕینی سێ مانگەی ھاوڕێژەی ئەنڤیدیا، و خوێندنەوەی کاریگەریی ناسەقامگیریی شاراوە دەوروبەری ڕاپۆرتی قازانج.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جووڵەی شاراوە پێش ڕاپۆرتی قازانج و دابەزینی توندی VIX",
+     "t": [
+      "لە 16ی کانونی یەکەم و پێش ڕاپۆرتی چارەکی ناینکی، نرخی بژاردەکان جووڵەیەکی 8.29 درەدی لە ھەردوو ئاراستەدا نرخداری کردبوو؛ نزیک لە تێکڕای 8.65 درەدی جووڵەی ڕەها دوای چوار ڕاپۆرتەکەی پێشوو. دوای بڵاوبوونەوە، داھاتی چارەکی 11 درەد دابەزی و گەیشتە 11.02 ملیار دۆلار و پشک لە مامەڵەکانی پێش بازاڕدا 2.7 درەد دابەزی و گەیشتە 33.08 دۆلار؛ جووڵەیەک کەمتر لەوەی بژاردەکان چاوەڕێیان دەکرد.",
+      "لە ھەکاتدا VIX بە گۆڕانی هەفتانەی -30.92 درەد لەسەر 17.0 داخرا و پشکەی ئەنڤیدیا بە داخستنی 141.44 دۆلار لە 21ی کانونی یەکەم، 14.42 درەد گەشەی هەفتانەی تۆمار کرد. لە بازاڕی بژاردەدا، بەپێی ڕاپۆرتی Cboe، مامەڵەکان بە سەررسیدی هەمان ڕۆژ (0DTE) ئەمساڵ بە تێکڕا نزیکەی 64 درەدی مامەڵەکانی بژاردەی پێوەرەی SPX پێکھێناوە؛ شوێنێک کە گاما و تتا لە توندترین دۆخیدان. تێگەیشتن لە یۆنانەکان بۆ خوێندنەوەی چنین هەفتەیەک پێویستە."
+     ]
+    },
+    {
+     "h": "چەمک: چوار ھەستیاریی نرخی بژاردە",
+     "t": [
+      "لە مۆدێلی Black و Scholes (1973)، نرخی بژاردەی کڕین پاشکۆی نرخی پشک (S)، نرخی بەکارھێنان (K)، کات تا سەررسید (T)، ڕێژەی سوود (r) و ناسەقامگیری (σ)یە. «یۆنانەکان» (Greeks) لادراوە بەشییەکانی ئەم نرخەن: دلتا (Delta) ھەستیاری بەرانبەر S و یەکسانە بە N(d1) بۆ بژاردەی کڕین؛ گاما (Gamma) ڕێژەی گۆڕانی دلتا، یەکسانە بە φ(d1)/(Sσ√T)؛ وگا (Vega) ھەستیاری بەرانبەر σ، یەکسانە بە Sφ(d1)√T؛ و تتا (Theta) کەمبوونەوەی بەھا بە تێپەڕبوونی کات.",
+      "لەم پەیوەندییانەدا d1 = [ln(S/K) + (r + σ²/2)T] / (σ√T) و d2 = d1 − σ√Tیە؛ N پاشکۆی دابەشبوونی کۆکەرەوەی ئاسایی ستاندارد و φ چڕییەکەیەتی. Garman و Kohlhagen (1983) ھەمان چوارچێوەیان بە دوو ڕێژەی سوودەوە بۆ بژاردەی دراو فراوان کرد؛ واتە لۆژیکی یۆنانەکان بە پێکھاتەی مۆدێلەکە دەبەسترێتەوە، نەک بە جۆری سامان."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ناسەقامگیریی شاراوە دەوروبەری راگەیاندنەکان",
+     "t": [
+      "Patell و Wolfson (1979) بە لێکۆڵینەوە لە نرخی بژاردەی کڕین لە ڕۆژانی پێش و دوای ئاشکراکردنی قازانجی ساڵانە نیشانیان دا ڕێژەی ڤاریانسی شاراوەی مۆدێلی Black-Scholes گۆڕانی ڕێکوپێکی ھەیە؛ واتە وەبەرهێنەران کاریگەریی بڵاوبوونەوەی قازانج پێشوەختە دەخەنە ناو نرخی بژاردەوە. ئەمە ھەمان ئەو شتەیە کە وگا دەپێوێت.",
+      "Ederington و Lee (1996) لە بازاڕی بژاردەی قەواڵەکانی گەنجینە، یورۆدلار و مارکی ئەڵمانیدا نیشانیان دا لادانی پێوانەیی شاراوە پێش ڕاگەیاندنە گرنگەکان بەرز دەبێتەوە و دوای بڵاوبوونەوە بە شێوەیەکی گشتی کەم دەبێتەوە. Dubinsky، Johannes، Kaeck و Seeger (2019) بە جیاکردنەوەی نەبوونی دڵنیایی ڕۆژی ڕاگەیاندنی قازانج لە ناسەقامگیریی ئاسایی ڕۆژانە، ئەنجامیان دا کە نەبوونی دڵنیایی نرخداری کراو لە ڕووی چەندێتییەوە گەورەیە و لە تێپەڕبوونی کاتدا گۆڕاوە و زانیاری لە بارەی ناسەقامگیریی داھاتوو دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی یۆنانەکان لە ئاستی پۆزشندا",
+     "t": [
+      "دلتا بگۆڕە بۆ «پشکی هاوتا»: دلتا × 100 × ژمارەی گرێبەست؛ ئەم ژمارەیە نیشان دەدا پۆزشنەکە هاوتای چەند پشکە.",
+      "گاما بە سیناریۆی جووڵە بپێوە: گۆڕانی دلتا ≈ گاما × ΔS و قازانجی مەزەندەکراو ≈ دلتا × ΔS + نیوەی گاما × ΔS².",
+      "پێش ڕووداوەکە، وگا لە دابەزینی چاوەڕوانکراوی ناسەقامگیریی شاراوە دوای ڕاگەیاندنەکە بدە؛ بەڵگەکان نیشان دەن ئەم دابەزینە ڕێکوپێکە.",
+      "تتا بەرانبەر نرخی بژاردە بپێوە (درەدی توانەوەی ڕۆژانە)، نەک تەنها بە دۆلار."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بژاردەی کڕینی سێ مانگەی هاوڕێژە لەسەر ئەنڤیدیا",
+     "t": [
+      "هەنگاوی 1، چوونەژوورەکان و d1: S = K = 141.44 دۆلار (بژاردەی هاوڕێژەی خەیاڵی)، T = 0.25 ساڵ، σی خەیاڵی 0.30 و rی خەیاڵی 0.045. لەبەر ئەوەی S = K، لۆگاریتمەکە سفرە. ڕەگی دووەمی 0.25 یەکسانە بە 0.5، کەواتە σ√T = 0.15 و d1 = (0.045 + 0.045) × 0.25 / 0.15 = 0.15 و d2 = 0.15 − 0.15 = 0.",
+      "هەنگاوی 2، دلتا و نرخ: لە خشتەی ئاسایی ستانداردەوە N(0.15) = 0.55962 و N(0) = 0.5. دلتا 0.55962یە، واتە هەر گرێبەستێکی 100 پشکی هاوتایە لەگەڵ نزیکەی 55.96 پشک. بە نزیککردنەوەی لایەنی کەمکردنەوەی 1/(1 + rT) = 0.98888، نرخی بژاردە یەکسانە بە 141.44 × 0.55962 − 141.44 × 0.98888 × 0.5 ≈ 9.219 دۆلار.",
+      "هەنگاوی 3، گاما و وگا: چڕیی φ(0.15) لە جیاوازی دوو خانەی خشتەکە نزیک دەکەینەوە: (0.55962 − 0.55567) / 0.01 = 0.395. گاما یەکسانە بە 0.395 / (141.44 × 0.30 × 0.5) = 0.01862. وگا یەکسانە بە 141.44 × 0.395 × 0.5 = 27.9344 بەرانبەر گۆڕانی 1.00 لە σ، واتە 0.2793 دۆلار بەرانبەر هەر یەکەیەکی درەدی ناسەقامگیری، یان 27.93 دۆلار بۆ هەر گرێبەستێک.",
+      "هەنگاوی 4، تتا: بەشی ناسەقامگیری 141.44 × 0.395 × 0.30 / (2 × 0.5) = 16.76 و بەشی سوود بە چاوپۆشین لە کەمکردنەوە 0.045 × 141.44 × 0.5 = 3.18ە؛ کۆەکەی 19.94 دۆلارە لە ساڵێکدا، واتە نزیکەی 0.05464 دۆلار لە ڕۆژێکدا یان 5.46 دۆلار بۆ هەر گرێبەستێک؛ هاوتای 0.59 درەدی نرخی بژاردە لە هەر ڕۆژێکدا.",
+      "هەنگاوی 5، سیناریۆ: ئەگەر پشکەکە بە خەیاڵی 5 درەد (7.072 دۆلار) بەرز ببێتەوە، دلتا نزیکەی 0.1317 بەرز دەبێتەوە و قازانجی مەزەندەکراوی هەر پشکێک 3.9576 + 0.4656 = 4.4232 دۆلارە، واتە 442.32 دۆلار بۆ هەر گرێبەستێک. بەڵام ئەگەر هاوکات ناسەقامگیریی شاراوە بە خەیاڵی 5 یەکەی درەد دابەزێت، وگا 1.3967 دۆلار لە هەر پشکێک کەم دەکاتەوە؛ شێوازێک کە لەوە دەچێت کە دوای ڕاپۆرتەکانی قازانج ڕوو دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "یۆنانەکان نزیککردنەوەی خۆجێیین: بۆ جووڵە گەورەکان وەک گەشەی هەفتانەی 14.42 درەدی ئەنڤیدیا، دلتا و گاما خۆیان دەگۆڕن و نزیککردنەوەی پلەی دووەم هەڵەی هەیە.",
+      "ناسەقامگیریی شاراوە جێگیر نییە؛ مۆدێلی Black-Scholes ناسەقامگیریی جێگیر دەدانێت، لە کاتێکدا بەڵگەکان گۆڕانکارییە ڕێکوپێکەکانی نیشان دەن دەوروبەری ڕاگەیاندنەکان.",
+      "لە بژاردە نزیکەکانی سەررسیددا، گاما و تتا هەردووکیان زۆر گەورە دەبن و پۆزچنی بچووک دەتوانێت لە چەند کاتژمێرێکدا سروشتی خۆی بگۆڕێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دلتای گشتیی پۆزشنەکەم گۆڕیوە بۆ پشکی هاوتا.",
+    "سیناریۆی جووڵەی 5 درەدی بە گاما ژمێرکاری کردووە.",
+    "پێش ڕووداوی قازانج، کاریگەریی دابەزینی ناسەقامگیریی شاراوەم بە وگا پشکنیوە.",
+    "توانەوەی ڕۆژانەی تتا بە شێوەی درەدی لە نرخی بژاردە دەزانم."
+   ],
+   "mistakes": [
+    "کڕینی بژاردە ڕێک پێش ڕاپۆرتی قازانج بێ ڕەچاوکردنی دابەزینی ناسەقامگیریی شاراوە دوای ئەوە.",
+    "بەکارھێنانی دلتا بۆ جووڵە گەورەکان بێ چاککردنی گاما.",
+    "گوێپێنەدانی تتای توندی بژاردەکانی 0DTE."
+   ],
+   "terms": [
+    [
+     "Delta",
+     "هەستیاریی نرخی بژاردە بەرانبەر نرخی سامانی بنەڕەتی؛ بۆ بژاردەی کڕین لە مۆدێلی Black-Scholes یەکسانە بە N(d1)."
+    ],
+    [
+     "Gamma",
+     "ڕێژەی گۆڕانی دلتا لەگەڵ گۆڕانی نرخی سامانی بنەڕەتی."
+    ],
+    [
+     "Vega",
+     "گۆڕانی نرخی بژاردە بەرانبەر گۆڕانی ناسەقامگیریی شاراوە."
+    ],
+    [
+     "Theta",
+     "کەمبوونەوەی بەهای بژاردە بە تێپەڕبوونی کات، بە دانانی جێگیر مانەوەی هۆکارەکانی تر."
+    ]
+   ]
+  },
+  "en": {
+   "title": "Equity Option Greeks: Delta, Gamma, Theta, and Vega with a Numerical Example on a Stock",
+   "dek": "Theoretical and practical guide for calculating Delta, Gamma, Theta, and Vega in the Black-Scholes model, step-by-step with the standard normal table on an at-the-money three-month NVIDIA call option, and reading the implied volatility effect around earnings reports.",
+   "sections": [
+    {
+     "h": "Context: Implied movement ahead of earnings reports and the sharp drop in VIX",
+     "t": [
+      "On December 16, ahead of Nike's quarterly earnings report, options pricing implied an 8.29% move in either direction, close to the 8.65% average absolute move following the previous four reports. Following the release, quarterly revenue fell 11% to 11.02 billion USD and the stock dropped 2.7% in pre-market trading to 33.08 USD, a move smaller than what options had anticipated.",
+      "Simultaneously, the VIX closed down 30.92% weekly at 17.0, and the NVIDIA stock recorded a 14.42% weekly gain, closing at 141.44 USD on December 21. In the options market, according to Cboe reports, zero-day-to-expiration (0DTE) trading has accounted for approximately 64% of SPX index option trading this year, where Gamma and Theta are at their most extreme. Understanding the Greeks is essential for reading such a week."
+     ]
+    },
+    {
+     "h": "Concept: The Four Sensitivities of Option Pricing",
+     "t": [
+      "In the Black and Scholes (1973) model, the call option price is a function of the stock price (S), strike price (K), time to maturity (T), risk-free interest rate (r), and volatility (σ). The \"Greeks\" are the partial derivatives of this price: Delta is the sensitivity to S and equals N(d1) for a call option; Gamma is the rate of change of Delta, equal to φ(d1)/(Sσ√T); Vega is the sensitivity to σ, equal to Sφ(d1)√T; and Theta is the decay in value with the passage of time.",
+      "In these relations, d1 = [ln(S/K) + (r + σ²/2)T] / (σ√T) and d2 = d1 − σ√T, where N is the standard normal cumulative distribution function and φ is its probability density function. Garman and Kohlhagen (1983) extended this framework with two interest rates to currency options; meaning the logic of the Greeks depends on the model's structure, not the asset type."
+     ]
+    },
+    {
+     "h": "Research Evidence: Implied Volatility Around Announcements",
+     "t": [
+      "Patell and Wolfson (1979), by examining call option prices in the days before and after annual earnings disclosures, showed that the implied variance rate of the Black-Scholes model exhibits systematic changes; meaning investors price the effect of the earnings release into options beforehand. This is what Vega measures.",
+      "Ederington and Lee (1996), in the Treasury bond, Eurodollar, and German Mark options markets, showed that implied standard deviation rises prior to major announcements and typically declines following release. Dubinsky, Johannes, Kaeck, and Seeger (2019), by separating the earnings announcement day uncertainty from normal daily volatility, concluded that the priced-in uncertainty is quantitatively large, time-varying, and informative about future volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading the Greeks at the Position Level",
+     "t": [
+      "Convert Delta into \"stock equivalent\": Delta × 100 × number of contracts; this figure indicates how many shares the position is equivalent to.",
+      "Assess Gamma with a movement scenario: change in Delta ≈ Gamma × ΔS and approximate profit ≈ Delta × ΔS + half of Gamma × ΔS².",
+      "Prior to the event, multiply Vega by the potential drop in implied volatility post-announcement; evidence shows this drop is systematic.",
+      "Evaluate Theta relative to the option price (daily decay percentage), not just in dollar terms."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: At-The-Money Three-Month Call Option on NVIDIA",
+     "t": [
+      "Step 1, inputs and d1: S = K = 141.44 USD (hypothetical at-the-money option), T = 0.25 years, hypothetical σ = 0.30, and hypothetical r = 0.045. Since S = K, the logarithm is zero. The square root of 0.25 is 0.5, so σ√T = 0.15 and d1 = (0.045 + 0.045) × 0.25 / 0.15 = 0.15 and d2 = 0.15 − 0.15 = 0.",
+      "Step 2, Delta and price: From the standard normal table, N(0.15) = 0.55962 and N(0) = 0.5. Delta is 0.55962, meaning each 100-share contract is equivalent to approximately 55.96 shares. Approximating the discount factor as 1/(1 + rT) = 0.98888, the option price is 141.44 × 0.55962 − 141.44 × 0.98888 × 0.5 ≈ 9.219 USD.",
+      "Step 3, Gamma and Vega: We approximate the density φ(0.15) from the difference between two table cells: (0.55962 − 0.55567) / 0.01 = 0.395. Gamma equals 0.395 / (141.44 × 0.30 × 0.5) = 0.01862. Vega equals 141.44 × 0.395 × 0.5 = 27.9344 per 1.00 change in σ, which is 0.2793 USD per percentage point of volatility, or 27.93 USD per contract.",
+      "Step 4, Theta: The volatility component is 141.44 × 0.395 × 0.30 / (2 × 0.5) = 16.76 and the interest component, ignoring discounting, is 0.045 × 141.44 × 0.5 = 3.18; the total is 19.94 USD per year, meaning approximately 0.05464 USD per day or 5.46 USD per contract; equivalent to 0.59% of the option price per day.",
+      "Step 5, Scenario: If the stock hypothetically rises by 5% (7.072 USD), Delta increases by about 0.1317 and the approximate profit per share is 3.9576 + 0.4656 = 4.4232 USD, which is 442.32 USD per contract. However, if implied volatility simultaneously drops by 5 percentage points, Vega subtracts 1.3967 USD from each share; a pattern similar to what occurs after earnings reports."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The Greeks are local approximations: for large moves such as NVIDIA's 14.42% weekly gain, Delta and Gamma change themselves, and the second-order approximation incurs error.",
+      "Implied volatility is not constant; the Black-Scholes model assumes constant volatility, whereas evidence shows its systematic changes around announcements.",
+      "In options close to expiration, both Gamma and Theta become very large, and a small position can change nature within a few hours. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted the total position Delta into a stock equivalent.",
+    "I have calculated the 5% movement scenario using Gamma.",
+    "Prior to the earnings event, I have measured the impact of the implied volatility drop using Vega.",
+    "I consider the daily Theta decay as a percentage of the option price."
+   ],
+   "mistakes": [
+    "Purchasing options right before an earnings report without considering the subsequent drop in implied volatility.",
+    "Using Delta for large movements without adjusting for Gamma.",
+    "Disregarding the severe Theta of 0DTE options."
+   ],
+   "terms": [
+    [
+     "Delta",
+     "The sensitivity of the option price to the underlying asset price; for a call option in the Black-Scholes model, it equals N(d1)."
+    ],
+    [
+     "Gamma",
+     "The rate of change of Delta with respect to changes in the underlying asset price."
+    ],
+    [
+     "Vega",
+     "The change in option price per unit change in implied volatility."
+    ],
+    [
+     "Theta",
+     "The decline in option value with the passage of time, assuming all other factors remain constant."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1705,5 +1871,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:52+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:02+00:00"
+  }
  }
 }

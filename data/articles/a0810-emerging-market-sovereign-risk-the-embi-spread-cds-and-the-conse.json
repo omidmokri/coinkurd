@@ -408,6 +408,174 @@
      "بخشی از اسپرد که فراتر از زیان مورد انتظار نکول، جبران تحمل ریسک است و با تقویت دلار بالا می‌رود."
     ]
    ]
+  },
+  "en": {
+   "title": "Emerging Market Sovereign Risk: EMBI Spread, CDS, and the Strong Dollar Consequence",
+   "dek": "Understand how the spreads of emerging market hard currency bonds are constructed, why they widen when the dollar strengthens, and how to calculate spread returns, implied duration, and implied default probability step-by-step using November and December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The Eighth Week of Dollar Gains and EMBI Spread Widening",
+     "t": [
+      "The Dollar Index closed at 106.16 according to site data, 2.18 percent higher than a month ago and 7.85 percent higher than a year ago. Anadolu Agency reported on December 17 that the dollar is heading toward its eighth consecutive week of gains, with its index crossing 106.6.",
+      "State Street's monthly report (published on December 18) states that the Dollar Index rose 2.46 percent in November, the EMBI GD index spread widened by about 12 basis points to reach 219 basis points, and the index yield increased by 16 basis points to 7.25 percent. Lower-rated issuers lagged; Argentina's country risk premium surged from 787 basis points at the end of October to over 1000 basis points.",
+      "Concurrently, Reuters reported an outflow of 24.2 billion USD from emerging market debt funds, and futures markets have priced in a 50 percent probability of two consecutive Federal Reserve rate hikes. The U.S. 10-year yield stands at 5.02 percent according to site data."
+     ]
+    },
+    {
+     "h": "Concept: EMBI Spread, Sovereign CDS, and the Dollar Channel",
+     "t": [
+      "J.P. Morgan's EMBI GD index is a basket of emerging market hard currency bonds. Its yield consists of two components: the yield of U.S. Treasuries of comparable maturity, and the \"spread,\" which compensates for credit and liquidity risk. Sovereign Credit Default Swaps (Sovereign CDS) price this exact risk directly and free of interest rate risk.",
+      "The spread itself has two parts: expected loss compensation from default, and the risk premium that investors demand to bear this risk. Longstaff and colleagues showed that, on average, about one-third of the spread is the risk premium.",
+      "The Dollar Channel: When the dollar strengthens, global investors measuring returns in dollars perceive emerging market risks as greater, causing the credit risk premium to rise. For this reason, sovereign spreads function much more as a global variable rather than merely reflecting individual country fundamentals."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Global Factor, Credit Rating, and the Bilateral Dollar Rate",
+     "t": [
+      "Longstaff, Pan, Pedersen, and Singleton (2011, American Economic Journal: Macroeconomics), using extensive sovereign CDS data, showed that most sovereign credit risk depends on global factors, with a single primary component explaining 64 percent of spread variations.",
+      "Hofmann, Shim, and Shin (2019, BIS) demonstrated that in emerging economies, domestic currency appreciation is accompanied by a compression in government bond spreads, even for local currency bonds; this compression stems from a decline in the credit risk premium, and the effective rate is the bilateral rate against the dollar rather than the trade-weighted rate.",
+      "Cantor and Packer (1996, Federal Reserve Bank of New York) identified per capita income, output growth, inflation, external debt, development level, and default history as the six primary drivers of sovereign ratings, showing that ratings impact market returns independently of public information, especially for sub-investment-grade bonds."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Return Decomposition and Three-Layer Monitoring",
+     "t": [
+      "First layer, dollar return decomposition: Break down the EMBI return into the Treasury component and the spread component to clarify whether losses stem from U.S. interest rates or credit risk.",
+      "Second layer, currency channel: For local currency bonds, the dollar return is approximately the sum of the bond return and the currency exchange rate change; thus, dollar strengthening can make total returns negative even with positive bond yields.",
+      "Third layer, rating dispersion: Greater spread widening in riskier issuers compared to investment-grade ones indicates a decline in risk appetite rather than merely a rate effect.",
+      "Since a global factor explains a large portion of variations, the Dollar Index and fund flows must be examined prior to country-specific analysis."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Spread Return, Implied Duration, and Default Probability",
+     "t": [
+      "Step 1, implied risk-free return: An index yield of 7.25 percent and a spread of 219 basis points (equal to 2.19 percentage points) imply an equivalent Treasury yield of 5.06 percent, which differs by only 0.04 percentage points from the site's 10-year yield (the difference arising from maturity mismatch).",
+      "Step 2, November return decomposition: The spread component was -0.63 percent and the Treasury component was +0.09 percent; their sum is -0.54 percent, which precisely matches the reported dollar index return.",
+      "Step 3, implied spread duration: A 0.63 percent loss for a 12-basis-point widening implies an approximate duration of 5.25 years. With a hypothetical 1,000,000 USD portfolio, an additional hypothetical widening of 50 basis points generates about 26,250 USD in price loss.",
+      "Step 4, currency channel in local currency bonds: A 0.47 coupon and 0.60 percent price return yielded a combined 1.07 percent local return, but the currency component of the GBI-EM GD index dropped by 2.1 percent; the approximate sum is -1.03 percent, which is close to the reported -1.07 percent return.",
+      "Step 5, implied default probability: With a 219 basis point spread and a hypothetical 40 percent recovery rate, the risk-neutral default intensity is approximately 3.65 percent per year; if one-third of the spread is the risk premium, the actual default component drops to about 2.433 percent. For Argentina, the country risk premium jumped by at least 213 basis points in a single month.",
+      "Interpretation: The decline of the Colombian peso was 9.49 percent, about 3.86 times the 2.46 percent rise in the Dollar Index; this means a strong dollar is reflected several times larger in riskier markets."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Calculated duration and default probabilities are approximate: spread changes are reported as \"approximately\" 12 basis points and recovery rates are hypothetical; small errors in inputs noticeably shift outputs.",
+      "Index spreads represent averages and obscure dispersion: in this same month, the high-yield sub-index returned -0.72 percent and the investment-grade sub-index returned -0.34 percent. this is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose EMBI returns into Treasury and spread components.",
+    "Monitor the Dollar Index and each currency's bilateral rate against the dollar alongside spreads.",
+    "Track emerging market debt fund inflows and outflows on a weekly basis.",
+    "When converting spreads to default probabilities, explicitly state the recovery rate and the risk premium share.",
+    "Assess the spread gap between high-yield and investment-grade issuers separately."
+   ],
+   "mistakes": [
+    "Attributing every spread widening to a country's internal fundamentals while ignoring the global factor.",
+    "Reading positive local currency bond returns without factoring in currency losses for dollar-based investors.",
+    "Equating the total spread with default probability without deducting the risk premium.",
+    "Using the trade-weighted Dollar Index instead of the bilateral dollar rate in spread analysis."
+   ],
+   "terms": [
+    [
+     "EMBI Global Diversified",
+     "J.P. Morgan's index for emerging market hard currency bonds, whose spread serves as the standard benchmark for sovereign risk."
+    ],
+    [
+     "Sovereign CDS",
+     "A sovereign credit risk insurance contract whose variations are largely driven by global factors."
+    ],
+    [
+     "Credit Risk Premium",
+     "The portion of the spread that exceeds expected default losses, compensating for bearing risk, which rises as the dollar strengthens."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی حاکمیەتی بازاڕە تازەپێگەیشتووەکان: جیاوازیی EMBI، CDS و دەرەنجامی دۆلاری بەهێز",
+   "dek": "تێبگە لەوەی کە جیاوازیی (سپرید)ی قەواڵە دۆلارییەکانی حکومەتە تازەپێگەیشتووەکان لە چ پێکهاتەیەک دروست بووە، بۆچی لەگەڵ بەهێزبوونی دۆلاردا فراوان دەبێت و چۆن دەکرێت بە بەکارهێنانی داتاکانی مانگی تشرینی دووەم و کانوونی یەکەمی 2026، قازانجی جیاوازییەکە، ماوەی گریمانەیی و ئەگەری نەدانی قەرز بە شێوەی هەنگاو بە هەنگاو هەژمار بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: هەشتەمین هەفتەی بەرزبوونەوەی دۆلار و فراوانبوونی جیاوازیی EMBI",
+     "t": [
+      "بەپێی داتاکانی ماڵپەڕەکە، پێوەرەی دۆلار لەسەر 106.16 یەکە داخراوە، کە 2.18٪ بەرزترە لە مانگێک لەمەوبەر و 7.85٪ بەرزترە لە ساڵێک لەمەوبەر. ئاژانسی هەواڵی ئەنادۆڵ لە 17ی کانوونی یەکەمدا ڕایگەیاند کە دۆلار بەرەو هەشتەمین هەفتەی بەردەوامی بەرزبوونەوە دەچێت و پێوەرەکەشی لە 106.6 تێپەڕیوە.",
+      "ڕاپۆرتی مانگانەی State Street (کە لە 18ی کانوونی یەکەم بڵاوکراوەتەوە) دەڵێت پێوەرەی دۆلار لە تشرینی دووەمدا 2.46٪ بەرز بووەتەوە، جیاوازیی پێوەرەی EMBI GD نزیکەی 12 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 219 خاڵی بنەڕەتی و قازانجی پێوەرەکە 16 خاڵی بنەڕەتی زیادی کردووە و گەیشتووەتە 7.25٪. ئەو وڵاتانەی پلەی متمانەیان نزمترە دواکەوتن؛ قازانجی مەترسیی وڵاتی ئەرجەنتین لە 787 خاڵی بنەڕەتی لە کۆتایی تشرینی یەکەمدا بۆ سەرووی 1000 خاڵی بنەڕەتی بەرز بووەوە.",
+      "هاوکات ڕۆیتەرز هەواڵی دەرچوونی 24.2 ملیار دۆلاری لە سندوقەکانی قەرزی بازاڕە تازەپێگەیشتووەکان بڵاوکردووەتەوە و بازاڕی داهاتووەکان (Futures) ئەگەری دوو بەرزبوونەوەی بەدوای یەکی ڕێژەی سوودی فیدراڵ ڕیزێڤی بە 50٪ نرخاندووە. قازانجی 10 ساڵەی ئەمریکاش بەپێی داتاکانی ماڵپەڕەکە 5.02٪ە."
+     ]
+    },
+    {
+     "h": "چەمک: جیاوازیی EMBI، CDSی حاکمیەتی و کەناڵی دۆلار",
+     "t": [
+      "پێوەرەی EMBI GDی جی پی مۆرگان سەبەتەیەکە لە قەواڵە دۆلارییەکان (hard currency)ی حکومەتە تازەپێگەیشتووەکان. قازانجەکەی دوو بەشی هەیە: قازانجی قەواڵەی خەزێنەی ئەمریکا بە ماوەی هاوشێوە و «جیاوازیی» (spread) کە قەرەبووی مەترسیی قەرز و شلێتییە. سووپی نەدانی قەرزی حاکمیەتی (Sovereign CDS) هەمان مەترسی بە ڕاستەوخۆ و بەبێ مەترسیی ڕێژەی سوود نرخاندن دەکات.",
+      "جیاوازییەکە خۆی دوو بەشی هەیە: قەرەبووی زیانی چاوەڕوانکراو لە نەدانی قەرز و قازانجی مەترسیی (risk premium) کە وەبەرهێنەر بۆ بەرگەگرتنی ئەم مەترسییە داوای دەکات. Longstaff و هاوکارانی نیشانیاندا کە بە تێکڕا نزیکەی یەک لەسەر سێی جیاوازییەکە قازانجی مەترسییە.",
+      "کەناڵی دۆلار: کاتێک دۆلار بەهێز دەبێت، وەبەرهێنەری جیهانی کە قازانج بە دۆلار دەپێوێت، مەترسیی سەرمایەکانی بازاڕە تازەپێگەیشتووەکان گەورەتر دەبینێت و قازانجی مەترسیی قەرز بەرز دەبێتەوە. هەر بۆیە جیاوازیی حاکمیەتی زیاتر گۆڕاوێکی جیهانییە نەک تەنها ڕەنگدانەوەی بنەماکانی هەر وڵاتێک."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هۆکاری جیهانی، پلەی متمانە و ڕێژەی دوولایەنەی دۆلار",
+     "t": [
+      "Longstaff، Pan، Pedersen و Singleton (2011، American Economic Journal: Macroeconomics) بە بەکارهێنانی داتای بەرفراوانی CDSی حاکمیەتی نیشانیاندا کە زۆربەی مەترسیی قەرزی حاکمیەتی بەستراوەتەوە بە هۆکارە جیهانییەکان و پێکهاتەیەکی سەرەکیی یەکگرتوو 64٪ی گۆڕانکارییەکانی جیاوازییەکان ڕوون دەکاتەوە.",
+      "Hofmann، Shim و Shin (2019، BIS) نیشانیاندا لە ئابوورییە تازەپێگەیشتووەکاندا بەهێزبوونی دراوی نیشتمانی لەگەڵ تەسکبوونەوەی جیاوازیی قەواڵە دەوڵەتییەکاندا دەبێت، تەنانەت بۆ قەواڵەکان بە دراوی ناوخۆیی؛ ئەم تەسکبوونەوەیە لە کەمبوونەوەی قازانجی مەترسیی قەرزەوە دێت و ڕێژەی کاریگەر، ڕێژەی دوولایەنەیە بەرامبەر دۆلار نەک ڕێژەی کێشراوی بازرگانی.",
+      "Cantor و Packer (1996، فیدراڵ ڕیزێڤی نیویۆرک) شەش هۆکاری سەرەکیی پلەی حاکمیەتییان بریتی لە داهاتی سەرانە، گەشەی بەرهەم، هەڵاوسان، قەرزی دەرەکی، ئاستی گەشەپێدان و مێژووی نەدانی قەرزیان دۆزییەوە و نیشانیاندا کە پلەکان سەربەخۆ لە زانیارییە گشتییەکان کاریگەرییان لەسەر قازانجی بازاڕ هەیە، بەتایبەت بۆ قەواڵەکانی خوار پلەی وەبەرهێنان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی قازانج و چاودێریی سێ چین",
+     "t": [
+      "چینی یەکەم، شیکردنەوەی قازانجی دۆلاری: قازانجی EMBI بۆ بەشی خەزێنە و بەشی جیاوازیی دابەش بکەن تا ڕوون بێتەوە زیانەکە لە ڕێژەی سوودی ئەمریکاوە هاتووە یان لە مەترسیی قەرز.",
+      "چینی دووەم، کەناڵی دراو: بۆ قەواڵەکانی دراوی ناوخۆیی، قازانجی دۆلاری بە نزیکەیی کۆی قازانجی قەواڵەکان و گۆڕانی ڕێژەی دراوە؛ کەواتە بەهێزبوونی دۆلار تەنانەت لەگەڵ قازانجی ئەرێنیی قەواڵەکانیشدا دەتوانێت قازانجی کۆتایی نەرێنی بکات.",
+      "چینی سێیەم، بڵاوبوونەوەی پلەکان: فراوانبوونی جیاوازیی ئەو وڵاتانەی مەترسییان زیاترە بە بەراورد بە پلەی وەبەرهێنان، نیشانەی کەمبوونەوەی ئارەزووی مەترسییە نەک تەنها کاریگەریی ڕێژەی سوود.",
+      "چونکە هۆکارێکی جیهانی بەشێکی گەورەی گۆڕانکارییەکان ڕوون دەکاتەوە، پێوەرەی دۆلار و ڕۆیشتنی سندوقەکان دەبێت پێش شیکاریی تایبەتی هەر وڵاتێک ببینرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی جیاوازیی، ماوەی گریمانەیی و ئەگەری نەدانی قەرز",
+     "t": [
+      "هەنگاوی 1، قازانجی بێ مەترسیی گریمانەیی: قازانجی پێوەرەکە 7.25٪ و جیاوازییەکە 219 خاڵی بنەڕەتی واتە 2.19 خاڵی سەدییە؛ کەواتە قازانجی خەزێنەی هاوتای 5.06٪ە کە تەنها 0.04 خاڵی سەدی لەگەڵ قازانجی 10 ساڵەی ماڵپەڕەکە جیاوازی هەیە (جیاوازییەکە بەهۆی جیاوازیی ماوەی پێگەیشتنە).",
+      "هەنگاوی 2، شیکردنەوەی قازانجی تشرینی دووەم: بەشی جیاوازییەکە -0.63٪ و بەشی خەزێنەکە +0.09٪ بوو؛ کۆی ئەوانە -0.54٪ە کە بە وردی قازانجی ڕاگەیەندراوی پێوەرەی دۆلارییە.",
+      "هەنگاوی 3، ماوەی جیاوازیی گریمانەیی: زیانی 0.63٪ بۆ فراوانبوونی 12 خاڵی بنەڕەتی واتە ماوەی نزیکەی 5.25 ساڵ. بە سەبەتەیەکی گریمانەیی 1000000 دۆلارییەوە، فراوانبوونی گریمانەیی 50 خاڵی بنەڕەتیی دیکە نزیکەی 26250 دۆلار زیانی نرخ دەدات.",
+      "هەنگاوی 4، کەناڵی دراو لە قەواڵەکانی دراوی ناوخۆیی: کوپۆنی 0.47 و قازانجی نرخی 0.60٪ بە کۆی گشتی 1.07٪ قازانجی ناوخۆیی دا، بەڵام بەشی دراوی پێوەرەی GBI-EM GD 2.1٪ دابەزی؛ کۆی نزیکەیی -1.03٪ە کە لە قازانجی ڕاگەیەندراوی -1.07٪ نزیکە.",
+      "هەنگاوی 5، ئەگەری نەدانی قەرزی گریمانەیی: بە جیاوازیی 219 خاڵی بنەڕەتی و ڕێژەی گەڕانەوەی گریمانەیی 40٪، چڕیی نەدانی قەرزی بێلایەن-بەرامبەر-مەترسی نزیکەی 3.65٪ لە ساڵێکدایە؛ ئەگەر یەک لەسەر سێی جیاوازییەکە قازانجی مەترسی بێت، پێکهاتەی نەدانی قەرزی ڕاستەقینە دەگاتە نزیکەی 2.433٪. بۆ ئەرجەنتین، بازدانی قازانجی مەترسیی وڵاتەکە لانیکەم 213 خاڵی بنەڕەتی بوو لە مانگێکدا.",
+      "لێکدانەوە: دابەزینی پێسۆی کۆڵۆمبیا 9.49٪ بوو، نزیکەی 3.86 هێندەی بەرزبوونەوەی 2.46٪ی پێوەرەی دۆلار؛ واتە دۆلاری بەهێز لە بازاڕە پڕمەترسییەکاندا چەند هێندە گەورەتر ڕەنگ دەداتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ماوە و ئەگەری نەدانی قەرزی هەژمارکراو گریمانەیین: گۆڕانی جیاوازییەکە «نزیکەی» 12 خاڵی بنەڕەتی ڕاگەیەندراوە و ڕێژەی گەڕانەوە گریمانەییە؛ هەڵەی بچووک لە داتاکانی سەرەتادا دەرەنجامەکە بە شێوەیەکی بەرچاو دەگۆڕێت.",
+      "جیاوازیی پێوەرەکە تێکڕایە و بڵاوبوونەوەکە دەشارێتەوە: لە هەمان مانگدا ژێرپێوەرەی قازانج-بەرز -0.72٪ و ژێرپێوەرەی پلەی وەبەرهێنان -0.34٪ قازانجیان هەبوو. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی EMBI بۆ بەشی خەزێنە و بەشی جیاوازیی دابەش بکەن.",
+    "پێوەرەی دۆلار و ڕێژەی دوولایەنەی هەر دراوێک بەرامبەر دۆلار لە تەنیشت جیاوازییەکە چاودێری بکەن.",
+    "ڕۆیشتنی هاتن و دەرچوونی سندوقەکانی قەرزی تازەپێگەیشتوو بە هەفتانە بەدواداچوون بکەن.",
+    "لە گۆڕینی جیاوازیی بۆ ئەگەری نەدانی قەرز، ڕێژەی گەڕانەوە و پشکی قازانجی مەترسی بە ڕوونی بنووسن.",
+    "کەلێنی جیاوازیی وڵاتانی قازانج-بەرز و پلەی وەبەرهێنان بە جیا هەڵسەنگێنن."
+   ],
+   "mistakes": [
+    "پاڵدانی هەر فراوانبوونێکی جیاوازیی بۆ بنەما ناوخۆییەکانی وڵاتێک و پشتگوێخستنی هۆکاری جیهانی.",
+    "خوێندنەوەی قازانجی ئەرێنیی قەواڵەکانی دراوی ناوخۆیی بەبێ لەبەرچاوگرتنی زیانی دراوی بۆ وەبەرهێنەری دۆلاری.",
+    "یەکگرتنی کۆی جیاوازییەکە لەگەڵ ئەگەری نەدانی قەرز، بەبێ لێدەرکردنی قازانجی مەترسی.",
+    "بەکارهێنانی پێوەرەی دۆلاری کێشراوی بازرگانی لە جیاتی ڕێژەی دوولایەنەی دۆلار لە شیکاریی جیاوازییدا."
+   ],
+   "terms": [
+    [
+     "EMBI Global Diversified",
+     "پێوەرەی جی پی مۆرگان بۆ قەواڵە دۆلارییەکانی حکومەتە تازەپێگەیشتووەکان کە جیاوازییەکەی پێوەرێکی باوی مەترسیی حاکمیەتییە."
+    ],
+    [
+     "Sovereign CDS",
+     "گرێبەستی بیمەی مەترسیی قەرزی دەوڵەت کە بەشێکی گەورەی گۆڕانکارییەکانی بەستراوەتەوە بە هۆکارە جیهانییەکان."
+    ],
+    [
+     "Credit Risk Premium",
+     "بەشێک لە جیاوازییەکە کە زیاترە لە زیانی چاوەڕوانکراوی نەدانی قەرز، قەرەبووی بەرگەگرتنی مەترسییە و لەگەڵ بەهێزبوونی دۆلاردا بەرز دەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1569,5 +1737,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:30+00:00"
+  }
  }
 }

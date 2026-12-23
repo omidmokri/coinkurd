@@ -377,6 +377,172 @@
      "مجوز انتشار یک تن دی‌اکسید کربن در سامانهٔ تجارت انتشار اتحادیهٔ اروپا."
     ]
    ]
+  },
+  "en": {
+   "title": "Spark and Dark Spreads: Gas and Coal Power Generation Margins",
+   "dek": "Educational guide on quantifying gas and coal power generation margins using spark and dark spreads, their clean versions incorporating carbon costs, and calculating the fuel-switching breakeven price using TTF gas and European carbon data in December 2026.",
+   "sections": [
+    {
+     "h": "Market Context: Cheaper Gas, Expensive Carbon, and Volatile Power in the European Winter",
+     "t": [
+      "European gas prices at the TTF hub dropped by over 4% on Monday to settle at 66.25 EUR/MWh, the lowest level since August 2026; the benchmark has fallen 25.84% over the past four weeks but remains 140.37% higher compared to 12 months ago. For comparison, the same hub traded at approximately 79.27 EUR on December 4.",
+      "On the other hand, European Union Allowance (EUA) prices hovered in the 84 to 85 EUR per tonne range in mid-December, touching 83.7 EUR in one trading session. Simultaneously, Romania's average day-ahead power price in November was around 256 EUR/MWh; a level that, according to S&P Global, has kept half of the EU's aluminum smelting capacity offline.",
+      "In the US, Henry Hub gas closed at 3.579 USD/MMBtu on December 22, with a one-week change of -7.09%. This price gap across the Atlantic creates vastly different gas-fired power generation margins in the two markets."
+     ]
+    },
+    {
+     "h": "Concept: Spark Spread, Dark Spread, and Their 'Clean' Versions",
+     "t": [
+      "The spark spread is the theoretical gross margin of a gas-fired power plant from selling one unit of electricity. In the standard UK contract: spark spread equals power price minus (gas cost divided by 0.4913). The figure 0.4913 represents the assumed thermal conversion efficiency.",
+      "The dark spread is the equivalent margin for a coal-fired power plant: power price minus (coal price divided by 0.35). In Europe, where carbon cost is a fixed component of production costs, the clean versions of these indicators are crucial: Clean Spark Spread = Spark Spread minus (Carbon Price × 0.411) and Clean Dark Spread = Dark Spread minus (Carbon Price × 0.971).",
+      "The two coefficients, 0.411 and 0.971, represent the emission intensity of each megawatt-hour of electricity; their ratio is 2.36, meaning every increase in carbon price damages coal margins approximately 2.36 times more than gas. For this reason, the carbon price is the primary lever for fuel switching between gas and coal."
+     ]
+    },
+    {
+     "h": "Research Evidence: Electricity Forward Premia and Carbon Price Drivers",
+     "t": [
+      "Benthall and Lemon (2002) showed that because electricity cannot be stored cost-effectively, the equilibrium premium of electricity forward contracts increases when expected demand or demand variance is high, and due to the positive skewness of the spot price distribution, the highest premia are observed in peak consumption months. The practical implication is that the spark spread calculated using winter forward prices includes a risk premium and is not a pure forecast of future margins.",
+      "Koch et al. (2014), in examining the drop in EUA prices, showed that only changes in economic activity and the growth of wind and solar power generation had a significant impact, and 90% of EUA price changes are not explained by abatement-related fundamentals. Therefore, the carbon component of the clean spread is itself a volatile and largely policy-driven variable.",
+      "A recent GMK Center report confirms this: the December 2026 contract has fallen 8.5% over the year, traded above 90 EUR in early November, and an analyst expects a range of 82 to 88 EUR for the winter holidays."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Questions Before Interpreting Plant Margins",
+     "t": [
+      "First Question: Are all inputs denominated in the same unit and time period? Power and gas prices must both be in EUR/MWh and for the same delivery period; combining last month's average with today's price is only acceptable for educational purposes.",
+      "Second Question: Which conversion efficiency? The UK contract uses 0.4913 for gas, while the typical efficiency of a gas-fired plant is assumed to be 50% and a coal-fired plant 36%. Differences in efficiency make the margin of a modern plant vastly different from an older one.",
+      "Third Question: Where is the fuel-switching breakeven price? By equating the clean spark spread and clean dark spread, one can find a coal price (in thermal energy terms) below which coal moves ahead of gas in the merit order."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Gas Margins and Coal Breakeven Prices",
+     "t": [
+      "Step 1 (Gas Fuel Cost): With TTF at 66.25 EUR, the fuel cost per megawatt-hour of electricity is 134.85 EUR. With a power price of 256 EUR (Romania's November average, for educational purposes only), the spark spread is 121.15 EUR.",
+      "Step 2 (Carbon Deduction): With a carbon price of 84 EUR, the carbon cost for the gas-fired plant is 34.52 EUR/MWh and the clean spark spread is 86.63 EUR. This same carbon cost is equivalent to approximately 89.80 USD per tonne at an EUR/USD exchange rate of 1.069.",
+      "Step 3 (Coal Carbon Cost): For the coal-fired plant, the carbon cost is 81.56 EUR/MWh; meaning 47.04 EUR higher than the gas-fired plant.",
+      "Step 4 (Coal Breakeven Price): To equate the two clean spreads, the coal fuel cost per megawatt-hour of electricity must be 87.81 EUR; with an efficiency of 0.35, this translates to a coal price of roughly 30.73 EUR per thermal megawatt-hour. Coal priced higher than this level, under these inputs, falls behind gas.",
+      "Step 5 (Sensitivity): Every 10 EUR change in TTF shifts the spark spread by 20.35 EUR. The drop in TTF from 79.27 on December 4 to 66.25 today has reduced fuel costs from 161.35 to 134.85 EUR."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Data Desynchronization: The example above combines last month's power price with today's gas and carbon prices. In actual analysis, spreads must be constructed using co-expiry contracts for the same delivery zone.",
+      "Seasonal and Risk Premium Risk: As evidence shows, electricity forward prices carry a positive premium during peak demand periods; today's high spread may largely be a risk reward rather than a realizable margin.",
+      "Carbon Policy Risk: A large portion of EUA changes is not explained by fundamentals, and policy decisions can alter clean spreads within days. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert electricity, gas, and carbon prices into a uniform unit (EUR/MWh) and identical delivery period.",
+    "Determine the conversion efficiency of the target power plant and use standard coefficients merely as a reference.",
+    "Always report the clean version of the spread alongside the gross version.",
+    "Recalculate the fuel-switching breakeven price after any major shift in carbon prices.",
+    "Evaluate the spread's sensitivity to every 10 EUR change in gas and carbon separately."
+   ],
+   "mistakes": [
+    "Failing to deduct carbon costs and comparing gross gas and coal spreads.",
+    "Using a single conversion efficiency across all power plants.",
+    "Interpreting winter forward spreads as an unbiased forecast of future margins.",
+    "Combining hub prices and different time periods without disclosure."
+   ],
+   "terms": [
+    [
+     "Clean Spark Spread",
+     "The margin of a gas-fired power plant after deducting fuel costs and the cost of carbon emission allowances."
+    ],
+    [
+     "Dark Spread",
+     "The difference between the electricity price and the coal cost required to generate one megawatt-hour of electricity in a coal-fired plant."
+    ],
+    [
+     "EUA",
+     "The allowance to emit one tonne of carbon dioxide within the European Union Emissions Trading System."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئەسپردی سپارک و دارک: لێواری بەرهەمهێنانی کارەبای گازی و خەڵووزی",
+   "dek": "پەروەردەی هاوکێشەکردنی لێواری بەرهەمهێنانی کارەبای گازی و خەڵووز بە ئەسپردی سپارک و دارک، وەشانی پاکی ئەوان لەگەڵ تێچووی کاربۆن، و هەژمارکردنی نرخی سارەبەرەی گۆڕینی سووتەمەنی بە داتای گازی TTF و کاربۆنی ئەوروپا لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: گازی هەرزانتر، کاربۆنی گران و کارەبای هەوسارپسێنکراو لە زستانی ئەوروپادا",
+     "t": [
+      "نرخی گازی ئەوروپا لە هابی TTF ڕۆژی دووشەممە زیاتر لە 4% دابەزی و گەیشتە 66.25 یۆرۆ بۆ هەر مێگاوات-کاتژمێرێک کە نزمترین ئاستە لە ئابی 2026ـەوە؛ ئەم پێوەرە لە چوار هەفتەی ڕابردوودا 25.84% دابەزیوە بەڵام بەراورد بە 12 مانگ لەمەوبەر هێشتا 140.37% بەرزترە. بۆ بەراوردکاری، هەمان هاب لە 4ی کانوونی یەکەمدا نزیکەی 79.27 یۆرۆ مامەڵەی پێوە دەکرا.",
+      "لە لایەکی ترەوە، نرخی مۆڵەتەکانی بڵاوکردنەوەی ئەوروپا (EUA) لە ناوەڕاستی کانوونی یەکەمدا لە مەودای 84 تا 85 یۆرۆ بۆ هەر تۆنێک تۆمار کرا و لە یەکێک لە دانیشتنەکانی مامەڵەدا گەیشتە 83.7 یۆرۆ. هاوکات تێکڕای نرخی ڕۆژ-پاشتری کارەبای ڕۆمانیا لە تشرینی دووەمدا نزیکەی 256 یۆرۆ بوو بۆ هەر مێگاوات-کاتژمێرێک؛ ئاستێک کە بەپێی ڕاپۆرتی S&P Global نیوەی توانای بتوێنەرەوەی ئالیمۆنیۆمی یەکێتیی ئەوروپای لەکار خستووە.",
+      "لە ئەمەریکا، گازی هنری هاب لە 22ی کانوونی یەکەمدا لەسەر 3.579 دۆلار بۆ هەر ملیۆن بی‌تی‌یو داخرا و گۆڕانکاریی یەک هەفتەیی -7.09% بوو. ئەم درزە نرخەی نێوان هەردوو لای ئەتڵەسی، لێواری بەرهەمهێنانی کارەبای گازی لە دوو بازاڕی تەواو جیاوازدا دەکات."
+     ]
+    },
+    {
+     "h": "مۆفۆم: ئەسپردی سپارک، ئەسپردی دارک و وەشانی \"پاک\"ـی ئەوان",
+     "t": [
+      "ئەسپردی سپارک (Spark Spread) لێواری ڕووتی تیۆریی وێستگەیەکی گازییە لە فرۆشتنی یەکەیەک کارەبا. لە گرێبەستی ستانداردی بەریتانیا: ئەسپردی سپارک یەکسانە بە نرخی کارەبا کەمکردنەوەی (تێچووی گاز دابەشکراو بەسەر 0.4913). ژمارەی 0.4913 هەمان بەرهەمی گۆڕینی گەرمیی خەمڵێنراوە.",
+      "ئەسپردی دارک (Dark Spread) هاوتای هەمان لێوارە بۆ وێستگەی خەڵووزی: نرخی کارەبا کەمکردنەوەی (نرخی خەڵووز دابەشکراو بەسەر 0.35). لە ئەوروپا کە تێچووی کاربۆن بەشێکی جێگیرەی تێچووی بەرهەمهێنانییەتی، وەشانی پاکی ئەم دوو پێوەرە گرنگە: ئەسپردی سپارکی پاک = ئەسپردی سپارک کەمکردنەوەی (نرخی کاربۆن × 0.411) و ئەسپردی دارکی پاک = ئەسپردی دارک کەمکردنەوەی (نرخی کاربۆن × 0.971).",
+      "هەردوو هاوکۆلکەی 0.411 و 0.971 توندیی بڵاوکردنەوەی هەر مێگاوات-کاتژمێرێک کارەبا نیشان دەدەن؛ ڕێژەکەیان 2.36ـە، واتە هەر بەرزبوونەوەیەکی نرخی کاربۆن نزیکەی 2.36 هێندە زیاتر زیان بە لێواری خەڵووز دەگەیەنێت وەک لە گاز. هەر لەبەر ئەم هۆکارە نرخی کاربۆن هەوێنی سەرەکیی \"گۆڕینی سووتەمەنی\" (Fuel Switching) لە نێوان گاز و خەڵووزدایە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی پێشوەختەی کارەبا و هۆکارەکانی نرخی کاربۆن",
+     "t": [
+      "بیسمبایندر و لەمۆن (2002) دریان خست کە لەبەر ئەوەی کارەبا بە شێوازێکی بەسوود هەڵناگیرێت، قازانجی هاوسەنگیی گرێبەستە پێشوەختەکانی کارەبا کاتێک داواکاریی چاوەڕوانکراو یان گۆڕاوەی داواکاری بەرزە زیاد دەکات و بەهۆی لادانی ئەرێنیی دابەشبوونی نرخی نەقدەوە، زۆرترین قازانجی لە مانگەکانی لووتکەی بەکارهێناندا دەبینرێت. دەرئەنجامی کرداری ئەوەیە کە ئەسپردی سپارک کە بە نرخە پێشوەختەکانی زستانە هەژمار کراوە، بەشێک لە مەترسیش لەخۆ دەگرێت و پێشبینیی پەتیی لێواری داهاتوو نییە.",
+      "کۆخ و هاوکارانی (2014) لە لێکۆڵینەوەی دابەزینی نرخی EUA دریان خست کە تەنها گۆڕانکارییەکانی چالاکیی ئابووری و گەشەی بەرهەمهێنانی کارەبای با و خۆر کاریگەریی ماناپەیدایان هەبووە و 90%ی گۆڕانکارییەکانی نرخی EUA بە بنەماکانی پەیوەست بە کەمکردنەوەی بڵاوکردنەوە شی ناکرێنەوە. کەواتە بەشی کاربۆنی ئەسپردی پاک، خۆی گۆڕاوێکی هەوسارپسێنکراو و تا ڕادەیەکی زۆر سیاسیشە.",
+      "ڕاپۆرتی دوایی GMK Centerـیش هەمان شت پشتڕاست دەکاتەوە: گرێبەستی کانوونی یەکەمی 2026 لە درێژایی ساڵدا 8.5% دابەزیوە، لە سەرەتای تشرینی دووەمدا سەرووی 90 یۆرۆ ڕۆیشتووە و شیکەرەوەیەک بۆ پشووەکانی زستانە مەودای 82 تا 88 یۆرۆی چاوەڕوان کردووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پرسیار پێش شیکردنەوەی لێواری وێستگە",
+     "t": [
+      "پرسیاری یەکەم: هەموو داتاکان هاویەکە و هاودەمن؟ نرخی کارەبا و گاز دەبێت هەردووکیان بەپێی یۆرۆ بۆ هەر مێگاوات-کاتژمێرێک و بۆ یەک ماوەی ڕادەستکردن بن؛ تێکەڵکردنی تێکڕای مانگی ڕابردوو لەگەڵ نرخی ئەمڕۆ تەنها بۆ پەروەردە قبوڵکراوە.",
+      "پرسیاری دووەم: کام پیتاندنی گۆڕین؟ گرێبەستی بەریتانیا 0.4913 بۆ گاز بەکار دەهێنێت، لە کاتێکدا پیتاندنی باوی وێستگەی گازی 50% و خەڵووز 36% خەمڵێنراوە. جیاوازیی پیتاندن، لێواری وێستگەیەکی مۆدێرن لەگەڵ وێستگەیەکی کۆن تەواو جیاواز دەکات.",
+      "پرسیاری سێیەم: نرخی سارەبەرەی گۆڕینی سووتەمەنی لە کوێیە؟ بە یەکسان دانانی ئەسپردی سپارکی پاک و ئەسپردی دارکی پاک، دەکرێت نرخێک لە خەڵووز (بەپێی انرژی گەرمی) بدۆزرێتەوە کە لەژێر ئەوەدا خەڵووز لە ڕیزبەندیی بارکردندا (Merit Order) لە پێش گازەوە دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لێواری گازی و نرخی سارەبەرەی خەڵووز",
+     "t": [
+      "هەنگاوی 1 (تێچووی سووتەمەنی گاز): بە TTFـی یەکسان بە 66.25 یۆرۆ، تێچووی سووتەمەنی هەر مێگاوات-کاتژمێرێک کارەبا 134.85 یۆرۆیە. بە نرخی کارەبای 256 یۆرۆ (تێکڕای تشرینی دووەمی ڕۆمانیا، تەنها بۆ پەروەردە)، ئەسپردی سپارک دەبێتە 121.15 یۆرۆ.",
+      "هەنگاوی 2 (بڕینی کاربۆن): بە نرخی کاربۆنی 84 یۆرۆ، تێچووی کاربۆنی وێستگەی گازی 34.52 یۆرۆیە بۆ هەر مێگاوات-کاتژمێرێک و ئەسپردی سپارکی پاک 86.63 یۆرۆیە. هەمان تێچووی کاربۆن هاوتایە لەگەڵ نزیکەی 89.80 دۆلار بۆ هەر تۆنێک بە ڕێژەی یۆرۆ/دۆلار 1.069.",
+      "هەنگاوی 3 (تێچووی کاربۆنی خەڵووز): بۆ وێستگەی خەڵووزی تێچووی کاربۆن 81.56 یۆرۆیە بۆ هەر مێگاوات-کاتژمێرێک؛ واتە 47.04 یۆرۆ زیاتر لە وێستگەی گازی.",
+      "هەنگاوی 4 (نرخی سارەبەرەی خەڵووز): بۆ یەکسانیی هەردوو ئەسپردی پاک، تێچووی سووتەمەنی خەڵووز بۆ هەر مێگاوات-کاتژمێرێک کارەبا دەبێت 87.81 یۆرۆ بێت؛ بە پیتاندنی 0.35 واتە نرخی خەڵووز نزیکەی 30.73 یۆرۆیە بۆ هەر مێگاوات-کاتژمێرێکی گەرمی. خەڵووزی گرانتر لەم ئاستە، لەگەڵ ئەم داتایانەدا، لە گاز دوا دەکەوێت.",
+      "هەنگاوی 5 (هەستیاری): هەر 10 یۆرۆ گۆڕانکاری لە TTFـدا، ئەسپردی سپارک 20.35 یۆرۆ دەجووڵێنێت. دابەزینی TTF لە 79.27 لە 4ی کانوونی یەکەمەوە بۆ 66.25 لە ئەمڕۆدا، تێچووی سووتەمەنی لە 161.35ـەوە بۆ 134.85 یۆرۆ کەم کردووەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "نەگونجانی داتاکان: نموونەی سەرەوە نرخی کارەبای مانگی ڕابردووی لەگەڵ گاز و کاربۆنی ئەمڕۆ تێکەڵ کردووە. لە شیکاریی ڕاستەقینەدا، ئەسپرد دەبێت بە گرێبەستە هاوماوەکان و بۆ هەمان ناوچەی ڕادەستکردن دروست بکرێت.",
+      "مەترسیی وەرزیش و قازانجی مەترسی: بەپێی بەڵگەکان، نرخی پێشوەختەی کارەبا لە سەردەمەکانی لووتکەی داواکاریدا قازانجی ئەرێنیی هەیە؛ ئەسپردی بەرزەی ئەمڕۆ ڕەنگە زیاتر پاداشتی مەترسی بێت وەک لە لێواری بەدیهاتوو.",
+      "مەترسیی سیاسەتی کاربۆن: بەشێکی گەورەی گۆڕانکارییەکانی EUA بە بنەماکان شی ناکرێنەوە و بڕیارە سیاسییەکان دەتوانن ئەسپردی پاک لە چەند ڕۆژێکدا بگۆڕن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی کارەبا، گاز و کاربۆن بگۆڕن بۆ یەکەی یەکسان (یۆرۆ بۆ هەر مێگاوات-کاتژمێرێک) و ماوەی ڕادەستکردنی یەکسان.",
+    "پیتاندنی گۆڕینی وێستگەی مەبەست دیاری بکەن و هاوکۆلکەی استاندارد تەنها وەک سەرچاوە بەکار بهێنن.",
+    "هەمیشە وەشانی پاکی ئەسپرد لە پاڵ وەشانی ڕووتدا ڕاپۆرت بکەن.",
+    "نرخی سارەبەرەی گۆڕینی سووتەمەنی دوای هەر گۆڕانکارییەکی گەورە لە نرخی کاربۆندا دووبارە هەژمار بکەن.",
+    "هەستیاریی ئەسپرد بەرانبەر هەر 10 یۆرۆ گۆڕانکاریی گاز و کاربۆن بە جیا بسەنگێنن."
+   ],
+   "mistakes": [
+    "بڕینەخستنی تێچووی کاربۆن و بەراوردکردنی ئەسپردی ڕووتی گاز و خەڵووز.",
+    "بەکارهێنانی یەک پیتاندنی گۆڕین بۆ هەموو وێستگەکان.",
+    "شیکردنەوەی ئەسپردی پێشوەختەی زستانە وەک پێشبینییەکی بێ لایەنگریی لێواری داهاتوو.",
+    "تێکەڵکردنی نرخەکانی هابەکان و ماوە جیاوازەکان بێ ئاماژەدان پێی."
+   ],
+   "terms": [
+    [
+     "Clean Spark Spread",
+     "لێواری وێستگەی گازی پاش بڕینی تێچووی سووتەمەنی و تێچووی مۆڵەتەکانی بڵاوکردنەوەی کاربۆن."
+    ],
+    [
+     "Dark Spread",
+     "جیاوازیی نرخی کارەبا و تێچووی خەڵووزی پێویست بۆ بەرهەمهێنانی یەک مێگاوات-کاتژمێر کارەبا لە وێستگەی خەڵووزیدا."
+    ],
+    [
+     "EUA",
+     "مۆڵەتی بڵاوکردنەوەی یەک تۆن دووەکسیدی کاربۆن لە سیستەمی بازرگانیی بڵاوکردنەوەی یەکێتیی ئەوروپادا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1564,5 +1730,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:52+00:00"
+  }
  }
 }

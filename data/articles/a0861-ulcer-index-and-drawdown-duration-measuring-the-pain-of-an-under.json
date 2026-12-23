@@ -406,6 +406,180 @@
      "خانواده‌ای از سنجه‌های افت که بیشینهٔ افت و میانگین افت حالت‌های حدی آن هستند."
     ]
    ]
+  },
+  "en": {
+   "title": "Ulcer Index and Drawdown Duration: Measuring the Pain of Being Underwater",
+   "dek": "Educational Guide on Quantifying Account Underwater Pain with the Ulcer Index: Learn why drawdown depth and duration, combined, provide a more realistic picture than standard deviation regarding the risk an investor bears.",
+   "sections": [
+    {
+     "h": "Context of the Subject: Bitcoin Over 65% Below Peak and the Longest Bear Market",
+     "t": [
+      "After recording an all-time high of 126,199 USD in October 2025, Bitcoin reached an annual low of 40,832 USD on December 5, remaining over 65% below that peak by December 18. According to the same report, the year-to-date net flow through mid-December stood at 6.93 billion USD in outflows.",
+      "According to Crypto Briefing, the recent low formed 425 days after the peak, whereas the lows of previous bear cycles were recorded between 363 and 406 days after the peak, with their drawdown depths ranging from 76 to over 85%. In other words, this time the duration of holders' accounts remaining underwater has been at least 19 days longer than the longest previous instance.",
+      "In the stock market as well, the S&P 500 dropped 11.6% from its October 6 record to November 20, and on December 10 it was still 9.5% below that record; the index closed at 7,349.16 units on December 21. These two pictures show that the primary question for an investor is not just \"how much volatility?\", but rather \"how deep and for how long below the peak?\"."
+     ]
+    },
+    {
+     "h": "Concept: The Ulcer Index, Root Mean Square of Drawdown",
+     "t": [
+      "Drawdown is the distance of an asset's or account's value from its highest historical level, and Maximum Drawdown (MDD) is the largest magnitude of this distance over history. The Ulcer Index was introduced by Peter Martin in 1987 as a measure of \"downward volatility\"; meaning the amount of drawdown or correction over a period.",
+      "The calculation method has three steps: first, the percentage drawdown of each close relative to the maximum of the past 14 periods, calculated as ((closing price minus maximum) divided by maximum) multiplied by 100; then, the mean of the squares of these percentages; and finally, the square root of that mean. The default lookback period is 14 periods.",
+      "The fundamental difference from standard deviation is that positive returns incur no penalty, and only the distance from the peak is counted. Because the root mean square (RMS) is taken, deep drawdowns receive higher weight, and every extra day spent underwater adds another non-zero term to the sum; thus, the index is sensitive to both the depth and duration of the drawdown.",
+      "If in the Sharpe ratio we substitute the standard deviation in the denominator with the Ulcer Index, the \"Ulcer Performance Index\" or Martin Ratio is obtained; the numerator also uses the annualized return after deducting costs."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Drawdown Control to Maximum Drawdown Distribution",
+     "t": [
+      "Grossman and Zhou (1993, Mathematical Finance) investigated the optimal investment policy for an agent who at no point wants to lose more than a fixed percentage of their peak wealth. The result is that the risky asset share must be proportional to the \"excess\" of current wealth over the allowed floor, i.e., W minus \\u03b1M; simply put, the closer the account gets to the drawdown floor, the smaller the risk must be.",
+      "Chekhlov, Uryasev, and Zabarankin (2005) proposed the single-parameter family of Conditional Drawdown (CDD), which encompasses maximum drawdown and average drawdown as limiting cases, and applied it to a real asset allocation problem. The Ulcer Index can be considered a root-mean-square version of average drawdown that lies between these two limits.",
+      "Magdon-Ismail et al. (2004, Journal of Applied Probability) showed that the expected value of the maximum drawdown grows logarithmically with the time horizon for positive drift, as a square root for zero drift, and linearly for negative drift. The practical implication is that drawdowns of two intervals with different lengths cannot be compared directly, and the calculation window must be identical."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Depth, Duration, and Recovery Cost",
+     "t": [
+      "Step one: Construct the running peak series and record the percentage drawdown from it for each day; zero means the account is at the peak.",
+      "Step two: Align the calculation window with the decision horizon; the default 14 periods is short-term for a daily chart, and for evaluating a fund or strategy, a longer window is usually necessary.",
+      "Step three: Calculate the Martin Ratio using the annualized return minus the risk-free rate, divided by the Ulcer Index of the same period, to make the return per unit of \"pain\" comparable.",
+      "Step four: Alongside the index, report two simple figures as well: the length of the longest period below the peak and the return required to return to the peak, which equals 100 divided by (100 minus drawdown percentage), multiplied by 100, minus 100.",
+      "The Ulcer Index does not see upward return; therefore, two strategies with equal indices may have very different returns and only make sense alongside the Martin Ratio."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Bitcoin's Ulcer vs. S&P 500",
+     "t": [
+      "To demonstrate the method, we evaluate three documented observations of Bitcoin relative to the 126,199 USD peak: the 40,832 USD low on December 5, the level of about 44,700 USD on December 18, and the close of 48,033.77 on December 22. The drawdown percentages are -67.64%, -64.58%, and -61.94%, respectively.",
+      "The mean of the squares of these three numbers is 4,194.10. To find the square root, we use one step of the Babylonian method with an initial guess of 64.58: the average of 64.58 and the quotient of 4,194.10 divided by 64.58 is 64.76; thus, the Ulcer Index of this sample is about 64.76.",
+      "For the S&P 500, we have two drawdown observations of 11.6% and 9.5%. The mean of squares is 112.405; two steps of the Babylonian method with an initial guess of 11.6 reach 10.645 and then 10.60. Thus, the underwater pain in this sample is about 6.11 times higher for Bitcoin than for the S&P 500.",
+      "Martin Ratio: The one-year return of the S&P 500 is 8.48% and Bitcoin's is -45.8%. With a hypothetical risk-free rate equal to the bottom of the federal interest rate range, i.e., 4%, the Martin Ratio for the S&P 500 is about 0.42 and for Bitcoin about -0.77.",
+      "Recovery Cost: A 67.64% drawdown requires a growth of about 209.02% to reach the peak again, whereas an 11.6% drawdown of the S&P 500 is offset by a 13.12% growth. This asymmetry is precisely what the Ulcer Index reflects by giving quadratic weighting to deep drawdowns."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The numbers in the above example are built from a few scattered observations and do not replace the full daily series; the standard version of the index is calculated on all closes of the window, and its value changes when the window length changes.",
+      "The expected maximum drawdown grows with the horizon length; therefore, comparing the index of a young asset with a short history to an asset with decades of data is biased in favor of the young asset.",
+      "The Ulcer Index is a retrospective measure and does not forecast the duration or depth of future drawdowns; the 425-day low recorded in the current cycle itself broke out of the 363-to-406-day range of previous cycles.",
+      "Grossman and Zhou's drawdown control rule is derived in a continuous model without transaction costs; in practice, price gaps and slippage can push the account below the allowed floor. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have constructed the running peak series and daily drawdown percentage from the complete data, not from a few selected points.",
+    "You have kept the Ulcer Index window length identical for all compared assets.",
+    "Alongside the index, you have reported the longest duration below the peak in days.",
+    "You have calculated the Martin Ratio using the post-cost annualized return and a specified risk-free rate.",
+    "You have calculated the return required to return to the peak for the current drawdown."
+   ],
+   "mistakes": [
+    "Confusing standard deviation with actual risk, whereas upward volatility is not pain for the investor.",
+    "Comparing the maximum drawdown of two assets with different history lengths without horizon adjustment.",
+    "Ignoring drawdown duration and focusing solely on its depth.",
+    "Using the Ulcer Index as an entry and exit timing signal, while it is a descriptive and retrospective measure."
+   ],
+   "terms": [
+    [
+     "Ulcer Index",
+     "Square root of the mean of squares of percentage drawdowns from the period's maximum; a simultaneous measure of drawdown depth and duration."
+    ],
+    [
+     "Martin Ratio (UPI)",
+     "Annualized return in excess of the risk-free rate divided by the Ulcer Index."
+    ],
+    [
+     "Conditional Drawdown (CDD)",
+     "A family of drawdown measures for which maximum drawdown and average drawdown are limiting cases."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شاخصی Ulcer و ماوەی دابەزینی سەرمایە: پێوانەکردنی ئازاری ژێر ئاو بوونی هەژمار",
+   "dek": "فێربوونی پێوانەکردنی ژمارەیی ئازاری ژێر ئاو بوونی هەژمار بە شاخصی Ulcer: فێر بە کە بۆچی قووڵی و ماوەی دابەزینی سەر لووتکە، پێکەوە، وێنەیەکی ڕاستەقینەتر لە لادانی پێوەر سەبارەت بەو مەترسییەی وەبەرهێنەر هەڵیدەگرێت پێشکەش دەکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بیت‌کۆین زیاتر لە 65 سەدا ژێر لووتکە و درێژترین بازاڕی دابەزین",
+     "t": [
+      "بیت‌کۆین دوای تۆمارکردنی لووتکەی مێژوویی 126,199 دۆلار لە تشرینی یەکەم 2025، لە 5ی کانوونی یەکەم گەیشتە نزمترین ئاستی ساڵانە واتە 40,832 دۆلار و تا 18ی کانوونی یەکەم زیاتر لە 65 سەدا لەو لووتکەیە دوور بووەوە. بە پێی هەمان ڕاپۆرت، خڕی پوختی ساڵ تا نیوەی کانوونی یەکەم 6.93 ملیار دۆلار دەرچوونی هەبووە.",
+      "بە پێی ڕاپۆرتی Crypto Briefing، نزمتترین ئاستی ئەم دواییە 425 ڕۆژ دوای لووتکە پێکهات، لە کاتێکدا نزمترین ئاستی خولەکانی دابەزینی پێشوو لە نێوان 363 تا 406 ڕۆژ دوای لووتکە تۆمار کرابوون و قووڵی دابەزینیان لە 76 تا زیاتر لە 85 سەدا بوو. بە دەستەواژەیەکی تر، ئەم جارە ماوەی ژێر ئاو ماوەوەی خاوەن هەژمارەکان بە کەمترەوە 19 ڕۆژ لە درێژترین نموونەی پێشوو زیاتر بووە.",
+      "لە بازاڕی پشکیشدا S&P 500 لە تۆمارکردنی 6ی تشرینی یەکەم تا 20ی تشرینی دووەم 11.6 سەدا دابەزی و لە 10ی کانوونی یەکەم هێشتا 9.5 سەدا ژێر ئەو تۆمارە بوو؛ شاخص لە 21ی کانوونی یەکەم لە 7349.16 یەکە داخرا. ئەم دوو وێنەیە دەردەخەن کە پرسیاری سەرەکی وەبەرهێنەر تەنها «چەند نوسان؟» نییە، بەڵکو «چەند قووڵ و بۆ چ ماوەیەک ژێر لووتکە؟»یە."
+     ]
+    },
+    {
+     "h": "مۆفاهیم: شاخصی Ulcer، تێکڕای پلەی دووەمی دابەزین لە لووتکە",
+     "t": [
+      "دابەزینی سەرمایە (Drawdown) مەودای بەهای داراییەک یان هەژمارێکە لە بەرزترین ئاستی مێژوویی خۆی و زۆرترین دابەزین (MDD) گەورەترین بڕی ئەم مەودایەیە لە درێژایی مێژوودا. شاخصی Ulcer لەلایەن پیتر مارتینەوە لە 1987 وەک پێوەرێک بۆ «نوسانی ڕووەو خوار» پێناسە کرا؛ واتە بڕی دابەزین یان چاکسازی لە ماوەیەکدا.",
+      "ڕێگەی هەژمارکردن سێ هەنگاوی هەیە: یەکەم، سەدەی دابەزینی هەر داخستنێک بەراورد بە زۆرترین بڕی 14 دۆڕەی ڕابردوو، بە شێوەی ((نرخی داخستن کەمکردنی زۆرترین) دابەش بە زۆرترین) لێدانی 100؛ پاشان تێکڕای چوارگۆشەکانی ئەم سەدانە؛ و لە کۆتاییدا ڕەگجی تێکڕاکە. دۆڕەی بنەڕەتی سەیرکردن دواوە 14 دۆڕەیە.",
+      "جیاوازی بنەڕەتی لەگەڵ لادانی پێوەر ئەوەیە کە قازانجە ئەرێنییەکان هیچ سزایەکیان نییە و تەنها مەودای لووتکە دەژمێردرێت. لەبەر ئەوەی تێکڕای پلەی دووەم (RMS) دەکرێت، دابەزینە قووڵەکان کێشی زیاتری پێ دەدرێت و هەر ڕۆژێکی زیادەی ژێر ئاو ماوەوە ڕستەیەکی تری سفڕ نەبوو بۆ کۆکراوەکە زیاد دەکات؛ کەواتە شاخص هەم بۆ قووڵی و هەم بۆ ماوەی دابەزین هەستیارە.",
+      "ئگەر لە ڕێژەی شارپ لە جیاتی لادانی پێوەر، شاخصی Ulcer بخەینە مەخرەجەوە، «شاخصی کارایی Ulcer» یان ڕێژەی مارتین (Martin Ratio) بەدەست دێت؛ لە صورەتی کەسرەکەشدا قازانجی ساڵانە دوای کەمکردنی تێچووەکان بەکار دێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە کۆنتڕۆڵی دابەزین تا دابەشبوونی زۆرترین دابەزین",
+     "t": [
+      "گراسمن و ژۆ (1993، Mathematical Finance) سیاسەتی باشترین وەبەرهێنانیان بۆ کەسێک لێکۆڵەوە کە لە هیچ ساتێکدا نایەوێت زیاتر لە سەدەی جێگیری سامانی لووتکەی خۆی لەدەست بدات. ئەنجامەکە ئەوەیە کە پشکی دارایی پرترسی سەکۆ پێویستە گونجاو بێت لەگەڵ «زیادە» سامانی ئێستا لەسەر نزمترین ئاستی ڕێگەپێدراو، واتە W کەمکردنی αM؛ بە زمانی سادە، هەرچەندە هەژمار نزیکتر ببێتەوە لە نزمترین ئاستی دابەزین، مەترسی دەبێت بچووکتر بێت.",
+      "چێخلوڤ، اوریاسف و زابارانکین (2005) خێزانی تاک‌پارامتری «دابەزینی مەرجی» (CDD) پێشنیار کرد کە زۆرترین دابەزین و تێکڕای دابەزین وەک دۆخی سنوری لەخۆ دەگرێت و لە کێشەیەکی ڕاستەقینەی دابەشکردنی دارایی بەکاری هێنا. شاخصی Ulcer دەکرێت وەشانێکی پلەی دووەمی تێکڕای دابەزین هەژمار بکرێت کە لە نێوان ئەم دوو سنورەدا دەبێت.",
+      "مەگدۆن‌ئیسماعیل و هاوکاران (2004، Journal of Applied Probability) دەرخست کە بڕی چاوەڕوانکراوی زۆرترین دابەزین بە زیادبوونی ئاسۆی کاتی، بۆ لادانی ئەرێنی بە شێوەی لۆگاریتمی، بۆ لادانی سفڕ بە شێوەی ڕەگجی و بۆ لادانی نەرێنی بە شێوەی هێڵی گەشە دەکات. دەرئەنجامی کرداری ئەوەیە کە دابەزینی دوو ماوە بە درێژی جیاواز ناکرێت ڕاستەوخۆ بەراورد بکرێت و پەنجەرەی هەژمارکردنی شاخص دەبێت یەکسان بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی قووڵی، ماوە و تێچووی گەڕانەوە",
+     "t": [
+      "هەنگاوی یەکەم: زنجیرەی لووتکەی ئێستا (Running Peak) دروست بکە و بۆ هەر ڕۆژێک سەدەی دابەزین لەو تۆمار بکە؛ سفڕ واتە هەژمار لەسەر لووتکەیە.",
+      "هەنگاوی دووەم: پەنجەرەی هەژمارکردن لەگەڵ ئاسۆی بڕیاردان ڕێک بخە؛ 14 دۆڕەی بنەڕەتی بۆ هێڵکاری ڕۆژانە کورتخایەنە و بۆ هەڵسەنگاندنی سندوق یان ستراتیژی بە شێوازێکی گشتی پەنجەرەیەکی درێژتر پێویستە.",
+      "هەنگاوی سێیەم: ڕێژەی مارتین لەگەڵ قازانجی ساڵانە کەمکردنی ڕێژەی بێ مەترسی، دابەش بە شاخصی Ulcer هەمان دۆڕە، هەژمار بکە تاوەکو قازانج لە بەرامبەر هەر یەکەیەک «ئازار» بەراوردکار بێت.",
+      "هەنگاوی چوارەم: لە پاڵ شاخص، دوو ژمارەی سادەش ڕاپۆرت بکە: درێژی درێژترین ماوەی ژێر لووتکە و قازانجی پێویست بۆ گەڕانەوە بۆ لووتکە، کە یەکسانە بە 100 دابەش بە (100 کەمکردنی سەدەی دابەزین)، لێدانی 100، کەمکردنی 100.",
+      "شاخصی Ulcer قازانجی ڕووەو سەر نابینێت؛ لەبەر ئەوە دوو ستراتیژی بە شاخصی یەکسان لەوانەیە قازانجی زۆر جیاوازیان هەبێت و تەنها لە پاڵ ڕێژەی مارتین مانای دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: Ulcerی بیت‌کۆین بەرامبەر S&P 500",
+     "t": [
+      "بۆ نیشاندانی ڕێگەکە، سێ بینینی بەڵگەدارکراوی بیت‌کۆین بەراورد دەکەین بە لووتکەی 126,199 دۆلار: نزمترین ئاستی 40,832 دۆلاری 5ی کانوونی یەکەم، ئاستی دەوروبەری 44,700 دۆلار لە 18ی کانوونی یەکەم، و داخستنی 48033.77 لە 22ی کانوونی یەکەم. سەدەی دابەزینەکان بە ڕیزبەندی نەرێنی 67.64، نەرێنی 64.58 و نەرێنی 61.94 سەدان.",
+      "تێکڕای چوارگۆشەکانی ئەم سێ ژمارەیە 4194.10یە. بۆ ڕەگجی لە هەنگاوێکی ڕێگەی بابلی بە خەمڵاندنی سەرەتایی 64.58 بەکار دەهێنین: تێکڕای 64.58 و بەرهەمی دابەشکردنی 4194.10 لەسەر 64.58 دەکاتە 64.76؛ کەواتە شاخصی Ulcer ئەم نموونەیە دەوروبەری 64.76یە.",
+      "بۆ S&P 500 دوو بینینی دابەزینی 11.6 و 9.5 سەداییمان هەیە. تێکڕای چوارگۆشەکان 112.405ە؛ دوو هەنگاوی ڕێگەی بابلی بە خەمڵاندنی سەرەتایی 11.6 دەگاتە 10.645 و پاشان 10.60. کەواتە ئازاری ژێر ئاو بوون لە ئەم نموونەیە بۆ بیت‌کۆین دەوروبەری 6.11 قات بەرامبەر S&P 500ە.",
+      "ڕێژەی مارتین: قازانجی یەک ساڵەی S&P 500 یەکسانە بە 8.48 سەدا و بیت‌کۆین -45.8 سەدا. بە ڕێژەی بێ مەترسی خەیاڵی یەکسان لە نزمترین ئاستی مەودای ڕێژەی سوودی فیدرال، واتە 4 سەدا، ڕێژەی مارتین S&P 500 دەوروبەری 0.42 و بیت‌کۆین دەوروبەری نەرێنی 0.77 دەبێت.",
+      "تێچووی گەڕانەوە: دابەزینی 67.64 سەدایی بۆ گەیشتنەوە بە لووتکە پێویستی بە گەشەی دەوروبەری 209.02 سەدایی هەیە، لە کاتێکدا دابەزینی 11.6 سەدایی S&P 500 بە گەشەی 13.12 سەدایی قەرەبوو دەبێتەوە. ئەم ناتەباییە هەمان ئەو شتەیە کە شاخصی Ulcer بە کێشکردنی پلەی دووەمی دابەزینە قووڵەکان نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "ژمارەکانی نموونەی سەرەوە لە چەند بینینێکی بڵاو دروست کراون و شوێنی زنجیرەی تەواوی ڕۆژانە ناگرنەوە؛ وەشانی بنەڕەتی شاخص لەسەر هەموو داخستنەکانی پەنجەرەی هەژمارکردن دەکرێت و بە گۆڕینی درێژی پەنجەرەکە ژمارەکەی دەگۆڕێت.",
+      "زۆرترین دابەزینی چاوەڕوانکراو بە درێژی ئاسۆ گەشە دەکات؛ لەبەر ئەوە بەراوردکردنی شاخصی داراییەکی گەنج لەگەڵ مێژووی کورت لەگەڵ داراییەک کە چەندین دەیە داتای هەیە، بەرژەوەندی داراییە گەنجەکە دەپارێزێت.",
+      "شاخصی Ulcer پێوەرێکی پاشگەردانەوە و دەربارەی ماوە یان قووڵی دابەزینی داهاتوو پێشبینی ناکات؛ نزمترین ئاستی 425 ڕۆژەی کە لە خولی ئێستا تۆمار کرا خۆی لە مەودای 363 تا 406 ڕۆژی خولەکانی پێشوو دەرچوو.",
+      "یاسای کۆنتڕۆڵی دابەزینی گراسمن و ژۆ لە مۆدێلی بەردەوام و بێ تێچووی مامەڵە دەرهێنراوە؛ لە کردەوەدا، کەلێنی نرخ و لغاو دەکرێت هەژمارەکە لە نزمترین ئاستی ڕێگەپێدراو نزمتر ببات. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی لووتکەی ئێستا و سەدەی دابەزینی ڕۆژانەت لە داتای تەواو دروست کردووە، نەک لە چەند خاڵێکی هەڵبژێردراو.",
+    "درێژی پەنجەرەی شاخصی Ulcerت بۆ هەموو داراییە بەراوردکراوەکان یەکسان وەرگرتووە.",
+    "لە پاڵ شاخص، درێژترین ماوەی ژێر لووتکەت بە ڕۆژ ڕاپۆرت کردووە.",
+    "ڕێژەی مارتینت بە قازانجی ساڵانەی دوای تێچوو و ڕێژەی بێ مەترسی دیاریکراو هەژمار کردووە.",
+    "قازانجی پێویست بۆ گەڕانەوە بۆ لووتکەت بۆ دابەزینی ئێستا هەژمار کردووە."
+   ],
+   "mistakes": [
+    "یەکگرتنی لادانی پێوەر لەگەڵ مەترسی ڕاستەقینە، لە کاتێکدا نوسانی ڕووەو سەر بۆ وەبەرهێنەر ئازار نییە.",
+    "بەراوردکردنی زۆرترین دابەزینی دوو دارایی بە درێژی مێژووی جیاواز بێ ڕێکخستنی ئاسۆ.",
+    "پشتگوێخستنی ماوەی دابەزین و تیشکخستنە سەر تەنها قووڵی ئەو.",
+    "بەکارهێنانی شاخصی Ulcer وەک نیشانەی کاتدانانی چوونەژوورەوە و دەرچوون، لە کاتێکدا پێوەرێکی وەسیفی و پێشووترە."
+   ],
+   "terms": [
+    [
+     "Ulcer Index",
+     "ڕەگی تێکڕای چوارگۆشەکانی سەدەی دابەزین لە لووتکەی دۆڕە؛ پێوەری هاوکاتی قووڵی و ماوەی دابەزین."
+    ],
+    [
+     "Martin Ratio (UPI)",
+     "قازانجی ساڵانەی زیادە لەسەر ڕێژەی بێ مەترسی دابەش بە شاخصی Ulcer."
+    ],
+    [
+     "Conditional Drawdown (CDD)",
+     "خێزانێک لە پێوەرەکانی دابەزین کە زۆرترین دابەزین و تێکڕای دابەزین دۆخی سنوری ئەون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1621,5 +1795,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:34+00:00"
+  }
  }
 }

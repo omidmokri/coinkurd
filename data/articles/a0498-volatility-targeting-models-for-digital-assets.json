@@ -442,6 +442,184 @@
      "تخصیص سرمایه به‌گونه‌ای که سهم ریسک دارایی‌ها برابر شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Volatility Targeting Models for Digital Assets",
+   "dek": "A Theoretical and Practical Guide to Volatility Targeting in Cryptocurrencies: How to Adjust Position Sizing Using Volatility Forecasting, Why Variance and Standard Deviation Scaling Yield Different Results, and How This Method Performed During the December 2026 Crash.",
+   "sections": [
+    {
+     "h": "Market Context: The Calmest Year of Implied Volatility and One of the Deepest Drawdowns",
+     "t": [
+      "The Deribit DVOL index (Bitcoin implied volatility) averaged 42.4 in 2026, the lowest annual average since its launch in March 2021; this figure was 93.2 in 2021 and 73 in 2022. Nevertheless, Bitcoin crashed from a peak of 126,199 USD to a low of 40,832 USD on December 5.",
+      "On December 3 and 4 alone, prices dropped by 22.8 percent over two days, and in the week ending December 15, the three-day implied volatility dropped by 11.7 units. Data from the closing session of December 22 shows Bitcoin at 48,033.77 USD, Ethereum at 1,546.79 USD, and Solana at 60.41 USD, with one-year returns of -45.8, -48.6, and -52.03 percent.",
+      "This combination—low forecasted volatility alongside a severe drawdown—is precisely where volatility targeting models must be evaluated."
+     ]
+    },
+    {
+     "h": "Concept: Weight Equals Target Volatility Divided by Forecasted Volatility",
+     "t": [
+      "In volatility targeting, the asset weight in each period equals target σ ÷ forecasted σ. If forecasted volatility doubles, the position is halved to keep the portfolio volatility approximately constant. The Moreira and Muir version uses variance instead of standard deviation, meaning the weight varies inversely with σ² and reacts more sharply.",
+      "The key input is volatility forecasting: past realized volatility, GARCH models, or option market implied volatility. The Bitcoin volatility index can be constructed similarly to the VIX from call and put option prices using the variance swap fair value formula.",
+      "Target volatility is a managerial choice, not a market estimate; the lower it is, the smaller the cryptocurrency's share in the portfolio and the higher the leverage requirement during calm periods."
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility Timing, Regimes, and Cryptocurrency-Specific Characteristics",
+     "t": [
+      "Moreira and Muir (2017) demonstrated that portfolios taking less risk during high volatility generate large alphas and higher Sharpe ratios, because changes in factor volatility are not offset by proportional changes in expected return.",
+      "Ardia et al. (2019) found strong evidence of regime switching in the Bitcoin GARCH process and showed that Markov-switching GARCH models outperform single-regime models in forecasting one-day Value at Risk; meaning cryptocurrency volatility forecasting cannot be reliably performed with a constant model.",
+      "Liu and Tsyvinski (2021) showed that cryptocurrencies are not significantly exposed to common equity and macroeconomic factors, and their returns are predicted by time-series momentum and investor attention. Asensio et al. (2012) also explained that exploiting the higher risk-adjusted returns of lower-risk assets requires leverage."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Decisions in Model Design",
+     "t": [
+      "Choice of volatility predictor: realized (lagged reaction), multi-regime GARCH (sensitive to regime shifts), or implied volatility (market forward-looking perspective).",
+      "Choice of scaling: inverse standard deviation (classical volatility targeting) or inverse variance (Moreira and Muir version).",
+      "Weight cap: during calm periods, the weight formula yields values above 1; without a cap, the model leverages up. Research on BitMEX futures recorded an average 60x leverage for liquidated accounts.",
+      "Multi-asset allocation: the weight of each asset is proportional to 1 ÷ its σ (simple risk parity), followed by scaling the total portfolio to the target volatility.",
+      "Pre-determine the rebalancing frequency; rebalancing after every volatility spike increases transaction costs in a market with shallow trading hours."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Scaling Bitcoin Positions",
+     "t": [
+      "Step 1, base weight: assuming a target volatility of 20 percent and a volatility forecast equal to the 2026 average DVOL of 42.4, the weight is 0.4717; in a hypothetical 10,000 USD account, the position size becomes 4,717 USD.",
+      "Step 2, regime shift: if volatility reaches the 2022 average level of 73, the weight becomes 0.274, and at the 2021 level of 93.2, it becomes 0.2146. The weight reduction ratio from 42.4 to 73 in the standard deviation method is 0.5808, but in the variance method it is 0.3374; meaning the variance version eliminates approximately two-thirds of the position.",
+      "Step 3, stress testing with the 22.8 percent two-day December crash: a full 10,000 USD position would have lost 2,280 USD, and the scaled position 1,075.5 USD. However, because the volatility forecast was low prior to the crash, the model did not reduce the weight at that exact moment; the loss reduction came solely from the base weight.",
+      "Step 4, leverage cap: following the midterm elections, DVOL dropped to 37.03. With a 20 percent target, the weight is 0.5401, but with a (hypothetical) 50 percent target, the weight becomes 1.3503, which implies leverage; a weight cap of 1 (hypothetical) eliminates this portion.",
+      "Step 5, risk parity with equities: the VIX on December 21 was 17.0. Using inverse volatility, Bitcoin's share in the two-asset portfolio is 0.2862 and the equity share is 0.7138, representing 2,862 USD of the hypothetical account; cryptocurrency volatility is assumed to be 2.49 times that of equities."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Low volatility forecasting is not a guarantee against drawdowns: 2026 was the lowest-volatility year for DVOL, while prices simultaneously dropped over 65 percent from their peak.",
+      "DVOL is strictly Bitcoin implied volatility; using it for Ethereum and Solana, which exhibited weaker one-year returns, underestimates risk.",
+      "The comparison of VIX and DVOL in Step 5 stems from two different dates and is presented solely for illustrative methodology. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Pre-determine, document, and fix target volatility and weight caps before starting.",
+    "Build separate volatility predictors for each asset.",
+    "Evaluate model performance separately across regime-shift periods.",
+    "Account for transaction costs and slippage in backtested rebalancing.",
+    "Repeat the stress test using the largest recent two-day drawdown on a monthly basis."
+   ],
+   "mistakes": [
+    "Using uncapped weights that lead to high leverage during calm periods.",
+    "Equating short-term implied volatility with tail risk.",
+    "Backtesting with a static GARCH model in a market characterized by changing regimes.",
+    "Ignoring the fact that common equity factors do not explain cryptocurrency returns."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "Adjusting position sizing in proportion to target volatility versus forecasted volatility."
+    ],
+    [
+     "DVOL",
+     "Deribit's Bitcoin implied volatility index, analogous to the VIX."
+    ],
+    [
+     "MSGARCH",
+     "A multi-regime GARCH model that transitions between volatility states."
+    ],
+    [
+     "Risk Parity",
+     "Capital allocation structured such that the risk contribution of assets is equalized."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Volatility Targeting بۆ داراییە دیجیتاڵییەکان",
+   "dek": "ڕێبەری تیۆری و کردەیی ئامانجگرتنی نوسان لە دراوە دیجیتاڵییەکاندا: چۆن قەبارەی پۆزیشن لەگەڵ پێشبینیکردنی نوساندا ڕێکبخەین، بۆچی پێوانەکردن بە واریانس و لادانی پێوانەیی ئەنجامی جیاواز دەدات و ئەم ڕێگەیە لە دابەزینەکەی کانوونی یەکەمی ٢٠٢٦دا چۆن ڕەفتاری کرد.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئارامترین ساڵی نوسانی ناڕاستەوخۆ و یەکێک لە قووڵترین دابەزینەکان",
+     "t": [
+      "پێوەرەی DVOL لە درێبیت (نوسانی ناڕاستەوخۆی بیتکۆین) لە ٢٠٢٦دا بە تێکڕا ٤٢.٤ بوو، نزمترین تێکڕای ساڵانە لە کاتی دەستپێکردنی لە ئازاری ٢٠٢١؛ ئەم ژمارەیە لە ٢٠٢١دا بەرامبەر ٩٣.٢ و لە ٢٠٢٢دا بەرامبەر ٧٣ بوو. لەگەڵ ئەوەشدا بیتکۆین لە لووتکەی ١٢٦,١٩٩ دۆلارەوە بۆ بنکەی ٤٠,٨٣٢ دۆلار لە ٥ی کانوونی یەکەمدا دابەزی.",
+      "تەنها لە ٣ و ٤ی کانوونی یەکەمدا نرخ ٢٢.٨٪ لە دوو ڕۆژدا دابەزی و لە هەفتەی کۆتایی ١٥ی کانوونی یەکەمدا نوسانی ناڕاستەوخۆی سێ ڕۆژە ١١.٧ یەکە دابەزی. داتای سایتەکە داخستنی ٢٢ی کانوونی یەکەمی بیتکۆینی بە ٤٨٠٣٣.٧٧ دۆلار، ئەتێریومی بە ١٥٤٦.٧٩ دۆلار و سۆلانای بە ٦٠.٤١ دۆلار نیشان دەدات، لەگەڵ گەڕانەوەی ساڵانەی -٤٥.٨، -٤٨.٦ و -٥٢.٠٣٪.",
+      "ئەم تێکەڵەیە، واتە نوسانی پێشبینیکراوی نزم لەگەڵ دابەزینی توند، بە وردی ئەو شوێنەیە کە مۆدێلەکانی ئامانجگرتنی نوسان (Volatility Targeting) دەبێت تێیدا هەڵسەنگێندرێن."
+     ]
+    },
+    {
+     "h": "چەمک: کێش بەرامبەرە بە نوسانی ئامانج دابەشکراو بەسەر نوسانی پێشبینیکراودا",
+     "t": [
+      "لە ئامانجگرتنی نوساندا، کێشی دارایی لە هەر خولێکدا بەرامبەرە بە σ ئامانج ÷ σ پێشبینیکراو. ئەگەر نوسانی پێشبینیکراو دوو هێندە ببێت، پۆزیشنەکە نیوە دەبێتەوە بۆ ئەوەی نوسانی سەبەتەکە بە نزیکەیی جێگیر بمێنێتەوە. وەشانی مۆرێیرا و مویر لە جیاتی لادانی پێوانەیی، واریانس بەکاردەهێنێت، واتە کێش بە پێچەوانەی σ² دەگۆڕێت و کاردانەوەی توندتری هەیە.",
+      "سەرچاوەی سەرەکی، پێشبینیکردنی نوسانە: نوسانی بەدیهاتووی ڕابردوو، مۆدێلەکانی GARCH یان نوسانی ناڕاستەوخۆی بازاڕی ئۆپشن. پێوەری نوسانی بیتکۆین دەکرێت وەک VIX لە نرخی ئۆپشنەکانی کڕین و فرۆشتن بە هاوکێشەی نرخی دادپەروەرانەی سووپی واریانس دروست بکرێت.",
+      "نوسانی ئامانج هەڵبژاردەیەکی بەڕێوەبەرییە، نەک خەمڵاندنی بازاڕ؛ هەرچەندە نزمتر بێت، پشکی دراوی دیجیتاڵی لە سەبەتەکەدا کەمتر دەبێت و پێویستی بە لێڤەرێج لە خولە ئارامەکاندا زیاتر دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کاتگرتنی نوسان، ڕژێمەکان و تایبەتمەندییە تایبەتەکانی دراوی دیجیتاڵی",
+     "t": [
+      "مۆرێیرا و مویر (٢٠١٧) نیشانیاندا ئەو سەبەتانەی لە نوسانی بەرزدا مەترسی کەمتر هەڵدەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزتر بەرهەم دەهێنن، چونکە گۆڕانی نوسانی فاکتەرەکان بە گۆڕانی گونجاوی گەڕانەوەی چاوەڕوانکراو قەرەبوو ناکرێتەوە.",
+      "ئاردیا و هاوکارانی (٢٠١٩) بەڵگەی بەهێزی گۆڕانی ڕژێمیان لە پرۆسەی GARCHی بیتکۆیندا دۆزییەوە و نیشانیاندا مۆدێلەکانی Markov-switching GARCH لە پێشبینیکردنی بەهای مەترسی لە ڕۆژێکدا لە مۆدێلە تاک-ڕژێمییەکان باشترن؛ واتە پێشبینیکردنی نوسانی دراوی دیجیتاڵی بە مۆدێلێکی جێگیر متمانەپێکراو نییە.",
+      "لیو و تسیوینسکی (٢٠٢١) نیشانیاندا دراوە دیجیتاڵییەکان لە ژێر کاریگەری زۆری فاکتەرە باوەکانی پشک و ئابووری گشتیدا نین و گەڕانەوەکانیان بە مۆمێنتەمی زنجیرەی کاتی و سەرنجی وەبەرهێنەران پێشبینی دەکرێت. ئاسنێس و هاوکارانی (٢٠١٢)یش ڕوونیان کردەوە سوودوەرگرتن لە گەڕانەوەی ڕێکخراو بە مەترسی بەرزتری داراییە کەم-مەترسییەکان پێویستی بە لێڤەرێج هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار بڕیار لە دیزاینی مۆدێلدا",
+     "t": [
+      "هەڵبژاردنی پێشبینیکەری نوسان: بەدیهاتوو (کاردانەوە بە دواکەوتن)، GARCHی فرە-ڕژێمی (هەستیار بە گۆڕانی ڕژێم) یان نوسانی ناڕاستەوخۆ (ڕوانینی بازاڕ بۆ داهاتوو).",
+      "هەڵبژاردنی پێوانە: پێچەوانەی لادانی پێوانەیی (ئامانجگرتنی نوسانی کلاسیک) یان پێچەوانەی واریانس (وەشانی مۆرێیرا و مویر).",
+      "سقفی کێش: لە خولە ئارامەکاندا هاوکێشەی کێش سەرووی ١ دەدات؛ بەبێ سقف، مۆدێلەکە دەچێتە سەر لێڤەرێج. توێژینەوە لەسەر فیوچەرزی بیتمێکس تێکڕای لێڤەرێجی ٦٠ هێندەی بۆ هەژمارە لیکوییدکراوەکان تۆمار کردووە.",
+      "دابەشکردن لە نێوان چەند داراییەکدا: کێشی هەر داراییەک گونجاوە لەگەڵ ١ ÷ σی ئەو (یەکسانی مەترسی سادە) و پاشان پێوانەکردنی کۆی سەبەتەکە بۆ نوسانی ئامانج.",
+      "فریکوێنسی ڕێکخستنەوە لە پێشەوە جێگیر بکە؛ ڕێکخستنەوە دوای هەر بازدانێکی نوسان، تێچووی مامەڵە لە بازاڕێکدا کە کاتژمێرەکانی قووڵ نین، بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانەکردنی پۆزیشنی بیتکۆین",
+     "t": [
+      "هەنگاوی ١، کێشی بنەڕەتی: بە نوسانی ئامانجی ٢٠٪ (خەیاڵی) و پێشبینیکردنی نوسان بەرامبەر تێکڕای DVOLی ساڵی ٢٠٢٦ واتە ٤٢.٤، کێش ٠.٤٧١٧ە؛ لە هەژماری خەیاڵی ١٠,٠٠٠ دۆلاریدا، قەبارەی پۆزیشن ٤٧١٧ دۆلار دەبێت.",
+      "هەنگاوی ٢، گۆڕانی ڕژێم: ئەگەر نوسان بگاتە ئاستی تێکڕای ٢٠٢٢ واتە ٧٣، کێش ٠.٢٧٤ و لە ئاستی ٢٠٢١ واتە ٩٣.٢، کێش ٠.٢١٤٦ دەبێت. ڕێژەی کەمبوونەوەی کێش لە ٤٢.٤ بۆ ٧٣ لە ڕێگەی لادانی پێوانەییدا ٠.٥٨٠٨ە، بەڵام لە ڕێگەی واریانسدا ٠.٣٣٧٤؛ واتە وەشانی واریانسی بە نزیکەیی دوو لەسەر سێی پۆزیشنەکە لادەبات.",
+      "هەنگاوی ٣، تاقیکردنەوەی فشار بە دابەزینی ٢٢.٨٪ی دوو ڕۆژەی کانوونی یەکەم: پۆزیشنی تەواوی ١٠,٠٠٠ دۆلاری ٢٢٨٠ دۆلار زیانی دەدا و پۆزیشنی پێوانەکراو ١٠٧٥.٥ دۆلار. بەڵام چونکە پێشبینیکردنی نوسان پێش دابەزینەکە نزم بوو، مۆدێلەکە لەو ساتەدا کێشی کەم نەکردبووەوە؛ کەمبوونەوەی زیان تەنها لە کێشی بنەڕەتییەوە هات.",
+      "هەنگاوی ٤، سقفی لێڤەرێج: دوای هەڵبژاردنە ناوەندییەکان DVOL تا ٣٧.٠٣ دابەزی. بە ئامانجی ٢٠٪ کێش ٠.٥٤٠١ە، بەڵام بە ئامانجی ٥٠٪ (خەیاڵی) کێش ١.٣٥٠٣ دەبێت، واتە لێڤەرێج؛ سقفی کێشی ١ (خەیاڵی) ئەم بەشە لادەبات.",
+      "هەنگاوی ٥، یەکسانی مەترسی لەگەڵ پشک: VIX لە ٢١ی کانوونی یەکەمدا ١٧.٠ بوو. بە پێچەوانەی نوسان، پشکی بیتکۆین لە سەبەتەی دوو داراییەکە ٠.٢٨٦٢ و پشکی پشکەکان ٠.٧١٣٨ە، واتە ٢٨٦٢ دۆلار لە هەژماری خەیاڵی؛ نوسانی دراوی دیجیتاڵی ٢.٤٩ هێندەی پشکەکان دانراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێشبینیکردنی نوسانی نزم گەرەنتی نییە دژی دابەزین: ساڵی ٢٠٢٦ کەم-نوسانترین ساڵی DVOL بوو و لە هەمان کاتدا نرخ زیاتر لە ٦٥٪ لە لووتکەوە دابەزی.",
+      "DVOL تەنها نوسانی ناڕاستەوخۆی بیتکۆینە؛ بەکارهێنانی بۆ ئەتێریوم و سۆلانا کە گەڕانەوەی ساڵانەی لاوازتریان هەبووە، مەترسییەکە لەوەی هەیە کەمتر نیشان دەدات.",
+      "بەراوردکردنی VIX و DVOL لە هەنگاوی ٥دا لە دوو ڕێکەوتی جیاوازن و تەنها بۆ نیشاندانی ڕێگەکەیە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسانی ئامانج و سقفی کێش پێش دەستپێکردن، بە نووسراو جێگیر بکە.",
+    "بۆ هەر داراییەک پێشبینیکەری نوسانی جیاواز دروست بکە.",
+    "ئەنجامی مۆدێلەکە لە خولەکانی گۆڕانی ڕژێمدا بە جیا هەڵسەنگێنە.",
+    "تێچووی مامەڵە و لغاو لە بک-تێستی ڕێکخستنەوەدا لەبەرچاو بگرە.",
+    "تاقیکردنەوەی فشار بە گەورەترین دابەزینی دوو ڕۆژەی ئەم دواییانە هەر مانگێک دووبارە بکەرەوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی کێشی بێ سقف کە لە خولە ئارامەکاندا دەگاتە لێڤەرێجی بەرز.",
+    "یەک زانینی نوسانی ناڕاستەوخۆی کورتخایەن لەگەڵ مەترسی کۆتایی.",
+    "بک-تێست بە مۆدێلێکی GARCHی جێگیر لە بازاڕێکدا کە ڕژێمەکانی دەگۆڕێن.",
+    "گوێ نەدان بەوەی فاکتەرە باوەکانی پشک، گەڕانەوەی دراوی دیجیتاڵی ڕوون ناکەنەوە."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی پۆزیشن بە ڕێژەی نوسانی ئامانج بۆ نوسانی پێشبینیکراو."
+    ],
+    [
+     "DVOL",
+     "پێوەری نوسانی ناڕاستەوخۆی بیتکۆین لە درێبیت، هاوشێوەی VIX."
+    ],
+    [
+     "MSGARCH",
+     "مۆدێلی GARCH لەگەڵ چەند ڕژێمێکدا کە لە نێوان دۆخەکانی نوساندا دەگۆڕێت."
+    ],
+    [
+     "Risk Parity",
+     "دابەشکردنی سەرمایە بە جۆرێک کە پشکی مەترسی داراییەکان یەکسان بێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2194,5 +2372,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:21+00:00"
+  }
  }
 }

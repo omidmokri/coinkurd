@@ -458,6 +458,180 @@
      "جزء موقت پس از پایان اجرا برمی‌گردد و جزء دائمی در قیمت باقی می‌ماند."
     ]
    ]
+  },
+  "en": {
+   "title": "Market Impact Square-Root Model: Estimating Execution Cost of Large Orders Relative to Daily Volume",
+   "dek": "Learn why the execution cost of a large order grows with the square root of its ratio to daily volume rather than linearly, and how to convert this law into a numerical and controllable execution cost estimate using today's volatility of the S&P 500 and Bitcoin.",
+   "sections": [
+    {
+     "h": "Context: Thin Year-End Liquidity and Large Orders",
+     "t": [
+      "In the final weeks of the year, trading volume and order book depth decline. A Trade Ideas report dated December 18, 2026, reminds us that as buyers and sellers dwindle, the bid-ask spread widens and market orders are filled further away from the price the trader saw on the screen; in other words, price slippage increases.",
+      "This phenomenon is not merely seasonal. A Goldman Sachs note dated November 20, 2026, estimated the top-of-book liquidity of E-mini S&P 500 index futures at USD 1.5 million, whereas the long-term average of this metric ranges between USD 13 million and USD 18 million; meaning the available depth was only about 11.54 percent of the normal range floor, and medium-sized orders moved the contract price by 0.4 to 0.6 percent.",
+      "Simultaneously, the VIX index closed at 17 units on December 21, 2026, showing a one-month change of -52.63 percent, and the S&P 500 stood at 7349.16 units. Calming volatility combined with thinning depth turns the question \"How much does it cost to execute this order?\" into a quantitative problem, whose standard answer is the square-root market impact model."
+     ]
+    },
+    {
+     "h": "Concept: The Square-Root Law and Concave Impact Function",
+     "t": [
+      "The square-root market impact law states that the average price displacement resulting from the execution of a metaorder of size Q, over a horizon where total market volume is V, is approximately equal to I = Y × σ × √(Q/V). In this relationship, σ is the price volatility over the same horizon (typically daily) and Y is a dimensionless constant calibrated separately for each market and trading desk. The core takeaway is the concavity of the cost function: quadrupling the order size only doubles the relative cost.",
+      "The mechanism behind this shape is explained by Toth, Bouchaud, et al. (2011): the average supply and demand profile around the current price is V-shaped, and liquidity right near the price is extremely scarce. For this reason, large metaorders are forced to be sliced to pass through the \"liquidity funnel,\" and this very slicing creates long-term memory in the sign of order flows.",
+      "Within the framework of Almgren and Chriss (2001), market impact is decomposed into temporary and permanent components, and optimal execution is a trade-off between price volatility risk during execution and impact cost: fast execution increases impact, and slow execution increases exposure to price risk. This very framework has led to the concept of Liquidity-Adjusted Value at Risk (L-VaR).",
+      "Note: σ and V must be defined over the same time horizon; if V is the average daily volume, σ must also be the daily volatility, not the annualized volatility reported by indices such as the VIX."
+     ]
+    },
+    {
+     "h": "Research Evidence: An Exponent of 0.5 or 0.6?",
+     "t": [
+      "Almgren, Thum, Hauptman, and Li (2005) used 682,562 orders from Citigroup trading desks between December 2001 and June 2003 and, after filtering, analyzed 29,509 orders. At the 95 percent confidence level, they rejected the exponent of 1/2, estimated the temporary cost exponent at 0.600 with a standard error of 0.038, and ultimately settled it at 3/5.",
+      "The temporary impact coefficient η in that study was estimated at 0.142 and the permanent impact coefficient γ at 0.314. The key takeaway for application is that even in data that rejects the 0.5 exponent, the distance of the estimated exponent from 0.5 is only 0.1, whereas its distance from the linear model (exponent of 1) is 0.4; thus, the concave and sublinear shape of cost is a robust finding, and the disagreement is solely over the degree of curvature.",
+      "On the other hand, Toth et al., with minimal assumptions regarding order flow, consider the square-root law to be a natural consequence of the V-shaped liquidity profile. Therefore, 0.5 can be viewed as the theoretical benchmark and 0.6 as the empirical estimate of a specific sample, reporting the cost estimate as a range rather than a definitive single number."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Estimate Execution Cost",
+     "t": [
+      "Step 1: Calculate the participation ratio Q/V based on the average daily volume of the execution horizon itself, rather than the volume of an exceptionally heavy or light trading day.",
+      "Step 2: Obtain daily volatility from annualized implied volatility by dividing by the square root of the number of trading days. For Bitcoin, which trades every day, Deribit suggests dividing the DVOL index by the square root of 365.",
+      "Step 3: Estimate the cost using I = Y × σ × √(Q/V), calibrate Y using your own actual execution data, and compare the result with the 0.6 exponent of Almgren et al. to clarify the width of the uncertainty range.",
+      "Step 4: If the estimated cost is high, follow the Almgren-Chriss logic to lengthen the execution horizon and compare the impact savings against the additional volatility risk you undertake.",
+      "Note: On holiday days, lower volume means a larger Q/V for the same order; hence, the exact same trade size is executed more expensively in a thin market and incurs greater slippage."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Three Order Sizes on the S&P 500 and Bitcoin",
+     "t": [
+      "1) Daily volatility: VIX closed at 17. By dividing this figure by the square root of 252 trading days (approximately 15.87), the implied daily volatility of the S&P 500 is obtained at about 1.07 percent.",
+      "2) Three hypothetical scenarios: Orders equal to 1, 4, and 16 percent of daily volume, meaning Q/V equals 0.01, 0.04, and 0.16; the square roots of these ratios are 0.1, 0.2, and 0.4, respectively. With a hypothetical Y equal to 1, the estimated impact becomes 0.107, 0.214, and 0.428 percent of the price, respectively.",
+      "3) Cost concavity: Order size increased 16-fold from the first scenario to the third, but the relative cost increased only 4-fold. If the cost were linear, this exact size jump would have also increased the cost 16-fold, and the large order estimate would be four times higher than the square-root model.",
+      "4) Conversion to dollars: For a hypothetical USD 50 million order in the 4 percent scenario, the impact cost is estimated at USD 0.107 million; a figure that must be accounted for in the execution budget prior to any commissions and spreads.",
+      "5) Bitcoin: The average DVOL in 2026 was 42.4. Dividing by the square root of 365 (approximately 19.1), the daily volatility becomes about 2.22 percent, and the same 4 percent daily volume order has an estimated impact of about 0.444 percent; that is 2.07 times the S&P 500, and that on a day when Bitcoin closed at USD 48033.77.",
+      "6) Holiday effect: If daily volume is assumed to halve, Q/V doubles and the cost multiplies by √2 (approximately 1.414); the 4 percent S&P 500 scenario rises from 0.214 to about 0.303 percent."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The square-root law is a relation for the average, not a guarantee for every single order; the dispersion of individual order impacts is large, and Almgren et al. even rejected the 0.5 exponent in their data. Therefore, treat the model output as a range and update it with your own execution data.",
+      "In thin markets, such as the E-mini in November 2026 where medium-sized orders moved the price by 0.4 to 0.6 percent, the actual Y coefficient may be much larger than normal-day calibrations.",
+      "Hasty execution magnifies the temporary component of impact, and overly slow execution exposes the trader to price risk; the balance between the two must be determined prior to submitting the order. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the Q/V ratio using the average daily volume of the execution horizon.",
+    "I have defined σ and V over the exact same time horizon.",
+    "I have calibrated the Y coefficient using my own actual execution data.",
+    "I have assessed cost sensitivity to volume reductions during holidays.",
+    "I have reported the result as a range using the 0.6 exponent of Almgren et al."
+   ],
+   "mistakes": [
+    "Assuming cost linearity and overestimating the cost of large orders.",
+    "Plugging annualized volatility into the formula instead of daily volatility.",
+    "Treating the Y coefficient as identical for index equities and Bitcoin.",
+    "Ignoring the permanent component of impact after execution is complete."
+   ],
+   "terms": [
+    [
+     "Metaorder (فراسفارش)",
+     "A large order that is sliced into smaller orders and executed over time to reduce market impact."
+    ],
+    [
+     "Square-Root Impact Law",
+     "An empirical and theoretical relationship that considers the price impact of a metaorder to be proportional to volatility and the square root of the ratio of order size to market volume."
+    ],
+    [
+     "Temporary / Permanent Impact",
+     "The temporary component reverts after execution ends, whereas the permanent component remains in the price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلی ڕەگی دووجای کاریگەریی بازاڕ: خەمڵاندنی تێچووی جێبەجێکردنی فەرمانێکی گەورە بەراورد بە قەبارەی ڕۆژانە",
+   "dek": "فێربە بۆچی تێچووی جێبەجێکردنی فەرمانێکی گەورە بە ڕەگی دووجای ڕێژەکەی بۆ قەبارەی ڕۆژانە گەشە دەکات، نەک بە شێوەی هێڵی، و چۆن ئەم یاسایە لەگەڵ گۆڕانکاریی ئەمڕۆی S&P 500 و بیتکۆین بکەیت بە خەمڵاندنێکی ژمارەیی و کۆنتڕۆڵکراو بۆ تێچووی جێبەجێکردن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نەختینەیی لاوازی کۆتایی ساڵ و فەرمانە گەورەکان",
+     "t": [
+      "لە هەفتەکانی کۆتایی ساڵدا، قەبارەی مامەڵەکان و قووڵایی دەفتەری فەرمانەکان کەمدەبێتەوە. ڕاپۆرتی ١٨ی کانوونی یەکەمی ٢٠٢٦ی ماڵپەڕی Trade Ideas بیرمان دەخاتەوە کە بە کەمبوونەوەی کڕیار و فرۆشیاران، جیاوازیی نرخی کڕین و فرۆشتن (Spread) فراوان دەبێت و فەرمانەکانی بازاڕ لە نرخێکدا جێبەجێ دەبن کە لەوەی مامەڵەکار لەسەر شاشەکە بینیویەتی دوورترە؛ بە دەربڕینێکی تر، خلیسکانی نرخ (Slippage) زیاد دەکات.",
+      "ئەم دیاردەیە تەنیا وەرزی نییە. تێبینییەکەی گۆڵدمان ساکس بە ڕێکەوتی ٢٠ی تشرینی دووەمی ٢٠٢٦، نەختینەیی باشترین ئاستی دەفتەری فەرمانەکان (Top-of-Book) بۆ گرێبەستەکانی E-miniی پێنوێنی S&P 500ی بە ١.٥ ملیۆن دۆلار خەمڵاند، لە کاتێکدا تێکڕای درێژخایەنی ئەم پێوەرە لە نێوان ١٣ بۆ ١٨ ملیۆن دۆلاردایە؛ واتە قووڵایی بەردەست تەنیا نزیکەی ١١.٥٤٪ی خوارەوەی مەودای ئاسایی بوو و فەرمانەکان بە قەبارەی مامناوەند نرخی گرێبەستەکەیان ٠.٤ بۆ ٠.٦٪ دەجوڵاند.",
+      "هاوکات، پێنوێنی VIX لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لە ١٧ یەکەدا داخرا کە گۆڕانکارییەکی مانگانەی یەکسان بە -٥٢.٦٣٪ نیشان دەدات و S&P 500 لە ٧٣٤٩.١٦ یەکەدا وەستا. هێوربوونەوەی گۆڕانکاری لە تەنیشت لاوازبوونی قووڵایی، ئەو تێکەڵەیەیە کە پرسیاری «جێبەجێکردنی ئەم فەرمانە چەند تێچووی هەیە؟» دەکات بە کێشەیەکی چەندێتی و وەڵامی ستانداردەکەی، مۆدێلی ڕەگی دووجای کاریگەریی بازاڕە."
+     ]
+    },
+    {
+     "h": "چەمک: یاسای ڕەگی دووجا و فانکشنی کاریگەریی چەماوە",
+     "t": [
+      "یاسای ڕەگی دووجای کاریگەریی بازاڕ (Square-Root Impact Law) دەڵێت تێکڕای جوڵانی نرخ کە بەهۆی جێبەجێکردنی «فەرمانێکی گەورە» (Metaorder) بە قەبارەی Q دروست دەبێت، لە ئاسۆیەکی کاتیدا کە قەبارەی گشتیی بازاڕ تێیدا V بێت، نزیکەی یەکسانە بە I = Y × σ × √(Q/V). لەم پەیوەندییەدا σ گۆڕانکاریی نرخە لە هەمان ئاسۆدا (بەزۆری ڕۆژانە) و Y هاوکۆلکەیەکی بێ یەکەیە کە بۆ هەر بازاڕێک و هەر مێزێکی مامەڵەکردن بە جیا کالیبرە دەکرێت. پەیامی سەرەکی، چەماوەییبوونی فانکشنی تێچووە: چوار هێندەکردنی قەبارەی فەرمان، تێچووی ڕێژەیی تەنیا دوو هێندە دەکات.",
+      "کاروکرداری پشت ئەم شێوەیە توت، بۆشۆ و هاوکارانی (٢٠١١) ڕوونی دەکەنەوە: پرۆفایلی تێکڕای خستنەڕوو و داخوازی لە دەوروبەری نرخی ئێستا V شێوەیە و نەختینەیی ڕێک لە نزیکی نرخدا زۆر کەمە. هەر بۆیە فەرمانە گەورەکان ناچارن ورد بکرێن تا لە «قووڵایی نەختینەیی» تێپەڕن و هەر ئەم وردکردنەش، بیرەوەریی درێژخایەن لە نیشانەی ڕەوتی فەرمانەکاندا دروست دەکات.",
+      "لە چوارچێوەی ئالمگرین و کریس (٢٠٠١)، کاریگەریی بازاڕ بۆ دوو بەشی کاتی و هەمیشەیی جیا دەکرێتەوە و جێبەجێکردنی باشترین، سازانێکە لە نێوان مەترسیی گۆڕانکاریی نرخ لە درێژایی جێبەجێکردن و تێچووی کاریگەرییەکە: جێبەجێکردنی خێرا کاریگەرییەکە زیاد دەکات و جێبەجێکردنی هێواش، کەوتنە بەر مەترسیی نرخ. هەر ئەم چوارچێوەیە بووەتە هۆی چەمکی بەهای لە بەر مەترسیی ڕێکخراو بە نەختینەیی (L-VaR).",
+      "تێبینی: σ و V دەبێت لە ئاسۆیەکی کاتیدا پێناسە بکرێن؛ ئەگەر V قەبارەی تێکڕای ڕۆژانە بێت، σ-ش دەبێت گۆڕانکاریی ڕۆژانە بێت، نەک گۆڕانکاریی ساڵانە کە پێنوێنەکانی وەک VIX ڕاپۆرتی دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: نمای ٠.٥ یان ٠.٦؟",
+     "t": [
+      "ئالمگرین، تام، هاپتمان و لی (٢٠٠٥) ٦٨٢٥٦٢ فەرمانی مێزەکانی مامەڵەکردنی سیتی‌گروپیان لە نێوان کانوونی یەکەمی ٢٠٠١ تا حوزەیرانی ٢٠٠٣ بەکارهێنا و دوای پاڵاوتن، ٢٩٥٠٩ فەرمانیان شیکار کرد. ئەوان لە ئاستی متمانەی ٩٥٪ نمای ١/٢یان ڕەت کردەوە، نمای تێچووی کاتییان بە ٠.٦٠٠ بە هەڵەی ستانداردی ٠.٠٣٨ خەمڵاند و لە کۆتاییدا لەسەر ٣/٥ جێگیریان کرد.",
+      "هاوکۆلکەی کاریگەریی کاتی η لە هەمان توێژینەوەدا ٠.١٤٢ و هاوکۆلکەی کاریگەریی هەمیشەیی γ یەکسان بە ٠.٣١٤ خەمڵێنرا. تێبینیی گرنگ بۆ بەکارهێنان ئەوەیە کە تەنانەت لە داتایەکدا کە نمای ٠.٥ ڕەت دەکاتەوە، مەودای نمای خەمڵێنراو لە ٠.٥ تەنیا ٠.١ە، لە کاتێکدا مەودای لە مۆدێلی هێڵی (نمای ١) یەکسان بە ٠.٤ە؛ کەواتە شێوەی چەماوەیی و ژێر هێڵی تێچوو، دۆزینەوەیەکی جێگیرە و جیاوازییەکە تەنیا لەسەر پلەی چەماوەییەکەیە.",
+      "لە لایەکی ترەوە، توت و هاوکارانی بە کەمترین گریمانە لەسەر ڕەوتی فەرمانەکان، یاسای ڕەگی دووجا بە ئەنجامی سروشتیی پرۆفایلی V شێوەی نەختینەیی دەزانن. بۆیە ٠.٥ دەکرێت وەک پێوەری تیۆری و ٠.٦ وەک خەمڵاندنی تاقیکاریی نموونەیەکی دیاریکراو لەبەرچاو بگیرێت و خەمڵاندنی تێچوو بە شێوەی مەودایەک ڕاپۆرت بکرێت، نەک ژمارەیەکی یەکلاکەرەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ خەمڵاندنی تێچووی جێبەجێکردن",
+     "t": [
+      "هەنگاوی ١: ڕێژەی بەشداریی Q/V لەسەر بنەمای قەبارەی تێکڕای ڕۆژانەی هەمان ئاسۆی جێبەجێکردن حیساب بکە، نەک قەبارەی ڕۆژێکی نائاسایی پڕ مامەڵە یان کەم مامەڵە.",
+      "هەنگاوی ٢: گۆڕانکاریی ڕۆژانە لە گۆڕانکاریی ناڕاستەوخۆی ساڵانە بە دابەشکردن بەسەر ڕەگی دووجای ژمارەی ڕۆژانی مامەڵەکردن بەدەست بهێنە. بۆ بیتکۆین کە هەموو ڕۆژێک مامەڵەی پێوە دەکرێت، دەریبیتی دابەشکردنی پێنوێنی DVOL بەسەر ڕەگی دووجای ٣٦٥ پێشنیار دەکات.",
+      "هەنگاوی ٣: تێچوو بە I = Y × σ × √(Q/V) خەمڵاندن بکە، Y بە داتای جێبەجێکردنی ڕاستەقینەی خۆت کالیبرە بکە و ئەنجامەکە بە نمای ٠.٦ی ئالمگرین و هاوکارانی بەراورد بکە تا پانیی مەودای نادیاری ڕوون ببێتەوە.",
+      "هەنگاوی ٤: ئەگەر تێچووی خەمڵێنراو زۆرە، بەپێی لۆژیکی ئالمگرین و کریس ئاسۆی جێبەجێکردن درێژتر بکە و پاشەکەوتکردن لە کاریگەرییەکە بە مەترسیی گۆڕانکاریی زیادە کە قبووڵی دەکەیت، بەراورد بکە.",
+      "تێبینی: لە ڕۆژانی پشوودا، قەبارەی کەمتر واتە Q/V گەورەتر بۆ هەمان فەرمان؛ بۆیە هەمان قەبارەی مامەڵە لە بازاڕی لاوازدا گرانتر جێبەجێ دەبێت و خلیسکانی زیاتری هەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ قەبارەی فەرمان لەسەر S&P 500 و بیتکۆین",
+     "t": [
+      "١) گۆڕانکاریی ڕۆژانە: VIX لە ١٧ داخراوە. بە دابەشکردنی ئەم ژمارەیە بەسەر ڕەگی دووجای ٢٥٢ ڕۆژی مامەڵەکردن (نزیکەی ١٥.٨٧)، گۆڕانکاریی ڕۆژانەی ناڕاستەوخۆی S&P 500 نزیکەی ١.٠٧٪ بەدەست دێت.",
+      "٢) سێ سیناریۆی گریمانەیی: فەرمانگەلێک یەکسان بە ١، ٤ و ١٦٪ی قەبارەی ڕۆژانە، واتە Q/V یەکسان بە ٠.٠١، ٠.٠٤ و ٠.١٦؛ ڕەگی دووجای ئەم ڕێژانە بە ڕیز ٠.١، ٠.٢ و ٠.٤ە. بە Y گریمانەیی یەکسان بە ١، کاریگەریی خەمڵێنراو بە ڕیز دەبێت بە ٠.١٠٧، ٠.٢١٤ و ٠.٤٢٨٪ی نرخ.",
+      "٣) چەماوەییبوونی تێچوو: قەبارەی فەرمان لە سیناریۆی یەکەمەوە بۆ سێیەم ١٦ هێندە بووە، بەڵام تێچووی ڕێژەیی تەنیا ٤ هێندە بووە. ئەگەر تێچووەکە هێڵی بوایە، هەمان بازدانی قەبارە تێچووەکەشی ١٦ هێندە دەکرد و خەمڵاندنی فەرمانی گەورە چوار هێندە زیاتر لە مۆدێلی ڕەگی دووجا دەبوو.",
+      "٤) گۆڕین بۆ دۆلار: بۆ فەرمانی گریمانەیی ٥٠ ملیۆن دۆلاری لە سیناریۆی ٤٪ی، تێچووی کاریگەرییەکە بە ٠.١٠٧ ملیۆن دۆلار خەمڵێنراوە؛ ژمارەیەک کە پێش هەر کرێ و سپێردێک دەبێت لە بودجەی جێبەجێکردندا لەبەرچاو بگیرێت.",
+      "٥) بیتکۆین: تێکڕای DVOL لە ٢٠٢٦ یەکسان بە ٤٢.٤ بووە. بە دابەشکردن بەسەر ڕەگی دووجای ٣٦٥ (نزیکەی ١٩.١)، گۆڕانکاریی ڕۆژانە نزیکەی ٢.٢٢٪ دەبێت و هەمان فەرمانی ٤٪ی قەبارەی ڕۆژانە نزیکەی ٠.٤٤٤٪ کاریگەریی خەمڵێنراوی هەیە؛ واتە ٢.٠٧ هێندەی S&P 500، ئەویش لە ڕۆژێکدا کە بیتکۆین لە ٤٨٠٣٣.٧٧ دۆلار داخراوە.",
+      "٦) کاریگەریی پشووەکان: ئەگەر قەبارەی ڕۆژانە بە گریمانە نیوە ببێت، Q/V دوو هێندە و تێچوو √٢ (نزیکەی ١.٤١٤) هێندە دەبێت؛ سیناریۆی ٤٪ی S&P 500 لە ٠.٢١٤ەوە دەگاتە نزیکەی ٠.٣٠٣٪."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "یاسای ڕەگی دووجا پەیوەندییەکە بۆ تێکڕا، نەک گەرەنتی بۆ هەر فەرمانێک؛ بڵاوبوونەوەی کاریگەریی فەرمانە تاکەکان زۆرە و ئالمگرین و هاوکارانی تەنانەت نمای ٠.٥یان لە داتاکەی خۆیاندا ڕەت کردووەتەوە. کەواتە دەرەنجامی مۆدێلەکە بە مەودا بزانە و بە داتای جێبەجێکردنی خۆت نوێی بکەرەوە.",
+      "لە بازاڕە لاوازەکاندا، وەک E-mini لە تشرینی دووەمی ٢٠٢٦ کە فەرمانە مامناوەندەکان ٠.٤ بۆ ٠.٦٪ی نرخیان دەجوڵاند، هاوکۆلکەی Yی ڕاستەقینە ڕەنگە زۆر گەورەتر لە کالیبراسیۆنی ڕۆژانی ئاسایی بێت.",
+      "جێبەجێکردنی پەلەپەل بەشی کاتیی کاریگەرییەکە گەورە دەکات و جێبەجێکردنی زۆر هێواش، مامەڵەکار دەخاتە بەر مەترسیی نرخ؛ هاوسەنگیی ئەم دووانە دەبێت پێش ناردنی فەرمان دیاری بکرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی Q/Vم بە قەبارەی تێکڕای ڕۆژانەی ئاسۆی جێبەجێکردن حیساب کردووە.",
+    "σ و Vم لە ئاسۆیەکی کاتیی یەکساندا پێناسە کردووە.",
+    "هاوکۆلکەی Yم بە داتای جێبەجێکردنی ڕاستەقینەی خۆم کالیبرە کردووە.",
+    "هەستیاریی تێچووم بە کەمبوونەوەی قەبارە لە پشووەکاندا پێوانە کردووە.",
+    "ئەنجامەکەم بە نمای ٠.٦ی ئالمگرین و هاوکارانی بە شێوەی مەودا ڕاپۆرت کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی هێڵیبوونی تێچوو و گەورەکردنی تێچووی فەرمانە گەورەکان.",
+    "دانانی گۆڕانکاریی ساڵانە لە جیاتی گۆڕانکاریی ڕۆژانە لە فۆرمۆڵەکەدا.",
+    "یەکسانگرتنی هاوکۆلکەی Y بۆ پشکەکانی پێنوێن و بیتکۆین.",
+    "پشتگوێخستنی بەشی هەمیشەییی کاریگەرییەکە دوای کۆتاییهاتنی جێبەجێکردن."
+   ],
+   "terms": [
+    [
+     "Metaorder (فراسفارش)",
+     "فەرمانێکی گەورە کە بۆ کەمکردنەوەی کاریگەریی بازاڕ بۆ فەرمانی بچووکتر ورد دەکرێت و لە درێژایی کاتدا جێبەجێ دەکرێت."
+    ],
+    [
+     "Square-Root Impact Law",
+     "پەیوەندییەکی تاقیکاری و تیۆری کە کاریگەریی نرخیی فەرمانێکی گەورە بە گونجاو لەگەڵ گۆڕانکاری و ڕەگی دووجای ڕێژەی قەبارەی فەرمان بۆ قەبارەی بازاڕ دەزانێت."
+    ],
+    [
+     "Temporary / Permanent Impact",
+     "بەشی کاتی دوای کۆتاییهاتنی جێبەجێکردن دەگەڕێتەوە و بەشی هەمیشەیی لە نرخدا دەمێنێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2160,5 +2334,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:48:55+00:00"
+  }
  }
 }

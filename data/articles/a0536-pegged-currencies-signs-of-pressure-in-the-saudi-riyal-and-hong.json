@@ -379,6 +379,166 @@
      "تعهد HKMA به خرید یا فروش دلار هنگ‌کنگ در لبه‌های باند 7.75 و 7.85."
     ]
    ]
+  },
+  "en": {
+   "title": "Pegged Currencies: Signs of Pressure in the Saudi Riyal and Hong Kong Dollar Forward Markets",
+   "dek": "Learn how to decompose the forward points of the Saudi Riyal and Hong Kong Dollar into devaluation expectations and balance sheet pressure using Covered Interest Parity and the Svensson credibility test.",
+   "sections": [
+    {
+     "h": "Context: Hong Kong's 4.5% Base Rate and the Lagging HIBOR",
+     "t": [
+      "On December 10, 2026, one day after the Federal Reserve rate hike, the Hong Kong Monetary Authority (HKMA) raised the base rate to 4.5% according to its predetermined formula; a rate set 50 basis points above the floor of the federal funds target range. Thus, the Fed's target floor is now 4.0%. In the same calculation, the moving average of overnight and one-month HIBOR was only 3.14%; a 1.36 percentage point gap between the official rate and the money market rate.",
+      "According to investingLive, overnight HIBOR was 2.75% and one-month HIBOR was approximately 3.6%. The fact that HIBOR is lower than the USD rate encourages carry trades, pushing the Hong Kong Dollar toward 7.85, the weak edge of the 7.75 to 7.85 band. Simultaneously, the Dollar Index was at 106.16 on December 21 with a one-year growth of 7.85%, and the Hang Seng Index was at 22214.8 with a one-year change of -12.99%."
+     ]
+    },
+    {
+     "h": "Concept: Currency Peg, Covered Interest Parity, and Credit Pricing",
+     "t": [
+      "A pegged currency is a currency that a central bank ties to a fixed rate or a narrow band against the USD: the Saudi Riyal has remained fixed at approximately 3.75 Riyals per Dollar since 1986, and the Hong Kong Dollar is maintained within a 7.75 to 7.85 band. Under Hong Kong's currency board system, the HKMA does not need to change the Aggregate Balance to adjust interest rates; interest rates adjust themselves via capital flows.",
+      "The forward price follows Covered Interest Parity (CIP): the forward rate equals the spot rate multiplied by the ratio of one plus the domestic interest rate to one plus the USD interest rate. If the peg is perfectly credible, the forward points only reflect the interest rate differential. Any further gap is a combination of devaluation expectations and the banks' balance sheet cost for arbitrage.",
+      "“Every financial system is finally judged by one question: on its worst day, who can get their money back?” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Band Credibility Test and Deviations from Interest Parity",
+     "t": [
+      "Svensson, in \"The Simplest Test of Target Zone Credibility,\" proposed checking whether the domestic interest rate lies outside the yield bands consistent with the currency band; the equivalent test is whether the expected future exchange rate, i.e., the forward rate, lies outside the exchange rate band. He applied this test to the Swedish target zone during the period from February 1986 to February 1990.",
+      "However, the forward rate does not only indicate devaluation expectations. BIS research shows that Covered Interest Parity has been systematically violated since the global financial crisis, as hedging demand combines with arbitrage constraints; for example, a 1% increase in the Libor-OIS spread combined with 1% higher hedging demand was associated with a widening of about 45 basis points in the three-month Yen-USD currency basis.",
+      "Avdjiev, Du, Koch, and Shin found a three-way relationship: a stronger dollar is associated with larger deviations from CIP and a contraction in banks' cross-border dollar lending. This means that in a period like today, where the Dollar Index has risen 7.85% in one year, part of the forward pressure on pegged currencies may stem from a lack of balance sheet capacity, rather than doubts about the peg."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating Currency Pressure from Balance Sheet Pressure",
+     "t": [
+      "Construct the theoretical CIP forward using money market rates from both sides and compare it with the market forward; the gap between them is a sign of pressure.",
+      "Run the Svensson test: Is the market forward outside the official band? For the Saudi Riyal, which has no band, measure any forward rate above 3.75 that exceeds the interest rate differential.",
+      "Control for the global dollar situation: If CIP deviations have also widened in floating currencies, the problem is likely general and balance-sheet related.",
+      "In Hong Kong, track the gap between HIBOR and the USD rate; this gap is the fuel for carry trades and movement toward the weak edge of the band."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Theoretical Hong Kong Dollar Forward and Riyal Forward in 2016",
+     "t": [
+      "Take the hypothetical spot rate at the weak edge of 7.85. With a one-month HIBOR of 3.6% and a USD rate of 4.0% (the Fed's target floor), the one-month forward is 7.8474 and the forward points are approximately -26 pips. Assuming rates remain constant for one year, the one-year forward is 7.8198. Both lie within the 7.75 to 7.85 band; therefore, according to the Svensson test, the forward market still prices the peg as credible.",
+      "Carry Risk: Someone who borrows Hong Kong Dollars at 3.6% interest and holds USD at 4.0% interest has a 0.4 percentage point annual carry. But if the rate moves from 7.85 to the strong edge of 7.75, the currency loss is 1.27%; meaning more than three years of carry is wiped out by one move within the band.",
+      "Saudi Riyal in January 2016: The twelve-month forward went more than 1000 points above the 3.75 rate, i.e., 0.1 Riyal or 2.67%. If the hypothetical interest rate differential was 0.5%, a 2.17% surplus remains; assuming a hypothetical 20% devaluation in the event of a peg break, the implied probability of a break was about 10.85%, without deducting the balance sheet cost component."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Do not automatically read a wide forward as an imminent break of the peg: Saudi Arabia defended the 3.75 rate with reserves of about $439 billion in November 2025, and the 2016 forward jump did not lead to a break. Conversely, Hong Kong's weak edge was triggered 13 times in one week in April 2018; the band was maintained but liquidity tightened.",
+      "In carry trades on a pegged currency, tail risk is understated but devastating, and leverage multiplies it. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the spot rate, the interest rates of both sides, and the market forward for a fixed maturity.",
+    "Calculate the theoretical CIP forward and compare it with the market forward.",
+    "Check whether the forward is outside the official band.",
+    "Read the Dollar Index trend and CIP deviations in floating currencies alongside it.",
+    "Track the gap between HIBOR and the USD rate every week."
+   ],
+   "mistakes": [
+    "Attributing the entire forward points to devaluation expectations.",
+    "Ignoring foreign exchange reserves and the history of defending the peg.",
+    "Calculating carry returns without a scenario of moving to the opposite edge of the band.",
+    "Comparing the forward rate with the spot rate without considering the maturity."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity (CIP)",
+     "A relationship that derives the forward rate from the spot rate and the interest rate differential of two currencies; deviations from it are called the currency basis."
+    ],
+    [
+     "Forward Points",
+     "The difference between the forward rate and the spot rate, expressed as four-decimal units."
+    ],
+    [
+     "Convertibility Undertaking",
+     "The HKMA's commitment to buy or sell Hong Kong Dollars at the 7.75 and 7.85 band edges."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دراوەکانی بەستراو (Peg): نیشانەکانی پەستان لە بازاڕی فورواردی ڕیاڵی سعودی و دۆلاری هۆنگ کۆنگ",
+   "dek": "فێربە چۆن بە بەکارهێنانی یەکسانی سوودی داپۆشراو (CIP) و تاقیکردنەوەی متمانەی Svensson، خاڵەکانی فورواردی ڕیاڵی سعودی و دۆلاری هۆنگ کۆنگ بۆ چاوەڕوانی دابەزینی بەها و پەستانی باڵانس شیت شیکاری بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژەی بنەڕەتی 4.5 لەسەدی هۆنگ کۆنگ و هایبۆر کە دواکەوتووە",
+     "t": [
+      "دەسەڵاتی دراوی هۆنگ کۆنگ (HKMA) لە 10ی دیسەمبەری 2026، ڕۆژێک دوای بەرزکردنەوەی ڕێژەی سوود لەلایەن فیدراڵ ڕیزێڤ، ڕێژەی بنەڕەتی بەپێی هاوکێشەیەکی پێشوەختە دیاریکراو گەیاندە 4.5 لەسەد؛ ڕێژەیەک کە 50 خاڵی بنەڕەتی بەرزتر لە بنکەی مەودای ئامانجی ڕێژەی سوودی فیدراڵی دادەنرێت. کەواتە بنکەی مەودای فیدراڵی ئێستا 4.0 لەسەدە. لە هەمان ژماردندا، تێکڕای جوڵاوی هایبۆر (HIBOR) بۆ شەوانە و یەک مانگ تەنها 3.14 لەسەد بوو؛ جیاوازییەکی 1.36 خاڵی بنەڕەتی لەنێوان ڕێژەی فەرمی و ڕێژەی بازاڕی پارە.",
+      "بەپێی ڕاپۆرتی investingLive، هایبۆری شەوانە 2.75 لەسەد و هایبۆری یەک مانگ نزیکەی 3.6 لەسەد بوو. نزمتربوونی هایبۆر لە ڕێژەی دۆلار، مامەڵەکانی کری (Carry Trade) هان دەدات کە دۆلاری هۆنگ کۆنگ بەرەو 7.85، واتە لێواری لاوازی مەودای 7.75 بۆ 7.85 پاڵ دەنێت. هاوکات پێوەرەی دۆلار لە 21ی دیسەمبەر 106.16 خاڵ بوو بە گەشەی ساڵانەی 7.85 لەسەد و پێوەرەی هانگ سەنگ لە 22214.8 خاڵ بوو بە گۆڕانکاری ساڵانەی -12.99 لەسەد."
+     ]
+    },
+    {
+     "h": "چەمک: بەستنی دراو، یەکسانی سوودی داپۆشراو و نرخی متمانە",
+     "t": [
+      "دراوی بەستراو (Pegged Currency) ئەو دراوەیە کە بانکی ناوەندی بە ڕێژەیەکی جێگیر یان مەودایەکی تەسک بەرامبەر دۆلار دەیبەستێتەوە: ڕیاڵی سعودی لە 1986ەوە لە دەوروبەری 3.75 ڕیاڵ بۆ هەر دۆلارێک جێگیر ماوەتەوە و دۆلاری هۆنگ کۆنگ لە مەودای 7.75 بۆ 7.85 ڕادەگیرێت. لە سیستەمی دەستەی دراوی هۆنگ کۆنگدا، HKMA بۆ ڕێکخستنی ڕێژەی سوود ناچار نییە باڵانسی گشتی (Aggregate Balance) بگۆڕێت؛ ڕێژەی سوود خۆی لەگەڵ ڕۆیشتنی سەرمایە ڕێک دەبێتەوە.",
+      "نرخی فوروارد لە یەکسانی سوودی داپۆشراو (CIP) پەیڕەوی دەکات: نرخی فوروارد یەکسانە بە نرخی نەقد لێکدراوی ڕێژەی یەک کۆی سوودی دراوی ناوخۆیی بەسەر یەک کۆی سوودی دۆلار. ئەگەر بەستنەکە بەتەواوی متمانەپێکراو بێت، خاڵەکانی فوروارد (Forward Points) تەنها جیاوازی ڕێژەی سوود نیشان دەدات. هەر مەودایەکی زیاتر، تێکەڵەیەکە لە چاوەڕوانی دابەزینی بەها و تێچووی باڵانس شیتی بانکەکان بۆ ئاربیتراژ.",
+      "«هەر سیستەمێکی دارایی لە کۆتاییدا بە یەک پرسیار دەپێورێت: لە خراپترین ڕۆژیدا، کێ دەتوانێت پارەکەی وەربگرێتەوە؟» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تاقیکردنەوەی متمانەی مەودا و لادان لە یەکسانی سوود",
+     "t": [
+      "Svensson لە «سادەترین تاقیکردنەوەی متمانەی ناوچەی ئامانج» پێشنیاری کرد بپشکنرێت ئایا ڕێژەی سوودی ناوخۆیی لە دەرەوەی مەوداکانی قازانجی گونجاو لەگەڵ مەودای دراویدایە؛ تاقیکردنەوەی هاوتای ئەوەیە کە نرخی دراوی چاوەڕوانکراوی داهاتوو، واتە نرخی فوروارد، لە دەرەوەی مەودای نرخی دراو بێت. ئەو ئەم تاقیکردنەوەیەی لەسەر ناوچەی ئامانجی سوید لە ماوەی فێبرایەری 1986 تا فێبرایەری 1990 بەکارهێنا.",
+      "بەڵام فوروارد تەنها چاوەڕوانی دابەزینی بەها نیشان نادات. توێژینەوەی BIS نیشانی دەدات یەکسانی سوودی داپۆشراو دوای قەیرانی دارایی جیهانی بەشێوەیەکی سیستەماتیک پێشێل کراوە، چونکە داواکاری بۆ داپۆشینی مەترسی لەگەڵ سنوورداربوونی ئاربیتراژ تێکەڵ دەبێت؛ بۆ نموونە، بەرزبوونەوەی 1 لەسەدی سپریدی لایبۆر-OIS لەگەڵ 1 لەسەد داواکاری زیاتری داپۆشینی مەترسی لەگەڵ بنەمای دراوی سێ مانگەی یەن-دۆلار نزیکەی 45 خاڵی بنەڕەتی فراوانتر بوو.",
+      "Avdjiev، Du، Koch و Shin پەیوەندییەکی سێ لایەنەیان دۆزییەوە: دۆلاری بەهێزتر لەگەڵ لادانی گەورەتر لە CIP و گرژبوونی قەرزدانی دۆلاری دەرەکی بانکەکان هاوتەریبە. واتە لە ماوەیەکی وەک ئەمڕۆ کە پێوەرەی دۆلار لە ساڵێکدا 7.85 لەسەد بەرز بووەتەوە، بەشێک لە پەستانی فورواردی دراوە بەستراوەکان دەکرێت لە کەمی توانای باڵانس شیت بێت، نەک لە گومان لە بەستنەکە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی پەستانی دراوی لە پەستانی باڵانس شیت",
+     "t": [
+      "فورواردە تیۆرییەکەی CIP بە ڕێژەکانی بازاڕی پارەی هەردوولا دروست بکە و لەگەڵ فورواردی بازاڕ بەراوردی بکە؛ مەودای نێوانیان نیشانەی پەستانە.",
+      "تاقیکردنەوەی Svensson جێبەجێ بکە: ئایا فورواردی بازاڕ لە دەرەوەی مەودای فەرمییە؟ بۆ ڕیاڵی سعودی کە مەودای نییە، هەر فورواردێکی بەرزتر لە 3.75 کە لە سەرووی جیاوازی سووددایە هەڵبسەنگێنە.",
+      "دۆخی دۆلاری جیهانی کۆنتڕۆڵ بکە: ئەگەر هاوکات لادانی CIP لە دراوە مەلەکەرەکاندا فراوان بووبێت، کێشەکە ئەگەری زۆرە گشتی و باڵانس شیتی بێت.",
+      "لە هۆنگ کۆنگ، مەودای هایبۆر تا ڕێژەی دۆلار بەدواداچوون بکە؛ ئەم مەودایە سووتەمەنی مامەڵەکانی کری و جوڵە بەرەو لێواری لاوازی مەوداکەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فورواردی تیۆری دۆلاری هۆنگ کۆنگ و فورواردی ڕیاڵ لە 2016",
+     "t": [
+      "نرخی نەقدی گریمانەیی لە لێواری لاوازی 7.85 وەربگرە. بە هایبۆری یەک مانگەی 3.6 لەسەد و ڕێژەی دۆلاری 4.0 لەسەد (بنکەی مەودای فیدراڵی)، فورواردی یەک مانگ 7.8474 و خاڵی فوروارد نزیکەی -26 پیپە. بە گریمانەی جێگیر مانەوەی ڕێژەکان بۆ ساڵێک، فورواردی یەک ساڵ 7.8198ە. هەردووکیان لەناو مەودای 7.75 بۆ 7.85دان؛ کەواتە بەپێی تاقیکردنەوەی Svensson، بازاڕی فوروارد هێشتا بەستنەکە بە متمانەپێکراو نرخ دادەنێت.",
+      "مەترسی کری: کەسێک کە دۆلاری هۆنگ کۆنگ بە سوودی 3.6 لەسەد قەرز دەکات و دۆلار بە سوودی 4.0 لەسەد ڕادەگرێت، ساڵانە 0.4 خاڵی بنەڕەتی کری هەیە. بەڵام ئەگەر نرخ لە 7.85ەوە بۆ لێواری بەهێزی 7.75 بڕوات، زیانی دراوی 1.27 لەسەدە؛ واتە زیاتر لە سێ ساڵ کری بە یەک جوڵە لەناو مەوداکەدا لەناو دەچێت.",
+      "ڕیاڵی سعودی لە یەنایەری 2016: فورواردی دوازدە مانگە زیاتر لە 1000 خاڵ بەرزتر لە نرخی 3.75 ڕۆیشت، واتە 0.1 ڕیاڵ یان 2.67 لەسەد. ئەگەر جیاوازی گریمانەیی ڕێژەی سوود 0.5 لەسەد بووبێت، 2.17 لەسەد زیادە دەمێنێتەوە؛ بە گریمانەی دابەزینی بەهای گریمانەیی 20 لەسەد لە ئەگەری شکانی بەستنەکە، ئەگەری شاراوەی شکان نزیکەی 10.85 لەسەد بوو، بێگومان بەبێ لێدەرکردنی پشکی تێچووی باڵانس شیت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "فورواردە فراوانەکە بەخۆکاری بە واتای شکانی نزیکی بەستنەکە مەخوێنەرەوە: سعودیە بە یەدەگی نزیکەی 439 ملیار دۆلار لە نۆڤەمبەری 2025 لە نرخی 3.75 بەرگری دەکات و بازدانی فورواردی 2016 نەبووە هۆی شکان. لە بەرامبەردا، لێواری لاوازی هۆنگ کۆنگ لە ئەپریلی 2018 لە ماوەی هەفتەیەکدا 13 جار چالاک بوو؛ مەوداکە پارێزرا بەڵام نەختینەیی تەسک بووەوە.",
+      "لە مامەڵەکانی کری لەسەر دراوی بەستراو، مەترسی کۆتایی (Tail Risk) کەم نیشاندراو بەڵام وێرانکەرە و ئەگەر (Leverage) چەند بەرامبەری دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی نەقد، ڕێژەی سوودی هەردوولا و فورواردی بازاڕ بۆ ماوەیەکی دیاریکراو تۆمار بکە.",
+    "فورواردە تیۆرییەکەی CIP بژمێرە و لەگەڵ فورواردی بازاڕ بەراوردی بکە.",
+    "بپشکنە کە ئایا فوروارد لە دەرەوەی مەودای فەرمییە یان نا.",
+    "ڕەوتی پێوەرەی دۆلار و لادانی CIP لە دراوە مەلەکەرەکاندا لە تەنیشتییەوە بخوێنەرەوە.",
+    "مەودای هایبۆر تا ڕێژەی دۆلار هەموو هەفتەیەک بەدواداچوون بکە."
+   ],
+   "mistakes": [
+    "پاڵدانی هەموو خاڵەکانی فوروارد بۆ چاوەڕوانی دابەزینی بەها.",
+    "پشتگوێخستنی یەدەگی دراوی و مێژووی بەرگری لە بەستنەکە.",
+    "ژماردنی قازانجی کری بەبێ سیناریۆی جوڵە بەرەو لێواری بەرامبەری مەوداکە.",
+    "بەراوردکردنی فوروارد لەگەڵ نرخی نەقد بەبێ لەبەرچاوگرتنی ماوەی گەیشتن بە کات."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity (CIP)",
+     "پەیوەندییەک کە نرخی فوروارد لە نرخی نەقد و جیاوازی ڕێژەی سوودی دوو دراو بەدەست دەهێنێت؛ لادان لەو پەیوەندییە پێی دەڵێن بنەمای دراوی."
+    ],
+    [
+     "Forward Points",
+     "جیاوازی نرخی فوروارد و نرخی نەقد کە بە شێوەی یەکەی چوار ژمارەیی دەیەیی دەردەبڕدرێت."
+    ],
+    [
+     "Convertibility Undertaking",
+     "پابەندبوونی HKMA بە کڕین یان فرۆشتنی دۆلاری هۆنگ کۆنگ لە لێوارەکانی مەودای 7.75 و 7.85."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1568,5 +1728,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:34+00:00"
+  }
  }
 }

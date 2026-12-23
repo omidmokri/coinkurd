@@ -368,6 +368,180 @@
      "وضعیتی که در آن قرارداد نزدیک گران‌تر از قرارداد دور است."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the term structure and roll yield in the copper market",
+   "dek": "An educational guide to quantifying the copper term structure: learn how to calculate roll yield and implied convenience yield step-by-step using London Metal Exchange contango, Shanghai backwardation, and warehouse inventory levels as of December 2026.",
+   "sections": [
+    {
+     "h": "Mild contango in London, steep backwardation in Shanghai",
+     "t": [
+      "On the morning of December 18, 2026, the three-month copper contract on the London Metal Exchange (LME) was trading down 0.28% at $11,965 per tonne, on track to close a nearly flat week, only 0.3% higher than the previous week. Simultaneously, the Yangshan premium, the primary gauge of Chinese import demand, remained at a high level of $420 per tonne, and the most actively traded Shanghai Futures Exchange (SHFE) contract rose 1.4% to 91,000 yuan per tonne.",
+      "The educational takeaway for these weeks is in the shape of the curve, not the price level. In London, the weekly average price of the three-month contract was approximately $54.7 per tonne higher than the cash price, indicating contango; LME warehouse inventories fell by 11.0 thousand tonnes to 332.9 thousand tonnes, and COMEX inventories had reached 753.16 thousand tonnes by December 11. The weekly average COMEX-LME spread also narrowed by $77.17 to $74.61 per tonne.",
+      "In Shanghai, the picture was the opposite: the difference between the near-month cu2612 contract and the cu2701 contract reached over 6,000 yuan per tonne; a steep backwardation in the delivery month, while retail inventories of refined copper in China, despite an increase, remained low. In the site data, COMEX copper futures closed at $5.3885 per pound on December 22, with a weekly change of 2.77% and an annual change of -0.94%, and the dollar index stood at 106.16 points with an annual growth of 7.85%."
+     ]
+    },
+    {
+     "h": "Roll yield, basis, and the theory of storage",
+     "t": [
+      "The total return of a commodity futures position can be decomposed into three components: change in cash price, roll yield, and collateral yield. Roll yield arises from the convergence of the futures price to the cash price over the life of the contract: if the curve remains constant, in backwardation, a futures buyer buys a contract cheaper than cash and profits from convergence; in contango, they buy more expensively and pay a cost with each roll. Erb and Harvey have identified the term structure, alongside momentum, as sources of above-average returns in commodity futures.",
+      "The Theory of Storage explains the basis, i.e., the simultaneous difference between futures and cash prices, using three factors: interest rate, storage cost, and convenience yield. In an approximate linear form, the annual slope of the curve equals the interest rate plus storage cost minus the convenience yield. Convenience yield is the value of holding the physical metal in storage when supply shortages threaten factory production or delivery contracts.",
+      "Gorton, Hayashi, and Rouwenhorst show that convenience yield is a decreasing and non-linear function of inventory: when warehouses are full, the curve approaches full contango of carry costs, and when warehouses empty, the convenience yield suddenly jumps and creates backwardation. This is why the basis, past returns, and cash price volatility are all mirrors of the inventory status."
+     ]
+    },
+    {
+     "h": "Curve slope and risk premium in empirical research",
+     "t": [
+      "Fama and French, in a study of 21 commodities, found evidence of futures price predictive power for 10 commodities and time-varying risk premiums for 5 commodities, attributing basis changes to interest rates and the seasonality of convenience yield; meaning the term structure contains both storage information and risk premium.",
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 futures contracts and physical inventories from 1971 to 2010, confirmed that the commodity futures risk premium changes with the inventory level and found no evidence that the positions of futures market participants predict the risk premium. For copper, this means inventory data is more important than trader positioning data.",
+      "Gorton and Rouwenhorst found the commodity futures risk premium during the study period to be roughly equal to the equity risk premium and considered it a reward for insuring producers, rather than a predictable price trend. In contrast, Erb and Harvey warn that the average excess return of single commodities has historically been near zero and that a significant portion of portfolio return has come from rebalancing and diversification.",
+      "Kang, Rouwenhorst, and Tang separated two distinct premiums: short-term position changes mainly come from the liquidity demand of non-commercial traders, and long-term changes from the hedging demand of commercials; these two components have opposite-signed effects on expected returns."
+     ]
+    },
+    {
+     "h": "Three steps to modeling the copper term structure",
+     "t": [
+      "Step one, annualized slope: For each pair of maturities, divide the price difference of the two contracts by the price of the further contract and annualize by multiplying by 12 divided by the number of months between them. A negative slope (further future higher) means a roll cost for a long position, and a positive slope means a roll yield.",
+      "Step two, extracting implied convenience yield: Take the risk-free interest rate from the three-month Treasury bill yield (4.30% on December 18), estimate storage and insurance costs, and derive the convenience yield as the residual from the theory of storage relationship.",
+      "Step three, matching with inventory: Place the level and direction of LME, COMEX, and Shanghai inventories alongside the slope. The 11.0 thousand tonne drop in LME to 332.9 thousand tonnes alongside the 753.16 thousand tonne COMEX inventory shows where the metal is accumulating and why the inter-exchange spread is shifting.",
+      "Do not equate the delivery month slope with the total curve slope. Backwardation near maturity usually comes from a shortage of deliverable metal in that same month, and annualizing it creates a misleading figure."
+     ]
+    },
+    {
+     "h": "London and Shanghai roll yields with this week's numbers",
+     "t": [
+      "London: A $54.7 contango on a price of $11,965 means a roll cost of 0.457% for three months; with four rolls per year, the annualized cost is about 1.83%. Note that the spread is the average for the week ending December 15 and the price is as of December 18, so the result is approximate.",
+      "Implied convenience yield: With a 4.30% Treasury bill rate and an assumed storage and insurance cost of 1% per year, the convenience yield equals 4.30 + 1 − 1.83, which is about 3.47%. This means the market places a positive but moderate value on holding physical copper in London; if this number moves toward the interest rate plus storage cost, the curve enters backwardation.",
+      "Shanghai: A difference of over 6,000 yuan between two consecutive months on a reference price of 91,000 yuan means a 6.59% backwardation in one month. Simple annualization gives a figure of 79.1%, which is clearly unrealistic and shows this slope is delivery pressure for the near month, not a sustainable roll yield. (The spread is as of December 7 and the price is as of December 18.)",
+      "Hypothetical one-year return decomposition: If the London curve remains constant, the return of a rolling long position is approximately equal to the price change (-0.94% over the past year in COMEX data), minus the 1.83% roll cost, plus the 4.30% collateral yield; which is about 1.53%. For a hypothetical $100,000 account, the cost of each three-month roll is about $457."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Assuming the curve is constant is the simplest error. The $77.17 decrease in the COMEX-LME spread in one week and its reaching -$50.95 in one day shows that physical flows between exchanges can change the slope in a few days.",
+      "Rolling in the Shanghai delivery month or during LME short-term pressure carries execution and slippage risk; alongside this, a strengthening dollar (7.85% annual growth in the index) puts pressure on the dollar price of metals. Match the model result with the data date, contract size, and transaction cost. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the price of at least three maturities (cash, three-month, far) from a single date.",
+    "Annualize the slope of each pair of maturities and assess the delivery month separately.",
+    "Explicitly enter the risk-free interest rate and storage cost into the model.",
+    "Place LME, COMEX, and Shanghai inventories alongside the curve slope every week.",
+    "Track the inter-exchange spread to identify physical metal flows."
+   ],
+   "mistakes": [
+    "Equating roll yield with the total return of a futures position.",
+    "Annualizing delivery month backwardation and drawing long-term conclusions from it.",
+    "Combining spreads and prices from different dates without noting the approximation.",
+    "Relying on trader positioning instead of inventory data to predict risk premium."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "The return resulting from the convergence of the futures price to the cash price when replacing a maturing contract with the next one."
+    ],
+    [
+     "Convenience Yield",
+     "The implied value of holding a physical commodity, which increases non-linearly as inventory decreases."
+    ],
+    [
+     "Theory of Storage",
+     "The theory that explains the basis using interest rates, storage costs, and convenience yield."
+    ],
+    [
+     "Backwardation",
+     "A situation in which the near contract is more expensive than the far contract."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی پێکهاتەی ماوە و قازانجی رۆڵ لە بازاڕی مسدا",
+   "dek": "فێرکاریی پێوانەکردنی پێکهاتەی ماوەی مس: فێربە چۆن بە بەکارهێنانی کانتانگۆی بۆرسەی کانزاکانی لەندەن، بەکۆردیشنی شانگهای و کۆگاکانی دیسەمبەری 2026، قازانجی رۆڵ و قازانجی بەکارهێنانی ناچاری (Convenience Yield) بە هەنگاو بە هەنگاو حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "کانتانگۆی نەرم لە لەندەن، بەکۆردیشنی توند لە شانگهای",
+     "t": [
+      "لە بەیانی 18ی دیسەمبەری 2026، گرێبەستی سێ مانگەی مس لە بۆرسەی کانزاکانی لەندەن (LME) بە دابەزینی 0.28 لەسەد و بە نرخی 11965 دۆلار بۆ هەر تەنێک مامەڵەی پێوە دەکرا و لە رێگای داخستنی هەفتەیەکی نزیک بە بێ گۆڕان، تەنها 0.3 لەسەد بەرزتر لە هەفتەی پێشوو بوو. لە هەمان کاتدا پرێمیۆمی یانگشان، کە پێوەرێکی سەرەکیی داواکاریی هاوردەکردنی چینە، لە ئاستی بەرزی 420 دۆلار بۆ هەر تەنێک مایەوە و زۆرترین گرێبەستی بۆرسەی داهاتووی شانگهای (SHFE) بە گەشەی 1.4 لەسەد گەیشتە 91000 یوان بۆ هەر تەنێک.",
+      "خاڵی فێرکاریی ئەم هەفتانە لە شێوەی چەماوەکەدایە، نەک لە ئاستی نرخدا. لە لەندەن تێکڕای هەفتانەی نرخی گرێبەستی سێ مانگە نزیکەی 54.7 دۆلار بۆ هەر تەنێک بەرزتر لە نرخی نەقد (Cash) بوو، واتە کانتانگۆ؛ کۆگاکانی LME بە کەمبوونەوەی 11.0 هەزار تەن گەیشتە 332.9 هەزار تەن و کۆگاکانی COMEX تا 11ی دیسەمبەر گەیشتبووە 753.16 هەزار تەن. تێکڕای هەفتانەی سپرێدی COMEX-LMEش بە کەمبوونەوەی 77.17 دۆلار گەیشتە 74.61 دۆلار بۆ هەر تەنێک.",
+      "لە شانگهای دیمەنەکە پێچەوانە بوو: جیاوازیی گرێبەستی مانگی نزیک cu2612 لەگەڵ cu2701 گەیشتە زیاتر لە 6000 یوان بۆ هەر تەنێک؛ بەکۆردیشنێکی (Backwardation) توند لە مانگی رادەستکردندا، لە کاتێکدا کۆگای فرۆشتنی مس لە چین سەرەڕای زیادبوون، هێشتا کەم بوو. لە داتای سایتەکەدا، داهاتووی مس لە COMEX لە 22ی دیسەمبەر لە 5.3885 دۆلار بۆ هەر پاوەندێک داخرا، بە گۆڕانی هەفتانەی 2.77 لەسەد و ساڵانەی -0.94 لەسەد، و پێوەری دۆلار لە 106.16 یەکە بە گەشەی ساڵانەی 7.85 لەسەد وەستا."
+     ]
+    },
+    {
+     "h": "قازانجی رۆڵ، بنەما و تیۆریی کۆگاکردن",
+     "t": [
+      "قازانجی کۆی پۆزیسیۆنێکی داهاتووی کاڵا دەکرێت بۆ سێ بەش دابەش بکرێت: گۆڕانی نرخی نەقد، قازانجی رۆڵ (Roll Yield) و قازانجی بەڵێننامەی نەقد. قازانجی رۆڵ لە نزیکبوونەوەی نرخی داهاتوو بە نرخی نەقد لە ماوەی تەمەنی گرێبەستەکەدا دێت: ئەگەر چەماوەکە جێگیر بمێنێتەوە، لە بەکۆردیشن کڕیاری داهاتوو گرێبەستێک هەرزانتر لە نەقد دەکڕێت و بە نزیکبوونەوەکە قازانج دەکات؛ لە کانتانگۆ گرانتر دەکڕێت و بە هەر رۆڵێک تێچوو دەدات. ئێرb و هارڤی پێکهاتەی ماوەیان لە تەنیشت مۆمێنتۆمەوە وەک سەرچاوەی قازانجی بەرزتر لە تێکڕا لە داهاتووی کاڵاکاندا دیاری کردووە.",
+      "تیۆریی کۆگاکردن (Theory of Storage) بنەما، واتە جیاوازیی هاوکاتی نرخی داهاتوو و نەقد، بە سێ هۆکار روون دەکاتەوە: رێژەی سوود، تێچووی کۆگاکردن و قازانجی بەکارهێنانی ناچاری (Convenience Yield). لە فۆرمێکی هێڵیی نزیکدا، لاریی ساڵانەی چەماوەکە یەکسانە بە رێژەی سوود بە زیادکردنی تێچووی کۆگا کەمکردنەوەی قازانجی بەکارهێنانی ناچاری. قازانجی بەکارهێنانی ناچاری بەهای هەبوونی کانزای فیزیکییە لە کۆگادا، کاتێک کەمیی دابینکردن، بەرهەمهێنانی کارگە یان گرێبەستی رادەستکردن هەڕەشە لێ دەکات.",
+      "گۆرتۆن، هایاشی و روونهۆرست نیشانی دەدەن کە قازانجی بەکارهێنانی ناچاری کارکردێکی دابەزیو و ناخەتیی کۆگاکانە: کاتێک کۆگاکان پڕن، چەماوەکە نزیک دەبێتەوە لە کانتانگۆی تەواوی تێچووی گواستنەوە و کاتێک کۆگاکان بەتاڵ دەبن، قازانجی بەکارهێنانی ناچاری لەناکاو باز دەدات و بەکۆردیشن دروست دەکات. هەر بۆیە بنەما، قازانجی رابردوو و گۆڕانکاریی نرخی نەقد هەموویان ئاوێنەی دۆخی کۆگاکانن."
+     ]
+    },
+    {
+     "h": "لاریی چەماوە و قازانجی مەترسی لە توێژینەوە ئەزموونییەکاندا",
+     "t": [
+      "فاما و فرێنچ لە توێژینەوەی 21 کاڵادا بەڵگەیان لەسەر توانای پێشبینیکردنی نرخی داهاتوو بۆ 10 کاڵا و قازانجی مەترسیی گۆڕاو لە کاتدا بۆ 5 کاڵا دۆزییەوە و گۆڕانکارییەکانی بنەمایان بۆ رێژەی سوود و وەرزیبوونی قازانجی بەکارهێنانی ناچاری گەڕاندەوە؛ واتە پێکهاتەی ماوە هەم زانیاریی کۆگاکردنی هەیە و هەم قازانجی مەترسی.",
+      "گۆرتۆن، هایاشی و روونهۆرست بە داتای 31 گرێبەستی داهاتوو و کۆگای فیزیکی لە ماوەی 1971 تا 2010 پشتڕاستیان کردەوە کە قازانجی مەترسیی داهاتووی کاڵاکان بە ئاستی کۆگاکان دەگۆڕێت و هیچ بەڵگەیەکیشیان نەدۆزییەوە کە پۆزیسیۆنی چالاکوانانی بازاڕی داهاتوو قازانجی مەترسی پێشبینی بکات. بۆ مس، ئەمە واتە داتای کۆگا لە داتای پۆزیسیۆنی مامەڵەکاران گرنگترە.",
+      "گۆرتۆن و روونهۆرست قازانجی مەترسیی داهاتووی کاڵاکانیان لە ماوەی توێژینەوەکەدا نزیک بە قازانجی مەترسیی پشکەکان دۆزییەوە و بە پاداشتی بیمەکردنی بەرهەمهێنەرانیان زانی، نەک رەوتێکی پێشبینیکراوی نرخ. لە بەرامبەردا، ئێرb و هارڤی هۆشداری دەدەن کە تێکڕای قازانجی زیادەی تاک-کاڵاکان لە مێژوودا نزیک بە سفر بووە و بەشێکی گرنگی قازانجی سەبەتەکە لە رێکخستنەوە و هەمەچەشنکردنەوە هاتووە.",
+      "کانگ، روونهۆرست و تانگ دوو قازانجی جیاوازیان لە یەک جیا کردەوە: گۆڕانکارییە کورتخایەنەکانی پۆزیسیۆنەکان بە پلەی یەکەم لە داواکاریی نەقدینەی مامەڵەکارانی ناتاجیرییەوە دێت و گۆڕانکارییە درێژخایەنەکان لە داواکاریی پۆشینی مەترسیی تاجیرەکانەوە؛ ئەم دوو بەشە کاریگەرییان لەسەر قازانجی چاوەڕوانکراو بە نیشانەی پێچەوانەوە هەیە."
+     ]
+    },
+    {
+     "h": "سێ هەنگاوی مۆدێلکردنی پێکهاتەی ماوەی مس",
+     "t": [
+      "هەنگاوی یەکەم، لاریی ساڵانەکراو: بۆ هەر جووتێک لە وادەکان، جیاوازیی نرخی دوو گرێبەستەکە دابەشی نرخی گرێبەستی دوورتر بکە و بە لێکدانی لە 12 دابەشی مەودای مانگەکان بکە تا ساڵانە ببێت. لاریی نەرێنی (داهاتووی دوور بەرزتر) واتە تێچووی رۆڵ بۆ پۆزیسیۆنی کڕین و لاریی ئەرێنی واتە قازانجی رۆڵ.",
+      "هەنگاوی دووەم، دەرهێنانی قازانجی بەکارهێنانی ناچاریی ناچاری: رێژەی سوودی بێ مەترسی لە قازانجی بەڵگەنامەکانی خەزێنەی سێ مانگە وەربگرە (4.30 لەسەد لە 18ی دیسەمبەر)، تێچووی کۆگا و بیمە مەزەندە بکە و لە پەیوەندیی تیۆریی کۆگاکردنەوە قازانجی بەکارهێنانی ناچاری بە پاشماوە وەربگرە.",
+      "هەنگاوی سێیەم، گونجاندن لەگەڵ کۆگاکان: ئاست و ئاراستەی کۆگاکانی LME، COMEX و شانگهای لە تەنیشت لارییەکە دابنێ. دابەزینی 11.0 هەزار تەن لە LME بۆ 332.9 هەزار تەن لە تەنیشت کۆگای 753.16 هەزار تەن لە COMEX نیشان دەدات کانزاکە لە کام کۆگادا کۆ بووەتەوە و بۆچی سپرێدی نێوان بۆرسەکان دەگۆڕێت.",
+      "لاریی مانگی رادەستکردن لەگەڵ لاریی کۆی چەماوەکە تێکەڵ مەکە. بەکۆردیشنی نزیک بە وادە بەزۆری لە کەمیی کانزای شیاوی رادەستکردن لە هەمان مانگدا دێت و ساڵانەکردنی ئەو ژمارەیە، ژمارەیەکی هەڵخەڵەتێنەر دروست دەکات."
+     ]
+    },
+    {
+     "h": "قازانجی رۆڵی لەندەن و شانگهای بە ژمارەکانی ئەم هەفتەیە",
+     "t": [
+      "لەندەن: کانتانگۆی 54.7 دۆلاری لەسەر نرخی 11965 دۆلار واتە تێچووی رۆڵی 0.457 لەسەد بۆ سێ مانگ؛ بە چوار رۆڵ لە ساڵێکدا، تێچووی ساڵانەکراو نزیکەی 1.83 لەسەد دەبێت. سەرنج بدە سپرێدی تێکڕای هەفتەی کۆتاییهاتوو لە 15ی دیسەمبەر و نرخی پەیوەندیدار بە 18ی دیسەمبەرە، بۆیە ئەنجامەکە نزیکەییە.",
+      "قازانجی بەکارهێنانی ناچاری: بە رێژەی 4.30 لەسەدی بەڵگەنامەکانی خەزێنە و تێچووی کۆگا و بیمەی گریمانەیی 1 لەسەد لە ساڵێکدا، قازانجی بەکارهێنانی ناچاری یەکسانە بە 4.30 + 1 − 1.83 واتە نزیکەی 3.47 لەسەد. واتە بازاڕ بۆ هەبوونی مس لە لەندەن بەهایەکی ئەرێنی بەڵام مامناوەندی هەیە؛ ئەگەر ئەم ژمارەیە بەرەو رێژەی سوود بە زیادکردنی تێچووی کۆگا بڕوات، چەماوەکە دەچێتە ناو بەکۆردیشنەوە.",
+      "شانگهای: جیاوازیی زیاتر لە 6000 یوانی دوو مانگی بەدوای یەک لەسەر نرخی بنەمای 91000 یوان واتە بەکۆردیشنی 6.59 لەسەد لە مانگێکدا. ساڵانەکردنی سادە، ژمارەی 79.1 لەسەد دەدات کە بە ئاشکرا ناواقیعییە و نیشان دەدات ئەم لارییە فشاری رادەستکردنی مانگی نزیکە، نەک قازانجی رۆڵی جێگیر. (سپرێدەکە پەیوەندیدارە بە 7ی دیسەمبەر و نرخەکە پەیوەندیدارە بە 18ی دیسەمبەر.)",
+      "شیکردنەوەی گریمانەیی قازانجی یەک ساڵە: ئەگەر چەماوەی لەندەن جێگیر بمێنێتەوە، قازانجی پۆزیسیۆنی کڕینی رۆڵ-بوو نزیکەی یەکسانە بە گۆڕانی نرخ (-0.94 لەسەد لە ماوەی ساڵی رابردوودا لە داتای COMEX)، کەمکردنەوەی تێچووی رۆڵی 1.83 لەسەد، بە زیادکردنی قازانجی بەڵێننامەی 4.30 لەسەد؛ واتە نزیکەی 1.53 لەسەد. بۆ حیسابی گریمانەیی 100000 دۆلاری، تێچووی هەر رۆڵێکی سێ مانگە نزیکەی 457 دۆلارە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "جێگیر گریمانەکردنی چەماوەکە سادەترین هەڵەیە. کەمبوونەوەی 77.17 دۆلاری سپرێدی COMEX-LME لە هەفتەیەکدا و گەیشتنی بە -50.95 دۆلار لە رۆژێکدا نیشان دەدات رۆیشتنی فیزیکی لە نێوان بۆرسەکاندا دەتوانێت لارییەکە لە چەند رۆژێکدا بگۆڕێت.",
+      "رۆڵ لە مانگی رادەستکردنی شانگهای یان لە فشاری کورتخایەنی LME مەترسیی جێبەجێکردن و خلیسکانی نرخی هەیە؛ لە تەنیشت ئەوەشدا بەهێزبوونی دۆلار (گەشەی ساڵانەی 7.85 لەسەدی پێوەرەکە) نرخی دۆلاریی کانزاکان دەخاتە ژێر فشارەوە. ئەنجامی مۆدێلەکە لەگەڵ مێژووی داتا، قەبارەی گرێبەست و تێچووی مامەڵە بگونجێنە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی کەمترین سێ وادە (نەقد، سێ مانگە، دوور) لە یەک مێژوودا تۆمار بکە.",
+    "لاریی هەر جووتێک لە وادەکان ساڵانە بکە و مانگی رادەستکردن بە جیا هەڵسەنگێنە.",
+    "رێژەی سوودی بێ مەترسی و تێچووی کۆگا بە روونی بخەرە ناو مۆدێلەکەوە.",
+    "کۆگاکانی LME، COMEX و شانگهای هەموو هەفتەیەک لە تەنیشت لاریی چەماوەکە دابنێ.",
+    "سپرێدی نێوان بۆرسەکان بۆ دەستنیشانکردنی رۆیشتنی فیزیکیی کانزاکە بەدواداچوون بکە."
+   ],
+   "mistakes": [
+    "یەکخستنی قازانجی رۆڵ لەگەڵ قازانجی کۆی پۆزیسیۆنی داهاتوو.",
+    "ساڵانەکردنی بەکۆردیشنی مانگی رادەستکردن و ئەنجامگیریی درێژخایەن لێی.",
+    "تێکەڵکردنی سپرێد و نرخ لە مێژووی جیاوازەوە بەبێ ئاماژەدان بە نزیکەیی.",
+    "پشت بەستن بە پۆزیسیۆنی مامەڵەکاران لە جیاتی داتای کۆگا بۆ پێشبینیکردنی قازانجی مەترسی."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "قازانجی بەرهەمهاتوو لە نزیکبوونەوەی نرخی داهاتوو بە نرخی نەقد لە کاتی جێگرتنەوەی گرێبەستی وادەبەسەرچوو بە گرێبەستی داهاتوو."
+    ],
+    [
+     "Convenience Yield",
+     "بەهای ناچاریی هێشتنەوەی کاڵای فیزیکی کە بە کەمبوونەوەی کۆگا بە شێوەی ناخەتی زیاد دەکات."
+    ],
+    [
+     "Theory of Storage",
+     "تیۆرییەک کە بنەما بە رێژەی سوود، تێچووی کۆگاکردن و قازانجی بەکارهێنانی ناچاری روون دەکاتەوە."
+    ],
+    [
+     "Backwardation",
+     "دۆخێک کە تێیدا گرێبەستی نزیک گرانتر لە گرێبەستی دوورە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1574,5 +1748,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:07+00:00"
+  }
  }
 }

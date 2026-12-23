@@ -497,6 +497,92 @@
      "حەز بە فرۆشتنی زووەکەی بردەوەکارەکان و درێژخایەن ڕاگرتنی دۆڕاوەکان."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Mental Accounting on Capital Management",
+   "dek": "Educational Guide to Quantifying Mental Accounting Biases in Capital Management: How the mental partitioning of money into \"gains\" and \"losses\" and the separate evaluation of each position alters risk sizing, selling decisions, and averaging down, and how these effects can be quantified using recent Bitcoin volatility data.",
+   "sections": [
+    {
+     "h": "Contextual Background: One Month of Drawdown and One Week of Surge in Bitcoin",
+     "t": [
+      "Bitcoin closed on December 22, 2026, at $48,033.77; an 8.41% gain over the week, but a -21.6% change over the month. Over the same interval, the S&P 500 closed on December 21 at 7,349.16 with a weekly gain of 5.22%.",
+      "The short-term path was volatile: Bitcoin dipped below $41,000 the week prior to December 9, bouncing back above $50,000 on December 9 with a gain of nearly 8%. On December 17, it also rose about 7.4% in 24 hours, while spot Bitcoin ETFs had recorded $281.6 million in outflows on their fifth consecutive day of outflows.",
+      "Such a period creates two entirely different accounts for any investor: a buyer from a month ago is in a loss, and a buyer from a week ago is in a profit, whereas both now hold the exact same asset at the same price. Mental accounting explains why these two individuals make different decisions."
+     ]
+    },
+    {
+     "h": "Concept: Money Has Color Only in Our Minds",
+     "t": [
+      "Mental accounting is a behavioral model introduced by Richard Thaler to describe how people code, categorize, and evaluate economic outcomes; in practice, the principle of fungibility of money is frequently violated.",
+      "Outcome Perception: Every gain or loss is experienced relative to a reference point, usually the purchase price.",
+      "Categorization: Money is divided into separate accounts such as \"market profits\" or \"principal capital.\"",
+      "Evaluation Frequency: How choices are grouped and how often accounts are reviewed alters risk behavior.",
+      "The financial implication is that capital management is executed on separate mental accounts rather than total assets; and this gap is measurable."
+     ]
+    },
+    {
+     "h": "Research Evidence: House Money, Breaking Even, and the Disposition Effect",
+     "t": [
+      "Thaler and Johnson (Management Science, 1990) showed that contrary to normative theory, which considers only incremental outcomes, actual decision-makers are influenced by prior outcomes: after a gain, risk-taking increases (the House Money effect), and after a loss, options offering a chance to break even are particularly attractive.",
+      "Odean (Journal of Finance, 1998), examining the trading records of 10,000 accounts at a discount brokerage, demonstrated that investors exhibit a strong preference for realizing gains rather than losses; a behavior not justified by subsequent portfolio performance and leading to lower after-tax returns for taxable accounts.",
+      "Lee and Feldman (Royal Society Open Science, 2025), in a registered report, replicated 17 classical problems reviewed in Thaler's (1999) paper with approximately 500 subjects per problem and 1,007 participants in total: finding supportive evidence for 11 problems, mixed evidence for three, and no evidence for three."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Quantifying Bias",
+     "t": [
+      "Gap to Break-Even: The return required to recover an x percent loss equals 1 divided by (1 minus x) minus 1; this figure illustrates why large losses intensify the temptation to \"break even.\"",
+      "Risk on Total Assets: Define the risk size of each trade as a percentage of total account value, not of \"acquired profit.\"",
+      "Disposition Test: When selling, ask whether you would buy this asset at the current price if you did not already own it; the purchase price has no place in this question.",
+      "Fixed Evaluation Frequency: Conduct reviews based on a pre-determined calendar rather than after every major fluctuation."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Two Mental Accounts, One Asset",
+     "t": [
+      "Step 1: The implied price of Bitcoin one month ago is $61,267.56 and one week ago is $44,307.51. A buyer from one month ago requires a 27.55% gain to break even.",
+      "Step 2: Assume an investor bought $10,000 at both times. The \"last month\" account is now worth $7,840 and the \"last week\" account $10,841; total $18,681 with a net result of -$1,319. However, their mind sees \"a winner\" and \"a loser\" and, following Odean's findings, tends to sell the winner.",
+      "Step 3: Under a hypothetical risk rule of 1% of total assets, the maximum risk per trade is $186.81. If they treat the $841 profit as \"house money\" and risk all of it, the risk is 4.5 times their own rule.",
+      "Step 4: The Break-Even Effect: If they purchase another $7,840 to \"recover\" the losing account, the number of units increases from 0.1632 to 0.3264 and the average price becomes $54,656.86; the growth required to break even drops from 27.55% to 13.79%, but exposure to that same asset doubles from $7,840 to $15,680."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Reducing the \"mental distance to break-even\" by averaging down does not reduce actual risk; it only magnifies exposure. Thaler and Johnson showed that the attractiveness of break-even options rises following a loss.",
+      "Selling winners and holding losers due to the purchase price is, according to Odean's evidence, unjustified by subsequent performance and incurs an additional cost in a taxable account.",
+      "Not all mental accounting phenomena are equally robust; in the replication by Lee and Feldman, three problems found no evidence. Evaluate the effect in your own behavior rather than assuming it.",
+      "Account figures are hypothetical and presented solely for illustrative calculation purposes. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Base the risk size of every trade on total asset value.",
+    "Before selling, eliminate the purchase price from your decision criteria.",
+    "Explicitly calculate the return required to break even.",
+    "Before averaging down, compare the new exposure against your risk limit.",
+    "Determine portfolio review frequency in advance and on a calendar basis."
+   ],
+   "mistakes": [
+    "Increased risk tolerance using recent profits as \"market money.\"",
+    "Holding a losing asset solely to reach the purchase price.",
+    "Evaluating each position independently of the total portfolio.",
+    "Averaging down without calculating total exposure."
+   ],
+   "terms": [
+    [
+     "Mental Accounting",
+     "The manner of coding, categorizing, and evaluating financial outcomes in separate mental accounts."
+    ],
+    [
+     "House Money Effect",
+     "Increased risk-seeking behavior following a prior gain."
+    ],
+    [
+     "Disposition Effect",
+     "The propensity to prematurely sell winners and indefinitely hold losers."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1664,6 +1750,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:25:26+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:22+00:00"
   }
  }
 }

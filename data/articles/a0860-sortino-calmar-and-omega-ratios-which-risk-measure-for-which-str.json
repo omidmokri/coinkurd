@@ -534,6 +534,90 @@
      "نسبت وزن‌دهی‌شده با احتمال سودها به زیان‌ها نسبت به یک آستانهٔ بازده."
     ]
    ]
+  },
+  "en": {
+   "title": "Sortino, Calmar, and Omega Ratios: Which Risk Measure for Which Strategy",
+   "dek": "Understand which part of the return distribution each of the Sortino, Calmar, and Omega ratios examines and why two strategies with identical mean returns receive different rankings depending on the metric, with a step-by-step calculation and a look at the Bitcoin December drawdown.",
+   "sections": [
+    {
+     "h": "Context: The December That Made Mean and Standard Deviation Insufficient",
+     "t": [
+      "Bitcoin dropped 22.8 percent in two days in early December 2026: the Binance BTC/USDT perpetual contract fell from 58,900 USD on December 2 to 45,474 USD on December 4, reaching a low of 40,797 USD a day later. Bitcoin's one-year return as of December 22 was -45.8 percent, while it had gained 8.41 percent during the same week.",
+      "In the stock market as well, the Dow Jones dropped 1,767 units in the week ending December 12; a week accompanied by the Federal Reserve's contractionary policy and a 3.7 percent inflation rate. However, the S&P 500 had a one-year return of 8.48 percent and a weekly return of 5.22 percent through December 21.",
+      "Such paths show that two strategies can have close mean returns, but one reaches it through small, frequent losses and the other through a sudden crash. The Sharpe ratio measures both based on total standard deviation; the three metrics in this article each examine a different part of the distribution."
+     ]
+    },
+    {
+     "h": "Concept: Three Metrics, Three Different Definitions of \"Risk\"",
+     "t": [
+      "The Sortino ratio measures risk-adjusted return, but places downside deviation in the denominator instead of total standard deviation: the standard deviation of returns below the target rate or required rate of return. The numerator is the excess return over that same target rate. Thus, upside volatility is not penalized.",
+      "The Calmar ratio, introduced by Terry W. Young in 1991 to evaluate commodity trading advisors and hedge funds, divides the annualized average return of the past 36 months by the maximum drawdown of those same 36 months. Maximum drawdown is the largest decline from a historical peak to the subsequent trough in the variable's history; hence, this metric is sensitive to the sequence of returns, not merely their distribution.",
+      "The Omega ratio, introduced by Con Keating and William F. Shadwick in 2002, is the probability-weighted ratio of gains to losses relative to a return threshold; the threshold determines what is counted as a gain and what as a loss. According to the reference, unlike Sharpe, Omega encompasses all moments of the distribution. In a discrete sample with a zero threshold, Omega equals the sum of positive returns divided by the sum of the absolute values of negative returns."
+     ]
+    },
+    {
+     "h": "Research Evidence: Estimation Error, Drawdown, and Ranking Persistence",
+     "t": [
+      "Lo showed that the monthly Sharpe ratio cannot be annualized by multiplying by the square root of 12 except under specific conditions, and the autocorrelation of monthly returns can upwardly bias a hedge fund's annualized Sharpe by up to 65 percent; the same warning applies to Sortino and Omega, which are constructed from the same returns.",
+      "Bailey and López de Prado showed that negative skewness combined with excess kurtosis increases the track record length required to trust a performance ratio; meaning strategies with rare crashes require longer data for judgment.",
+      "Chekhlov, Uryasev, and Zabarankin introduced the Conditional Drawdown family, which has maximum drawdown and average drawdown as its limiting cases. Magdon-Ismail et al. showed that the expectation of maximum drawdown varies with the length of the period: for positive logarithmic drift, of the order of the square root for zero drift, and linear for negative drift; hence Calmar cannot directly compare periods of different lengths.",
+      "Eling and Schuhmacher, using data from 2,763 hedge funds, compared Sharpe with 12 alternative metrics and found that the rankings are nearly identical. This finding is important: alternative metrics have the highest value in strategies whose distributions are severely asymmetric, not in every comparison."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Which Metric for Which Strategy",
+     "t": [
+      "Trend-following strategies with positive skewness (frequent small losses, rare large gains): Total standard deviation counts large gains as \"risk\"; Sortino, which only penalizes volatility below the target, gives a fairer picture.",
+      "Carry and volatility-selling strategies with negative skewness (persistent small gains, rare crashes): Calmar and drawdown metrics directly show the impact of the crash, provided the sample period includes at least one crash.",
+      "Comparing the whole distribution or choosing among multiple thresholds: Calculate Omega for multiple thresholds (e.g., zero and the risk-free rate); since the threshold determines the boundary of gains and losses, rankings may shift when it changes.",
+      "In any case, evaluate the metrics over the same period, with the same frequency, and with the same target rate, and take estimation error seriously."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Two Hypothetical Strategies with Identical Means and Opposing Rankings",
+     "t": [
+      "Real data: Bitcoin's one-year return is -45.8 percent; thus the drawdown from the level of a year ago has been at least 45.8 percent, and the one-year Calmar ratio is at best -1. When the numerator is negative, Calmar is no longer a comparative metric: a larger drawdown brings the number closer to zero and seemingly makes it \"better\".",
+      "Two hypothetical strategies with 12 monthly returns: A (trend-following) has 9 months of 1 percent losses and 3 months of 6, 5, and 7 percent gains; B (carry) has 11 months of 1.5 percent gains and 1 month of 7.5 percent loss. The sum of A's gains is 18 and losses are 9; the sum of B's gains is 16.5. The monthly mean of both is 0.75 percent.",
+      "Monthly Sharpe (zero risk-free rate): A's sample variance is 10.20 and its standard deviation is approximately 3.194; for B, variance is 6.75 and standard deviation is approximately 2.598. A's Sharpe is 0.235 and B's is 0.289; Sharpe prefers B.",
+      "Sortino (zero target): The mean of squared returns below zero for A is 0.75 and downside deviation is 0.866; for B, 4.6875 and downside deviation is 2.165. A's Sortino is 0.866 and B's is 0.346; the ranking reversed.",
+      "Omega (zero threshold) and Calmar: Omega for A is 2 and for B is 2.2. With simple summing of returns, A's maximum drawdown is 3 percent (three consecutive months of loss) and B's is 7.5 percent; both have an annualized return of 9 percent, so Calmar for A is 3 and for B is 1.2. Summary: Sharpe and Omega with a zero threshold prefer B, while Sortino and Calmar prefer strategy A."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "All three metrics are estimated from limited samples. If a carry strategy's sample period has no crashes, its downside deviation and maximum drawdown are near zero, and its Sortino and Calmar become spuriously very high; Bailey and López de Prado's evidence shows such distributions require a longer track record for judgment.",
+      "Maximum drawdown is dependent on the length of the period and grows as the period length increases; thus Calmar is not comparable between two strategies with different track records. Return autocorrelation also upwardly biases any ratio based on monthly returns. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Examine the skewness and shape of the strategy's return distribution before choosing a metric.",
+    "Define Sortino's target rate and Omega's threshold explicitly and consistently.",
+    "Compare Calmar only for periods of equal length and with positive returns.",
+    "Do not annualize monthly ratios without checking for autocorrelation.",
+    "Verify that the sample period includes at least one real stress period."
+   ],
+   "mistakes": [
+    "Using Calmar when the period return is negative.",
+    "Reporting Sortino without stating the target rate and the calculation method of downside deviation.",
+    "Assuming that an alternative metric always changes the ranking; fund evidence shows otherwise.",
+    "Comparing the maximum drawdown of a two-year track record with a ten-year track record."
+   ],
+   "terms": [
+    [
+     "Downside Deviation",
+     "Standard deviation of returns below the target rate; the denominator of the Sortino ratio."
+    ],
+    [
+     "Maximum Drawdown",
+     "The largest decline from a peak to the subsequent trough throughout history; the denominator of the Calmar ratio."
+    ],
+    [
+     "Omega Ratio",
+     "The probability-weighted ratio of gains to losses relative to a return threshold."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1765,5 +1849,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:30+00:00"
+  }
  }
 }

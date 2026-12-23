@@ -423,6 +423,172 @@
      "وابستگی متقابل؛ اصطلاح فوربس و ریگوبون برای هم‌حرکتی‌ای که پس از اصلاح ناهمسانی واریانس باقی می‌ماند."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk Management Strategies Based on Dynamic Correlation Matrices",
+   "dek": "A theoretical and practical guide to constructing the Dynamic Conditional Correlation (DCC) matrix and applying it to portfolio risk budgeting; with step-by-step calculation of stock and bond portfolio variance under calm and stress regimes, using this week's S&P 500, 10-year Treasury, and VIX data.",
+   "sections": [
+    {
+     "h": "Context: Two Weeks, Two Different Patterns Between Equities and Bonds",
+     "t": [
+      "In the week ending December 11, amid concerns over AI project financing, the VIX closed around 26 on December 10, and the 10-year Treasury yield dropped 13 basis points to 4.88 percent; meaning bond prices rose and fulfilled their hedging role.",
+      "One week later, the pattern reversed: the S&P 500 gained about 3.3 percent and the Nasdaq 100 gained about 5.8 percent, while the 10-year yield rose 6 basis points. By December 21, the S&P 500 closed at 7349.16, the 10-year yield reached 5.02 percent, and the VIX returned to 17.0 with a −52.63 percent change over the month.",
+      "This rapid shift demonstrates that a fixed correlation figure renders the portfolio risk picture misleading in either direction. T. Rowe Price also notes that the correlation between equities and bonds has risen noticeably in recent years, depending in part on whether the market reacts to growth expectations or inflation expectations."
+     ]
+    },
+    {
+     "h": "Concept: Conditional Correlation Matrix and the DCC Model",
+     "t": [
+      "Instead of a static historical estimate, the Dynamic Correlation Matrix updates the correlation of each asset pair daily based on information up to that day. Engle's Dynamic Conditional Correlation (DCC) model consists of two stages: first, a univariate GARCH model is fitted for each asset to obtain standardized residuals (z); then, the Q matrix is updated using the rule Q(t) = (1−a−b)·Q̄ + a·z(t−1)z(t−1)′ + b·Q(t−1) and normalized into the correlation matrix.",
+      "The parameter a represents the speed of reaction to new shocks and b indicates persistence, while Q̄ is the long-run unconditional mean to which the correlation reverts. The condition a+b<1 ensures the process is mean-reverting.",
+      "In risk management, this matrix feeds directly into the portfolio variance formula; thus, any change in correlation, without any adjustment to weights, shifts the portfolio's risk budget."
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation in Bear Markets and Estimation Error",
+     "t": [
+      "Engle (2002) showed that the DCC family combines the flexibility of univariate GARCH models with parsimonious parametric models for correlation, and is easily estimated using two-stage methods.",
+      "Longin and Solnik (2001), using extreme value theory, found that the multivariate normality assumption is rejected for the negative tail but not for the positive tail; correlation is linked to market trends and increases in bear markets, not in bull markets.",
+      "Forbes and Rigobon (2002) warned that heteroskedasticity biases correlation coefficient-based contagion tests; after adjustment, the increase in unconditional correlation was virtually negligible, terming it 'interdependence'. Practical takeaway: part of the correlation spike during volatile days is the volatility effect itself.",
+      "Ang and Bekaert (2002), using a regime-switching model, showed that correlations and volatilities rise in bad periods, but diversification remains valuable. DeMiguel, Garlappi, and Uppal (2009), comparing 14 models across seven datasets, also found that none consistently outperformed the 1/N rule, as estimation error destroys optimization gains."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Applications of the Dynamic Matrix in Risk Budgeting",
+     "t": [
+      "First application, portfolio volatility targeting: portfolio variance is calculated daily using the DCC matrix, and weights are reduced when risk exceeds the threshold.",
+      "Second application, stress testing with the bad-regime matrix: alongside the current matrix, a 'stress' matrix with higher correlations and higher volatility is maintained, as the Longin–Solnik and Ang–Bekaert evidence shows correlations rise in bear markets.",
+      "Third application, controlling estimation error: rather than full mean-variance optimization, the dynamic matrix should be used primarily for measuring and limiting risk rather than determining exact weights, because estimation error consumes optimization profits."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: 60/40 Portfolio Variance Across Two Correlation Regimes",
+     "t": [
+      "Step 1: We consider a hypothetical portfolio with weights of 0.6 for equities and 0.4 for bonds. We take the annualized implied volatility of equities from the VIX at 17 percent and assume bond volatility is 8 percent. The equity variance component is 104.04, the bond component is 10.24, and the cross-term coefficient (without multiplying by correlation) is 65.28.",
+      "Step 2: In the calm regime with a hypothetical correlation of −0.3, the portfolio variance is 94.696 (percentage squared); with a hypothetical correlation of 0.5 in the stress regime, the same portfolio without any weight changes reaches 146.92; meaning variance increases by a factor of 1.55 and volatility rises by roughly one-quarter.",
+      "Step 3: Now we also incorporate the volatility jump. If the VIX rises to 26 as on December 10 and correlation becomes 0.5, the equity variance component will be 243.36, the cross-term 49.92, and total variance 303.52; which is 3.21 times the calm regime. This represents the combination of 'higher volatility and higher correlation' observed in the evidence.",
+      "Step 4: We illustrate the DCC update for a simplified single day. The hypothetical parameters a are 0.05 and b are 0.93, so the long-run mean weight is 0.02. With a long-run mean of −0.2, yesterday's value of −0.3, and a co-directional shock where equities move by −2.5 and bonds by −1.5 standard deviations, the Q element reaches −0.0955 (assuming diagonal elements are close to 1 and ignoring normalization). A single co-directional stress day severely weakens the negative hedging correlation."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The VIX is the one-month ahead implied volatility and is not a direct estimate of future portfolio variance; the bond volatility and correlations in this hypothetical example are illustrative only and demonstrate the mechanism.",
+      "The dynamic matrix itself is subject to estimation error; overreacting to a single volatile day may simply be the heteroskedasticity bias described by Forbes and Rigobon.",
+      "In large portfolios, the estimated matrix may not be positive definite or may be biased by asynchronous data (different time zones). This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate portfolio variance daily using the updated matrix, not with a static historical correlation.",
+    "Maintain a stress matrix with higher correlation and volatility alongside the current matrix.",
+    "Review parameters a and b and verify the condition a+b<1.",
+    "Adjust for the volatility effect before interpreting correlation spikes during volatile days as contagion.",
+    "Use the dynamic matrix primarily for risk ceilings rather than precise weight optimization."
+   ],
+   "mistakes": [
+    "Assuming bonds are always an equity hedge, while the correlation sign changes with the inflation and growth regime.",
+    "Using a long fixed window that reflects regime shifts several months too late.",
+    "Ignoring the simultaneity of volatility spikes and correlation spikes in stress testing.",
+    "Fully optimizing weights with a matrix that suffers from high estimation error."
+   ],
+   "terms": [
+    [
+     "DCC (Dynamic Conditional Correlation)",
+     "Dynamic Conditional Correlation model that updates correlations using two parameters, a and b, following univariate GARCH."
+    ],
+    [
+     "Correlation Breakdown",
+     "Increased correlation in bear markets, which diminishes diversification benefits when needed most."
+    ],
+    [
+     "Interdependence",
+     "Interdependence; the Forbes and Rigobon term for co-movement that remains after adjusting for heteroskedasticity bias."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی بەڕێوەبردنی مەترسی بەپێی ماتریسی پەیوەندیی ئاماریی گۆڕاو (Dynamic Correlation)",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ دروستکردنی ماتریسی پەیوەندیی گۆڕاو (DCC) و بەکارهێنانی لە بودجەدانانی مەترسیی پۆرتفۆلیۆ؛ بە ئەژمارکردنی هەنگاو بە هەنگاوی ڤاریانسی پۆرتفۆلیۆی پشک و قەرزەکان لە دوو دۆخی ئارام و گرژیدا، لەسەر داتاکانی ئەم هەفتەیەی S&P 500، قەرزە دە ساڵییەکان و پێوەرەی VIX.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتە، دوو شێوازی جیاواز لە نێوان پشک و قەرزەکان",
+     "t": [
+      "لەو هەفتەیەی کۆتایی هات بە ١١ی دیسەمبەر، هاوکات لەگەڵ نیگەرانییەکان لە دابینکردنی دارایی بۆ پڕۆژەکانی زیرەکیی دەستکرد، پێوەرەی VIX لە ١٠ی دیسەمبەر لە نزیکەی ٢٦ داخرا و سوودی قەرزە دە ساڵییەکانی خەزێنە ١٣ خاڵی بنەڕەتی دابەزی و گەیشتە ٤.٨٨٪؛ واتە نرخی قەرزەکان بەرز بووەوە و ڕۆڵی پارێزگاریی خۆی گێڕا.",
+      "هەفتەیەک دواتر شێوازەکە پێچەوانە بووەوە: S&P 500 نزیکەی ٣.٣٪ و ناسداک ١٠٠ نزیکەی ٥.٨٪ گەشەیان کرد، لە کاتێکدا سوودی قەرزە دە ساڵییەکان ٦ خاڵی بنەڕەتی بەرز بووەوە. تا ٢١ی دیسەمبەر، S&P 500 لە ٧٣٤٩.١٦ خاڵ داخرا، سوودی قەرزە دە ساڵییەکان گەیشتە ٥.٠٢٪ و VIX بە گۆڕانکاریی -٥٢.٦٣٪ لە مانگێکدا گەڕایەوە بۆ ١٧.٠.",
+      "ئەم گۆڕانکارییە خێرایە نیشانی دەدات کە ژمارەیەکی جێگیر بۆ پەیوەندیی ئاماری، وێنەی مەترسیی پۆرتفۆلیۆ لە هەردوو ئاراستەکەدا بە هەڵە نیشان دەدات. تی. ڕۆ پرایسیش بیر دەخاتەوە کە پەیوەندیی نێوان پشک و قەرزەکان لە ساڵانی ڕابردوودا بە شێوەیەکی بەرچاو بەرز بووەتەوە و تا ڕادەیەک بەوەوە بەندە کە بازاڕ کاردانەوەی بۆ چاوەڕوانییەکانی گەشە دەبێت یان بۆ چاوەڕوانییەکانی هەڵاوسان."
+     ]
+    },
+    {
+     "h": "چەمک: ماتریسی پەیوەندیی مەرجدار و مۆدێلی DCC",
+     "t": [
+      "ماتریسی پەیوەندیی گۆڕاو (Dynamic Correlation Matrix) لە جیاتی خەمڵاندنێکی مێژوویی جێگیر، پەیوەندیی هەر جووتە سەرمایەیەک لە هەر ڕۆژێکدا لەسەر بنەمای زانیارییەکان تا هەمان ڕۆژ نوێ دەکاتەوە. مۆدێلی پەیوەندیی مەرجداری گۆڕاوی (DCC) ئینگڵ دوو قۆناغی هەیە: سەرەتا بۆ هەر سەرمایەیەک مۆدێلێکی GARCHی تاک-گۆڕاو دادەنرێت و بازدانی ستانداردکراو (z) بەدەست دێت؛ پاشان ماتریسی Q بە یاسای Q(t) = (1−a−b)·Q̄ + a·z(t−1)z(t−1)′ + b·Q(t−1) نوێ دەکرێتەوە و بۆ ماتریسی پەیوەندیی ئاسایی دەکرێت.",
+      "پارامەتری a خێرایی کاردانەوە بۆ شۆکی نوێ و b بەردەوامی نیشان دەدات و Q̄ تێکڕای درێژخایەنە کە پەیوەندییەکە بۆی دەگەڕێتەوە. مەرجی a+b<1 دڵنیایی دەدات کە پڕۆسەکە بۆ تێکڕاکە دەگەڕێتەوە.",
+      "لە بەڕێوەبردنی مەترسیدا، ئەم ماتریسە ڕاستەوخۆ دەچێتە ناو هاوکێشەی ڤاریانسی پۆرتفۆلیۆ؛ بۆیە هەر گۆڕانکارییەک لە پەیوەندیی ئاماریدا، بەبێ هیچ گۆڕانکارییەک لە کێشەکاندا، بودجەی مەترسیی پۆرتفۆلیۆ دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پەیوەندیی ئاماری لە بازاڕی دابەزین و هەڵەی خەمڵاندن",
+     "t": [
+      "ئینگڵ (٢٠٠٢) نیشانی دا کە خێزانی DCC نەرمی مۆدێلەکانی GARCHی تاک-گۆڕاو لەگەڵ مۆدێلە پارامەترییە پاشەکەوتکەرەکان بۆ پەیوەندیی ئاماری تێکەڵ دەکات و زۆرجار بە ڕێگەی دوو قۆناغی بە ئاسانی خەمڵێندراوە.",
+      "لۆنگن و سۆڵنیک (٢٠٠١) بە تیۆریی بەها سنوورییەکان بۆیان دەرکەوت کە گریمانەی ئاسایی فرەگۆڕاو بۆ زنجیرەی نەرێنی ڕەت دەکرێتەوە بەڵام بۆ زنجیرەی ئەرێنی نا؛ پەیوەندیی ئاماری پەیوەستە بە ڕەوتی بازاڕ و لە بازاڕە دابەزینەکاندا بەرز دەبێتەوە، نەک لە بازاڕە گەشەکردووەکاندا.",
+      "فۆربس و ڕیگۆبۆن (٢٠٠٢) هۆشدارییان دا کە نایەکسانیی ڤاریانس، تاقیکردنەوەکانی گواستنەوەی مەترسی بەپێی کۆئێفیسیێنتی پەیوەندیی ئاماری بەلاڕێدا دەبات؛ دوای ڕاستکردنەوە، بەرزبوونەوەی پەیوەندیی ئاماریی بێ-مەرج بە دەگمەن دەبینرا و ناویان لێنا «پەیوەندیی متقابل». ئەنجامی کردەیی: بەشێک لە بازدانی پەیوەندیی ئاماری لە ڕۆژە پڕ-نوسانەکاندا، کاریگەریی خودی نوسانەکانە.",
+      "ئانگ و بەکارت (٢٠٠٢) بە مۆدێلی گۆڕانی دۆخ نیشانیان دا پەیوەندییەکان و نوسانەکان لە قۆناغە خراپەکاندا بەرز دەبنەوە، بەڵام هەمەجۆرکردن هێشتا بەنرخە. دیمیگێل، گارلاپی و ئۆپاڵ (٢٠٠٩)یش لە بەراوردکردنی ١٤ مۆدێل لەسەر حەوت کۆمەڵە داتادا بۆیان دەرکەوت هیچ کامیان بە شێوەیەکی جێگیر لە یاسای 1/N باشتر نەبوو، چونکە هەڵەی خەمڵاندن، سوودی باشترکردن (optimization) لەناو دەبات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ بەکارهێنانی ماتریسی گۆڕاو لە بودجەی مەترسیدا",
+     "t": [
+      "بەکارهێنانی یەکەم، ئامانجگرتنی نوسانی پۆرتفۆلیۆ: ڤاریانسی پۆرتفۆلیۆ هەموو ڕۆژێک بە ماتریسی DCC ئەژمار دەکرێت و کێشەکان کاتێک مەترسی لە سنوور تێپەڕ دەکات کەمدەکرێنەوە.",
+      "بەکارهێنانی دووەم، تاقیکردنەوەی گرژی بە ماتریسی دۆخی خراپ: جگە لە ماتریسی ئێستا، ماتریسێکی «گرژی» بە پەیوەندیی ئاماریی بەرزتر و نوسانی بەرزتر دەهێڵرێتەوە، چونکە بەڵگەکانی لۆنگن–سۆڵنیک و ئانگ–بەکارت نیشانی دەدەن پەیوەندیی ئاماری لە بازاڕی دابەزیندا بەرز دەبێتەوە.",
+      "بەکارهێنانی سێیەم، کۆنترۆڵکردنی هەڵەی خەمڵاندن: لە جیاتی باشترکردنی تەواوی تێکڕا–ڤاریانس، ماتریسی گۆڕاو زیاتر بۆ پێوانەکردن و سنووردارکردنی مەترسی بەکار بێت نەک دیاریکردنی کێشی ورد، چونکە هەڵەی خەمڵاندن سوودی باشترکردن دەخوات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڤاریانسی پۆرتفۆلیۆی 60/40 لە دوو دۆخی پەیوەندیی ئاماریدا",
+     "t": [
+      "هەنگاوی ١: پۆرتفۆلیۆیەکی گریمانەیی بە کێشی ٠.٦ پشک و ٠.٤ قەرز لەبەرچاو دەگرین. نوسانی ناڕاستەوخۆی ساڵانەی پشک لە VIX بە یەکسان بە ١٧٪ و نوسانی قەرزەکان بە گریمانەی ٨٪ وەردەگرین. پشکی ڤاریانسی پشک ١٠٤.٠٤، پشکی قەرزەکان ١٠.٢٤ و کۆئێفیسیێنتی بەشی تێکەڵ (بەبێ لێکدان لە پەیوەندیی ئاماری) ٦٥.٢٨ە.",
+      "هەنگاوی ٢: لە دۆخی ئارامدا بە پەیوەندیی ئاماریی گریمانەیی -٠.٣، ڤاریانسی پۆرتفۆلیۆ ٩٤.٦٩٦ (سەدی بە توان دوو)ە؛ بە پەیوەندیی ئاماریی گریمانەیی ٠.٥ لە دۆخی گرژیدا، هەمان پۆرتفۆلیۆ بەبێ هیچ گۆڕانکارییەکی کێشی دەگاتە ١٤٦.٩٢؛ واتە ڤاریانس ١.٥٥ هێندە دەبێت و نوسان نزیکەی چارەکێک بەرز دەبێتەوە.",
+      "هەنگاوی ٣: ئێستا بازدانی نوسانیش زیاد دەکەین. ئەگەر VIX وەک ١٠ی دیسەمبەر بگاتە ٢٦ و پەیوەندیی ئاماری ببێتە ٠.٥، پشکی ڤاریانسی پشک ٢٤٣.٣٦، بەشی تێکەڵ ٤٩.٩٢ و ڤاریانسی کۆی گشتی ٣٠٣.٥٢ دەبێت؛ واتە ٣.٢١ هێندەی دۆخی ئارام. ئەمە هەمان تێکەڵەی «نوسانی بەرزتر و پەیوەندیی ئاماریی بەرزتر»ە کە لە بەڵگەکاندا بینرا.",
+      "هەنگاوی ٤: نوێکردنەوەی DCC بۆ ڕۆژێکی ئاسانکراو نیشان دەدەین. پارامەترە گریمانەیییەکانی a یەکسان بە ٠.٠٥ و b یەکسان بە ٠.٩٣ن، کەواتە کێشی تێکڕای درێژخایەن ٠.٠٢ە. بە تێکڕای درێژخایەنی -٠.٢، بەهای دوێنێ -٠.٣ و شۆکێکی هاوئاراستە کە تێیدا پشک -٢.٥ و قەرزەکان -١.٥ لادانی پێوانەیی بجووڵێن، توخمی Q دەگاتە -٠.٠٩٥٥ (بە گریمانەی نزیکبوونەوەی توخمە تیرەییەکان لە ١ و پشتگوێخستنی ئاساییکردنەوە). ڕۆژێکی گرژیی هاوئاراستە، پەیوەندیی ئاماریی نەرێنیی پارێزگاری بە توندی لاواز دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "VIX نوسانی ناڕاستەوخۆی مانگێکی داهاتووە و خەمڵاندنی ڕاستەوخۆی نوسانی داهاتووی پۆرتفۆلیۆ نییە؛ نوسانی قەرزەکان و پەیوەندییە ئامارییەکانی ئەم نموونە گریمانەیییە و تەنها میکانیزمەکە نیشان دەدەن.",
+      "ماتریسی گۆڕاو خۆی بە هەڵەی خەمڵاندنەوە بەندە؛ کاردانەوەی زیاتر لە پێویست بۆ ڕۆژێکی پڕ-نوسان ڕەنگە هەمان نایەکسانیی ڤاریانس بێت کە فۆربس و ڕیگۆبۆن وەسفیان کرد.",
+      "لە پۆرتفۆلیۆ گەورەکاندا، ماتریسی خەمڵێندراو ڕەنگە ئەرێنیی دیاریکراو نەبێت یان بە داتاکانی نا-هاوکات (ناوچە کاتییە جیاوازەکان) بەلاڕێدا بچێت. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڤاریانسی پۆرتفۆلیۆ هەموو ڕۆژێک بە ماتریسی نوێکراوە ئەژمار بکە، نەک بە پەیوەندیی ئاماریی مێژوویی جێگیر.",
+    "لە تەنیشت ماتریسی ئێستا، ماتریسێکی گرژی بە پەیوەندیی ئاماری و نوسانی بەرزتر بهێڵەرەوە.",
+    "پارامەترەکانی a و b پێداچوونەوە بۆ بکە و مەرجی a+b<1 بپشکنە.",
+    "بازدانی پەیوەندیی ئاماری لە ڕۆژە پڕ-نوسانەکاندا پێش لێکدانەوە وەک گواستنەوەی مەترسی، بۆ کاریگەریی نوسان ڕاست بکەرەوە.",
+    "لە ماتریسی گۆڕاو زیاتر بۆ سنووری مەترسی بەکاری بهێنە نەک بۆ باشترکردنی وردی کێشەکان."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە قەرزەکان هەمیشە پارێزگاریی پشکەکانە، لە کاتێکدا نیشانەی پەیوەندیی ئاماری لەگەڵ دۆخی هەڵاوسان و گەشەدا دەگۆڕێت.",
+    "بەکارهێنانی پەنجەرەیەکی جێگیری درێژ کە گۆڕانی دۆخ چەند مانگێک درەنگتر نیشان دەدات.",
+    "پشتگوێخستنی هاوکاتیی بازدانی نوسان و بازدانی پەیوەندیی ئاماری لە تاقیکردنەوەی گرژیدا.",
+    "باشترکردنی تەواوی کێشەکان بە ماتریسێک کە هەڵەی خەمڵاندنی زۆری هەیە."
+   ],
+   "terms": [
+    [
+     "DCC (Dynamic Conditional Correlation)",
+     "مۆدێلی پەیوەندیی مەرجداری گۆڕاو کە دوای GARCHی تاک-گۆڕاو، پەیوەندییەکان بە دوو پارامەتری a و b نوێ دەکاتەوە."
+    ],
+    [
+     "Correlation Breakdown",
+     "بەرزبوونەوەی پەیوەندیی ئاماری لە بازاڕی دابەزیندا کە سوودەکانی هەمەجۆرکردن لە کاتی پێویستدا کەمدەکاتەوە."
+    ],
+    [
+     "Interdependence",
+     "پەیوەندیی متقابل؛ زاراوەی فۆربس و ڕیگۆبۆن بۆ پێکەوە-جووڵانێک کە دوای ڕاستکردنەوەی نایەکسانیی ڤاریانس دەمێنێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2157,5 +2323,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:00+00:00"
+  }
  }
 }

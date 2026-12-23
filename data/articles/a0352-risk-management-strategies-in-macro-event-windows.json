@@ -402,6 +402,182 @@
      "تعیین اندازهٔ موقعیت به‌گونه‌ای که زیان تا حدضرر درصد ثابتی از حساب باشد."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk Management Strategies in Macro Event Time Windows",
+   "dek": "A theoretical and practical guide to risk management around macro data releases: Learn how to convert implied volatility into an \"expected daily move,\" adjust position sizing with a fixed dollar risk, and assess two-way price behavior during employment, inflation, and Federal Reserve days in December 2026, step-by-step.",
+   "sections": [
+    {
+     "h": "Context: A month full of events and a calendar that is not yet finished",
+     "t": [
+      "December 2026 had three consecutive macro events. On December 4, the employment report showed a decrease of 6,000 jobs, while the Reuters survey expected an increase of about 90,000 jobs; the dollar index moved from 105.14 to 104.86, and the 10-year yield fell by about 4 basis points. On December 9, the Federal Reserve raised rates by 25 basis points, and the S&P 500 initially fell by about 1 percent in reaction before recovering.",
+      "On December 10, the Consumer Price Index had a 0.1 percent monthly decline, while the market expected a 0.1 percent increase. The dollar index initially fell from 104.90 to about 104.44 and then rose to about 105.29. November PCE inflation data will also be released on Wednesday, December 23, at 8:30 AM Eastern Time, and the market has priced in an 85 percent probability of a rate hike in January.",
+      "The VIX volatility index closed at 17.0 on December 21, while it was 25.40 on December 15; a 33.1 percent decrease in a few sessions. This means the price of volatility insurance has become cheaper before the next event."
+     ]
+    },
+    {
+     "h": "Concept: Event window, price jump, and two-way risk",
+     "t": [
+      "The Macro Event Window is a short interval before and after the release of scheduled data. In this interval, the return distribution has two characteristics: a discontinuous jump at the moment of release and an increased probability of two-way movement (Whipsaw). A stop-loss that is logical on normal days may be triggered in this window without any fundamental change.",
+      "The logic of risk management in this window is \"fixed dollar risk\": if the stop-loss distance becomes larger due to higher volatility, the position size must be reduced proportionally so that the potential loss remains constant. The second tool is the \"expected move\": annual implied volatility divided by the square root of the number of trading days in the year, which provides an estimate of one standard deviation of daily movement."
+     ]
+    },
+    {
+     "h": "Research evidence: Concentrated risk premium on announcement days and asymmetric reaction",
+     "t": [
+      "Savor and Wilson showed that the average excess return of stocks on macro data announcement days from 1958 to 2009 was 11.4 basis points, and on other days it was 1.1 basis points; more than 60 percent of the annual equity risk premium was earned on announcement days, and the Sharpe ratio of these days is 10 times higher. Thus, these days are both riskier and more rewarding.",
+      "Lucca and Moench recorded large excess returns in US stocks in anticipation of monetary decisions (pre-FOMC announcement drift). This means part of the move occurs before the event itself, and risk management must begin before the release.",
+      "Andersen, Bollerslev, Diebold, and Vega, using high-frequency exchange rate data, showed that announcement surprises lead to jumps in the conditional mean and that the market reaction is asymmetric: bad news has a larger effect than good news. Faust et al. also showed that stronger-than-expected data immediately strengthens the dollar."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five rules for the event window",
+     "t": [
+      "Calendar: Record the exact release time of each data point in local time and define the window before the release.",
+      "Expected move: Extract the daily standard deviation from implied volatility and set the stop-loss as a multiple of it.",
+      "Fixed dollar risk: Position size equals the allowable loss divided by the stop-loss distance; as the distance increases, the size decreases.",
+      "Two-way risk: Do not take the initial move as the directional benchmark; the inflation day showed that the dollar index, after an initial drop, rebounded more than that.",
+      "Gap and liquidity: At the moment of release, the spread widens, and the stop-loss order may be executed with slippage; include this cost in the allowable loss."
+     ]
+    },
+    {
+     "h": "Example on today's data: Position size before PCE release",
+     "t": [
+      "Step 1, Expected move: With VIX at 17.0 and the square root of 252 trading days, which is about 15.87, the implied daily standard deviation of the S&P 500 is about 1.07 percent; at the level of 7349.16, this means about 78.64 points.",
+      "Step 2, Normal position size: In a hypothetical account worth $10,000 with a hypothetical risk of 1 percent, the allowable loss is $100. With a stop-loss equal to 2 standard deviations, i.e., 157.28 points, the position size becomes about 0.636 dollars per index unit.",
+      "Step 3, Event adjustment: If we consider a hypothetical coefficient of 2 for volatility for the release window, the stop-loss reaches 314.56 points and the position size reaches about 0.318 dollars per unit; the potential loss remains the same $100.",
+      "Step 4, Two-way move size: On the inflation day, the dollar index initially fell 0.44 percent and then rose 0.81 percent from the low; the path range was 0.46 units down and 0.85 units up. A tight stop-loss on either side could have been triggered. On the employment day, the initial move of the dollar index was 0.27 percent. For comparison, the dollar index closed at 106.16 on December 21.",
+      "Step 5, Risk premium density: The ratio of the excess return of the announcement day to a normal day in the Savor and Wilson sample is about 10.4 times; meaning that exiting the market completely on all announcement days also misses a large part of the risk premium."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "VIX is one-month implied volatility, not the volatility of the moment of release; the expected move in Step 1 shows the daily average, and the jump at the moment of announcement can be larger than that. The coefficient of 2 in Step 3 is hypothetical.",
+      "The historical averages of Savor and Wilson relate to the 1958 to 2009 period, and there is no guarantee of a positive return in a specific event.",
+      "Price slippage at the moment of release and weekend gaps can make the actual loss greater than the planned loss; the position size must account for this margin. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the release time of the week's data in local time in the calendar.",
+    "Calculate the daily standard deviation from implied volatility.",
+    "Fix the allowable dollar loss before the release and derive the position size from it.",
+    "For the event window, make the stop-loss larger and the position smaller.",
+    "Do not base decisions on the initial move after the release until the price stabilizes."
+   ],
+   "mistakes": [
+    "Maintaining a normal position size with a normal stop-loss at the moment of data release.",
+    "Equating the direction of the first move with the final direction of the market.",
+    "Ignoring the pre-announcement drift and starting risk management only at the moment of release.",
+    "Exiting completely on all announcement days without regard for the density of the risk premium on these days."
+   ],
+   "terms": [
+    [
+     "Macro Event Window",
+     "The short interval before and after the release of a scheduled macro data point."
+    ],
+    [
+     "Expected Move",
+     "An estimate of one standard deviation of price movement from implied volatility for a specific horizon."
+    ],
+    [
+     "Whipsaw",
+     "A sharp price move in one direction and its rapid return in the opposite direction."
+    ],
+    [
+     "Fixed-Fractional Risk",
+     "Determining position size such that the loss to the stop-loss is a fixed percentage of the account."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی بەڕێوەبردنی مەترسی لە پەنجەرەی کاتی ڕووداوە گەورەکاندا",
+   "dek": "ڕێنمایی تیۆری و کردەیی بەڕێوەبردنی مەترسی لە دەوروبەری بڵاوکردنەوەی داتاکانی ئابووریی گەورە: فێربن چۆن گۆڕانکاریی چاوەڕوانکراو (Implied Volatility) بگۆڕن بۆ «جووڵەی چاوەڕوانکراوی ڕۆژانە»، قەبارەی پۆزیسیۆن بە مەترسیی دۆلاریی جێگیر ڕێکبخەن و ڕەفتاری دوولایەنەی نرخ لە ڕۆژانی کار، هەڵاوسان و فیدراڵ ڕیزێڤ لە کانوونی یەکەمی 2026 بە شێوەی هەنگاو بە هەنگاو هەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: مانگێکی پڕ لە ڕووداو و ڕۆژژمێرێک کە هێشتا کۆتایی نەهاتووە",
+     "t": [
+      "کانوونی یەکەمی 2026 سێ ڕووداوی گەورەی لەدوای یەک هەبوو. لە 4ی کانوونی یەکەم ڕاپۆرتی کار کەمبوونەوەی 6,000 هەلی کاری نیشاندا، لە کاتێکدا ڕاپرسیی ڕۆیتەرز پێشبینیی زیادبوونی نزیکەی 90,000 هەلی کاری دەکرد؛ شاخصی دۆلار لە 105.14 گەیشتە 104.86 و سوودی 10 ساڵە نزیکەی 4 خاڵی بنەڕەتی دابەزی. لە 9ی کانوونی یەکەم فیدراڵ ڕیزێڤ ڕێژەی سوودی 25 خاڵی بنەڕەتی بەرز کردەوە و S&P 500 لە کاردانەوەی سەرەتاییدا نزیکەی 1 لەسەد دابەزی و پاشان قەرەبووی کردەوە.",
+      "لە 10ی کانوونی یەکەم شاخصی نرخی بەکاربەر (CPI) 0.1 لەسەد دابەزینی مانگانەی هەبوو، لە کاتێکدا بازاڕ پێشبینیی 0.1 لەسەد زیادبوونی دەکرد. شاخصی دۆلار سەرەتا لە 104.90 بۆ نزیکەی 104.44 دابەزی و پاشان تا نزیکەی 105.29 بەرز بووەوە. داتاکانی هەڵاوسانی PCEی مانگی تشرینی دووەمیش ڕۆژی چوارشەممە 23ی کانوونی یەکەم کاتژمێر 8:30 بە کاتی ڕۆژهەڵاتی ئەمریکا بڵاو دەبێتەوە و بازاڕ ئەگەری 85 لەسەدی بۆ بەرزکردنەوەی ڕێژەی سوود لە کانوونی دووەمدا نرخاندووە.",
+      "شاخصی گۆڕانکاریی VIX لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا، لە کاتێکدا لە 15ی کانوونی یەکەم 25.40 بوو؛ دابەزینێکی 33.1 لەسەدی لە چەند دانیشتنێکدا. واتە نرخی بیمەی گۆڕانکاری پێش ڕووداوی داهاتوو هەرزانتر بووە."
+     ]
+    },
+    {
+     "h": "چەمک: پەنجەرەی ڕووداو، بازدانی نرخ و مەترسیی دوولایەنە",
+     "t": [
+      "پەنجەرەی کاتی ڕووداوی گەورە (Macro Event Window) ئەو ماوە کورتەیە کە پێش و پاش بڵاوکردنەوەی داتایەکی کات دیاریکراو دێت. لەم ماوەیەدا دابەشبوونی قازانج دوو تایبەتمەندی هەیە: بازدانی پچڕپچڕ لە ساتەوەختی بڵاوکردنەوە و زیادبوونی ئەگەری جووڵەی دوولایەنە (Whipsaw). ئەو ستۆپ لۆسەی کە لە ڕۆژانی ئاساییدا لۆژیکییە، لەوانەیە لەم پەنجەرەیەدا بەبێ هیچ گۆڕانکارییەکی بنەڕەتی چالاک ببێت.",
+      "لۆژیکی بەڕێوەبردنی مەترسی لەم پەنجەرەیەدا «مەترسیی دۆلاریی جێگیر»ە: ئەگەر مەودای ستۆپ لۆس بەهۆی گۆڕانکاریی بەرزتر گەورەتر بوو، قەبارەی پۆزیسیۆن دەبێت بە هەمان ڕێژە بچووک بکرێتەوە تا زیانی ئەگەری جێگیر بمێنێتەوە. ئامرازی دووەم «جووڵەی چاوەڕوانکراو»ە: گۆڕانکاریی چاوەڕوانکراوی ساڵانە دابەش بە ڕەگی دووجای ژمارەی ڕۆژانی مامەڵەی ساڵ، کە خەمڵاندنێک لە یەک لادانی پێوانەیی جووڵەی ڕۆژانە دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی مەترسیی چڕکراوە لە ڕۆژانی ڕاگەیاندن و کاردانەوەی نایەکسان",
+     "t": [
+      "Savor و Wilson نیشانیان دا تێکڕای قازانجی زیادەی پشکەکان لە ڕۆژانی ڕاگەیاندنی داتاکانی ئابووریی گەورە لە 1958 تا 2009 بەرامبەر 11.4 خاڵی بنەڕەتی بووە و لە ڕۆژانی تردا 1.1 خاڵی بنەڕەتی؛ زیاتر لە 60 لەسەدی قازانجی مەترسیی ساڵانەی پشکەکان لە ڕۆژانی ڕاگەیاندندا بەدەست هاتووە و ڕێژەی شارپی ئەم ڕۆژانە 10 هێندەیە. کەواتە ئەم ڕۆژانە هەم مەترسیدارترن و هەم پاداشتیان زیاترە.",
+      "Lucca و Moench قازانجی زیادەی گەورەیان لە پشکەکانی ئەمریکا لە چاوەڕوانیی بڕیارە دراوییەکاندا تۆمار کرد (جووڵەی پێش ڕاگەیاندنی FOMC). واتە بەشێک لە جووڵەکە، پێش خودی ڕووداوەکە ڕوو دەدات و بەڕێوەبردنی مەترسی دەبێت لە پێش بڵاوکردنەوەوە دەست پێ بکات.",
+      "Andersen، Bollerslev، Diebold و Vega بە داتاکانی ساتەوەختیی نرخی دراو نیشانیان دا سەرسوڕمانەکانی ڕاگەیاندن دەبێتە هۆی بازدان لە تێکڕای مەرجداردا و کاردانەوەی بازاڕ نایەکسانە: هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە. Faust و هاوکارانیشی نیشانیان دا داتای بەهێزتر لە پێشبینی، دۆلار دەستبەجێ بەهێز دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج بنەما بۆ پەنجەرەی ڕووداو",
+     "t": [
+      "ڕۆژژمێر: کاتی وردی بڵاوکردنەوەی هەر داتایەک بە کاتی خۆجێیی تۆمار بکەن و پەنجەرەکە لە پێش بڵاوکردنەوەوە پێناسە بکەن.",
+      "جووڵەی چاوەڕوانکراو: لادانی پێوانەیی ڕۆژانە لە گۆڕانکاریی چاوەڕوانکراو دەربهێنن و ستۆپ لۆس بەپێی ئەندازەیەک لەو دیاری بکەن.",
+      "مەترسیی دۆلاریی جێگیر: قەبارەی پۆزیسیۆن بەرامبەرە بە زیانی ڕێگەپێدراو دابەش بە مەودای ستۆپ لۆس؛ بە گەورەبوونی مەوداکە، قەبارەکە بچووک دەبێتەوە.",
+      "مەترسیی دوولایەنە: جووڵەی سەرەتایی نەکەنە پێوەر بۆ ئاراستە؛ ڕۆژی هەڵاوسان نیشانی دا شاخصی دۆلار پاش دابەزینی سەرەتایی، زیاتر لەوە گەڕایەوە.",
+      "کەلێن و نەقدینەیی: لە ساتەوەختی بڵاوکردنەوەدا، سپڕێد فراوان دەبێت و فەرمانی ستۆپ لۆس لەوانەیە بە خلیسکان (Slippage) جێبەجێ بکرێت؛ ئەم تێچووە لە زیانی ڕێگەپێدراودا لەبەرچاو بگرن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی پۆزیسیۆن پێش بڵاوکردنەوەی PCE",
+     "t": [
+      "هەنگاوی 1، جووڵەی چاوەڕوانکراو: بە VIX بەرامبەر 17.0 و ڕەگی دووجای 252 ڕۆژی مامەڵە کە نزیکەی 15.87ە، لادانی پێوانەیی ڕۆژانەی چاوەڕوانکراوی S&P 500 نزیکەی 1.07 لەسەد دەبێت؛ لەسەر ئاستی 7349.16 واتە نزیکەی 78.64 یەکە.",
+      "هەنگاوی 2، قەبارەی پۆزیسیۆنی ئاسایی: لە هەژمارێکی خەیاڵیدا بە بەهای 10,000 دۆلار بە مەترسیی خەیاڵیی 1 لەسەد، زیانی ڕێگەپێدراو 100 دۆلارە. بە ستۆپ لۆسێکی بەرامبەر 2 لادانی پێوانەیی، واتە 157.28 یەکە، قەبارەی پۆزیسیۆن نزیکەی 0.636 دۆلار بۆ هەر یەکەیەکی شاخص دەبێت.",
+      "هەنگاوی 3، ڕێکخستنی ڕووداو: ئەگەر بۆ پەنجەرەی بڵاوکردنەوە، کۆئێفیسیێنتی خەیاڵیی 2 بۆ گۆڕانکاری لەبەرچاو بگرین، ستۆپ لۆس دەگاتە 314.56 یەکە و قەبارەی پۆزیسیۆن بۆ نزیکەی 0.318 دۆلار بۆ هەر یەکەیەک دەگات؛ زیانی ئەگەری هەر 100 دۆلارەکە دەمێنێتەوە.",
+      "هەنگاوی 4، قەبارەی جووڵەی دوولایەنە: لە ڕۆژی هەڵاوساندا، شاخصی دۆلار سەرەتا 0.44 لەسەد دابەزی و پاشان 0.81 لەسەد لە بنکەکەیەوە بەرز بووەوە؛ مەودای ڕێڕەوەکە 0.46 یەکە بۆ خوارەوە و 0.85 یەکە بۆ سەرەوە بوو. ستۆپ لۆسی تەسک لە هەردوو لا دەیتوانی چالاک ببێت. لە ڕۆژی کاردا، جووڵەی سەرەتایی شاخصی دۆلار 0.27 لەسەد بوو. بۆ بەراورد، شاخصی دۆلار لە 21ی کانوونی یەکەم لەسەر 106.16 داخرا.",
+      "هەنگاوی 5، چڕیی قازانجی مەترسی: ڕێژەی قازانجی زیادەی ڕۆژی ڕاگەیاندن بۆ ڕۆژی ئاسایی لە نموونەی Savor و Wilson نزیکەی 10.4 هێندەیە؛ واتە دەرچوونی تەواو لە بازاڕ لە هەموو ڕۆژانی ڕاگەیاندندا، بەشێکی گەورەی قازانجی مەترسییەکەش لەدەست دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "VIX گۆڕانکاریی چاوەڕوانکراوی یەک مانگە، نەک گۆڕانکاریی ساتەوەختی بڵاوکردنەوە؛ جووڵەی چاوەڕوانکراوی هەنگاوی 1 تێکڕای ڕۆژانە نیشان دەدات و بازدانی ساتەوەختی ڕاگەیاندن دەکرێت لەوە گەورەتر بێت. کۆئێفیسیێنتی 2 لە هەنگاوی 3 خەیاڵییە.",
+      "تێکڕاکانی مێژوویی Savor و Wilson پەیوەستە بە ماوەی 1958 تا 2009 و گەرەنتییەک بۆ قازانجی ئەرێنی لە ڕووداوێکی دیاریکراودا نییە.",
+      "خلیسکانی نرخ لە ساتەوەختی بڵاوکردنەوە و کەلێنی کۆتایی هەفتە دەکرێت زیانی ڕاستەقینە لە زیانی پلاندانراو گەورەتر بکات؛ قەبارەی پۆزیسیۆن دەبێت ئەم حاشییەیە لەبەرچاو بگرێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی بڵاوکردنەوەی داتاکانی هەفتە بە کاتی خۆجێیی لە ڕۆژژمێردا تۆمار بکەن.",
+    "لادانی پێوانەیی ڕۆژانە لە گۆڕانکاریی چاوەڕوانکراو هەژمار بکەن.",
+    "زیانی ڕێگەپێدراوی دۆلاری پێش بڵاوکردنەوە جێگیر بکەن و قەبارەی پۆزیسیۆنی لێ دەربهێنن.",
+    "بۆ پەنجەرەی ڕووداو، ستۆپ لۆس گەورەتر و پۆزیسیۆن بچووکتر بکەن.",
+    "جووڵەی سەرەتایی پاش بڵاوکردنەوە تا جێگیربوونی نرخ مەکەنە بنەمای بڕیار."
+   ],
+   "mistakes": [
+    "پاراستنی قەبارەی پۆزیسیۆنی ئاسایی لەگەڵ ستۆپ لۆسی ئاسایی لە ساتەوەختی بڵاوکردنەوەی داتادا.",
+    "یەک زانینی ئاراستەی یەکەم جووڵە لەگەڵ ئاراستەی کۆتایی بازاڕ.",
+    "پشتگوێخستنی جووڵەی پێش ڕاگەیاندن و دەستپێکردنی بەڕێوەبردنی مەترسی تەنیا لە ساتەوەختی بڵاوکردنەوەدا.",
+    "دەرچوونی تەواو لە هەموو ڕۆژانی ڕاگەیاندن بەبێ سەرنجدان بە چڕیی قازانجی مەترسی لەم ڕۆژانەدا."
+   ],
+   "terms": [
+    [
+     "Macro Event Window",
+     "ماوەی کورت پێش و پاش بڵاوکردنەوەی داتایەکی ئابووریی گەورەی کات دیاریکراو."
+    ],
+    [
+     "Expected Move",
+     "خەمڵاندنی یەک لادانی پێوانەیی جووڵەی نرخ لە گۆڕانکاریی چاوەڕوانکراو بۆ ئاسۆیەکی دیاریکراو."
+    ],
+    [
+     "Whipsaw",
+     "جووڵەی توندی نرخ لە ئاراستەیەکدا و گەڕانەوەی خێرای لە ئاراستەی پێچەوانەدا."
+    ],
+    [
+     "Fixed-Fractional Risk",
+     "دیاریکردنی قەبارەی پۆزیسیۆن بەجۆرێک کە زیان تا ستۆپ لۆس ڕێژەیەکی جێگیر لە هەژمارەکە بێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2148,5 +2324,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:13+00:00"
+  }
  }
 }

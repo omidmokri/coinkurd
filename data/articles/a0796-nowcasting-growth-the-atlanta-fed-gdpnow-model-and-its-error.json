@@ -418,6 +418,186 @@
      "ریشهٔ میانگین مربعات خطا؛ سنجهٔ پراکندگی خطای پیش‌بینی."
     ]
    ]
+  },
+  "en": {
+   "title": "Nowcasting Growth: The Atlanta Fed's GDPNow Model and Its Error",
+   "dek": "Understand how GDPNow estimates current-quarter growth from monthly data and why the 1.5% estimate for Q4 2026 with an error margin of 1.15 units should be interpreted.",
+   "sections": [
+    {
+     "h": "Context: Volatility of Q4 growth estimates during Federal Reserve decision weeks",
+     "t": [
+      "The GDPNow estimate for real Q4 2026 growth reached 1.6% on December 8, compared to 3.1% a week earlier; it was then reported at 1.5% on December 9 and 1.7% on December 16, and was recorded again at 1.5% in the December 17 update.",
+      "This volatility occurred in a week when the Federal Reserve raised the target range for the federal funds rate to 4 to 4-1/4% and labor market data signaled 'jobless growth': the unemployment rate fell from 4.1% to 4% as the labor force shrank.",
+      "In this environment, the 10-year Treasury yield closed at 5.02% on December 21, the S&P 500 index at 7349.16 with a weekly gain of 5.22%, and the dollar index at 106.16; markets incorporate every growth estimate update into interest rate path pricing."
+     ]
+    },
+    {
+     "h": "Concept: Nowcasting and the structure of the GDPNow model",
+     "t": [
+      "Nowcasting is the estimation of growth for a quarter that has not yet finished or for which official statistics have not been released. The main challenge is the 'Jagged Edge' of data: each monthly series is released on a different date, and the latest months are incomplete.",
+      "GDPNow combines the 'Bridge Equations' approach—linking GDP components to source monthly data—with the factor model of Giannone et al., aggregating the forecasts of 13 GDP components.",
+      "The Federal Reserve Bank of Atlanta emphasizes that no subjective adjustments are made to GDPNow and the reported figure is solely the mathematical output of the model; therefore, GDPNow is not the official forecast of the Federal Reserve or its experts."
+     ]
+    },
+    {
+     "h": "Research Evidence: Accuracy, error, and difficult components",
+     "t": [
+      "Giannone, Reichlin, and Small (2008) provided a formal method for measuring the marginal effect of each data release on growth estimates, managing large datasets with asynchronous release dates; this is the theoretical basis for why the nowcast jumps after each release.",
+      "Higgins (2014) showed that real-time GDPNow forecasts are only slightly weaker than the Blue Chip consensus of short-term forecasts, and that net exports and inventory changes are among the most difficult components to nowcast.",
+      "According to official Atlanta Fed data, the mean absolute error of the final GDPNow estimate is 0.76 percentage points and the root mean square error (RMSE) is 1.15 percentage points; these metrics cover initial estimates from Q3 2011 to Q3 2026.",
+      "The ratio of RMSE to mean absolute error is approximately 1.51; this ratio is higher than the corresponding value in a normal distribution, indicating that a few large errors (e.g., in shock quarters) carry significant weight in the total error."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading GDPNow instead of following the headline number",
+     "t": [
+      "Instead of the total number, track the change in components: each update specifies which component (consumption, investment, net exports, or government spending) shifted the estimate.",
+      "Construct the uncertainty range using the historical RMSE and compare the weekly change against it; a change smaller than one-fifth of the RMSE is effectively noise.",
+      "Pay attention to the release calendar: at the beginning of the quarter, the model relies more on statistical forecasting, and as hard data is released, the weight of actual data increases; the next Atlanta Fed update is scheduled for December 23, 2026.",
+      "The GDPNow rate is seasonally adjusted at an annual rate (SAAR); conversion is required for comparison with quarter-over-quarter growth or calendar annual growth."
+     ]
+    },
+    {
+     "h": "Example using today's data: Decomposition of the 1.5-unit drop and the current estimate's error margin",
+     "t": [
+      "Step 1: The drop in the estimate from 3.1% to 1.6% equals -1.5 percentage points. In the same update, real consumption growth changed by -0.8 units, gross private domestic investment growth by -4.5 units, and the net exports contribution by -0.18 units.",
+      "Step 2: With a 1.5% estimate and an RMSE of 1.15, the one-standard-deviation range is 0.35% to 2.65% and the two-standard-deviation range is -0.8% to 3.8%; meaning even negative Q4 growth is not inconsistent with the model's error history.",
+      "Step 3: The December 16 change from 1.5% to 1.7% was 0.2 units, which is only about 0.17 times the RMSE; whereas the 1.5-unit drop on December 8 was about 1.3 times the RMSE and contained genuine new information.",
+      "Step 4: The 1.5% annualized growth is approximately equivalent to 0.375% quarter-over-quarter growth (simple division by 4; exact conversion requires the fourth root, and the difference at this level is negligible).",
+      "Step 5: The second BEA estimate for Q3 2026 growth was 4.3%; the 1.5% Q4 estimate implies a 2.8-unit slowdown. However, if the December 16 estimate holds, total 2026 growth will be 2.8% on an annual average basis and 2.7% on a Q4-to-Q4 basis."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "GDPNow is a model estimate, not an official statistic nor a Federal Reserve forecast; the 0.76-unit mean absolute error means the typical distance to the actual figure is larger than total weekly changes.",
+      "Large jumps often come from net exports and inventories, which Higgins considers the most difficult components; check the source of the change before reacting to the headline.",
+      "In jobless growth, production and the labor market may provide conflicting signals; relying on a single model increases interpretation error. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the date of the last update and the date of the next update.",
+    "Note the change in each component alongside the total number.",
+    "Construct the error range using the historical RMSE.",
+    "Divide the weekly change by the RMSE to separate noise from signal.",
+    "Convert the annualized rate before comparing it with other rates.",
+    "Compare GDPNow with other nowcasts and consensus forecasts."
+   ],
+   "mistakes": [
+    "Treating GDPNow as an official Federal Reserve forecast.",
+    "Reacting to changes smaller than the historical error margin.",
+    "Comparing the annualized rate with quarter-over-quarter growth without conversion.",
+    "Ignoring the contribution of net exports and inventories in jumps."
+   ],
+   "terms": [
+    [
+     "Nowcasting",
+     "Estimating current-period growth before the official release using high-frequency data."
+    ],
+    [
+     "Bridge Equation",
+     "An equation that links a GDP component to source monthly data."
+    ],
+    [
+     "Jagged Edge",
+     "The asynchronous release of series that leaves the latest months of the dataset incomplete."
+    ],
+    [
+     "RMSE",
+     "Root Mean Square Error; a measure of forecast error dispersion."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێشبینیی دەستبەجێ (Nowcasting)ی گەشە: مۆدێلی GDPNowی بانکی فیدراڵی ئاتڵانتا و هەڵەکەی",
+   "dek": "تێبگە لەوەی کە GDPNow چۆن گەشەی وەرزی ئێستا لە داتا مانگانەکانەوە خەمڵاندن بۆ دەکات و بۆچی پێویستە خەمڵاندنی ١.٥٪ی وەرزی چواری ٢٠٢٦ بە مەودای هەڵەی ١.١٥ یەکەیی بخوێنرێتەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ناسەقامگیریی خەمڵاندنی گەشەی وەرزی چوارەم لە هەفتەکانی بڕاردانی فیدراڵ ڕێزێڤدا",
+     "t": [
+      "خەمڵاندنی GDPNow بۆ گەشەی ڕاستەقینەی وەرزی چواری ٢٠٢٦ لە ٨ی کانوونی یەکەمدا گەیشتە ١.٦٪، لە کاتێکدا هەفتەیەک پێشتر ٣.١٪ بوو؛ پاشان لە ٩ی کانوونی یەکەمدا ١.٥٪ و لە ١٦ی کانوونی یەکەمدا ١.٧٪ ڕاگەیەندرا و لە نوێکردنەوەی ١٧ی کانوونی یەکەمدا دیسانەوە ١.٥٪ تۆمار کرا.",
+      "ئەم ناسەقامگیرییە لەو هەفتەیەدا ڕووی دا کە فیدراڵ ڕێزێڤ مەودای ئامانجی ڕێژەی سوودی فیدراڵی بۆ ٤ تا ٤-١/٤٪ بەرز کردەوە و داتاکانی بازاڕی کار هەواڵیان لە «گەشەی بێ هەلی کار» دەدا: ڕێژەی بێکاری بە بچووکبوونەوەی هێزی کار لە ٤.١ەوە بۆ ٤٪ دابەزی.",
+      "لە هەمان بۆشاییدا، قازانجی ١٠ ساڵەی خەزێنە لە ٢١ی کانوونی یەکەمدا ٥.٠٢٪، پشکی S&P 500 لە ٧٣٤٩.١٦ یەکە بە گەشەی هەفتانەی ٥.٢٢٪ و پشکی دۆلار لە ١٠٦.١٦ داخرا؛ بازاڕەکان هەر نوێکردنەوەیەکی خەمڵاندنی گەشە لە نرخدانانی ڕێگەی ڕێژەی سووددا لە بەرچاو دەگرن."
+     ]
+    },
+    {
+     "h": "چەمک: پێشبینیی دەستبەجێ و پێکهاتەی مۆدێلی GDPNow",
+     "t": [
+      "پێشبینیی دەستبەجێ (Nowcasting) خەمڵاندنی گەشەی وەرزێکە کە هێشتا کۆتایی نەهاتووە یاخود ئاماری فەرمییەکەی بڵاو نەکراوەتەوە. ئاستەنگی سەرەکی، «لێواری دڕکاوی» (Jagged Edge)ی داتاکانە: هەر زنجیرە مانگانەیەک لە ڕێکەوتێکی جیاوازدا بڵاو دەبێتەوە و مانگەکانی کۆتایی ناتەواون.",
+      "GDPNow ڕێبازی «هاوکێشەکانی پرد» (Bridge Equations)، واتە گرێدانی پێکهاتەکانی GDP بە داتا مانگانەکانی سەرچاوە، لەگەڵ مۆدێلی فاکتۆری Giannone و هاوکارانی تێکەڵ دەکات و پێشبینیی ١٣ پێکهاتەی GDP کۆ دەکاتەوە.",
+      "بانکی فیدراڵی ئاتڵانتا جەخت دەکاتەوە کە هیچ دەستکارییەکی هزری لەسەر GDPNow ناکرێت و ئەو ژمارەیەی ڕاگەیەندراوە تەنها دەرئەنجامی بیرکارییانەی مۆدێلەکەیە؛ بۆیە GDPNow پێشبینییەکی فەرمیی فیدراڵ ڕێزێڤ یاخود شارەزاکانی نییە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: وردیی، هەڵە و پێکهاتە سەختەکان",
+     "t": [
+      "Giannone، Reichlin و Small (2008) ڕێبازێکی فەرمییان بۆ پێوانەکردنی کاریگەریی لێواری هەر بڵاوکردنەوەیەکی داتا لەسەر خەمڵاندنی گەشە پێشکەش کرد کە کۆمەڵە داتای گەورە لەگەڵ ڕێکەوتی بڵاوکردنەوەی ناتەبا بەڕێوە دەبات؛ بنەمای تیۆریی ئەوەی بۆچی خەمڵاندنی دەستبەجێ دوای هەر بڵاوکردنەوەیەک هەڵفڕین ئەنجام دەدات.",
+      "Higgins (2014) دەرخستی کە پێشبینییە کاتڕاستەقینەکانی GDPNow تەنها کەمێک لاوازترن لە کۆدەنگیی پێشبینییە کورتخایەنەکانی Blue Chip و هەناردەی خاوێن و گۆڕانی کۆگاکان لە سەختترین پێکهاتەکانن بۆ پێشبینیی دەستبەجێ.",
+      "بەپێی داتای فەرمیی بانکی ئاتڵانتا، تێکڕای هەڵەی ڕەهای دوایین خەمڵاندنی GDPNow ٠.٧٦ یەکەی لەسەدا و ڕەگەی تێکڕای چوارگۆشەکانی هەڵە (RMSE) ١.١٥ یەکەی لەسەدایە؛ ئەم پێوەرانە خەمڵاندنە سەرەتاییەکانی وەرزی سێی ٢٠١١ تاوەکو وەرزی سێی ٢٠٢٦ دەگرنەوە.",
+      "ڕێژەی RMSE بۆ تێکڕای هەڵەی ڕەها نزیکەی ١.٥١ە؛ ئەم ڕێژەیە لە سەرووی بڕی هاوتای خۆی لە دابەشبوونی ئاساییدا و دەردەخات کە چەند هەڵەیەکی گەورە (بۆ نموونە لە وەرزە شۆکەکاندا) کێشی زۆریان لە هەڵەی گشتیدا هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی GDPNow لە جیاتی دوورکەوتنەوە لە ژمارەی سەڕڕێڕ",
+     "t": [
+      "لە جیاتی ژمارەی گشتی، گۆڕانی پێکهاتەکان بەدواداچوون بکە: هەر نوێکردنەوەیەک دیاری دەکات کام پێکهاتە (بەرکاربردن، وەبەرهێنان، هەناردەی خاوێن یاخود خەرجییەکانی دەوڵەت) خەمڵاندنەکەی گواستووەتەوە.",
+      "مەودای نەبوونی دڵنیایی بە RMSEی مێژوویی دروست بکە و گۆڕانی هەفتانە لەگەڵیدا بەروارد بکە؛ گۆڕانکارییەک لە یەک لەسەر پێنجی RMSE بچووکتر بێت لە ڕاستیدا لە ئاستی ژاوەژاوەدایە.",
+      "گرنگی بە رۆژژمێری بڵاوکردنەوە بدە: لە سەرەتای وەرزدا، مۆدێلەکە زیاتر پشت بە پێشبینیی ئاماری دەبەستێت و بە بڵاوکردنەوەی داتا سەختەکان، کێشی داتاکانی ڕاستەقینە زیاتر دەبێت؛ نوێکردنەوەی داهاتووی بانکی ئاتڵانتا بۆ ٢٣ی کانوونی یەکەمی ٢٠٢٦ ڕاگەیەندراوە.",
+      "ڕێژەی GDPNow ساڵانەکراو و وەرزییکراوە (SAAR)ە؛ بۆ بەراوردکردن لەگەڵ گەشەی وەرز-بە-وەرز یاخود گەشەی ساڵانەی ڕۆژژمێری، پێویستە گۆڕانکاری ئەنجام بدرێت."
+     ]
+    },
+    {
+     "h": "نموونەیەک لەسەر داتای ئەمڕۆ: شیکارکردنی دابەزینی ١.٥ یەکەیی و مەودای هەڵەی خەمڵاندنی ئێستا",
+     "t": [
+      "هەنگاوی ١: دابەزینی خەمڵاندن لە ٣.١ بۆ ١.٦٪ یەکسانە بە -١.٥ یەکەی لەسەدا. لە هەمان نوێکردنەوەدا، گەشەی بەکارهێنانی ڕاستەقینە -٠.٨ یەکە، گەشەی وەبەرهێنانی نەگۆڕی تایبەت -٤.٥ یەکە و پشکی هەناردەی خاوێن -٠.١٨ یەکە گۆڕا.",
+      "هەنگاوی ٢: بە خەمڵاندنی ١.٥٪ و RMSEی یەکسان بە ١.١٥، مەودای لادانێکی پێوەری ٠.٣٥ تا ٢.٦٥٪ و مەودای دوو لادانی پێوەری -٠.٨ تا ٣.٨٪یە؛ واتە تەنانەت گەشەی نەرێنیی وەرزی چوارەمیش لەگەڵ مێژووی هەڵەی مۆدێلەکەدا ناتەبا نییە.",
+      "هەنگاوی ٣: گۆڕانی ١٦ی کانوونی یەکەم لە ١.٥ بۆ ١.٧٪، ٠.٢ یەکە بوو کە تەنها نزیکەی ٠.١٧ هێندەی RMSE بوو؛ لە کاتێکدا دابەزینی ١.٥ یەکەیی ٨ی کانوونی یەکەم نزیکەی ١.٣ هێندەی RMSE بوو و زانیارییەکی نوێی ڕاستەقینەی پێ بوو.",
+      "هەنگاوی ٤: گەشەی ساڵانەکراوی ١.٥٪ بە نزیکەیی بەرامبەرە بە ٠.٣٧٥٪ گەشەی وەرز-بە-وەرز (دابەشکردنی سادە بەسەر ٤دا؛ گۆڕانی ورد ڕەگی چوارەم دەوێت و جیاوازییەکەی لەم ئاستەدا ناچیزە).",
+      "هەنگاوی ٥: دووەم خەمڵاندنی BEA بۆ وەرزی سێی ٢٠٢٦ گەشەی ٤.٣٪ بوو؛ خەمڵاندنی ١.٥٪ی وەرزی چوارەم واتە خاوبوونەوەی ٢.٨ یەکەیی. لەگەڵ ئەوەشدا، ئەگەر خەمڵاندنی ١٦ی کانوونی یەکەم لە جێی خۆیدا بمێنێت، گەشەی گشتیی ٢٠٢٦ لەسەر بنەمای تێکڕای ساڵانە ٢.٨٪ و لەسەر بنەمای وەرزی چوارەم بۆ وەرزی چوارەم ٢.٧٪ دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگریت",
+     "t": [
+      "GDPNow خەمڵاندنی مۆدێلە، نه ئاماری فەرمی و نه پێشبینیی فیدراڵ ڕێزێڤە؛ تێکڕای هەڵەی ڕەهای ٠.٧٦ یەکەیی واتە دوورکەوتنەوەی ئاسایی تاوەکو ژمارەی ڕاستەقینە لە گشت گۆڕانکارییە هەفتانەکان گەورەترە.",
+      "هەڵفڕینە گەورەکان زۆرجار لە هەناردەی خاوێن و کۆگاکانەوە دێن کە Higgins ئەوانە بە سەختترین پێکهاتەکان دەناسێنێت؛ پێش کاردانەوە بەرامبەر سەڕڕێڕ، سەرچاوەی گۆڕانکارییەکە تاوتوێ بکە.",
+      "لە گەشەی بێ هەلی کاردا، بەرهەمهێنان و بازاڕی کار لەوانەیە نیشانەی دژبەر بدەن؛ پشت بەستن بە مۆدێلێکی تاکەکەسی هەڵەی لێکدانەوە گەورە دەکات. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێکەوتی دوایین نوێکردنەوە و ڕێکەوتی نوێکردنەوەی داهاتوو تۆمار بکە.",
+    "گۆڕانی هەر پێکهاتەیەک لە پاڵ ژمارەی گشتیدا تێبینی بکە.",
+    "مەودای هەڵە بە RMSEی مێژوویی دروست بکە.",
+    "گۆڕانی هەفتانە دابەشی سەر RMSE بکە بۆ ئەوەی ژاوەژاو لە سیگناڵ جیابکرێتەوە.",
+    "ڕێژەی ساڵانەکراو پێش بەراوردکردن لەگەڵ ڕێژەکانی تر بگۆڕە.",
+    "GDPNow لەگەڵ خەمڵاندنەکانی تری دەستبەجێ و پێشبینییەکانی کۆدەنگی بەراورد بکە."
+   ],
+   "mistakes": [
+    "لێکدانی GDPNow وەک پێشبینییەکی فەرمیی فیدراڵ ڕێزێڤ.",
+    "کاردانەوە بەرامبەر گۆڕانکارییە بچووکترەکان لە مەودای هەڵەی مێژوویی.",
+    "بەراوردکردنی ڕێژەی ساڵانەکراو لەگەڵ گەشەی وەرز-بە-وەرز بێ گۆڕانکاری.",
+    "پشتگوێخستنی پشکی هەناردەی خاوێن و کۆگاکان لە هەڵفڕینەکاندا."
+   ],
+   "terms": [
+    [
+     "Nowcasting",
+     "خەمڵاندنی گەشەی ماوەی ئێستا پێش بڵاوکردنەوەی ئاماری فەرمی بە داتا فرەتەوەرەکان."
+    ],
+    [
+     "Bridge Equation",
+     "ئەو هاوکێشەیەی کە پێکهاتەی وەرزیی GDP بە داتا مانگانەکانی سەرچاوە گرێ دەدات."
+    ],
+    [
+     "Jagged Edge",
+     "ناتەبایی بڵاوکردنەوەی زنجیرەکان کە مانگەکانی کۆتایی کۆمەڵە داتاکە بە ناتەواوی جێ دەهێڵێت."
+    ],
+    [
+     "RMSE",
+     "ڕەگی تێکڕای چوارگۆشەکانی هەڵە؛ پێوەری بڵاوبوونەوەی هەڵەی پێشبینی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2132,5 +2312,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:49+00:00"
+  }
  }
 }

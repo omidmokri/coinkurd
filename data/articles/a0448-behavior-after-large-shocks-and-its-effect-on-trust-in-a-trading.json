@@ -367,6 +367,174 @@
      "ترکیب حساسیت بیشتر به زیان با ارزیابی مکرر سبد."
     ]
    ]
+  },
+  "en": {
+   "title": "Behavioral Analysis Following Major Shocks and Its Impact on Systemic Trust",
+   "dek": "Understand why, following a major price shock, a trader loses trust in their tested trading system faster than in their own personal judgment, and how predefined rules can be used to distinguish a drawdown from a genuine system error.",
+   "sections": [
+    {
+     "h": "Contextual Background: Bitcoin's Longest Bear Market and Single-Digit Fear",
+     "t": [
+      "Following its all-time high of approximately 126,200 USD on October 6, 2025, Bitcoin experienced a downward trend for about 425 days, suffering a drawdown between 62 and 68 percent; 9 consecutive weeks of losses, the longest streak on record, and a 22.8 percent drop over the two days of December 3 and 4 are among the signs of this shock. Data from the close on December 22 shows 48,033.77 USD with a one-month change of -21.6 percent.",
+      "The Fear and Greed Index remained below 10 every day from December 4 to 17, whereas the previous longest single-digit streak was 8 days in June 2022. Short-term holders recorded a cumulative realized loss of 14.48 billion USD across the three days of December 5, 11, and 17, and loss-realizing sales continued for 45 consecutive days; the third longest streak in the network's history following the 58-day record.",
+      "“A crash is not a test of belief; it is a test of structure. Whoever has faith without a plan sells that faith at the bottom.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: How a Major Shock Destroys Trust in Rules",
+     "t": [
+      "\"Systemic trust\" refers to adherence to entry, exit, and position sizing rules that have been tested prior to trading. A major shock undermines this adherence through three channels: first, a perceived rule error destroys trust more than a similar human judgment error; second, past losses alter the mental framework for subsequent decisions; third, recent experience is given disproportionate weight compared to the entire statistical history.",
+      "The first phenomenon is termed \"algorithm aversion\": people lose trust in algorithmic forecasters faster than in human forecasters after observing the exact same mistake. For a trader, this means that following a severe drawdown, the temptation to abandon the system and replace it with \"market intuition\" becomes systematically stronger than statistical evidence warrants."
+     ]
+    },
+    {
+     "h": "Research Evidence: Break-Even, Experience, and Myopic Evaluation",
+     "t": [
+      "Thaler and Johnson (1990) demonstrated that actual decision-makers, contrary to normative theory, are influenced by prior outcomes: following gains, the \"house money effect\" increases risk appetite, and following losses, options that offer a chance to break even become exceptionally attractive. A loss-suffering trader may abandon the system to trade outside the rules in order to recover losses.",
+      "Malmendier and Nagel, using consumer financial survey data from 1960 to 2007, showed that return experience has a lasting impact on risk appetite, with more recent experiences exerting a stronger effect, particularly on younger individuals. Therefore, the December shock can shape novice traders' perceptions of the system more than long-term data does.",
+      "Benartzi and Thaler showed that the combination of loss aversion and frequent portfolio evaluation, termed \"myopic loss aversion,\" is consistent with an evaluation horizon estimated at around one year. Loh, Repin, and Steenbarger found in a sample of 80 day traders that those who exhibited a more intense emotional reaction to gains and losses had significantly poorer trading performance. Furthermore, investors who have sold an asset at a loss are reluctant to buy it back due to regret."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Post-Shock Trust Audit",
+     "t": [
+      "Pre-defined Drawdown Coverage: Document the maximum historical backtest drawdown and its simulated distribution prior to execution; the current drawdown is a \"system error\" only if it breaches this envelope.",
+      "Fixed Evaluation Horizon: Assess performance over a horizon commensurate with the system's trade frequency, not on a daily basis; frequent evaluation exacerbates loss aversion.",
+      "Size Reduction Rather than Abandonment: If trust has been compromised, reduce the risk of each trade according to written rules rather than bypassing the rule; the binary \"all-or-nothing\" decision is a product of the break-even effect.",
+      "Emotion and Deviation Log: Every time a rule is violated, record the reason and emotional state so that the intensity of the emotional reaction can be measured.",
+      "Re-entry Rule: Pre-write the conditions for returning to an asset that was sold at a loss so that regret does not replace the signal."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Shock Magnitude and Drawdown Envelope Testing",
+     "t": [
+      "Step 1, Market Shock Magnitude: The distance of the 48,033.77 USD close from the 126,200 USD peak is -61.94 percent, and returning to the peak requires a 162.73 percent gain. The mathematical asymmetry of decline and recovery is itself a source of psychological pressure.",
+      "Step 2, Aggregate Floating Loss: Short-term holders' realized value is 339.1 billion USD and their market value is 259.5 billion USD; meaning 79.6 billion USD or 23.47 percent of cost basis is underwater. This is the exact population experiencing the highest break-even pressure.",
+      "Step 3, Drawdown Envelope Test for a Hypothetical System: The maximum historical backtest drawdown is 25 percent and the current live drawdown is 18 percent; the 0.72 ratio indicates the system is still within its historical envelope. If the stop rule is defined as 1.5 times the historical maximum, the review threshold is 37.5 percent, not an arbitrary figure dictated by fear.",
+      "Step 4, Evaluation Horizon Effect: With a hypothetical loss aversion coefficient of 2, assuming two months with a gain of 6 and a loss of 4 units, if evaluated monthly, they produce an emotional value of -2; however, a two-month evaluation presents the same period as 2 units positive. A profitable system feels \"unprofitable\" when viewed through a short-term lens.",
+      "Step 5, Account Recovery Mathematics: A hypothetical 10,000 USD account drops to 8,000 USD after a 20 percent decline and requires a 25 percent return to recover; knowing this figure prior to a shock prevents break-even-driven decisions."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Adhering to the system does not mean ignoring genuine market shifts; if the drawdown breaches the predefined envelope, a structural review is necessary, but using the same written rules, not at the height of panic.",
+      "Sentiment indicators such as Fear and Greed or the VIX are tools for understanding aggregate conditions, not entry or exit signals; the December 21 close of the VIX at 17.0 indicates that one market's calm does not necessarily spill over into another.",
+      "Re-optimizing the system immediately following a shock carries the risk of overfitting to the most recent event; recent experience receives disproportionate weight. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have documented the maximum historical drawdown and the system review threshold.",
+    "I have established a fixed performance evaluation horizon commensurate with the system.",
+    "I have prepurposed a position-sizing reduction rule following a drawdown.",
+    "I record rule violations and the emotional states associated with them.",
+    "I have defined the re-entry conditions for assets previously sold at a loss."
+   ],
+   "mistakes": [
+    "Abandoning the system after the first major drawdown while the drawdown is still within the historical envelope.",
+    "Trading outside the rules in order to break even quickly.",
+    "Evaluating a system on a daily basis when it is designed for a monthly horizon.",
+    "Re-optimizing parameters based solely on the most recent shock."
+   ],
+   "terms": [
+    [
+     "Algorithm Aversion",
+     "Losing trust in an algorithm faster than in a human after observing the same error."
+    ],
+    [
+     "Break-even Effect",
+     "The exceptional attractiveness of options that offer a chance to break even following a loss."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "Combining heightened loss sensitivity with frequent portfolio evaluation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕفتاری دوای شۆکە گەورەکان و کاریگەرییەکەی لەسەر متمانە بە سیستەم",
+   "dek": "تێبگەن بۆچی بازرگان دوای شۆکێکی گەورەی نرخ، زووتر لە بڕیاری کەسیی خۆی متمانەی بە سیستەمی معاملاتیی تاقیکراوەی خۆی لەدەست دەدات، و چۆن دەکرێت بە بنەما پێشوەختە دیاریکراوەکان، دابەزینی سەرمایە لە هەڵەی ڕاستەقینەی سیستەم جیا بکرێتەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: درێژترین بازاڕی دابەزینی بیتکۆین و ترسی تاک ڕەقمی",
+     "t": [
+      "بیتکۆین دوای بەرزترین ئاستی مێژوویی نزیکەی 126,200 دۆلار لە 6ی تشرینی یەکەمی 2025، نزیکەی 425 ڕۆژ لە ڕێڕەوی دابەزیندابووە و دابەزینێکی نێوان 62 تا 68 کۆمپیوتەری ئەزموون کردووە؛ 9 هەفتەی بەدوای یەک زەرەر، درێژترین زنجیرەی تۆمارکراو، و دابەزینی 22.8 کۆمپیوتەری لە دوو ڕۆژی 3 و 4ی کانوونی یەکەم لە نیشانەکانی ئەم شۆکەن. داتاکانی ماڵپەڕەکە بەستنی 22ی کانوونی یەکەم بە 48033.77 دۆلار لەگەڵ گۆڕانکاری مانگانەی -21.6 کۆمپیوتەری پیشان دەدەن.",
+      "پێوەرەی ترس و تامەزرۆیی لە 4 تا 17ی کانوونی یەکەم هەموو ڕۆژێک لەژێر 10دا بوو، لە کاتێکدا درێژترین زنجیرەی تاک ڕەقمی پێشوو 8 ڕۆژ بوو لە حوزەیرانی 2022. خاوەنە کورتخایەنەکان لە سێ ڕۆژی 5، 11 و 17ی کانوونی یەکەم بە کۆی گشتی 14.48 ملیار دۆلار زیانی هاتنەدی تۆمار کرد و فرۆشتن بە زیان 45 ڕۆژی بەدوای یەک بەردەوام بوو؛ سێیەم درێژترین زنجیرەی مێژووی تۆڕەکە دوای تۆمارەی 58 ڕۆژی.",
+      "«داڕمان تاقیکردنەوەی باوەڕ نییە؛ تاقیکردنەوەی پێکهاتەیە. ئەوەی بێ پلان ئیمانی هەیە، لە بنی بازاڕدا ئیمانەکەی دەفرۆشێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: شۆکێکی گەورە چۆن متمانە بە بنەما دەشکێنێت",
+     "t": [
+      "\"متمانە بە سیستەم\" واتە پابەندبوون بە بنەماکانی چوونەژوورەوە، چوونەدەرەوە و قەبارەی پێگەی کە پێش معامەلە تاقیکراونەتەوە. شۆکێکی گەورە ئەم پابەندبوونە لە سێ ڕێڕەوەوە لاواز دەکات: یەکەم، هەڵەی بینراوی بنەما، لە سەرووی هەڵەی هاوشێوەی بڕیاری مرۆیی، متمانە لەناودەبات؛ دووەم، زیانی ڕابردوو چوارچێوەی دەروونی بڕیاری داهاتوو دەگۆڕێت؛ سێیەم، ئەزموونی نوێ کێشی زیاتر لە تەواوی مێژووی ئاماری وەردەگرێت.",
+      "اردیدەی یەکەم بە \"خۆلادان لە ئەلگۆریتم\" (algorithm aversion) ناودەبرێت: خەڵک دوای بینینی هەڵەیەکی یەکسان، متمانەیان بە پێشبینیکەری ئەلگۆریتمی زووتر لە پێشبینیکەری مرۆیی لەدەست دەدەن. بۆ بازرگان واتە دوای دابەزینێکی قورس، وسوەسەی دانانی سیستەم و جێگۆڕکێی بە \"هەستی بازاڕ\" بە شێوەیەکی سیستماتیک بەهێزترە لەوەی بەڵگە ئامارییەکان پاساو بهێننەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەربەسەر، ئەزموون و هەڵسەنگاندنی کورتخایەن",
+     "t": [
+      "تیلر و جانسون (1990) پیشانیان دا کە بڕیاربدەرانی ڕاستەقینە، پێچەوانەی تیۆری پێوەرەکان، ژێر کاریگەری ئەنجامەکانی پێشوون: دوای سوود، \"کاریگەری پۆڵی ماڵ\" مەترسیپەژراندن بەرز دەکاتەوە و دوای زیان، بژاردەکانی کە هەلی سەربەسەروبوونیان دەبێت بە شێوەیەکی تایبەت سەرنجڕاکێش دەبن. بازرگانی زیانلێکەوتوو لەوانەیە سیستەم بەجێبهێڵێت بۆ ئەوەی بە معامەلەی دەرەوەی بنەما زیانەکە قەرەبوو بکاتەوە.",
+      "مالمندیر و ناگل بە داتاکانی ڕاپرسی دارایی بەکارهێنەران لە 1960 تا 2007 پیشانیان دا کە ئەزموونی قازانج کاریگەری بەردەوامی لەسەر مەترسیپەژراندن هەیە و ئەزموونە نوێترەکان کاریگەری بەهێزتریان هەیە، بەتایبەت لەسەر کەسە گەنجترەکان. بۆیە شۆکی کانوونی یەکەم دەتوانێت تێڕوانینی بازرگانە تازەکارەکان بۆ سیستەم زیاتر لە داتاکانی درێژخایەن شکل بدات.",
+      "بنارتزی و تیلر پیشانیان دا تێکەڵەی زیانترسان و هەڵسەنگاندنی دووبارەی سەبەتە، واتە \"زیانترسانی کورتخایەن\"، لەگەڵ مەزەندەکردنی ئۆفقی هەڵسەنگاندن نزیکەی یەک ساڵ گونجاوە. لو، ڕەپین و استینبارگەر لە نموونەی 80 بازرگانی ڕۆژانە بۆیان دەرکەوت ئەو کەسانەی کاردانەوەی هەستیاری تووندتر بە سوود و زیان هەبوو ئەنجامی معاملاتیی بە شێوازێکی بەرچاو لاوازتریان هەبوو. وە وەبەرهێنەرانێک کە پشکێکیان بە زیان فرۆشتووە، بەهۆی پەشیمانییەوە، ئارەزووی کڕینەوەی نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پشککنینی متمانە دوای شۆک",
+     "t": [
+      "پۆشاکی دابەزینی پێشوەختە دیاریکراو: زۆرترین دابەزینی سەرمایەی تاقیکردنەوەی ڕابردوو و دابەشبوونی هاوشێوەکراوی پێش جێبەجێکردن بنووسن؛ دابەزینی ئێستا تەنها کاتێک \"هەڵەی سیستەم\"ە کە لەم پۆشاکە دەربچێت.",
+      "ئۆفقی هەڵسەنگاندنی جێگیر: ئەنجام لە ئۆفقی گونجاو لەگەڵ زۆری معاملات سیستەم هەڵسەنگێنن، نەک هەموو ڕۆژێک؛ هەڵسەنگاندنی دووبارە، زیانترسان توندتر دەکات.",
+      "کەمکردنەوەی قەبارە لەجیاتی بەجێهێشتن: ئەگەر متمانە زیانی پێگەیشتووە، مەترسی هەر معامەلەیەک بەپێی بنەمای نووسراو کەم بکەنەوە و بنەما پشتگوێ مەخەن؛ بڕیاری دووانەی \"هەموو یان هیچ\" بەرهەمی کاریگەری سەربەسەرە.",
+      "دەفتەری تۆمارکردنی هەست و لادان: هەر جارێک بنەمایتان پێشێل کرد، هۆکار و دۆخی هەستیار تۆمار بکەن بۆ ئەوەی توندی کاردانەوەی هەستیار پێوانە کراو بێت.",
+      "بنەمای چوونەژوورەوەی دووبارە: مەرجی گەڕانەوە بۆ سامانێک کە بە زیان فرۆشتووەتە پێشتر بنووسن بۆ ئەوەی پەشیمانی شوێنی نیشانە نەگرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی شۆک و تاقیکردنەوەی پۆشاکی دابەزین",
+     "t": [
+      "نگام 1، قەبارەی شۆکی بازاڕ: دووری بەستنی 48033.77 دۆلاری لە سەقف 126,200 دۆلار یەکسانە بە -61.94 کۆمپیوتەری و بۆ گەڕانەوە بۆ سەقف، 162.73 کۆمپیوتەری گەشە پێویستە. نەبوونی هاوسەنگی بیرکاری دابەزین و قەرەبوو کردنەوە، خۆی سەرچاوەی پەستانی دەروونییە.",
+      "نگام 2، زیانی شناوری کۆمەڵایەتی: بەهای هاتنەدی خاوەنە کورتخایەنەکان 339.1 ملیار دۆلار و بەهای بازاڕیان 259.5 ملیار دۆلارە؛ واتە 79.6 ملیار دۆلار یان 23.47 کۆمپیوتەری بەهای تەواوبوو لەژێر ئاودایە. ئەمە هەمان ئەو کۆمەڵەیەیە کە زۆرترین پەستانی سەربەسەروبوونی هەست پێ دەکات.",
+      "نگام 3، تاقیکردنەوەی پۆشاکی دابەزین بۆ سیستەمی خەیاڵی: زۆرترین دابەزینی تاقیکردنەوەی ڕابردوو 25 کۆمپیوتەری و دابەزینی زیندوی ئێستا 18 کۆمپیوتەرییە؛ ڕێژەی 0.72 واتە سیستەم هێشتا لە ناو پۆشاکی مێژووییدایە. ئەگەر بنەمای وەستان 1.5 هێندەی زۆرترین مێژوویی دیاری بکەین، ئاستانەی پێداچوونەوە 37.5 کۆمپیوتەرییە، نەک هەر ژمارەیەک کە ترس دیاری بکات.",
+      "نگام 4، کاریگەری ئۆفقی هەڵسەنگاندن: بە لێدەرەی زیانترسانی خەیاڵی 2، دوو مانگی خەیاڵی بە سوود 6 و زیان 4 یەکە، ئەگەر مانگانە هەڵسەنگێنرێن، هەستێکی یەکسان بە -2 دروست دەکەن؛ بەڵام هەڵسەنگاندنی دوو مانگە هەمان ماوە 2 یەکە ئەرێنی پیشان دەدات. سیستەمی قازانجدار، بە تەماشای کورتخایەن \"زیانده\" هەست پێ دەکرێت.",
+      "نگام 5، بیرکاری قەرەبووکردنەوەی هەژمار: هەژماری خەیاڵی 10000 دۆلاری دوای 20 کۆمپیوتەری دابەزین دەگاتە 8000 دۆلار و بۆ گەڕانەوە، 25 کۆمپیوتەری بازدەگی پێویستە؛ زانینی ئەم ژمارەیە پێش شۆک، لە بڕیارە سەربەسەرچەقۆکان دەگرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دور بکەوینەوە",
+     "t": [
+      "پابەندبوون بە سیستەم بە واتای پشتگوێخستنی گۆڕانی ڕاستەقینەی بازاڕ نییە؛ ئەگەر دابەزین لە پۆشاکی پێشوەختە دیاریکراو دەرچوو، پێداچوونەوەی پێکهاتەیی پێویستە، بەڵام بە هەمان بنەمای نووسراو، نەک لە لووتکەی خرۆشان.",
+      "پێوەرەکانی هەستەکان وەک ترس و تامەزرۆیی یان VIX ئامرازی تێگەیشتنی دۆخی کۆمەڵایەتین، نەک فەرمانی چوونەژوورەوە یان چوونەدەرەوە؛ بەستنی 21ی کانوونی یەکەم VIX لەسەر 17.0 پیشان دەدات ئارامی بازاڕێک مەرج نییە بۆ بازاڕێکی تر بگوێزرێتەوە.",
+      "باشترکردنەوەی سیستەم دەستبەجێ دوای شۆک، مەترسی ڕازاندنەوەی زۆر لەسەر دوا ڕووداو هەیە؛ ئەزموونی نوێ کێشی نادادپەروەر وەردەگرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زۆرترین دابەزینی مێژوویی و ئاستانەی پێداچوونەوەی سیستەمم نووسیوە.",
+    "ئۆفقی هەڵسەنگاندنی ئەنجام جێگیر و گونجاو لەگەڵ سیستەم دیاری کردووە.",
+    "بنەمای کەمکردنەوەی قەبارەی پێگە دوای دابەزین پێشوەختە نووسیوە.",
+    "پێشێلکارییەکانی بنەما و دۆخی هەستیار لە کاتی ئەواندا تۆمار دەکەم.",
+    "مەرجی چوونەژوورەوەی دووبارە بۆ سەر سامانە فرۆشراوەکان بە زیان دیاری کردووە."
+   ],
+   "mistakes": [
+    "بەجێهێشتنی سیستەم دوای یەکەم دابەزینی گەورە، لە کاتێکدا دابەزین لە ناو پۆشاکی مێژووییدایە.",
+    "معامەلەی دەرەوەی بنەما بۆ سەربەسەروبوونی خێرا.",
+    "هەڵسەنگاندنی ڕۆژانەی سیستەمێک کە بۆ ئۆفقی مانگانە دیزاین کراوە.",
+    "باشترکردنەوەی دووبارەی پارامێتەرەکان تەنها لەسەر بنەمای دوا شۆک."
+   ],
+   "terms": [
+    [
+     "Algorithm Aversion",
+     "لەدەستدانی زووتری متمانە بە ئەلگۆریتم بەراورد بە مرۆڤ دوای بینینی هەڵەی یەکسان."
+    ],
+    [
+     "Break-even Effect",
+     "سەرنجڕاکێشی تایبەتی بژاردەکانی کە دوای زیان، هەلی سەربەسەروبوون دەدەن."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵەی هەستیاری زیاتر بە زیان لەگەڵ هەڵسەنگاندنی دووبارەی سەبەتە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1582,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:58+00:00"
+  }
  }
 }

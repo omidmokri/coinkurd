@@ -357,6 +357,94 @@
      "تمایل به فروش زودهنگام برنده‌ها و نگه‌داری طولانی بازنده‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "The Endowment Effect and Overvaluation of Open Positions",
+   "dek": "Understand why a trader values a position they hold more highly than the same asset in the market, how significant this bias is in experiments and real account data, and how it can be quantified using the 'Zero-Entry Test' on today's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: A month of decline and positions that were not closed",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22; its one-month change is −21.6% and its one-year change is −45.8%, although it has risen 8.41% in one week. On the other hand, the S&P 500 closed at 7,349.16 points on December 21 and grew 5.22% in one week.",
+      "Open interest data shows that many traders have held their positions during this decline: Bitcoin open interest has increased by 5% in Bitcoin terms since October 21, while the dollar value of these same positions has decreased by 41% to 337,788 BTC. Holding is not an error in itself; the question is whether the decision to hold is based on fair valuation or a sense of ownership."
+     ]
+    },
+    {
+     "h": "Concept: The gap between the selling price and the buying price of a single asset",
+     "t": [
+      "The endowment effect means that an individual demands a higher price for something they own than they are willing to pay to purchase the same thing. In economic terms, the Willingness to Accept (WTA) is systematically greater than the Willingness to Pay (WTP), whereas in standard theory, these two should be approximately equal.",
+      "Its theoretical root is Loss Aversion: In the Cumulative Prospect Theory by Tversky and Kahneman, the median loss aversion coefficient was estimated at 2.25; meaning that losing something we possess is weighted about twice as heavily as gaining its equivalent. For a trader, an open position is 'my asset,' and closing it is experienced as a loss.",
+      "Practical conclusion: The trader does not evaluate an open position based on the market price, but rather on the price at which they are 'willing to let it go'; and this price is usually higher than the fair value."
+     ]
+    },
+    {
+     "h": "Research evidence: From coffee mugs to 10,000 brokerage accounts",
+     "t": [
+      "In the coffee mug experiment, where mugs were randomly given to half of the participants, Kahneman, Knetsch, and Thaler found that the median selling price of $5.75 was more than double the median buying price of $2.25. In another experiment, only three trades occurred instead of the expected 12.5. The ratio of these two prices is 2.56, and the ratio of actual to expected volume is 0.24.",
+      "By examining records of 10,000 accounts from 1987 to 1993, Odean showed that investors realize winners earlier than losers: the Proportion of Gains Realized (PGR) for the entire year was 0.148 and the Proportion of Losses Realized (PLR) was 0.098, meaning the tendency to sell a winner was about 1.51 times that of a loser. Furthermore, the excess return of sold winners in the following year was 3.4% higher than that of held losers.",
+      "This pattern is consistent with the 'Disposition Effect' named by Shefrin and Statman in 1985; although the literature itself emphasizes that prospect theory alone does not explain the entire disposition effect, and the endowment effect is one of the complementary mechanisms.",
+      "Arkes and Blumer demonstrated the sunk cost effect: the group that bought a season ticket at full price attended significantly more sessions (4.11) compared to the discounted groups (3.32 and 3.29). The more capital invested in a decision, the harder it is to abandon."
+     ]
+    },
+    {
+     "h": "Analytical framework: The Zero-Entry Test and mark-to-market valuation",
+     "t": [
+      "Zero-Entry Test: Assume you have no position and hold the same amount in cash. Based on today's analysis, would you open the same position with the same volume and the same stop-loss? If the answer is no, holding it is effectively a new purchase that has not passed the entry criteria.",
+      "Remove the basis price: In your daily report, instead of profit and loss relative to the entry price, record the current value and the risk to the stop-loss. The entry price contains no information for the market.",
+      "Symmetric rule: The exit criteria for winners and losers must be identical; the 1.51 ratio of selling winners in Odean's data shows that without a rule, this symmetry is naturally broken.",
+      "Pre-commitment: Record the stop-loss and exit condition before entering, because after entering, you are an 'owner' and your judgment changes."
+     ]
+    },
+    {
+     "h": "Example using today's data: A Bitcoin position bought one month ago",
+     "t": [
+      "Step 1, basis price: With a one-month change of −21.6%, the approximate price from one month ago is reconstructed from today's price and is about $61,267.56.",
+      "Step 2, position value: For a hypothetical position of 0.4 BTC, today's value is $19,213.51 and the value at the basis price is $24,507.02; the open loss is $5,293.51.",
+      "Step 3, psychological weight of loss: With a loss aversion coefficient of 2.25, this loss is mentally weighted by the trader as about $11,910.40 in gains. It is this asymmetry that makes closing the position appear 'expensive'.",
+      "Step 4, break-even distance: To return to the basis price, Bitcoin must grow by about 27.55%. The Zero-Entry Test asks: With $19,213.51 in cash today, would you open the same position in the hope of a 27.55% growth? The basis price has no place in this question.",
+      "Step 5, measuring the ownership gap: If the price at which the trader is 'willing to let go of the position' deviates from the current value by the 2.56 ratio from the mug experiments, the mental distance between these two numbers is the overvaluation of the open position. This step is a mental exercise, not a price estimate."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The opposite error also exists: the hasty selling of winners to 'lock in profits.' In Odean's data, sold winners had 3.4% higher excess returns in the following year than held losers; meaning the cost of the bias is real in both directions.",
+      "Holding with leverage makes the endowment effect more dangerous: the 41% decrease in the dollar value of open positions alongside their increase in Bitcoin terms shows that paper losses in a leveraged market can be liquidated before any conscious decision is made.",
+      "The endowment effect cannot be eliminated by awareness alone; only a pre-written rule and periodic review of the position with the Zero-Entry Test can contain it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For every open position, have you recorded the current value and the risk to the stop-loss, rather than just the profit and loss from the entry price?",
+    "Do you perform the Zero-Entry Test on all positions at least once a week?",
+    "Have you written the exit condition for winners and losers using a single criterion?",
+    "Have you calculated the break-even distance as a percentage and compared it with today's analysis, not with hope?",
+    "Have you examined the share of leveraged positions in paper losses separately?"
+   ],
+   "mistakes": [
+    "Using the entry price as the 'true value' of the position.",
+    "Adding to a losing position solely to lower the average and bring the break-even price closer.",
+    "Moving the stop-loss after entry because 'I know this position well.'",
+    "Closing winners early to escape regret, which is the reverse version of this same bias."
+   ],
+   "terms": [
+    [
+     "Endowment Effect",
+     "Valuing an asset higher simply because we own it."
+    ],
+    [
+     "WTA / WTP",
+     "Willingness to Accept for selling versus Willingness to Pay for buying the same asset."
+    ],
+    [
+     "Loss Aversion",
+     "The psychological weight of a loss being heavier than an equal-sized gain."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell winners early and hold losers for too long."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1514,5 +1602,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:12+00:00"
+  }
  }
 }

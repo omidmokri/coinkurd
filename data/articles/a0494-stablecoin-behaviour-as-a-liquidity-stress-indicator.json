@@ -406,6 +406,190 @@
      "هجوم هم‌زمان دارندگان برای بازخرید که می‌تواند صادرکننده را به فروش اجباری دارایی‌های پشتوانه وادارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Stablecoin Behavior as a Liquidity Stress Indicator",
+   "dek": "Learn how to assemble the stablecoin supply-to-risky asset market cap ratio, supply change momentum, and peg deviation into a single dashboard to construct a quantitative picture of cryptocurrency market liquidity stress.",
+   "sections": [
+    {
+     "h": "Context: Tokenized Dollars at 1.66x Ethereum Market Cap",
+     "t": [
+      "According to Crypto Briefing, on December 18, 2026, the total supply of dollar-pegged stablecoins was approximately 281 billion USD, and the market cap of Ether was about 169 billion USD; meaning tokenized dollars have reached 1.66 times the total value of Ethereum. This ratio peaked at 1.72 on December 5, and stablecoin supply has shrunk by about 7% to 8% from its 306 to 313 billion USD ceiling.",
+      "The trough of this contraction was recorded on December 6 at approximately 278.14 billion USD, the lowest level since August 2025. Data from DefiLlama, published by Stablecoin Insider, shows that supply returned to 282.86 billion USD by December 14; representing a 0.89% growth in one week.",
+      "In the same period, the Crypto Fear & Greed Index reached 5 on December 9, and short-term Bitcoin holders recorded a total of 14.48 billion USD in realized losses across three waves between December 5 and 17. Based on Binance data, Bitcoin closed at 48,033.77 USD on December 22, with a one-month change of -21.6%.",
+      "On the traditional dollar side, the Federal Reserve raised the federal funds rate to the 4.00% to 4.25% range on December 9. Major stablecoins do not pay interest to their holders; therefore, as rates rise, the opportunity cost of parking capital in them also increases."
+     ]
+    },
+    {
+     "h": "Concept: Three Stress Signals in Tokenized Dollar Behavior",
+     "t": [
+      "A stablecoin is a claim on a basket of short-term dollar assets and acts as a checking account in the crypto market: capital that exits risky assets but does not leave the ecosystem is usually parked in these accounts. Therefore, stablecoin behavior can be read across three independent dimensions, with each dimension revealing a different aspect of liquidity stress.",
+      "Stablecoin Supply Ratio (SSR): The market cap of a risky asset divided by the stablecoin supply, or its inverse. When dollar supply rises relative to the value of risky assets, either capital has fled from risk to cash, or prices have fallen faster than the dollar base.",
+      "Supply Momentum: The net change in issuance and redemption. Supply contraction means dollars are exiting the entire ecosystem and returning to bank accounts or securities; this is a more severe form of stress than capital reallocation within the crypto market itself.",
+      "Peg Deviation: A price below one dollar is a sign of redemption pressure or doubt regarding reserves, and a price above one dollar is a sign of safe-haven demand.",
+      "Serious liquidity stress usually occurs when all three signals align: the dollar-to-risky-asset ratio rises, supply contracts, and peg deviation exceeds the normal arbitrage band."
+     ]
+    },
+    {
+     "h": "Research Evidence: Arbitrage, Runs, and Contagion to the Treasury Market",
+     "t": [
+      "Lyons & Viswanath-Natraj showed that stablecoin issuance, which is the closest equivalent to central bank intervention, plays a limited role in price stabilization, and what maintains the peg is arbitrage; Tether's design improvements reduced the arbitrage spread from 70 to 30 bp. The same study attributes premiums of over 100 bp during the March 2020 COVID crisis to the safe-haven role of stablecoins.",
+      "Ma, Zeng & Zhang describe a stablecoin as an asset pegged to the dollar but backed by dollar assets with imperfect liquidity; this mismatch creates the conditions for a run. Their model calibration with September 2021 data estimated the probability of a run at 2.50% for USDT and 2.13% for USDC.",
+      "The Terra experience shows how a run begins with a few large holders: according to Liu, Makarov, and Schoar, after several large UST holders changed their positions on May 7, 2022, other large traders followed, and an ecosystem with 50 billion USD in value collapsed in three days.",
+      "A centralized issuer with real reserves is not immune to runs: a Federal Reserve note on the SVB bankruptcy shows that after 3.3 billion USD of USDC reserves were trapped, its price fell to 86 cents, and Circle processed 3.8 billion USD in redemptions and only 0.8 billion USD in new issuance from Monday morning.",
+      "The link to the traditional market is bidirectional: BIS research shows that a 3.5 billion USD inflow into stablecoins (equivalent to two standard deviations) lowers the yield of three-month Treasury bills by 0.71 bp instantly and up to 4 bp within 10 days, and this effect is larger during periods of Treasury market stress."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Signal Liquidity Stress Dashboard",
+     "t": [
+      "Step 1, Ratio Level: Calculate the stablecoin supply-to-Ether or Bitcoin market cap ratio daily and measure its distance from the recent peak; this distance indicates the intensity of capital flight into dollars.",
+      "Step 2, Decomposing Numerator and Denominator: Break down each ratio change into two components: the share of dollar supply change and the share of risky asset price change. A decrease in the ratio due to a price jump does not have the same meaning as a decrease due to the entry of fresh dollars.",
+      "Step 3, Supply Momentum: Write the weekly supply change as a percentage and place it next to the decline from the peak to determine what share of the previous outflow the return of liquidity has compensated for.",
+      "Step 4, Rate Channel: During a period of rising interest rates, slow supply growth should not be immediately interpreted as capital flight from crypto; part of it is simply a transfer to interest-bearing dollar instruments.",
+      "None of these signals alone determines the price direction; the dashboard's function is to gauge the liquidity status, not to predict the market."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Dollar-to-Ether Ratio and Liquidity Return Share",
+     "t": [
+      "Step 1, Reconstructing the Ratio: 281 divided by 169 equals 1.66, which matches the reported figure. The distance from the December 5 peak is 0.06, meaning today's ratio is 3.49% lower than the peak.",
+      "Step 2, Ether Price Share: Ether traded between 1350 and 1430 USD in mid-December, and the median of this range is 1390 USD. The December 22 Binance close is 1546.79 USD, which is 1.1128 times the median. If Ether and stablecoin supply are assumed constant, Ether's market cap reaches approximately 188.06 billion USD and the ratio reaches about 1.49; therefore, the drop in the ratio over these few days has come mainly from the Ether price recovery, not from the entry of fresh dollars.",
+      "Step 3, Compensating Outflow: From the peak of nearly 312 billion to the trough of 278.14 billion, 33.86 billion USD exited, which was 10.85% of the supply. By December 14, supply was 4.72 billion USD above the trough; meaning only 13.94% of the exited dollars have returned.",
+      "Step 4, Treasury Channel: If we assume the estimated BIS effect is linear, the 4.72 billion USD return from the trough is 1.35 times the 3.5 billion shock, and its instantaneous effect on the three-month yield would be a reduction of about 0.96 bp; an effect too small to cast a shadow on monetary policy.",
+      "Step 5, Loss-Making Sales Scale: The 14.48 billion USD realized loss of short-term Bitcoin holders in three days is 3.07 times the dollars that returned to stablecoins from the trough. This is an approximate comparison of scale and shows that loss-making sales have still been much larger than fresh liquidity.",
+      "Data Summary: The dollar-to-Ether ratio has come down from the peak, but the bulk of this drop is due to the denominator, and the share of dollar return from the trough has remained small; this combination is consistent with the interpretation of \"stress easing with little fresh liquidity,\" not with the definitive end of stress."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Stablecoin supply is reported differently across various sources; for example, 281 and 282.86 billion USD in two reports a few days apart. For a time series, always use a single source and a consistent counting method.",
+      "The dollar-to-Ether ratio is dependent on both the numerator and the denominator; an 11.99% jump in Ether in one week can by itself lower the ratio without any fresh liquidity having entered.",
+      "The run probabilities estimated in models, such as 2.50% for USDT, depend on the calibration period data and are not directly generalizable to today.",
+      "The linear effect assumed in the example for the Treasury channel is a simplification; the BIS research itself emphasizes that the effect depends on the state of the Treasury market and the size of the stablecoin sector. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the stablecoin supply-to-Ether or Bitcoin market cap ratio from a fixed source every day.",
+    "Always read the weekly supply change alongside the decline from the peak, not in isolation.",
+    "Before interpreting a ratio decrease, isolate the share of the denominator's price change.",
+    "Compare peg deviation with the normal arbitrage band, not with zero.",
+    "Include the level of dollar interest rates and the opportunity cost of holding stablecoins in your interpretation."
+   ],
+   "mistakes": [
+    "Equating an increase in stablecoin supply with the definitive entry of capital into risky assets.",
+    "Applying historical model thresholds to today without re-calibration.",
+    "Ignoring issuer concentration and the risk of contagion from one issuer's problem to the entire market.",
+    "Combining supply data from several heterogeneous sources in a single chart."
+   ],
+   "terms": [
+    [
+     "Stablecoin Supply Ratio",
+     "The ratio of a risky asset's market cap to stablecoin supply, or its inverse; a measure of potential dollar purchasing power relative to market size."
+    ],
+    [
+     "Peg Deviation",
+     "The distance of the stablecoin market price from one dollar, usually expressed in basis points."
+    ],
+    [
+     "Run",
+     "The simultaneous run of holders to redeem, which can force the issuer to fire-sell backing assets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری ستەیبڵکۆینەکان وەک پێوەرێکی پەستانی نەختینەیی",
+   "dek": "فێربن چۆن ڕێژەی خستنەڕووی ستەیبڵکۆین بە بەراورد بە بەهای بازاڕی داراییە پڕمەترسییەکان، خێرایی گۆڕانی خستنەڕوو و لادان لە میخە دۆلارییەکە لە داشبۆردێکدا کۆ بکەنەوە و وێنەیەکی چەندێتی لە پەستانی نەختینەیی بازاڕی دراوە دیجیتاڵییەکان دروست بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری تۆکێنکراو ١.٦٦ هێندەی بەهای بازاڕی ئیثێریۆم",
+     "t": [
+      "بەپێی ڕاپۆرتی Crypto Briefing، لە ١٨ی کانوونی یەکەمی ٢٠٢٦ خستنەڕووی گشتیی ستەیبڵکۆینە دۆلارییەکان نزیکەی ٢٨١ ملیار دۆلار و بەهای بازاڕی ئیثەر نزیکەی ١٦٩ ملیار دۆلار بوو؛ واتە دۆلاری تۆکێنکراو بووەتە ١.٦٦ هێندەی کۆی بەهای ئیثێریۆم. ئەم ڕێژەیە لە ٥ی کانوونی یەکەمدا گەیشتبووە لوتکەی ١.٧٢ و خستنەڕووی ستەیبڵکۆینەکان لە سەقفی ٣٠٦ بۆ ٣١٣ ملیار دۆلارییەوە نزیکەی ٧ بۆ ٨ لەسەد بچووک بووەتەوە.",
+      "کەمی ئەم کەمبوونەوەیە لە ٦ی کانوونی یەکەمدا بە نزیکەی ٢٧٨.١٤ ملیار دۆلار تۆمار کرا کە نزمترین ئاست بوو لە ئابی ٢٠٢٥ەوە. داتاکانی DefiLlama کە Stablecoin Insider بڵاوی کردووەتەوە نیشان دەدات خستنەڕوو تا ١٤ی کانوونی یەکەم بۆ ٢٨٢.٨٦ ملیار دۆلار گەڕاوەتەوە؛ واتە گەشەیەکی ٠.٨٩ لەسەدی لە یەک هەفتەدا.",
+      "لە هەمان ماوەدا پێوەری ترس و تەمای دراوە دیجیتاڵییەکان لە ٩ی کانوونی یەکەمدا گەیشتە ژمارە ٥ و خاوەنەکانی کورتخایەنی بیتکۆین لە نێوان ٥ بۆ ١٧ی کانوونی یەکەمدا لە سێ شەپۆلدا، بە کۆی گشتی ١٤.٤٨ ملیار دۆلار زیانی بەدیهاتوویان تۆمار کرد. بیتکۆین بەپێی داتای بایننس لە ٢٢ی کانوونی یەکەمدا لە ٤٨٠٣٣.٧٧ دۆلار داخرا و گۆڕانی مانگانەکەی -٢١.٦ لەسەد بوو.",
+      "لە لایەنی دۆلاری نەریتیشەوە فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەمدا ڕێژەی سووی فیدراڵی گەیاندە بازنەی ٤.٠٠ بۆ ٤.٢٥ لەسەد. ستەیبڵکۆینە گەورەکان هیچ سوودێک بە خاوەنەکەیان نادەن؛ بۆیە بە بەرزبوونەوەی ڕێژەی سوو، تێچووی دەرفەتی پاراستنی سەرمایە لەوانەشدا بەرزتر دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ نیشانەی پەستان لە ڕەفتاری دۆلاری تۆکێنکراودا",
+     "t": [
+      "ستەیبڵکۆین بانگەشەیەک بۆ سەبەتەیەک لە داراییە کورتخایەنە دۆلارییەکانە و لە بازاڕی دراوە دیجیتاڵییەکاندا ڕۆڵی هەژماری جاری دەبینێت: ئەو سەرمایەیەی کە لە داراییە پڕمەترسییەکان دەردەچێت بەڵام لە ئیکۆسیستەمەکە ناچێتە دەرەوە، بەزۆری لەم هەژمارەدا دادەنرێت. هەر بۆیە ڕەفتاری ستەیبڵکۆینەکان دەکرێت لە سێ ڕەهەندی سەربەخۆدا بخوێنرێتەوە و هەر ڕەهەندێک لایەنێکی جیاوازی پەستانی نەختینەیی نیشان دەدات.",
+      "ڕێژەی خستنەڕووی ستەیبڵکۆین (Stablecoin Supply Ratio): بەهای بازاڕی داراییەکی پڕمەترسی دابەش بە خستنەڕووی ستەیبڵکۆین، یان پێچەوانەکەی. کاتێک خستنەڕووی دۆلاری بە بەراورد بە بەهای داراییە پڕمەترسییەکان بەرز دەبێتەوە، یان سەرمایە لە مەترسییەوە پەنای بۆ نەختینە بردووە یان نرخەکان خێراتر لە بنەمای دۆلاری دابەزیون.",
+      "خێرایی خستنەڕوو: گۆڕانی پوختی بڵاوکردنەوە و کڕینەوە. کەمبوونەوەی خستنەڕوو واتە دۆلار لە کۆی ئیکۆسیستەمەکە دەردەچێت و دەگەڕێتەوە بۆ هەژماری بانکی یان بەڵگەنامەکان؛ ئەمە شێوازێکی توندترە لە پەستان بە بەراورد بە گواستنەوەی سەرمایە لەناو خودی بازاڕی دراوە دیجیتاڵییەکاندا.",
+      "لادان لە میخ (Peg Deviation): نرخی خوار یەک دۆلار نیشانەی فشاری کڕینەوە یان گومانە لەسەر یەدەگەکان و نرخی سەرووی یەک دۆلار نیشانەی داواکاری پەناگەیییە.",
+      "پەستانی جیددی نەختینەیی بەزۆری کاتێکە کە هەرسێ نیشانەکە هاوئاراستە بن: ڕێژەی دۆلار بە دارایی پڕمەترسی بەرز ببێتەوە، خستنەڕوو کەم ببێتەوە و لادان لە میخ لە باندە ئاساییەکەی ئاربیتراژ تێپەڕ بکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ئاربیتراژ، هێرش و بڵاوبوونەوە بۆ بازاڕی بەڵگەنامەکانی خەزێنە",
+     "t": [
+      "لاینز و ڤیسواناث-ناتراج (Lyons & Viswanath-Natraj) نیشانیان دا بڵاوکردنەوەی ستەیبڵکۆین، کە نزیکترین هاوتای دەستێوەردانی بانکی ناوەندییە، ڕۆڵێکی سنوورداری لە جێگیرکردنی نرخدا هەیە و ئەوەی میخەکە ڕادەگرێت ئاربیتراژە؛ چاکسازییەکانی دیزاینی تێثەر سپڕێدی ئاربیتراژی لە ٧٠ بۆ ٣٠ یەکەی بنەڕەتی کەم کردەوە. هەمان توێژینەوە جیاوازییەکانی سەرووی ١٠٠ یەکەی بنەڕەتی لە قەیرانی کۆڤیدی ئاداری ٢٠٢٠ دەگەڕێنێتەوە بۆ ڕۆڵی پەناگەییی ستەیبڵکۆین.",
+      "ما، زێنگ و ژانگ (Ma, Zeng & Zhang) ستەیبڵکۆین وەک داراییەک وەسف دەکەن کە بە دۆلار میخ کراوە بەڵام پشتیوانییەکەی داراییە دۆلارییەکانە بە نەختینەبوونی ناتەواو؛ هەر ئەم ناتەباییە، زەمینەی هێرشکردنە سەر دروست دەکات. کالیبراسیۆنی مۆدێلەکەیان بە داتاکانی ئەیلوولی ٢٠٢١ ئەگەری هێرشی ٢.٥٠ لەسەد بۆ USDT و ٢.١٣ لەسەد بۆ USDC مەزەندە کردووە.",
+      "ئەزموونی تێرا (Terra) نیشان دەدات هێرش چۆن لە چەند خاوەنێکی گەورەوە دەست پێ دەکات: بە گێڕانەوەی لیو، ماکارۆڤ و شوار، دوای ئەوەی چەند خاوەنێکی گەورەی UST لە ٧ی ئایاری ٢٠٢٢ پێگەی خۆیان گۆڕی، مامەڵەکارە گەورەکانی دیکەش شوێنیان کەوتن و ئیکۆسیستەمێک بە ٥٠ ملیار دۆلار بەهاوە لە سێ ڕۆژدا داڕما.",
+      "بڵاوکەرەوەی ناوەندگەرایی بە یەدەگی ڕاستەقینەش لە هێرش پارێزراو نییە: تێبینیی فیدراڵ ڕیزێڤ لەسەر ئیفلاسبوونی SVB نیشان دەدات دوای گیرخواردنی ٣.٣ ملیار دۆلار لە یەدەگەکانی USDC، نرخەکەی تا ٨٦ سەنت دابەزی و Circle لە بەیانی دووشەممەوە ٣.٨ ملیار دۆلار کڕینەوەی هەبوو و تەنها ٠.٨ ملیار دۆلار بڵاوکردنەوەی نوێی هەبوو.",
+      "پەیوەندی لەگەڵ بازاڕی نەریتی دوولایەنەیە: توێژینەوەی BIS نیشان دەدات هاتنەژوورەوەی ٣.٥ ملیار دۆلاری بۆ ستەیبڵکۆینەکان (هاوتای دوو لادانی پێوانەیی) قازانجی بەڵگەنامەکانی خەزێنەی سێ مانگە لە ساتەکەدا ٠.٧١ یەکەی بنەڕەتی و لە ماوەی ١٠ ڕۆژدا تا ٤ یەکەی بنەڕەتی دادەبەزێنێت و ئەم کاریگەرییە لە ماوەکانی پەستانی بازاڕی خەزێنەدا گەورەترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی سێ نیشانەیی پەستانی نەختینەیی",
+     "t": [
+      "هەنگاوی یەکەم، ئاستی ڕێژە: ڕێژەی خستنەڕووی ستەیبڵکۆین بە بەهای بازاڕی ئیثەر یان بیتکۆین ڕۆژانە حیساب بکەن و مەوداکەی لە لوتکەی ئەم دواییە بپێون؛ ئەم مەودایە توندی پەنابردنی سەرمایە بۆ دۆلار نیشان دەدات.",
+      "هەنگاوی دووەم، جیاکردنەوەی ڕووکەش و بنەما: هەر گۆڕانێکی ڕێژە بۆ دوو بەش شیکار بکەن؛ پشکی گۆڕانی خستنەڕووی دۆلاری و پشکی گۆڕانی نرخی داراییە پڕمەترسییەکە. کەمبوونەوەی ڕێژە بەهۆی بازدانی نرخ لەگەڵ کەمبوونەوەی بەهۆی هاتنەژوورەوەی دۆلاری تازە هەمان مانای نییە.",
+      "هەنگاوی سێیەم، خێرایی خستنەڕوو: گۆڕانی هەفتانەی خستنەڕوو بە لەسەد بنووسن و لە تەنیشت دابەزین لە لوتکە دایبنێن تا دەربکەوێت گەڕانەوەی نەختینە چ پشکێکی لە دەرچوونی پێشوو قەرەبوو کردووەتەوە.",
+      "هەنگاوی چوارەم، کەناڵی ڕێژە: لە ماوەی بەرزبوونەوەی ڕێژەی سوودا، گەشەی خاوی خستنەڕوو نابێت دەستبەجێ بە هەڵاتنی سەرمایە لە دراوە دیجیتاڵییەکان لێک بدرێتەوە؛ بەشێکی تەنها گواستنەوەیە بۆ ئامرازە سووددارە دۆلارییەکان.",
+      "هیچ کام لەم نیشانانە بەتەنها ئاراستەی نرخ دیاری ناکات؛ کارکردی داشبۆردەکە پێوانی دۆخی نەختینەیییە، نەک پێشبینیکردنی بازاڕ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی دۆلار بە ئیثەر و پشکی گەڕانەوەی نەختینە",
+     "t": [
+      "هەنگاوی ١، دووبارە دروستکردنەوەی ڕێژە: ٢٨١ دابەش بە ١٦٩ یەکسانە بە ١.٦٦ کە لەگەڵ ژمارەی ڕاپۆرتکراو یەک دەگرێتەوە. مەودا لە لوتکەی ٥ی کانوونی یەکەم یەکسانە بە ٠.٠٦، واتە ڕێژەی ئەمڕۆ ٣.٤٩ لەسەد نزمتر لە لوتکە جێگیر بووە.",
+      "هەنگاوی ٢، پشکی نرخی ئیثەر: ئیثەر لە ناوەڕاستی کانوونی یەکەمدا لە نێوان ١٣٥٠ و ١٤٣٠ دۆلار مامەڵەی پێوە دەکرا و ناوەڕاستی ئەم بازنەیە ١٣٩٠ دۆلارە. داخستنی ٢٢ی کانوونی یەکەمی بایننس ١٥٤٦.٧٩ دۆلارە، واتە ١.١١٢٨ هێندەی ناوەڕاست. ئەگەر خستنەڕووی ئیثەر و ستەیبڵکۆین جێگیر دابنرێت، بەهای بازاڕی ئیثەر دەگاتە نزیکەی ١٨٨.٠٦ ملیار دۆلار و ڕێژەکە دەگاتە نزیکەی ١.٤٩؛ کەواتە دابەزینی ڕێژە لەم چەند ڕۆژەدا بە پلەی یەکەم لە گەڕانەوەی نرخی ئیثەرەوە هاتووە، نەک لە هاتنەژوورەوەی دۆلاری تازە.",
+      "هەنگاوی ٣، قەرەبووی دەرچوون: لە لوتکەی نزیک بە ٣١٢ ملیار تا کەمی ٢٧٨.١٤ ملیار، ٣٣.٨٦ ملیار دۆلار دەرچوو کە ١٠.٨٥ لەسەدی خستنەڕوو بوو. تا ١٤ی کانوونی یەکەم خستنەڕوو ٤.٧٢ ملیار دۆلار بەرزتر لە کەمی بوو؛ واتە تەنها ١٣.٩٤ لەسەدی ئەو دۆلارانەی دەرچوون گەڕاونەتەوە.",
+      "هەنگاوی ٤، کەناڵی بەڵگەنامەکانی خەزێنە: ئەگەر کاریگەری مەزەندەکراوی BIS بە هێڵی دابنێین، گەڕانەوەی ٤.٧٢ ملیار دۆلاری لە کەمی ١.٣٥ هێندەی شۆکی ٣.٥ ملیارییە و کاریگەری ساتەوەختی لەسەر قازانجی سێ مانگە نزیکەی ٠.٩٦ یەکەی بنەڕەتی کەمبوونەوە دەبێت؛ کاریگەرییەک زۆر بچووکتر لەوەی سێبەر بخاتە سەر سیاسەتی دراویی.",
+      "هەنگاوی ٥، پێوانەی فرۆشتنی زیانبەخش: زیانی بەدیهاتووی ١٤.٤٨ ملیار دۆلاریی خاوەنەکانی کورتخایەنی بیتکۆین لە سێ ڕۆژدا، ٣.٠٧ هێندەی ئەو دۆلارانەیە کە لە کەمییەوە بۆ ستەیبڵکۆینەکان گەڕاونەتەوە. ئەمە بەراوردێکی نزیکەیییە لە پێوانەکە و نیشان دەدات فرۆشتنی زیانبەخش هێشتا زۆر گەورەتر لە نەختینەی تازە بووە.",
+      "کۆتاییهێنان بە داتاکان: ڕێژەی دۆلار بە ئیثەر لە لوتکە دابەزیوە، بەڵام بەشی سەرەکی ئەم دابەزینە پشکی بنەمایە و پشکی گەڕانەوەی دۆلار لە کەمییەوە بچووک ماوەتەوە؛ ئەم تێکەڵەیە لەگەڵ لێکدانەوەی «پەستانی بەرەو ئارامبوونەوە لەگەڵ نەختینەی تازەی کەم» گونجاوە، نەک لەگەڵ کۆتاییهاتنی یەکجاریی پەستان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "خستنەڕووی ستەیبڵکۆین لە سەرچاوە جیاوازەکاندا جیاواز ڕاپۆرت دەکرێت؛ بۆ نموونە ٢٨١ و ٢٨٢.٨٦ ملیار دۆلار لە دوو ڕاپۆرتدا بە مەودای چەند ڕۆژێک. بۆ زنجیرەی کاتی هەمیشە لە یەک سەرچاوە و یەک شێوازی ژماردنی جێگیر کەڵک وەربگرن.",
+      "ڕێژەی دۆلار بە ئیثەر هەم بە شێوەی کەرت بەندە و هەم بە بنەما؛ بازدانی ١١.٩٩ لەسەدی ئیثەر لە هەفتەیەکدا بەتەنها دەتوانێت ڕێژەکە دابەزێنێت بەبێ ئەوەی نەختینەی تازە هاتبنە ژوورەوە.",
+      "ئەگەرەکانی هێرش کە لە مۆدێلەکاندا مەزەندە کراون، وەک ٢.٥٠ لەسەد بۆ USDT، بە داتاکانی ماوەی کالیبراسیۆنەوە بەندن و بۆ ئەمڕۆ ڕاستەوخۆ گشتگیر نین.",
+      "کاریگەرییە هێڵییەکەی کە لە نموونەکەدا بۆ کەناڵی بەڵگەنامەکانی خەزێنە دانرا ئاسانکارییە؛ خودی توێژینەوەی BIS جەخت دەکاتەوە کاریگەرییەکە بە دۆخی بازاڕی خەزێنە و قەبارەی بەشی ستەیبڵکۆینەوە بەندە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی خستنەڕووی ستەیبڵکۆین بە بەهای بازاڕی ئیثەر یان بیتکۆین لە سەرچاوەیەکی جێگیرەوە و هەموو ڕۆژێک تۆمار بکەن.",
+    "گۆڕانی هەفتانەی خستنەڕوو هەمیشە لە تەنیشت دابەزین لە لوتکە بخوێننەوە، نەک بەتەنها.",
+    "پێش لێکدانەوەی کەمبوونەوەی ڕێژە، پشکی گۆڕانی نرخی بنەما جیا بکەنەوە.",
+    "لادان لە میخ بە باندە ئاساییەکەی ئاربیتراژ بەراورد بکەن، نەک بە سفر.",
+    "ئاستی ڕێژەی سووی دۆلار و تێچووی دەرفەتی پاراستنی ستەیبڵکۆین لە لێکدانەوەدا لەبەرچاو بگرن."
+   ],
+   "mistakes": [
+    "یەکخستنی بەرزبوونەوەی خستنەڕووی ستەیبڵکۆین لەگەڵ هاتنەژوورەوەی یەکلاکەرەوەی سەرمایە بۆ داراییە پڕمەترسییەکان.",
+    "بەکارهێنانی ئاستە مێژووییەکانی مۆدێلەکان بۆ ئەمڕۆ بەبێ کالیبراسیۆنی دووبارە.",
+    "پشتگوێخستنی ناوەندگەرایی بڵاوکەرەوەکان و مەترسی بڵاوبوونەوەی کێشەی بڵاوکەرەوەیەک بۆ کۆی بازاڕ.",
+    "تێکەڵکردنی داتاکانی خستنەڕوو لە چەند سەرچاوەی ناهەماهەنگ لە یەک نەخشەدا."
+   ],
+   "terms": [
+    [
+     "Stablecoin Supply Ratio",
+     "ڕێژەی بەهای بازاڕی داراییەکی پڕمەترسی بۆ خستنەڕووی ستەیبڵکۆین، یان پێچەوانەکەی؛ پێوەرێک لە توانای کڕینی دۆلاری بەهێز بە بەراورد بە قەبارەی بازاڕ."
+    ],
+    [
+     "Peg Deviation",
+     "مەودای نرخی بازاڕی ستەیبڵکۆین لە یەک دۆلار کە بەزۆری بە یەکەی بنەڕەتی دەردەبڕدرێت."
+    ],
+    [
+     "Run",
+     "هێرشی هاوکاتی خاوەنەکان بۆ کڕینەوە کە دەتوانێت بڵاوکەرەوە ناچار بکات بە فرۆشتنی زۆرەملێی داراییە پشتیوانەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1653,5 +1837,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:24+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:34+00:00"
+  }
  }
 }

@@ -417,6 +417,174 @@
      "وابستگی دنباله؛ هم‌حرکتی دو دارایی در حرکت‌های بسیار بزرگ که می‌تواند از همبستگی میانگین بسیار بیشتر باشد."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk Management Strategies Under High Crypto-Tech Correlation Conditions",
+   "dek": "Understand why the average correlation between Bitcoin and Nasdaq understates true portfolio risk, and how to quantify and limit the risk of \"joint stress days\" using conditional beta, the hedge ratio, and a combined exposure ceiling.",
+   "sections": [
+    {
+     "h": "Context: One-Month Divergence, Co-Movement on Major Days",
+     "t": [
+      "According to the site's data, Bitcoin closed at $48,033.77 on December 22, with a one-month change of −21.6% and a weekly change of 8.41%. The Nasdaq 100 closed at 27,897.92 on December 21, with a one-month change of 5.21% and a weekly change of 7.5%. This means that over the monthly horizon the two assets diverged, while over the weekly horizon they moved in the same direction.",
+      "A Bitwise report published on December 3 shows that from January 2020 through late November 2026, on 58% of trading sessions QQQ moved by less than 1%, and on those days Bitcoin and QQQ moved in the same direction in only 54% of cases; however, on every single day that QQQ moved by more than 5%, Bitcoin moved in the same direction. Holding Bitcoin across only the 98 days when the Nasdaq 100 experienced a fluctuation of at least 3% would have resulted in a 59% loss.",
+      "On the tech equity side, US margin debt decreased by $87.6 billion in November and the Philadelphia Semiconductor Index dropped by 17.1%; in the crypto market, the liquidation of Bitcoin long positions reached $9.97 billion since the beginning of the fourth quarter. Both markets have been de-leveraging simultaneously."
+     ]
+    },
+    {
+     "h": "Concept: Average Correlation Versus Conditional Tail Correlation",
+     "t": [
+      "Unconditional correlation weights all days equally; however, portfolio risk is generated on a few rare days. Bitwise data demonstrates this exact point: on quiet days, co-movement is close to a coin toss, and on extreme days, it is absolute.",
+      "Conditional beta is defined as the correlation multiplied by the ratio of Bitcoin's volatility to Nasdaq's volatility. The minimum-variance hedge ratio is equal to this beta, and the percentage of variance eliminated by this hedge is equal to the squared correlation. Therefore, with a low correlation, hedging with a stock index eliminates little risk, but in a stress regime its effect suddenly becomes substantial.",
+      "Practical Implication: Risk limits must be set based on stress-regime correlation rather than the average correlation of a calm period."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Isolated Island to Risk Asset",
+     "t": [
+      "Liu and Tsyvinski (2021) showed that Bitcoin, Ripple, and Ethereum lack exposure to most common equity and macroeconomic factors, and their returns are predicted by crypto-specific factors such as time-series momentum and investor attention indices.",
+      "Corbet et al. (2018) found cryptocurrencies to be relatively decoupled from financial assets, but emphasized that linkages are time-varying and reflect external shocks. The International Monetary Fund reported that the correlation between Bitcoin and S&P 500 returns jumped from 0.01 in 2017–2019 to 0.36 in 2020–2021.",
+      "Klein et al. (2018), using a BEKK-GARCH model, found that unlike gold, Bitcoin has a positive correlation with bear markets and lacks persistent hedging capabilities. Karau (2023) demonstrated that Bitcoin prices have reacted to US monetary policy announcements like other risk assets only since late 2020.",
+      "Ang and Bekaert (2001) showed for equity markets that correlation is linked to market trends and increases in bear markets rather than bull markets—a pattern consistent with Bitwise's big-day data."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Risk Control",
+     "t": [
+      "First layer, two betas: Estimate calm-period beta and stress-period beta separately, and use the stress beta for the exposure ceiling.",
+      "Second layer, combined exposure ceiling: Treat the crypto and tech equity positions as a single risk and evaluate the loss of a \"5% Nasdaq move\" scenario on their aggregate, as absolute co-movement has been observed on such days.",
+      "Third layer, leverage monitoring: Simultaneous de-leveraging in both markets, such as the drop in margin debt and Q4 liquidations, is a sign of an increasing probability of co-movement."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Beta, Hedge Ratio, and Scenario Loss",
+     "t": [
+      "Step 1: The increase in correlation reported by the IMF is 0.35 units, and the new correlation is 36 times the previous value.",
+      "Step 2: Assuming a hypothetical annual volatility of 60% for Bitcoin and 25% for Nasdaq, the calm beta with a correlation of 0.36 is 0.864, and the minimum-variance hedge eliminates only 0.1296 of the variance—that is, 12.96%.",
+      "Step 3: In the stress regime with a hypothetical correlation of 0.8, the beta becomes 1.92 and the eliminable variance share reaches 0.64. For a hypothetical $10,000 Bitcoin position, the hedge size in the two regimes is $8,640 and $19,200.",
+      "Step 4: We evaluate a hypothetical portfolio consisting of $10,000 in Bitcoin and $10,000 in tech equities on a day with a 5% drop in Nasdaq. With the calm beta, Bitcoin drops by 4.32% and total loss is $932; with the stress beta, Bitcoin drops by 9.6% and total loss is $1,460, representing 7.3% of the total portfolio.",
+      "Step 5: We convert the Bitwise finding into monetary terms: a hypothetical $10,000 held in Bitcoin only on the 98 volatile Nasdaq days would have dropped 59% to $4,100. Furthermore, Bitcoin's one-month performance lagged the Nasdaq 100 by 26.81 percentage points; high correlation on major days does not contradict large divergence over a monthly horizon."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Volatilities and stress-regime correlations in this hypothetical example are illustrative; their actual estimation depends on the time window and methodology, and is subject to significant estimation error in the tails.",
+      "The sample of days with Nasdaq moves greater than 5% consists of only three days; absolute co-movement across three days is not a statistically reliable estimate of tail correlation.",
+      "Hedging with index contracts entails funding costs, basis risk, and liquidation risk, and can itself be a source of loss on calm days. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Estimate correlation and beta separately for calm days and volatile days.",
+    "Count crypto and tech equity positions under a shared risk ceiling.",
+    "Run the 5% Nasdaq movement scenario on the entire portfolio and record its loss.",
+    "Review the hedge ratio as the correlation regime changes.",
+    "Monitor leverage data in both markets, such as margin debt and liquidations."
+   ],
+   "mistakes": [
+    "Relying on a low average correlation to conclude that Bitcoin is a diversifier for tech equities.",
+    "Assuming Bitcoin acts as a safe haven in a bear market like gold.",
+    "Static hedging using calm-period beta, which is less than half the required size during a stress day.",
+    "Drawing statistical conclusions from a few tail days."
+   ],
+   "terms": [
+    [
+     "Conditional Beta",
+     "Conditional beta: The sensitivity of Bitcoin returns to Nasdaq in a specific regime, equal to correlation multiplied by the volatility ratio."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "Minimum-variance hedge ratio: The size of the hedging position that minimizes portfolio variance, with its eliminated share being the squared correlation."
+    ],
+    [
+     "Tail Dependence",
+     "Tail dependence: The co-movement of two assets during extreme movements, which can significantly exceed the average correlation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی بەڕێوەبردنی مەترسی لە بارودۆخی هاوکێشیی بەرزی کریپتۆ لەگەڵ تەکنۆلۆژیادا",
+   "dek": "تێبگەن کە بۆچی هاوکێشیی ناونجیی بیتکۆین و نەزداک مەترسیی ڕاستەقینەی سەبەتە کەمتر لەوەی کە هەیە پیشان دەدات و چۆن بە بێتای مەرجدار، ڕێژەی پۆشش و سەقفی پێکەوەییی ڕووبەڕووبوونەوە، مەترسیی «رۆژانی گرژیی هاوبەش» کەم و سنووردار بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: لادانی یەک مانگە، هاوئاراستەیی لە رۆژە گەورەکاندا",
+     "t": [
+      "لە داتای ماڵپەڕەکەدا، بیتکۆین لە 22ی کانوونی یەکەمدا لەسەر 48033.77 دۆلار داخرا؛ گۆڕانی یەک مانگە −21.6 لەسەد و گۆڕانی هەفتانە 8.41 لەسەد. نەزداک 100 لە 21ی کانوونی یەکەمدا لەسەر 27897.92 یەکە داخرا؛ بە گۆڕانی 5.21 لەسەد لە مانگێکدا و 7.5 لەسەد لە هەفتەیەکدا. واتە لە ماوەی مانگانەدا دوو دارایییەکە لادانیان هەبووە و لە ماوەی هەفتانەشدا هاوئاراستە بوون.",
+      "ڕاپۆرتی بیتوایز (Bitwise) کە 3ی کانوونی یەکەم بڵاو بۆوە دەریدەخات کە لە کانونی دووەمی 2020 تاوەکو کۆتایی تشرینی دووەمی 2026، لە 58 لەسەدی دانیشتنەکاندا QQQ کەمتر لە 1 لەسەد جووڵاوە و لەو رۆژانەدا بیتکۆین و QQQ تەنها لە 54 لەسەدی حاڵەتەکاندا هاوئاراستە بوون؛ بەڵام لە هەرسێ ئەو ڕۆژەی کە QQQ زیاتر لە 5 درصد جووڵەی کرد، بیتکۆین هاوئاراستەی ئەو جووڵە کرد. ڕاگرتنی بیتکۆین تەنها لەو 98 ڕۆژەدا کە نەزداک 100 کەمترین 3 لەسەد نوسانی هەبوو، دەبووە هۆی زیانی 59 لەسەدی.",
+      "لە لای سەهمە تەکنۆلۆژییەکانەوە، قەرزی هەژمارەکانی مارجینی ئەمریکا لە تشرینی دووەمدا 87.6 ملیار دۆلار کەم بووەوە و پشکنەری نیوەتەقەمەنیی فیلادلفیا 17.1 لەسەد دابەزی؛ لە بازاڕی دراوی ڕەمزییشدا لیکویدبوونی پێگەکانی کڕینی بیتکۆین لە سەرەتای وەرزی چوارەمدا گەیشتە 9.97 ملیار دۆلار. هەردوو بازاڕەکە لە یەک کاتدا لە حالی کەمکردنەوەی مەرجیندا بوون."
+     ]
+    },
+    {
+     "h": "چەمک: هاوکێشیی ناونجی بەرانبەر هاوکێشیی مەرجداری پاشکۆ",
+     "t": [
+      "هاوکێشیی ناونجی (Unconditional Correlation) هەموو رۆژەکان بە کێشی یەکسان تێکەڵ دەکات؛ بەڵام مەترسیی سەبەتە لە چەند رۆژێکی کەمدا دروست دەبێت. داتاکانی بیتوایز هەر ئەوە پیشان دەدەن: لە ڕۆژە ئارامەکاندا، هاوئاراستەیی نزیکە لە فڕێدانی دراوێک و لە ڕۆژە زۆر گەورەکاندا، تەواوە.",
+      "بێتای مەرجدار (Conditional Beta) بە شێوەی هاوکێشی لێکدراوی ڕێژەی نوسانی بیتکۆین بە نوسانی نەزداک پێناسە دەکرێت. ڕێژەی پۆششی کەمترین گۆڕاو (Minimum-Variance Hedge Ratio) هەمان ئەم بێتایەیە و ئەو لەسەدی گۆڕاوەیە کە بەم پۆششانە لەناودەچێت و یەکسانە بە چوارگۆشەی هاوکێشییەکە. کەواتە بە هاوکێشیی نزمەوە، پۆشیشکردن بە پشکنەری سەهم مەترسییەکی کەم لەناودەبات، بەڵام لە سیستەمی گرژیدا کاریگەرییەکەی لەناکاو گەورە دەبێت.",
+      "دەرئەنجامی کرداری: سنووردارکردنی مەترسی دەبێت لەسەر بنەمای هاوکێشیی سیستەمی گرژی ڕێکبخرێن، نەک لەسەر بنەمای هاوکێشیی ناونجیی ماوەی ئارام."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە دوورگەی جیاوازەوە بۆ داراییی مەترسی",
+     "t": [
+      "لیوو و تسیڤینستکی (2021) پیشانیان دا کە بیتکۆین، ڕیپل و ئێتیریۆم ڕووبەڕووی زۆربەی هۆکارە باوەکانی بازاڕی سەهم و کلانی ئابووری نابنەوە و گەڕانەوەکانیان بە هۆکارە تایبەتەکانی بازاڕی دراوی ڕەمزی وەک مۆمێنتۆمی زنجیرە کاتی و پشکنەری سەرنجی وەبەرهێنەر پێشبینی دەکرێت.",
+      "کۆربێت و هاوکارانی (2018) دراوە ڕەمزییەکانیان بە جۆرێک بە ڕێژەیەک جیاواز لە دارایییە دارایییەکان دۆزییەوە، بەڵام جەختیان لەوە کردەوە کە بەستەرەکان لە کاتدا دەگۆڕن و ڕەنگدانەوەی شۆکە دەرەکییەکانن. سندووقی نێودەوڵەتیی پارە ڕاپۆرتی دا کە هاوکێشیی گەڕانەوەی بیتکۆین و S&P 500 لە 0.01 لە 2017 تا 2019 بۆ 0.36 لە 2020 تا 2021 بازی کرد.",
+      "کلاین و هاوکارانی (2018) بە مۆدێلی BEKK-GARCH دۆزییانەوە کە بیتکۆین پێچەوانەی طلا لەگەڵ بازاڕە دابەزیوەکاندا هاوکێشیی ئەرێنیی هەیە و توانای پۆششی جێگیری نییە. کاراو (2023) پیشانی دا کە نرخی بیتکۆین تەنها لە کۆتایییەکانی 2020ـەوە بۆ راگەیاندنەکانی سیاسەتی دراوی ئەمریکا وەک دارایییە مەترسییەکانی تر کاردانەوەی دەبێت.",
+      "لۆنگن و سۆلنیک (2001) بۆ بازاڕەکانی سەهم پیشانیان دا کە هاوکێشی بە ڕەوتی بازاڕەوە بەستراوەتەوە و لە بازاڕە دابەزیوەکاندا زیاد دەبێت، نەک لە بازاڕە بەرزبووەوەکاندا؛ ئەو نموونەیەی کە لەگەڵ داتاکانی ڕۆژە گەورەکانی بیتوایزدا گونجاوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ توێژی کۆنترۆڵی مەترسی",
+     "t": [
+      "توێژی یەکەم، دوو بێتا: بێتای ماوەی ئارام و بێتای ماوەی گرژی بە جیا خەمڵێنن و بۆ سەقفی ڕووبەڕووبوونەوە، بێتای گرژی بەکاربهێنن.",
+      "توێژی دووەم، سەقفی پێکەوەییی ڕووبەڕووبوونەوە: پێگەی دراوی ڕەمزی و سەهمی تەکنۆلۆژیا بە یەک مەترسی سەیر بکەن و زیانی سیناریۆی «جووڵەی 5 لەسەدی نەزداک» لەسەر کۆی گشتیی ئەوان هەڵسەنگێنن، چونکە لەو ڕۆژانەدا هاوئاراستەیی تەواو بینیراوە.",
+      "توێژی سێیەم، چاودێریکردنی مەرجین: کەمکردنەوەی هاوکاتی مەرجین لە هەردوو بازاڕدا، وەک دابەزینی قەرزی مارجین و لیکویدیشنەکانی وەرزی چوارەم، نیشانەی زیادبوونی ئەگەری جووڵە هاوئاراستەکانە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بێتا، ڕێژەی پۆشش و زیانی سیناریۆ",
+     "t": [
+      "هەنگاوی 1: زیادبوونی هاوکێشیی ڕاپۆرتی سندووقی نێودەوڵەتیی پارە 0.35 یەکەیە و هاوکێشییە نوێیەکە 36 ئەوەندەی بڕی پێشووە.",
+      "هەنگاوی 2: بە نوسانی ساڵانەی خەیاڵی 60 لەسەد بۆ بیتکۆین و 25 لەسەد بۆ نەزداک، بێتای ئارام بە هاوکێشیی 0.36 یەکسانە بە 0.864 و پۆششی کەمترین گۆڕاو تەنها 0.1296ی گۆڕاو، واتە 12.96 لەسەد، لەناودەبات.",
+      "هەنگاوی 3: لە سیستەمی گرژیدا بە هاوکێشیی خەیاڵی 0.8، بێتا دەبێتە 1.92 و پشکی گۆڕاوی لەناوبراو دەگەیشتە 0.64. بۆ پێگەی خەیاڵی 10,000 دۆلاری بیتکۆین، قەبارەی پۆشش لە هەردوو سیستەمدا 8640 و 19200 دۆلارە.",
+      "هەنگاوی 4: سەبەتەی خەیاڵی کە پێک دێت لە 10,000 دۆلار بیتکۆین و 10,000 دۆلار سەهمی تەکنۆلۆژیا لە ڕۆژێکدا کە نەزداک 5 لەسەد دابەزینی هەبێت هەڵدەسەنگێنین. بە بێتای ئارامەوە، دابەزینی بیتکۆین 4.32 لەسەد و زیانی گشتی 932 دۆلارە؛ بە بێتای گرژییەوە، دابەزینی بیتکۆین 9.6 لەسەد و زیانی گشتی 1460 دۆلارە، واتە 7.3 لەسەدی کۆی سەبەتەکە.",
+      "هەنگاوی 5: دۆزینەوەی بیتوایز دەگۆڕین بۆ پارە: 10,000 دۆلاری خەیاڵی کە تەنها لە 98 ڕۆژی نوساناوی نەزداکدا لە بیتکۆیندا بووە، بە زیانی 59 لەسەدی دەگەیشتە 4100 دۆلار. هەروەها کاراییی یەک مانگەی بیتکۆین 26.81 یەکەی لەسەد لە نەزداک 100 دوا کەوتبووە؛ هاوکێشیی بەرز لە ڕۆژە گەورەکاندا لەگەڵ لادانی گەورە لە ماوەی مانگانەدا ناکۆک نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "نوسانەکان و هاوکێشیی سیستەمی گرژی لەم نموونە خەیاڵییەدا هەن؛ خەمڵاندنی ڕاستەقینەیان بە پەنجەرەی کات و ڕێبازەوە بەستراوەتەوە و لە پاشکۆکاندا لەگەڵ هەڵەیەکی گەورەدا دەبێت.",
+      "نموونەی ڕۆژانی زیاتر لە 5 لەسەدی نەزداک تەنها سێ ڕۆژ بووە؛ هاوئاراستەیی تەواو لە سێ ڕۆژدا، خەمڵاندنێکی ئاماریی جێگیر نییە لە هاوکێشیی پاشکۆ.",
+      "پۆشیشکردن بە گرێبەستەکانی پشکنەر تێچووی دابینکردن، مەترسیی بنەڕەت و مەترسیی لیکویدبوونی هەیە و لە ڕۆژە ئارامەکاندا دەتوانێت خۆی سەرچاوەی زیان بێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوکێشی و بێتا بە جیا بۆ ڕۆژە ئارامەکان و ڕۆژە پڕنوسانەکان بخەمڵێنن.",
+    "پێگەکانی دراوی ڕەمزی و سەهمی تەکنۆلۆژیا لە سەقفێکی مەترسیی هاوبەشدا هەژمار بکەن.",
+    "سیناریۆی جووڵەی 5 لەسەدی نەزداک لەسەر کۆی سەبەتەکە جێبەجێ بکەن و زیانەکەی تۆمار بکەن.",
+    "ڕێژەی پۆشش بە گۆڕانی سیستەمی هاوکێشییەوە هەڵسەنگێننەوە.",
+    "داتاکانی مەرجینی هەردوو بازاڕ، وەک قەرزی مارجین و لیکویدیشنەکان، چاودێری بکەن."
+   ],
+   "mistakes": [
+    "پشتبەستن بە هاوکێشیی ناونجیی نزم بۆ ئەنجامگیریی ئەوەی کە بیتکۆین هەمەجۆرکەری سەهمی تەکنۆلۆژیایە.",
+    "دانانی ئەو خەیاڵەی کە بیتکۆین وەک طلا لە بازاڕی دابەزیدا پەناگەیە.",
+    "پۆشیشکردنی جێگیر بە بێتای ماوەی ئارام کە لە ڕۆژی گرژیدا کەمترە لە نیوەی قەبارەی پێویست.",
+    "ئەنجامگیریی ئاماری لە چەند ڕۆژێکی کەم بە پاشکۆیی."
+   ],
+   "terms": [
+    [
+     "Conditional Beta",
+     "بێتای مەرجدار؛ هەستیاریی گەڕانەوەی بیتکۆین بۆ نەزداک لە سیستەمێکی دیاریکراودا، یەکسانە بە هاوکێشیی لێکدراوی ڕێژەی نوسانەکان."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "ڕێژەی پۆششی کەمترین گۆڕاو؛ قەبارەی پێگەی پۆششی کە گۆڕاوی سەبەتە کەمترین دەکاتەوە و پشکی لەناوبراوی چوارگۆشەی هاوکێشییەکەیە."
+    ],
+    [
+     "Tail Dependence",
+     "پاشکۆییی وابەستەیی؛ هاوکووڵانی دوو دارایی لە جووڵە زۆر گەورەکاندا کە دەتوانێت لە هاوکێشیی ناونجی زۆر زیاتر بێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1624,5 +1792,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:07+00:00"
+  }
  }
 }

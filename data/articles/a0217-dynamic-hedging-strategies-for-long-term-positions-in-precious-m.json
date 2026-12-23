@@ -424,6 +424,180 @@
      "پوشش یک دارایی با قرارداد دارایی دیگری که با آن همبسته است اما یکسان نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Hedging Strategies for Long-Term Positions in Precious Metals",
+   "dek": "A theoretical and practical guide to dynamic hedging for long-term gold and silver holders: from the minimum-variance hedge ratio and its updating via conditional volatility to cross-hedging silver with gold contracts and margin liquidity costs, based on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The year that long-term metal holding became costly",
+     "t": [
+      "The gold futures contract price closed at 3607.3 USD per ounce on December 22, 2026; its one-year return is -17.78% and its weekly return is -3.5%. Silver is in a more difficult position at 40.977 USD: a one-year return of -38.7% and a distance of approximately 65% from the historical peak of 121 USD in January.",
+      "The primary driver is monetary policy. After the Federal Reserve raised rates by 25 basis points to a range of 4.00% to 4.25%, gold fell 3.9% and silver 8.0% on December 10. Traders are now pricing in an 85% probability of another 25 basis point hike in January, and the US Dollar Index stands at 106.16 with a one-year gain of 7.85%.",
+      "For someone holding a physical or long-term position in metals who does not wish to sell, the question is how to temporarily hedge a portion of the price risk at a reasonable cost, and why the hedge ratio must change as the volatility regime shifts."
+     ]
+    },
+    {
+     "h": "Concept: The Minimum-Variance Hedge Ratio and its dynamic version",
+     "t": [
+      "The Minimum-Variance Hedge Ratio is equal to the correlation of asset and futures returns multiplied by the ratio of the asset's standard deviation to the contract's standard deviation. Hedging Effectiveness is also measured by the square of the correlation: the fraction of variance that is eliminated.",
+      "In static hedging, this ratio is estimated once from historical data and kept constant. In dynamic hedging, variances and correlations for each period are re-estimated using conditional volatility models such as bivariate GARCH or Dynamic Conditional Correlation (DCC), and the futures position is rebalanced.",
+      "Contract units discretize the hedge size: each COMEX gold futures contract equals 100 ounces, and each silver contract equals 5,000 ounces. Thus, the optimal ratio is always rounded to the nearest whole number of contracts, and a portion of the risk remains."
+     ]
+    },
+    {
+     "h": "Research Evidence: Time-varying hedging eliminates more risk",
+     "t": [
+      "Kroner and Sultan (1993), using a bivariate error correction model and a GARCH error structure, showed that time-varying hedge ratios provide greater risk reduction than conventional models, both in-sample and out-of-sample, and for most investors, this reduction outweighs the higher transaction costs. Engle's (2002) DCC model made this same idea possible with a simpler estimation for correlations.",
+      "Baur and Lucey (2010) showed that gold is, on average, a hedge against stocks and a safe haven under extreme conditions, but the safe-haven property is short-lived. Erb and Harvey (2013) also considered gold a poor hedge for inflation and an unreliable hedge for currency over horizons of up to 20 years. Conclusion: Gold itself carries risk, and the long-term holder requires a separate hedging instrument.",
+      "Batten et al. (2010) found that precious metals have limited evidence of common macro factors in volatility and are distinct enough that they should not be considered a single asset class; meaning, cross-hedging silver with gold contracts is inherently imperfect. Reboredo (2013) also reported positive mean dependence and symmetric tail dependence between gold and a weakening dollar."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Dynamic hedging in four steps",
+     "t": [
+      "1) Define the target risk: the dollar price risk of the metal, not daily volatility. Pre-determine the rebalancing horizon (weekly or monthly).",
+      "2) Estimate the correlation and conditional volatility of the asset and the hedging instrument using a rolling window or a GARCH/DCC model, and calculate the hedge ratio and its effectiveness.",
+      "3) Convert the ratio into a number of contracts and only rebalance when the change in the ratio exceeds a threshold (e.g., one full contract) to control transaction costs.",
+      "4) Budget for margin liquidity separately. The CME exchange raised the initial margin for silver from 20,000 to approximately 25,000 USD in December 2025, and in 2011, it raised it five times in nine days."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hedging 500 ounces of gold and 5,000 ounces of silver",
+     "t": [
+      "1) The value of the hypothetical 500-ounce gold position at today's price is 1,803,650 USD. With hypothetical inputs of 0.98 correlation, 18% annual position volatility, and 19% contract volatility, the hedge ratio is 0.928 and the hedge amount is 464 ounces, i.e., 4.64 contracts, which is rounded to 5 contracts.",
+      "2) The -3.5% weekly drop in the unhedged position value changes it by -63,127.75 USD. With a ratio of 0.928 and assuming identical contract movement (no basis risk), the remaining loss is approximately 4,545.20 USD.",
+      "3) Dynamic rebalancing: If, in a high-volatility regime, the hypothetical inputs reach 0.99 correlation, 26% position volatility, and 26.5% contract volatility, the ratio reaches 0.971 and the hedge amount reaches 485.5 ounces; 4.86 contracts, which is still 5 contracts, and no rebalancing is necessary.",
+      "4) Silver cross-hedging: The value of 5,000 ounces of silver is 204,885 USD. With hypothetical inputs of 0.75 correlation, 40% silver volatility, and 20% gold volatility, the value ratio is 1.5; the required gold value is 307,327.5 USD, equivalent to 0.852 gold contracts. The effectiveness of this hedge is only 0.5625, meaning about 56.25% of the variance is eliminated."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Do not assume Basis Risk is zero: the difference between spot and futures prices, the cost of rolling over contracts, and differences in purity or storage location leave part of the loss outside the hedge. In cross-hedging, the difference in the behavior of silver and gold is itself a primary source of risk; the gold-to-silver ratio reached 85.85 in just one week.",
+      "A sudden increase in margin can force the hedge to close at the worst possible moment; an increase from 20,000 to 25,000 USD means 25% more liquidity for the same single contract.",
+      "Over-rebalancing eats up risk reduction with transaction costs, and GARCH estimation on a short window is unstable. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the hedge horizon, rebalancing period, and contract change threshold in advance.",
+    "Re-estimate the hedge ratio and its effectiveness (squared correlation) in a rolling window.",
+    "Convert the ratio to a whole number using contract units and record the remaining risk.",
+    "Keep a separate cash reserve for potential margin increases.",
+    "Include basis risk and contract rollover costs in the calculation of the hedge outcome."
+   ],
+   "mistakes": [
+    "Keeping the hedge ratio constant while the volatility regime has changed.",
+    "Assuming gold and silver are the same asset and that cross-hedging is perfect.",
+    "Daily rebalancing with every small change in the ratio and paying unnecessary transaction costs.",
+    "Ignoring margin liquidity until the moment of a margin call."
+   ],
+   "terms": [
+    [
+     "Minimum-Variance Hedge Ratio",
+     "The correlation of the asset and the hedging instrument multiplied by the ratio of their standard deviations; the amount of the instrument that minimizes the variance of the hedged position."
+    ],
+    [
+     "Hedging Effectiveness",
+     "The fraction of variance that the hedge eliminates; in a minimum-variance hedge, it is equal to the squared correlation."
+    ],
+    [
+     "Basis Risk",
+     "The risk that remains from the unequal movement of the asset and the futures contract."
+    ],
+    [
+     "Cross Hedge",
+     "Hedging an asset with a contract for another asset that is correlated with it but is not identical."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی هێجینگی دینامیک بۆ پۆزیشنی درێژخایەن لە مەعدەنە گرانبەهاکاندا",
+   "dek": "ڕێنمایی تیۆری و پراکتیکیی داپۆشینی مەترسیی دینامیک بۆ خاوەنە درێژخایەنەکانی زێڕ و زیو: لە ڕێژەی داپۆشینی کەمترین ڤاریانس و نوێکردنەوەی بەپێی نوسانی مەرجەی تاوەکو داپۆشینی خاچپەڕی زیو بە گرێبەستی زێڕ و تێچووی نەخدیی بارمتە، لەسەر داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: ساڵێک کە تێیدا ڕاگرتنی درێژخایەنی مەعدەنەکان بوو بە خاوەن تێچوویەکی زۆر",
+     "t": [
+      "نرخی گرێبەستی داهاتووی زێڕ لە 22ی کانوونی یەکەمی 2026 لەسەر 3607.3 دۆلار بۆ هەر ئۆنسەیەک داخرا؛ قازانجی ساڵانەی -17.78 کۆلکە و قازانجی هەفتانەی -3.5 کۆلکەیە. زیو بە 40.977 دۆلار دۆخێکی سەختتری هەیە: قازانجی ساڵانە -38.7 کۆلکە و دووریی نزیکەی 65 کۆلکە لە لوتکەی مێژوویی 121 دۆلاریی کانوون.",
+      "بزوێنەری سەرەکی سیاسەتی دراوییە. لە پاش ئەوەی فیدراڵ ڕێزۆڤ ڕێژەکەی 25 خاڵی بنەمایی بەرز کردەوە و گەیاندە مەودای 4.00 بۆ 4.25 کۆلکە، زێڕ لە 10ی کانوونی یەکەمدا 3.9 کۆلکە و زیو 8.0 کۆلکە دابەزی. مامەڵەکاران ئێستا ئەگەرێکی 85 کۆلکەیی بۆ بەرزکردنەوەیەکی تری 25 خاڵی بنەمایی لە کانووندا نرخبەند دەکەن و پێوەرنامەی دۆلار بە گەشەی ساڵانەی 7.85 کۆلکە لەسەر 106.16یە.",
+      "بۆ کەسێک کە پێگەی فیزیکی یان درێژخایەنی لە مەعدەنەکاندا هەیە و نایەوێت بیفرۆشێت، پرسیارەکە ئەوەیە کە چۆن بەشێک لە مەترسیی نرخ بە کاتی و بە تێچوویەکی گونجاو داپۆشێت، و بۆچی ڕێژەی داپۆشین دەبێت لەگەڵ گۆڕانی ڕێژیمی نوساندا بگۆڕێت."
+     ]
+    },
+    {
+     "h": "تێگەیشتن: ڕێژەی داپۆشینی کەمترین ڤاریانس و وەشانی دینامیکی ئەو",
+     "t": [
+      "ڕێژەی داپۆشینی کەمترین ڤاریانس (Minimum-Variance Hedge Ratio) یەکسانە لەگەڵ هاوکۆکیی قازانجی دارایی و گرێبەستی داهاتوو لێکدراوی ڕێژەی لادانی پێوانەیی دارایی بە لادانی پێوانەیی گرێبەست. کاریگەریی داپۆشین (Hedging Effectiveness)ـیش بە دووجای هاوکۆکی پێوانە دەکرێت: ئەو بەشەی ڤاریانس کە دەسڕێتەوە.",
+      "لە داپۆشینی جێگیردا ئەم ڕێژەیە یەک جار لە داتای مێژووییەوە مەزندە دەکرێت و بە جێگیری دەهێڵرێتەوە. لە داپۆشینی دینامیکدا، ڤاریانسەکان و هاوکۆکیی هەر خولێک بە مۆدێلەکانی نوسانی مەرجی وەک GARCHی دووانە یان هاوکۆکیی مەرجی پویا (DCC) دیسانەوە مەزندە دەکرێن و پێگەی داهاتوو ڕێکدەخرێتەوە.",
+      "یەکەی گرێبەستەکان قەبارەی داپۆشین پارچەپارچە دەکات: هەر گرێبەستێکی داهاتووی زێڕی COMEX یەکسانە بە 100 ئۆنسە و هەر گرێبەستێکی زیو یەکسانە بە 5,000 ئۆنسە. کەواتە ڕێژەی بەدیهاتوو هەمیشە بۆ نزیکترین ژمارەی تەواوی گرێبەست نزیک دەکرێتەوە و بەشێک لە مەترسی دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: داپۆشینی گۆڕاو لە کاتدا، مەترسییەکی زیاتر دەسڕێتەوە",
+     "t": [
+      "کرۆنەر و سۆلتان (1993) بە مۆدێلی ڕاستکردنەوەی هەڵەی دووگۆڕاوی و پێکهاتەی هەڵەی GARCH پیشانیان دا کە ڕێژەکانی داپۆشینی گۆڕاو لە کاتدا، هەم لەناو نموونە و هەم دەرەوەی نموونەدا، کەمکردنەوەی مەترسیی زیاتر لە مۆدێلە باوەکان دەدەن و ئەم کەمکردنەوەیە بۆ زۆربەی سەرمایەگوزاران زیاترە لە تێچووی مامەڵەکان. مۆدێلی DCCی ئێنگڵ (2002) هەمان بیرۆکەی بە مەزندەیەکی ئاسانتر بۆ هاوکۆکییەکان کردە ئەگەر.",
+      "باوەر و لووسی (2010) پیشانیان دا کە زێڕ بە تێکڕا داپۆشەرێکە لە بەرامبەر پشکەکاندا و لە دۆخە سنوردارەکاندا پەناگەیەکی ئەمنە، بەڵام تایبەتمەندیی پەناگەی ئەمن تەمەن کورتە. ئێرب و هاروی (2013)ـیش زێڕیان لە ئاسۆکانی تا 20 ساڵدا بە داپۆشەرێکی لاواز بۆ هەڵاوسان و داپۆشەرێکی نەبوونی دڵنیایی بۆ دراو دانا. ئەنجام: خودی زێڕ مەترسیی هەیە و خاوەنی درێژخایەن پێویستی بە ئامرازێکی داپۆشینی جیاواز هەیە.",
+      "باتن و هاوکارانی (2010) بۆیان دەرکەوت کە مەعدەنە گرانبەهاکان بەڵگەی سنورداریان لە هۆکارە گشتییە هاوبەشەکان لە نوساندا هەیە و هێندە جیاوازن کە نبێت بە یەک چینێکی دارایی یەکگرتوو بژمێردرێن؛ واتە داپۆشینی خاچپەڕی زیو بە گرێبەستی زێڕ لە بنەڕەتدا ناواقیعییە. ڕێبۆردۆ (2013)ـیش وابەستەییی ئەرێنیی تێکڕا و وابەستەییی بەدوایەکداهاتووی هاوسەنگ لە نێوان زێڕ و لاوازبوونی دۆلاردا ڕاگەیاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داپۆشینی دینامیک لە چوار هەنگاودا",
+     "t": [
+      "1) مەترسیی مەبەست دیاری بکەن: مەترسیی نرخی دۆلاریی مەعدەن، نە نوسانی ڕۆژانە. ئاسۆی ڕێکخستنەوە (هەفتانە یان مانگانە) لەپێشوەختە دەستنیشان بکەن.",
+      "2) هاوکۆکی و نوسانی مەرجیی دارایی و ئامرازی داپۆشین بە پەنجەرەی خولاوە یان مۆدێلی GARCH/DCC مەزندە بکەن و ڕێژەی داپۆشین و کاریگەرییەکەی ژمارە بکەن.",
+      "3) ڕێژەکە بگۆڕن بۆ ژمارەی گرێبەست و تەنها کاتێک ڕێکبخەنەوە کە گۆڕانی ڕێژە لە ئاستەنگێک (بۆ نموونە یەک گرێبەستی تەواو) زیاتر بێت بۆ ئەوەی تێچووی مامەڵەکان کۆنتڕۆڵ بکرێت.",
+      "4) نقدینگیی وجە تەزمین (بارمتە) جیابکەنەوە و بودجەی بۆ دابنێن. بۆرسەی CME لە کانوونی یەکەمی 2025 وجە تەزینی سەرەتایی زیوی لە 20,000 بۆ نزیکەی 25,000 دۆلار بەرز کردەوە و لە 2011دا لە نۆ ڕۆژدا پێنج جار بەرز کردەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: داپۆشینی 500 ئۆنسە زێڕ و 5,000 ئۆنسە زیو",
+     "t": [
+      "1) بەهای پێگەی خەیاڵی 500 ئۆنسەیی زێڕ بە نرخی ئەمڕۆ 1803650 دۆلارە. بە داتای هاتووڕاوی خەیاڵی هاوکۆکیی 0.98، نوسانی ساڵانەی پێگە 18 کۆلکە و نوسانی گرێبەست 19 کۆلکە، ڕێژەی داپۆشین 0.928 و بڕی داپۆشین 464 ئۆنسە، واتە 4.64 گرێبەست کە بۆ 5 گرێبەست نزیک دەکرێتەوە.",
+      "2) دابەزینی هەفتانەی -3.5 کۆلکەیی بەهای پێگەی بێداپۆشین -63127.75 دۆلار دەگۆڕێت. بە ڕێژەی 0.928 و گریمانەی جووڵەی یەکسانی گرێبەست (بێ مەترسیی بنەما)، زیانی ماوەتەوە دەبێتە نزیکەی 4545.20 دۆلار.",
+      "3) ڕێکخستنەوەی دینامیک: ئەگەر لە ڕێژیمی پڕنوساندا داتا هاتووڕاوەکان بگەنە هاوکۆکیی 0.99، نوسانی پێگە 26 و نوسانی گرێبەست 26.5 کۆلکە، ڕێژە دەگاتە 0.971 و بڕی داپۆشین دەگاتە 485.5 ئۆنسە؛ 4.86 گرێبەست کە هەمیسان 5 گرێبەستە و ڕێکخستنەوەی پێویست نییە.",
+      "4) داپۆشینی خاچپەڕی زیو: بەهای 5,000 ئۆنسە زیو 204885 دۆلارە. بە داتا هاتووڕاوە خەیاڵییەکانی هاوکۆکیی 0.75، نوسانی زیو 40 و نوسانی زێڕ 20 کۆلکە، ڕێژەی بەهای 1.5ە; بەهای زێڕی پێویست 307327.5 دۆلارە و یەکسانە بە 0.852 گرێبەستی زێڕ. کاریگەریی ئەم داپۆشینە تەنها 0.5625ە، واتە نزیکەی 56.25 کۆلکەی ڤاریانس دەسڕێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور ببن",
+     "t": [
+      "مەترسیی بنەما (Basis Risk) بە سفر مەلەوێنن: جیاوازیی نرخی نەخدی و داهاتوو، تێچووی درێژکردنەوەی گرێبەست و جیاوازیی عەیار یان شوێنی ڕاگرتن، بەشێک لە زیانەکە لە داپۆشین دەردەکات. لە داپۆشینی خاچپەڕدا، جیاوازیی ڕفتاری زیو و زێڕ خۆی سەرچاوەی سەرەکیی مەترسییە؛ ڕێژەی زێڕ بۆ زیو تەنها لە یەک هەفتەدا گەیشتە 85.85.",
+      "بەرزبوونەوەی لەسەرخۆی وجە تەزمین دەتوانێت داپۆشین ڕاست لە خراپترین چرکەدا ناچار بە داخستن بکات؛ بەرزبوونەوە لە 20,000 بۆ 25,000 دۆلار واتە 25 کۆلکە نقدینگیی زیاتر بۆ هەمان یەک گرێبەست.",
+      "ڕێکخستنەوەی زیاتر لە پێویست، کەمکردنەوەی مەترسی بە تێچووی مامەڵەکان دەخوات و مەزندەی GARCH لەسەر پەنجەرەی کورت جێگیر نییە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاسۆی داپۆشین، ماوەی ڕێکخستنەوە و ئاستەنگی گۆڕانی گرێبەست لەپێشوەختە بنووسن.",
+    "ڕێژەی داپۆشین و کاریگەرییەکەی (دووجای هاوکۆکی) لە پەنجەرەی خولاوەدا دیسانەوە مەزندە بکەن.",
+    "ڕێژەکە بە یەکەی گرێبەست بۆ ژمارەی تەواو بگۆڕن و مەترسیی ماوەتەوە تۆمار بکەن.",
+    "بۆ بەرزبوونەوەی چاوەڕوانکراوی وجە تەزمین، کۆگەی نەخدیی جیاواز بپارێزن.",
+    "مەترسیی بنەما و تێچووی درێژکردنەوەی گرێبەست بخەنە ناوژماردنی ئەنجامی داپۆشینەوە."
+   ],
+   "mistakes": [
+    "بە جێگیر هێشتنی ڕێژەی داپۆشین لەو کاتەی کە ڕێژیمی نوسان گۆڕاوە.",
+    "گریمانەی ئەوەی کە زێڕ و زیو داراییەکن و داپۆشینی خاچپەڕ تەواوە.",
+    "ڕێکخستنەوەی ڕۆژانە لەگەڵ هەموو گۆڕانێکی بچووکی ڕێژەدا و پێدانی تێچووی مامەڵەی بێهۆدە.",
+    "پشتگوێخستنی نقدینگیی وجە تەزمین تا چرکەی بانگهێشت."
+   ],
+   "terms": [
+    [
+     "Minimum-Variance Hedge Ratio",
+     "هاوکۆکیی دارایی و ئامرازی داپۆشین لێکدراوی ڕێژەی لادانی پێوانەییان؛ بڕێک لە ئامراز کە ڤاری زمانی داپۆشراو کەمترین دەکاتەوە."
+    ],
+    [
+     "Hedging Effectiveness",
+     "ئەو بەشەی ڤاریانس کە داپۆشین دەسڕێتەوە؛ لە داپۆشینی کەمترین ڤاریانسدا یەکسانە بە دووجای هاوکۆکی."
+    ],
+    [
+     "Basis Risk",
+     "ئەو مەترسییەی کە لە جووڵەی نایەکسانی دارایی و گرێبەستی داهاتووی داپۆشراو دەمێنێتەوە."
+    ],
+    [
+     "Cross Hedge",
+     "داپۆشینی داراییەک بە گرێبەستی داراییەکی تر کە لەگەڵیدا هاوکۆکە بەڵام یەک نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2204,5 +2378,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:40+00:00"
+  }
  }
 }

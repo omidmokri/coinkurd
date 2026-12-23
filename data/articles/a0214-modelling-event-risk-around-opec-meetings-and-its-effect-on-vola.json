@@ -418,6 +418,95 @@
      "نوسانی که از قیمت اختیار معامله استخراج می‌شود و انتظار بازار از عدم‌قطعیت آینده را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Event risk modeling around OPEC meetings and its impact on volatility",
+   "dek": "Educational guide on quantifying event risk around OPEC+ meetings by separating meeting-day variance from normal-day variance; based on the postponement of the 2027 quota decision, the Brent surge during the week of the tanker attacks, and the step-by-step calculation of the implied event-day movement.",
+   "sections": [
+    {
+     "h": "Context: Postponement of the OPEC+ decision and the Brent surge in the week of the tanker attacks",
+     "t": [
+      "The 42nd ministerial meeting of OPEC and non-OPEC countries was held virtually on November 29 and postponed the decision regarding the 2027 production quotas; the next major decision was deferred to June 2027 or earlier \"if market conditions warrant\", and the assessment of sustainable production capacity is scheduled to be completed by the end of March 2027.",
+      "One month prior, the seven-country subgroup led by Saudi Arabia and Russia had kept December quotas unchanged, while London oil futures had climbed to USD 118 per barrel in the preceding week.",
+      "Event risk has now shifted from scheduled meetings to unscheduled shocks: after touching a four-month low of USD 82.61 on December 15, Brent closed up 6.2% at USD 90.02 in the week ending December 18; during the same period, Iran targeted at least eight oil tankers within a 24-hour window. Based on website data, Brent closed at USD 93.9 on December 22; a 1-day gain of 3.63%, a 1-week gain of 12.9%, and a 1-year gain of 55.28%.",
+      "In contrast, WTI crude oil website data showed a close of USD 77.73 by December 15 with a 1-month change of -15.47%; Brent has also gained 49% year-to-date, and the International Energy Agency forecasts 2027 global production at 106.9 million barrels per day. Such divergence indicates that baseline supply is adequate, but transport disruption risk has been priced in."
+     ]
+    },
+    {
+     "h": "Concept: Event risk as a variance jump on a specific day",
+     "t": [
+      "Event risk is the component of price uncertainty that is released not gradually, but at a specific moment. For oil, the OPEC+ meeting is the classic example. Using OPEC's institutional characteristics and high-frequency data, Kilian identified the \"oil supply news shock\": negative news immediately pushes prices up, gradually reduces production, and increases inventories.",
+      "Kilian reminds us that not all oil shocks are identical: supply shocks, aggregate industrial commodity demand shocks, and oil-market-specific demand shocks have different effects. Therefore, the OPEC event risk model must isolate only the \"supply news\" component rather than every price jump.",
+      "In quantitative terms, the total variance up to an option's maturity equals the normal-day variance plus the event-day variance. Dubinsky et al. performed this exact separation for corporate earnings announcements: isolating announcement-day uncertainty from daily volatility using option prices."
+     ]
+    },
+    {
+     "h": "Empirical evidence: Implied volatility before and after scheduled events",
+     "t": [
+      "Patell and Wolfson showed that call option prices in the days leading up to and following the release of information exhibit systematic changes in Black-Scholes implied variance; meaning the market prices in the event risk prior to its occurrence.",
+      "Dubinsky et al. found that forecasted announcement-day uncertainty is economically large, varies over time, and contains information about future volatility. Gao, Xing, and Zhang also demonstrated that at-the-money straddles yield a highly significant average return of 3.34% starting 3 days prior to an earnings announcement, whereas straddles normally yield negative returns; their interpretation is that large investors underestimate uncertainty around the event.",
+      "McKinley formulates the event study framework as follows: if the market is rational, the effect of an event is instantly reflected in prices and can be measured by examining prices around the event. For oil, this means comparing meeting-day returns with expected normal-day returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: Separating meeting-day variance from normal-day variance",
+     "t": [
+      "Estimate normal daily volatility from a period without meetings (normal σ).",
+      "Read the average daily implied volatility of options whose maturity is after the meeting (implied σ) and count the number of trading days to maturity (N).",
+      "Meeting-day variance equals N × implied σ squared minus (N − 1) × normal σ squared; its square root is the \"expected event-day movement\", utilizing the exact separation logic applied by Dubinsky et al.",
+      "During periods when OPEC+ postpones a decision, such as the current situation extending to June 2027, the weight of scheduled event risk is lower and the weight of geopolitical shocks is higher; adjust the model to reflect this reality."
+     ]
+    },
+    {
+     "h": "Example using today's data: Implied event-day movement on Brent",
+     "t": [
+      "Step 1: Hypothetical inputs: N equals 10 trading days, average daily implied volatility is 2.12%, and normal daily volatility is 2%. Total variance is 44.94 and the variance of 9 normal days is 36.",
+      "Step 2: Event-day variance is 8.94, whose square root is approximately 3% (since 3 × 3 equals 9). This means the expected meeting-day movement is 1.5 times a normal day, and its share of total variance is 19.9%.",
+      "Step 3: Apply this movement to Brent at USD 93.9: one event-day standard deviation is USD 2.817, and the one-standard-deviation band extends from USD 91.08 to USD 96.72.",
+      "Step 4: Compare with reality. Brent's rebound from USD 82.61 to USD 90.02 during the week of the tanker attacks was USD 7.41 or 8.97%; approximately three times the model's one-standard-deviation movement. This gap indicates that geopolitical event risk was underestimated in this hypothetical model.",
+      "Step 5: Hypothetical position sizing: With a USD 10,000 account and 1% risk, the maximum loss is USD 100. If the stop-loss is twice the normal volatility (4%), the notional value is USD 2,500; if it is twice the event-day movement (6%), it decreases to USD 1,666.67."
+     ]
+    },
+    {
+     "h": "Execution risk and pitfalls to avoid",
+     "t": [
+      "The variance separation model only measures scheduled event risks. A shock like the tanker attacks is not on any calendar and, as the example showed, can generate movement multiple times the model's estimate.",
+      "Postponing the OPEC+ decision does not mean eliminating risk; the clause \"or earlier if market conditions warrant\" implies that an emergency meeting is always possible.",
+      "Gao et al.'s finding on straddles comes from the equity market, and transferring it to oil requires independent testing; furthermore, combining supply and demand shocks, according to Kilian, renders relationships unstable. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the date of the next OPEC+ meeting and the possibility of an emergency meeting on the calendar.",
+    "Estimate normal daily volatility from a non-event period.",
+    "Extract event-day variance from the implied volatility of maturities following the meeting.",
+    "Identify the type of shock (supply, aggregate demand, or oil-specific demand) before interpreting price movement.",
+    "Adjust position sizing using the expected event-day movement rather than normal volatility."
+   ],
+   "mistakes": [
+    "Using simple historical volatility that smooths out the meeting-day jump into the average of normal days.",
+    "Equating every oil price jump with OPEC supply news.",
+    "Assuming that the market always fully prices in event risk, whereas straddle evidence suggests otherwise.",
+    "Ignoring unscheduled geopolitical risks during periods of fixed production policy."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "The component of price uncertainty that is released as a jump at the specific time of an event, such as an OPEC meeting."
+    ],
+    [
+     "Oil Supply News Shock",
+     "Changes in market expectations regarding future oil supply, which Kilian identified using high-frequency OPEC announcement data."
+    ],
+    [
+     "Event Study",
+     "A method for measuring the impact of an event by comparing returns around it with expected returns."
+    ],
+    [
+     "Implied Volatility",
+     "Volatility extracted from option prices that reflects the market's expectation of future uncertainty."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1641,5 +1730,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:27+00:00"
+  }
  }
 }

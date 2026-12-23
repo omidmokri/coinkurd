@@ -405,6 +405,174 @@
      "افشای دیرهنگام بخشی از دارایی‌ها از طریق اصلاحیهٔ فرم 13F."
     ]
    ]
+  },
+  "en": {
+   "title": "Mimicking 13F Fund Reports: Returns After the 45-Day Disclosure Delay",
+   "dek": "Understand what portion of a fund's skill is transferred to a mimic, given the 45-day Form 13F delay and incomplete asset disclosure; with evidence from mimic funds and hidden assets, and a calculation of information age and the cost of staleness based on this week's data.",
+   "sections": [
+    {
+     "h": "Context: A September 30 snapshot in a market that changed since mid-November",
+     "t": [
+      "The Q3 2026 13F reports show fund assets as of the end of September and were published at most 45 days after the quarter's end. However, the market changed thereafter: margin debt fell by $87.6 billion in November, the largest one-month dollar decline in FINRA records, the PHLX Semiconductor Sector Index fell 17.1%, and according to BeInCrypto, hedge funds rotated out of tech stocks.",
+      "On December 21, the Nasdaq 100 closed at 27897.92 with a one-year return of 11.51%, while Nvidia, closing at $141.44, has a one-year return of -18.78%. The S&P 500 also recorded 7349.16 points and a weekly growth of 5.22%.",
+      "The question of this quantitative article is: for someone mimicking a fund's portfolio based on a 13F, what portion of that fund's skill is actually captured after the disclosure delay?"
+     ]
+    },
+    {
+     "h": "Concept: 13F, the 45-day delay, and information staleness",
+     "t": [
+      "Managers with investment discretion over $100 million or more in section 13(f) securities must file Form 13F within 45 days after the end of each calendar quarter. This form shows the number of shares at the \"quarter end\" and primarily includes exchange-traded stocks; open-end fund shares are not included.",
+      "Therefore, mimicking a 13F has three structural limitations: it is a snapshot, not a movie of trades; it arrives with a delay; and it shows only the disclosed portion of the portfolio. Short positions and many other instruments are not visible, and a portion of assets may be disclosed later via confidential treatment requests.",
+      "Define the \"cost of delay\" as follows: the difference between the fund's actual portfolio return from the quarter-end date and the mimic portfolio's return from the publication date. If the fund's informational advantage is consumed within those few weeks, the mimic receives nothing but risk."
+     ]
+    },
+    {
+     "h": "Research Evidence: Mimic funds and hidden assets",
+     "t": [
+      "Frank, Poterba, Shackelford, and Shoven (2004) in the Journal of Law and Economics constructed hypothetical \"mimic\" funds that purchased the disclosed assets of active funds immediately after disclosure. Active funds had higher returns before fees, but after fees, mimic funds achieved returns that were statistically indistinguishable and potentially higher. Their sample consisted of high-cost funds from the 1990s.",
+      "Agarwal, Jiang, Tang, and Yang (2013) in the Journal of Finance showed that assets which hedge funds disclose with a delay via Form 13F amendments have superior performance for up to 12 months. This means the most valuable part of the information is exactly what is not seen in a standard 13F and to which the mimic has no access.",
+      "The sum of these two findings: mimicking can eliminate management fees, but the best ideas are either hidden or arrive with a delay. The net result depends on the original fund's cost and the speed at which information becomes stale."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing the value of a 13F before mimicking",
+     "t": [
+      "Calculate the information age: the number of days from the quarter-end to today, not to the publication date.",
+      "Assess market changes after the quarter-end; if the relevant index or the portfolio's dominant industry has moved significantly since then, the reported weights are no longer representative of current risk.",
+      "Consider the hidden portion: confidential treatment requests and subsequent amendments mean the 13F picture is incomplete.",
+      "Consider mimicking only for funds with low turnover and long holding horizons; for high-turnover strategies, the quarter-end snapshot is stale by the time of publication.",
+      "Compare your costs with the original fund's costs; the mimic's advantage in the evidence of Frank et al. came from the difference in costs."
+     ]
+    },
+    {
+     "h": "Example using today's data: Information age, the Nvidia gap, and the cost of staleness",
+     "t": [
+      "Step 1, information age: The end of Q3 is September 30. By December 23, with 31 days in October, 30 days in November, and 23 days in December, the 13F snapshot is about 84 days old; meaning even after the 45-day deadline, another 39 days have passed.",
+      "Step 2, the one-year gap between Nvidia and Nasdaq 100: -18.78 minus 11.51 equals -30.29 percentage points. A mimic portfolio that has copied a large share of a popular fund name could take such a hit relative to the index.",
+      "Step 3, the impact of an industry decline: A hypothetical $10,000 account with ten equal positions has $1,000 in each name. If one of them, like the semiconductor index, falls 17.1% in November, the loss is $171 or 1.71% of the total account.",
+      "Step 4, the logic of Frank et al. with hypothetical numbers: If an active fund's gross alpha is 2% and its cost is 1.5%, its net is 0.5%. A mimic who, due to the delay, captures only half the alpha (1%) but has a cost of 0.3%, has a net of 0.7%. The advantage comes from cost, not from information discovery."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The quarter-end snapshot may have changed before publication; the $87.6 billion decline in margin debt in November showed that leveraged positions can be closed in a few weeks.",
+      "13F does not show short and hedging positions; one-sided mimicking of a long-short fund's portfolio can create entirely different risk.",
+      "The most popular 13F names are usually common among mimics, and when exiting simultaneously, selling pressure becomes concentrated. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the information age from the quarter-end to today.",
+    "Examine the movement of the portfolio's dominant industry after the quarter-end.",
+    "Follow the fund's amendments and confidential treatment requests.",
+    "Assess the original fund's turnover and holding horizon.",
+    "Compare the cost of executing the mimicry with the original fund's cost."
+   ],
+   "mistakes": [
+    "Assuming the 13F is the fund's portfolio today.",
+    "Ignoring short positions and instruments outside of 13F.",
+    "Mimicking high-turnover funds with a quarterly snapshot.",
+    "Focusing on a few popular names common among all mimics."
+   ],
+   "terms": [
+    [
+     "Form 13F",
+     "Quarterly report of assets of managers with discretion over at least $100 million in section 13(f) securities."
+    ],
+    [
+     "Copycat Fund",
+     "A portfolio that replicates the disclosed assets of an active fund after disclosure."
+    ],
+    [
+     "Confidential Treatment",
+     "Late disclosure of a portion of assets via a Form 13F amendment."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دووپاتکردنەوەی ڕاپۆرتەکانی 13Fی سندووقەکان: قازانجی دوای دواکەوتنی 45 ڕۆژەی ئاشکراکردن",
+   "dek": "تێبگە لەوەی کە دواکەوتنی 45 ڕۆژەی فۆرمی 13F و ئاشکراکردنی ناتەواوی سەرمایەکان، چ بەشێک لە شارەزایی سندووقەکان دەگەیەنێتە دووپاتکەرەوە؛ لەگەڵ بەڵگەی سندووقە دووپاتکەرەوەکان و سەرمایە شاردراوەکان، و ژماردنی تەمەنی زانیاری و تێچووی کۆنبوون لەسەر داتای ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: وێنەی 30ی سێپتەمبەر لە بازاڕێکدا کە لە نیوەی نۆڤەمبەرەوە گۆڕاوە",
+     "t": [
+      "ڕاپۆرتەکانی 13Fی وەرزی سێیەمی 2026 سەرمایەی سندووقەکان لە کۆتایی سێپتەمبەر نیشان دەدەن و بەرزترین ماوەی 45 ڕۆژ دوای کۆتایی وەرز بڵاوکراونەتەوە. بەڵام بازاڕ دوای ئەوە گۆڕا: قەرزی مارجین لە نۆڤەمبەردا 87.6 ملیار دۆلار کەمی کرد، کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی فینرا، پێوەرەی نیمچەگەیەنەری PHLX 17.1٪ دابەزی و بەپێی ڕاپۆرتی BeInCrypto سندووقەکانی پاراستنی مەترسی (Hedge Funds) پشتیان لە پشکەکانی تەکنەلۆژیا کرد.",
+      "لە 21ی دیسەمبەردا ناسداک 100 لەسەر 27897.92 داخرا و قازانجی ساڵانەکەی 11.51٪ە، لە کاتێکدا ئێنڤیدیا بە داخستنی 141.44 دۆلار قازانجی ساڵانەی −18.78٪ی هەیە. S&P 500یش 7349.16 خاڵ و گەشەی هەفتانەی 5.22٪ی تۆمار کرد.",
+      "پرسیاری ئەم وتارە چەندێتییە (Quantitative): کەسێک کە پۆرتفۆلیۆی سندووقێک لەسەر بنەمای 13F دووپات دەکاتەوە، دوای دواکەوتنی ئاشکراکردن چ بەشێک لە شارەزایی ئەو سندووقە بە ڕاستی بەدەست دەهێنێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: 13F، دواکەوتنی 45 ڕۆژە و کۆنبوونی زانیاری",
+     "t": [
+      "بەڕێوەبەرانێک کە لەسەر 100 ملیۆن دۆلار یان زیاتر لە سەرمایەی بەشی 13(f) دەسەڵاتی وەبەرهێنانیان هەیە، دەبێت لە ماوەی 45 ڕۆژ دوای کۆتایی هەر وەرزێکی ساڵنامەیی فۆرمی 13F تۆمار بکەن. ئەم فۆرمە ژمارەی پشکەکان لە «کۆتایی وەرز» نیشان دەدات و بە پلەی یەکەم پشکە قبوڵکراوەکانی بۆرسە لەخۆ دەگرێت؛ پشکی سندووقە کراوەکان لەوێدا نین.",
+      "کەواتە دووپاتکردنەوەی 13F سێ سنووردارێتیی پێکهاتەیی هەیە: وێنەی ساتێکە نەک فیلمی مامەڵەکان؛ بە دواکەوتن دەگات؛ و تەنیا ئەو بەشەی پۆرتفۆلیۆ نیشان دەدات کە ئاشکرا کراوە. پێگەکانی فرۆشتنی قەرزکراو (Short positions) و زۆرێک لە ئامرازەکانی تر لەوێدا نابینرێن و بەشێک لە سەرمایەکانیش دەکرێت بە داواکاری نهێنی پاراستن، درەنگتر ئاشکرا بکرێن.",
+      "«تێچووی دواکەوتن» بەم شێوەیە پێناسە بکە: جیاوازی قازانجی پۆرتفۆلیۆی ڕاستەقینەی سندووق لە ڕێکەوتی کۆتایی وەرز لەگەڵ قازانجی پۆرتفۆلیۆی دووپاتکەرەوە لە ڕێکەوتی بڵاوکردنەوە. ئەگەر سوودی زانیاریی سندووقەکە لە هەمان چەند هەفتەدا بەکار بێت، دووپاتکەرەوە هیچ شتێک جگە لە مەترسی بەدەست ناهێنێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: سندووقە دووپاتکەرەوەکان و سەرمایە شاردراوەکان",
+     "t": [
+      "فرانک، پۆتەربا، شەکلفۆرد و شوون (2004) لە Journal of Law and Economicsدا سندووقی «دووپاتکەرەوە»ی گریمانەییان دروست کرد کە سەرمایە ئاشکراکراوەکانی سندووقە چالاکەکانیان دەستبەجێ دوای ئاشکراکردن دەکڕی. سندووقە چالاکەکان پێش لێدەرکردنی تێچوو قازانجی زیاتریان هەبوو، بەڵام دوای لێدەرکردنی تێچوو، سندووقە دووپاتکەرەوەکان قازانجێکیان بەدەستهێنا کە لە ڕووی ئامارییەوە جیاواز نەبوو و ڕەنگە بەرزتریش بووبێت. نموونەکەیان سندووقە تێچوو بەرزەکانی دەیەی 1990 بوو.",
+      "ئاگاریوال، جیانگ، تانگ و یانگ (2013) لە Journal of Financeدا نیشانیان دا ئەو سەرمایانەی کە سندووقەکانی پاراستنی مەترسی بە چاکسازیی فۆرمی 13F و بە دواکەوتن ئاشکرایان دەکەن، ئەنجامی باشتریان تا 12 مانگ هەیە. واتە ئەو بەشە بەنرخترەی زانیاری هەر ئەوەیە کە لە 13Fی ئاساییدا نابینرێت و دووپاتکەرەوە دەستی پێی ناگات.",
+      "کۆی ئەم دوو دۆزینەوەیە: دووپاتکردنەوە دەتوانێت تێچووی کرێ بسڕێتەوە، بەڵام باشترین بیرۆکەکان یان شاردراوەن یان بە دواکەوتن دەگەن. ئەنجامی کۆتایی بە تێچووی سندووقی سەرەکی و خێرایی کۆنبوونی زانیارییەکانەوە بەندە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی بەهای 13Fێک پێش دووپاتکردنەوە",
+     "t": [
+      "تەمەنی زانیاری بژمێرە: ڕۆژەکانی نێوان کۆتایی وەرز تا ئەمڕۆ، نەک تا ڕێکەوتی بڵاوکردنەوە.",
+      "گۆڕانکارییەکانی بازاڕ دوای کۆتایی وەرز بپێوە؛ ئەگەر پێوەرێکی پەیوەندیدار یان پیشەسازییەکی زاڵی پۆرتفۆلیۆ دوای ئەوە جووڵەیەکی گەورەی هەبووبێت، کێشە ڕاپۆرتکراوەکان چیتر نوێنەری مەترسی ئێستا نین.",
+      "بەشی شاردراوە لەبەرچاو بگرە: داواکاری نهێنی پاراستن و چاکسازییە دواترەکان واتە وێنەی 13F ناتەواوە.",
+      "دووپاتکردنەوە تەنیا بۆ سندووقێک بە سووڕی مامەڵەی نزم و ئاسۆی مانەوەی درێژ بە مانادار بزانە؛ بۆ ستراتیژییە سووڕ خێراکان، وێنەی کۆتایی وەرز لە کاتی بڵاوکردنەوەدا کۆنە.",
+      "تێچووی خۆت لەگەڵ تێچووی سندووقی سەرەکی بەراورد بکە؛ سوودی دووپاتکەرەوە لە بەڵگەی فرانک و هاوکاران لە جیاوازی تێچووەوە دەهات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تەمەنی زانیاری، کەلێنی ئێنڤیدیا و تێچووی کۆنبوون",
+     "t": [
+      "هەنگاوی 1، تەمەنی زانیاری: کۆتایی وەرزی سێیەم 30ی سێپتەمبەرە. تا 23ی دیسەمبەر، بە 31 ڕۆژی ئۆکتۆبەر، 30 ڕۆژی نۆڤەمبەر و 23 ڕۆژی دیسەمبەر، وێنەی 13F نزیکەی 84 ڕۆژ تەمەنی هەیە؛ واتە تەنانەت دوای وادەی 45 ڕۆژەش، 39 ڕۆژی تر تێپەڕیوە.",
+      "هەنگاوی 2، کەلێنی ساڵانەی ئێنڤیدیا و ناسداک 100: −18.78 کەمکردنەوەی 11.51 یەکسانە بە −30.29 یەکەی سەدی. پۆرتفۆلیۆی دووپاتکەرەوەیەک کە پشکێکی گەورەی لە ناوێکی بەناوبانگی سندووقەکان کۆپی کردبێت، دەتوانێت وەها جیاوازییەکی لەگەڵ پێوەرەکە هەبێت.",
+      "هەنگاوی 3، کاریگەری دابەزینێکی پیشەسازی: ژمێری گریمانەیی 10000 دۆلاری بە دە پێگەی یەکسان، 1000 دۆلاری لە هەر ناوێکدا هەیە. ئەگەر یەکێکیان وەک پێوەرەی نیمچەگەیەنەر لە نۆڤەمبەردا 17.1٪ دابەزێت، زیانەکە 171 دۆلار یان 1.71٪ی کۆی ژمێرەکەیە.",
+      "هەنگاوی 4، لۆژیکی فرانک و هاوکاران بە ژمارەی گریمانەیی: ئەگەر ئاڵفای پوختی سندووقی چالاک 2٪ و تێچووەکەی 1.5٪ بێت، پوختەکەی 0.5٪ە. دووپاتکەرەوەیەک کە بەهۆی دواکەوتنەوە تەنیا نیوەی ئاڵفاکە وەربگرێت (1٪) بەڵام تێچووەکەی 0.3٪ بێت، پوختەی 0.7٪ی هەیە. سوودەکە لە تێچووەوە دێت، نەک لە دۆزینەوەی زانیاری."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانێک کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "وێنەی کۆتایی وەرز ڕەنگە پێش بڵاوکردنەوە گۆڕابێت؛ کەمکردنەوەی 87.6 ملیار دۆلاری قەرزی مارجین لە نۆڤەمبەردا نیشانی دا پێگە قەرزکراوەکان دەتوانن لە چەند هەفتەیەکدا دابخرێن.",
+      "13F پێگەکانی فرۆشتن و پاراستن نیشان نادات؛ دووپاتکردنەوەی یەک لایەنە لە پۆرتفۆلیۆی سندووقێکی درێژ-کورت دەتوانێت مەترسییەکی تەواو جیاواز دروست بکات.",
+      "بەناوبانگترین ناوەکانی 13F بەزۆری لەنێوان دووپاتکەرەوەکاندا هاوبەشن و کاتی دەرچوونی هاوکات، فشاری فرۆشتن چڕ دەبێتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تەمەنی زانیاری لە کۆتایی وەرز تا ئەمڕۆ بژمێرە.",
+    "جووڵەی پیشەسازی زاڵی پۆرتفۆلیۆ دوای کۆتایی وەرز بپشکنە.",
+    "چاکسازییەکان و داواکارییە نهێنییەکانی سندووقەکە بەدواداچوون بکە.",
+    "سووڕی مامەڵە و ئاسۆی مانەوەی سندووقی سەرەکی بپێوە.",
+    "تێچووی جێبەجێکردنی دووپاتکردنەوە لەگەڵ تێچووی سندووقی سەرەکی بەراورد بکە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە 13F پۆرتفۆلیۆی ئەمڕۆی سندووقەکەیە.",
+    "پشتگوێخستنی پێگەکانی فرۆشتن و ئامرازەکانی دەرەوەی 13F.",
+    "دووپاتکردنەوە لە سندووقە سووڕ خێراکان بە وێنەی وەرزی.",
+    "چڕبوونەوە لەسەر چەند ناوێکی بەناوبانگی هاوبەش لەنێوان هەموو دووپاتکەرەوەکان."
+   ],
+   "terms": [
+    [
+     "Form 13F",
+     "ڕاپۆرتی وەرزیی سەرمایەی بەڕێوەبەرانی خاوەن دەسەڵات لەسەر لانیکەم 100 ملیۆن دۆلار لە سەرمایەی بەشی 13(f)."
+    ],
+    [
+     "Copycat Fund",
+     "پۆرتفۆلیۆیەک کە سەرمایە ئاشکراکراوەکانی سندووقێکی چالاک دوای ئاشکراکردن دووپات دەکاتەوە."
+    ],
+    [
+     "Confidential Treatment",
+     "ئاشکراکردنی درەنگوەختی بەشێک لە سەرمایەکان لە ڕێگەی چاکسازیی فۆرمی 13F."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2077,5 +2245,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:14+00:00"
+  }
  }
 }

@@ -400,6 +400,174 @@
      "جریان ارزی ناشی از تغییر نسبت پوشش نهادهای بزرگ که بر نرخ نقد و آتی اثر می‌گذارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Taiwanese Life Insurers and Hedging Pressure on the New Taiwan Dollar (TWD)",
+   "dek": "Understand how changes in the currency hedge ratio of Taiwanese life insurers, with approximately $500 billion in foreign assets, translate into buying or selling pressure on the New Taiwan Dollar; by calculating step-by-step the open position, cost of carry, and currency sensitivity following the December rate hike.",
+   "sections": [
+    {
+     "h": "Context: Rate Hikes in Taipei and the Still-Strong Dollar",
+     "t": [
+      "The Central Bank of Taiwan raised the policy rate by 12.5 bp in December to 2.125%; economic growth is projected at 7.08% and inflation at 2.02%. According to VT Markets on December 21, support for the USD/TWD pair is seen at 33 and 32.80, with resistance at 33.20 and 33.30, and this year's weakness in the TWD is attributed to profit-taking by foreign holders.",
+      "On the other hand, the Federal Reserve raised rates to the 4.00%–4.25% range on December 9. According to the site's data, the Dollar Index closed at 106.16 on December 21 with a one-year growth of 7.85%, and USD/JPY closed at 161.684. In Japan, life insurers sold 133 billion yen of foreign bonds in November; a sign that Asian insurers are rebalancing their dollar positions.",
+      "At the center of this equation is Taiwan's life insurance industry: with an estimated $500 billion in foreign assets according to Brad Setser at the CFR, and a net foreign currency position of about 15.2 trillion TWD, equivalent to approximately $483 billion, as written by Crypto Briefing."
+     ]
+    },
+    {
+     "h": "Concept: Hedge Ratio and \"Hedging Pressure\" on the Exchange Rate",
+     "t": [
+      "A Taiwanese life insurer has long-term liabilities in TWD and buys dollar bonds for higher yields. It hedges a portion of this currency risk using currency swaps and non-deliverable forwards (NDFs). The Hedge Ratio is the hedged share of foreign assets, and the remainder is the \"open position.\"",
+      "Hedging Pressure comes from changes in this ratio: an increase in the hedge ratio means selling dollars forward; the counterparty bank sells spot dollars to close its risk, strengthening the TWD. A decrease in the hedge ratio has the opposite effect but increases the open position. Setser estimated that the hedge ratio of large insurers fell from 61% to 52% in 2025, while it was about 70% before COVID.",
+      "The cost of hedging is approximately equal to the interest rate differential of the two currencies plus the cross-currency basis. Crypto Briefing reported that the industry's cumulative hedging cost from 2019 to 2025 reached 1.6 trillion TWD, exceeding the total net profit of 1.4 trillion TWD in the same period; a strong incentive to reduce hedging."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Hedging Channel and Violation of Covered Interest Parity",
+     "t": [
+      "Liao and Zhang in the Review of Financial Studies (2025) proposed the \"hedging channel\": investors increase currency hedging in periods of financial stress relative to their country's net foreign asset position, and this behavior, combined with financial intermediation constraints, explains the link between external imbalances and spot and forward rate volatility; Taiwan, with its large surplus, is a classic example of this mechanism.",
+      "Borio et al. in the BIS Quarterly Review (2016) attributed the violation of covered interest parity to the combination of hedging demand and arbitrage constraints: a 1% increase in the Libor-OIS spread combined with 1% more hedging demand was associated with a 45 bp widening of the 3-month yen-dollar basis, and the hedge ratio of Japanese life insurers on dollar bonds was about 60% to 70%.",
+      "Du, Tepper, and Verdelhan (2018) showed that these deviations are large, persistent, and systematic, and are more severe at the end of quarters when contracts appear on bank balance sheets. Avdjiev et al. (2019) found a tripartite relationship: a stronger dollar is associated with larger deviations from parity and a reduction in cross-border dollar lending. Campbell et al. (2010) also showed that the risk-minimizing strategy for a global bond investor is close to full hedging.",
+      "“Arbitrage shows that one thing ultimately has one price; wherever two prices exist, sooner or later someone closes the gap.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Hedging Pressure in Four Variables",
+     "t": [
+      "Record the volume of base foreign assets and the current hedge ratio from regulatory statistics or credible estimates and calculate the open position.",
+      "Express the effect of a hypothetical change in the hedge ratio in dollars and compare it with structural flows such as the current account surplus.",
+      "Approximate the annual cost of hedging from the interest rate differential and monitor the cross-currency basis separately, especially at the end of the quarter.",
+      "Calculate the sensitivity of the open position to each unit change in USD/TWD to clarify the insurers' incentive to change hedging at different exchange rate levels."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Open Position, Potential Pressure, and Cost of Carry",
+     "t": [
+      "Step 1, Open Position: With $500 billion in foreign assets and a 52% hedge ratio, the open position is $240 billion; close to Setser's $230–$235 billion estimate. The hedged volume is $260 billion.",
+      "Step 2, Potential Pressure: A return of the hedge ratio from 52% to 61% means selling $45 billion forward; this figure is 30% of Taiwan's $150 billion current account surplus and shows why the decision of a few insurers can overshadow a year's worth of currency flows.",
+      "Step 3, Cost of Carry: The median of the Fed's range is 4.125%, and its difference with Taiwan's 2.125% rate is 2 percentage points. Excluding the cross-currency basis, hedging $260 billion costs about $5.2 billion annually; the projected annual savings from accounting reforms, $2.9 billion, is about 55.77% of this figure.",
+      "Step 4, Currency Sensitivity: At the level of 33 TWD per dollar, a 1-unit decrease in USD/TWD is a 3.03% strengthening of the TWD, and it reduces the value of the $240 billion open position by about $7.27 billion in local currency. The move from 33 to the 32.80 support alone is 0.61%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Asset and hedge ratio figures are external estimates and sources differ (500 billion vs. 483 billion dollars, 52 vs. 50.23 percent); every analysis must report the range of estimates.",
+      "The cost of carry in Step 3 ignores the cross-currency basis; the basis widens at the end of the quarter and during periods of a strong dollar, changing the actual cost.",
+      "Hedging pressure is one of several forces affecting the TWD, and foreign capital flows, central bank intervention, and the semiconductor trade surplus can neutralize it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the hedge ratio and open position of insurers from several sources.",
+    "Convert the change in the hedge ratio into the dollar volume of forward sales or purchases.",
+    "Update the policy rate differential of the two central banks after each meeting.",
+    "Monitor the cross-currency basis, especially at the end of the quarter.",
+    "Calculate the sensitivity of the open position at key USD/TWD levels."
+   ],
+   "mistakes": [
+    "Equating the cost of hedging with the rate differential and ignoring the cross-currency basis.",
+    "Attributing every TWD move to insurers and forgetting foreign flows.",
+    "Using a single foreign asset estimate without an error range.",
+    "Ignoring the link between a strong dollar and the widening of deviations from interest parity."
+   ],
+   "terms": [
+    [
+     "Hedge Ratio",
+     "The share of foreign assets that has been hedged against exchange rate risk using swaps or forward contracts."
+    ],
+    [
+     "Cross-Currency Basis",
+     "Deviation from covered interest parity; the additional cost of receiving dollars through currency swaps."
+    ],
+    [
+     "Hedging Pressure",
+     "Currency flow resulting from the change in the hedge ratio of large institutions that affects spot and forward rates."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بیمەگرانی تەمەنی تایوان و پەستانی هێجینگ لەسەر دۆلاری تایوانی (TWD)",
+   "dek": "تێبگەن کە چۆن گۆڕانی ڕێژەی پۆشینی مەترسیی دراوی بیمەگرانی تەمەنی تایوان، بە نزیکەی 500 ملیار دۆلار سەروەت و سامانی دراوی، دەبێتە پەستانی کڕین یان فرۆشتنی دۆلاری تایوانی؛ بە هەژمارکردنی هەنگاو بە هەنگاوی پێگەی کراوە، تێچووی هەڵگرتن و هەستیاریی دراوی دوای بەرزبوونەوەی ڕێژەی سوود لە مانگی دیسەمبەردا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سوود لە تایپێ و دۆلارێک کە هێشتا بەهێزە",
+     "t": [
+      "بانکی ناوەندیی تایوان لە دیسەمبەردا ڕێژەی سیاسەتی دراویی 12.5 خاڵی بنەڕەتی بەرز کردەوە و گەیاندیە 2.125٪؛ پێشبینی گەشەی ئابووری 7.08٪ و هەڵاوسان 2.02٪ە. بەپێی ڕاپۆرتی VT Markets لە 21ی دیسەمبەر، پاڵپشتیی جووتدراوی دۆلاری ئەمریکی بەرامبەر دۆلاری تایوانی (USD/TWD) لە 33 و 32.80 و بەرگرییەکەی لە 33.20 و 33.30 دەبینرێت و لاوازیی ئەمساڵی دۆلاری تایوانی بۆ قازانجکردنی خاوەنە بیانییەکان دەگەڕێندرێتەوە.",
+      "لە لایەکی دیکەوە، فیدراڵ ڕیزێڤ لە 9ی دیسەمبەردا ڕێژەی سوودی گەیاندە مەودای 4.00 بۆ 4.25٪. بەپێی داتاکانی ماڵپەڕەکە، شاخصی دۆلار لە 21ی دیسەمبەر لەسەر 106.16 بە گەشەی ساڵانەی 7.85٪ و USD/JPY لەسەر 161.684 داخرا. لە ژاپۆنیش بیمەگرانی تەمەن لە نۆڤەمبەردا 133 ملیار یەن قەواڵەی بیانییان فرۆشت؛ نیشانەیەک لەوەی کە بیمەگرانی ئاسیایی خەریکی ڕێکخستنەوەی پێگەی دۆلاری خۆیانن.",
+      "لە چەقی ئەم هاوکێشەیەدا پیشەسازیی بیمەی تەمەنی تایوان جێگیرە: بە مەزەندەی Brad Setser لە CFR، نزیکەی 500 ملیار دۆلار سەروەت و سامانی دراوی، و بە نووسینی Crypto Briefing، پوختەی پێگەی دراوی نزیکەی 15.2 تریلیۆن دۆلاری تایوانییە کە دەکاتە نزیکەی 483 ملیار دۆلار."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی پۆشینی مەترسی و «پەستانی هێجینگ» لەسەر نرخی دراو",
+     "t": [
+      "بیمەگرێکی تەمەنی تایوانی پابەندبوونی درێژخایەنی بە دۆلاری تایوانی هەیە و بۆ قازانجی زیاتر قەواڵەی دۆلاری دەکڕێت. بەشێک لەم مەترسییە دراوییە بە سووپی دراوی و گرێبەستەکانی داهاتوو بەبێ ڕادەستکردن (NDF) پۆشین دەکات. ڕێژەی پۆشین (Hedge Ratio) ئەو بەشەیە لە سەروەت و سامانی دراوی کە پۆشراوە و ئەوەی دیکەی «پێگەی کراوە»یە.",
+      "پەستانی هێجینگ (Hedging Pressure) لە گۆڕانی ئەم ڕێژەیەوە دێت: بەرزبوونەوەی ڕێژەی پۆشین واتە فرۆشتنی دۆلار لە داهاتوودا؛ بانکی لایەنی مامەڵە بۆ داخستنی مەترسییەکەی خۆی دۆلاری نەقد دەفرۆشێت و دۆلاری تایوانی بەهێز دەکات. دابەزینی ڕێژەی پۆشین کاریگەریی پێچەوانەی هەیە بەڵام پێگەی کراوە گەورەتر دەکات. Setser مەزەندەی کرد ڕێژەی پۆشینی بیمەگرانی گەورە لە 2025 لە 61 بۆ 52٪ دابەزی، لە کاتێکدا پێش کۆرۆنا نزیکەی 70٪ بوو.",
+      "تێچووی پۆشین بە نزیکەیی یەکسانە بە جیاوازیی ڕێژەی سوودی دوو دراوەکە لەگەڵ بنەمای دراوی (Cross-Currency Basis). Crypto Briefing ڕایگەیاند تێچووی کۆکراوەی پۆشینی پیشەسازییەکە لە 2019 بۆ 2025 گەیشتە 1.6 تریلیۆن دۆلاری تایوانی، زیاتر لە کۆی قازانجی پوختی 1.4 تریلیۆنی هەمان ماوە؛ هاندەرێکی بەهێز بۆ کەمکردنەوەی پۆشین."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کەناڵی هێجینگ و پێشێلکردنی یەکسانیی سوودی پۆشراو",
+     "t": [
+      "Liao و Zhang لە Review of Financial Studies (2025) «کەناڵی هێجینگ»یان پێشنیار کرد: وەبەرهێنەران لە سەردەمانی تەنگژەی داراییدا پۆشینی دراوی بە ڕێژەی پوختی سەروەت و سامانی بیانیی وڵاتەکەیان زیاد دەکەن و ئەم ڕەفتارە، لەگەڵ سنوورداربوونی نێوەندگیریی دارایی، پەیوەندیی نایەکسانییە دەرەکییەکان بە گۆڕانکاریی نرخی نەقد و داهاتوو ڕوون دەکاتەوە؛ تایوان بە زیادەی گەورە، نموونەی کلاسیکی ئەم میکانیزمەیە.",
+      "Borio و هاوکاران لە ڕاپۆرتی وەرزیی BIS (2016) پێشێلکردنی یەکسانیی سوودی پۆشراویان بە ئەنجامی تێکەڵەی داواکاریی پۆشین و سنوورداربوونی ئاربیتراژ زانی: بەرزبوونەوەی 1٪ی سپێرێدی Libor-OIS لەگەڵ 1٪ داواکاریی پۆشینی زیاتر لەگەڵ بنەمای سێ مانگەی یەن بۆ دۆلار نزیکەی 45 خاڵی بنەڕەتی فراوانتر بوو، و ڕێژەی پۆشینی بیمەگرانی تەمەنی ژاپۆنی لەسەر قەواڵە دۆلارییەکان نزیکەی 60 بۆ 70٪ بوو.",
+      "Du، Tepper و Verdelhan (2018) نیشانیاندا ئەم لادانانە گەورە، بەردەوام و سیستەماتیکن و لە کۆتایی وەرزەکاندا کە گرێبەستەکان لە باڵانس شیت (ترازنامە)ی بانکەکاندا دەردەکەون توندترن. Avdjiev و هاوکاران (2019) پەیوەندییەکی سێ لایەنەیان دۆزییەوە: دۆلاری بەهێزتر لەگەڵ لادانی گەورەتر لە یەکسانی و کەمبوونەوەی قەرزدانی دۆلاریی سنووربەزێن هاوڕێیە. Campbell و هاوکاران (2010)یش نیشانیاندا ستراتیژیی کەمکەرەوەی مەترسی بۆ وەبەرهێنەری جیهانیی قەواڵەکان نزیکە لە پۆشینی تەواو.",
+      "«ئاربیتراژ پیشانی دەدات کە نرخی یەک شت لە کۆتاییدا یەکە؛ هەر کوێ دوو نرخ هەبێت، زوو یان درەنگ کەسێک ئەو بۆشاییە دادەخات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی پەستانی هێجینگ لە چوار گۆڕاندا",
+     "t": [
+      "قەبارەی سەروەت و سامانی دراوی بنەڕەتی و ڕێژەی پۆشینی ئێستا لە ئاماری دەزگای چاودێر یان مەزەندە متمانەپێکراوەکان تۆمار بکەن و پێگەی کراوە هەژمار بکەن.",
+      "کاریگەریی گۆڕانی گریمانەیی ڕێژەی پۆشین بە دۆلار دەرببڕن و لەگەڵ ڕۆیشتنە پێکهاتەییەکان وەک زیادەی حیسابی جاری بەراورد بکەن.",
+      "تێچووی ساڵانەی پۆشین لە جیاوازیی ڕێژەی سوودەوە مەزەندە بکەن و بنەمای دراوی بە جیا چاودێری بکەن، بەتایبەت لە کۆتایی وەرزدا.",
+      "هەستیاریی پێگەی کراوە بەرامبەر هەر یەکە گۆڕانی USD/TWD هەژمار بکەن تا هاندەری بیمەگران بۆ گۆڕانی پۆشین لە ئاستە جیاوازەکانی نرخی دراودا ڕوون ببێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێگەی کراوە، پەستانی ئەگەری و تێچووی هەڵگرتن",
+     "t": [
+      "هەنگاوی 1، پێگەی کراوە: بە سەروەت و سامانی دراوی 500 ملیار دۆلار و ڕێژەی پۆشینی 52٪، پێگەی کراوە 240 ملیار دۆلارە؛ نزیک لە مەزەندەی 230 بۆ 235 ملیار دۆلاری Setser. قەبارەی پۆشراو 260 ملیار دۆلارە.",
+      "هەنگاوی 2، پەستانی ئەگەری: گەڕانەوەی ڕێژەی پۆشین لە 52 بۆ 61٪ واتە فرۆشتنی داهاتووی 45 ملیار دۆلار؛ ئەم ژمارەیە 30٪ی زیادەی حیسابی جاری 150 ملیار دۆلاریی تایوانە و نیشان دەدات بۆچی بڕیاری چەند بیمەگرێک دەتوانێت ڕۆیشتنی دراوی ساڵێک بخاتە ژێر کاریگەرییەوە.",
+      "هەنگاوی 3، تێچووی هەڵگرتن: ناوەندی مەودای فیدراڵ ڕیزێڤ 4.125٪ە و جیاوازییەکەی لەگەڵ ڕێژەی 2.125٪ی تایوان 2 یەکەی سەدییە. بەبێ هەژمارکردنی بنەمای دراوی، پۆشینی 260 ملیار دۆلار ساڵانە نزیکەی 5.2 ملیار دۆلار تێچووی هەیە؛ پاشەکەوتی ساڵانەی پێشبینیکراوی چاکسازییە ژمێریارییەکان، 2.9 ملیار دۆلار، نزیکەی 55.77٪ی ئەم ژمارەیەیە.",
+      "هەنگاوی 4، هەستیاریی دراوی: لە ئاستی 33 دۆلاری تایوانی بەرامبەر هەر دۆلارێک، دابەزینی 1 یەکەی USD/TWD بە واتای بەهێزبوونی 3.03٪ی دۆلاری تایوانییە و بەهای پێگەی کراوەی 240 ملیاری نزیکەی 7.27 ملیار دۆلار بە دراوی ناوخۆیی کەم دەکاتەوە. جووڵە لە 33 بۆ پاڵپشتیی 32.80 بە تەنیا 0.61٪ە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ژمارەکانی سەروەت و سامان و ڕێژەی پۆشین مەزەندەی دەرەکین و سەرچاوەکان جیاوازییان هەیە (500 ملیار بەرامبەر 483 ملیار دۆلار، 52 بەرامبەر 50.23٪)؛ هەر شیکارییەک دەبێت مەودای مەزەندەکان ڕاپۆرت بکات.",
+      "تێچووی هەڵگرتن لە هەنگاوی 3دا بنەمای دراوی لەبەرچاو ناگرێت؛ بنەما لە کۆتایی وەرز و لە سەردەمانی دۆلاری بەهێزدا فراوانتر دەبێت و تێچووی ڕاستەقینە دەگۆڕێت.",
+      "پەستانی هێجینگ یەکێکە لە چەند هێزێکی کاریگەر لەسەر دۆلاری تایوانی و ڕۆیشتنی سەرمایەی بیانی، دەستێوەردانی بانکی ناوەندی و زیادەی بازرگانیی نیمچەگەیەنەرەکان دەتوانن پووچەڵی بکەنەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی پۆشین و پێگەی کراوەی بیمەگران لە چەند سەرچاوەیەک تۆمار بکەن.",
+    "گۆڕانی ڕێژەی پۆشین بگۆڕن بۆ قەبارەی دۆلاریی فرۆشتن یان کڕینی داهاتوو.",
+    "جیاوازیی ڕێژەی سیاسەتی دوو بانکی ناوەندی دوای هەر دانیشتنێک نوێ بکەنەوە.",
+    "بنەمای دراوی بەتایبەت لە کۆتایی وەرزدا چاودێری بکەن.",
+    "هەستیاریی پێگەی کراوە لە ئاستە سەرەکییەکانی USD/TWD هەژمار بکەن."
+   ],
+   "mistakes": [
+    "یەکخستنی تێچووی پۆشین لەگەڵ جیاوازیی ڕێژەی سوود و لەبەرچاونەگرتنی بنەمای دراوی.",
+    "پاڵدانی هەر جووڵەیەکی دۆلاری تایوانی بۆ بیمەگران و لەبیرکردنی ڕۆیشتنە بیانییەکان.",
+    "بەکارهێنانی یەک مەزەندەی تاکەکەسیی سەروەت و سامانی دراوی بەبێ مەودای هەڵە.",
+    "لەبەرچاونەگرتنی پەیوەندیی دۆلاری بەهێز لەگەڵ فراوانبوونی لادان لە یەکسانیی سوود."
+   ],
+   "terms": [
+    [
+     "Hedge Ratio",
+     "بەشی سەروەت و سامانی دراوی کە بە سووپ یان گرێبەستی داهاتوو بەرامبەر مەترسیی نرخی دراو پۆشراوە."
+    ],
+    [
+     "Cross-Currency Basis",
+     "لادان لە یەکسانیی سوودی پۆشراو؛ تێچووی زیادەی وەرگرتنی دۆلار لە ڕێگەی سووپی دراوی."
+    ],
+    [
+     "Hedging Pressure",
+     "ڕۆیشتنی دراوی بەهۆی گۆڕانی ڕێژەی پۆشینی دامەزراوە گەورەکان کە کاریگەری لەسەر نرخی نەقد و داهاتوو دادەنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1613,5 +1781,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:25+00:00"
+  }
  }
 }

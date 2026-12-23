@@ -424,6 +424,180 @@
      "بخشی از اسپرد اعتباری که با ریسک نکول مورد انتظار توضیح داده نمی‌شود و ظرفیت ریسک‌پذیری بخش مالی را بازتاب می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Stock movement prediction models based on CDS changes and credit spreads",
+   "dek": "Theoretical and practical guide: Learn how to convert Credit Default Swap (CDS) changes and credit spreads into inputs for a stock return prediction model, why the credit market sometimes prices in bad news earlier than the stock market, and where this relationship breaks down.",
+   "sections": [
+    {
+     "h": "Context: Oracle CDS from 200 to 400 basis points",
+     "t": [
+      "Oracle's five-year CDS contract doubled in three months, rising from 200 to 400 basis points. On December 4, this contract widened by 21.27 basis points in a single day to reach a record 384.87, while the company's stock fell between 7.8% and 9.4%. The CDS market is now pricing in a five-year default probability of approximately 30% for this company.",
+      "Credit stress is not limited to a single name: The U.S. High Yield spread has widened by 71 basis points since late October to reach 385, the investment-grade spread has risen 15 basis points to 101, and the CCC over BB premium has reached 1,150 basis points, the highest level in three years.",
+      "Meanwhile, the S&P 500 index closed at 7349.16 on December 21, gaining 5.22% in one week, and the VIX reached 17 with a -52.63% change over one month. This discrepancy between the calm in the stock index and the tension in the credit market is exactly the question that the models in this article address: Is the credit market a leading indicator?"
+     ]
+    },
+    {
+     "h": "Concept: Pricing default risk as a leading variable",
+     "t": [
+      "A CDS is a credit insurance contract: The buyer of protection pays an annual percentage of the insured principal, and in the event of a default, the resulting loss is compensated. A 400 basis point spread means an insurance premium of approximately 4% of the insured amount per year. The bond credit spread is also the difference between the yield of corporate bonds and Treasury bonds with similar maturities.",
+      "In structural default models, both stocks and debt are claims on a company's asset value; therefore, in a perfectly efficient market, they should move simultaneously, and CDS changes should not predict future stock returns. Predictive power comes only from frictions: more informed traders (such as lending banks) become active in the credit market first, or information is transmitted slowly from the credit market to the stock market.",
+      "For this reason, model inputs fall into three families: the change in a company's CDS level, the slope of the spread term structure (the distance between long and short maturities), and the common credit market component that is separated from company-specific information, such as the Excess Bond Premium."
+     ]
+    },
+    {
+     "h": "Research evidence: Bad news, first in the credit market",
+     "t": [
+      "Acharya and Johnson, in a study published in the Journal of Financial Economics, used news reflected in the stock market as a benchmark for public information and showed that the CDS market reveals additional information. This activity increases with the number of banks that have lending or monitoring relationships with the company, and information disclosure is asymmetric, occurring only for bad news.",
+      "Han, Subrahmanyam, and Zhou (2017) showed that the slope of the credit spread term structure negatively predicts future stock returns, and a flatter term structure is associated with lower default risk and higher future profitability. This predictability is less observed in stocks with high institutional ownership, analyst coverage, and liquidity; a sign of slow information diffusion.",
+      "Gilchrist and Zakrajšek (2012) decomposed the spread into an expected default component and a residual component, i.e., the excess bond premium. An increase in this premium reflects a decrease in the risk-taking capacity of the financial sector and occurs before a decline in economic activity and asset prices.",
+      "In contrast, Collin-Dufresne et al. (2001) found that theoretical variables have limited explanatory power for spread changes, and residuals are mainly driven by a common factor consistent with local supply and demand shocks. Campbell et al. (2008) also showed that stocks of financially distressed companies have had low abnormal returns since 1981."
+     ]
+    },
+    {
+     "h": "Analytical framework: The three-layer model of transition from credit to equity",
+     "t": [
+      "First layer, company level: Measure the CDS change over five-day and one-month horizons in basis points and standardize it using the historical standard deviation of the same name. Given the asymmetry of information, model spread widening separately from its tightening.",
+      "Second layer, term structure: Track the distance between the five-year and one-year CDS; a flattening or inversion of the curve implies stress in the near horizon, and according to evidence, a higher slope has been associated with lower future returns.",
+      "Third layer, market filter: Compare the company's spread change with high-yield, investment-grade, and CCC-over-BB spreads to separate the common component from the specific component; only the specific component carries news about that stock.",
+      "Positioning: Expect the effect to be stronger in low-coverage and low-liquidity stocks and weaker in large stocks with extensive coverage, and estimate the model separately for each group.",
+      "Validation: Estimate the regression of the next period's returns on the previous period's credit variables using only data available at the moment of decision in a walk-forward manner, and subtract transaction costs from the result."
+     ]
+    },
+    {
+     "h": "Example using today's data: From 400 basis points to implied default probability",
+     "t": [
+      "1) Shock magnitude: Oracle's CDS widening is 200 basis points, showing a 100% increase relative to the initial level. In the same period, the high-yield spread rose from 314 to 385, i.e., a 22.6% widening. The ratio of these two is 4.42; a large part of the shock is specific and not market-wide.",
+      "2) Cost of protection: For a hypothetical nominal amount of $10,000,000, the annual premium at a 400 basis point spread is $400,000.",
+      "3) Implied default intensity: The spread as a decimal is 0.04. With a hypothetical recovery rate of 40%, the annual risk-neutral default intensity is 0.0667, i.e., about 6.67% per year.",
+      "4) Five-year probability: The annual survival probability is 0.9333, and the cumulative probability of default over five years is 0.2919, i.e., about 29.2%, which is consistent with the market's estimate of about 30%.",
+      "5) Simultaneous reaction: On December 4, for every 10 basis points of CDS widening, the stock fell between 3.67% and 4.42%. Because this reaction occurred on the same day, no prediction can be derived from that day alone; the model is only valuable when yesterday's credit change explains tomorrow's return.",
+      "6) Market filter: The ratio of the high-yield spread to the investment-grade spread is 3.81, and the S&P 500 index has grown 5.22% in the last week; this means the third layer of the model shows the stress is mainly specific and limited to highly leveraged names, not pervasive."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Look-ahead bias: The closing prices of CDS and stocks are recorded at different times; if you use the same day's credit data to predict the same day's returns, you create false predictive power. Always use data from the previous period.",
+      "Spread widening is not always specific news: Evidence shows that a large part of the changes comes from a common factor and local supply and demand shocks, and single-name CDS pricing can be unstable on low-volume days.",
+      "Stocks of distressed companies have historically had low returns; therefore, the expectation of a quick rebound after a decline caused by credit stress has no empirical support. Adjust position size based on actual volatility and a pre-determined stop-loss. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you entered the CDS and spread data into the model only with a time lag relative to the target return?",
+    "Have you modeled spread widening and tightening as two separate variables?",
+    "Have you separated the common credit market component from the company's spread change?",
+    "Have you examined the slope of the CDS term structure alongside its level?",
+    "Have you tested the result separately in low-coverage and high-coverage stock groups?"
+   ],
+   "mistakes": [
+    "Confusing the simultaneous reaction of stocks and CDS with predictive power.",
+    "Interpreting every spread widening as specific news, while a large part of it is a common market factor.",
+    "Interpreting risk-neutral default intensity as the actual probability of default, without considering the risk premium.",
+    "Expecting a quick rebound in stocks of distressed companies after credit stress."
+   ],
+   "terms": [
+    [
+     "Credit Default Swap (CDS)",
+     "A contract in which the buyer is protected against the default of a borrower in exchange for a periodic premium."
+    ],
+    [
+     "Credit Term Structure Slope",
+     "The distance between a company's long-term and short-term maturity spreads, which indicates the market's view on the timing of default risk."
+    ],
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread that is not explained by expected default risk and reflects the risk-taking capacity of the financial sector."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی پشک لەسەر بنەمای گۆڕانکارییەکانی CDS و سپریدی اعتباری",
+   "dek": "ڕێنمایی تیۆری و کرداری: فێر ببە کە چۆن گۆڕانکارییەکانی سووپی نەبوونی پابەندی (CDS) و سپریدی اعتباری بگۆڕیت بۆ داتای چوونەژوورەوەی مۆدێلێکی پێشبینیکردنی قازانجی پشک، بۆچی بازاڕی اعتباری هەندێک جار هەواڵی خراپ زووتر لە بۆرسە نرخداری دەکات و ئەم پەیوەندییە لە کوێدا دەشکێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: CDSی اوراکل لە 200 بۆ 400 خاڵی بنەڕەتی",
+     "t": [
+      "گرێبەستی CDSی پێنج ساڵەی اوراکل لە ماوەی سێ مانگدا دوو هێندە بوو و لە 200ـەوە گەیشتە 400 خاڵی بنەڕەتی. لە 4ی کانوونی یەکەمدا ئەم گرێبەستە لە ڕۆژێکدا 21.27 خاڵی بنەڕەتی فراوان بووەوە و گەیشتە ژمارەی پێوانەیی 384.87 و هاوکات پشکی کۆمپانیاکە لە نێوان 7.8% بۆ 9.4% دابەزی. بازاڕی CDS ئێستا ئەگەری نەبوونی پابەندی پێنج ساڵەی بە بڕی نزیکەی 30% بۆ ئەم کۆمپانیایە نرخداری دەکات.",
+      "پەستانی اعتباری تەنها بە یەک ناونیشانەوە سنووردار نییە: سپریدی قەرزە مەترسیدارەکان (High Yield) لە ئەمەریکا لە کۆتایی تشرینی یەکەمەوە 71 خاڵی بنەڕەتی فراوان بووەوە و گەیشتە 385، سپریدی پلەی وەبەرهێنان 15 خاڵی بنەڕەتی بەرز بووەوە و گەیشتە 101 و جیاوازیی CCC بەراورد بە BB بۆ 1,150 خاڵی بنەڕەتی بەرز بووەوە کە زۆرترین ئاستە لە ماوەی سێ ساڵی ڕابردوودا.",
+      "لە هەمان کاتدا پشکی S&P 500 لە 21ی کانوونی یەکەمدا لەسەر 7349.16 داخرا و لە حەفتەیەکدا 5.22% گەشەی کرد و VIX بە گۆڕانکاریی -52.63% لە مانگێکدا گەیشتە 17. ئەم نەگونجانە لە نێوان ئارامیی پشکی بازاڕ و گرژی لە بازاڕی اعتباری، بە دقی ئەو پرسیارەیە کە مۆدێلەکانی ئەم وتارە باسی دەکەن: ئایا بازاڕی اعتباری پێشەنگە؟"
+     ]
+    },
+    {
+     "h": "چەمک: نرخی مەترسیی نەبوونی پابەندی وەک گۆڕاوی پێشەنگ",
+     "t": [
+      "CDS گرێبەستێکی بیمەی اعتبارییە: کڕیاری پشتگیری، ساڵانە لەسەداچەندێکی اصل پارەی بیمەکراو دەدات و لە کاتی نەبوونی پابەندیدا، زیانی لێککەوتوو بۆی قەرەبوو دەکرێتەوە. سپریدی 400 خاڵی بنەڕەتی واتە حەقدەستێکی بیمە کە نزیکەی 4%ی پارەی بیمەکراوە لە ساڵێکدا. سپریدی اعتباریی قەرزەکانیش بڕی دووریی قازانجی قەرزی کۆمپانیاکانە لە قەرزی خەزێنە بە ماوەی پێگەیشتنی هاوشێوە.",
+      "لە مۆدێلە پێکهاتەیییەکانی نەبوونی پابەندیدا، پشک و قەرز هەردووکیان مافن لەسەر بەهای داراییەکانی کۆمپانیایەک؛ کەواتە لە بازاڕێکی تەواو کارادا دەبێت هاوکات بجووڵێن و گۆڕانکاریی CDS نابێت قازانجی داهاتووی پشک پێشبینی بکات. هێزی پێشبینیکردن تەنها لە ئاڵۆزییەکانەوە سەرچاوە دەگرێت: بازرگانە ئاگادارترەکان (وەک بانکی قەرزدەر) سەرەتا لە بازاڕی اعتباریدا چالاک دەبن، یان زانیاری بە خاوی لە بازاڕی اعتبارییەوە دەگوێزرێتەوە بۆ بۆرسە.",
+      "لەبەر ئەم هۆکارە، داتاکانی چوونەژوورەوەی مۆدێلەکە دەکەونە ناو سێ خێزانەوە: گۆڕانکاریی ئاستی CDSی کۆمپانیایەک، لێژیی پێکهاتەی کاتیی سپرید (دووریی ماوەی پێگەیشتنی درێژ لە کورت) و بەشی هاوبەشی بازاڕی اعتباری کە لە زانیارییە تایبەتەکانی کۆمپانیا جیا کراوەتەوە، وەک قازانجی زیاتری قەرز (Excess Bond Premium)."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: هەواڵی خراپ، سەرەتا لە بازاڕی اعتباری",
+     "t": [
+      "Acharya و Johnson لە توێژینەوەیەکدا کە لە Journal of Financial Economics بڵاو بۆوە، هەواڵە ڕەنگدانەوەکانی ناو بازاڕی پشکیان کردە پێوەری زانیاری گشتی و نیشانیان دا کە بازاڕی CDS زانیاری زیاتر ئاشکرا دەکات. ئەم چالاکییە لەگەڵ ژمارەی ئەو بانکانەی کە پەیوەندیی قەرزدانیان یان چاودێرییان لەگەڵ کۆمپانیاکە هەیە زیادی دەکات و ئاشکراکردنی زانیاری نەگونجاوە و تەنها لە ڕەگەزی هەواڵی خراپدایە.",
+      "Han، Subrahmanyam و Zhou (2017) نیشانیان دا کە لێژیی پێکهاتەی کاتیی سپریدی اعتباری، قازانجی داهاتووی پشک بە شێوەیەکی نەرێنی پێشبینی دەکات و پێکهاتەی کاتیی کەمتر لێژ لەگەڵ کەمبوونەوەی مەترسیی نەبوونی پابەندی و زیادبوونی قازانجناکی داهاتوودا هاوسەنگە. ئەم پێشبینیپێکراوییە لە پشکەکاندا کە خاوەندارێتیی دامەزراوەییان هەیە، چاودێریی شیکارکاران و نقدشوندەیی بەرزیان هەیە کەمتر دەبینرێت؛ نیشانەیەک لە بڵاوبوونەوەی خاوی زانیاری.",
+      "Gilchrist و Zakrajšek (2012) سپریدیان دابەش کرد بەسەر بەشی نەبوونی پابەندی چاوەڕوانکراو و بەشی ماوەوە، واتە قازانجی زیاتری قەرز. زیادبوونی ئەم قازانجە نیشاندەری کەمبوونەوەی توانای مەترسیگرتنی کەرتی داراییە و پێش کەمبوونەوەی چالاکیی ئابووری و بەهای داراییەکان ڕوو دەدات.",
+      "لە بەرانبەردا، Collin-Dufresne و هاوکارانی (2001) بۆیان دەرکەوت کە گۆڕاوە تیۆرییەکان توانا ڕوونکەرەوەی سنوورداریان بۆ گۆڕانکاریی سپرید هەیە و بەشە ماوەوەکان زیاتر لە هۆکارێکی هاوبەشەوە سەرچاوە دەگرن کە لەگەڵ شۆکەکانی ناوخۆیی خواست و خستنەڕوودا گونجاوە. Campbell و هاوکارانیش (2008) نیشانیان دا کە پشکی کۆمپانیا تەنگەژەدارەکان لە 1981ـەوە بەولاوە قازانجی نائاسایی نزمیان هەبووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی سێ چینەیی گواستنەوە لە اعتبارەوە بۆ پشک",
+     "t": [
+      "چینی یەکەم، ئاستی کۆمپانیا: گۆڕانکاریی CDS لە ماوەی پێنج ڕۆژە و یەک مانگەدا بەپێی خاڵی بنەڕەتی هەڵسەنگێنە و لەگەڵ لادانی پێوانەیی مێژوویی هەمان ناو سەنتەرداری بکە. بە چاودیریکردنی نەگونجاویی زانیاری، فراوانبوونی سپرید جیا لە تەسکبوونەوەکەی مۆدێل بکە.",
+      "چینی دووەم، پێکهاتەی کاتی: دووریی CDSی پێنج ساڵە لە یەک ساڵە بەدواداچوون بکە؛ تەخت بوون یان پێچەوانە بوونی چەماوەکە واتە گرژی لە ماوەی نزیکدا، و بەپێی بەڵگەکان، لێژیی بەرزتر لەگەڵ قازانجی داهاتووی نزمتردا هاوسەنگ بووە.",
+      "چینی سێیەم، فیلتەری بازاڕ: گۆڕانکاریی سپریدی کۆمپانیا لەگەڵ سپریدی مەترسیدار، پلەی وەبەرهێنان و دووریی CCC لە BB بەراورد بکە بۆ ئەوەی بەشی هاوبەش لە بەشی تایبەت جیا بکرێتەوە؛ تەنها بەشی تایبەت هەڵگری هەواڵە سەبارەت بە هەمان پشک.",
+      "دانانی مەرج: چاوەڕوان بێ کاریگەرییەکە لە پشکە کەمچەماوە و کەم‌نقدشوندەکاندا بەهێزتر بێت و لە پشکە گەورەکاندا بە چەماوەی فراوانەوە لاوازتر بێت و مۆدێلەکە بۆ هەر پۆلێک بە جیا مەزەندە بکە.",
+      "ڕاستکردنەوە: ڕەگرێشنی قازانجی قۆناغی داهاتوو لەسەر گۆڕاوە اعتبارییەکانی قۆناغی پێشوو تەنها بە داتای بەردەست لە ساتی بڕیاردا و بە شێوەی پێشکەوتووی خولاوە (Walk-Forward) مەزەندە بکە و تێچووی معاملە لە ئەنجامەکە کەم بکەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە 400 خاڵی بنەڕەتییەوە بۆ ئەگەری نەبوونی پابەندیی ناڕوون",
+     "t": [
+      "1) قەبارەی شۆک: فراوانبوونی CDSی اوراکل 200 خاڵی بنەڕەتییە کە بەراورد بە ئاستی سەرەتایی 100% گەشە نیشان دەدات. لە هەمان ماوەدا سپریدی مەترسیدار لە 314ـەوە گەیشتە 385، واتە 22.6% فراوانبوون. ڕێژەی ئەم دووانە 4.42ـە؛ بەشی زۆری شۆکەکە تایبەتە و نەک بازاڕی.",
+      "2) تێچووی پشتگیری: بۆ بڕی ئەسمی مەبەست 10,000,000 دۆلار، حەقدەستی ساڵانەی بیمە بە سپریدی 400 خاڵی بنەڕەتی یەکسانە بە 400000 دۆلار.",
+      "3) توندیی نەبوونی پابەندیی ناڕوون: سپرید بە شێوەی اعشاری 0.04ـە. لەگەڵ ڕێژەی گەڕانەوەی مەبەست 40%، توندیی نەبوونی پابەندیی بێ‌لایەن لە مەترسی ساڵانە 0.0667، واتە نزیکەی 6.67% لە ساڵێکدا.",
+      "4) ئەگەری پێنج ساڵە: ئەگەری بمێنێتەوە ساڵانە 0.9333ـە و ئەگەری کۆکراوەی نەبوونی پابەندی لە پێنج ساڵدا 0.2919، واتە نزیکەی 29.2% دەبێت کە لەگەڵ مەزەندەی نزیکەی 30%ی بازاڕدا گونجاوە.",
+      "5) کاردانەوەی هاوکات: لە 4ی کانوونی یەکەمدا، بەرانبەر هەر 10 خاڵی بنەڕەتی فراوانبوونی CDS، پشکەکە لە نێوان 3.67% بۆ 4.42% دابەزی. لەبەر ئەوەی ئەم کاردانەوەیە لە هەمان ڕۆژدا ڕووی دا، لەو ڕۆژە بەتەنها هیچ پێشبینیکردنێک نایەتە دەرەوە؛ مۆدێل تەنها کاتێک بەهای هەیە کە گۆڕانکاریی اعتباریی دوێنێ، قازانجی سبەی ڕوون بکاتەوە.",
+      "6) فیلتەری بازاڕ: ڕێژەی سپریدی مەترسیدار بۆ پلەی وەبەرهێنان 3.81ـە و پشکی S&P 500 لە حەفتەی ڕابردوودا 5.22% گەشەی کردووە؛ واتە چینی سێیەمی مۆدێلەکە، گرژییەکە بەزۆری بە تایبەت و سنووردار بۆ ناوە پراهەرامەکان نیشان دەدات، نەک گشتگیر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "لایەنگریی سەیرکردنی داهاتوو: نرخی داخستنی CDS و پشک لە کات جیاوازەکاندا تۆمار دەکرێت؛ ئەگەر داتای اعتباریی هەمان ڕۆژ بۆ پێشبینیکردنی قازانجی هەمان ڕۆژ بەکار بهێنیت، هێزی پێشبینیکردنی ساختە دروست دەکەیت. هەمیشە لە داتای قۆناغی پێشوو کەڵک وەرگرە.",
+      "فراوانبوونی سپرید هەمیشە هەواڵی تایبەت نییە: بەڵگەکان نیشان دەدەن بەشێکی گەورەی گۆڕانکارییەکان لە هۆکارێکی هاوبەش و شۆکەکانی خواست و خستنەڕووی ناوخۆییەوە سەرچاوە دەگرن، و نرخداریی CDSی تاک‌ناو لە ڕۆژە کەم‌معاملەکاندا دەکرێت سەقامگیر نەبێت.",
+      "پشکی کۆمپانیا تەنگەژەدارەکان، بە شێوەی مێژوویی قازانجی نزمیان هەبووە؛ کەواتە چاوەڕوانیی گەڕانەوەی خێرا دوای دابەزینی سەرچاوەگرتوو لە گرژیی اعتباری پشتگیریی تاقیگەیی نییە. قەبارەی پێگەکە لەسەر بنەمای نوسانی ڕاستەقینە و سنووری زیانی پێشوەختە دیاریکراو ڕێک بخە. ئەم بابەتە پەروەردەییە، ڕێنمایی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "داتای CDS و سپریدت تەنها بە پشووی کاتی بەراورد بە قازانجی مەبەست هێناوەتە ناو مۆدێلەوە؟",
+    "فراوانبوون و تەسکبوونەوەی سپریدت بە شێوەی دوو گۆڕاوی جیا مۆدێل کردووە؟",
+    "بەشی هاوبەشی بازاڕی اعتباریت لە گۆڕانکاریی سپریدی کۆمپانیا جیا کردووەتەوە؟",
+    "لێژیی پێکهاتەی کاتیی CDSت لە تەنیشت ئاستەکەیەوە لێکۆڵینەوەی بۆ کردووە؟",
+    "ئەنجامەکەت لە پۆلی پشکی کەمچەماوە و پڕچەماوەدا بە جیا تاقی کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "یەکخستنی کاردانەوەی هاوکاتی پشک و CDS لەگەڵ هێزی پێشبینیکردن.",
+    "لێکدانەوەی هەر فراوانبوونێکی سپرید وەک هەواڵی تایبەت، لە کاتێکدا بەشێکی گەورەی هۆکاری هاوبەشی بازاڕە.",
+    "لێکدانی توندیی نەبوونی پابەندیی بێ‌لایەن لە مەترسی وەک ئەگەری ڕاستەقینەی نەبوونی پابەندی، بێ ڕەچاوکردنی قازانجی مەترسی.",
+    "چاوەڕوانیی گەڕانەوەی خێرای پشکی کۆمپانیا تەنگەژەدارەکان دوای گرژیی اعتباری."
+   ],
+   "terms": [
+    [
+     "Credit Default Swap (CDS)",
+     "گرێبەستێک کە کڕیارەکەی لە بەرانبەر حەقدەستی دورەیی بیمەدا، لە بەرانبەر نەبوونی پابەندیی قەرزدەرێکدا پشتگیری دەکرێت."
+    ],
+    [
+     "Credit Term Structure Slope",
+     "دووریی سپریدی ماوەی پێگەیشتنی درێژ لە ماوەی پێگەیشتنی کورتی کۆمپانیایەک کە تێڕوانینی بازاڕ سەبارەت بە کاتدانانی مەترسیی نەبوونی پابەندی نیشان دەدات."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپریدی اعتباری کە بە مەترسیی نەبوونی پابەندیی چاوەڕوانکراو ڕوون ناکرێتەوە و توانای مەترسیگرتنی کەرتی دارایی ڕەنگ دەداتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1597,5 +1771,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:06+00:00"
+  }
  }
 }

@@ -443,6 +443,182 @@
      "ارزش در معرض ریسک یک سیستم به شرط قرارگرفتن یک جزء در تنگنا."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Risk Contagion from Traditional Markets During Systemic Shocks",
+   "dek": "Educational guide on quantifying how much of crypto's movement on shock days spills over from equities and traditional market volatility; separating \"contagion\" from \"interdependence\", the Diebold-Yilmaz spillover index, CoVaR, and calculating the correlation correction using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Wall Street's Selloff Week and Crypto Divergence",
+     "t": [
+      "During the week of December 7 to 11, according to Tapeboard, the S&P 500 closed down 3.16% weekly at 7066.17, and the VIX rose 7.29% to 23.25; the technology sector dropped 6.60%.",
+      "However, the relationship was not one-directional: as Cointelegraph reported, on a day when the Nasdaq rose nearly 0.7%, Bitcoin fell 1.4% to trade at $46,824, and over $177 million in leveraged positions were liquidated.",
+      "In the site's data, Bitcoin's one-month change is -21.6% and Nasdaq 100 positive 5.21%, while over the past week both rose: Bitcoin by 8.41% and Nasdaq by 7.5%. The core question is what portion of these movements is \"contagion\" and what portion is a crypto-specific factor."
+     ]
+    },
+    {
+     "h": "Concept: Contagion, Interdependence, and Directional Spillover",
+     "t": [
+      "Contagion refers to a significant increase in the linkage between two markets following a shock, beyond their normal linkage. Forbes and Rigobon showed that heteroskedasticity biases correlation coefficient-based tests: in volatile periods, raw correlation mechanically rises even if the linkage mechanism has not changed. They termed this state \"Interdependence\".",
+      "Volatility Spillover: Diebold and Yilmaz constructed the total index and directional spillover indices by decomposing forecast error variance in a generalized VAR, which is invariant to variable ordering and shows which market is a shock \"transmitter\" and which is a \"receiver\".",
+      "CoVaR: Adrian and Brunnermeier defined it as the Value at Risk of the financial system conditional on a specific component being in distress; for crypto, one can ask how much Bitcoin's VaR changes conditional on stress in equities.",
+      "Idiosyncratic Factor: Liu and Tsyvinski showed that crypto returns are largely insensitive to common equity and macroeconomic factors, and are driven by momentum and investor attention within the crypto market itself; therefore, any contagion model must isolate this endogenous component."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Correlation Correction to Behavior on Shock Days",
+     "t": [
+      "Forbes and Rigobon (Journal of Finance, 2002), after correcting for heteroskedasticity, found almost no increase in unconditional correlation during major stock market crises; meaning a large portion of the reported \"contagion\" was a statistical artifact of higher volatility.",
+      "The International Monetary Fund reported that the correlation between Bitcoin and S&P 500 returns was 0.01 from 2017 to 2019, rising to 0.36 from 2020 to 2021; indicating that these two assets increasingly move together.",
+      "Citing FXStreet, Bitwise's analysis shows that most of Bitcoin's returns from January 2020 to late November 2026 were achieved on days when the Nasdaq 100 moved less than 1%; an investor holding Bitcoin only on the 98 days with at least 3% Nasdaq moves would have lost 59%. This represents asymmetric tail contagion.",
+      "Diebold and Yilmaz (2012) measured daily volatility spillovers among U.S. equity, bond, foreign exchange, and commodity markets from January 1999 to January 2010; this same framework can be used to add Bitcoin as a fifth node."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Monitoring Contagion",
+     "t": [
+      "Always report rolling correlation alongside the ratio of variance in the turbulent period to the calm period, and calculate the Forbes-Rigobon corrected version as well.",
+      "Count Bitcoin returns separately for \"shock\" days (large Nasdaq movements) and normal days; the divergence between the two indicates tail contagion.",
+      "Construct the directional spillover index using a rolling window to see whether equities are acting as a shock transmitter or receiver in each period.",
+      "Compare Bitcoin's conditional VaR during equity stress days with its unconditional VaR; the distance between the two provides an approximation of ΔCoVaR.",
+      "Before attributing a drawdown to contagion, isolate internal crypto factors such as leveraged liquidations."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Correlation Correction with This Week's Volatility",
+     "t": [
+      "Step 1: The share of shared variance is derived from the squared correlation. With the IMF-reported correlation of 0.36, the squared correlation is 0.1296; meaning about 12.96% shared variance, compared to 0.0001 for the prior period's correlation of 0.01.",
+      "Step 2: Measure equity stress intensity using the VIX: 23.25 on December 11 versus 17.0 on December 21. Their ratio is 1.3676 and the approximate variance ratio is 1.8703; thus, the relative increase in variance, δ, equals 0.8703.",
+      "Step 3: Assume the correlation of 0.36 was measured during the turbulent period. According to Forbes and Rigobon, the corrected squared correlation equals ρ² divided by (1 + δ × (1 − ρ²)): the denominator becomes 1.7575 and the corrected squared correlation becomes 0.0737; meaning the share of shared variance drops from 12.96% to about 7.37%.",
+      "Step 4: Tail contagion: A hypothetical $10,000 capital invested in Bitcoin only on the 98 Nasdaq shock days would have reached $4,100 with a 59% loss.",
+      "Step 5: Today's divergence: The ratio of Bitcoin's weekly return to the Nasdaq's is 1.12, but the one-month gap is 26.81 percentage points to Bitcoin's detriment. Short-term co-movement coupled with a large monthly gap indicates that a significant portion of the recent decline stems from internal crypto factors rather than mere equity contagion."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Raw correlation is overestimated during volatile periods; hedging decisions based on uncorrected figures may result in inaccurate hedge sizing.",
+      "The VIX ratio is only an approximate proxy for equity variance and the above example illustrates the mechanism rather than an exact estimate; in actual work, substitute the realized variance of daily returns.",
+      "In systemic shocks, tail linkage can be severe even with moderate correlation; Bitwise's data regarding large Nasdaq movement days highlights this risk.",
+      "Capital figures and the assumption of correlation measurement during the stress period are hypothetical. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you reported the correlation alongside the stress period variance ratio?",
+    "Have crypto returns on shock days versus normal days been counted separately?",
+    "Has the spillover direction (transmitter or receiver) been identified?",
+    "Have conditional and unconditional VaR been compared side by side?",
+    "Have internal crypto factors like leveraged liquidations been controlled for?"
+   ],
+   "mistakes": [
+    "Concluding \"contagion\" from an increase in raw correlation during a volatile week.",
+    "Extrapolating a multi-year correlation period to a single critical week.",
+    "Ignoring asymmetry: linkage on shock days differs from normal days.",
+    "Attributing every crypto drawdown to the stock market without investigating idiosyncratic factors."
+   ],
+   "terms": [
+    [
+     "Contagion vs. Interdependence",
+     "Distinguishing between a genuine post-shock increase in linkage versus normal co-movement that appears magnified during high volatility."
+    ],
+    [
+     "Volatility Spillover Index",
+     "The share of forecast error variance of each market originating from shocks in other markets."
+    ],
+    [
+     "CoVaR",
+     "The Value at Risk of a system conditional on a specific component being in distress."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی گواستنەوەی مەترسی لە بازاڕە نەریتییەکانەوە لە شۆکە سیستمییەکاندا",
+   "dek": "پەروەردەکردنی پێوانەکردنی بڕی ئەو جووڵەیەی کریپتۆ کە لە ڕۆژانی شۆکدا لە پشک و نوسانی بازاڕی نەریتییەوە دەگوازرێتەوە؛ بە جیاکردنەوەی «گواستنەوە» لە «پەیوەندیی دوولایەنە»، پێوەری ڕژانی دیبولد-ییلماز، CoVaR و ژمێرکاریی ڕاستکردنەوەی هاوکاتی لەسەر داتای ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: هەفتەی فرۆشتن لە واڵ ستریت و لادانی کریپتۆ",
+     "t": [
+      "لە هەفتەی 7 تا 11ی کانوونی یەکەمدا، بەپێی ڕاپۆرتی Tapeboard، پێوەری S&P 500 بە 3.16 درصد دابەزینی هەفتانە لەسەر 7066.17 داخرا و VIX بە 7.29 درصد بەرزبوونەوە گەیشتە 23.25؛ کەرتی تەکنەلۆجیا 6.60 درصد دابەزی.",
+      "بەڵام پەیوەندییەکە یەکلاخوە نەبوو: بە نووسینی Cointelegraph، لەو ڕۆژەی کە نزدک نزیکەی 0.7 درصد بەرز بووەوە، بیتکۆین 1.4 درصد دابەزی و لەسەر 46,824 دۆلار مامەڵەی پێوە کرا و زیاتر لە 177 ملیۆن دۆلار لە پێگەی هێندەیی یەکلا کرایەوە.",
+      "لە داتای ماڵپەڕەکەدا، گۆڕانی مانگانەی بیتکۆین -21.6 درصد و نزدک 100ی ئەرێنی 5.21 درصدە، لە کاتێکدا لە هەفتەی ڕابردوودا هەردووکیان بەرز بوونەتەوە: بیتکۆین 8.41 درصد و نزدک 7.5 درصد. پرسیاری سەرەکی ئەوەیە کە کام بەش لەم جووڵانە «گواستنەوە»یە و کام بەش هکەاری تایبەتی کریپتۆیە."
+     ]
+    },
+    {
+     "h": "چەمک: گواستنەوە، پەیوەندیی دوولایەنە و ڕژانی ئاراستەکراو",
+     "t": [
+      "گواستنەوە (Contagion) واتە بەرزبوونەوەی بەرچاوی پەیوەندیی نێوان دوو بازاڕ دوای شۆکێک، لە سەرووی پەیوەندیی ئاسایی ئەوانەوە. فۆربز و ریگوبون نیشانیان دا کە ناڕێکیی ڤاریانس (Heteroskedasticity) تاقیکردنەوەکانی بنچینەکراو لەسەر هاوکێشەی هاوکاتی بەلاڕێدا دەبات: لە سەردەمی پرنۆساسندا، هاوکاتیی خام بە شێوازێکی میکانیکی بەرز دەبێتەوە، تەنانەت ئەگەر سازوکاری پەیوەندییەکەش نەگۆڕابێت. ئەوان ئەم دۆخەیان ناونا «پەیوەندیی دوولایەنە» (Interdependence).",
+      "ڕژانی نوسان (Volatility Spillover): دیبولد و ییلماز بە شیکردنەوەی ڤاریانسی هەڵەی پێشبینی لە VARێکی فراوانکراودا، پێوەری گشتی و پێوەرە ئاراستەکراوەکانی ڕژانیان دروست کرد کە هەستیار نییە بە ڕیزبەندیی گۆڕاوەکان و دەردەخات کام بازاڕ «نێرەر» و کامە «وەرگر»ی شۆکەکەیە.",
+      "CoVaR: ئەدریان و برۆنەرمایر ئەوەیان وەک گۆڕانی بەهای لەبەردەم مەترسیی سیستمدا پێناسە کرد بە مەرجی ئەوەی کە جەستەیەک بکەوێتە تەنگژەوە؛ بۆ کریپتۆ دەکرێت بپرسین VaRی بیتکۆین بە مەرجی قەیران لە پشکەکاندا چەندە دەگۆڕێت.",
+      "کۆمکەری تایبەتی: لیو و تسیوینسکی نیشانیان دا کە قازانجی کریپتۆ هەستیاریی نییە بۆ زۆربەی کۆمکەرە باوەکانی پشک و کڵان و بە مۆمێنتوم و سەرنجی سەرمایەگذار لە ناوخۆی بازاڕی کریپتۆدا پێشبینی دەکرێت؛ کەواتە هەموو مۆدێلێکی گواستنەوە دەبێت ئەم پێکهاتە ناوەکییە جیا بکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە ڕاستکردنەوەی هاوکاتییەوە تا ڕفتار لە ڕۆژانی شۆکدا",
+     "t": [
+      "فۆربز و ریگوبون (Journal of Finance، 2002) دوای ڕاستکردنەوەی ناڕێکیی ڤاریانس، لە قەیرانە گەورەکانی بازاڕی پشکدا نزیکچ هیچ بەرزبوونەوەیەکیان لە هاوکاتیی بێ مەرجدا نەدۆزییەوە؛ واتە بەشێکی گەورەی «گواستنەوە» ڕاگەیەندراو، کاریگەری ئاماریی نوسانی بەرزتر بوو.",
+      "سندوقی نێودەوڵەتیی پول ڕاگەیاند کە هاوکاتیی قازانجی بیتکۆین و S&P 500 لە ساڵی 2017 تا 2019 یەکسان بوو بە 0.01 و لە 2020 تا 2021 گەیشتە 0.36؛ نیشانەی ئەوەی کە ئەم دوو سامانە زیاتر لە جاران لەگەڵ یەکدا دەجووڵێن.",
+      "بە گێڕانەوە لە FXStreet، بەدواداچوونی Bitwise دەردەخات کە زۆربەی قازانجی بیتکۆین لە کانونی دووەمی 2020 تا کۆتایی تشرینی دووەمی 2026 لەو ڕۆژانەدا بە دەست هات کە نزدک 100 کەمتر لە 1 درصد جووڵا؛ ئەو سەرمایەگذارەی کە تەنها لە 98 ڕۆژی جووڵەی کەمتر لە 3 درصدی نزدکدا بیتکۆینی ڕادەگرت، 59 درصد زیانی دەکرد. ئەمە هەمان شێوەی نایەکسانی گواستنەوەیە لە کاتارۆکی دابەشبووندا.",
+      "دیبولد و ییلماز (2012) ڕژانی ڕۆژانەی نوسانیان لە نێوان بازاڕەکانی پشک، قەواڵە، دراو و کاڵای ئەمریکا لە کانوونی دووەمی 1999 تا کانوونی دووەمی 2010 پێوانە کرد؛ هەمان چوارچێوە بۆ زیادکردنی بیتکۆین وەک گرێی پێنجەم دەکرێت بەکار بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ چاودێریکردنی گواستنەوە",
+     "t": [
+      "هاوکاتیی خولاوە هەمیشە لەگەڵ ڕێژەی ڤاریانسی سەردەمی تەنگژە بۆ سەردەمی ئارام ڕابگەیەنن و وەشانی ڕاستکراوەی فۆربز-ریگوبونیش هەژمار بکەن.",
+      "قازانجی بیتکۆین بە جیاکردنەوەی ڕۆژانی «شۆک» (جووڵەی گەورەی نزدک) و ڕۆژانی ئاسایی بژمێرن؛ جیاوازیی ئەم دووانە، گواستنەوەی کاتارۆک دەردەخات.",
+      "پێوەری ڕژانی ئاراستەکراو بە پەنجەرەی خولاوە دروست بکەن بۆ ئەوەی ببینن لە هەر سەردەمێکدا پشک نێرەری شۆکە یان وەرگر.",
+      "VaRی مەرجیی بیتکۆین لە ڕۆژانی تەنگژەی پشکدا لەگەڵ VaRی بێ مەرج بەروارد بکەن؛ دووریی ئەم دووانە نزیککردنەوەیەکە لە ΔCoVaR.",
+      "پێش ناساندنی دابەزین بە گواستنەوە، هۆکارە ناوخۆییەکانی کریپتۆ وەک یەکلابوونەوەی هێندەیی جیا بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕاستکردنەوەی هاوکاتی بە نوسانی ئەم هەفتەیە",
+     "t": [
+      "هەنگاوی 1: پشکی ڤاریانسی هاوبەش لە دووجای هاوکاتییەوە بە دەست دێت. بە هاوکاتیی 0.36ی ڕاپۆرتی سندوقی نێودەوڵەتیی پول، دووجای هاوکاتی بریتییە لە 0.1296؛ واتە نزیکەی 12.96 درصد ڤاریانسی هاوبەش، لە بەرامبەر 0.0001 بۆ هاوکاتیی 0.01ی سەردەمی پێشوو.",
+      "هەنگاوی 2: توندیی تەنگژە لە پشکەکاندا بە VIX دەپێوین: 23.25 لە 11ی کانوونی یەکەمدا لە بەرامبەر 17.0 لە 21ی کانوونی یەکەمدا. ڕێژەکەی 1.3676 و ڕێژەی ڤاریانس بە نزیکەیی 1.8703ە؛ کەواتە بەرزبوونەوەی ڕێژەیی ڤاریانس، δ، یەکسانە بە 0.8703.",
+      "هەنگاوی 3: وا دابنێ کە هاوکاتیی 0.36 لە سەردەمی پرنۆساسندا پێوانە کرابێت. بەپێی فۆربز و ریگوبون، دووجای هاوکاتیی ڕاستکراو یەکسانە بە ρ² دابەشکراو بەسەر (1 + δ × (1 − ρ²)): بنکەکەی 1.7575 و دووجای ڕاستکراو دەبێتە 0.0737؛ واتە پشکی ڤاریانسی هاوبەش لە 12.96 درصدەوە کەم دەبێتەوە بۆ نزیکەی 7.37 درصد.",
+      "هەنگاوی 4: گواستنەوەی کاتارۆک: سەرمایەی مەملووکی 10000 دۆلاری کە تەنها لە 98 ڕۆژی شۆکی نزدکدا لە بیتکۆیندا بوو، بە زیانی 59 درصدی دەگەیشتە 4100 دۆلار.",
+      "هەنگاوی 5: جیاوازیی ئەمڕۆ: ڕێژەی قازانجی هەفتانەی بیتکۆین بۆ نزدک 1.12یە، بەڵام درزەی مانگانە 26.81 یەکەی درصدە بە زیانی بیتکۆین. هاوڕێبازیی کورتخەم لەگەڵ درزە گەورە مانگانەیەدا دەردەخات کە بەشێکی گرنگی دابەزینی ئەم دواییە لە هۆکارە ناوەکییەکانی کریپتۆوە سەرچاوەی گرتووە، نه تەنها گواستنەوە لە پشکەکانەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "هاوکاتیی خام لە ڕۆژانی پرنۆساسندا بەرزتر لە بەهای ڕاستەقینە هەڵسەنگاندنی بۆ دەکرێت؛ بڕیاری پۆششی مەترسی لەسەر بنەمای ژمارەی ڕاستنەکراو ڕەنگە قەبارەی پۆششەکە ناڕاست بکات.",
+      "ڕێژەی VIX تەنها نوێنەری نزیکەیی ڤاریانسی پشکە و نموونەی سەرەوە سازوکارەکە دەردەخات، نەک هەڵسەنگاندنی ورد؛ لە کارکردی ڕاستەقینەدا ڤاریانسی وەدیهاتووی قازانجی ڕۆژانە جێگەی بگرنەوە.",
+      "لە شۆکە سیستمییەکاندا، پەیوەندیی کاتارۆک ڕەنگە تەنانەت لەگەڵ هاوکاتیی ناوەندیشدا توند بێت؛ داتاکانی Bitwise لەبارەی ڕۆژانی جووڵەی گەورەی نزدکەوە ئەم مەترسییە دەردەخەن.",
+      "ژمارەکانی سەرمایە و مەملووکی پێوانەکردنی هاوکاتی لە سەردەمی تەنگژەدا خەیاڵین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا هاوکاتییەکەتان لەگەڵ ڕێژەی ڤاریانسی سەردەمی تەنگژەدا ڕاگەیاندووە؟",
+    "ئایا قازانجی کریپتۆ لە ڕۆژانی شۆک و ڕۆژانی ئاساییدا بە جیا ژمێردراوە؟",
+    "ئایا ئاراستەی ڕژان (نێرەر یان وەرگر) دیاری کراوە؟",
+    "ئایا VaRی مەرجی و بێ مەرج تەنیشت یەکەوە بەروارد کراون؟",
+    "ئایا هۆکارە ناوەکییەکانی کریپتۆ وەک یەکلابوونەوەی هێندەیی کۆنترۆڵ کراون؟"
+   ],
+   "mistakes": [
+    "ئەنجامگیریی «گواستنەوە» لە بەرزبوونەوەی هاوکاتیی خام لە هەفتەیەکی پرنۆساسندا.",
+    "فراوانکردنەوەی هاوکاتیی سەردەمێکی چەند ساڵە بۆ هەفتەیەکی قەیراناوی.",
+    "گوێنەدان بە نایەکسانی: پەیوەندی لە ڕۆژانی شۆکدا جیاوازە لە ڕۆژانی ئاسایی.",
+    "ناساندنی هەموو دابەزینێکی کریپتۆ بە بازاڕی پشک، بێ بەدواداچوونی هۆکارە تایبەتییەکان."
+   ],
+   "terms": [
+    [
+     "Contagion vs. Interdependence",
+     "جیاکاری لە نێوان بەرزبوونەوەی ڕاستەقینەی پەیوەندی دوای شۆک و هاوڕێبازیی ئاسایی کە لە نوسانی بەرزدا گەورەتر دەردەکەوێت."
+    ],
+    [
+     "Volatility Spillover Index",
+     "پشکی ڤاریانسی هەڵەی پێشبینی هەر بازاڕێک کە لە شۆکی بازاڕەکانی ترەوە دێت."
+    ],
+    [
+     "CoVaR",
+     "بەهای لەبەردەم مەترسیی سیستمێک بە مەرجی کەوتنی جەستەیەک بۆ ناو تەنگژە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2161,5 +2337,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:30+00:00"
+  }
  }
 }

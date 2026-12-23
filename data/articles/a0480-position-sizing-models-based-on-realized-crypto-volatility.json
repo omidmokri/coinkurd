@@ -413,6 +413,182 @@
      "تعیین وزن موقعیت به‌صورت نسبت نوسان هدف به نوسان برآوردی برای ثابت نگه داشتن ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Crypto Realized Volatility-Based Position Sizing Models",
+   "dek": "Educational guide to quantifying position sizing in Bitcoin using realized volatility: from Exponentially Weighted Moving Average (EWMA) estimation and 365-day annualization to target volatility, leverage caps, and comparison with implied volatility, based on December 2026 data.",
+   "sections": [
+    {
+     "h": "Market Context: 65% Drawdown, Multi-Percent Daily Surges, and Liquidation Waves",
+     "t": [
+      "Following its all-time high of $126,199 in October 2025, Bitcoin dropped to an annual low of $40,832 on December 5, and traded around $44,700 on December 18; sitting more than 65% below its peak.",
+      "During this period, daily movements magnified: Bitcoin surged about 8% in a single day, and according to site data, its closing price on December 22 was $48,033.77 with a 1-day change of 6.63%; Ethereum rose 3.99% that same day and 11.99% over the week.",
+      "The cost of volatility-mismatched sizing was also evident: long Bitcoin liquidations since the beginning of Q4 reached $9.97 billion, more than triple the $3.09 billion of the previous quarter. At-the-money implied volatility in the options market was also reported at 97%."
+     ]
+    },
+    {
+     "h": "Concept: Realized Volatility, EWMA Estimator, and Target Volatility",
+     "t": [
+      "Realized volatility is the standard deviation of actually occurring returns; unlike implied volatility, which reflects options market expectations. In crypto, where markets are open every day of the year, annualization uses the square root of the number of calendar days in a year, rather than traditional stock market trading days.",
+      "Fixed-window estimator: Equally weighted standard deviation of the last N days' returns; simple, but a major shock remains at full weight for N days before dropping out abruptly.",
+      "EWMA estimator: Today's variance equals lambda times yesterday's variance plus (1 minus lambda) times today's squared return; the weight of observations decays gradually, reacting faster to fresh shocks.",
+      "Sizing rule: Position weight equals target volatility divided by estimated volatility, capped by a leverage limit. Its logic is to keep portfolio risk constant over time, rather than maintaining a fixed dollar amount."
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility Management and Crypto-Specific Characteristics",
+     "t": [
+      "Moreira and Muir showed that portfolios reducing risk during high volatility generate large alphas and higher Sharpe ratios, because volatility changes in asset factors are not offset by proportional changes in expected returns.",
+      "Barroso and Santa-Clara found that the risk of the momentum strategy is highly time-varying and predictable, and managing it virtually eliminates crashes and nearly doubles the Sharpe ratio. Daniel and Moskowitz also showed that crashes occur in panic states, following market declines, and during high volatility.",
+      "Liu and Tsyvinski demonstrated that the risk-return relationship of cryptocurrencies differs from equities, currencies, and precious metals, and is better explained by market-specific factors such as time-series momentum and investor attention; thus, volatility parameters must be estimated on crypto data itself rather than borrowed from the stock market.",
+      "McLean, Thorp, and Ziemba remind us that the general criterion suggests very large positions and is highly sensitive to mean estimation error; therefore, position size should be chosen conservatively below the theoretical value."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps from Daily Returns to Position Size",
+     "t": [
+      "Construct daily log returns from the closing prices of a consistent source and standardize the candle close time across all assets.",
+      "Estimate daily volatility using EWMA and annualize it by multiplying by the square root of calendar days in the year; compare the result with options market implied volatility to reveal the gap.",
+      "Determine target annual volatility based on drawdown tolerance and set position weight equal to the target divided by the estimate.",
+      "Apply a leverage cap: when estimated volatility is very low, the weight formula yields values greater than one; in a market with multi-digit daily shocks, this is precisely where liquidations occur.",
+      "Implement rebalancing with a threshold (e.g., only when the new weight differs meaningfully from the current weight) so that fees and price slippage do not erode the benefits of volatility management."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Bitcoin Position Sizing Following a 6.63% Surge",
+     "t": [
+      "Step 1: The peak-to-trough drawdown to December 5 is -67.64% and the rebound from that trough to the December 22 close is 17.64%; a range that exposes any fixed dollar size to vastly different risks.",
+      "Step 2: The square root of 365 is approximately 19.105 (19.105 multiplied by itself equals 365.00). An implied volatility of 97% corresponds to a daily volatility of 5.08%, and today's 6.63% move was about 1.31 implied standard deviations.",
+      "Step 3 (EWMA): Assuming yesterday's hypothetical daily volatility was 4.00% and lambda was 0.94, today's variance becomes 17.6774 (in percentage squared terms). Its square root is 4.2045% (4.2045 multiplied by itself equals 17.68), resulting in an annualized volatility of 80.33%.",
+      "Step 4: With a hypothetical target volatility of 40%, the position weight is 0.4979; for a hypothetical $10,000 account, this translates to a notional value of $4,979. If implied volatility of 97% is used instead of the realized estimate, the weight is 0.4124 and the notional value is $4,124.",
+      "Step 5: The one-day standard deviation risk for the $4,979 position is approximately $209.34. If annualized volatility drops to 25% (hypothetically), with the same 40% target, the weight formula yields 1.6; the leverage cap of 1 restricts it to 1x the account balance."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Realized volatility looks backward: after a quiet period, the weight grows and the first major shock hits with the largest size; the 3.23x ratio of Q4 to Q3 liquidations serves as a reminder of this exact danger.",
+      "EWMA lambda and window length are sensitive parameters; parameters borrowed from the stock market for an asset with a different risk structure are unreliable, per the findings of Liu and Tsyvinski.",
+      "The time square-root factor assumes return independence; time-series momentum in crypto violates this assumption, and annualized volatility may be underestimated.",
+      "Volatility management does not eliminate tail risk and price gaps, and stop-losses and leverage caps remain necessary. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed returns using a single price source and a uniform closing time.",
+    "I have used all calendar days of the year for crypto annualization.",
+    "I have compared realized volatility against implied volatility.",
+    "I have predefined the leverage cap and rebalancing threshold.",
+    "I have tested position size sensitivity to lambda and target volatility."
+   ],
+   "mistakes": [
+    "Maintaining a fixed dollar amount for the position while volatility has multiplied.",
+    "Annualizing crypto volatility using stock market trading days.",
+    "Removing the leverage cap during calm periods when the weight formula yields large values.",
+    "Daily rebalancing without a threshold while ignoring fees and slippage."
+   ],
+   "terms": [
+    [
+     "Realized Volatility",
+     "The standard deviation of realized returns over a past period, typically annualized."
+    ],
+    [
+     "EWMA",
+     "The exponentially weighted moving average of variance, which reduces the weight of older observations using the lambda coefficient."
+    ],
+    [
+     "Volatility Targeting",
+     "Determining position weight as the ratio of target volatility to estimated volatility in order to keep risk constant."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Position Sizing لەسەر بنەمای ڤۆڵاتیلیتیی بەدیهاتووی کریپتۆ",
+   "dek": "فێرکاریی پێوانەکردنی قەبارەی پۆزیشن لە بیتکۆین بە بەکارهێنانی ڤۆڵاتیلیتیی بەدیهاتوو: لە خەمڵێنەری تێکڕای جووڵاوی ئەکسپۆنێنشیال (EWMA) و ساڵانەکردن بە هەموو ڕۆژەکانی ساڵەوە تا دەگاتە ڤۆڵاتیلیتیی ئامانج، سەقفی لێڤەرێج و بەراوردکردن لەگەڵ ڤۆڵاتیلیتیی تێگەیشتراو، لەسەر داتای کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دابەزینی 65 لەسەدی، بازدانی ڕۆژانەی چەند لەسەدی و شەپۆلی لیکویدییشن",
+     "t": [
+      "بیتکۆین دوای گەیشتن بە لوتکەی مێژوویی 126199 دۆلار لە تشرینی یەکەمی 2025، لە 5ی کانوونی یەکەمدا تا نزمترین ئاستی ساڵانەی 40832 دۆلار دابەزی و لە 18ی کانوونی یەکەمدا بە نزیکەی 44700 دۆلار مامەڵەی پێوە دەکرا؛ واتە زیاتر لە 65 لەسەد لە لوتکەکەی دوور کەوتبووەوە.",
+      "لە هەمان ماوەدا جووڵە ڕۆژانەکان گەورەتر بوون: بیتکۆین لە یەک ڕۆژدا نزیکەی 8% بازدانی کرد و بەپێی داتای سایتەکە، نرخی کۆتاییەکەی لە 22ی کانوونی یەکەم 48033.77 دۆلار بوو بە گۆڕانکاریی ڕۆژانەی 6.63 لەسەد؛ ئەتەریۆم لە هەمان ڕۆژدا 3.99 لەسەد و لە یەک هەفتەدا 11.99 لەسەد بەرز بووەوە.",
+      "تێچووی قەبارەی ناگونجاو لەگەڵ ڤۆڵاتیلیتیش بینرا: لیکویدییشنی پۆزیشنەکانی کڕینی بیتکۆین لە سەرەتای وەرزی چوارەم گەیشتە 9.97 ملیار دۆلار، کە زیاترە لە سێ هێندەی 3.09 ملیار دۆلاری وەرزی پێشوو. ڤۆڵاتیلیتیی تێگەیشتراو لە نزیک نرخی ئێستای بازاڕی ئۆپشنیش 97% ڕاگەیەندراوە."
+     ]
+    },
+    {
+     "h": "چەمک: ڤۆڵاتیلیتیی بەدیهاتوو، خەمڵێنەری EWMA و ڤۆڵاتیلیتیی ئامانج",
+     "t": [
+      "ڤۆڵاتیلیتیی بەدیهاتوو (Realized Volatility) بریتییە لە لادانی پێوانەیی ئەو گەڕانەوانەی کە بە ڕاستی ڕوویان داوە؛ بە پێچەوانەی ڤۆڵاتیلیتیی تێگەیشتراو کە چاوەڕوانیی بازاڕی ئۆپشن نیشان دەدات. لە کریپتۆدا کە بازاڕ هەموو ڕۆژێکی ساڵ کراوەیە، بۆ ساڵانەکردن لە ڕەگی ژمارەی ڕۆژە تقویمییەکانی ساڵ کەڵک وەردەگیرێت، نەک ژمارەی ڕۆژە مامەڵەییەکانی بازاڕی پشک.",
+      "خەمڵێنەری پەنجەرەی جێگیر: لادانی پێوانەیی گەڕانەوەکانی N ڕۆژی ڕابردوو بە کێشی یەکسان؛ سادەیە بەڵام شۆکێکی گەورە تا N ڕۆژ بە کێشی تەواوەوە دەمێنێتەوە و پاشان لەناکاو دەسڕێتەوە.",
+      "خەمڵێنەری EWMA: ڤاریانسی ئەمڕۆ یەکسانە بە لاندا لێکدانی ڤاریانسی دوێنێ لەگەڵ (1 کەمکردنەوەی لاندا) لێکدانی چوارگۆشەی گەڕانەوەی ئەمڕۆ؛ کێشی بینراوەکان بە تێپەڕبوونی کات کەم دەبێتەوە و خێراتر کاردانەوەی بۆ شۆکی نوێ دەبێت.",
+      "یاسای قەبارە: کێشی پۆزیشن یەکسانە بە ڤۆڵاتیلیتیی ئامانج دابەشکردنی ڤۆڵاتیلیتیی خەمڵێنراو و بە سەقفێک بۆ لێڤەرێج سنووردار دەکرێت. لۆژیکەکەی، جێگیر هێشتنەوەی مەترسیی سەبەتەکەیە بە درێژایی کات، نەک جێگیر هێشتنەوەی بڕی دۆلاری."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بەڕێوەبردنی ڤۆڵاتیلیتی و تایبەتمەندییە تایبەتەکانی کریپتۆ",
+     "t": [
+      "مۆرێرا و مویر سەلماندیان ئەو سەبەتانەی کە لە کاتی ڤۆڵاتیلیتیی بەرزدا مەترسیی کەمتر هەڵدەگرن، ئەلفای گەورەتر و ڕێژەی شارپی بەرزتر بەرهەم دەهێنن، چونکە گۆڕانی ڤۆڵاتیلیتیی فاکتەرەکان بە گۆڕانی گونجاو لە گەڕانەوەی چاوەڕوانکراودا قەرەبوو ناکرێتەوە.",
+      "بارۆسۆ و سانتاکلارا بۆیان دەرکەوت مەترسیی ستراتیژیی مۆمێنتەم بە درێژایی کات زۆر گۆڕاو و پێشبینیکراوە و بەڕێوەبردنی، داڕمانەکان نزیکەی دەسڕێتەوە و ڕێژەی شارپ نزیکەی دوو هێندە دەکات. دانیێل و مۆسکۆویتزیش سەلماندیان داڕمانەکان لە دۆخی تۆقیندا، دوای دابەزینی بازاڕ و لە کاتی ڤۆڵاتیلیتیی بەرزدا ڕوو دەدەن.",
+      "لیو و تسیوینسکی سەلماندیان پەیوەندیی مەترسی و گەڕانەوەی دراوە دیجیتاڵییەکان لەگەڵ پشک، دراو و کانزا گرانبەهاکان جیاوازە و زیاتر بە فاکتەرە تایبەتەکانی هەمان بازاڕ وەک مۆمێنتەمی زنجیرەی کاتی و سەرنجی وەبەرهێنەران ڕوون دەکرێتەوە؛ کەواتە پارامەترەکانی ڤۆڵاتیلیتی دەبێت لەسەر داتای خودی کریپتۆ خەمڵێنرێن، نەک لە بازاڕی پشک قەرز بکرێن.",
+      "مەکڵین، تۆrp و زیمبا بیر دەخەنەوە پێوەری گشتی پێشنیاری زۆر گەورە دەکات و زۆر هەستیارە بە هەڵەی خەمڵاندنی تێکڕا؛ هەر بۆیە قەبارەی پۆزیشن دەبێت کەمتر لە بڕە تیۆرییەکە هەڵبژێردرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو لە گەڕانەوەی ڕۆژانەوە تا قەبارەی پۆزیشن",
+     "t": [
+      "گەڕانەوەی لۆگاریتمیی ڕۆژانە لە نرخی کۆتایی سەرچاوەیەکی جێگیر دروست بکەن و کاتژمێری داخستنی کەندڵەکە بۆ هەموو داراییەکان یەکسان بکەن.",
+      "ڤۆڵاتیلیتیی ڕۆژانە بە EWMA بخەمڵێنن و بە لێکدانی ڕەگی ژمارەی ڕۆژە تقویمییەکانی ساڵ، ساڵانەی بکەن؛ ئەنجامەکە لە تەنیشت ڤۆڵاتیلیتیی تێگەیشتراوی بازاڕی ئۆپشن دابنێن تا کەلێنی نێوانیان ئاشکرا بێت.",
+      "ڤۆڵاتیلیتیی ئامانجی ساڵانە لەسەر بنەمای بەرگەی دابەزینی سەرمایە دیاری بکەن و کێشی پۆزیشن یەکسان بە ئامانج دابەشکردنی خەمڵاندن دابنێن.",
+      "سەقفی لێڤەرێج دابنێن: کاتێک ڤۆڵاتیلیتیی خەمڵێنراو زۆر نزمە، فۆرمولەی کێش زیاتر لە یەک دەدات؛ لە بازاڕێکدا کە شۆکی چەند ڕەقەمیی ڕۆژانەی هەیە، ئەمە هەمان ئەو خاڵەیە کە لیکویدییشن ڕوو دەدات.",
+      "دووبارە ڕێکخستنەوە (Rebalancing) بە ئاستەنگ ئەنجام بدەن (بۆ نموونە تەنیا کاتێک کێشی نوێ بە ڕادەیەکی بەرچاو لە کێشی ئێستا جیاوازە) تا کرێی مامەڵە و خلیسکانی نرخ، سوودی بەڕێوەبردنی ڤۆڵاتیلیتی لەناو نەبات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی پۆزیشنی بیتکۆین دوای بازدانی 6.63 لەسەدی",
+     "t": [
+      "هەنگاوی 1: دابەزین لە لوتکەوە تا نزمترین ئاستی 5ی کانوونی یەکەم -67.64 لەسەد و گەڕانەوە لەو نزمترین ئاستەوە تا نرخی کۆتایی 22ی کانوونی یەکەم 17.64 لەسەد بوو؛ مەودایەک کە هەر قەبارەیەکی جێگیری دۆلاری دەخاتە بەر مەترسییەکی زۆر جیاواز.",
+      "هەنگاوی 2: ڕەگی 365 نزیکەی 19.105یە (19.105 لێکدانی خۆی دەبێتە 365.00). ڤۆڵاتیلیتیی تێگەیشتراوی 97% هاوتای ڤۆڵاتیلیتیی ڕۆژانەی 5.08 لەسەدە و جووڵەی 6.63 لەسەدیی ئەمڕۆ نزیکەی 1.31 لادانی پێوانەییی تێگەیشتراو بووە.",
+      "هەنگاوی 3 (EWMA): بە ڤۆڵاتیلیتیی ڕۆژانەی گریمانەیی دوێنێ 4.00 لەسەد و لاندا گریمانەیی 0.94، ڤاریانسی ئەمڕۆ 17.6774 (بەپێی چوارگۆشەی لەسەد) دەبێت. ڕەگەکەی 4.2045 لەسەدە (4.2045 لێکدانی خۆی دەبێتە 17.68)، و ڤۆڵاتیلیتیی ساڵانە 80.33 لەسەد.",
+      "هەنگاوی 4: بە ڤۆڵاتیلیتیی ئامانجی گریمانەیی 40 لەسەد، کێشی پۆزیشن 0.4979یە؛ بۆ حیسابی گریمانەیی 10000 دۆلاری واتە بەهای ئەسمیی 4979 دۆلار. ئەگەر لە جیاتی خەمڵاندنی بەدیهاتوو لە ڤۆڵاتیلیتیی تێگەیشتراوی 97% کەڵک وەربگیرێت، کێشەکە 0.4124 و بەهای ئەسمیی 4124 دۆلار دەبێت.",
+      "هەنگاوی 5: مەترسیی یەک لادانی پێوانەییی ڕۆژانە بۆ پۆزیشنی 4979 دۆلاری نزیکەی 209.34 دۆلارە. ئەگەر ڤۆڵاتیلیتیی ساڵانە بۆ 25 لەسەد (گریمانەیی) دابەزێت، بە هەمان ئامانجی 40 لەسەد، فۆرمولەی کێش 1.6 دەدات؛ سەقفی لێڤەرێجی 1، ئەو بە هەمان یەک هێندەی حیسابەکە سنووردار دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ڤۆڵاتیلیتیی بەدیهاتوو سەیری دواوە دەکات: دوای ماوەیەکی ئارام، کێشەکە گەورە دەبێت و یەکەم شۆکی گەورە بە زۆرترین قەبارە بەرکەوتنی دەبێت؛ ڕێژەی 3.23 هێندەی لیکویدییشنی وەرزی چوارەم بە وەرزی سێیەم، بیرهێنەرەوەی هەمان مەترسییە.",
+      "لاندا EWMA و درێژیی پەنجەرە پارامەتری هەستیارن؛ بڕە قەرزکراوەکان لە بازاڕی پشک بۆ داراییەک بە پێکهاتەی مەترسیی جیاواز، بەپێی دۆزینەوەی لیو و تسیوینسکی، جێگەی متمانە نین.",
+      "کۆفیسیێنتی ڕەگی کات گریمانەی سەربەخۆیی گەڕانەوەکانی هەیە؛ مۆمێنتەمی زنجیرەی کاتی لە کریپتۆدا ئەم گریمانەیە پێشێل دەکات و ڤۆڵاتیلیتیی ساڵانەکراو دەکرێت کەمتر لە ڕاستی خەمڵێنرابێت.",
+      "بەڕێوەبردنی ڤۆڵاتیلیتی، مەترسیی کۆتایی و کەلێنی نرخ دەسڕێتەوە و سنووری زیان و سەقفی لێڤەرێج هێشتا پێویستن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەڕانەوەکانم بە سەرچاوەیەکی نرخ و کاتژمێری داخستنی یەکسان دروست کردووە.",
+    "بۆ ساڵانەکردنی کریپتۆ لە هەموو ڕۆژە تقویمییەکانی ساڵ کەڵکم وەرگرتووە.",
+    "ڤۆڵاتیلیتیی بەدیهاتووم بە ڤۆڵاتیلیتیی تێگەیشتراو بەراورد کردووە.",
+    "سەقفی لێڤەرێج و ئاستەنگی دووبارە ڕێکخستنەوەم لە پێشەوە دیاری کردووە.",
+    "هەستیاریی قەبارەی پۆزیشنم بە لاندا و ڤۆڵاتیلیتیی ئامانج تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "جێگیر هێشتنەوەی بڕی دۆلاریی پۆزیشن لە کاتێکدا ڤۆڵاتیلیتی چەند هێندە بووە.",
+    "ساڵانەکردنی ڤۆڵاتیلیتیی کریپتۆ بە ژمارەی ڕۆژە مامەڵەییەکانی بازاڕی پشک.",
+    "لابردنی سەقفی لێڤەرێج لە ماوە ئارامەکاندا کە فۆرمولەی کێش بە گەورەیی دەدات.",
+    "دووبارە ڕێکخستنەوەی ڕۆژانە بەبێ ئاستەنگ و پشتگوێخستنی کرێی مامەڵە و خلیسکانی نرخ."
+   ],
+   "terms": [
+    [
+     "Realized Volatility",
+     "لادانی پێوانەییی گەڕانەوە ڕوو داوەکان لە مەودایەکی ڕابردوودا، بەزۆری ساڵانەکراو."
+    ],
+    [
+     "EWMA",
+     "تێکڕای جووڵاوی ئەکسپۆنێنشیالی ڤاریانس کە کێشی بینراوە کۆنەکان بە کۆفیسیێنتی لاندا کەم دەکاتەوە."
+    ],
+    [
+     "Volatility Targeting",
+     "دیاریکردنی کێشی پۆزیشن بە شێوەی ڕێژەی ڤۆڵاتیلیتیی ئامانج بۆ ڤۆڵاتیلیتیی خەمڵێنراو بە مەبەستی جێگیر هێشتنەوەی مەترسی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1620,5 +1796,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:33+00:00"
+  }
  }
 }

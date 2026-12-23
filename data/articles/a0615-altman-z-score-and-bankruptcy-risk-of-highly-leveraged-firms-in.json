@@ -480,6 +480,190 @@
      "تمرکز سررسید حجم بزرگی از بدهی در یک بازهٔ زمانی کوتاه."
     ]
    ]
+  },
+  "en": {
+   "title": "Altman Z-Score and Bankruptcy Risk of High-Leverage Firms in High-Rate Regimes",
+   "dek": "Educational quantification of bankruptcy risk using the Altman Z-Score and its complementation with the interest coverage ratio, when the 10-year Treasury yield exceeds 5% and the high-yield credit spread reaches a three-year high; featuring a step-by-step calculation for a hypothetical company.",
+   "sections": [
+    {
+     "h": "Context: CCC Spread at a Three-Year High and the Maturity Wall",
+     "t": [
+      "According to Reuters (citing Kitco), the risk premium demanded by investors to hold CCC bonds instead of BB reached 1,150 bps, the widest level in three years of data. The overall high-yield bond spread has widened by 71 bps since late October to 385, while the investment-grade spread stands at 101 bps.",
+      "The same report notes that companies that looked healthy with a 2% financing cost appear significantly more leveraged when refinancing at rates near 10%. According to Ankura, new bonds are priced about 100 bps higher than the debt being replaced, and the non-financial debt maturity for global speculative-grade issuers more than doubles from 2027 to 2028, reaching USD 588 billion.",
+      "The US 10-year Treasury yield stood at 5.02% on December 21. The Russell 2000 index, which comprises smaller and typically more leveraged companies, closed at 2695.66, with a one-year return of 7.49% compared to 8.48% for the S&P 500."
+     ]
+    },
+    {
+     "h": "Concept: The Five Altman Ratios and What They Miss",
+     "t": [
+      "The Altman Z-Score (Journal of Finance, 1968) is a linear combination of five financial ratios: Z = 1.2X1 + 1.4X2 + 3.3X3 + 0.6X4 + 1.0X5. Here, X1 is working capital to total assets, X2 is retained earnings to total assets, X3 is earnings before interest and taxes (EBIT) to total assets, X4 is market value of equity to total liabilities, and X5 is sales to total assets.",
+      "Zones: A Z-score above 2.99 is \"safe\", between 1.81 and 2.99 is \"grey\", and below 1.81 is \"distress\".",
+      "The High-Rate Blind Spot: Because X3 is based on pre-interest earnings, rising interest expense is not directly captured within Z itself; its impact enters with a lag through declining retained earnings (X2) and falling equity market value (X4). Therefore, the interest coverage ratio (ICR) is a necessary complement.",
+      "The Bank for International Settlements defines a \"zombie\" company as one whose interest coverage ratio has been less than one for at least three consecutive years and whose market value of assets to replacement cost is below the median of its sector."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Model Accuracy, Distressed Stock Returns, and the Zombie Phenomenon",
+     "t": [
+      "As summarized in encyclopedic reviews, the Z-Score in its initial test predicted bankruptcy with 72% accuracy two years prior to the event, and subsequent tests reported an accuracy of about 80% to 90% for a one-year horizon.",
+      "Campbell, Hilscher, and Szilagyi (Journal of Finance, 2008) showed that since 1981, stocks of financially distressed companies have had abnormally low returns; meaning high bankruptcy risk is not compensated by a higher \"risk premium\".",
+      "Banerjee and Hofmann (Economic Policy) showed across 14 advanced economies that the share of zombie firms rose from 4% in the late 1980s to 15% in 2017; these firms have higher leverage and lower investment, and even after exiting zombie status, the probability of returning to it is high.",
+      "Caballero, Hoshi, and Kashyap (American Economic Review, 2008) demonstrated in Japan's experience that evergreen lending to insolvent borrowers undermined employment, investment, and productivity of healthy firms as well; thus, hidden bankruptcy risk carries a sectoral cost."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Two-Stage Screening in High-Rate Regimes",
+     "t": [
+      "Stage One: Calculate the Z-Score using the latest financial statements and isolate companies below 2.99 for further analysis.",
+      "Stage Two: Re-estimate interest expense using the prospective refinancing rate—the current 10-year yield plus the company's rating spread, not the old coupon.",
+      "Calculate the forward-looking interest coverage ratio; its approach toward one, per the BIS definition, is a danger signal of zombification.",
+      "Examine the maturity calendar to determine what share of debt must be refinanced over the next two years.",
+      "Test the sensitivity of X4: how much a hypothetical drop in equity market value brings Z closer to the distress zone."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: A Hypothetical Company Before and After Refinancing",
+     "t": [
+      "Step 1: A hypothetical company with total assets of 1000, working capital of 100, retained earnings of 150, EBIT of 80, equity market value of 400, total debt of 600, and sales of 900 (USD millions). Ratios: X1 = 0.1, X2 = 0.15, X3 = 0.08, X4 = 0.6667, and X5 = 0.9.",
+      "Step 2: Z equals 1.894; in the grey zone and just slightly above the 1.81 threshold.",
+      "Step 3: If equity market value drops by 20% in a hypothetical sell-off to 320, X4 reaches 0.5333 and Z reaches 1.814; effectively on the border of the distress zone, without any operational figures changing.",
+      "Step 4: Interest expense: If the entire 600 debt was financed at a 2% rate, annual interest is 12, and upon refinancing at a rate near 10%, it rises to 60. The interest coverage ratio collapses from 6.67 to 1.33, while Z shows none of this.",
+      "Step 5: Market benchmark: The high-yield spread is 385 and the investment-grade spread is 101 bps; a gap of 284 bps. Adding the high-yield spread to the 5.02% 10-year yield gives an approximate rate of 8.87% for an average high-yield issuer; for a CCC issuer trading 1,150 bps above BB, the rate is substantially higher."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The Z-Score is estimated for publicly traded manufacturing firms; using it unadjusted for banks, service companies, or asset-light technology firms can yield misleading results.",
+      "Reported accuracies pertain to historical samples; in a high-rate regime, the delayed impact of interest on X2 and X4 means Z may issue warnings late. Couple it with the forward-looking interest coverage ratio.",
+      "A low share price for a distressed company does not mean it is \"cheap\"; Campbell et al.'s evidence shows these stocks have historically generated low returns.",
+      "All financial statement figures and percentage declines in the hypothetical example are illustrative and only demonstrate the mechanism. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has the Z-Score been calculated with the latest financial statements and updated market value?",
+    "Has interest expense been reconstructed using the current refinancing rate?",
+    "Has the forward-looking interest coverage ratio been reported alongside Z?",
+    "Is the share of maturing debt over the next two years specified?",
+    "Has the sensitivity of Z to a drop in equity market value been tested?"
+   ],
+   "mistakes": [
+    "Rellying solely on Z while interest expense is not reflected in EBIT.",
+    "Using old debt coupons instead of today's refinancing rates.",
+    "Interpreting distressed stocks as value opportunities, ignoring evidence of their low returns.",
+    "Applying original model coefficients to non-manufacturing industries without an adjusted version."
+   ],
+   "terms": [
+    [
+     "Altman Z-Score",
+     "Linear combination of five financial ratios to distinguish companies exposed to bankruptcy."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "Ratio of operating income to interest expense; less than one means operating income does not cover interest."
+    ],
+    [
+     "Zombie Firm",
+     "A company that for years cannot pay interest from operating income and survives through debt rollovers."
+    ],
+    [
+     "Maturity Wall",
+     "Concentration of maturities for a large volume of debt within a short timeframe."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "Z-Scoreی ئاڵتمان و مەترسیی مایەپووچبوونی کۆمپانیا قەرزدارەکان لە سەردەمی سوودی بەرزدا",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی مایەپووچبوون بە Z-Scoreی ئاڵتمان و تەواوکردنی بە ڕێژەی داپۆشینی سوود، کاتێک سوودی قەواڵەی دە ساڵە لە سەرووی 5 لەسەدە و جیاوازیی قەرز (Credit Spread) بۆ قەواڵە مەترسیدارەکان گەیشتووەتە بەرزترین ئاستی سێ ساڵی ڕابردوو؛ بە ئەژمارکردنی هەنگاو بە هەنگاو بۆ کۆمپانیایەکی خەیاڵی.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جیاوازیی CCC لە بەرزترین ئاستی سێ ساڵ و دیواری وادەی پێگەیشتن",
+     "t": [
+      "بەپێی ڕاپۆرتی ڕۆیتەرز (بە گێڕانەوە لە Kitco)، ئەو قازانجەی وەبەرهێنەران بۆ هەڵگرتنی قەواڵەی CCC لە جیاتی BB دەیانەوێت گەیشتووەتە 1,150 خاڵی بنەڕەتی؛ فراوانترین ئاست لە سێ ساڵی ڕابردوودا. جیاوازیی گشتیی قەواڵە پڕقازانجەکان لە کۆتاییەکانی ئۆکتۆبەرەوە 71 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 385، لە کاتێکدا جیاوازیی پلەی وەبەرهێنان 101 خاڵی بنەڕەتییە.",
+      "هەمان ڕاپۆرت وەبیر دەهێنێتەوە ئەو کۆمپانیایانەی کە بە تێچووی دابینکردنی دارایی 2 لەسەد تەندروست دەردەکەوتن، لە کاتی دابینکردنەوەی دارایی بە سوودی نزیک 10 لەسەد، زۆر قەرزدارتر دەردەکەون. بە نووسینی Ankura، قەواڵە نوێیەکان نزیکەی 100 خاڵی بنەڕەتی بەرزتر لەو قەرزەی جێگەی دەگرنەوە نرخ دادەنرێن و وادەی پێگەیشتنی قەرزی ناخۆیی لەگەڵ پلەی سپێکولاتیڤی جیهانی لە 2027 تا 2028 زیاتر لە دوو هێندە دەبێت و دەگاتە 588 ملیار دۆلار.",
+      "سوودی قەواڵەی دە ساڵەی ئەمریکا لە 21ی دیسەمبەر 5.02 لەسەد بوو. پێنوێنی ڕاسڵ 2000، کە کۆمپانیا بچووکترەکان و بەگشتی قەرزدارترەکان لەخۆ دەگرێت، لەسەر 2695.66 داخرا و قازانجی ساڵانەکەی 7.49 لەسەد بوو بەرامبەر بە 8.48 لەسەدی S&P 500."
+     ]
+    },
+    {
+     "h": "چەمک: پێنج ڕێژەکەی ئاڵتمان و ئەوەی کە نایبینێت",
+     "t": [
+      "Z-Scoreی ئاڵتمان (Journal of Finance، 1968) تێکەڵەیەکی هێڵیی پێنج ڕێژەی داراییە: Z = 1.2X1 + 1.4X2 + 3.3X3 + 0.6X4 + 1.0X5. لێرەدا X1 سەرمایەی گەڕۆک بۆ کۆی داراییەکان، X2 قازانجی کەڵەکەبوو بۆ کۆی داراییەکان، X3 قازانجی پێش سوود و باج (EBIT) بۆ کۆی داراییەکان، X4 بەهای بازاڕی مافی خاوەندارێتی بۆ بەهای دەفتەریی کۆی قەرزەکان و X5 فرۆش بۆ کۆی داراییەکانە.",
+      "ناوچەکان: Zی سەرووی 2.99 «سەلامەت»، لە نێوان 1.81 و 2.99 «خۆڵەمێشی» و ژێر 1.81 «تەنگژە»یە.",
+      "خاڵی کوێریی سوودی بەرز: چونکە X3 لەسەر بنەمای قازانجی پێش سوودە، بەرزبوونەوەی تێچووی سوود لە خودی Zدا ڕاستەوخۆ نابینرێت؛ کاریگەرییەکەی بە دواکەوتنەوە لە ڕێگەی کەمبوونەوەی قازانجی کەڵەکەبوو (X2) و دابەزینی بەهای بازاڕی پشکەکان (X4) دەچێتە ناوەوە. بۆیە، ڕێژەی داپۆشینی سوود (ICR) تەواوکەرێکی پێویستە.",
+      "بانکی نێودەوڵەتیی تسویە (BIS) کۆمپانیایەک بە «زۆمبی» ناودەبات کە ڕێژەی داپۆشینی سوودەکەی لانیکەم سێ ساڵ بەدوای یەک کەمتر لە یەک بێت و بەهای بازاڕی داراییەکانی بۆ تێچووی جێگرەوە لە ژێر ناوەندی بەشی خۆی بێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: وردیی مۆدێل، قازانجی پشکەکان لە تەنگژەدا و دیاردەی زۆمبی",
+     "t": [
+      "بەپێی کۆکردنەوەی ئینسایکلۆپیدیایی، Z-Score لە تاقیکردنەوەی سەرەتاییدا بە وردیی 72 لەسەد مایەپووچبوونی دوو ساڵ پێش ڕووداوەکە پێشبینی کرد و لە تاقیکردنەوەکانی دواتردا بۆ ئاسۆی یەک ساڵ وردیی نزیکەی 80 تا 90 لەسەد ڕاگەیەندرا.",
+      "کەمبڵ، هیڵشەر و سیلاگی (Journal of Finance، 2008) نیشانیان دا لە 1981ەوە پشکی کۆمپانیاکانی ناو تەنگژەی دارایی قازانجی نائاسایی کەمیان هەبووە؛ واتە مەترسیی بەرزی مایەپووچبوون بە «قازانجی مەترسی»ی بەرزتر قەرەبوو نەکراوەتەوە.",
+      "بەنەرجی و هۆفمان (Economic Policy) لە 14 ئابووریی پێشکەوتوودا نیشانیان دا پشکی کۆمپانیا زۆمبییەکان لە 4 لەسەد لە کۆتاییەکانی دەیەی 1980 گەیشتە 15 لەسەد لە 2017؛ ئەم کۆمپانیایانە قەرزی بەرزتر و وەبەرهێنانی کەمتریان هەیە و تەنانەت دوای دەرچوون لە دۆخی زۆمبی، ئەگەری گەڕانەوە بۆی زۆرە.",
+      "کابالۆ، هوشی و کاشیاپ (American Economic Review، 2008) لە ئەزموونی ژاپۆندا نیشانیان دا درێژکردنەوەی ڕواڵەتیی قەرز بۆ قەرزوەرگرانی مایەپووچ، کار، وەبەرهێنان و بەرهەمداریی کۆمپانیا تەندروستەکانیشی لاواز کرد؛ کەواتە مەترسیی مایەپووچبوونی شاراوە، تێچووی بەشیی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاڵاوتنی دوو قۆناغی لە سەردەمی سوودی بەرزدا",
+     "t": [
+      "قۆناغی یەکەم: Z-Score بە دوایین ڕاپۆرتە داراییەکان ئەژمار بکەن و کۆمپانیاکانی ژێر 2.99 بۆ لێکۆڵینەوەی زیاتر جیا بکەنەوە.",
+      "قۆناغی دووەم: تێچووی سوود بە سوودی دابینکردنەوەی ئەگەری دووبارە دروست بکەنەوە؛ سوودی ئێستای دە ساڵە لەگەڵ جیاوازیی پلەی کۆمپانیاکە، نەک کوپۆنی کۆن.",
+      "ڕێژەی داپۆشینی سوودی داهاتوونەما ئەژمار بکەن؛ نزیکبوونەوەی لە یەک، بەپێی پێناسەی BIS، نیشانەی مەترسیی زۆمبیبوونە.",
+      "خشتەی وادەی پێگەیشتن دابنێن و ببینن چ بەشێک لە قەرز لە دوو ساڵی داهاتوودا دەبێت درێژ بکرێتەوە.",
+      "هەستیاریی X4 تاقی بکەنەوە: دابەزینی خەیاڵیی بەهای بازاڕی پشکەکان چەند Z نزیک دەکاتەوە لە ناوچەی تەنگژە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کۆمپانیایەکی خەیاڵی پێش و پاش دابینکردنەوەی دارایی",
+     "t": [
+      "هەنگاوی 1: کۆمپانیایەکی خەیاڵی بە کۆی دارایی 1000، سەرمایەی گەڕۆک 100، قازانجی کەڵەکەبوو 150، EBIT یەکسان بە 80، بەهای بازاڕی پشک 400، کۆی قەرز 600 و فرۆش 900 (ملیۆن دۆلار). ڕێژەکان: X1 = 0.1، X2 = 0.15، X3 = 0.08، X4 = 0.6667 و X5 = 0.9.",
+      "هەنگاوی 2: Z یەکسانە بە 1.894؛ لە ناوچەی خۆڵەمێشیدایە و تەنیا کەمێک بەرزترە لە سنووری 1.81.",
+      "هەنگاوی 3: ئەگەر بەهای بازاڕی پشک لە فرۆشێکی خەیاڵیدا 20 لەسەد دابەزێت و بگاتە 320، X4 دەبێتە 0.5333 و Z دەگاتە 1.814؛ بە کردەوە لەسەر سنووری ناوچەی تەنگژەیە، بەبێ ئەوەی هیچ ژمارەیەکی کارگێڕی گۆڕابێت.",
+      "هەنگاوی 4: تێچووی سوود: ئەگەر کۆی 600 قەرز بە سوودی 2 لەسەد دابین کرابێت، سوودی ساڵانە 12یە و بە دابینکردنەوە لە سوودی نزیک 10 لەسەد دەگاتە 60. ڕێژەی داپۆشینی سوود لە 6.67 بۆ 1.33 دادەبەزێت، لە کاتێکدا Z هیچ کام لەمانە نیشان نادات.",
+      "هەنگاوی 5: پێوەری بازاڕ: جیاوازیی پڕقازانج 385 و جیاوازیی پلەی وەبەرهێنان 101 خاڵی بنەڕەتییە؛ جیاوازیی 284 خاڵی بنەڕەتی. زیادکردنی جیاوازیی پڕقازانج بۆ سوودی دە ساڵەی 5.02 لەسەد، سوودی نزیکەی 8.87 لەسەد بۆ بڵاوکەرەوەیەکی مامناوەندی پڕقازانج دەدات؛ بۆ بڵاوکەرەوەی CCC کە 1,150 خاڵ بەرزتر لە BB مامەڵەی پێوە دەکرێت، سوودەکە زۆر بەرزترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "Z-Score بۆ کۆمپانیا پیشەسازییە گشتییەکان مەزەندە کراوە؛ بەکارهێنانی بێ دەستکاریکردنی بۆ بانکەکان، کۆمپانیا خزمەتگوزارییەکان یان کۆمپانیا تەکنەلۆژییە دارایی-سووکەکان دەتوانێت ئەنجامی هەڵە بدات.",
+      "وردە ڕاگەیەندراوەکان پەیوەستن بە نموونە مێژووییەکانەوە؛ لە ڕژێمی سوودی بەرزدا، دواکەوتنی کاریگەریی سوود لەسەر X2 و X4 واتە Z ڕەنگە درەنگ هۆشداری بدات. داپۆشینی سوودی داهاتوونەما لە تەنیشتی دابنێن.",
+      "نزمبوونی نرخی پشکی کۆمپانیا لە تەنگژەدا بە مانای «هەرزان»بوون نییە؛ بەڵگەکانی کەمبڵ و هاوکارانی نیشانی دەدات ئەم پشکانە بەشێوەیەکی مێژوویی قازانجی کەمیان هەبووە.",
+      "هەموو ژمارەکانی ڕاپۆرتە داراییەکان و ڕێژەی دابەزین لە نموونەکەدا خەیاڵین و تەنیا میکانیزمەکە نیشان دەدەن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا Z-Score بە دوایین ڕاپۆرتە داراییەکان و بەهای بازاڕی نوێکراوە ئەژمار کراوە؟",
+    "ئایا تێچووی سوود بە سوودی دابینکردنەوەی ئێستا دووبارە دروست کراوەتەوە؟",
+    "ئایا ڕێژەی داپۆشینی سوودی داهاتوونەما لە تەنیشت Z ڕاگەیەندراوە؟",
+    "ئایا پشکی قەرزی وادەپێگەیشتوو لە دوو ساڵی داهاتوودا دیاریکراوە؟",
+    "ئایا هەستیاریی Z بۆ دابەزینی بەهای بازاڕی پشک تاقی کراوەتەوە؟"
+   ],
+   "mistakes": [
+    "پشت بەستن بە Z بەتەنیا لە کاتێکدا تێچووی سوود لە EBITدا نابینرێت.",
+    "بەکارهێنانی کوپۆنی کۆنی قەرز لە جیاتی سوودی دابینکردنەوەی ئەمڕۆ.",
+    "لێکدانەوەی پشکەکان لە تەنگژەدا وەک دەرفەتی بەهادار، بەبێ سەرنجدان بە بەڵگەی قازانجی کەمی ئەوان.",
+    "بەکارهێنانی هاوکۆلکەکانی مۆدێلی سەرەکی بۆ پیشەسازییە ناپیشەسازییەکان بەبێ وەشانی دەستکاریکراو."
+   ],
+   "terms": [
+    [
+     "Altman Z-Score",
+     "تێکەڵەی هێڵیی پێنج ڕێژەی دارایی بۆ جیاکردنەوەی کۆمپانیاکانی بەر مەترسیی مایەپووچبوون."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "ڕێژەی قازانجی کارگێڕی بۆ تێچووی سوود؛ کەمتر لە یەک واتە قازانجی کارگێڕی سوودەکە داناپۆشێت."
+    ],
+    [
+     "Zombie Firm",
+     "کۆمپانیایەک کە ساڵانێک توانای پێدانی سوودی لە قازانجی کارگێڕییەوە نییە و بە درێژکردنەوەی قەرز دەژی."
+    ],
+    [
+     "Maturity Wall",
+     "کۆبوونەوەی وادەی پێگەیشتنی قەبارەیەکی گەورەی قەرز لە ماوەیەکی کورتدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2193,5 +2377,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:34+00:00"
+  }
  }
 }

@@ -426,6 +426,184 @@
      "نسبت قیمت به میانگین ده‌سالهٔ سود واقعی؛ معکوس آن بازده سود واقعی بازار است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Changes in Inflation Expectations on Equity Valuation",
+   "dek": "Educational guide on quantifying the impact of changing inflation expectations on equity valuation by separating the discount rate channel from the nominal earnings growth channel, testing the inflation illusion hypothesis, and calculating equity duration, using CAPE, TIPS real yield, and breakeven rates this week.",
+   "sections": [
+    {
+     "h": "Context: High Real Yield, Moderate Inflation Expectations, and CAPE Near 38",
+     "t": [
+      "The nominal yield on the 10-year US Treasury stands at 5.02 percent according to the latest site reading, and the real yield on 10-year Treasury Inflation-Protected Securities (TIPS) was 2.84 percent on December 18; this figure was only 1.93 percent on December 31, 2025. The 10-year breakeven inflation rate was recorded at 2.16 percent on December 22, and the five-year forward inflation expectation rate over the next five years (5y5y) at 2.17 percent on December 21.",
+      "In the University of Michigan survey, one-year inflation expectations in December were 3.5 percent and five-year expectations 3.2 percent, meaning households perceive future inflation higher than the bond market pricing. Simultaneously, the S&P 500 CAPE ratio on December 11 was approximately 38.3, more than double its historical average of 17.8, and analysts expect 16.4 percent earnings growth for 2027.",
+      "The question of this article is: If inflation expectations change, by how much and through which channel does equity valuation shift? The answer depends on whether the market incorporates inflation into both the discount rate and nominal earnings growth, or solely into the discount rate."
+     ]
+    },
+    {
+     "h": "Concept: Discount Rate, Nominal Growth, and Inflation Illusion",
+     "t": [
+      "In the Gordon growth model, the price-to-earnings ratio equals one divided by the discount rate minus the growth rate. If inflation expectations rise and both the nominal discount rate and nominal earnings growth rise by the same magnitude, the difference remains constant and real valuation does not change.",
+      "\"Inflation Illusion\" is the Modigliani-Cohen hypothesis: the investor raises the nominal discount rate with high inflation but fails to adjust nominal earnings growth, or compares stock dividends with nominal bond yields, which is what the \"Fed Model\" does. The result is undervaluation of equities during high-inflation periods and overvaluation during low-inflation periods.",
+      "Price sensitivity to discount rate changes is measured by \"Equity Duration\". In the Gordon model, duration is approximately equal to one divided by the discount rate minus growth, so the higher the price-to-earnings ratio, the larger the impact of inflation through the discount rate channel."
+     ]
+    },
+    {
+     "h": "Research Evidence: Inflation and Equity Pricing Errors",
+     "t": [
+      "Campbell and Vuolteenaho (2004, American Economic Review) decomposed the US stock market dividend yield into rational forecasts of long-term real earnings growth, subjective risk premium, and pricing error, showing that the market incorrectly extrapolates past nominal growth; the inflation level explains roughly 80 percent of the time-series variance in pricing error.",
+      "Campbell and Shiller (1988, Review of Financial Studies), using a log-linearized present value model, demonstrated that the log dividend-price ratio depends on expected future real earnings growth and future real discount rates, a framework that enables the separation of the two channels of inflation impact.",
+      "Cochrane (2011, Journal of Finance) concluded that almost all variations in the dividend-price ratio are driven by changes in the discount rate, and a 1-percentage-point increase in the dividend yield predicts roughly 4 percentage points higher returns, although its 9 percent R-squared is not striking.",
+      "Dechow, Sloan, and Soliman (2004, Review of Accounting Studies) showed that price volatility and stock beta are both positively correlated with equity duration; meaning long-duration stocks are more sensitive to changes in the discount rate, including those driven by inflation expectations."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing the Impact of Inflation into Two Channels",
+     "t": [
+      "Step 1: Construct the market real earnings yield from the inverse of CAPE, because CAPE is built on inflation-adjusted earnings and must be compared with the TIPS real yield rather than the nominal yield.",
+      "Step 2: Read changes in inflation expectations from two sources: bond market breakevens and household surveys. A large gap between the two constitutes inflation uncertainty in itself.",
+      "Step 3: Define the pass-through scenario: what proportion of the rise in expected inflation is transmitted to nominal earnings growth. Full pass-through implies zero impact on valuation; zero pass-through implies complete illusion.",
+      "Step 4: Calculate the price impact precisely using the Gordon model and approximately using duration, taking the difference between the two as the convexity effect."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: CAPE at 38.3 and a Scenario of a 0.5-Percentage-Point Increase in Expected Inflation",
+     "t": [
+      "Step 1, Real Earnings Yield: The inverse of CAPE, i.e., 1 ÷ 38.3 × 100, equals approximately 2.61 percent. Its distance from the TIPS real yield is 2.61 minus 2.84, which is negative 0.23 percentage points. If compared using the Fed Model method with a nominal yield of 5.02, the gap appears to be negative 2.41 percentage points; meaning more than 10 times larger, purely due to mixing real and nominal variables.",
+      "Step 2, Expectations Gap: Household five-year expectations are 3.2 percent and the market 5y5y rate is 2.17 percent; a gap of 1.03 percentage points. Household one-year expectations are also 3.5 percent, 1.34 percentage points higher than the 10-year breakeven of 2.16 percent.",
+      "Step 3, Scenario (Hypothetical): Assume expected inflation rises by 0.5 percentage points. With full pass-through to nominal earnings growth, the price-to-earnings ratio remains at 38.3. With complete illusion, the difference between the discount rate and growth goes from 2.61 to 3.11 percent, and the ratio 1 ÷ 3.11 × 100 becomes approximately 32.15; a valuation change of about negative 16.06 percent.",
+      "Step 4, Partial Pass-Through (Hypothetical 50 Percent): The difference reaches 2.61 + 0.25, i.e., 2.86 percent, the price-to-earnings ratio 1 ÷ 2.86 × 100 is approximately 34.97, and the valuation change is about negative 8.69 percent. On the S&P 500 level of 7349.16, this means approximately 638.64 points.",
+      "Step 5, Duration Approximation: With a duration of 38.3 years, the linear approximation for complete illusion is negative 38.3 × 0.5, i.e., negative 19.15 percent; 3.09 percentage points worse than the exact figure of negative 16.06. This difference is the convexity effect and shows that linear approximation exaggerates the impact at high price-to-earnings ratios."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The Gordon model assumes constant and perpetual growth; in a market where analysts expect 16.4 percent earnings growth for a year, this assumption is merely a preliminary approximation and scenario figures should be read as orders of magnitude.",
+      "The breakeven rate is not merely inflation expectation; it also contains the TIPS liquidity premium and the inflation risk premium. Therefore, do not interpret its changes one-to-one as changes in expectations.",
+      "A high CAPE ratio alone does not indicate the timing of a correction; in 1999 this ratio reached 44.2 and the index peak arrived several months later. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have compared the real earnings yield (inverse of CAPE) with the real yield rather than the nominal yield.",
+    "You have read inflation expectations from both the bond market and surveys.",
+    "You have constructed at least three scenarios (zero, partial, full) for inflation pass-through to earnings growth.",
+    "You have placed the exact Gordon effect and the duration approximation side by side.",
+    "You have factored the higher sensitivity of long-duration stocks into your portfolio allocation."
+   ],
+   "mistakes": [
+    "Comparing equity earnings yields with nominal bond yields using the Fed Model method.",
+    "Assuming that any increase in expected inflation necessarily reduces valuation.",
+    "Interpreting the entire change in the breakeven rate as a change in inflation expectations.",
+    "Using the linear duration approximation at extremely high price-to-earnings ratios."
+   ],
+   "terms": [
+    [
+     "Inflation Illusion",
+     "Discounting cash flows at a nominal rate without adjusting nominal earnings growth, which leads to systematic equity pricing errors."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and inflation-indexed bond yields of the same maturity; a market-based measure of expected inflation."
+    ],
+    [
+     "Equity Duration",
+     "The percentage sensitivity of a stock price to a change in the discount rate; in the Gordon model, approximately the inverse of the difference between the discount rate and growth."
+    ],
+    [
+     "CAPE",
+     "The ratio of price to the ten-year average of real earnings; its inverse is the market real earnings yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکاریی چاوەڕوانییە تورمییەکان لەسەر بەهای پشک",
+   "dek": "فێرکاریی کۆوانتۆمکردنی کاریگەریی گۆڕانی چاوەڕوانییە تورمییەکان لەسەر بەهای پشک بە جیاکردنەوەی ڕێڕەوی ڕێژەی داشکاندن لە ڕێڕەوی گەشەی سەددیی قازانج، تاقیکردنەوەی درۆزنیی تورمی و هەژمارکردنی ماوەی مانەوەی پشک (Duration)، لەسەر CAPE، بەدەستهاتنی ڕاستەقینەی TIPS و ڕێژەکانی سەر بەسەر لەم هەفتەیەدا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بەدەستهاتنی ڕاستەقینەی بەرز، چاوەڕوانییە تورمییە ئارامەکان و CAPE نزیک لە 38",
+     "t": [
+      "بەدەستهاتنی سەددیی قەواڵە ١٠ ساڵییەکانی ئەمەریکا لە دوا تۆمارکردنی ماڵپەڕەکەدا 5.02 کۆتایی هات و بەدەستهاتنی ڕاستەقینەی قەواڵە بەستراوەکانی تورم لە ماوەی ١٠ ساڵدا (TIPS) لە ١٨ی کانوونی یەکەمدا 2.84 بوو؛ ئەم ژمارەیە لە ٣١ی کانوونی یەکەمی 2025 تەنها 1.93 بوو. ڕێژەی تورمی سەر بەسەر لە ماوەی ١٠ ساڵدا (Breakeven) لە ٢٢ی کانوونی یەکەمدا 2.16 و ڕێژەی تورمی چاوەڕوانکراوی پێنج ساڵە لە پێنج ساڵی داهاتوودا (5y5y) لە ٢١ی کانوونی یەکەمدا 2.17 تۆمار کرا.",
+      "لە ڕاپرسیی زانکۆی میشیگاندا، چاوەڕوانیی تورمیی یەک ساڵە لە کانوونی یەکەمدا 3.5 و پێنج ساڵە 3.2 بوو؛ واتە خێزانەکان تورمی داهاتوو بە بەرزتر لە نرخی بازاڕی قەواڵەکان دەبینن. لە هەمان کاتدا، ڕێژەی CAPEی پێوەرի S&P 500 لە ١١ی کانوونی یەکەمدا دەوروبەری 38.3 بوو، زیاتر لە دوو ئەوەندەی تێکڕای مێژوویی 17.8، و شیکارکاران بۆ ساڵی 2027 گەشەی قازانجی 16.4 لە سەدی چاوەڕوان دەکەن.",
+      "پرسیاری ئەم وتارە ئەوەیە: ئەگەر چاوەڕوانییە تورمییەکان بگۆڕێن، بەهای پشکەکان چەند و لە کام ڕێڕەوەوە دەجووڵێن؟ وەڵامەکە بەوە دەبەسترێتەوە کە ئایا بازاڕ تورم هەم لە ڕێژەی داشکاندندا و هەم لە گەشەی سەددیی قازانجدا جێبەجێ دەکات، یان تەنها لە ڕێژەی داشکاندندا."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی داشکاندن، گەشەی سەددی و درۆزنیی تورمی",
+     "t": [
+      "لە مۆدێلی گەشەی نەگۆڕی گوردۆندا، ڕێژەی نرخ بە قازانج یەکسانە بە یەک دابەشکراو لەسەر (ڕێژەی داشکاندن کەمکردنەوەی ڕێژەی گەشە). ئەگەر چاوەڕوانیی تورم بەرز ببێتەوە و هەم ڕێژەی داشکاندنی سەددی و هەم گەشەی سەددیی قازانج بە هەمان قەبارە بەرز ببنەوە، جیاوازییەکە نەگۆڕ دەمێنێتەوە و بەهای ڕاستەقینە هیچ گۆڕانکارییەک بەسەردا نایێت.",
+      "«درۆزنیی تورمی» (Inflation Illusion) گریمانەی مودیکیانی و کۆهنە: سەرمایەگذار ڕێژەی داشکاندنی سەددی بە تورم بەرز دەکاتەوە بەڵام گەشەی سەددیی قازانج ڕێک ناخات، یان قازانجی پشک لەگەڵ بەدەستهاتنی سەددیی قەواڵە بەراورد دەکات؛ هەمان ئەو کارەی کە «مۆدێلی فەد» (Fed Model) ئەنجامی دەدات. ئەنجامەکە بریتییە لە کەم-بەهاکردنی پشک لە سەردەمەکانی تورمی بەرزدا و زۆر-بەهاکردنی لە سەردەمەکانی تورمی نزمدا.",
+      "هەستیاریی نرخ بەرانبەر بە گۆڕانی ڕێژەی داشکاندن بە «ماوەی مانەوەی پشک» (Equity Duration) دەپێورێت. لە مۆدێلی گوردۆندا ماوەی مانەوە بە نزیکەیی یەکسانە بە یەک دابەشکراو لەسەر (ڕێژەی داشکاندن کەمکردنەوەی گەشە)، کەواتە هەرچەندە ڕێژەی نرخ بە قازانج بەرزتر بێت، کاریگەریی تورم لە ڕێڕەوی ڕێژەی داشکاندنەوە گەورەتر دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: تورم و هەڵەی نرخدانانی پشک",
+     "t": [
+      "کمبڵ و ڤۆڵتناهو (2004، American Economic Review) ڕێژەی قازانجی نەقدیی بازاڕی پشکی ئەمەریکایان بۆ پێشبینیی عەقڵانیی گەشەی ڕاستەقینەی دروودرێژی قازانج، قەرەبووی مەترسیی زەینی و هەڵەی نرخدانان لێک جیاکردەوە و نیشانیان دا کە بازاڕ گەشەی سەددیی ڕابردوو بە هەڵە فراوان دەکات؛ ئاستی تورم بە نزیکەیی 80 لە سەدی گۆڕانکارییە کاتییەکانی هەڵەی نرخدانان ڕوون دەکاتەوە.",
+      "کمبڵ و شیلر (1988، Review of Financial Studies) بە هێڵکاریکردنی مۆدێلی بەهای ئێستا نیشانیان دا کە لۆگاریتمی ڕێژەی قازانجی نەقدی بۆ نرخ وابەستەیە بە چاوەڕوانیی گەشەی ڕاستەقینەی داهاتووی قازانج و ڕێژەکانی داشکاندنی ڕاستەقینەی داهاتوو؛ چوارچێوەیەک کە دەرفەتی جیاکردنەوەی هەردوو ڕێڕەوی کاریگەریی تورم دابین دەکات.",
+      "کۆکرین (2011، Journal of Finance) ئەوەی کۆ کردەوە کە بە نزیکەیی هەموو گۆڕانکارییەکانی ڕێژەی نرخ بە قازانجی نەقدی سەرچاوەیان لە گۆڕانی ڕێژەی داشکاندنەوەیە و بەرزبوونەوەی 1 یەکەی سەددی لە ڕێژەی قازانجی نەقدی، بەدەستهاتنێکی نزیک بە 4 یەکەی سەددی بەرزتر پێشبینی دەکات، ئەگەرچی هاوکۆلکەی دیاریکردنی 9 لە سەدیی ئەو سەرنجڕاکێش نییە.",
+      "دچو، ئێسلۆن و سولەیمان (2004، Review of Accounting Studies) نیشانیان دا کە نوسانی نرخ و بێتای پشک هەردوویان پەیوەندییەکی ئەرێنییان لەگەڵ ماوەی مانەوەی پشکدا هەیە؛ واتە پشکە دروودرێژەکان بۆ گۆڕانی ڕێژەی داشکاندن، لەوانەش گۆڕانی سەرچاوەگرتوو لە چاوەڕوانییە تورمییەکان، هەستیارترن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی کاریگەریی تورم بۆ دوو ڕێڕەو",
+     "t": [
+      "هەنگاوی یەکەم: بەدەستهاتنی قازانجی ڕاستەقینەی بازاڕ لە پێچەوانەی CAPE دروست بکەن، چونکە CAPE لەسەر قازانجی ڕێکخراو لەگەڵ تورم بنیات ناوه و دەبێت لەگەڵ بەدەستهاتنی ڕاستەقینەی TIPS بەراورد بکرێت، نەک بەدەستهاتنی سەددی.",
+      "هەنگاوی دووەم: گۆڕانی چاوەڕوانیی تورم لە دوو سەرچاوە بخوێننەوە: سەر بەسەری بازاڕی قەواڵە و ڕاپرسیی خێزان. کەلێنە گەورەکەی نێوان ئەو دووانە خۆی نەبوونی دڵنیایی تورمییە.",
+      "هەنگاوی سێیەم: سیناریۆی «تێپەڕبوون» (Pass-through) دیاری بکەن: چ ڕێژەیەک لە بەرزبوونەوەی تورمی چاوەڕوانکراو دەگوازرێتەوە بۆ گەشەی سەددیی قازانج. تێپەڕبوونی تەواو واتە کاریگەریی سفر لەسەر بەهاکردن؛ تێپەڕبوونی سفر واتە درۆزنیی تەواو.",
+      "هەنگاوی چوارەم: کاریگەریی نرخی بە مۆدێلی گوردۆن بە شێوەی ورد و بە ماوەی مانەوە بە شێوەی نزیکەیی هەژمار بکەن و جیاوازیی ئەو دووانە وەک کاریگەریی چەماوەیی (Convexity) هەڵسەنگێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: CAPE لە 38.3 و سیناریۆی بەرزبوونەوەی نیو سەددیی تورمی چاوەڕوانکراو",
+     "t": [
+      "هەنگاوی 1، بەدەستهاتنی قازانجی ڕاستەقینە: پێچەوانەی CAPE واتە 1 ÷ 38.3 × 100 یەکسانە بە دەوروبەری 2.61 لە سەد. دوورییەکەی لە بەدەستهاتنی ڕاستەقینەی TIPS یەکسانە بە 2.61 کەمکردنەوەی 2.84 واتە نەرێنی 0.23 یەکەی سەددی. ئەگەر بە ڕێبازی مۆدێلی فەد لەگەڵ بەدەستهاتنی سەددی 5.02 بەراورد بکرێت، دوورییەکە نەرێنی 2.41 یەکەی سەددی دەردەکەوێت؛ واتە زیاتر لە 10 ئەوەندە گەورەتر، تەنها بە هۆی تێکەڵکردنی گۆڕاوی ڕاستەقینە و سەددی.",
+      "هەنگاوی 2، کەلێنی چاوەڕوانییەکان: چاوەڕوانیی پێنج ساڵەی خێزان 3.2 لە سەد و نرخی 5y5y ی بازاڕ 2.17 لە سەدە؛ کەلێنی 1.03 یەکەی سەددی. چاوەڕوانیی یەک ساڵەی خێزانیش 3.5 لە سەدە، 1.34 یەکەی سەددی بەرزتر لە سەر بەسەری ١٠ ساڵەی 2.16 لە سەد.",
+      "هەنگاوی 3، سیناریۆ (گریمانەیی): بسەلمێنن کە تورمی چاوەڕوانکراو 0.5 یەکەی سەددی بەرز ببێتەوە. بە تێپەڕبوونی تەواو بۆ گەشەی سەددیی قازانج، ڕێژەی نرخ بە قازانج هەر ئەوەی 38.3 دەمێنێتەوە. بە درۆزنیی تەواو، جیاوازیی ڕێژەی داشکاندن و گەشە لە 2.61 دەگاتە 3.11 لە سەد و ڕێژەی 1 ÷ 3.11 × 100 واتە دەوروبەری 32.15 دەبێت؛ گۆڕانی بەهاکردن دەوروبەری نەرێنی 16.06 لە سەد.",
+      "هەنگاوی 4، تێپەڕبوونی نیوەچڵ (گریمانەیی 50 لە سەد): جیاوازییەکە دەگاتە 2.61 + 0.25 واتە 2.86 لە سەد، ڕێژەی نرخ بە قازانج 1 ÷ 2.86 × 100 واتە دەوروبەری 34.97 و گۆڕانی بەهاکردن دەوروبەری نەرێنی 8.69 لە سەدە. لەسەر ئاستی 7349.16 ی پێوەری S&P 500، ئەمە واتە دەوروبەری 638.64 یەکە.",
+      "هەنگاوی 5، نزیکەییکردنی ماوەی مانەوە: بە ماوەی مانەوەی 38.3 ساڵ، نزیکەییکردنی هێڵکاری بۆ درۆزنیی تەواو نەرێنی 38.3 × 0.5 واتە نەرێنی 19.15 لە سەدە؛ 3.09 یەکەی سەددی خراپتر لە ژمارە وریای نەرێنی 16.06. ئەم جیاوازییە کاریگەریی چەماوەییە و نیشانی دەدات کە نزیکەییکردنی هێڵکاری لە ڕێژە بەرزەکانی نرخ بە قازانجدا، کاریگەرییەکە گەورە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "مۆدێلی گوردۆن گەشە بە نەگۆڕ و کۆتاییهاتنەپێنەگەیشتوو دەزانێت؛ لە بازاڕێکدا کە شیکارکاران گەشەی قازانجی 16.4 لە سەدی بۆ یەک ساڵ چاوەڕوان دەکەن، ئەم گریمانەیە تەنها نزیکەییکردنی سەرەتاییە و ژمارەکانی سیناریۆ دەبێت وەک ڕێزبەندیی گەورەیی بخوێنرێنەوە.",
+      "نرخی سەر بەسەر تەنها چاوەڕوانیی تورم نییە؛ قەرەبووی شلێریی TIPS و قەرەبووی مەترسیی تورمیشی تێدایە. کەواتە گۆڕانەکەی وەک یەک بە یەک بۆ گۆڕانی چاوەڕوانییەکان مەتەرجەم مەکەن.",
+      "ڕێژەی بەزری CAPE بە تەنها کاتی ڕاستکردنەوە نیشان نادات؛ لە 1999دا ئەم ڕێژەیە گەیشتە 44.2 و لووتکەی پێوەرەکە چەند مانگ دواتر هات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدەستهاتنی قازانجی ڕاستەقینە (پێچەوانەی CAPE)تان لەگەڵ بەدەستهاتنی ڕاستەقینەدا بەراورد کردووە، نەک لەگەڵ بەدەستهاتنی سەددی.",
+    "چاوەڕوانیی تورمتان هەم لە بازاڕی قەواڵە و هەم لە ڕاپرسییەوە خوێندووەتەوە.",
+    "بۆ تێپەڕبوونی تورم بۆ گەشەی قازانج کەمتر لە سێ سیناریۆ (سەر، نیوە، تەواو)تان دروست کردووە.",
+    "کاریگەریی وردی گوردۆن و نزیکەییکردنی ماوەی مانەوەتان تەنیشتی یەک دانووە.",
+    "هەستیاریی زیاتری پشکە دروودرێژەکانتان لە تێکەڵەی سەبەتەکەدا ڕەچاو کردووە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی بەدەستهاتنی قازانجی پشک لەگەڵ بەدەستهاتنی سەددیی قەواڵە بە ڕێبازی مۆدێلی فەد.",
+    "گریمانەی ئەوەی کە هەر بەرزبوونەوەیەکی تورمی چاوەڕوانکراو بە پێویستی بەهاکردن نزم دەکاتەوە.",
+    "لێکدانەوەی تەواوی گۆڕانی نرخی سەر بەسەر وەک گۆڕانی چاوەڕوانییە تورمییەکان.",
+    "بەکارهێنانی نزیکەییکردنی هێڵکاریی ماوەی مانەوە لە ڕێژە زۆر بەرزەکانی نرخ بە قازانجدا."
+   ],
+   "terms": [
+    [
+     "Inflation Illusion",
+     "داشکاندنی ڕەوتە نەقدییەکان بە ڕێژەی سەددی بێ ڕێکخستنی گەشەی سەددیی قازانج، کە دەبێتە هۆی هەڵەی ڕێکوپێکی نرخدانانی پشک."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی بەدەستهاتنی قەواڵە سەددییەکان و بەستراوەکان بە یەک بەروار؛ پێوەری بازاڕیی تورمی چاوەڕوانکراو."
+    ],
+    [
+     "Equity Duration",
+     "هەستیاریی سەددیی نرخی پشک بەرانبەر بە گۆڕانی ڕێژەی داشکاندن؛ لە مۆدێلی گوردۆندا بە نزیکەیی پێچەوانەی جیاوازیی ڕێژەی داشکاندن و گەشە."
+    ],
+    [
+     "CAPE",
+     "ڕێژەی نرخ بە تێکڕای دەی ساڵەی قازانجی ڕاستەقینە؛ پێچەوانەکەی بریتییە لە بەدەستهاتنی قازانجی ڕاستەقینەی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1659,5 +1837,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:26+00:00"
+  }
  }
 }

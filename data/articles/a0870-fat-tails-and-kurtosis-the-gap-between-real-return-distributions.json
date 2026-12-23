@@ -377,6 +377,166 @@
      "الگوهای آماری که در بازارها و دوره‌های مختلف به‌طور تکرارپذیر دیده می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Fat Tails and Elongation: The Distance Between the Realized Return Distribution and the Normal Distribution in Market Data",
+   "dek": "An educational quantification of how much more frequently large market movements occur than normal distribution predictions dictate; from Mandelbrot's classic finding to the step-by-step calculation of the distance of the recent Bitcoin crash in terms of implied standard deviation.",
+   "sections": [
+    {
+     "h": "Context: A 12.2% Day in a Market with 55 Implied Volatility",
+     "t": [
+      "On December 5, the price of Bitcoin was near $44,675 and had dropped 12.2% within 24 hours. About a week earlier, the Deribit DVOL index, which measures expected 30-day volatility, had reached 55.45. According to site data, Bitcoin closed on December 22 at $48,033.77 with a single-day return of 6.63%.",
+      "In equities, the S&P 500 fell 3.16% during the week of December 7–11 and the VIX reached 23.25; but by December 21, the index rebounded to 7,349.16 and the VIX dropped to 17.0. The question of this article is: how \"rare\" are these movements from the perspective of the normal distribution, and what does the data say?"
+     ]
+    },
+    {
+     "h": "Concept: Kurtosis and Fat Tails",
+     "t": [
+      "Kurtosis is the standardized fourth moment of a distribution and equals 3 for the normal distribution; Excess Kurtosis is its distance from 3. A distribution with positive excess kurtosis is called \"leptokurtic\": featuring a sharper peak in the center, and fat tails where large events occur much more frequently than normal predictions suggest.",
+      "According to the 68–95–99.7 rule, in a normal distribution, a movement beyond 3 standard deviations occurs once every 370 observations, and beyond 4 standard deviations once every 15,787 observations; for daily data, this means approximately every 43 years. This very table is what normal-based risk models implicitly use.",
+      "“Models assume rare events are rare, and every few years the market reminds us that the tail is fatter than it looks on paper.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Cotton to Today's Markets",
+     "t": [
+      "Mandelbrot wrote in the Journal of Business (1963) that the empirical distribution of price changes is typically too \"peaked\" to be a sample from a Gaussian population, and the tails are so long that the sample second moment varies irregularly; meaning even the estimated variance is not stable.",
+      "Cont summarized in Quantitative Finance (2001) a set of \"stylized facts\" from the analysis of price changes across various markets, with fat tails being among the most central ones. Ratliff-Crain et al., re-testing 11 stylized facts of Cont on the modern stock market, found definitive evidence for 8 of them.",
+      "Bates demonstrated in the Review of Financial Studies (1996) that the stochastic volatility model alone cannot explain the evidence of the \"volatility smile\" and implied excess kurtosis in Deutsche Mark option prices without unreasonable parameters; jumps are required. López de Prado also showed that the variance of the Sharpe ratio increases with negative skewness and positive excess kurtosis."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring the Distance to Normal in Four Steps",
+     "t": [
+      "Convert annual volatility to the trading horizon: for equities, divide by the square root of the number of trading days, and for crypto, which trades every day, divide by the square root of the number of calendar days in the year.",
+      "Express each large movement in terms of standard deviation (Z) and read its expected frequency from the normal table.",
+      "Calculate sample kurtosis and skewness, and before comparing strategies, evaluate their impact on the estimation error of the Sharpe ratio.",
+      "Stress-test position sizing and stop-loss limits using scenarios beyond 4 standard deviations, rather than relying solely on historical variance."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: How Many Sigmas Was the Bitcoin Crash?",
+     "t": [
+      "Step 1, Bitcoin's daily implied volatility: DVOL of 55.45 divided by the square root of 365 (approximately 19.105), yielding about 2.90% per day.",
+      "Step 2, Magnitude of the crash: A 12.2% drop divided by 2.90 yields approximately 4.21 standard deviations. If the return were normal, the probability of a two-sided movement beyond 4 sigmas would be 1 in 15,787; for a one-sided downward movement, 1 in 31,574 days, meaning about 86.50 years for a market open every day.",
+      "Step 3, The December 22 jump: A 6.63% increase equals approximately 2.29 standard deviations; a movement that is infrequent in a normal distribution but still well within the 3-sigma range.",
+      "Step 4, Comparison with equities: A VIX of 17.0 divided by the square root of 252 (approximately 15.875) yields a daily volatility of about 1.07% for the S&P 500. A weekly drop of 3.16% with a VIX of 23.25 and a weekly volatility of about 3.22% represents only about 0.98 standard deviations; meaning it is entirely normal.",
+      "Step 5, Impact of kurtosis on performance evaluation: In López de Prado's sample with a kurtosis of 10.164, the excess kurtosis is 7.164, and the standard deviation of the Sharpe ratio estimate rises from 0.22 under the normality assumption to 0.34; representing approximately 1.55 times greater uncertainty."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Calculating sigma using implied volatility is an approximation: DVOL pertained to a few days prior to the crash, and volatility itself is time-varying. Part of the \"fat tail\" is actually driven by time-varying volatility; therefore, comparing a movement against a constant standard deviation can be both an overstatement and an understatement.",
+      "No normal table is sufficient for measuring tail risk; actual losses occur in scenarios that the model deems virtually impossible. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Correctly convert annual volatility to the trading horizon using the square root of time.",
+    "Record every large movement in terms of standard deviations.",
+    "Report return kurtosis and skewness alongside the mean and standard deviation.",
+    "Incorporate scenarios beyond 4 sigmas into stress testing."
+   ],
+   "mistakes": [
+    "Using the normal table to estimate the frequency of crashes.",
+    "Comparing the Sharpe ratios of strategies without accounting for kurtosis and skewness.",
+    "Applying the exact number of equity trading days to the 24/7 crypto market."
+   ],
+   "terms": [
+    [
+     "Kurtosis",
+     "The standardized fourth moment that measures tail heaviness and distribution peak sharpness; equals 3 for a normal distribution."
+    ],
+    [
+     "Fat Tails",
+     "Tails that indicate a probability of large events significantly higher than that of the normal distribution."
+    ],
+    [
+     "Stylized Facts",
+     "Statistical patterns observed repeatedly across different markets and periods."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دمە پان و کشێدی: مەودای نێوان دابەشبوونی گەڕانەوەی ڕاستەقینە و دابەشبوونی ئاسایی لە داتاکانی بازاڕدا",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە جووڵە گەورەکانی بازاڕ چەند زیاتر لەوەی دابەشبوونی ئاسایی پێشبینی دەکات ڕوودەدەن؛ لە دۆزینەوە کلاسیکییەکەی Mandelbrot-ەوە تا حیسابکردنی هەنگاو بە هەنگاوی مەودای داڕمانی ئەم دواییەی بیتکۆین بەپێی لادانی پێوانەیی ناڕاستەوخۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕۆژێکی 12.2 لەسەدی لە بازاڕێکدا بە نوسانی ناڕاستەوخۆی 55",
+     "t": [
+      "لە 5ی دیسەمبەر، نرخی بیتکۆین نزیکەی 44675 دۆلار بوو و لە ماوەی 24 کاتژمێردا 12.2 لەسەد دابەزیبوو. نزیکەی هەفتەیەک پێشتر، پێوەرەی DVOL-ی دێریبیتی کە نوسانی چاوەڕوانکراوی 30 ڕۆژە دەپێوێت گەیشتبووە 55.45. بەپێی داتای ماڵپەڕەکە، بیتکۆین لە 22ی دیسەمبەر لەسەر 48033.77 بە گەڕانەوەی ڕۆژانەی 6.63 لەسەد داخرا.",
+      "لە پشکەکاندا، S&P 500 لە هەفتەی 7 بۆ 11ی دیسەمبەر 3.16 لەسەد دابەزی و VIX گەیشتە 23.25؛ بەڵام تا 21ی دیسەمبەر، پێوەرەکە گەڕایەوە سەر 7349.16 و VIX گەیشتە 17.0. پرسیاری ئەم وتارە ئەوەیە: ئەم جووڵانە لە دیدی دابەشبوونی ئاساییەوە چەند «دەگمەن»ن و داتاکان چی دەڵێن؟"
+     ]
+    },
+    {
+     "h": "چەمک: کشێدی و دمی پان",
+     "t": [
+      "کشێدی (Kurtosis) گێژاوەی چوارەمی ستانداردکراوی دابەشبوونە و بۆ دابەشبوونی ئاسایی یەکسانە بە 3؛ زیادەی کشێدی (Excess Kurtosis) مەودای دووربوونێتی لە 3. دابەشبوونێک بە زیادەی کشێدیی ئەرێنییەوە پێی دەڵێن «لێپتۆکۆرتێک»: لوتکەی تیژتر لە ناوەڕاستدا، و دمی پانتر (Fat Tails) کە تێیدا ڕووداوە گەورەکان زۆر زیاتر لە پێشبینیی ئاسایی ڕوودەدەن.",
+      "بەپێی یاسای 68–95–99.7، لە دابەشبوونی ئاساییدا جووڵەیەک لە دەرەوەی 3 لادانی پێوانەیی 1 جار لە 370 بینیندا و لە دەرەوەی 4 لادانی پێوانەیی 1 جار لە 15787 بینیندا ڕوودەدات؛ بۆ داتاکانی ڕۆژانە واتە نزیکەی هەر 43 ساڵ جارێک. ئەمە هەمان ئەو خشتەیەیە کە مۆدێلەکانی مەترسیی پشتئەستوور بە دابەشبوونی ئاسایی بە ناڕاستەوخۆ بەکاری دەهێنن.",
+      "«مۆدێلەکان ڕووداوی دەگمەن بە دەگمەن دادەنێن و بازاڕ هەر چەند ساڵ جارێک بیرمان دەخاتەوە کە کلکی دابەشبوون لەوەی لەسەر کاغەزە ئەستوورترە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە لۆکەوە تا بازاڕەکانی ئەمڕۆ",
+     "t": [
+      "Mandelbrot لە Journal of Business (1963) نووسیویەتی دابەشبوونی ئەزموونیی گۆڕانکاریی نرخەکان بەزۆری زۆر «تیژ»ترە لەوەی نموونەیەک بێت لە کۆمەڵەی گاوسی، و دمەکان ئەوەندە درێژن کە گێژاوەی دووەمی نموونەکە بە شێوەیەکی ناڕێک دەگۆڕێت؛ واتە تەنانەت واریانسی خەمڵێنراویش جێگیر نییە.",
+      "Cont لە Quantitative Finance (2001) کۆمەڵێک «ڕاستیی ئاماریی جێگیر» (Stylized Facts)-ی لە شیکردنەوەی گۆڕانکاریی نرخەکان لە بازاڕە جیاوازەکاندا کۆکردەوە کە دمی پان یەکێکە لە سەرەکییترینیان. Ratliff-Crain و هاوکارانی بە تاقیکردنەوەی دووبارەی 11 ڕاستییەکەی Cont لەسەر بازاڕی پشکی مۆدێرن، بەڵگەی یەکلاکەرەوەیان بۆ 8 حاڵەت دۆزییەوە.",
+      "Bates لە Review of Financial Studies (1996) نیشانی دا مۆدێلی نوسانی هەڕەمەکی بە تەنیا ناتوانێت بەڵگەی «زەردەخەنەی نوسان» و زیادەی کشێدیی ناڕاستەوخۆ لە نرخی بژاردەکانی مارکی ئەڵمانی ڕوون بکاتەوە مەگەر بە پارامێتری نالۆژیکییەوە؛ بازدانەکان (Jumps) پێویستن. López de Prado-ش نیشانی دا واریانسی ڕێژەی شارپ لەگەڵ چەمانەوەی نەرێنی و زیادەی کشێدیی ئەرێنیدا بەرز دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: پێوانەکردنی مەودا لەگەڵ دابەشبوونی ئاسایی لە چوار هەنگاودا",
+     "t": [
+      "نوسانی ساڵانە بگۆڕە بۆ ئاسۆی مامەڵە: بۆ پشکەکان دابەشی ڕەگی دووجای ژمارەی ڕۆژانی مامەڵەکردن بکە و بۆ کریپتۆ کە هەموو ڕۆژێک مامەڵەی پێوە دەکرێت دابەشی ڕەگی دووجای ژمارەی ڕۆژانی ساڵی ڕۆژمێری بکە.",
+      "هەر جووڵەیەکی گەورە بەپێی لادانی پێوانەیی (Z) دەرببڕە و فرەوانیی چاوەڕوانکراوی ئەو جووڵەیە لە خشتەی دابەشبوونی ئاساییدا بخوێنەرەوە.",
+      "کشێدی و چەمانەوەی نموونەکە حیساب بکە و پێش بەراوردکردنی ستراتیژەکان، کاریگەرییان لەسەر هەڵەی خەمڵاندنی ڕێژەی شارپ بپێوە.",
+      "قەبارەی پۆزیسیۆن و سنووری زیان بە سیناریۆکانی سەرووی 4 لادانی پێوانەیی تاقی بکەرەوە، نەک تەنیا بە واریانسی مێژوویی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: داڕمانی بیتکۆین چەند سیگما بوو؟",
+     "t": [
+      "هەنگاوی 1، نوسانی ڕۆژانەی ناڕاستەوخۆی بیتکۆین: DVOL یەکسانە بە 55.45 دابەشی ڕەگی دووجای 365 (نزیکەی 19.105) واتە نزیکەی 2.90 لەسەد لە ڕۆژێکدا.",
+      "هەنگاوی 2، قەبارەی داڕمان: دابەزینی 12.2 لەسەد دابەشی 2.90 واتە نزیکەی 4.21 لادانی پێوانەیی. ئەگەر گەڕانەوەکە ئاسایی بووایە، ئەگەری جووڵەی دوولایەنە لە دەرەوەی 4 سیگما 1 لە 15787 بوو؛ بۆ جووڵەی یەکلایەنەی دابەزین 1 لە 31574 ڕۆژ، واتە نزیکەی 86.50 ساڵ بۆ بازاڕێک کە هەموو ڕۆژێک کراوەیە.",
+      "هەنگاوی 3، بازدانی 22ی دیسەمبەر: گەشەی 6.63 لەسەد یەکسانە بە نزیکەی 2.29 لادانی پێوانەیی؛ جووڵەیەک کە لە دابەشبوونی ئاساییدا کەمڕووداوە بەڵام هێشتا لە سنووری 3 سیگمادایە.",
+      "هەنگاوی 4، بەراورد لەگەڵ پشکەکان: VIX یەکسانە بە 17.0 دابەشی ڕەگی دووجای 252 (نزیکەی 15.875) واتە نوسانی ڕۆژانەی نزیکەی 1.07 لەسەد بۆ S&P 500. دابەزینی هەفتانەی 3.16 لەسەد لەگەڵ VIX-ی 23.25 و نوسانی هەفتانەی نزیکەی 3.22 لەسەد، تەنیا نزیکەی 0.98 لادانی پێوانەیییە؛ واتە بەتەواوی ئاساییە.",
+      "هەنگاوی 5، کاریگەریی کشێدی لەسەر هەڵسەنگاندنی ئەنجام: لە نموونەکەی López de Prado بە کشێدیی 10.164، زیادەی کشێدی 7.164-ە و لادانی پێوانەییی خەمڵاندنی ڕێژەی شارپ لە 0.22 لە گریمانەی ئاساییدا دەگاتە 0.34؛ واتە نزیکەی 1.55 هێندە نادڵنیایی زیاتر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "حیسابکردنی سیگما بە نوسانی ناڕاستەوخۆ خەمڵاندنێکە: DVOL پەیوەست بوو بە چەند ڕۆژێک پێش داڕمانەکە و نوسان خۆی گۆڕاوە. بەشێک لە «دمی پان» لە ڕاستیدا بەرهەمی گۆڕانی نوسانە لە کاتدا؛ بۆیە بەراوردکردنی جووڵەیەک لەگەڵ لادانی پێوانەییی جێگیردا دەکرێت هەم زیادەڕۆیی بکات و هەم کەمخەمڵاندن بکات.",
+      "هیچ خشتەیەکی ئاسایی بۆ پێوانەکردنی مەترسیی دم بەس نییە؛ زیانی ڕاستەقینە لەو سیناریۆیانەدا ڕوودەدات کە مۆدێلەکە بە نزیکەی مەحاڵ دایان دەنێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسانی ساڵانە بە ڕەگی دووجای کات بە شێوەیەکی دروست بگۆڕە بۆ ئاسۆی مامەڵە.",
+    "هەر جووڵەیەکی گەورە بەپێی لادانی پێوانەیی تۆمار بکە.",
+    "کشێدی و چەمانەوەی گەڕانەوەکان لەگەڵ تێکڕا و لادانی پێوانەییدا ڕاپۆرت بکە.",
+    "سیناریۆکانی سەرووی 4 سیگما لە تاقیکردنەوەی پەستاندا لەبەرچاو بگرە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی خشتەی ئاسایی بۆ خەمڵاندنی فرەوانیی داڕمانەکان.",
+    "بەراوردکردنی ڕێژەی شارپی ستراتیژەکان بەبێ سەرنجدان بە کشێدی و چەمانەوە.",
+    "بەکارهێنانی یەکسانی ژمارەی ڕۆژانی مامەڵەکردنی پشکەکان بۆ بازاڕی شەو و ڕۆژی کریپتۆ."
+   ],
+   "terms": [
+    [
+     "Kurtosis",
+     "گێژاوەی چوارەمی ستانداردکراو کە قورسیی دمەکان و تیژیی لوتکەی دابەشبوون دەپێوێت؛ بۆ دابەشبوونی ئاسایی یەکسانە بە 3."
+    ],
+    [
+     "Fat Tails",
+     "دمگەلێک کە ئەگەری ڕووداوە گەورەکان زۆر زیاتر لە دابەشبوونی ئاسایی نیشان دەدەن."
+    ],
+    [
+     "Stylized Facts",
+     "نەخشە ئامارییەکان کە لە بازاڕ و خولە جیاوازەکاندا بە شێوەی دووبارەبووەوە دەبینرێن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2110,5 +2270,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:04+00:00"
+  }
  }
 }

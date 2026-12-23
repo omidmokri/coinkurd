@@ -367,6 +367,166 @@
      "نظریه‌ای که بیس را با نرخ بهره، هزینهٔ انبارداری و بازده رفاهی توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of COMEX Inventory Changes on Silver Prices",
+   "dek": "Educational guide to quantifying the relationship between COMEX inventories and silver prices: decoupling registered and eligible inventories, delivery coverage ratio, and isolating macroeconomic from inventory effects, with step-by-step calculations using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Rapid outflow of silver from warehouses coinciding with price declines",
+     "t": [
+      "Registered silver inventories in COMEX warehouses fell from 97.39 million ounces at the end of November to 71.42 million ounces on December 14, returning to their lowest level since 2023. In just one week, 12.5 million ounces left the warehouses, and total inventories decreased by 29.21 million ounces since November 20. December delivery notices reached 8,428 contracts, equivalent to 42.14 million ounces, by December 10.",
+      "Conventional narrative dictates that physical scarcity should drive prices higher, but prices moved in the opposite direction: silver closed at 41.96 USD on December 14, roughly 11 percent below its December 9 close, when the Federal Reserve raised rates, and according to website data, it reached 40.977 USD on December 22 with a weekly change of -4.57 percent. Concurrently, the gold-to-silver ratio rose to 85.85, while high real yields and a strong dollar exerted downward pressure on the market; the dollar index closed at 106.16 on December 21, registering a one-month gain of 2.18 percent."
+     ]
+    },
+    {
+     "h": "Concept: Registered Inventory, Eligible Inventory, and the Theory of Storage",
+     "t": [
+      "Exchange-approved warehouses report two categories of inventory: \"Registered\" inventory, which backs warehouse receipts and can be used for futures contract delivery, and \"Eligible\" inventory, which meets exchange standards but is not currently designated for delivery. Transfers between these two categories (\"relabeling\") do not alter total inventory, meaning that reading the registered figure alone can be misleading. Each silver contract represents 5,000 ounces.",
+      "The Theory of Storage explains the price difference between futures and spot prices—namely, the basis—using interest rates, storage costs, and the convenience yield. When inventories are low, holding physical metal carries higher value, convenience yields rise, and the basis moves toward backwardation. Therefore, the inventory effect must first be examined in the futures price structure, not necessarily in the price level."
+     ]
+    },
+    {
+     "h": "Research Evidence: Non-linear Relationship Between Inventories, Convenience Yield, and Price Spikes",
+     "t": [
+      "Fama and French (1987) demonstrated that the basis reacts to interest rates and the seasonality of the convenience yield, finding predictive power for 10 out of 21 commodities. Gorton, Hayashi, and Rouwenhorst (2013), using data on 31 futures contracts and physical inventories from 1971 to 2010, showed that the convenience yield is a decreasing, non-linear function of inventory, and that the risk premium of futures contracts varies with inventory levels; meanwhile, they found no evidence that market participants' positioning predicts risk premia.",
+      "Deaton and Laroque (1992) used a storage model to explain why commodity prices exhibit skewness and occasionally experience rare but extreme shocks: as long as sufficient inventory exists, storage absorbs shocks, and prices only develop non-linear sensitivity near inventory depletion. Research in the metals futures market (1995) also indicated that higher margin requirements reduce participation, and exchanges raise margins on metals expected to exhibit higher volatility—a channel that can either neutralize or amplify scarcity effects."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Measuring Inventory Impact",
+     "t": [
+      "Actual Change Metric: Compare the change in registered inventory with the change in total inventory; the discrepancy between the two provides an estimate of relabeling rather than physical outflow.",
+      "Delivery Coverage Ratio: Divide delivery notices (number of contracts multiplied by 5,000 ounces) by registered inventory; a high ratio indicates greater delivery pressure relative to readily available metal.",
+      "Isolating Macroeconomic Effects: Calculate silver returns minus gold returns over the same period to partially filter out common drivers such as the dollar and real yields, leaving the silver-specific component.",
+      "Futures Structure: Before attributing any price movement to inventories, examine the spread between near and deferred contracts; theoretical models make predictions regarding the basis."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: COMEX Silver Inventories in December 2026",
+     "t": [
+      "Step 1, Intensity of Registered Decline: Registered inventory decreased by 25.97 million ounces, or 26.67 percent. Over the same period, total inventory fell by approximately 23.7 million ounces; thus, at least 2.27 million ounces of the registered decline is attributable to transfers to the eligible category rather than outflow from warehouses.",
+      "Step 2, Coverage Ratio: 8,428 contracts multiplied by 5,000 ounces equals 42.14 million ounces, which covers approximately 59.00 percent of the December 14 registered inventory. However, registered inventory accounts for only 23.73 percent of the 301 million ounces held in exchange-approved warehouses; this indicates that the potential reserve available to return to the registered category remains substantial.",
+      "Step 3, Isolating Macroeconomic Effects: In the week ending December 22, the change in silver was -4.57 percent and the change in gold was -3.5 percent; the silver-specific component relative to gold was -1.07 percentage points. This indicates that a large portion of the decline is explained by the common factor driving precious metals (real yields and the dollar), rather than warehouse scarcity.",
+      "Step 4, Positioning Pressure: Portfolio managers' net short position in silver stood at 4,428 contracts, representing 22.14 million ounces or 31.00 percent of registered inventory. Valued at a price of 40.977 USD, the registered inventory is worth approximately 2926.58 million USD. This represents the largest net bearish position for this group since February 2024, whereas they have been net buyers 90 percent of the time over the past 20 years; consequently, paper selling pressure and physical outflow occurred simultaneously."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Warehouse data are published with a lag from secondary sources, and different sources cover varying dates; for instance, one source shows a delivery coverage of approximately 56 percent, while our calculation using a later date indicates 59.00 percent. Always record the date alongside each data point.",
+      "COMEX inventory represents only a portion of accessible supply; London inventories declined by 28.84 million ounces in November, and flows between the two centers can create a one-sided picture.",
+      "The relationship between inventory and price is non-linear, and as long as the eligible reserve remains large, outflows from the registered category do not necessarily lead to price spikes; drawing conclusions from one month of data is hazardous. This content is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track registered, eligible, and total inventories separately alongside their recording dates.",
+    "Calculate the delivery coverage ratio based on the registered inventory of the corresponding date.",
+    "Evaluate silver returns relative to gold in order to isolate macroeconomic impacts.",
+    "Examine the term structure of near and deferred contracts prior to drawing any conclusions.",
+    "Monitor London inventories alongside COMEX data."
+   ],
+   "mistakes": [
+    "Interpreting relabeling between registered and eligible categories as physical outflow.",
+    "Ignoring real yields and the dollar when attributing price movements to inventories.",
+    "Assuming a linear relationship between inventory levels and prices.",
+    "Combining figures from disparate dates and sources without standardization."
+   ],
+   "terms": [
+    [
+     "Registered Inventory",
+     "Exchange-approved warehouse inventory that backs warehouse receipts and is available for futures contract delivery."
+    ],
+    [
+     "Convenience Yield",
+     "The implicit benefit of holding physical commodities, which increases non-linearly as inventories decline."
+    ],
+    [
+     "Theory of Storage",
+     "Theory that explains the basis using interest rates, storage costs, and the convenience yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی کاریگەریی گۆڕانکارییەکانی مەزنیی کۆگاکانی COMEX لەسەر نرخی زیو",
+   "dek": "پەروەردەکردنی چەندایەتیکردنی پەیوەندیی نێوان کۆگاکانی COMEX و نرخی زیو: جیاکردنەوەی کۆگاکراوی تۆمارکراو و شایستە، ڕێژەی پۆشەری ڕادەستکردن و جیاکردنەوەی کاریگەریی گشتی لە کاریگەریی کۆگا، بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: دەرچوونی خێرای زیو لە کۆگاکان هاوکات لەگەڵ دابەزینی نرخ",
+     "t": [
+      "کۆگاکراوی تۆمارکراوی زیو لە کۆگاکانی COMEX لە 97.39 ملیۆن ئۆنسە لە کۆتایی تشرینی دووەمەوە گەیشتە 71.42 ملیۆن ئۆنسە لە 14ی کانوونی یەکەمدا و گەڕایەوە بۆ نزمترین ئاست لە ساڵی 2023ەوە. تەنها لە یەک هەفتەدا 12.5 ملیۆن ئۆنسە لە کۆگاکان دەرچوو و کۆی کۆگاکراو لە 20ی تشرینی دووەمەوە 29.21 ملیۆن ئۆنسە کەمبووەوە. ڕاگەیاندنەکانی ڕادەستکردنی کانوونی یەکەم تا 10ی کانوونی یەکەم گەیشتنە 8,428 گرێبەست، کە بەرامبەرە بە 42.14 ملیۆن ئۆنسە.",
+      "گێڕانەوەی ساکار دەڵێت کەمیی فیزیکی دەبێت نرخ بەرز بکاتەوە، بەڵام نرخ ئاراستەیەکی تری گرتەبەر: زیو لە 14ی کانوونی یەکەمدا لەسەر 41.96 دۆلار داخرا، نزیکەی 11 درصد لەژێر دابخەرەی 9ی کانوونی یەکەم کە فیدراڵ ڕیزەڤ ڕێژەی سوودی بەرزکردەوە، و بەپێی داتای ماڵپەڕەکە لە 22ی کانوونی یەکەمدا بە گۆڕانکاریی هەفتانەی -4.57 درصد گەیشتە 40.977 دۆلار. هاوکات ڕێژەی طلا بۆ زیو گەیشتە 85.85 و سوودی ڕاستەقینەی بەرز و دۆلاری بەهێز فشاریان خستە سەر بازاڕ؛ پێوەرەی دۆلار لە 21ی کانوونی یەکەمدا لەسەر 106.16 و بە گەشەی مانگانەی 2.18 درصد داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: کۆگاکراوی تۆمارکراو، کۆگاکراوی شایستە و تیۆریی کۆگاکردن",
+     "t": [
+      "کۆگا پەسەندکراوەکانی بۆرسە دوو دەستە کۆگاکراو ڕادەگەیەنن: کۆگاکراوی «تۆمارکراو» (Registered) کە پشتیوانی پسوولەی کۆگایە و دەتوانرێت لە ڕادەستکردنی گرێبەستی داهاتوودا بەکاربهێنرێت، و کۆگاکراوی «شایستە» (Eligible) کە مەرجی بۆرسەی تێدایە بەڵام هێشتا بۆ ڕادەستکردن ڕێنەگەیەندراوە. گواستنەوە لەنێوان ئەم دوو دەستەیەدا («گۆڕینی لەبڵ» یان پۆچ) کۆی کۆگاکراو نگۆڕێت، کەواتە خوێندنەوەی تەنها ژمارەی تۆمارکراو دەکرێت چەواشەکار بێت. هەر گرێبەستێکی زیو 5,000 ئۆنسەیە.",
+      "تیۆریی کۆگاکردن (Theory of Storage) جیاوازیی نرخی داهاتوو و نەقد، واتە بیس (Basis)، لەگەڵ ڕێژەی سوود، تێچووی کۆگاکردن و سوودی ئاسوودەیی (Convenience Yield) ڕوون دەکاتەوە. کاتێک کۆگاکراو کەمە، خاوەندارێتیی کانزای فیزیکی گرنگیی زیاتری هོی هەیە، سوودی ئاسوودەیی بەرز دەبێتەوە و بیس بەرەو پێچەوانەبوونەوە (Backwardation) دەچێت. بۆیە کاریگەریی کۆگا دەبێت سەرەتا لە پێکهاتەی نرخی داهاتوودا بگەڕێین، نەک مەرجە لە ئاستی نرخدا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پەیوەندیی ناخەتیی کۆگاکراو، سوودی ئاسوودەیی و بازدانی نرخ",
+     "t": [
+      "Fama و French (1987) نیشانیان دا کە بیس وەڵامی ڕێژەی سوود و وەرزیبوونی سوودی ئاسوودەیی دەداتەوە و بۆ 10 کاڵا لە 21 کاڵا توانای پێشبینیکردنیان دۆزیەوە. Gorton، Hayashi و Rouwenhorst (2013) بە داتای 31 گرێبەستی داهاتوو و کۆگاکراوی فیزیکی لە 1971 تا 2010 نیشانیان دا کە سوودی ئاسوودەیی تابعێکی دابەزەو و ناخەتیی کۆگاکراوە و قەرەبووی مەترسیی گرێبەستەکانی داهاتوو لەگەڵ ئاستی کۆگاکراو دەگۆڕێت؛ لە کاتێکدا هیچ بەڵگەیەکیان نەدۆزیەوە کە پێگەی چالاکوانانی بازاڕی داهاتوو قەرەبووی مەترسی پێشبینی بکەن.",
+      "Deaton و Laroque (1992) بە مۆدێلی کۆگاکردن ڕوونیان کردەوە کە بۆچی نرخی کاڵاکان چەماوەن و هەندێک جار بازدانی دەگمەن بەڵام توند تاقی دەکەنەوە: تا کاتێک کۆگاکراوی بەس هەبێت، کۆگا شۆکەکان دەچەقێنێت و تەنها لە نزیک بەتاڵبوونەوەی کۆگادا نرخ هەستیاریی ناخەتی دەبینێت. توێژینەوەیەک لە بازاڕی داهاتووی کانزاکاندا (1995) ئاماژەی بەوەش دا کە بەرزکردنەوەی بارمتەی گەرەنتی بەشداری کەم دەکاتەوە و بۆرسەکان بارمتەی گەرەنتی لەو کانزاکاندا بەرز دەکەنەوە کە نوسانی بەرزیان بۆ چاوەڕوان دەکرێت; کەناڵێک کە دەتوانێت کاریگەریی کەمیی پووچەڵ بکاتەوە یان بەهێزی بکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ پێوانی کاریگەریی کۆگا",
+     "t": [
+      "پێوەری گۆڕانکاریی ڕاستەقینە: گۆڕانکاریی کۆگاکراوی تۆمارکراو لەگەڵ گۆڕانکاریی کۆی کۆگاکراو بەراورد بکەن؛ جیاوازیی ئەم دووانە خەمڵاندنێکە بۆ گۆڕینی لەبڵ، نەک دەرچوونی فیزیکی.",
+      "ڕێژەی پۆشەری ڕادەستکردن: ڕاگەیاندنەکانی ڕادەستکردن (ژمارەی گرێبەست ضرب لە 5,000 ئۆنسە) دابەش بکەن بەسەر کۆگاکراوی تۆمارکراودا; ڕێژەی بەرز واتە فشاری ڕادەستکردن بەرامبەر کانزا ئامادەکە زیاترە.",
+      "جیاکردنەوەی کاریگەریی گشتی: سوودی زیو کەمکردنەوەی سوودی طلا لە هەمان ماوەدا هەژمار بکەن بۆ ئەوەی هۆکاری هاوبەشی دۆلار و سوودی ڕاستەقینە تا رادەیەک بسڕدرێتەوە و بەشی تایبەتی زیو بمێنێتەوە.",
+      "پێکهاتەی داهاتوو: پێش دابەشکردنی هەر جووڵەیەکی نرخ بەسەر کۆگادا، جیاوازیی گرێبەستە نزیک و دوورەکان لێکۆڵینەوە بکەن؛ پێشبینی تیۆری دەربارەی بیسە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کۆگای زیوی COMEX لە کانوونی یەکەمی 2026",
+     "t": [
+      "هەنگاوی 1، توندیی دابەزینی تۆمارکراو: کۆگاکراوی تۆمارکراو 25.97 ملیۆن ئۆنسە، واتە 26.67 درصد، کەمبووەوە. لە هەمان ماوەدا کۆی کۆگاکراو نزیکەی 23.7 ملیۆن ئۆنسە دابەزی؛ کەواتە کەمتر لە 2.27 ملیۆن ئۆنسە لە دابەزینی تۆمارکراو دەگەڕێتەوە بۆ گواستنەوە بۆ دەستەی شایستە، نەک دەرچوون لە کۆگا.",
+      "هەنگاوی 2، ڕێژەی پۆشەر: 8,428 گرێبەست ضرب لە 5,000 ئۆنسە یەکسانە بە 42.14 ملیۆن ئۆنسە کە لەگەڵ کۆگاکراوی تۆمارکراوی 14ی کانوونی یەکەمدا نزیکەی 59.00 درصدی دەپۆشێت. بەڵام تۆمارکراو تەنها 23.73 درصدی 301 ملیۆن ئۆنسە کۆگاکراوی ناو کۆگا پەسەندکراوەکانە؛ واتە خەزێنەی بالقوە بۆ گەڕانەوە بۆ دەستەی تۆمارکراو هێشتا گەورەیە.",
+      "هەنگاوی 3، جیاکردنەوەی کاریگەریی گشتی: لەو هەفتەیەی کە کۆتایی هات بە 22ی کانوونی یەکەم گۆڕانکاریی زیو -4.57 درصد و گۆڕانکاریی طلا -3.5 درصد بوو؛ بەشی تایبەتی زیو بەرامبەر طلا -1.07 یەکەی درصد بوو. واتە بەشێکی گەورەی دابەزینەکە لەلایەن هۆکاری هاوبەشی کانزا گرانبەهاکانەوە (سوودی ڕاستەقینە و دۆلار) ڕوون دەکرێتەوە، نەک کەمیی کۆگا.",
+      "هەنگاوی 4، فشاری پێگەکان: خاڵس فرۆشتنی بەڕێوەبەرانی پۆرتفۆلیۆ لە زیو 4,428 گرێبەست بوو، واتە 22.14 ملیۆن ئۆنسە یان 31.00 درصدی کۆگاکراوی تۆمارکراو. بەهای کۆگاکراوی تۆمارکراو بە نرخی 40.977 دۆلار نزیکەی 2926.58 ملیۆن دۆلاره. ئەمە گەورەترین پێگەی خاڵسی دابەزینی ئەم گرووپەیە لە شوباتی 2024ەوە، لە کاتێکدا ئەوان لە 20 ساڵی ڕابردوودا 90 درصدی کاتەکان خاڵسی کڕیار بوون؛ بۆیە فشاری فرۆشتنی کاغەزی و دەرچوونی فیزیکی هاوکات ڕوویان داوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدوور بگرن",
+     "t": [
+      "داتاکانی کۆگا بە دواکەوتن و لە سەرچاوە لاوەکییەکانەوە سەرلەنوێ بڵاو دەکرێنەوە و سەرچاوە جیاوازەکان ڕێکەوتی جیاواز دەپۆشن؛ بۆ نموونە سەرچاوەیەک پۆشەری ڕادەستکردن نزیکەی 56 درصد و هەژمارکردنەکەمان بە ڕێکەوتی درەنگتر 59.00 درصد نیشان دەدات. هەمیشە ڕێکەوتی هەر ژمارەیەک لە تەنیشتیەوە تۆمار بکەن.",
+      "کۆگای COMEX تەنها بەشێکە لە خستنەڕووی بەردەست؛ کۆگاکراوی لەندەن لە تشرینی دووەمدا 28.84 ملیۆن ئۆنسە کەمبووەوە و لێشاوی نێوان دوو ناوەند دەتوانێت وێنەیەکی یەکلاکی دروست بکات.",
+      "پەیوەندیی کۆگاکراو و نرخ ناخەتییە و تا کاتێک خەزێنەی شایستە گەورە بێت، دەرچوون لە دەستەی تۆمارکراو مەرج نییە ببێتە هۆی بازدانی نرخ; ئەنجامگیریکردن لە یەک مانگ داتا مەترسیدارە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆگاکراوی تۆمارکراو، شایستە و کۆ بە جیا و بە ڕێکەوتی تۆمارکردنەوە هەژمار بکەن.",
+    "ڕێژەی پۆشەری ڕادەستکردن لەسەر بنەمای کۆگاکراوی تۆمارکراوی هەمان ڕێکەوت هەژمار بکەن.",
+    "سوودی زیو بەرامبەر طلا بسەنگێنن بۆ ئەوەی کاریگەریی گشتی جیا بێتەوە.",
+    "پێش هەر ئەنجامگیریکردنێک، پێکهاتەی گرێبەستە نزیک و دوورەکان لێکۆڵینەوە بکەن.",
+    "کۆگاکراوی لەندەنیش لە تەنیشت COMEXەوە چاودێری بکەن."
+   ],
+   "mistakes": [
+    "شیکردنەوەی گۆڕینی لەبڵ لەنێوان تۆمارکراو و شایستە وەکو دەرچوونی فیزیکی.",
+    "پشتگوێخستنی سوودی ڕاستەقینە و دۆلار لە کاتی دابەشکردنی جووڵەی نرخ بەسەر کۆگادا.",
+    "دانانی پەیوەندیی خەتی لەنێوان کۆگاکراو و نرخدا.",
+    "تێکەڵکردنی ژمارە لە ڕێکەوت و سەرچاوەی جیاوازەوە بێ یەکخستن."
+   ],
+   "terms": [
+    [
+     "Registered Inventory",
+     "کۆگاکراوی کۆگای پەسەندکراوی بۆرسە کە پشتیوانی پسوولەی کۆگایە و بۆ ڕادەستکردنی گرێبەستی داهاتوو بەردەستە."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی ضمنیی راگرتنی کاڵای فیزیکی کە بە کەمبوونەوەی کۆگاکراو بە شێوەی ناخەتی زیاد دەکات."
+    ],
+    [
+     "Theory of Storage",
+     "تیۆرییەک کە بیس بە ڕێژەی سوود، تێچووی کۆگاکردن و سوودی ئاسوودەیی ڕوون دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2099,5 +2259,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:32+00:00"
+  }
  }
 }

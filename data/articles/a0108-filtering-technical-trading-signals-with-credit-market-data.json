@@ -396,6 +396,184 @@
      "سوگیری ناشی از آزمودن قواعد متعدد روی یک مجموعه داده و انتخاب بهترین نتیجه."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for Filtering Technical Signals Using Credit Data",
+   "dek": "Learn how to apply the high-yield and investment-grade bond spread as a regime filter for equity technical signals, and adjust position size with a step-by-step calculation on today's data.",
+   "sections": [
+    {
+     "h": "Context: The CCC and BB Spread at a Three-Year High",
+     "t": [
+      "The risk premium that investors demand to hold high-risk CCC bonds instead of BB bonds, the highest rating in high yield, reached 1150 basis points, the highest level in three years of data. The total U.S. high-yield spread has widened by 71 basis points since late October to 385, and the investment-grade spread has increased by 15 basis points to 101.",
+      "Meanwhile, the S&P 500 closed at 7349.16 on December 21, up 5.22 percent in a week, and the one-month VIX volatility index (-52.63 percent change) dropped to 17.0. The stock market has calmed down, but the credit market still shows signs of stress; this divergence is the main subject of this article.",
+      "According to the same report, only a small fraction of the total high-yield market trades with a spread above 1000 basis points, and BB bonds still trade at a relatively tight spread of around 230 basis points; meaning the stress is currently concentrated in the weaker tier. The 10-year nominal Treasury yield, the basis for calculating these spreads, was 5.02 percent on December 21."
+     ]
+    },
+    {
+     "h": "Concept: Credit Spread as a Regime Filter for Technical Signals",
+     "t": [
+      "A technical signal, such as a price crossover of a moving average or a trading range breakout, is constructed solely from the price information of that same asset. The credit filter is a second layer that asks before executing the signal: Does the financial system's risk-taking capacity support this movement?",
+      "The credit spread is the yield difference between corporate bonds and maturity-matched government bonds. Part of it is expected default risk, and the other part, which Gilchrist and Zakrajšek termed the \"Excess Bond Premium,\" reflects the decline in the financial sector's risk-taking capacity. This very second component is useful for the market regime filter.",
+      "Filter Logic: When spreads are widening, bullish technical signals occur with higher probability in an environment of declining macroeconomic risk-taking; thus, they can be ignored or position sizes can be reduced. This is a testable hypothesis, not a rule."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Power of Technical Rules and the Information Content of Spreads",
+     "t": [
+      "Brock, Lakonishok, and LeBaron (Journal of Finance, 1992) tested moving average and trading range breakout rules on the Dow Jones index from 1897 to 1986 and found that buy signals consistently generated higher returns and lower volatility than sell signals, and post-sell signal returns were negative.",
+      "Sullivan, Timmermann, and White (Journal of Finance, 1999), using White's \"Reality Check\" bootstrap method and expanding a set of 26 trading rules on 100 years of daily Dow Jones data, showed that data snooping bias must be quantified when evaluating quantitative technical rules.",
+      "Gilchrist and Zakrajšek (American Economic Review, 2012) showed that increases in the excess bond premium reflect a decline in the risk-taking capacity of the financial sector. Lopez-Salido, Stein, and Zakrajšek, using data from 1929 to 2015, found that high credit market optimism in year t-2 is associated with lower economic activity in years t and t+1.",
+      "Cullinane-Dufresne, Goldstein, and Martin (Journal of Finance, 2001) showed that theoretical credit risk variables have limited explanatory power for spread changes, and residuals largely follow a single common factor; this finding explains why the market-wide spread can be considered a measure of collective risk appetite."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of the Credit Filter",
+     "t": [
+      "Level Layer: Compare the high-yield spread to its own long-term average, not to a fixed number, because index composition changes over time.",
+      "Direction Layer: Measure the change in spread over a multi-week interval; rapid widening, regardless of level, is a sign of declining risk appetite.",
+      "Quality Layer: Track the CCC-BB spread and the high-yield-to-investment-grade spread ratio to see whether stress is concentrated in weak tiers or has become systemic.",
+      "Define the filter rule prior to testing and record the number of tested configurations; every extra test increases the probability of a false positive."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Evaluating a Breakout Signal with a Credit Filter",
+     "t": [
+      "Step 1: The high-yield spread was 314 basis points in late October and is now 385, representing a 22.61 percent relative widening. The investment-grade spread has moved from 86 to 101, which is a 17.44 percent increase.",
+      "Step 2: The ratio of the high-yield spread to the investment-grade spread has risen from 3.65 to 3.81; therefore, stress in weaker bonds has increased faster than in high-quality bonds.",
+      "Step 3: Assume the predefined filter rule is: \"If the high-yield spread has widened by more than 50 basis points over the past eight weeks, execute the bullish technical signal at half size.\" The 71 basis point widening is 21 points higher than the hypothetical threshold, and the filter is triggered.",
+      "Step 4: For a hypothetical $10,000 account with a 1 percent base risk, the risk per trade is $100 and drops to $50 with the active filter. If a continuous scale is used instead of a binary rule, the ratio of the previous spread to the current spread is 0.82, and the risk becomes $82.",
+      "Step 5: The VIX was around 35.89 a month ago and is now 17.0; however, the high-yield spread has not tightened over the same period. This divergence is precisely the condition for which the credit filter is designed: stock market calm without credit market confirmation."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The primary risk is overfitting: if you tweak the filter's threshold and time window until the backtest result improves, as Bailey et al. state, the probability of finding a false positive increases with the number of tests, and the 5 percent error level is valid for only one test.",
+      "Spread data is published with a lag and index composition changes; moreover, the finding by Collin-Dufresne et al. shows that part of the spread changes stems from local supply and demand shocks rather than true risk, so the filter may give a false warning.",
+      "this is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have documented the credit filter rule before seeing the backtest results.",
+    "I have assessed the level, direction, and quality of the spread separately.",
+    "I have recorded the number of tested configurations.",
+    "I have accounted for the publication lag of spread data in the backtest.",
+    "I have examined the filter's effect on position sizing, not just entry and exit."
+   ],
+   "mistakes": [
+    "Using a fixed spread number as a threshold without paying attention to changes in index composition.",
+    "Repeatedly optimizing the filter threshold on the same historical data.",
+    "Ignoring the divergence between the VIX and the credit spread.",
+    "Equating spread widening with the certainty of a recession or market crash."
+   ],
+   "terms": [
+    [
+     "Credit Spread",
+     "The yield difference between corporate bonds and maturity-matched government bonds."
+    ],
+    [
+     "Excess Bond Premium",
+     "The component of the spread that remains after deducting expected default risk and reflects the financial sector's risk-taking capacity."
+    ],
+    [
+     "Regime Filter",
+     "An external condition that determines under what market state a technical signal is executed."
+    ],
+    [
+     "Data Snooping",
+     "Bias resulting from testing multiple rules on a single dataset and selecting the best outcome."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژە تەکنیکییەکان بە بەکارهێنانی داتای کرێدیت",
+   "dek": "فێربن چۆن سپریدی قەرزە خاوەن قازانجە بەرزەکان و پلەی وەبەرهێنان وەک پاڵێوەرێکی دۆخی بازاڕ بۆ ئاماژە تەکنیکییەکانی پشک بەکاربهێنن و قەبارەی پۆزیسیۆن بە ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆ ڕێکبخەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جیاوازی نێوان CCC و BB لە بەرزترین ئاستی سێ ساڵی ڕابردوودا",
+     "t": [
+      "ئەو قازانجەی (Risk Premium) کە وەبەرهێنەران بۆ هەڵگرتنی قەرزی پڕمەترسی CCC بە بەراورد بە قەرزی BB، کە بەرزترین پلەی قەرزی خاوەن قازانجی بەرزە (High Yield)، داوای دەکەن گەیشتە 1150 خاڵی بنەڕەتی (bp) کە زۆرترین بڕە لە سێ ساڵی ڕابردوودا. سپریدی گشتیی قەرزە خاوەن قازانجە بەرزەکانی ئەمریکا لە کۆتاییەکانی ئۆکتۆبەرەوە 71 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 385 و سپریدی قەرزەکانی پلەی وەبەرهێنان (Investment Grade) 15 خاڵی بنەڕەتی زیادی کردووە و گەیشتووەتە 101.",
+      "لە هەمان کاتدا، شاخصی S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 داخرا و لە ماوەی یەک هەفتەدا 5.22٪ بەرز بووەوە، و شاخصی ناجێگیری VIX لە ماوەی یەک مانگدا (گۆڕانکاری -52.63٪) گەیشتە 17.0. بازاڕی پشک هێمن بووەتەوە، بەڵام بازاڕی کرێدیت هێشتا نیشانەکانی گرژی پیشان دەدات؛ ئەم جیاوازییە (Divergence) تەوەری سەرەکی ئەم وتارەیە.",
+      "بە وتەی هەمان ڕاپۆرت، تەنها بەشێکی بچوکی کۆی بازاڕی خاوەن قازانجی بەرز بە سپریدی سەرووی 1000 خاڵی بنەڕەتی مامەڵەی پێوە دەکرێت و قەرزەکانی BB هێشتا بە سپریدێکی بەراوردکاریی تەنگی نزیکەی 230 خاڵی بنەڕەتی مامەڵەیان پێوە دەکرێت؛ واتە گرژییەکە ئێستا لە چینە لاوازەکەدا چڕ بووەتەوە. قازانجی ئەسمیی 10 ساڵەی خەزێنە، کە بنەمای حیسابکردنی ئەم سپریدانەیە، لە 21ی دیسەمبەر 5.02٪ بوو."
+     ]
+    },
+    {
+     "h": "چەمک: سپریدی کرێدیت وەک پاڵێوەری دۆخ بۆ ئاماژەی تەکنیکی",
+     "t": [
+      "ئاماژەی تەکنیکی، وەک تێپەڕبوونی نرخ لە تێکڕای جوڵاو (Moving Average) یان شکاندنی مەودای مامەڵەکردن، تەنها لە زانیارییەکانی نرخی هەمان دارایی دروست دەبێت. پاڵێوەری کرێدیت چینێکی دووەمە کە پێش جێبەجێکردنی ئاماژەکە دەپرسێت: ئایا توانای مەترسیهەڵگرتنی سیستەمی دارایی پشتگیری لەم جوڵەیە دەکات؟",
+      "سپریدی کرێدیت (Credit Spread) جیاوازی قازانجی قەرزە کۆمپانیاکان لەگەڵ قەرزە دەوڵەتییەکانە کە هەمان وادەیان هەیە. بەشێکی پەیوەندی بە مەترسی نەدانی قەرز (Default Risk) هەیە و بەشەکەی تر، کە گیلکریست و زاکرایشک ناویان لێنا «پریمیمی زیادەی قەرز» (Excess Bond Premium)، کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی دارایی نیشان دەدات. هەر ئەم بەشە دووەمەیە کە بۆ پاڵێوەری دۆخی بازاڕ بەکاردێت.",
+      "لۆژیکی پاڵێوەر: کاتێک سپرید لە حاڵی فراوانبووندایە، ئاماژە تەکنیکییە بەرزبووەکان بە ئەگەرێکی زیاتر لە بنەمای کەمبوونەوەی مەترسیهەڵگرتنی گشتی ڕوودەدەن؛ بۆیە دەکرێت پشتگوێ بخرێن یان قەبارەی پۆزیسیۆنەکە بچووک بکرێتەوە. ئەمە گریمانەیەکی تاقیکردنەوەیە، نەک یاسا."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هێزی یاسا تەکنیکییەکان و ناوەڕۆکی زانیاریی سپریدەکان",
+     "t": [
+      "براک، لاکۆنیشۆک و لەبارۆن (Journal of Finance، 1992) یاساکانی تێکڕای جوڵاو و شکاندنی مەودای مامەڵەکردنیان لەسەر شاخصی داوجۆنز لە 1897 تا 1986 تاقیکردەوە و بۆیان دەرکەوت ئاماژەکانی کڕین بەردەوام قازانجی زیاتر و ناجێگیرییەکی کەمتریان لە ئاماژەکانی فرۆشتن هەبووە و قازانجی دوای ئاماژەکانی فرۆشتن نەرێنی بووە.",
+      "سالیڤان، تیمەرمان و وایت (Journal of Finance، 1999) بە ڕێگەی بۆتستراپی «پشکنینی ڕاستی» وایت و فراوانکردنی کۆمەڵەی 26 یاسای مامەڵەکردن لەسەر 100 ساڵ داتای ڕۆژانەی داوجۆنز نیشانیاندا کە دەبێت لایەنگریی گەڕان بەدوای داتادا (Data Snooping) لە هەڵسەنگاندنی یاسا تەکنیکییەکاندا پێوانە بکرێت.",
+      "گیلکریست و زاکرایشک (American Economic Review، 2012) نیشانیاندا زیادبوونی پریمیمی زیادەی قەرز ڕەنگدانەوەی کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی داراییە. لۆپێز-سالیدۆ، ستەین و زاکرایشک بە داتای 1929 تا 2015 بۆیان دەرکەوت گەشبینی زۆری بازاڕی کرێدیت لە ساڵی t-2 لەگەڵ دابەزینی چالاکییە ئابوورییەکان لە ساڵانی t و t+1 هاوڕێیە.",
+      "کۆلین-دوفرێن، گۆڵدستاین و مارتین (Journal of Finance، 2001) نیشانیاندا گۆڕاوە تیۆرییەکانی مەترسی کرێدیت هێزی ڕوونکردنەوەی سنوورداریان بۆ گۆڕانکارییەکانی سپرید هەیە و پاشماوەکان بە شێوەیەکی سەرەکی لە هۆکارێکی هاوبەشی یەکگرتوو شوێن دەکەون؛ ئەم دۆزینەوەیە ڕوونی دەکاتەوە بۆچی سپریدی گشتی بازاڕ دەکرێت وەک پێوەرێک بۆ ئارەزووی مەترسی کۆمەڵایەتی سەیر بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی پاڵێوەری کرێدیت",
+     "t": [
+      "چینی ئاست: سپریدی خاوەن قازانجی بەرز لەگەڵ تێکڕای درێژخایەنی خۆیدا بەراورد بکەن، نەک لەگەڵ ژمارەیەکی جێگیر؛ چونکە پێکهاتەی شاخصەکە بە تێپەڕبوونی کات دەگۆڕێت.",
+      "چینی ئاڕاستە: گۆڕانکاری سپرید لە ماوەی چەند هەفتەیەکدا بپێون؛ فراوانبوونی خێرا، بەبێ ڕەچاوکردنی ئاستەکە، نیشانەی کەمبوونەوەی مەترسیهەڵگرتنە.",
+      "چینی کوالێتی: جیاوازی نێوان CCC و BB و ڕێژەی سپریدی خاوەن قازانجی بەرز بۆ پلەی وەبەرهێنان بەدواداچوون بکەن تا بزانن گرژییەکە لە چینە لاوازەکاندا چڕ بووەتەوە یان گشتگیر بووە.",
+      "یاسای پاڵێوەرەکە پێش تاقیکردنەوە پێناسە بکەن و ژمارەی ئەو پێکهاتانەی تاقیکراونەتەوە تۆمار بکەن؛ هەر تاقیکردنەوەیەکی زیادە ئەگەری ئەنجامی ئەرێنی هەڵە (False Positive) زیاد دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەڵسەنگاندنی ئاماژەیەکی شکاندن بە پاڵێوەری کرێدیت",
+     "t": [
+      "هەنگاوی 1: سپریدی خاوەن قازانجی بەرز لە کۆتاییەکانی ئۆکتۆبەر 314 خاڵی بنەڕەتی بووە و ئێستا 385ە؛ واتە 22.61٪ فراوانبوونی ڕێژەیی. سپریدی پلەی وەبەرهێنان لە 86 بۆ 101 بەرز بووەتەوە کە 17.44٪ زیادبوونە.",
+      "هەنگاوی 2: ڕێژەی سپریدی خاوەن قازانجی بەرز بۆ پلەی وەبەرهێنان لە 3.65 بۆ 3.81 بەرز بووەتەوە؛ کەواتە گرژی لە قەرزە لاوازەکاندا خێراتر لە قەرزە کوالێتی بەرزەکان زیادی کردووە.",
+      "هەنگاوی 3: گریمانە بکەن یاسای پاڵێوەری پێشوەختە پێناسەکراو ئەوە بێت: «ئەگەر سپریدی خاوەن قازانجی بەرز لە ماوەی هەشت هەفتەی ڕابردوودا زیاتر لە 50 خاڵی بنەڕەتی فراوان بووبێت، ئاماژەی بەرزبوونی تەکنیکی بە نیوەی قەبارە جێبەجێ بکرێت.» فراوانبوونی 71 خاڵی بنەڕەتی، 21 خاڵ زیاترە لە ئاستی گریمانەیی و پاڵێوەرەکە چالاک دەبێت.",
+      "هەنگاوی 4: بۆ هەژمارێکی گریمانەیی 10000 دۆلاری بە مەترسی بنەڕەتی 1٪، مەترسی هەر مامەڵەیەک 100 دۆلارە و بە پاڵێوەری چالاکەوە دەگاتە 50 دۆلار. ئەگەر لە جیاتی یاسای دووانەیی (Binary) لە پێوانەی بەردەوام بەکاربهێنرێت، ڕێژەی سپریدی پێشوو بۆ ئێستا 0.82یە و مەترسییەکە دەبێتە 82 دۆلار.",
+      "هەنگاوی 5: VIX مانگێک لەمەوبەر نزیکەی 35.89 بووە و ئێستا 17.0ە؛ بەڵام سپریدی خاوەن قازانجی بەرز لە هەمان ماوەدا تەنگ نەبووەتەوە. ئەم جیاوازییە (Divergence) بە وردی ئەو دۆخەیە کە پاڵێوەری کرێدیت بۆی دیزاین کراوە: هێمنی بازاڕی پشک بەبێ پشتڕاستکردنەوەی بازاڕی کرێدیت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەترسی سەرەکی Overfittingە: ئەگەر ئاست و پەنجەرەی کاتی پاڵێوەرەکە ئەوەندە بگۆڕن تا ئەنجامی بک-تێستەکە باشتر بێت، بە وتەی بەیلی و هاوکارانی ئەگەری دۆزینەوەی ئەنجامی ئەرێنی هەڵە بە ژمارەی تاقیکردنەوەکان زیاد دەکات و ئاستی 5٪ی هەڵە تەنها بۆ یەک تاقیکردنەوە دروستە.",
+      "داتای سپرید بە دواکەوتنەوە بڵاودەبێتەوە و پێکهاتەی شاخصەکان دەگۆڕێت؛ هەروەها دۆزینەوەی کۆلین-دوفرێن و هاوکارانی نیشانی دەدات بەشێک لە گۆڕانکارییەکانی سپرید لە شۆکەکانی خستنەڕوو و داخوازی ناوخۆییەوە دێت، نەک مەترسی ڕاستەقینە، بۆیە پاڵێوەرەکە ڕەنگە هۆشداری هەڵە بدات.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "یاسای پاڵێوەری کرێدیتم پێش بینینی ئەنجامی بک-تێستەکان نووسیوە.",
+    "ئاست، ئاڕاستە و کوالێتی سپریدم بە جیا پێوانە کردووە.",
+    "ژمارەی ئەو پێکهاتانەی تاقیکراونەتەوە تۆمار کردووە.",
+    "دواکەوتنی بڵاوبوونەوەی داتای سپریدم لە بک-تێستدا ڕەچاو کردووە.",
+    "کاریگەری پاڵێوەر لەسەر قەبارەی پۆزیسیۆن، نەک تەنها چوونەژوورەوە و دەرچوون، لێکۆڵینەوەم لێ کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ژمارەی جێگیری سپرید وەک ئاستێک بەبێ ڕەچاوکردنی گۆڕانی پێکهاتەی شاخص.",
+    "بەهێزکردنی دووبارەی ئاستی پاڵێوەر لەسەر هەمان داتای مێژوویی.",
+    "پشتگوێخستنی جیاوازی نێوان VIX و سپریدی کرێدیت.",
+    "بەرامبەر دانانی فراوانبوونی سپرید لەگەڵ دڵنیایی قەیرانی ئابووری یان داڕمانی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Credit Spread",
+     "جیاوازی قازانجی قەرزە کۆمپانیاکان لەگەڵ قەرزە دەوڵەتییەکان کە هەمان وادەیان هەیە."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپرید کە دوای لێدەرکردنی مەترسی نەدانی قەرز دەمێنێتەوە و توانای مەترسیهەڵگرتنی کەرتی دارایی نیشان دەدات."
+    ],
+    [
+     "Regime Filter",
+     "مەرجێکی دەرەکی کە دیاری دەکات ئاماژەی تەکنیکی لە چ دۆخێکی بازاڕدا جێبەجێ بکرێت."
+    ],
+    [
+     "Data Snooping",
+     "لایەنگرییەک کە لە ئەنجامی تاقیکردنەوەی یاسای زۆر لەسەر کۆمەڵە داتایەک و هەڵبژاردنی باشترین ئەنجام دروست دەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2104,5 +2282,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:13+00:00"
+  }
  }
 }

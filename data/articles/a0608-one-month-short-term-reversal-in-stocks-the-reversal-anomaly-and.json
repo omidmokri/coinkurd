@@ -431,6 +431,184 @@
      "پذیرفتن طرف مقابل معامله‌گران نیازمند به معاملهٔ فوری در ازای دریافت صرف قیمتی."
     ]
    ]
+  },
+  "en": {
+   "title": "One-Month Short-Term Reversal in Equities: The Reversal Anomaly and the Role of Liquidity",
+   "dek": "Understand why last month's losers have, on average, outperformed winners in the following month, why this anomaly should be viewed as a \"liquidity provision\" return, and how transaction costs and volatility regimes alter its gross profit on today's US market data.",
+   "sections": [
+    {
+     "h": "Context: Leveraged Forced Selling and Rapid Index Rebounds",
+     "t": [
+      "US investors' margin debt, which had reached a record 1.50 trillion USD this year, contracted by 119.3 billion USD over two months; in November alone, it dropped by 87.6 billion USD, while the PHLX Semiconductor Index posted a 17.1% decline. This reduction represents approximately 7.95% from the peak, indicating selling driven partly not by new information, but by liquidity requirements.",
+      "The VIX stood at approximately 26 on December 10, with its recent peak recorded near 36 on November 20. Subsequently, the direction reversed: according to the site's data, the Nasdaq 100 gained 7.5% and the S&P 500 rose 5.22% over the same interval, while the Russell 2000, at 2695.66 units, posted a one-week return of 2.87%.",
+      "This sequence of \"selling pressure followed by a rebound\" is precisely the pattern explained by the short-term reversal literature. Concurrently, end-of-year holidays reduce volume and widen the bid-ask spread—a factor that directly erodes the profitability of this anomaly."
+     ]
+    },
+    {
+     "h": "Concept: The One-Month Reversal as a Liquidity Provision Premium",
+     "t": [
+      "The short-term reversal anomaly refers to the negative serial correlation of individual stock monthly returns: a stock that has fallen more than its peers in the previous month exhibits, on average, a better relative return in the following month. This phenomenon differs from intermediate-term momentum (three to twelve months), which is why the final month is typically excluded when constructing momentum signals.",
+      "The prevailing interpretation is the liquidity-based view: when an investor sells without new information and due to urgent needs (such as a margin call), the price temporarily falls below fundamental value, and the counterparty receives a premium in exchange for absorbing the position. Nagel views the returns of the short-term reversal strategy as a proxy for the returns to liquidity provision.",
+      "Price pressure driven by immediate trading demand rather than fundamental information.",
+      "Behavioral overreaction: investors extrapolate recent returns, causing prices to diverge from fundamental value.",
+      "Microstructure effects, such as the bid-ask bounce, which account for a portion of the apparent negative correlation."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Jegadeesh to Nagel",
+     "t": [
+      "Jegadeesh (Journal of Finance, 1990) demonstrated that the first-order serial correlation in monthly stock returns is highly significant; decile portfolios formed based on these forecasts over the 1934–1987 period exhibited a raw abnormal return difference of 2.49% per month between the two extreme deciles.",
+      "Avramov, Chordia, and Goyal (Journal of Finance, 2006) found a robust relationship between short-term reversal and stock illiquidity, even after controlling for trading volume; the largest reversals occur in heavily traded, illiquid stocks. However, the profitability of the contrarian strategy was lower than potential transaction costs, leading them to conclude that the violation of market efficiency is \"not overwhelming.\"",
+      "Nagel (Review of Financial Studies, 2012) showed that liquidity provision returns are highly predictable using the VIX, with expected returns and conditional Sharpe ratios surging during turbulent periods; that is, the withdrawal of financially constrained intermediaries \"evaporates\" liquidity and magnifies its reward. Amihud (Journal of Financial Markets, 2002) similarly defined the illiquidity measure as the average ratio of daily absolute returns to dollar volume and demonstrated that its effect is stronger in small-cap stocks.",
+      "Da, Huang, and Jin (Journal of Financial Economics, 2021), using data from a crowdsourced rating platform, showed that investors extrapolate recent stock returns and that consensus ratings negatively predict the following week's returns, particularly in stocks with low institutional ownership."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing and Testing the Reversal Signal with a Liquidity Filter",
+     "t": [
+      "Evaluate each stock's past-month return relative to its industry or the market to isolate the stock-specific reversal from the broader market movement.",
+      "Categorize stocks based on the Amihud illiquidity measure; the reversal premium is higher in illiquid stocks, but transaction costs are also higher there.",
+      "For each category, compare gross profit against round-trip transaction costs and monthly turnover; net profit is the decision criterion, not gross profit.",
+      "Treat the VIX level as a conditional variable: according to Nagel, the liquidity provision premium is higher during turbulent periods, though those same periods entail the risk of continued forced selling.",
+      "During low-volume year-end weeks, assume higher transaction costs; price impact is greater in small-cap stocks."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Gross Profit, Costs, and the VIX Regime",
+     "t": [
+      "Step 1: Jegadeesh's 2.49% monthly spread, simply annualized without compounding, equals 29.88% per year—a figure that looks striking on paper.",
+      "Step 2: Assume the long-losers and short-winners portfolio is fully rebalanced each month, and the hypothetical round-trip transaction cost in large-cap stocks is 0.6%. The monthly cost for both sides is 1.2% and the net profit is 1.29%. With a hypothetical 1.5% cost in small-cap stocks, the monthly cost rises to 3% and the net profit drops to −0.51%, matching the finding reported by Avramov and coauthors.",
+      "Step 3: To illustrate the direction of Nagel's effect, assuming a simple linear proportionality between the premium and the VIX, and a 12-month average baseline of 18.5, the monthly gross profit at a VIX of 26 (December 10) reaches 3.50%, and at a VIX of 17 (today), it stands at 2.29%.",
+      "Step 4: The Amihud measure for two hypothetical stocks with a 3% daily return: the small-cap stock with 20 million USD volume has a value of 0.0015, and the large-cap stock with 2000 million USD volume has a value of 0.000015; the small-cap stock is 100 times more illiquid, and both its reversal and transaction costs will be larger.",
+      "Step 5: In the site's data, the one-month return gap between the Nasdaq 100 (5.21%) and the Russell 2000 (1.53%) is 3.68 percentage points; this difference is at the index level and does not constitute an individual stock reversal signal, but it indicates that the dispersion of past-month returns, which feeds this strategy, is substantial today."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "Do not confuse backtest gross profits with attainable returns; in illiquid stocks, transaction costs can wipe out the entire premium.",
+      "Providing liquidity during peak turbulence means taking the opposite side of forced selling; if selling continues, mark-to-market losses swell before the rebound materializes. The 87.6 billion USD drop in margin debt in a single month indicates these waves can persist for several weeks.",
+      "Reversals driven by genuine fundamental news (such as quarterly earnings) differ from those driven by liquidity pressure; a stock that has fallen due to information does not necessarily bounce back.",
+      "Examples are based on hypothetical costs and assumptions. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you measured past-month returns relative to the industry or market?",
+    "Have you categorized stocks based on the illiquidity measure?",
+    "Have you deducted round-trip transaction costs and monthly turnover from gross profits?",
+    "Have you evaluated the volatility regime and the probability of continued forced selling?",
+    "Have you separated fundamental news behind a stock's decline from liquidity pressure?"
+   ],
+   "mistakes": [
+    "Confusing the one-month reversal with intermediate-term momentum.",
+    "Ignoring transaction costs in small-cap and low-volume stocks.",
+    "Entering prematurely in the middle of a leveraged forced-selling wave.",
+    "Assuming guaranteed reversion for a stock that has fallen due to fundamental news."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "The tendency of last month's losers to achieve better relative returns than winners in the following month."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The average ratio of daily absolute returns to dollar trading volume; the higher the value, the more illiquid the stock."
+    ],
+    [
+     "Liquidity Provision",
+     "Acting as the counterparty to traders requiring urgent execution in exchange for a pricing premium."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "گەڕانەوەی کورتخایەنی یەک مانگە لە پشکەکاندا: ئەنۆمالی گەڕانەوە و ڕۆڵی نەختینەیی",
+   "dek": "تێبگە کە بۆچی دۆڕاوەکانی مانگی ڕابردوو لە مانگی داهاتوودا بە تێکڕا باشتر لە براوەکان کاریان کردووە، بۆچی ئەم ئەنۆمالییە دەبێت بە گەڕانەوەی «دابینکردنی نەختینەیی» دابنرێت و چۆن تێچووی مامەڵە و ڕژێمی گۆڕانکاری، قازانجی برۆتۆی ئەو لەسەر داتای ئەمڕۆی بازاڕی ئەمریکا دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: فرۆشتنی ناچاری بە قەرز و گەڕانەوەی خێرای پێوەرەکان",
+     "t": [
+      "قەرزی مەرجنی (Margin Debt) وەبەرهێنەرانی ئەمریکی کە ئەمساڵ گەیشتبووە ڕیکۆردی 1.50 تریلیۆن دۆلار، لە ماوەی دوو مانگدا 119.3 ملیار دۆلار کەمی کرد؛ تەنها لە مانگی نۆڤەمبەردا 87.6 ملیار دۆلار دابەزی و پێوەری نیمچەگەیەنەری PHLX دابەزینی 17.1 لەسەدی تۆمار کرد. ئەم دابەزینە نزیکەی 7.95 لەسەدی لووتکەیە؛ واتە فرۆشتنێک کە بەشێکی نەک لە زانیاری نوێ، بەڵکو لە پێویستی بۆ نەختینەیی سەرچاوەی دەگرت.",
+      "VIX لە 10ی دیسەمبەر نزیکەی 26 بوو و لووتکەی ئەم دواییەی بە نزیکەی 36 لە 20ی نۆڤەمبەر تۆمار کرا. پاشان ئاراستەکە گۆڕا: بەپێی داتای ماڵپەڕەکە، ناسداک 100 لە یەک هەفتەدا 7.5 لەسەد و S&P 500 لە هەمان ماوەدا 5.22 لەسەد بەرز بوونەتەوە و ڕاسێڵ 2000 بە 2695.66 یەکە، گەڕانەوەی یەک هەفتەیی 2.87 لەسەدی هەیە.",
+      "ئەم زنجیرەیەی «فشاری فرۆشتن، پاشان گەڕانەوە» بە وردی هەمان ئەو شێوازەیە کە ئەدەبیاتی گەڕانەوەی کورتخایەن (Short-Term Reversal) ڕوونی دەکاتەوە. هاوکات، پشووەکانی کۆتایی ساڵ قەبارە کەم دەکاتەوە و مەودای نرخی کڕین و فرۆشتن فراوانتر دەکات؛ هۆکارێک کە ڕاستەوخۆ قازانجی ئەم ئەنۆمالییە دەخوات."
+     ]
+    },
+    {
+     "h": "چەمک: گەڕانەوەی یەک مانگە وەک پاداشتی دابینکردنی نەختینەیی",
+     "t": [
+      "ئەنۆمالی گەڕانەوەی کورتخایەن واتە پەیوەندی زنجیرەیی نەرێنی گەڕانەوەی مانگانەی پشکە تاکەکان: پشکێک کە لە مانگی ڕابردوودا زیاتر لە هاوپۆلەکانی دابەزیوە، لە مانگی داهاتوودا بە تێکڕا گەڕانەوەی ڕێژەیی باشتر دەبێت. ئەم دیاردەیە لە مۆمێنتەمی مامناوەند (سێ بۆ دوازدە مانگ) جیاوازە و هەر بۆیە لە دروستکردنی ئاماژەی مۆمێنتەمدا بەزۆری مانگی کۆتایی فەرامۆش دەکرێت.",
+      "تێگەیشتنی زاڵ، تێگەیشتنی نەختینەییە: کاتێک وەبەرهێنەرێک بێ زانیاری نوێ و بەهۆی پێویستی بەپەلە (بۆ نموونە بانگهێشتی پارەی گەرەنتی) دەفرۆشێت، نرخ کاتی بە کاتی لە بەهاکەی کەمتر دەبێت و لایەنی بەرامبەر لە بەرامبەر قبوڵکردنی پێگەکەدا، قازانج وەردەگرێت. ناگڵ گەڕانەوەی ستراتیژی گەڕانەوەی کورتخایەن بە نوێنەری گەڕانەوەی دابینکردنی نەختینەیی دەزانێت.",
+      "فشاری نرخی سەرچاوەگرتوو لە داواکاری بەپەلە بۆ مامەڵە، نەک زانیاری بنەڕەتی.",
+      "کاردانەوەی زیادەی ڕەفتاری: وەبەرهێنەران گەڕانەوەکانی ئەم دواییە برەو پێ دەدەن و نرخ لە بەهاکەی دوور دەکەوێتەوە.",
+      "کاریگەرییە پێکهاتەییەکان وەک بازدان لە نێوان نرخی کڕین و فرۆشتن کە بەشێک لە پەیوەندییە نەرێنییە ڕواڵەتییەکە دروست دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە جەگدیشەوە تا ناگڵ",
+     "t": [
+      "جەگدیش (Journal of Finance، 1990) نیشانی دا پەیوەندی زنجیرەیی پلە یەکی نەرێنی لە گەڕانەوەی مانگانەی پشکەکاندا زۆر مانادارە؛ پۆرتفۆلیۆ دەیەکراوەکان بەپێی ئەم پێشبینییانە لە ماوەی 1934 تا 1987 جیاوازی گەڕانەوەی نائاسایی 2.49 لەسەد لە مانگێکدا لە نێوان دوو دەیەکەی کۆتاییدا هەبوو.",
+      "ئاورامف، چۆردیا و گۆیال (Journal of Finance، 2006) پەیوەندییەکی بەهێزیان لە نێوان گەڕانەوەی کورتخایەن و نەختینە نەبوونی پشکەکان دۆزییەوە تەنانەت دوای کۆنترۆڵکردنی قەبارەی مامەڵەکان؛ گەورەترین گەڕانەوەکان لە پشکە پڕهاتوچۆ و کەم نەختینەییەکاندا ڕوو دەدات. بەڵام قازانجی ستراتیژی پێچەوانە لە تێچووی ئەگەری مامەڵەکان کەمتر بوو و بە بڕوای ئەوان پێشێلکردنی کارایی بازاڕ «زۆر بەرچاو نییە».",
+      "ناگڵ (Review of Financial Studies، 2012) نیشانی دا گەڕانەوەی دابینکردنی نەختینەیی لەگەڵ VIX بە باشی پێشبینی دەکرێت و گەڕانەوەی چاوەڕوانکراو و ڕێژەی شارپی مەرجدارەکەی لە ماوەی ئاژاوەدا باز دەدات؛ واتە کشانەوەی نێوەندگیرە خاوەن سنووردارێتییە داراییەکان، نەختینەیی «هەڵدەمژێت» و پاداشتەکەی گەورە دەکات. ئامیهود (Journal of Financial Markets، 2002)یش پێوەری نەختینە نەبوونی بە تێکڕای ڕێژەی بەهای ڕەهای گەڕانەوەی ڕۆژانە بە قەبارەی دۆلاری پێناسە کرد و نیشانی دا کاریگەرییەکەی لەسەر پشکە بچووکەکان بەهێزترە.",
+      "دا، هوانگ و جین (Journal of Financial Economics، 2021) بە داتای پلاتفۆرمێکی ڕیزبەندی بەکۆمەڵ نیشانیان دا وەبەرهێنەران گەڕانەوەکانی ئەم دواییەی پشکەکان برەو پێ دەدەن و ڕیزبەندی کۆدەنگی، گەڕانەوەی هەفتەی داهاتوو بە شێوەیەکی نەرێنی پێشبینی دەکات؛ بەتایبەت لە پشکەکان بە خاوەندارێتی دامەزراوەیی کەم."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردن و تاقیکردنەوەی ئاماژەی گەڕانەوە بە پاڵێوتنی نەختینەیی",
+     "t": [
+      "گەڕانەوەی مانگی ڕابردووی هەر پشکێک بەراورد بە پیشەسازی یان بازاڕ بپێوە تا گەڕانەوەی تایبەتی پشکەکە لە جوڵەی گشتی بازاڕ جیا بکرێتەوە.",
+      "پشکەکان بەپێی پێوەری ئامیهود پۆلێن بکە؛ پاداشتی گەڕانەوە لە پشکە کەم نەختینەییەکاندا زیاترە، بەڵام تێچووی مامەڵەش لەوێ زیاترە.",
+      "بۆ هەر پۆلێک، قازانجی برۆتۆ لەگەڵ تێچووی هاتوچۆ و سووڕی مانگانە بەراورد بکە؛ قازانجی نێت پێوەری بڕیارە، نەک قازانجی برۆتۆ.",
+      "ئاستی VIX بە گۆڕاوی مەرجدار وەربگرە: بەپێی ناگڵ، پاداشتی دابینکردنی نەختینەیی لە ماوەی ئاژاوەدا بەرزترە، بەڵام هەمان ماوەکان مەترسی بەردەوامبوونی فرۆشتنی ناچاریشیان هەیە.",
+      "لە هەفتە کەم قەبارەکانی کۆتایی ساڵدا، گریمانەی تێچووی مامەڵە بەرزتر وەربگرە؛ لێژبوونی نرخ لە پشکە بچووکەکاندا زیاترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی برۆتۆ، تێچوو و ڕژێمی VIX",
+     "t": [
+      "هەنگاوی 1: جیاوازی مانگانەی 2.49 لەسەدی جەگدیش، بە شێوەیەکی سادە و بێ تێکەڵکردن، بەرامبەرە بە 29.88 لەسەد لە ساڵێکدا؛ ژمارەیەک کە لەسەر کاغەز سەرنجڕاکێش دەردەکەوێت.",
+      "هەنگاوی 2: گریمانە بکە پۆرتفۆلیۆی کڕینی دۆڕاوەکان و فرۆشتنی براوەکان هەر مانگێک بە تەواوی جێگۆڕکێی پێ بکرێت و تێچووی گریمانەیی هاتوچۆ لە پشکە گەورەکاندا 0.6 لەسەد بێت. تێچووی مانگانەی دوو لایەنەکە 1.2 لەسەد و قازانجی نێت 1.29 لەسەدە. بە تێچووی گریمانەیی 1.5 لەسەدی لە پشکە بچووکەکاندا، تێچووی مانگانە دەبێتە 3 لەسەد و قازانجی نێت دەگاتە −0.51 لەسەد؛ هەمان ئەو ئەنجامەی ئاورامف و هاوکارانی ڕاپۆرتیان کرد.",
+      "هەنگاوی 3: بۆ نیشاندانی ئاراستەی کاریگەری ناگڵ، بە گریمانەی سادەی گریمانەیی گونجانی هێڵی پاداشت لەگەڵ VIX و بنەمای تێکڕای 12 مانگەی 18.5، قازانجی برۆتۆی مانگانە لە VIX بەرامبەر 26 (10ی دیسەمبەر) دەگاتە 3.50 لەسەد و لە VIX بەرامبەر 17 (ئەمڕۆ) دەگاتە 2.29 لەسەد.",
+      "هەنگاوی 4: پێوەری ئامیهود بۆ دوو پشکی گریمانەیی بە گەڕانەوەی ڕۆژانەی 3 لەسەد: پشکی بچووک بە قەبارەی 20 ملیۆن دۆلار بڕی 0.0015 و پشکی گەورە بە قەبارەی 2000 ملیۆن دۆلار بڕی 0.000015 هەیە؛ پشکی بچووک 100 هێندە کەم نەختینەییترە و هەم گەڕانەوە و هەم تێچووەکەی گەورەتر دەبێت.",
+      "هەنگاوی 5: لە داتای ماڵپەڕەکەدا، کەلێنی گەڕانەوەی یەک مانگەی ناسداک 100 (5.21 لەسەد) و ڕاسێڵ 2000 (1.53 لەسەد) بەرامبەرە بە 3.68 یەکە لەسەد؛ ئەم جیاوازییە لە ئاستی پێوەرە و ئاماژەی گەڕانەوەی پشکی تاک نییە، بەڵام نیشان دەدات بڵاوبوونەوەی گەڕانەوەی مانگی ڕابردوو کە خۆراکی ئەم ستراتیژییەیە، ئەمڕۆ کەم نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قازانجی برۆتۆی بک-تێست لەگەڵ قازانجی بەدەستهاتوو تێکەڵ مەکە؛ لە پشکە کەم نەختینەییەکاندا، تێچووی مامەڵە دەتوانێت تەواوی پاداشتەکە لەناو ببات.",
+      "دابینکردنی نەختینەیی لە لووتکەی ئاژاوەدا واتە گرتنی لایەنی بەرامبەری فرۆشتنی ناچاری؛ ئەگەر فرۆشتن بەردەوام بێت، زیان پێش گەڕانەوە گەورە دەبێت. دابەزینی 87.6 ملیار دۆلاری قەرزی مەرجن لە مانگێکدا نیشان دەدات ئەم شەپۆلانە دەتوانن چەند هەفتەیەک بەردەوام بن.",
+      "گەڕانەوەی سەرچاوەگرتوو لە هەواڵی بنەڕەتی ڕاستەقینە (بۆ نموونە قازانجی وەرزی) لەگەڵ گەڕانەوەی سەرچاوەگرتوو لە فشاری نەختینەیی جیاوازە؛ پشکێک کە بەهۆی زانیاری دابەزیوە بە زۆر ناگەڕێتەوە.",
+      "نموونەکان لەسەر بنەمای تێچووەکان و گریمانە گریمانەییەکانن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەڕانەوەی مانگی ڕابردووت بەراورد بە پیشەسازی یان بازاڕ پێواوە؟",
+    "پشکەکانت بەپێی پێوەری نەختینە نەبوون پۆلێن کردووە؟",
+    "تێچووی هاتوچۆ و سووڕی مانگانەت لە قازانجی برۆتۆ کەم کردووەتەوە؟",
+    "ڕژێمی گۆڕانکاری و ئەگەری بەردەوامبوونی فرۆشتنی ناچارت لێکۆڵیوەتەوە؟",
+    "هەواڵی بنەڕەتی پشت دابەزینی پشکەکەت لە فشاری نەختینەیی جیا کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "تێکەڵکردنی گەڕانەوەی یەک مانگە لەگەڵ مۆمێنتەمی مامناوەند.",
+    "فەرامۆشکردنی تێچووی مامەڵە لە پشکە بچووک و کەم قەبارەکاندا.",
+    "چوونەژوورەوەی زووەوە لە ناوەڕاستی شەپۆلی فرۆشتنی ناچاری بە قەرز.",
+    "گریمانەی دڵنیابوون لە گەڕانەوە بۆ پشکێک کە بەهۆی هەواڵی بنەڕەتی دابەزیوە."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "گرایشی دۆڕاوەکانی مانگی ڕابردوو بۆ گەڕانەوەی ڕێژەیی باشتر لە براوەکان لە مانگی داهاتوودا."
+    ],
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی بەهای ڕەهای گەڕانەوەی ڕۆژانە بە قەبارەی دۆلاری مامەڵەکان؛ هەرچی گەورەتر بێت، پشکەکە کەم نەختینەییترە."
+    ],
+    [
+     "Liquidity Provision",
+     "قبوڵکردنی لایەنی بەرامبەری مامەڵەکارانی پێویست بە مامەڵەی بەپەلە لە بەرامبەر وەرگرتنی قازانجی نرخی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2165,5 +2343,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:05+00:00"
+  }
  }
 }

@@ -455,6 +455,93 @@
      "مقیاس‌دهی با نوسان؛ کوچک یا بزرگ کردن پرتفوی به نسبت هدف نوسان به نوسان اخیر."
     ]
    ]
+  },
+  "en": {
+   "title": "Jegadeesh and Titman Cross-Sectional Momentum: Constructing a 12-Minus-1-Month Portfolio with a Numerical Example",
+   "dek": "Theoretical and Practical Guide to Constructing a Cross-Sectional Momentum Portfolio: From the Classical Finding of Jegadeesh and Titman to Ranking 12-Minus-1-Month Returns of Seven Large U.S. Stocks Using This Week's Data, and the Risk of Momentum Crashes in Sharp Market Rebounds.",
+   "sections": [
+    {
+     "h": "Market Context: Deleveraging and the Sharp Rebound of Loser Stocks",
+     "t": [
+      "According to Wolf Street on December 14, 2026, margin debt fell by $88 billion (6.1 percent) in November to $1.36 trillion; this decline coincided with the semiconductor stock sell-off and forced liquidation driven by high leverage. The peak of this debt was $1.50 trillion in June 2026, which was 50 percent higher than a year prior.",
+      "Following this deleveraging, the market rebounded rapidly: according to site data, the Nasdaq 100 closed at 27,897.92 on December 21, gaining 7.5 percent in a week, and the S&P 500 stood at 7,349.16 with a 5.22 percent weekly gain. Nvidia, with a one-year return of -18.78 percent, surged 14.42 percent in this week alone. Such weeks present the exact conditions where loser stocks suddenly surge and test the cross-sectional momentum strategy."
+     ]
+    },
+    {
+     "h": "Concept: Buying Winners and Selling Losers on a Cross-Sectional Basis",
+     "t": [
+      "Cross-sectional momentum entails comparing stocks against one another rather than against their own history: on each formation date, stocks are ranked based on past returns, with the winning group purchased and the losing group shorted. This zero-investment portfolio has low sensitivity to the overall market direction, generating profit or loss solely from relative performance differentials. Jegadeesh and Titman demonstrated in 1993 that strategies buying past outperformers and selling underperformers generate statistically significant positive returns over a 3- to 12-month holding horizon.",
+      "In the 12-minus-1-month version, the formation period is the return of the past 12 months, but the most recent month is excluded. The logic behind this exclusion is to separate the medium-term trend from the short-term fluctuations of the recent month, which frequently reverse. Its simple formula: the 12-minus-1 return equals (1 + 12-month return) divided by (1 + last month's return), minus 1."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: From Jegadeesh and Titman to Momentum Crashes",
+     "t": [
+      "Jegadeesh and Titman (1993, Journal of Finance) concluded that the profits from these strategies do not stem from systematic risk or delayed reactions to common factors; furthermore, a portion of the abnormal return in the first year following portfolio formation dissipates over the subsequent two years. This long-term reversal indicates that momentum is a medium-term phenomenon rather than a permanent one.",
+      "Chan, Jegadeesh, and Lakonishok (1996) showed that past returns and past earnings surprises each independently predict large drifts in future returns, and analyst forecasts also react sluggishly to news; meaning the market absorbs new information gradually. George and Hwang (2004) likewise demonstrated that proximity to the 52-week high explains a large portion of momentum profits and entails no long-term reversal.",
+      "The other side of the coin was demonstrated by Daniel and Moskowitz (2016): momentum exhibits rare but persistent strings of negative returns that occur during panic states, following market declines, and amid high volatility concurrently with market rebounds. Barroso and Santa-Clara (2015) found that momentum risk is time-varying and predictable, and managing it virtually eliminates crashes and nearly doubles the Sharpe ratio."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps for Constructing a 12-Minus-1 Portfolio",
+     "t": [
+      "Define the stock universe (e.g., members of an index with sufficient liquidity) and calculate the 12-minus-1 return for all using an identical ending date.",
+      "Rank the stocks and isolate the top and bottom groups (typically deciles in academic research); in a small universe, the groups are smaller and the idiosyncratic risk of each stock is greater.",
+      "Construct both sides with equal weights and equal dollar values to render the portfolio approximately market-neutral, and fix the holding horizon within a 3- to 12-month range.",
+      "Monitor the portfolio's recent volatility and scale its size to a target volatility level; this is the risk management practice that empirical evidence shows mitigates crashes.",
+      "Assume a higher probability of a momentum crash following sharp market declines and during periods of peak volatility."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Ranking Seven Large U.S. Stocks",
+     "t": [
+      "Step 1, 12-minus-1 return: For Apple with a one-year return of 25.65 percent and a one-month return of -2.06 percent, the result is 28.29 percent. Similarly, Amazon (18.9 and 4.76) reaches 13.50, Microsoft (-5.21 and -7.93) reaches 2.95, and Alphabet (-4.07 and 6.42) reach -9.86 percent.",
+      "Step 2, the role of excluding the last month: Meta, with a one-year return of 8.74 percent, ranks third in raw ranking, but because 21.18 percent of it occurred in the final month, its 12-minus-1 return drops to -10.27 percent. Nvidia (-18.78 and -3.11) reaches -16.17, and Tesla (-19.0 and 4.58) reach -22.55 percent.",
+      "Step 3, portfolio formation: The top two stocks (Apple and Amazon) constitute the long side, and the bottom two stocks (Nvidia and Tesla) constitute the short side. The average formation return of the winners is 20.90 percent and of the losers is -19.36 percent, yielding a spread between the two groups of 40.26 percentage points; this figure is not the future return, but rather the signal strength.",
+      "Step 4, dollar sizing: With a hypothetical capital of $100,000, $25,000 is allocated to each stock; meaning 73.10 shares of Apple at $342.01 and 92.72 shares of Amazon at $269.62 on the long side, and 176.75 shares of Nvidia at $141.44 and 63.85 shares of Tesla at $391.54 on the short side.",
+      "Step 5, stress testing with the past week: Had this exact portfolio been held over the recent week, the long side with gains of 2.81 and 6.45 percent would have generated a $2,315 profit, and the short side with gains of 14.42 and 7.99 percent would have resulted in a $5,602.5 loss; yielding a net of -$3,287.5, or -3.29 percent of capital in a single week, whereas the S&P 500 posted a 5.22 percent gain. This is a small-scale illustration of a momentum crash during a market rebound.",
+      "Step 6, volatility scaling: If the recent annualized volatility of the portfolio is hypothetically 24 percent and the target volatility is 12 percent, the portfolio weight becomes 0.5, making the value of each side $25,000 instead of $50,000."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The primary risk is a momentum crash: following market declines and amid high volatility, loser stocks rally more sharply during market rebounds, inflicting heavy losses on the short side. Following the $88 billion reduction in margin debt in November, the market today is situated in precisely such a condition.",
+      "The seven-stock universe in this example is for educational purposes only; research is conducted on thousands of stocks across deciles, and the idiosyncratic risk of each stock in a four-stock portfolio is substantially higher. Transaction costs, stock-borrowing fees for short selling, and the partial reversal of profits over the subsequent two years must also be accounted for. This article is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the 12-minus-1 return using an identical ending date and data adjusted for dividends and stock splits.",
+    "Both sides of the portfolio possess equal dollar values, and I have examined the net exposure to the market.",
+    "I have predefined the holding horizon within the 3- to 12-month window.",
+    "I have adjusted the portfolio size according to recent volatility and the target volatility.",
+    "I monitor market conditions following sharp declines and high volatility as a warning indicator for momentum crashes."
+   ],
+   "mistakes": [
+    "Ranking using raw 12-month returns without excluding the final month; Meta's example demonstrated how a single momentum-driven month can completely alter the ranking.",
+    "Conflating cross-sectional momentum with time-series trend-following of a single asset; in the former, only the relative performance of stocks matters.",
+    "Disregarding stock-borrowing costs and short-selling constraints on the losing side.",
+    "Maintaining a constant portfolio size during volatile periods, which empirical evidence identifies as the source of major crashes."
+   ],
+   "terms": [
+    [
+     "Cross-Sectional Momentum",
+     "Cross-sectional momentum; buying winning stocks and selling losing stocks relative to other stocks on a given date."
+    ],
+    [
+     "Formation Period",
+     "Formation period; the window over which past returns are evaluated for ranking purposes, such as 12 minus 1 month."
+    ],
+    [
+     "Momentum Crash",
+     "Momentum crash; heavy and consecutive losses in a momentum strategy that typically occur following market declines and during market rebounds."
+    ],
+    [
+     "Volatility Scaling",
+     "Volatility scaling; scaling the portfolio up or down in proportion to the target volatility relative to recent volatility."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2231,5 +2318,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:00+00:00"
+  }
  }
 }

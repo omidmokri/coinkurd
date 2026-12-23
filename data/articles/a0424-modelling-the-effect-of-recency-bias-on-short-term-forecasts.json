@@ -368,6 +368,180 @@
      "قضاوت دربارهٔ احتمال بر اساس سهولت به یاد آوردن نمونه‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Recency Bias on Short-Term Forecasts",
+   "dek": "Teaching the Quantification of Recency Bias: Learn how to model short-term forecasting as a weighted average of past returns, measure the overweighting of recent observations, and assess its impact on recent Bitcoin surges and drawdowns.",
+   "sections": [
+    {
+     "h": "Context: A 6.63% Single-Day Surge Following Two Weeks of Extreme Fear",
+     "t": [
+      "The Crypto Fear and Greed Index remained below 10 every day from December 4 to December 17; the previous record for staying in single digits was only 8 days (June 14 to June 21, 2022). Over the same period, more than USD 1 billion flowed out of Bitcoin ETFs across five sessions, and holders—according to Crypto Briefing—have sold coins at a loss for 45 consecutive days, marking the third-longest streak in the network's history.",
+      "Following its October 2025 peak of USD 126199, Bitcoin hit an annual low of USD 40832 on December 5. It currently trades at USD 48033.77 according to data from the site: a 1-day return of 6.63% and a 1-week return of 8.41%, but a 1-month return of −21.6% and a 1-year return of −45.8%.",
+      "For an analyst, this situation serves as a pure test of recency bias: which figure should be given more weight in next week's forecast; yesterday's surge or last month's decline? ETF flows also reflect this narrative volatility: a weekly inflow of USD 570.9 million following six weeks of outflows that had drained approximately USD 7.78 billion. In the stock market as well, the S&P 500, with a 1-week return of 5.22%, has reinforced the \"rebound\" narrative following a correction."
+     ]
+    },
+    {
+     "h": "Concept: Forecasting as a Weighted Average of Past Returns",
+     "t": [
+      "Tversky and Kahneman (Science, 1974) introduced three cognitive heuristics in judgment under uncertainty: representativeness, availability of instances, and anchoring. These heuristics are low-cost and usually effective, but they lead to systematic and predictable errors. Recency bias is a form of availability: what is newer and more salient comes to mind more easily and receives more weight.",
+      "To quantify this, we define the forecasted return for the next period as the weighted sum of past returns, where the weight of each observation decreases as we move further from today; the key parameter is the rate of this decay.",
+      "A high rate of decay implies severe recency bias: a single-day surge shifts the entire forecast.",
+      "A low rate of decay implies a long memory: the forecast is slow and smooth, reacting sluggishly to regime changes.",
+      "The evaluation criterion is comparing this subjective forecast with the model-implied expected return and the realized return, rather than with momentary sentiment."
+     ]
+    },
+    {
+     "h": "Research Evidence: Extrapolative Expectations and Subsequent Returns",
+     "t": [
+      "Greenwood and Shleifer (Review of Financial Studies, 2014) examined investor expectations of stock market returns from six data sources between 1963 and 2011. These expectations were strongly positively correlated with each other and with past returns, but showed a strong negative correlation with model-implied expected returns; a result inconsistent with rational expectations models.",
+      "Da, Huang, and Jin (Journal of Financial Economics, 2021) demonstrated that investors extrapolate from recent stock returns, with observation weights decreasing as they age, and that extrapolation is stronger when negative returns are prominent. Their consensus rankings negatively predicted next-week returns.",
+      "In crypto, Liu and Tsyvinski (Review of Financial Studies, 2021) found a strong time-series momentum effect and predictive power in investor attention measures. Cogan and colleagues, using data from 200,000 retail eToro traders, showed that the exact same individuals act counter-trend in stocks and gold, but exhibit momentum-like behavior in cryptocurrencies; meaning that weighting the near past depends on the asset class."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Recency Bias in Your Own Forecasts",
+     "t": [
+      "Date your short-term forecasts and write the previous day's, week's, and month's returns next to each; then use simple regression to see which horizon the forecast depended on most.",
+      "Rescale the horizons: convert the 1-month return to a weekly average before comparing it with the weekly return so that the duration effect is not confused with the recency effect.",
+      "Build a baseline forecast with equal weights and term the distance of your subjective forecast from it the \"recency gap\"; the widening of this gap following salient events is a sign of bias.",
+      "Compare your expectations with the model-implied expected return; according to Greenwood and Shleifer, these two often move in opposite directions.",
+      "In assets that document time-series momentum, part of the heavy weight on the near past may be rational; the issue is overweighting, not any weight at all."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Two Forecasters and One Bitcoin",
+     "t": [
+      "Step 1: We convert the −21.6% 1-month return to an approximate weekly average (four weeks): −5.4% per week. Against this, the recent week's return is 8.41%.",
+      "Step 2: Forecaster A, assuming a hypothetical weight of 0.8 on the recent week, estimates the next week's return at 5.65%; Forecaster B, with equal weights of 0.5, estimates only 1.51%. The 4.14 percentage point difference stems purely from weighting recency, not from new information.",
+      "Step 3: Linear extrapolation of the 6.63% single-day surge to a seven-day week yields an unrealistic figure of 46.41%; that is, more than five times the actual return of the recent week. This is an extreme form of recency bias.",
+      "Step 4: Let us examine a similar historical pattern in 2022: Bitcoin moved from about USD 20723 on June 21 to USD 23165 on July 21 (11.78%), but retraced to USD 18547 by September 21 (−19.94% relative to July). A forecaster extrapolating the rebound month would have misjudged the direction for the subsequent two months. This comparison is not a forecast; it merely demonstrates how fragile heavy weighting on a single month is."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "A simple conversion of monthly returns to weekly returns by dividing by four ignores the compounding effect; in a volatile asset, use this approximation solely for directional comparison and rough magnitude.",
+      "Escaping recency bias does not mean completely ignoring fresh data; time-series momentum evidence exists in cryptocurrencies, and zeroing out the weight of the near past is also a model error.",
+      "Sentiment indicators such as fear and greed are themselves derived from recent prices; using them to \"correct\" for recency bias can reintroduce that very same bias.",
+      "The 2022 pattern is a single instance and is not generalizable. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Do you log your forecasts with dates and prior returns?",
+    "Have you rescaled time horizons prior to comparison?",
+    "Do you have a baseline forecast with equal weights for comparison?",
+    "Have you measured your expectation against the model-implied expected return?",
+    "Have you examined the recent salient event independently of the broader trend?"
+   ],
+   "mistakes": [
+    "Linear extrapolation of a single day's or a week's return to longer horizons.",
+    "Conflating market sentiment with expected returns.",
+    "Completely eliminating fresh information in the name of combating bias.",
+    "Judging based on a single historical pattern."
+   ],
+   "terms": [
+    [
+     "Recency Bias",
+     "Overweighting recent observations in judgment and forecasting, a form of the availability heuristic."
+    ],
+    [
+     "Extrapolative Expectations",
+     "Expectations that estimate future returns using declining weights on past returns."
+    ],
+    [
+     "Availability Heuristic",
+     "Judging probability based on the ease of recalling instances."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیی کاریگەریی ئاراستەی سەرنجڕاکێشی نوێ (Recency Bias) لەسەر پێشبینییە کورت‌خایەنەکان",
+   "dek": "پەروەردەی پێوانەکردنی ئاراستەی سەرنجڕاکێشی نوێ (Recency Bias): فێر ببە کە چۆن پێشبینیی کورت‌خایەن بەشێوەی تێکڕای کێشکراوی گەڕانەوەکانی ڕابردوو مۆدێل بکەیت، کێشی زیاتری چاودێرییە تازەکان پێوانە بکەیت و کاریگەرییەکەی لەسەر هەستانەوە و دابەزینە نوێیەکانی بیت‌کۆین هەڵسەنگێنیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: هەستانەوەی 6.63 لە سەدیی یەک ڕۆژە دوای دوو هەفتە ترسێکی توند",
+     "t": [
+      "پێوەرەری ترس و تەماعی کریپۆ لە 4 تا 17ی کانونی یەکەم هەمیشە لە خوار 10ەوە بوو؛ تۆمار پێشینەی تاک‌قمری مانەوە تەنها 8 ڕۆژ بوو (14 تا 21ی حوزەیرانی 2022). لە هەمان مەودادا زیاتر لە 1 ملیار دۆلار لە پێنج دانیشتندا لە سندوقەکانی ETFی بیت‌کۆین دەرچوو و خاوەنەکانیان، بە پێی ڕاپۆرتی Crypto Briefing، بۆ ماوەی 45 ڕۆژی بەدوای یەک کۆینەکانیان بە زەرەر فرۆشتووە کە سێیەم درێژترین تۆماری مێژووی تۆڕەکەیە.",
+      "بیت‌کۆین دوای بەرزترین خاڵی 126199 دۆلاری ئۆکتۆبەری 2025، لە 5ی کانونی یەکەمدا گەیشتە نزمیی ساڵانەی 40832 دۆلار. ئێستا بە پێی داتای ماڵپەڕەکە لەسەر 48033.77 دۆلارە: گەڕانەوەی یەک ڕۆژە 6.63 سەد و یەک هەفتەیی 8.41 سەد، بەڵام یەک مانگی −21.6 سەد و یەک ساڵە −45.8 سەد.",
+      "بۆ شیکارکار، ئەم دۆخە تاقیکردنەوەیەکی پەتییە بۆ ئاراستەی سەرنجڕاکێشی نوێ: کام ژمارە دەبێت لە پێشبینیی هەفتەی داهاتوودا کێشی زیاتری پێ بدرێت؛ هەستانەوەی دوێنێ یان دابەزینی مانگی ڕابردوو؟ لێشاوی ETFیش هەمان نوسانی گێڕانەوە نیشان دەدات: هاتنەژووری هەفتانەی 570.9 ملیۆن دۆلاری دوای شەش هەفتە دەرچوون کە نزیکەی 7.78 ملیار دۆلاری بردووە. لە بازاڕی پشکیشدا S&P 500 بە گەڕانەوەی هەفتانەی 5.22 سەد، دوای چاکسازییەک، دیسان گێڕانەوەی «گەرماوە و گەڕانەوە»ی بەهێز کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: پێشبینی وەک تێکڕای کێشکراوی گەڕانەوەکانی ڕابردوو",
+     "t": [
+      "تۆڤەرسکی و کاهنمان (Science، 1974) سێ رێگای کورتی مێشکیشیان لە دادوەریی ژێر نەبوونی دڵنیاییدا ناساند: نوێنەرایەتی، بەردەستبوونی نموونەکان و لەنگەرتۆقاندن. ئەم ڕێگا کورتانە تێچوویان کەمە و بە شێوەیەکی گشتی کاریگەرن، بەڵام دەبنە هۆی هەڵەی سیستماتیک و پێشبینی‌کراو. ئاراستەی سەرنجڕاکێشی نوێ شێوەیەکە لە بەردەستبوون: ئەوەی تازەتر و بەرچاوتر بێت، ئاسانتر دێتە مێشک و کێشی زیاتری پێ دەدرێت.",
+      "بۆ پێوانەکردن، پێشبینیی گەڕانەوەی ماوەی داهاتوو دەکەینە کۆی کێشکراوی گەڕانەوەکانی ڕابردوو کە کێشی هەر چاودێرییەک بە دوورکەوتنەوە لە ئەمڕۆ کەم دەبێتەوە؛ پارامێتەری سەرەکی، خێرایی ئەم کەمبوونەوەیەیە.",
+      "خێرایی کەمبوونەوەی زۆر واتە ئاراستەی سەرنجڕاکێشی نوێی توند: هەستانەوەیەکی یەک ڕۆژە هەموو پێشبینییەکە دەگوازێتەوە.",
+      "خێرایی کەمبوونەوەی کەم واتە یادگەی درێژخایەن: پێشبینی خاو و خلیسکە و درەنگ بە گۆڕانی ڕژێم وەڵام دەداتەوە.",
+      "پێوەری هەڵسەنگاندن، بەراوردی ئەم پێشبینییە مێشکییە لەگەڵ گەڕانەوەی چاوەڕوانکراوی بنەمادار بە مۆدێل و لەگەڵ گەڕانەوەی بەدیهاتوو، نەک لەگەڵ هەستی چرەکە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: چاوەڕوانییە دەرەکییەکان و گەڕانەوە دواڕۆژەکان",
+     "t": [
+      "گرینوود و شلەیفەر (Review of Financial Studies، 2014) چاوەڕوانیی وەبەرهێنەرانیان لە گەڕانەوەی بازاڕی پشک لە شەش سەرچاوەی داتاوە لە ساڵانی 1963 تا 2011 لێکۆڵییەوە. ئەم چاوەڕوانییانە لەگەڵ یەکدی و لەگەڵ گەڕانەوەکانی ڕابردوودا پەیوەندییەکی ئەرێنیی بەهێزیان هەبوو، بەڵام لەگەڵ گەڕانەوەی چاوەڕوانکراوی بنەمادار بە مۆدێل پەیوەندییەکی نەرێنیی بەهێزیان نیشان دا؛ دەرئەنجامێک کە لەگەڵ مۆدێلەکانی چاوەڕوانیی عەقڵانیدا ناگونجێت.",
+      "دا، هوانگ و جین (Journal of Financial Economics، 2021) نیشانیان دا کە وەبەرهێنەران لە گەڕانەوەکانی تازەی پشکەکان دەرئەنجام دەردەبڕن، کێشی چاودێرییەکان بە کۆنتربوون کەم دەبێتەوە و دەرئەنجامگیری کاتێک گەڕانەوە نەرێنی و بەرچاوە بەهێزتر دەبێت. ڕیزبەندیی کۆکبوونی ئەوان گەڕانەوەی هەفتەی داهاتووی بە شێوەیەکی نەرێنی پێشبینی دەکرد.",
+      "لە کریپۆدا، لیو و تسیڤینسکی (Review of Financial Studies، 2021) کاریگەریی بەهێزی مۆمێنتۆمی زنجیرە کاتی و توانای پێشبینیی پێوەرەکانی سەرنجی وەبەرهێنەرانیان دۆزییەوە. کۆگان و هاوکاران بە داتای 200000 مامەڵەکەری وردی eToro نیشانیان دا هەمان کەسەکان لە پشک و زێڕدا پێچەوانەی ڕەوت کار دەکەن، بەڵام لە دراوە دیجیتاڵییەکاندا ڕەفتارێکیان هەیە کە هاوشێوەی مۆمێنتۆمە؛ واتە کێشدان بە ڕابردووی نزیک بە جۆری داراییەوە گرێ دراوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی ئاراستەی سەرنجڕاکێشی نوێ لە پێشبینییەکانی خۆتدا",
+     "t": [
+      "پێشبینییە کورت‌خایەنەکانت بە ڕێکەوت تۆمار بکە و لە تەنیشت هریەکەیانەوە گەڕانەوەی ڕۆژ، هەفتە و مانگی پێشوو بنووسە؛ پاشان بە ڕەگرێسنی سادە ببینە پێشبینییەکە زیاتر وابەستەی کام ئاسۆ بووە.",
+      "ئاسۆکان هاوشێوە بکە: گەڕانەوەی یەک مانگە پێش بەراوردکردن بە گەڕانەوەی هەفتانە بگۆڕە بۆ تێکڕای هەفتانە تا کاریگەریی درێژیی ماوە لەگەڵ کاریگەریی تازەیی تێکەڵ نەبێت.",
+      "پێشبینییەکی بنەڕەتی بە کێشی یەکسان دروست بکە و مەودای پێشبینییە مێشکییەکە لەگەڵ ئەودا ناوبنە «کهلێنی نوێبوونەوە»؛ گەورەبوونی ئەم کهلێنە دوای ڕووداوە بەرچاوەکان نیشانەی ئاراستەیە.",
+      "چاوەڕوانییەکانت لەگەڵ گەڕانەوەی چاوەڕوانکراوی بنەمادار بە مۆدێل بەراورد بکە؛ بە پێی گرینوود و شلەیفەر، ئەم دووانە زۆربەی کات لە ئاراستەی پێچەوانەدا دەجووڵێن.",
+      "لەو داراییانەی کە مۆمێنتۆمی زنجیرە کاتیی سەلمێنراویان هەەیە، بەشێک لە کێشی بەرزی ڕابردووی نزیک دەکرێت عەقڵانی بێت; کێشەکە کێشی زیاد لە پێویستە، نەک هەر کێشێک."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دوو پێشبینی‌کەر و یک بیت‌کۆین",
+     "t": [
+      "هەنگاوی 1: گەڕانەوەی یەک مانگەی −21.6 سەد دەگۆڕین بۆ تێکڕای هەفتانەی مەزەندەکراو (چوار هەفتە): −5.4 سەد لە هەفتەیەکدا. لە بەرامبەر ئەوەدا، گەڕانەوەی هەفتەی ڕابردوو 8.41 سەدە.",
+      "هەنگاوی 2: پێشبینی‌کاری الف بە کێشی خەیاڵی 0.8 لەسەر هەفتەی ڕابردوو، گەڕانەوەی هەفتەی داهاتوو بە 5.65 سەد مەزەندە دەکات؛ پێشبینی‌کاری ب بە کێشی یەکسانی 0.5، تەنها 1.51 سەد. جیاوازیی 4.14 یەکەی سەدی تەنها لە کێشدان بە تازەییەوە سەرچاوە دەگرێت، نەک لە زانیاریی نوێ.",
+      "هەنگاوی 3: دەرئەنجامگیری هێڵیی هەستانەوەی یەک ڕۆژەی 6.63 سەدی بۆ هەفتەیەکی حەوت ڕۆژە، ژمارەی نادروستی 46.41 سەد دەدات؛ واتە زیاتر لە پێنج هێندەی گەڕانەوەی ڕاستەقینەی هەفتەی ڕابردوو. ئەمە شێوەیەکی توندی ئاراستەی سەرنجڕاکێشی نوێیە.",
+      "هەنگاوی 4: نموونی مێژوویی هاوشێوە لە 2022دا ببەین: بیت‌کۆین لە نزیکەی 20723 دۆلار لە 21ی حوزەیرانەوە گەیشتە 23165 دۆلار لە 21ی تەممووزدا (11.78 سەد)، بەڵام تا 21ی ئەیلوول گەڕایەوە بۆ 18547 دۆلار (−19.94 سەد بەراورد بە تەممووز). پێشبینی‌کارێک کە مانگی گەڕانەوەی دەرئەنجام دەرکردبوو، ئاراستەی دوو مانگی داهاتووی هەڵە دەبینی. ئەم بەراوردە پێشبینی نییە؛ تەنها نیشان دەدات کێشی زۆر بۆ مانگێک تا چەند شکاوندۆکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "گۆڕینی سادەی گەڕانەوەی مانگانە بۆ هەفتانە بە دابەشکردن بەسەر چواردا، کاریگەریی تێکەڵبوون پشتگوێ دەخات؛ لە دارایی پڕنوساندا ئەم مەزەندەیە تەنها بۆ بەراوردی ئاراستە و قەبارەی مەزەندەکراو بەکار بهێنە.",
+      "هەڵاتن لە ئاراستەی سەرنجڕاکێشی نوێ بە مانای پشتگوێخستنی تەواوی داتای تازە نییە؛ لە دراوە دیجیتاڵییەکاندا بەڵگەی مۆمێنتۆمی زنجیرە کاتی بوونی هەیە و سفڕکردنەوەی کێشی ڕابردووی نزیکیش هەڵەی مۆدێلەکە.",
+      "پێوەرەکانی هەست و سۆز وەک ترس و تەماع خۆیان لە نرخە نوێیەکان دروست دەبن؛ بەکارهێنانیان بۆ «چاککردنەوەی» ئاراستەی سەرنجڕاکێشی نوێ دەکرێت هەمان ئاراستە دیسانەوە داخڵ بکاتەوە.",
+      "نموونەی 2022 نموونەیەکی تاک و دابڕاوە و قابلی گشتاندن نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێشبینییەکانت بە ڕێکەوت و گەڕانەوەکانی پێشوو تۆمار دەکەیت؟",
+    "ئاسۆ کاتییەکانت پێش بەراوردکردن هاوشێوە کردووە؟",
+    "پێشبینییەکی بنەڕەتی بە کێشی یەکسانەوە بۆ بەراورد هەیە؟",
+    "چاوەڕوانیی خۆتت لەگەڵ گەڕانەوەی چاوەڕوانکراوی بنەمادار بە مۆدێل پێوانە کردووە؟",
+    "ڕووداوی بەرچاوی نوێی جیا لە ڕەوتە گەورەکەی شیکار کردووە؟"
+   ],
+   "mistakes": [
+    "دەرئەنجامگیری هێڵیی گەڕانەوەی یەک ڕۆژ یان یەک هەفتە بۆ ئاسۆ درێژخایەنەکان.",
+    "تێکەڵکردنی هەستی بازاڕ لەگەڵ گەڕانەوەی چاوەڕوانکراو.",
+    "سڕینەوەی تەواوی زانیارییە تازەکان بە ناوی بەرەنگاربوونەوەی ئاراستە.",
+    "دادوەری لەسەر بنەمای نموونەیەکی مێژوویی دابڕاو."
+   ],
+   "terms": [
+    [
+     "Recency Bias",
+     "کێشدان بە شێوەیەکی زیاد لە پێویست بە چاودێرییە نوێیەکان لە دادوەری و پێشبینیدا، شێوەیەکە لە ڕێگا کورتی بەردەستبوون."
+    ],
+    [
+     "Extrapolative Expectations",
+     "چاوەڕوانییەکان کە گەڕانەوەی دواڕۆژ بە کێشی کەمبووەوە لە گەڕانەوەکانی ڕابردوو مەزەندە دەکەن."
+    ],
+    [
+     "Availability Heuristic",
+     "دادوەری دەربارەی ئەگەری لەسەر بنەمای ئاسانیی بیرهاتنەوەی نموونەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1575,5 +1749,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:00+00:00"
+  }
  }
 }

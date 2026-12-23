@@ -414,6 +414,172 @@
      "متغیرهای قاعدهٔ سیاست پولی مانند تورم و شکاف تولید که در مدل‌های پیش‌بینی نرخ ارز به کار می‌روند."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean Reversion Strategies in EUR/GBP Based on Real Yield Differentials",
+   "dek": "Theoretical and practical guide to building a mean-reversion model for EUR/GBP: Learn how to construct the real interest rate differential between the Bank of England and the European Central Bank, isolate the explained component of the rate movement, and gauge the speed of reversion of the residual using this December's data.",
+   "sections": [
+    {
+     "h": "Context: A Week When Two Central Banks Took Different Paths",
+     "t": [
+      "On December 17, the European Central Bank raised its deposit rate by 0.25 percentage points from 2.50 to 2.75 percent, the highest level since March 2025. On the same day, the Bank of England held its base rate at 4 percent, with a five-to-four vote; meaning four out of nine committee members voted for a rate hike.",
+      "Inflation data also show divergence: UK annual consumer inflation remained at 3.6 percent and core inflation at 2.8 percent in November, while euro area inflation fell from 4.0 to 3.7 percent and core inflation from 2.6 to 2.4 percent. The European Central Bank revised its next year's inflation forecast up from 2.5 to 3.1 percent, and the Bank of England lowered its peak inflation forecast from around 5 to around 4 percent.",
+      "In the foreign exchange market, the euro closed at 1.069 USD and the pound at 1.2786 USD on December 22. The one-year change of the euro against the dollar was -9.14 percent and of the pound -5.18 percent; thus, the pound has strengthened against the euro."
+     ]
+    },
+    {
+     "h": "Concept: Mean Reversion Conditioned on the Real Yield Differential",
+     "t": [
+      "The simple mean-reversion strategy assumes that the exchange rate returns after deviating from its historical mean. The weakness of this assumption is that the mean is not constant: if fundamentals have changed, a deviation from the old mean is not a sign of cheapness but rather reflects a new equilibrium.",
+      "The real yield differential refers to the difference between nominal interest rates minus inflation in two economies. According to Engel's finding, countries with higher real interest rates generally have a stronger currency in real terms. Therefore, in the conditional version, the part of the EUR/GBP movement explained by the real differential is first isolated, and only its residual is subject to mean reversion.",
+      "In this article, the policy rate of the two central banks minus current inflation is used as an estimate of the short-term real rate. This estimate is backward-looking; in professional work, inflation expectations or inflation-indexed bond yields typically replace current inflation."
+     ]
+    },
+    {
+     "h": "Research Evidence: Slow Reversion, Conditional Predictability",
+     "t": [
+      "Rogoff (1996) concluded in the Journal of Economic Literature that consensus estimates show the half-life of deviations from purchasing power parity to be three to five years, and deviations decay at a rate of about 15 percent per year. This means mean reversion exists in real exchange rates, but is very slow for short horizons.",
+      "Engel (2016) showed in the American Economic Review that a country with a higher interest rate has a higher expected return on its short-term assets while countries with higher real rates have a stronger currency; two findings that, according to him, have seemingly contradictory implications for currency risk premiums. Practical takeaway: currency strength with a high real rate is not by itself a sign of overvaluation and imminent reversion.",
+      "Molodtsova and Papell (2009) in the Journal of International Economics, using models that incorporate Taylor rule fundamentals, found short-term predictability evidence for 11 out of 12 currencies in the post-Bretton Woods floating rate period and reported this evidence to be much stronger than purchasing power parity or monetary models. This means monetary policy variables, from which the real rate differential is constructed, provide more information for short horizons than the historical mean."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps for the Conditional Reversion Signal",
+     "t": [
+      "Constructing the Cross Rate: Construct EUR/GBP by dividing EUR/USD by GBP/USD at a single point in time so that timing mismatches do not create errors.",
+      "Constructing the Real Differential: Subtract inflation from each central bank's policy rate; construct the result using both headline and core inflation, because the energy shock in the euro area has raised headline inflation more than core.",
+      "Isolating the Explained Component: Using a sensitivity coefficient (from historical regression), subtract the contribution of the real differential from the rate change to obtain the residual.",
+      "Measuring the Speed of Reversion: Compare the decay speed of the residual with research estimates; if the expected one-year reversion is less than the transaction cost and volatility, the signal has no economic value."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: EUR/GBP Residual with Two Definitions of Inflation",
+     "t": [
+      "Step 1, Cross Rate: EUR/GBP is 1.069 divided by 1.2786, which equals 0.8361.",
+      "Step 2, One-Year Change: With one-year changes of -9.14 and -5.18 percent, EUR/GBP has changed by approximately -4.18 percent over the year.",
+      "Step 3, Real Differential with Headline Inflation: The UK real rate is 0.4 and the euro area is -0.95 percent; the differential is 1.35 percentage points in favor of the pound. With core inflation, the UK real rate is 1.2 and the euro area is 0.35 percent, and the differential is 0.85 percentage points.",
+      "Step 4, Residual: Assuming a hypothetical sensitivity coefficient of 3 percent EUR/GBP change per percentage point of differential, the movement explained by headline inflation is -4.05 percent and the residual is only -0.13 percent; with core inflation, the explained movement is -2.55 and the residual is -1.63 percent. Thus, the signal is entirely dependent on the definition of inflation.",
+      "Step 5, Speed of Reversion: With a decay of about 15 percent per year, the annual persistence coefficient is 0.85 and its four-year product becomes 0.522, which is consistent with a half-life of three to five years. The -1.63 percent residual reaches -1.39 percent after one year in the model; meaning the expected one-year reversion is only 0.24 percentage points."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The most important risk is a monetary policy regime shift: the Bank of England's five-to-four vote indicates that the base rate may change rapidly, shifting the real differential in a single meeting. A model that assumes today's differential is constant will misestimate the residual.",
+      "The hypothetical sensitivity coefficient, the use of backward-looking inflation, and the assumption of constant decay are three main sources of model error. Also, the expected one-year reversion of 0.24 percentage points is small compared to daily exchange rate volatility and should not be equated with short-term directional forecasting. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Construct the cross rate from two simultaneous rates.",
+    "Calculate the real differential separately using headline inflation and core inflation.",
+    "Estimate the sensitivity coefficient from historical data and test its stability across sub-periods.",
+    "Compare the expected reversion with the transaction cost and volatility of that same horizon.",
+    "Keep the meeting calendar of the Bank of England and the European Central Bank alongside the signal."
+   ],
+   "mistakes": [
+    "Assuming deviation from the historical mean without controlling for fundamentals is a sign of cheapness.",
+    "Expecting rapid reversion while the half-life of deviations is several years.",
+    "Using headline inflation exclusively during a period when the energy shock has decoupled it from core.",
+    "Ignoring the probability of a rate change in closely contested meetings."
+   ],
+   "terms": [
+    [
+     "Real Yield Differential",
+     "The difference in real interest rates (nominal rate minus inflation) between two economies; one of the key variables explaining the real exchange rate."
+    ],
+    [
+     "Half-life",
+     "The time required for half of a deviation from equilibrium to dissipate; estimated at three to five years for purchasing power parity."
+    ],
+    [
+     "Taylor Rule Fundamentals",
+     "Monetary policy rule variables such as inflation and the output gap used in exchange rate forecasting models."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ ناوەند لە EUR/GBP لەسەر بنەمای جیاوازیی سوودی ڕاستەقینە",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ دروستکردنی مۆدێلێکی گەڕانەوە بۆ ناوەند بۆ EUR/GBP: فێربە چۆن جیاوازیی ڕێژەی سوودی ڕاستەقینەی بانکی ئینگلتەرا و بانکی ناوەندیی ئەوروپا دروست بکەیت، بەشی ڕوونکراوەی جووڵەی نرخ جیا بکەیتەوە و خێرایی گەڕانەوەی پاشماوەکە بە داتای ئەمساڵی دیسەمبەر هەڵبسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: ئەو هەفتەیەی دوو بانکی ناوەندی دوو ڕێگەی جیاوازیان گرتەبەر",
+     "t": [
+      "لە ١٧ی دیسەمبەر بانکی ناوەندیی ئەوروپا ڕێژەی سوودی سپاردنی ٠.٢٥ یەکەی سەدی بەرز کردەوە و لە ٢.٥٠ بۆ ٢.٧٥ سەدی گەیاند؛ بەرزترین ئاست لە مارسی ٢٠٢٥. لە هەمان ڕۆژدا بانکی ئینگلتەرا ڕێژەی بنەڕەتیی لە ٤ سەد هێشتەوە، ئەویش بە دەنگی پێنج بەرامبەر بە چوار؛ واتە چوار کەس لە نۆ ئەندامەکەی کۆمیتەکە دەنگیان بە بەرزکردنەوەی ڕێژەی سوود دا.",
+      "داتاکانی هەڵاوسانیش جیاوازییەکە نیشان دەدەن: هەڵاوسانی ساڵانەی بەکاربەری بەریتانیا لە نۆڤەمبەر لە ٣.٦ سەد و هەڵاوسانی بنەڕەتی لە ٢.٨ سەد مایەوە، لە کاتێکدا هەڵاوسانی ناوچەی یۆرۆ لە ٤.٠ بۆ ٣.٧ سەد و هەڵاوسانی بنەڕەتی لە ٢.٦ بۆ ٢.٤ سەد دابەزی. بانکی ناوەندیی ئەوروپا پێشبینیی هەڵاوسانی ساڵی داهاتووی لە ٢.٥ بۆ ٣.١ سەد بەرز کردەوە و بانکی ئینگلتەرا لوتکەی پێشبینیی هەڵاوسانی لە نزیکەی ٥ بۆ نزیکەی ٤ سەد دابەزاند.",
+      "لە بازاڕی دراودا، یۆرۆ لە ٢٢ی دیسەمبەر لە ١.٠٦٩ دۆلار و پاوەند لە ١.٢٧٨٦ دۆلار داخرا. گۆڕانی ساڵانەی یۆرۆ بەرامبەر دۆلار -٩.١٤ سەد و پاوەند -٥.١٨ سەد بووە؛ کەواتە پاوەند بەرامبەر یۆرۆ بەهێزتر بووە."
+     ]
+    },
+    {
+     "h": "چەمک: گەڕانەوە بۆ ناوەند بە مەرجی جیاوازیی سوودی ڕاستەقینە",
+     "t": [
+      "ستراتژیی سادەی گەڕانەوە بۆ ناوەند گریمانەی ئەوە دەکات کە نرخی دراو دوای دوورکەوتنەوە لە ناوەندی مێژوویی خۆی دەگەڕێتەوە. لاوازیی ئەم گریمانەیە ئەوەیە کە ناوەندەکە جێگیر نییە: ئەگەر بنەماکان گۆڕابن، دوورکەوتنەوە لە ناوەندی کۆن نیشانەی هەرزانی نییە، بەڵکو ڕەنگدانەوەی هاوسەنگییەکی نوێیە.",
+      "جیاوازیی سوودی ڕاستەقینە (Real Yield Differential) واتە جیاوازیی ڕێژەی سوودی ناوی (Nominal) کەمکردنی هەڵاوسان لە دوو ئابووریدا. بەپێی دۆزینەوەی Engel، ئەو وڵاتانەی ڕێژەی سوودی ڕاستەقینەی بەرزتریان هەیە بەزۆری دراوێکی بەهێزتریان بە شێوەی ڕاستەقینە هەیە. کەواتە لە وەشانی مەرجداردا، سەرەتا بەشێک لە جووڵەی EUR/GBP کە بە جیاوازیی ڕاستەقینە ڕوون دەکرێتەوە جیا دەکرێتەوە و تەنها پاشماوەکەی (Residual) بابەتی گەڕانەوە بۆ ناوەندە.",
+      "لەو وتارەدا لە ڕێژەی سیاسەتی دوو بانکی ناوەندی کەمکردنی هەڵاوسانی ئێستا وەک خەمڵاندنی ڕێژەی ڕاستەقینەی کورتخایەن کەڵک وەردەگیرێت. ئەم خەمڵاندنە ڕابردووبینە؛ لە کاری پیشەییدا بەزۆری چاوەڕوانییەکانی هەڵاوسان یان سوودی قەرزەکان (Bond Yields) شوێنی هەڵاوسانی ئێستا دەگرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەڕانەوەی خاو، پێشبینیپێکراویی مەرجدار",
+     "t": [
+      "Rogoff (١٩٩٦) لە Journal of Economic Literature کۆی کردەوە کە خەمڵاندنە کۆدەنگەکان، نیوەتەمەنی لادان لە یەکسانیی هێزی کڕین (PPP) سێ بۆ پێنج ساڵ نیشان دەدەن و لادانەکان بە ڕێژەی نزیکەی ١٥ سەد لە ساڵێکدا لەناو دەچن. ئەمە واتە گەڕانەوە بۆ ناوەند لە نرخی ڕاستەقینەی دراودا هەیە، بەڵام بۆ ئاسۆ کورتەکان زۆر خاوە.",
+      "Engel (٢٠١٦) لە American Economic Review نیشانی دا وڵات بە ڕێژەی سوودی بەرزتر سوودی چاوەڕوانکراوی بەرزتری لەسەر داراییە کورتخایەنەکانی هەیە و لە هەمان کاتدا وڵاتانی خاوەن ڕێژەی ڕاستەقینەی بەرزتر دراوی بەهێزتریان هەیە؛ دوو دۆزینەوە کە بە وتەی ئەو بۆ قەرەبووی مەترسیی دراو دەرەنجامی دژبەرییان هەیە. دەرەنجامی کردەیی: بەهێزیی دراو بە ڕێژەی ڕاستەقینەی بەرز، خۆی بە تەنیا نیشانەی گرانبوون و گەڕانەوەی نزیک نییە.",
+      "Molodtsova و Papell (٢٠٠٩) لە Journal of International Economics بە مۆدێلگەلێک کە بنەماکانی یاسای تایلۆر (Taylor Rule) دەخەنە ناوەوە، بۆ ١١ دراو لە ١٢ دراو لە سەردەمی نرخی ئازادی دوای برێتۆن وودز بەڵگەی پێشبینیپێکراویی کورتخایەنیان دۆزییەوە و ئەم بەڵگانەیان زۆر بەهێزتر لە مۆدێلەکانی یەکسانیی هێزی کڕین یان مۆدێلە دراوییەکان ڕاگەیاند. واتە گۆڕاوەکانی سیاسەتی دراویی، کە جیاوازیی ڕێژەی ڕاستەقینەیان لێ دروست دەکرێت، بۆ ئاسۆی کورت زانیاریی زیاتریان لە ناوەندی مێژوویی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ ئاماژەی گەڕانەوەی مەرجدار",
+     "t": [
+      "دروستکردنی نرخی تێپەڕ (Cross Rate): EUR/GBP لە دابەشکردنی EUR/USD بەسەر GBP/USD لە کاتێکی یەکگرتوودا دروست بکە تا ناهاوسەنگیی کاتی هەڵە دروست نەکات.",
+      "دروستکردنی جیاوازیی ڕاستەقینە: ڕێژەی سیاسەتی هەر بانکی ناوەندی کەمکردنی هەڵاوسان بکە؛ دەرەنجامەکە هەم بە هەڵاوسانی گشتی و هەم بە هەڵاوسانی بنەڕەتی دروست بکە، چونکە شۆکی وزە لە ناوچەی یۆرۆ هەڵاوسانی گشتیی زیاتر لە بنەڕەتی بەرز کردووەتەوە.",
+      "جیاکردنەوەی بەشی ڕوونکراوە: بە کۆئێفیسیێنتێکی هەستیاری (لە ڕێگرێسیۆنی مێژوویی) پشکی جیاوازیی ڕاستەقینە لە گۆڕانی نرخ کەم بکە تا پاشماوەکە بەدەست دێت.",
+      "پێوانی خێرایی گەڕانەوە: خێرایی لەناوچوونی پاشماوەکە بە خەمڵاندنە توێژینەوەییەکان بەراورد بکە؛ ئەگەر گەڕانەوەی چاوەڕوانکراوی ساڵانە کەمتر لە تێچووی مامەڵە و ناجێگیری بێت، ئاماژەکە بەهای ئابووریی نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاشماوەی EUR/GBP بە دوو پێناسەی هەڵاوسان",
+     "t": [
+      "هەنگاوی ١، نرخی تێپەڕ: EUR/GBP بەرامبەر ١.٠٦٩ دابەشکردنی ١.٢٧٨٦، واتە ٠.٨٣٦١ە.",
+      "هەنگاوی ٢، گۆڕانی ساڵانە: بە گۆڕانە ساڵانەکانی -٩.١٤ و -٥.١٨ سەد، EUR/GBP لە ساڵێکدا نزیکەی -٤.١٨ سەد گۆڕاوە.",
+      "هەنگاوی ٣، جیاوازیی ڕاستەقینە بە هەڵاوسانی گشتی: ڕێژەی ڕاستەقینەی بەریتانیا ٠.٤ و ناوچەی یۆرۆ -٠.٩٥ سەدە؛ جیاوازییەکە بە قازانجی پاوەند ١.٣٥ یەکەی سەدی دەبێت. بە هەڵاوسانی بنەڕەتی، ڕێژەی ڕاستەقینەی بەریتانیا ١.٢ و ناوچەی یۆرۆ ٠.٣٥ سەد و جیاوازییەکە ٠.٨٥ یەکەی سەدییە.",
+      "هەنگاوی ٤، پاشماوە: بە کۆئێفیسیێنتی هەستیاریی گریمانەیی ٣ سەد گۆڕانی EUR/GBP بەرامبەر هەر یەکەی سەد جیاوازی، جووڵەی ڕوونکراوە بە هەڵاوسانی گشتی -٤.٠٥ سەد و پاشماوەکە تەنها -٠.١٣ سەدە؛ بە هەڵاوسانی بنەڕەتی جووڵەی ڕوونکراوە -٢.٥٥ و پاشماوەکە -١.٦٣ سەدە. کەواتە ئاماژەکە بە تەواوی بە پێناسەی هەڵاوسانەوە بەستراوەتەوە.",
+      "هەنگاوی ٥، خێرایی گەڕانەوە: بە لەناوچوونی نزیکەی ١٥ سەد لە ساڵێکدا، کۆئێفیسیێنتی جێگیریی ساڵانە ٠.٨٥ە و ئەنجامی لێکدانی چوارساڵەی ٠.٥٢٢ دەبێت کە لەگەڵ نیوەتەمەنی سێ بۆ پێنج ساڵ گونجاوە. پاشماوەی -١.٦٣ سەدی دوای ساڵێک لە مۆدێلەکەدا دەگاتە -١.٣٩ سەد؛ واتە گەڕانەوەی چاوەڕوانکراوی ساڵانە تەنها ٠.٢٤ یەکەی سەدییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گرنگترین مەترسی، گۆڕانی ڕژێمی سیاسەتی دراوییە: دەنگی پێنج بەرامبەر بە چواری بانکی ئینگلتەرا نیشان دەدات کە ڕێژەی بنەڕەتی ڕەنگە بەخێرایی بگۆڕێت و جیاوازیی ڕاستەقینە لە دانیشتنێکدا بگۆڕێت. مۆدێلێک کە جیاوازیی ئەمڕۆ بە جێگیر دابنێت، پاشماوەکە بە هەڵە دەپێوێت.",
+      "کۆئێفیسیێنتی هەستیاریی گریمانەیی، بەکارهێنانی هەڵاوسانی ڕابردووبین و گریمانەی لەناوچوونی جێگیر سێ سەرچاوەی سەرەکیی هەڵەی مۆدێلەکەن. هەروەها گەڕانەوەی چاوەڕوانکراوی ٠.٢٤ یەکەی سەدی لە ساڵێکدا بەرامبەر ناجێگیریی ڕۆژانەی نرخی دراو بچووکە و نابێت لەگەڵ پێشبینیی ئاراستەی کورتخایەن تێکەڵ بکرێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی تێپەڕ لە دوو نرخی هاوکات دروست بکە.",
+    "جیاوازیی ڕاستەقینە بە هەڵاوسانی گشتی و هەڵاوسانی بنەڕەتی بە جیا هەژمار بکە.",
+    "کۆئێفیسیێنتی هەستیاری لە داتای مێژوویی بخەمڵێنە و جێگیرییەکەی لە ژێرخولەکاندا تاقی بکەرەوە.",
+    "گەڕانەوەی چاوەڕوانکراو بە تێچووی مامەڵە و ناجێگیریی هەمان ئاسۆ بەراورد بکە.",
+    "خشتەی دانیشتنەکانی بانکی ئینگلتەرا و بانکی ناوەندیی ئەوروپا لە تەنیشت ئاماژەکە ڕابگرە."
+   ],
+   "mistakes": [
+    "دوورکەوتنەوە لە ناوەندی مێژوویی بەبێ کۆنترۆڵکردنی بنەماکان بە نیشانەی هەرزانی زانین.",
+    "چاوەڕوانیی گەڕانەوەی خێرا لە کاتێکدا نیوەتەمەنی لادانەکان چەند ساڵێکە.",
+    "بەکارهێنانی تەنها هەڵاوسانی گشتی لە سەردەمێکدا کە شۆکی وزە لە بنەڕەتی جیا کردووەتەوە.",
+    "پشتگوێخستنی ئەگەری گۆڕانی ڕێژەی سوود لە دانیشتنەکان بە دەنگی نزیک."
+   ],
+   "terms": [
+    [
+     "Real Yield Differential",
+     "جیاوازیی ڕێژەی سوودی ڕاستەقینە (ڕێژەی ناوی کەمکردنی هەڵاوسان)ی دوو ئابووری؛ یەکێک لە گۆڕاوە سەرەکییەکانی ڕوونکردنەوەی نرخی ڕاستەقینەی دراو."
+    ],
+    [
+     "Half-life",
+     "ماوەی پێویست بۆ ئەوەی نیوەی لادانێک لە هاوسەنگی لەناو بچێت؛ بۆ یەکسانیی هێزی کڕین سێ بۆ پێنج ساڵ خەمڵێنراوە."
+    ],
+    [
+     "Taylor Rule Fundamentals",
+     "گۆڕاوەکانی یاسای سیاسەتی دراویی وەک هەڵاوسان و کەلێنی بەرهەمهێنان کە لە مۆدێلەکانی پێشبینیی نرخی دراودا بەکار دەهێنرێن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1589,5 +1755,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:53+00:00"
+  }
  }
 }

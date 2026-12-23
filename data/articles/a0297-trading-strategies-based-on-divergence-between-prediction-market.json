@@ -384,6 +384,91 @@
      "محدودیت‌هایی مانند نیاز به سرمایه و ریسک که مانع بسته شدن کامل اختلاف قیمت‌ها می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on divergence between prediction and futures markets",
+   "dek": "A theoretical and practical guide: Learn how to extract the implied probability of a Federal Reserve decision from both prediction markets and interest rate futures, separate true divergence from divergence caused by time differences, risk premiums, and transaction costs, and assess the break-even threshold of a divergence strategy.",
+   "sections": [
+    {
+     "h": "Context: Kalshi at 78% and FedWatch at 69% for the January meeting",
+     "t": [
+      "Before the December 9 meeting, the '25 basis point hike' option was at 97% on Kalshi, while the CME Group's FedWatch tool indicated the probability of the same move at approximately 96.3%. At the same time, FedWatch estimated the probability of two 25-basis-point hikes by the January 27 meeting at about 69%.",
+      "On December 15, the Kalshi market priced the probability of a 25-basis-point hike for the January 27 meeting at 78%, a rate hold at 21%, and a hike of more than 25 basis points at 1%; the 'Yes' price for the first option was 78 cents and 'No' was 23 cents.",
+      "The yield on the 10-year US Treasury note was 5.02% on December 21, and the Dollar Index was 106.16. Before the November employment report, federal funds futures had priced in 27 basis points of tightening for December and 84 basis points for the coming year. These figures alone show that two markets sometimes report different numbers for the same event."
+     ]
+    },
+    {
+     "h": "Concept: Two prices for one probability",
+     "t": [
+      "A prediction market is a binary contract: it pays $1 if the event occurs and nothing otherwise; thus, its price is directly the implied probability. In contrast, federal funds futures price the average rate for the month, and the probability must be extracted using a method such as FedWatch: the implied rate is 100 minus the contract price, and the expected change divided by 0.25 gives the equivalent number of 25-basis-point hikes.",
+      "Divergence means the difference between these two probabilities at a single moment. This difference has three origins: different information or beliefs among participants, risk premiums in futures prices, and frictions such as commissions, bid-ask spreads, and capital constraints. Only the first part represents a meaningful analytical opportunity."
+     ]
+    },
+    {
+     "h": "Research evidence: Accuracy, risk premiums, and arbitrage limits",
+     "t": [
+      "Wolfers and Zitzewitz (2004) in the Journal of Economic Perspectives concluded that market-generated forecasts are generally quite accurate and outperform most relatively complex benchmarks.",
+      "Federal Reserve research on Kalshi (2026) introduces prediction markets as a fresh, market-based approach for real-time measurement of macroeconomic expectations and compares their accuracy with survey-based forecasts and other implied market forecasts.",
+      "Gürkaynak, Sack, and Swanson (2007) showed that federal funds futures outperform all other instruments in predicting monetary policy over a horizon of up to six months. However, Piazzesi and Swanson (2008) noted that the excess returns of these futures are on average positive and strongly countercyclical, and ignoring the risk premium biases the forecast of the policy path.",
+      "Shleifer and Vishny (1997) showed that real-world arbitrage requires capital and is risky, and under extreme conditions, precisely when prices are furthest from fundamental value, it may become inefficient. A large divergence does not necessarily close quickly."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to evaluate a divergence",
+     "t": [
+      "Synchronization: Record both probabilities within a short time frame; comparing today's figure from one market with last week's figure from another is not divergence.",
+      "Identical event definition: Ensure both contracts measure exactly the same outcome; a 'hike at the January meeting' is only equivalent to 'two hikes by January' if the December hike is certain.",
+      "Risk premium adjustment: Adjust the probability extracted from futures for the risk premium; part of the gap may be compensation for risk rather than different beliefs.",
+      "Total cost: Sum the commissions, bid-ask spread (overround), and the cost of capital locked until maturity.",
+      "Threshold rule: Only investigate a divergence that remains larger than the total cost after the three adjustments above, and limit its size by the worst-case loss."
+     ]
+    },
+    {
+     "h": "Example using today's data: Apparent divergence and real divergence",
+     "t": [
+      "1) December meeting: The gap between Kalshi and FedWatch was 0.7 percentage points; smaller than most transaction costs and effectively a complete convergence.",
+      "2) Futures reading: 27 basis points of priced-in tightening is equivalent to 1.08 25-basis-point hikes, meaning one certain hike plus an approximately 8% probability for a larger move; while Kalshi a few days later showed a 2% probability for a hike greater than 25 basis points. However, these two numbers were recorded before and after the employment report and are not comparable.",
+      "3) January meeting: Kalshi at 78% and FedWatch at 69%; the apparent gap is 9 percentage points. However, the FedWatch figure is from December 7 and the Kalshi figure is from December 15; before any conclusion, both must be recorded on the same day.",
+      "4) Cost within Kalshi: The sum of the 'Yes' and 'No' prices is 101 cents, meaning a 1-cent bid-ask spread; the mid-price for 'Yes' becomes 77.5 cents. The rate expectation in Kalshi, assuming 50 points for the 'greater than 25' option, is about 20 basis points.",
+      "5) Hypothetical break-even: If we assume the futures probability, i.e., 69%, is correct, the 'No' probability is 31% and the 'No' contract at a price of 23 cents has an expected value of 31 cents; the gross edge is 8 cents. With a hypothetical commission of 2 cents, the net edge is 6 cents, and for 1,000 hypothetical contracts, it becomes $60; but if part of the 9-point gap is the futures risk premium, this edge quickly becomes zero."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "A divergence that stems from non-synchronized data or different event definitions is not an opportunity; it is a measurement error.",
+      "A binary contract allows for the total loss of capital, and liquidity in prediction markets may decrease near the event; a divergence can grow larger before it closes.",
+      "The futures risk premium is countercyclical and changes during periods of stress; test every probability estimate from futures with a range of adjustments and limit the position size to the worst-case scenario. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded both probabilities within a short time frame?",
+    "Is the event definition in both contracts exactly the same?",
+    "Have you adjusted the futures probability for the risk premium?",
+    "Have you summed the commissions, bid-ask spread, and cost of capital?",
+    "Have you calculated the worst-case loss of each binary contract before entering?"
+   ],
+   "mistakes": [
+    "Comparing the probability of two markets on two different days.",
+    "Interpreting the probability extracted from futures as the true probability without considering the risk premium.",
+    "Assuming the rapid closing of any large divergence.",
+    "Ignoring the bid-ask spread in prediction market prices."
+   ],
+   "terms": [
+    [
+     "Prediction Market",
+     "A market that trades contracts dependent on the occurrence of an event, where their price is the implied probability of that event."
+    ],
+    [
+     "Fed Funds Futures",
+     "A future that prices the average effective federal funds rate in a month, from which the probability of policy decisions is extracted."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Constraints such as capital requirements and risk that prevent the complete closing of price differences."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1588,5 +1673,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:04+00:00"
+  }
  }
 }

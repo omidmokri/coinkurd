@@ -385,6 +385,178 @@
      "دیرش تعدیل‌شده؛ تغییر تقریبی درصدی قیمت به‌ازای هر یک واحد درصد تغییر بازده."
     ]
    ]
+  },
+  "en": {
+   "title": "Fallen Angels: Forced Selling and Price Rebound Following Downgrades",
+   "dek": "Understand why corporate bonds face forced selling after falling from investment grade to high yield, what research evidence says about price drops and rebounds, and how to quantify the rating downgrade effect using this week's spreads.",
+   "sections": [
+    {
+     "h": "Context: Widening High-Yield Spreads and the 1,150 bp CCC Gap",
+     "t": [
+      "According to Reuters (citing Kitco, December 16, 2026), the U.S. high-yield bond spread has widened by 71 basis points since late October to 385, while the investment-grade spread has risen 15 basis points to 101. The CCC-to-BB yield premium has reached 1,150 basis points, the widest in three years of data, whereas BBs still maintain a spread of about 230 basis points.",
+      "Simultaneously, according to website data, the 10-year U.S. Treasury yield stood at 5.02% on December 21, and the S&P 500 closed at 7,349.16 on the same day with an annualized gain of 8.48%; this reveals a clear divergence between equity market complacency and stress in lower credit tiers. Bloomberg Law had also previously reported that approximately USD 42 billion of U.S. corporate bonds were downgraded from investment grade to high yield in 2025, compared to USD 6 billion the previous year. In such an environment, the central question is what portion of a price drop is driven by information versus forced selling."
+     ]
+    },
+    {
+     "h": "Concept: The BBB-/BB+ Boundary and the Origin of Forced Selling",
+     "t": [
+      "A fallen angel is a bond issued with an investment-grade rating (BBB- or higher) that is subsequently downgraded to high yield (BB+ or lower). This boundary is not merely a credit label: many institutional investors with regulatory rules, capital requirements, or index and fund mandates are restricted to investment grade and must sell or face higher holding costs once the boundary is crossed.",
+      "When forced sellers are numerous and ready buyers are scarce, prices can drop by more than fundamental information justifies; this is known as a fire sale. If the excess drop stems from supply pressure, prices are expected to rebound once the supply is absorbed; if it stems from bad information, no rebound will occur."
+     ]
+    },
+    {
+     "h": "Research Evidence: Insurer Fire Sales and the Role of Information",
+     "t": [
+      "Ellul, Jotikasthira, and Lundblad (2011, Journal of Financial Economics) examined fire sales of downgraded bonds driven by regulatory constraints on insurance companies, which hold more than one-third of investment-grade bonds. Insurers with greater regulatory constraints were more likely to sell downgraded bonds, and bonds with a high probability of regulatory-driven selling exhibited price drops followed by rebounds—an effect that was stronger during periods of insurance industry distress and scarce capital among other buyers.",
+      "Ambrose, Cai, and Helwege, in a presentation at the Federal Reserve Bank of New York covering 1,476 downgraded bonds from 1995 to 2008, presented a different picture: insurers sell fallen angels much more than other bonds, but the price pressure effect is minimal, and price rebounds are observed only in bonds with negative information. The raw return of bonds with negative information was -11.42% compared to -1.21% for bonds without information.",
+      "Elton et al. (2001) showed that default probability explains only a small fraction of the corporate bond spread, with the remaining portion attributable to an equity-like risk premium. Collin-Dufresne et al. (2001) also found that monthly spread changes are driven primarily by local supply and demand shocks—precisely the channel through which forced selling operates."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing the Information Effect from Supply Pressure",
+     "t": [
+      "Prior to a downgrade, evaluate information signals: a drop in the company's stock price, placement on a watch list, and a widening spread relative to peers.",
+      "Estimate the expected spread change from the spread gap between BB and investment grade, and convert it to a price change using modified duration.",
+      "Treat any drop in excess of this estimate as a candidate for the forced selling effect; its rebound, according to evidence, depends on the capital status of buyers and the informational content of the downgrade.",
+      "Assess the risk of a subsequent jump to CCC separately, as the CCC-to-BB spread gap is now very wide."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Hypothetical Bond at the Moment of Crossing the Boundary",
+     "t": [
+      "Step 1, Spread Change: A bond with an average investment-grade spread of 101 basis points sees its spread reach approximately 230 basis points upon a downgrade to BB; this is a jump of 129 basis points, which falls within the historical range of 100 to 150 basis points for the BB-to-BBB differential.",
+      "Step 2, Yield to Maturity: With a 10-year Treasury yield of 5.02%, the bond's yield rises from 6.03% to 7.32% (assuming a comparable maturity).",
+      "Step 3, Price Effect: With an assumed modified duration of 6, the approximate price change is -7.74%. If forced selling hypothetically adds another 50 basis points to the spread, the drop reaches -10.74%, and the rebound of that component recovers about 3% of the price.",
+      "Step 4, Testing Against Evidence: The yield gap between bonds with negative information and those without in the data of Ambrose et al. was 10.21 percentage points, which is larger than our total hypothetical supply pressure effect. This means the informational content of a downgrade is typically more important than selling pressure.",
+      "Step 5, The Next Step: The approximate CCC spread is 230 plus 1,150, equaling 1,380 basis points; a jump from BB to CCC with the same assumed duration of 6 yields an approximate price change of about -69%, demonstrating that linear duration approximation is no longer reliable in large jumps.",
+      "Step 6, Funding Pressure: For a hypothetical USD 100 million debt, the annual interest expense at a 2% rate is USD 2 million and at a 10% rate is USD 10 million—a fivefold increase, mirroring the mechanism Reuters describes for newly high-yield issuers."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Evidence regarding the magnitude of price pressure is mixed: one study found significant price drops and rebounds in bonds exposed to regulatory selling, while another reported a minimal price pressure effect and rebounds only for bonds with negative information. Assuming an automatic \"rebound after forced selling\" is dangerous.",
+      "High-yield bond liquidity deteriorates during stress, widening bid-ask spreads; duration approximations are inaccurate for large spread changes, and the example figures are hypothetical. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have verified the rating boundary across all three rating agencies and their respective index rules.",
+    "I have estimated the expected spread change using current BB and investment-grade spreads.",
+    "I have separately analyzed pre-downgrade information signals, such as declines in the company's stock.",
+    "I have taken into account the capital position of natural buyers (insurers, funds).",
+    "I have calculated the scenario for a subsequent downgrade to CCC and the refinancing cost."
+   ],
+   "mistakes": [
+    "Equating every post-downgrade price drop with forced selling and expecting a guaranteed rebound.",
+    "Using duration linearly for jumps spanning several hundred basis points.",
+    "Ignoring liquidity and transaction costs in high-yield bonds.",
+    "Focusing solely on default probability; a large portion of the spread is driven by risk premiums and supply-demand dynamics."
+   ],
+   "terms": [
+    [
+     "Fallen Angel",
+     "Fallen angel; a bond downgraded from investment grade to high yield."
+    ],
+    [
+     "Fire Sale",
+     "Fire sale; forced selling at prices below fundamental value due to a lack of buyers."
+    ],
+    [
+     "Credit Spread",
+     "Credit spread; the yield difference between corporate bonds and government bonds of matching maturity."
+    ],
+    [
+     "Modified Duration",
+     "Modified duration; the approximate percentage price change for a one-percentage-point change in yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فریشتە کەوتووەکان (Fallen Angels): فرۆشتنی ناچاری و گەڕانەوەی نرخ دوای دابەزینی پلە",
+   "dek": "تێبگە لەوەی بۆچی قەرزە کۆمپانیاکان دوای دابەزین لە پلەی وەبەرهێنانەوە بۆ پلەی مەترسیدار (پرریسک) ڕووبەڕووی فرۆشتنی ناچاری دەبنەوە، بەڵگە توێژینەوەییەکان سەبارەت بە دابەزین و گەڕانەوەی نرخ چی دەڵێن و چۆن کاریگەری دابەزینی پلە بە سپریدەکانی ئەم هەفتەیە کەم بکەینەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کردنەوەی سپریدە مەترسیدارەکان و مەودای 1150 خاڵی CCC",
+     "t": [
+      "بەپێی ڕاپۆرتی Reuters (بە گێڕانەوە لە Kitco، 16ی دیسەمبەری 2026)، سپریدی قەرزە مەترسیدارەکانی ئەمریکا لە کۆتایی ئۆکتۆبەرەوە 71 خاڵی بنەڕەتی (bp) فراوان بووە و گەیشتووەتە 385 و سپریدی قەرزەکانی پلەی وەبەرهێنان 15 خاڵی بنەڕەتی بەرز بووەتەوە و گەیشتووەتە 101. قازانجی قەرزەکانی CCC بەراورد بە BB گەیشتووەتە 1,150 خاڵی بنەڕەتی کە زۆرترینە لە سێ ساڵی ڕابردوودا، لە کاتێکدا BBکان هێشتا نزیکەی 230 خاڵی بنەڕەتی سپریدیان هەیە.",
+      "هاوکات بەپێی داتاکانی ماڵپەڕەکە، قازانجی قەرزەکانی 10 ساڵەی خەزێنەی ئەمریکا لە 21ی دیسەمبەر 5.02 لەسەد بوو و S&P 500 لە هەمان ڕۆژدا بە گەشەی ساڵانەی 8.48 لەسەد لەسەر 7349.16 خاڵ داخرا؛ جیاوازییەکی ئاشکرا لە نێوان ئارامی بازاڕی پشک و گرژی لە چینە نزمەکانی متمانەدا هەیە. Bloomberg Law پێشتر ڕاپۆرتی دابوو نزیکەی 42 ملیار دۆلار قەرزی کۆمپانیاکانی ئەمریکا لە 2025 لە پلەی وەبەرهێنانەوە بۆ پلەی مەترسیدار دابەزیون، بەرامبەر بە 6 ملیار دۆلار لە ساڵی پێشتردا. لە ژینگەیەکی وادا، پرسیاری سەرەکی ئەوەیە کە دابەزینی پلە چ بەشێکی دابەزینی نرخ بەهۆی زانیاری و چ بەشێکی بەهۆی فرۆشتنی ناچاری دروست دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: سنووری BBB- و BB+ و سەرچاوەی فرۆشتنی ناچاری",
+     "t": [
+      "فریشتەی کەوتوو (Fallen Angel) ئەو قەرزانەن کە بە پلەی وەبەرهێنان (BBB- یان بەرزتر) دەرکراون و پاشان بۆ پلەی مەترسیدار (BB+ یان نزمتر) دابەزیون. ئەم سنوورە تەنها نیشانەیەکی متمانە نییە: زۆرێک لە وەبەرهێنەرانی دامەزراوەیی بە یاساکانی ڕێکخستن، پێداویستییەکانی سەرمایە یان مەرجەکانی پێوەر و سندوقەکان پابەندی پلەی وەبەرهێنانن و دوای تێپەڕاندنی سنوورەکە دەبێت بیفرۆشن یان تێچووی هێشتنەوەیان بەرز دەبێتەوە.",
+      "کاتێک فرۆشیارانی ناچاری زۆر و کڕیارانی ئامادە کەم بن، نرخ دەتوانێت زیاتر لەوەی زانیارییە بنەڕەتییەکان پاساوی بۆ دەهێننەوە دابەزێت؛ ئەمە هەمان فرۆشتنی ئاگرینە (Fire Sale). ئەگەر دابەزینی زیادە بەهۆی فشاری خستنەڕوو بێت، بە مژینی خستنەڕووەکە چاوەڕوانی گەڕانەوەی نرخ دەکرێت؛ ئەگەر بەهۆی زانیاری خراپ بێت، گەڕانەوەیەک لە ئارادا نییە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: فرۆشتنی ئاگرینی بیمەکاران و ڕۆڵی زانیاری",
+     "t": [
+      "Ellul، Jotikasthira و Lundblad (2011، Journal of Financial Economics) فرۆشتنی ئاگرینی قەرزە دابەزیوەکانیان بەهۆی سنووردارکردنە ڕێکخراوەییەکانی کۆمپانیاکانی بیمە لێکۆڵینەوە کرد؛ بیمەکارانێک کە زیاتر لە یەک لەسەر سێی قەرزەکانی پلەی وەبەرهێنان هەڵدەگرن. ئەو بیمەکارانەی سنووردارکردنی ڕێکخراوەیی زیاتریان هەبوو، بە ئەگەرێکی زیاتر قەرزە دابەزیوەکانیان فرۆشت، و ئەو قەرزانەی ئەگەری فرۆشتنی ڕێکخراوەیی بەرزیان هەبوو دابەزینی نرخ و پاشان گەڕانەوەیان نیشان دا؛ کاریگەرییەک کە لە کاتی تەنگژەی پیشەسازی بیمە و کەمی سەرمایەی کڕیارانی تر بەهێزتر بوو.",
+      "Ambrose، Cai و Helwege لە پێشکەشکردنێکدا لە کۆنفرانسی فیدراڵ ڕیزەرڤی نیویۆرک بە 1,476 قەرزی دابەزیو لە ماوەی 1995 تا 2008 وێنەیەکی جیاوازیان دا: بیمەکاران فریشتە کەوتووەکان زۆر زیاتر لە قەرزەکانی تر دەفرۆشن، بەڵام کاریگەری فشاری نرخی کەمترینە و گەڕانەوەی نرخ تەنها لە قەرزە خاوەن زانیارییە نەرێنییەکاندا دەبینرێت. قازانجی خاوی قەرزەکان بە زانیاری نەرێنی -11.42 لەسەد بوو بەرامبەر بە -1.21 لەسەد بۆ قەرزە بێ زانیارییەکان.",
+      "Elton و هاوکاران (2001) نیشانیان دا ئەگەری نەدانی قەرز تەنها بەشێکی بچووکی سپریدی قەرزە کۆمپانیاکان ڕوون دەکاتەوە و بەشە ماوەکەی تر بە قازانجی مەترسی هاوشێوەی پشک پەیوەندیدارە. Collin-Dufresne و هاوکاران (2001)یش بۆیان دەرکەوت گۆڕانکارییە مانگانەکانی سپرید بەشێوەیەکی سەرەکی لە شۆکە ناوخۆییەکانی خستنەڕوو و خواستەوە سەرچاوە دەگرێت؛ بە وردی هەمان ئەو کەناڵەی کە فرۆشتنی ناچاری لێوەی کار دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی کاریگەری زانیاری لە کاریگەری فشاری خستنەڕوو",
+     "t": [
+      "پێش دابەزین، نیشانە زانیارییەکان هەڵسەنگێنن: دابەزینی نرخی پشکی کۆمپانیا، کەوتنە ناو لیستی پێداچوونەوە و فراوانبوونی سپرید بەراورد بە هاوپۆلەکان.",
+      "گۆڕانکاری سپریدی چاوەڕوانکراو لە مەودای سپریدی BB و پلەی وەبەرهێنان مەزەندە بکەن و بە ماوەی (Duration) ڕێکخراو بۆ گۆڕانکاری نرخ بیگۆڕن.",
+      "دابەزینی زیادە لەسەر ئەم مەزەندەیە بە کاندیدی کاریگەری فرۆشتنی ناچاری دابنێن؛ گەڕانەوەی لە بەڵگەکاندا بە دۆخی سەرمایەی کڕیاران و زانیاریبوونی دابەزینەکە دەبەسترێتەوە.",
+      "مەترسی بازدانی داهاتوو بۆ CCC بە جیا هەڵسەنگێنن، چونکە مەودای سپریدی CCC و BB ئێستا زۆر گەورەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەرزی گریمانەیی لە ساتەوەختی تێپەڕاندنی سنوور",
+     "t": [
+      "هەنگاوی 1، گۆڕانکاری سپرید: قەرزێک بە سپریدی مامناوەندی پلەی وەبەرهێنان 101 خاڵی بنەڕەتی، بە دابەزین بۆ BB دەگاتە نزیکەی 230 خاڵی بنەڕەتی؛ بازدانی 129 خاڵی بنەڕەتی، کە لە مەودای مێژوویی 100 تا 150 خاڵی بنەڕەتی جیاوازی BB و BBB دایە.",
+      "هەنگاوی 2، قازانج تا کاتی پێگەیشتن: بە قازانجی 5.02 لەسەدی خەزێنەی 10 ساڵە، قازانجی قەرزەکان لە 6.03 بۆ 7.32 لەسەد دەگات (بە گریمانەی کاتی پێگەیشتنی هاوشێوە).",
+      "هەنگاوی 3، کاریگەری نرخی: بە ماوەی (Duration) ڕێکخراوی گریمانەیی 6، گۆڕانکاری نرخی نزیکەیی نەرێنی 7.74 لەسەدە. ئەگەر فرۆشتنی ناچاری بە گریمانە 50 خاڵی بنەڕەتی تر بۆ سپرید زیاد بکات، دابەزینەکە دەگاتە نەرێنی 10.74 لەسەد و گەڕانەوەی ئەو بەشە، نزیکەی 3 لەسەدی نرخ دەگەڕێنێتەوە.",
+      "هەنگاوی 4، تاقیکردنەوە بە بەڵگەکان: مەودای قازانجی قەرزەکان بە زانیاری نەرێنی و بێ زانیاری لە داتای Ambrose و هاوکاران 10.21 خاڵی سەدی بوو؛ گەورەتر لە کۆی کاریگەری فشاری خستنەڕووی گریمانەیی ئێمە. واتە ناوەڕۆکی زانیاری دابەزینەکە بەزۆری لە فشاری فرۆشتن گرنگترە.",
+      "هەنگاوی 5، پلیکانی داهاتوو: سپریدی نزیکەیی CCC یەکسانە بە 230 کۆی 1,150 واتە 1380 خاڵی بنەڕەتی؛ بازدان لە BB بۆ CCC بە هەمان ماوەی گریمانەیی 6، نزیکەی نەرێنی 69 لەسەد گۆڕانکاری نرخی نزیکەیی دەدات کە نیشان دەدات نزیککردنەوەی هێڵکاری ماوە لە بازدانە گەورەکاندا چیتر جێگەی متمانە نییە.",
+      "هەنگاوی 6، فشاری دابینکردنی دارایی: بۆ قەرزی گریمانەیی 100 ملیۆن دۆلاری، تێچووی سووی ساڵانە بە ڕێژەی 2 لەسەد یەکسانە بە 2 ملیۆن و بە ڕێژەی 10 لەسەد یەکسانە بە 10 ملیۆن دۆلار؛ پێنج هێندە، هەمان ئەو سازوکارەی کە Reuters بۆ دەرکەرە تازە مەترسیداربووەکان وەسفی دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بین",
+     "t": [
+      "بەڵگەکان سەبارەت بە قەبارەی فشاری نرخی یەکسان نین: توێژینەوەیەک دابەزین و گەڕانەوەی واتادار لە قەرزەکانی بەرکەوتووی فرۆشتنی ڕێکخراوەیی دۆزیوەتەوە و ئەوی تریان کاریگەری فشاری نرخی بە کەمترین ڕاگەیاندووە و گەڕانەوەی تەنها بۆ قەرزە خاوەن زانیارییە نەرێنییەکان ڕاپۆرت کردووە. گریمانەی ئۆتۆماتیکی \"گەڕانەوە دوای فرۆشتنی ناچاری\" مەترسیدارە.",
+      "نەقدینەیی قەرزە مەترسیدارەکان لە گرژیدا کەم دەبێتەوە و سپریدی کڕین و فرۆشتن بەرز دەبێتەوە؛ نزیککردنەوەی ماوە بۆ گۆڕانکارییە گەورەکانی سپرید ورد نییە و ژمارەکانی نموونەکە گریمانەیین. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنووری پلەکەم لەگەڵ هەرسێ دامەزراوەی پلەبەندی و یاساکانی پێوەری پەیوەندیدار پشکنیوە.",
+    "گۆڕانکاری سپریدی چاوەڕوانکراوم بە سپریدی ئێستای BB و پلەی وەبەرهێنان مەزەندە کردووە.",
+    "نیشانە زانیارییەکانی پێش دابەزین، وەک دابەزینی پشکی کۆمپانیا، بە جیا لێکۆڵینەوەم لێ کردووە.",
+    "دۆخی سەرمایەی کڕیارانی سروشتی (بیمەکاران، سندوقەکان)م لەبەرچاو گرتووە.",
+    "سیناریۆی دابەزینی داهاتوو بۆ CCC و تێچووی دابینکردنی دارایی دووبارەم ژماردووە."
+   ],
+   "mistakes": [
+    "یەک زانینی هەر دابەزینێک دوای دابەزینی پلە لەگەڵ فرۆشتنی ناچاری و چاوەڕوانی گەڕانەوەی حەتمی.",
+    "بەکارهێنانی هێڵکاری ماوە (Duration) بۆ بازدانەکانی چەند سەد خاڵی بنەڕەتی.",
+    "پشتگوێخستنی نەقدینەیی و تێچووی مامەڵە لە قەرزە مەترسیدارەکاندا.",
+    "تەرکیزکردن تەنها لەسەر ئەگەری نەدانی قەرز؛ بەشێکی گەورەی سپرید پەیوەندی بە قازانجی مەترسی و خستنەڕوو و خواستەوە هەیە."
+   ],
+   "terms": [
+    [
+     "Fallen Angel",
+     "فریشتەی کەوتوو؛ ئەو قەرزانەی لە پلەی وەبەرهێنانەوە بۆ پلەی مەترسیدار دابەزیون."
+    ],
+    [
+     "Fire Sale",
+     "فرۆشتنی ئاگرین؛ فرۆشتنی ناچاری بە نرخێکی نزمتر لە بەهای بنەڕەتی بەهۆی کەمی کڕیار."
+    ],
+    [
+     "Credit Spread",
+     "سپریدی متمانە؛ جیاوازی قازانجی قەرزە کۆمپانیاکان لەگەڵ قەرزە حکومییەکان بە هەمان کاتی پێگەیشتن."
+    ],
+    [
+     "Modified Duration",
+     "ماوەی (Duration) ڕێکخراو؛ گۆڕانکاری نزیکەیی لەسەدی نرخ بەرامبەر بە هەر یەک یەکە لەسەد گۆڕانکاری قازانج."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1562,5 +1734,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:37:13+00:00"
+  }
  }
 }

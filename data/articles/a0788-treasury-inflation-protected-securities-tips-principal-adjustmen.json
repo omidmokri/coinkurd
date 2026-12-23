@@ -421,6 +421,174 @@
      "حساسیت قیمت اوراق تورم‌پیوند به تغییر بازده واقعی."
     ]
    ]
+  },
+  "en": {
+   "title": "Treasury Inflation-Protected Securities (TIPS): Principal Adjustment Mechanism, Real Yield, and Numerical Example",
+   "dek": "Understand how the principal of TIPS is adjusted by the Consumer Price Index, how real yield and breakeven inflation are derived by comparing them with nominal bonds, and why these securities can experience price losses despite inflation protection; with step-by-step calculations using December 2026 figures.",
+   "sections": [
+    {
+     "h": "Context: Real yield near 3% and annual inflation of 3.7%",
+     "t": [
+      "According to the December 10 report by the Bureau of Labor Statistics, the CPI-U index decreased by 0.1% month-over-month in November, while 12-month inflation stood at 3.7% and core inflation at 2.9%. This is the exact index used to adjust the principal of TIPS.",
+      "The 10-year US Treasury nominal yield was 5.02% on December 21, whereas the 10-year Treasury Inflation-Protected Securities yield (DFII10) was recorded at 2.84% on December 18. The 10-year breakeven inflation rate (T10YIE) was also 2.16% on December 22, meaning the market is pricing in an inflation expectation much lower than current inflation.",
+      "According to Tipswatch, the 10-year real yield rose by 28 basis points from November 1 to early December. This increase, coupled with the dollar index at 106.16 and gold's one-year return of -17.78%, indicates that high real yields are currently the core driver of asset pricing."
+     ]
+    },
+    {
+     "h": "Concept: Principal adjustment via index ratio and fixed coupon payments on the adjusted principal",
+     "t": [
+      "According to US Treasury regulations summary, the inflation measure for these securities is the non-seasonally adjusted Consumer Price Index for All Urban Consumers (CPI-U). The bond principal is adjusted for inflation, but the adjusted principal is not paid until maturity. Interest is calculated semi-annually based on the adjusted principal at the time of payment, and at maturity, the securities are redeemed at the greater of the adjusted principal or the par value.",
+      "The Index Ratio is the ratio of the reference CPI on the calculation date to the reference CPI on the issue date. The adjusted principal equals the par principal multiplied by this ratio, and the semi-annual coupon equals half of the annual coupon rate multiplied by the adjusted principal. Therefore, both the principal and the coupon amount grow with inflation, while the coupon rate remains constant.",
+      "Real Yield is the return accepted by the market for TIPS, and its difference with the nominal yield of the same maturity is termed \"inflation compensation\" or Breakeven Inflation. FRED considers this rate as a measure of expected inflation derived by comparing nominal and inflation-indexed bonds of the same maturity."
+     ]
+    },
+    {
+     "h": "Research Evidence: Inflation Compensation, Liquidity Premium, and the TIPS Puzzle",
+     "t": [
+      "Gürkaynak, Sack, and Wright (2010), by fitting a yield curve for Treasury inflation-protected securities, extracted inflation compensation by comparing it with the nominal curve and attempted to estimate the TIPS liquidity premium to isolate underlying inflation expectations; meaning they do not equate raw inflation compensation with net expected inflation.",
+      "Fleckenstein, Longstaff, and Lustig (2014) showed that the price of nominal bonds and inflation-swapped TIPS can differ by more than $20 per $100 of par value; nominal bonds have almost always been priced higher than TIPS, and this total mispricing has exceeded $56 billion, nearly 8% of total TIPS outstanding.",
+      "Practical takeaway from both studies: The market breakeven rate should not be taken directly as a forecast of inflation. Part of it is a liquidity premium that makes TIPS cheaper relative to nominal bonds during periods of stress, causing the breakeven rate to appear lower than actual expectations."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Total TIPS Return into Three Components",
+     "t": [
+      "The first component, real yield: the rate locked in at purchase which determines the return above inflation if the bond is held to maturity.",
+      "The second component, inflation adjustment of principal: the growth of the principal matching the change in CPI-U, paid at maturity and protected by a floor of the original principal.",
+      "The third component, price change resulting from real yield: if the bond is sold prior to maturity, an increase in real yield pushes prices down; its sensitivity is measured by Real Duration.",
+      "Comparison rule: If realized inflation over the holding period exceeds the breakeven rate, TIPS outperform nominal bonds of the same maturity, and vice versa. With 3.7% annual inflation and a 2.16% breakeven rate, the current gap is 1.54 percentage points; however, this gap guarantees nothing regarding future inflation."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Holding $10,000 of TIPS for One Year",
+     "t": [
+      "Step 1, principal adjustment: A hypothetical par principal of $10,000 and one-year inflation of 3.7% reported by the BLS. The inflation adjustment is $370 and the adjusted principal is $10,370 (index ratio of 1.037).",
+      "Step 2, coupon: Assuming a hypothetical coupon rate equal to the real yield of 2.84%, the semi-annual coupon on the adjusted principal is $147.25 and the annual coupon is $294.51; compared to $284 on the unadjusted principal.",
+      "Step 3, total return assuming constant real yield: Principal adjustment plus coupon equals $664.51 or 6.65%, compared to a $502 coupon for a nominal bond yielding 5.02%; the difference of $162.51 results from inflation higher than the breakeven rate.",
+      "Step 4, implied breakeven rate: The simple difference between 5.02 and 2.84 is 2.18%, and using the exact Fisher equation it is 2.12%; both are close to FRED's reported 2.16%, with the difference stemming from different data dates and calculation methodologies.",
+      "Step 5, price risk: With a hypothetical real duration of 9 years, a 28 basis point increase in real yield (Tipswatch figure) results in an approximate 2.52% drop in price. Step 6, negative inflation floor: If the CPI drops by 0.1% as in November, the adjusted principal temporarily becomes $9,990, but at maturity, no less than the initial principal of $10,000 is paid."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "TIPS inflation protection does not mean price protection: prior to maturity, an increase in real yield can completely offset the inflation adjustment, just as a 28 basis point increase occurred in about a month.",
+      "Do not call the breakeven rate a pure inflation forecast; the liquidity premium and other market factors shift it, and relative mispricing has a history of exceeding $20 per $100 of par value.",
+      "The redemption floor at maturity is tied to the par value; therefore, a buyer who purchased the bonds in the secondary market above par does not receive full protection in negative inflation. Before comparing, check the issue date, purchase price, and index ratio. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have I decomposed the total return into real yield, inflation adjustment, and price change?",
+    "Have I compared the breakeven rate with my own expected inflation for the same horizon?",
+    "Do I know the real duration of the bonds and their sensitivity to changes in real yield?",
+    "Have I checked the index ratio and issue date of the securities?",
+    "Does my holding horizon align with maturity, or do I face the risk of selling before maturity?"
+   ],
+   "mistakes": [
+    "Conflating inflation protection with protection against price drops.",
+    "Interpreting the breakeven rate as an exact inflation forecast without accounting for the liquidity premium.",
+    "Comparing real and nominal yields with differing maturities or data dates.",
+    "Ignoring the fact that the negative inflation floor applies only at maturity and relative to the initial principal."
+   ],
+   "terms": [
+    [
+     "Index Ratio",
+     "The ratio of the reference CPI on the calculation date to the reference CPI on the issue date by which the bond principal is adjusted."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and real yields of the same maturity; a measure of inflation compensation priced by the market."
+    ],
+    [
+     "Real Duration",
+     "The sensitivity of inflation-protected securities prices to changes in real yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەڕەی قەرزاویی بەستراو بە هەڵاوسان (TIPS): میکانیزمی ڕێکخستنی بنەڕەت، سوودی ڕاستەقینە و نموونەی ژمارەیی",
+   "dek": "تێبگە لەوەی کە چۆن بنەڕەتی پەرڕەکانی TIPS لەگەڵ پێوەرەکانی نرخی بەکارهێنەردا ڕێک دەخرێت، چۆن سوودی ڕاستەقینە و هەڵاوسانی سەرەبەسەر لە تێکەڵکردنی لەگەڵ پەڕەی ناوەمیدا بەدەست دێت و بۆچی ئەم پەرڕانە سەرەڕای پاراستنی هەڵاوسان دەکرێت زیانی نرخیان هەبێت؛ بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر ژمارەکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سوودی ڕاستەقینە نزیکەی 3 درصد و هەڵاوسانی ساڵانە 3.7 درصد",
+     "t": [
+      "بەگوێرەی ڕاپۆرتی 10ی کانوونی یەکەمی ئیدارەی ئاماری کار لە ئەمریکا، پێوەری CPI-U لە تشرینی دووەمدا 0.1 درصد دابەزینی مانگانەی هەبوو، بەڵام هەڵاوسانی 12 مانگە 3.7 درصد و هەڵاوسانی ناوکی 2.9 درصد بوو. ئەمە هەمان ئەو پێوەرەیە کە بنەڕەتی پەڕەکانی TIPS پێی ڕێک دەخرێت.",
+      "سوودی ناوەمی 10 ساڵەی گەنجینەی ئەمریکا لە 21ی کانوونی یەکەمدا 5.02 درصد بوو، لە کاتێکدا سوودی پەڕە هەڵاوسان-بەستراوەکانی 10 ساڵە (DFII10) لە 18ی کانوونی یەکەمدا بە 2.84 درصد تۆمار کرا. ڕێژەی هەڵاوسانی سەرەبەسەری 10 ساڵە (T10YIE)ـش لە 22ی کانوونی یەکەمدا 2.16 درصد بوو؛ واتە بازار چاوەڕوانییەکی هەڵاوسانی زۆر نزمتر لە هەڵاوسانی ئێستا نرخدەدات.",
+      "بەگوێرەی ڕاپۆرتی Tipswatch، سوودی ڕاستەقینەی 10 ساڵە لە 1ی تشرینی دووەمەوە تا سەرەتای کانوونی یەکەم 28 خاڵی بنەمایی بەرز بووەوە. ئەم بەرزبوونەوەیە، لەگەڵ پێوەری دۆلار لە 106.16 و دابەزینی ساڵانەی -17.78 درصدی زێڕ، دەردەخات کە سوودی ڕاستەقینەی بەرز ئێستا خاڵی سەرەکی نرخدانی سەروەت و سامانەکانە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێکخستنی بنەڕەت بە ضریبی پێوەر و پێدانی کوپۆنی جێگیر لەسەر بنەڕەتی ڕێکخراو",
+     "t": [
+      "بەگوێرەی کورتەی ڕێساکانی گەنجینەی ئەمریکا، پێوەری پێوانەکردنی هەڵاوسان بۆ ئەم پەرڕانە، پێوەری نرخی بەکارهێنەری شارنشینی (CPI-U) بەبێ ڕێکخستنی وەرزییە. بنەڕەتی پەرڕەکان بۆ هەڵاوسان ڕێک دەخرێت، بەڵام بنەڕەتی ڕێکخراو تا کاتی پێگەیشتن نادرێت. سوودی هەر شەش مانگێک لەسەر بنەمای بنەڕەتی ڕێکخراو لە کاتی پێداندا هەژمار دەکرێت و لە کاتی پێگەیشتن، پەرڕەکان بە بڕە گەورەکەی بنەڕەتی ڕێکخراو یان بڕە ناوەمییەکە دەکڕدرێنەوە.",
+      "ضریبی پێوەر (Index Ratio) بریتییە لە ڕێژەی CPIی سەرەکی لە ڕێکەوتی هەژمارکردندا بەسەر CPIی سەرەکی لە ڕێکەوتی بڵاوکردنەوەدا. بنەڕەتی ڕێکخراو یەکسانە بە بنەڕەتی ناوەمی لێکدراوی ئەم ضریبە و کوپۆنی هەر شەش مانگێک یەکسانە بە نیوەی ڕێژەی کوپۆنی ساڵانە لێکدراوی بنەڕەتی ڕێکخراو. بۆیە هەم بنەڕەت و هەم بڕی کوپۆن بە هەڵاوسان گەشە دەکەن، بەڵام ڕێژەی کوپۆن بە جێگیری دەمێنێتەوە.",
+      "سوودی ڕاستەقینە (Real Yield) ئەو سوودەیە کە بازار بۆ پەڕەکانی TIPS دەقبوڵێنێت و جیاوازییەکەی لەگەڵ سوودی ناوەمی هاوپێگەیشتوودا بە «قەرەبووی هەڵاوسان» یان ڕێژەی سەرەبەسەر (Breakeven Inflation) دەناسرێت. FRED ئەم ڕێژەیە بە پێوەرێکی هەڵاوسانی چاوەڕوانکراو دەزانێت کە لە بەراوردکردنی پەڕەی ناوەمی و هەڵاوسان-بەستراوی هاوپێگەیشتوو بەدەست دێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قەرەبووی هەڵاوسان، قەرەبووی نەقدینەیی و مەتەڵی TIPS",
+     "t": [
+      "گورکایناک، ساک و ڕایت (2010) بە ڕێکخستنی چەماوەی سوودی پەڕە هەڵاوسان-بەستراوەکانی گەنجینە، قەرەبووی هەڵاوسانیان لە بەراوردکردنی لەگەڵ چەماوەی ناوەمیدا دەرهێنا و هەوڵیان دا قەرەبووی نەقدینەیی TIPS خەمڵێنن و چاوەڕوانییە هەڵاوسانییە بنەڕەتییەکان لەو جیابکەنەوە؛ واتە قەرەبووی هەڵاوسانی خاو لەگەڵ چاوەڕوانی هەڵاوسانی پاکدا بەیەک نادەن.",
+      "فلکنشتاین، لانگستاف و لوستیگ (2014) دەرخستن کە نرخی پەڕەی ناوەمی و TIPSی گۆڕدراو بۆ هەڵاوسان دەکرێت زیاتر لە 20 دۆلار بۆ هەر 100 دۆلارێکی ناوەمی جیاوازی هەبێت؛ پەڕە ناوەمییەکان نزیکەی هەمیشە بەراورد بە TIPS بە گرانتر نرخ دەدرێن و کۆی ئەم نرخدانە هەڵەیەی لە 56 ملیار دۆلار، نزیکەی 8 درصدی کۆی TIPSی لە گەڕانیدا، تێپەڕیوە.",
+      "پەیامی کرداریی دوو لێکۆڵینەوە: ڕێژەی سەرەبەسەری بازار نابێت راستەوخۆ وەک پێشبینی هەڵاوسان بزانرێت. بەشێکی ئەوە قەرەبووی نەقدینەیییە کە لە سەردەمان قەیراندا، TIPS بەراورد بە پەڕەی ناوەمی هەرزانتر دەکات و ڕێژەی سەرەبەسەر نزمتر لە چاوەڕوانی ڕاستەقینە دەردەخات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی کۆی سوودی TIPS بۆ سێ بەش",
+     "t": [
+      "بەشی یەکەم، سوودی ڕاستەقینە: ئەو ڕێژەیەی کە لە کاتی کڕیندا قفڵ دەبێت و ئەگەر پەرڕەکان تا کاتی پێگەیشتن ڕابگیرێن، سوودی سەروو هەڵاوسان دیاری دەکات.",
+      "بەشی دووەم، ڕێکخستنی هەڵاوسانی بنەڕەت: گەشەی بنەڕەت بە قەد گۆڕانکاری CPI-U کە لە کاتی پێگەیشتندا دەدرێت و بە بنکەی بنەڕەتی سەرەتایی پارێزراوە.",
+      "بەشی سێیەم، گۆڕانی نرخ بەهۆی سوودی ڕاستەقینە: ئەگەر پەرڕەکان پێش پێگەیشتن بفرۆشرێن، بەرزبوونەوەی سوودی ڕاستەقینە نرخ دابەزێنێت؛ هەستیارییەکەی بە ماوەی ڕاستەقینە (Real Duration) دەپێورێت.",
+      "ڕێسای بەراورد: ئەگەر هەڵاوسانی بەدیهاتووی ماوەی ڕاگرتن لە ڕێژەی سەرەبەسەر زیاتر بێت، TIPS لە پەڕەی ناوەمی هاوپێگەیشتوو باشتر کار دەکات و بەپێچەوانەوە. بە هەڵاوسانی ساڵانەی 3.7 درصد و ڕێژەی سەرەبەسەری 2.16 درصد، کەلێنی ئێستا 1.54 خاڵی سەدییە؛ بەڵام ئەم کەلێنە سەبارەت بە هەڵاوسانی داهاتوو هیچ شتێک مسۆگەر ناکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک ساڵ ڕاگرتنی 10000 دۆلار TIPS",
+     "t": [
+      "هەنگاوی 1، ڕێکخستنی بنەڕەت: بنەڕەتی ناوەمی خەیاڵی 10000 دۆلار و هەڵاوسانی یەک ساڵە یەکسانە بە 3.7 درصدی ڕاپۆرتی BLS. ڕێکخستنی هەڵاوسان 370 دۆلار و بنەڕەتی ڕێکخراو 10370 دۆلارە (ضریبی پێوەر 1.037).",
+      "هەنگاوی 2، کوپۆن: بە دانانی ڕێژەی کوپۆنی خەیاڵی یەکسان بە سوودی ڕاستەقینەی 2.84 درصد، کوپۆنی شەش مانگە لەسەر بنەڕەتی ڕێکخراو 147.25 دۆلار و کوپۆنی ساڵانە 294.51 دۆلارە؛ لە بەرامبەر 284 دۆلار لەسەر بنەڕەتی ڕێکنەخراو.",
+      "هەنگاوی 3، کۆی سوود لە کاتی جێگیری سوودی ڕاستەقینەدا: ڕێکخستنی بنەڕەت لەگەڵ کوپۆن یەکسانە بە 664.51 دۆلار یان 6.65 درصد، لە بەرامبەر 502 دۆلار کوپۆنی پەڕەی ناوەمی بە سوودی 5.02 درصد؛ جیاوازی 162.51 دۆلار بەرهەمی هەڵاوسانێکە کە لە ڕێژەی سەرەبەسەر بەرزترە.",
+      "هەنگاوی 4، ڕێژەی سەرەبەسەری شاراوە: جیاوازی سادەی 5.02 و 2.84 یەکسانە بە 2.18 درصد و بە پەیوەندی وردی فیشەر 2.12 درصد؛ هەردووکیان نزیکەی 2.16 درصدی ڕاپۆرتکراوی FREDـن و جیاوازییەکە بەهۆی ڕێکەوتی جیاوازی داتا و شێوازی هەژمارکردنەوەیە.",
+      "هەنگاوی 5، مەترسی نرخ: بە ماوەی ڕاستەقینەی خەیاڵی 9 ساڵ، بەرزبوونەوەی 28 خاڵی بنەمایی سوودی ڕاستەقینە (ژمارەی Tipswatch) دەبێتە هۆی دابەزینی نزیکەی 2.52 درصدی نرخ. هەنگاوی 6، بنکەی هەڵاوسانی نەرێنی: ئەگەر CPI وەک مانگی تشرینی دووەم 0.1 درصد دابەزێت، بنەڕەتی ڕێکخراو بە کاتی دەبێتە 9990 دۆلار، بەڵام لە کاتی پێگەیشتندا کەمتر لە بنەڕەتی سەرەتایی 10000 دۆلار نادرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دور بکەویتەوە",
+     "t": [
+      "پاراستنی هەڵاوسانی TIPS بە مانای پاراستنی نرخ نییە: پێش پێگەیشتن، بەرزبوونەوەی سوودی ڕاستەقینە دەکرێت کۆی ڕێکخستنی هەڵاوسان بسڕێتەوە، هەروەک چۆن بەرزبوونەوەی 28 خاڵی بنەمایی تەنیا لە ماوەی نزیکەی مانگێکدا ڕوو دا.",
+      "ڕێژەی سەرەبەسەر بە پێشبینی پکی هەڵاوسان مەخوێنەوە؛ قەرەبووی نەقدینەیی و هۆکارەکانی تری بازار ئەوە دەجووڵێنن و نرخدانی هەڵەی ڕێژەیی تا زیاتر لە 20 دۆلار لە هەر 100 دۆلارێکی ناوەمی مێژووی هەیە.",
+      "بنکەی کڕینەوە لە کاتی پێگەیشتندا بە بڕە ناوەمییەکەوە گرێ دراوە؛ بۆیە کڕیارێک کە پەرڕەکانی لە بازاری دووەمدا بە نرخێکی بەرزتر لە ناوەمی کڕیوە، لە هەڵاوسانی نەرێنیدا پاراستنی تەواو وەرناگرێت. پێش بەراوردکردن، ڕێکەوتی بڵاوکردنەوە، نرخی کڕین و ضریبی پێوەر بپشکنە. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا کۆی سوودم بۆ سەر سوودی ڕاستەقینە، ڕێکخستنی هەڵاوسان و گۆڕانی نرخ دابەش کردووە؟",
+    "ئایا ڕێژەی سەرەبەسەرم لەگەڵ هەڵاوسانی چاوەڕوانکراوی خۆم بۆ هەمان ئۆفۆق بەراورد کردووە؟",
+    "ئایا ماوەی ڕاستەقینەی پەرڕەکان و هەستیارییەکەی بۆ گۆڕانی سوودی ڕاستەقینە دەزانم؟",
+    "ئایا ضریبی پێوەر و ڕێکەوتی بڵاوکردنەوەی پەرڕەکانم پشکنیوە؟",
+    "ئایا ئۆفۆقی ڕاگرتن لەگەڵ پێگەیشتن هاوسەنگە یان مەترسی فرۆشتنی پێش پێگەیشتنم هەیە؟"
+   ],
+   "mistakes": [
+    "بەیەکزانینی پاراستنی هەڵاوسان لەگەڵ پاراستن لە دابەزینی نرخ.",
+    "خوێندنەوەی ڕێژەی سەرەبەسەر وەک پێشبینی وردی هەڵاوسان بێ سەرنجدان لە قەرەبووی نەقدینەیی.",
+    "بەراوردکردنی سوودی ڕاستەقینە و ناوەمی بە پێگەیشتن یان ڕێکەوتی داتای جیاواز.",
+    "گوێنەدان بەوەی کە بنکەی هەڵاوسانی نەرێنی تەنیا لە کاتی پێگەیشتن و بەراورد بە بنەڕەتی سەرەتایی پراکتیک دەبێت."
+   ],
+   "terms": [
+    [
+     "Index Ratio",
+     "ڕێژەی CPIی سەرەکی لە ڕێکەوتی هەژمارکردندا بەسەر CPIی سەرەکی لە ڕێکەوتی بڵاوکردنەوەدا کە بنەڕەتی پەرڕەکانی پێ ڕێک دەخرێت."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازی سوودی ناوەمی و ڕاستەقینەی هاوپێگەیشتوو؛ پێوەرێک لە قەرەبووی هەڵاوسان کە بازار نرخدەدات."
+    ],
+    [
+     "Real Duration",
+     "هەستیاری نرخی پەڕە هەڵاوسان-بەستراوەکان بۆ گۆڕانی سوودی ڕاستەقینە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2135,5 +2303,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:30+00:00"
+  }
  }
 }

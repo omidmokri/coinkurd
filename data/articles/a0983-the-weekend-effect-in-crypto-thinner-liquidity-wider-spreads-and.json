@@ -401,6 +401,176 @@
      "الگوی تقویمی تفاوت بازده، حجم یا نوسان میان روزهای مختلف هفته."
     ]
    ]
+  },
+  "en": {
+   "title": "The Weekend Effect in Crypto: Lower Liquidity, Wider Spreads, and Exaggerated Movements",
+   "dek": "Understand why the 24/7 crypto market has less depth on weekends and how to step-by-step quantify volume share, slippage, the impact of reduced depth, and implied volatility ranges during this year's Christmas holidays.",
+   "sections": [
+    {
+     "h": "Context: A Friday Christmas, options expiry, and a market that never closes",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22; with a one-day gain of 6.63% and a one-week gain of 8.41%, while the one-month return is still -21.6%. Ethereum also closed at $1,546.79 with a one-day gain of 3.99%. Such large single-day jumps occur in a market that has not recovered from last month's decline and has high sensitivity to order flow.",
+      "This year's December 25 expiry falls on a Friday; meaning the Christmas holiday attaches directly to the weekend. According to Coinbase Markets, 41% of the exchange's Bitcoin options open interest is in contracts expiring on December 25, with position concentration seen at strike prices of $45,000, $60,000, and $80,000. Across the total market, the Christmas expiry is reported to have a value of approximately $8.6 billion.",
+      "The question of this article is simple: When the stock market, ETFs, and institutional desks are closed and crypto is still trading, how do execution costs and price movement ranges change, and how can they be quantified?"
+     ]
+    },
+    {
+     "h": "Concept: Liquidity, Order Book Depth, and Weekend Spreads",
+     "t": [
+      "Crypto is ostensibly a 24/7 market, but its participants are not always present. With the entry of institutions, weekday trading volume is now consistently double the weekend volume, and the share of US weekday trading hours in total volume has reached about 47%. The result is that the burden of providing liquidity on weekends falls less on market makers and more on retail traders.",
+      "To measure liquidity, instead of looking solely at the Bid-Ask Spread, Market Depth is used: the sum of buy and sell orders within 1% of the mid-price. The lower this depth, the larger the price movement a fixed-size order will create.",
+      "A narrow spread at the top of the order book can hide the true cost of selling several units of Bitcoin; because a large order must consume multiple price levels. For this reason, Slippage on fixed sizes is a more accurate indicator of execution cost."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Day-of-the-Week Pattern in Volume, Returns, and Volatility",
+     "t": [
+      "Baur, Cahill, Godfrey, and Liu (2019) in Finance Research Letters, using over 15 million observations from seven global exchanges, showed that Bitcoin trading activity is lower during local evening hours and on weekends, and that both retail and institutional traders are active in this market. More importantly, they found temporal anomalies in returns, but these effects were not stable over time.",
+      "Aharon and Qadan (2019), using OLS and GARCH models on daily data from 2010 to 2017, reported the existence of a day-of-the-week effect not only in returns but also in Bitcoin volatility. Combining these two findings provides a rule of thumb: the calendar pattern in volatility and execution cost is more stable than the calendar pattern in the direction of returns.",
+      "Field evidence this year confirms this same picture. From Friday evening to Saturday morning, 592.24 Bitcoin were traded on the Kraken CAD market, and this market traded at an average discount of 37.3% relative to the dollar benchmark over 14 hours. In another instance, on February 1, Bitcoin fell below $78,000 on a Saturday afternoon and triggered about $2.2 billion in forced liquidations; during the March stress period, the BTC-USDT transaction cost on Bybit went 230% higher than normal levels."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Execution Cost and Exaggerated Movement Risk",
+     "t": [
+      "Volume Ratio: Divide the average weekend volume by the average weekday volume; a ratio close to half is consistent with the reported pattern of double the volume on weekdays.",
+      "Depth and Slippage: Measure 1% and 2% depth and slippage on fixed sizes alongside the top-of-book spread; the spread alone is not enough.",
+      "Derivatives Calendar: Mark options expiries on low-liquidity days separately; at the Christmas expiry, put options at an equal distance from the price had 32 percentage points more implied volatility, indicating demand for downside hedging.",
+      "Leverage and Liquidation: On weekends, a smaller movement can trigger a liquidation chain; the Saturday, February 1 event with about $2.2 billion in liquidations is an example of this.",
+      "Separating Pattern from Noise: Since calendar effects in returns have not been stable, consider the weekend a variable for cost and risk management, not a basis for predicting price direction."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: From Volume Share to Holiday Volatility Range",
+     "t": [
+      "Step 1, Weekend Volume Share: If the volume of each weekday is double that of each weekend day, the two weekend days make up only 16.67% of weekly volume, while they cover 28.57% of the week's calendar time.",
+      "Step 2, Real Slippage in a Weekend Sale: On Kraken, the first fill of 104 steps was at 31,000 CAD, and the average sale of 10.42 Bitcoin reached 25,505 CAD; meaning a slippage of 17.73% and a cost equivalent to 57,257.9 CAD relative to the first trade price.",
+      "Step 3, Depth Reduction Effect: Assuming price impact is proportional to the inverse of depth, a reduction of about 30% in depth makes the price impact of the same order 1.4286 times larger; meaning 42.86% more.",
+      "Step 4, Hypothetical Order: For a hypothetical 1 Bitcoin order at a price of $48,033.77 and a hypothetical price impact of 0.1% on a weekday, the cost is $48.03; with the Step 3 coefficient, it reaches $68.62 on the weekend.",
+      "Step 5, Holiday Volatility Range: The implied volatility near the current price for the Christmas expiry was 97% annualized. Since crypto trades every day, with the square root of 365 days (19.105), the one-day volatility is 5.077%, meaning about $2,438.67 at the current price. For the three days from Friday to Sunday, by multiplying by the square root of three (1.732), the standard deviation reaches 8.793%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Market stop-loss orders in a shallow order book may be executed at a price much further than the set level; the Kraken example with slippage of nearly 18% shows that a narrow spread is no guarantee of fair execution.",
+      "Annualized implied volatility was converted to a daily horizon assuming a normal distribution; the fat tails of crypto returns mean the actual movement can be larger than this estimate. Also, the depth coefficient in Step 3 is a linear simplification, and the actual price impact depends on the structure of each order book.",
+      "Do not confuse the weekend effect with predicting price direction; research has not confirmed the stability of the return pattern, and what is more repeatable is the decrease in activity and increase in execution cost. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before placing an order on the weekend, check the 1% and 2% depth of the order book.",
+    "Calculate the ratio of weekend volume to weekdays for the same asset.",
+    "Mark options expiries and public holidays on the trading calendar.",
+    "Divide the order size into several parts and record the slippage of each part.",
+    "For the holiday horizon, estimate the volatility range from multi-day implied volatility."
+   ],
+   "mistakes": [
+    "Considering the top-of-book spread as equivalent to the full cost of execution.",
+    "Using weekday leverage on a weekend when market depth is lower.",
+    "Building a directional strategy based solely on the day of the week.",
+    "Ignoring the combination of a public holiday and derivatives expiry in a low-liquidity period."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "The sum of buy and sell orders within a certain distance, e.g., 1%, from the mid-price; a measure of market capacity to absorb orders."
+    ],
+    [
+     "Slippage",
+     "The difference between the actual execution price and the expected price or the first trade price, especially in large orders."
+    ],
+    [
+     "Day-of-the-week effect",
+     "A calendar pattern of differences in returns, volume, or volatility between different days of the week."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی کۆتایی هەفتە لە کریپتۆدا: نەختینەی کەمتر، سپڕدی زیاتر و جووڵەی پەسنکراو",
+   "dek": "تێبگە لەوەی کە بۆچی بازاڕی هەمیشە-کراوەی کریپتو لە کۆتایی هەفتەدا قووڵایی کەمتری هەیە و چۆن پشکی قەبارە، خزانی نرخ، کاریگەریی کەمبوونەوەی قووڵایی و مەودای هەوساری نوسان لە پشووەکانی کریسمس ئەمساڵدا پۆل بە پۆل هەڵسەنگێنە.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: کریسمس لە هەینی، وادەی سەرجەمی بژاردەکان و بازاڕێک کە پشووی نەبێت",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەمدا بە ٤٨,٠٣٣.٧٧ دۆلار داخرا؛ لەگەڵ گەشەی یەک-رۆژەی ٦.٦٣٪ و گەشەی یەک-هەفتەی ٨.٤١٪، لە کاتێکدا سوودی یەک-مانگە هێشتا -٢١.٦٪یە. ئیتیریۆمیش لە ١,٥٤٦.٧٩ دۆلار بە گەشەی یەک-رۆژەی ٣.٩٩٪ داخرا. بازدانە تاکی-رۆژەی بەو قەبارە گەورەیە لە بازاڕێکدا ڕوودەدات کە لە داڕمانی مانگی پێشوو دەرنەچووە و هەستیاریی بە رەوتی داواکارییەکان بەرزە.",
+      "وادەی ٢٥ی کانوونی یەکەمی ئەمساڵ کەوتووەتە هەینییەوە؛ واتە پشووی کریسمس بە شێوەیەکی ڕاستەوخۆ دەلکێت بە کۆتایی هەفتەوە. بە پێی ڕاپۆرتی Coinbase Markets، ٤١٪ی سوودی کراوەی بژاردەکانی بیتکۆینی ئەم بۆرسەیە لە گرێبەستەکانی وادەی ٢٥ی کانوونی یەکەمدا بەدی دەکرێت و چڕبوونەوەی پێگەکانیش لە نرخەکانی بەجێگەیاندنی ٤٥,٠٠٠، ٦٠,٠٠٠ و ٨٠,٠٠٠ دۆلاردا دەبینرێت. لە هەموو بازاڕەکەشدا وادەی کریسمس بە بەهایەکی نزیکەی ٨.٦ ملیار دۆلار ڕاگەیەندراوە.",
+      "پرساری ئەم وتارە ئاسانە: کاتێک بازاڕی پشک، سندوقە ئاڵوگۆڕکراوەکان و مێزە دامەزراوەییەکان پشوویان هەیە و کریپتو هەروا مامەڵەی پێوە دەکرێت، تێچووی جێبەجێکردن و مەودای جووڵەی نرخ چ گۆڕانکارییەک بەسەردا دێت و چۆن دەکرێت بە ژمارە هەڵبەسەنگێنرێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: نەختینە، قووڵایی دەفتەری داواکاری و سپڕد لە کۆتایی هەفتەدا",
+     "t": [
+      "کریپتو لە ڕوکەشدا بازاڕێکی هەمیشە-کراوەیە، بەڵام بەشداربووەکانی هەمیشە ئامادە نیون. لەگەڵ هاتنەژوورەوەی دامەزراوەکان، قەبارەی مامەڵەکانی رۆژانی کاری ئێستا بە شێوەیەکی بەردەوام دوو ئەوەندەی قەبارەی کۆتایی هەفتەیە و پشک لە کاتژمێرەکانی مامەڵەی ڕۆژانی کاریی ئەمریکا لە کۆی قەبارە گەیشتووەتە نزیکەی ٤٧٪. ئەنجامەکەی ئەوەیە کە باری دابینکردنی نەختینە لە کۆتایی هەفتەدا دەکەوێتە سەر شانی بازاڕسازە کەمەکان و مامەڵەکارە تاکەکەسییەکان.",
+      "بۆ هەڵسەنگاندنی نەختینە، لە جیاتی تەنها سێران بە سپڕدی کڕین و فرۆشتن (Bid-Ask Spread)، قووڵایی بازاڕ (Market Depth) بەکار دەهێنرێت: کۆی داواکارییەکانی کڕین و فرۆشتن لە مەودای ١٪ی نرخی ناوەنددا. هەرچەندە ئەم قووڵاییە کەمتر بێت، داواکارییەک بە قەبارەی جێگیرەوە جووڵەیەکی نرخی گەورەتر دروست دەکات.",
+      "سپڕدی تەسک لە سەرەوەی دەفتەری داواکاری دەکرێت تێچووی ڕاستەقینەی فرۆشتنی چەند یەکەیەک لە بیتکۆین بشارێتەوە؛ چونکە داواکارییە گەورەکە دەبێت چەندین ئاستی نرخ بەکاربهێنێت. لەبەر ئەم هۆکارە خزانی نرخ (Slippage) لە قەبارە جێگیرەکاندا، پێوەرێکی وردترە بۆ تێچووی جێبەجێکردن."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: شێوازی ڕۆژی هەفتە لە قەبارە، سوود و نوساندا",
+     "t": [
+      "Baur، Cahill، Godfrey و Liu (2019) لە Finance Research Letters بە زیاتر لە ١٥ ملیۆن بینین لە حەوت بۆرسەی جیهانیدا پیشانیان دا کە چالاکیی مامەڵەی بیتکۆین لە کاتژمێرەکانی ئێوارەی ناوخۆیی و لە کۆتایی هەفتەکاندا کەمترە و هەم مامەڵەکارە تاکەکەسییەکان و هەم دامەزراوەییەکان لەم بازاڕەدا چالاکن. خاڵی گرنگتر ئەوەیە کە ئەوان نائاساییە زمانییەکانیان لە سووددا دۆزیەوە بەڵام ئەم کاریگەرە لە درێژایی کاتدا بەردەوام نەبوون.",
+      "Aharon و Qadan (2019) بە مۆدێلەکانی OLS و GARCH لەسەر داتای ڕۆژانەی ٢٠١٠ تا ٢٠١٧ بوونی کاریگەریی ڕۆژی هەفتەیان نەک تەنها لە سووددا بەڵکو لە نوسانی بیتکۆینیشدا ڕاگەیاند. کۆکردنەوەی ئەم دوو دۆزینەوەیە بنەمایەکی پراکتیکی دەدات: شێوازی رۆژمێری لە نوسان و تێچووی جێبەجێکردندا جێگیرترە لە شێوازی رۆژمێری لە ئاراستەی سووددا.",
+      "بەڵگەکانی مەیدانی ئەمساڵ هەر ئەم وێنەیە پشتڕاست دەکەنەوە. لە ئێوارەی هەینیەوە تا بەیانی شەممە ٥٩٢.٢٤ بیتکۆین لە بازاڕی دۆلاری کەنەدای Kraken دا مامەڵەی پێوە کرا و ئەم بازاڕە لە ماوەی ١٤ کاتژمێردا بە تێکڕا بە ٣٧.٣٪ داشکاندنەوە بەرانبەر بە پێوەری دۆلاری مامەڵەی کرد. لە نموونەیەکی تردا، لە ١ی شوباتدا بیتکۆین لە پاشنیوەڕۆی شەممەدا داکەوتە خوار ٧٨,٠٠٠ دۆلار و نزیکەی ٢.٢ ملیۆن دۆلار یەکلاکردنەوەی ناچاریی دەستپێکرد؛ لە ماوەی قەیرانی ئاداریشدا تێچووی مامەڵەی BTC-USDT لە Bybit دا گەیشتە ٢٣٠٪ بەرزتر لە ئاستی ئاسایی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی تێچووی جێبەجێکردن و مەترسیی جووڵەی پەسنکراو",
+     "t": [
+      "ڕێژەی قەبارە: قەبارەی تێکڕای ڕۆژانی کۆتایی هەفتە دابەش بکە بەسەر قەبارەی تێکڕای ڕۆژانی کاردا؛ ڕێژەیەک کە نزیک بێت لە نیوە، لەگەڵ شێوازە ڕاگەیەندراوەکەی دوو ئەوەندەی قەبارەی ڕۆژانی کاردا گونجاوە.",
+      "قووڵایی و خزان: قووڵایی ١ و ٢ لەسەدی و خزان لە قەبارە جێگیرەکاندا لەپاڵ سپڕدی بەرزەی دەفتەری داواکاری هەڵسەنگێنە؛ سپڕد بەتەنها بەس نییە.",
+      "رۆژمێری بەرهەمە هاوەڵەکان: وادەی سەرجەمی بژاردەکان لە ڕۆژانی کەم-نەختینەدا بە جیا نیشانە بکە؛ لە وادەی کریسمسدا، بژاردەکانی فرۆشتن لە مەودای یەکسان لە نرخی ٣٢ یەکەی سەدی نوسانی ضمنی زیاتریان هەبوو، کە نیشاندەری داواکاریی بۆ داپۆشینی مەترسیی دابەزینە.",
+      "قەرزەلی و یەکلاکردنەوە: لە کۆتایی هەفتەدا جووڵەیەکی بچووکتر دەتوانێت زنجیرەی یەکلاکردنەوە چالاک بکات؛ ڕووداوی شەممەی ١ی شوبات بە نزیکەی ٢.٢ ملیۆن دۆلار یەکلاکردنەوە نموونەکەیەتی.",
+      "جیاکردنەوەی شێواز لە ژاوەژاو: لەبەر ئەوەی کاریگەرییە رۆژمێرییەکان لە سووددا جێگیر نەبووە، کۆتایی هەفتە بە گۆڕاوێک بزانە بۆ بەڕێوەبردنی تێچوو و مەترسی، نەک بنەمای پێشبینیکردنی ئاراستەی نرخ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە پشک لە قەبارە تا مەودای هەوساری پشووەکان",
+     "t": [
+      "هەنگاوی ١، پشکی کۆتایی هەفتە لە قەبارە: ئەگەر قەبارەی هەر ڕۆژێکی کار دوو ئەوەندەی قەبارەی هەر ڕۆژێکی کۆتایی هەفتە بێت، ئەوا دوو ڕۆژی کۆتایی هەفتە تەنها ١٦.٦٧٪ی قەبارەی هەفتانە پێکدەهێنن، لە کاتێکدا ٢٨.٥٧٪ی کاتی ڕۆژمێری هەفتە دەگرنەوە.",
+      "هەنگاوی ٢، خزانی ڕاستەقینە لە فرۆشتنی کۆتایی هەفتەدا: لە Kraken دا یەکەم پڕبوونەوە لە ١٠٤ قۆناغدا لە ٣١,٠٠٠ دۆلاری کەنەدی بوو و تێکڕای فرۆشتنی ١٠.٤٢ بیتکۆین گەیشتە ٢٥,٥٠٥ دۆلاری کەنەدی؛ واتە خزانێکی ١٧.٧٣٪ و تێچوویەک بەرانبەر بە ٥٧,٢٥٧.٩ دۆلاری کەنەدی لە بەراورد لەگەڵ نرخی یەکەم مامەڵە.",
+      "هەنگاوی ٣، کاریگەریی کەمبوونەوەی قووڵایی: بە گریمانەی کاریگەریی نرخی گونجاو لەگەڵ پێچەوانەی قووڵایی، کەمبوونەوەی نزیکەی ٣٠٪ی قووڵایی، کاریگەریی نرخی هەمان داواکاری دەکاتە ١.٤٢٨٦ ئەوەندە؛ واتە ٤٢.٨٦٪ زیاتر.",
+      "هەنگاوی ٤، داواکاریی گریمانەیی: بۆ داواکاریی گریمانەیی ١ بیتکۆینی لە نرخی ٤٨,٠٣٣.٧٧ دۆلار و کاریگەریی نرخی گریمانەیی ٠.١٪ لە ڕۆژی کاردا، تێچووەکە ٤٨.٠٣ دۆلارە؛ بە ضریبی هەنگاوی ٣ لە کۆتایی هەفتەدا دەگاتە ٦٨.٦٢ دۆلار.",
+      "هەنگاوی ٥، مەودای هەوساری پشووەکان: نوسانی ضمنی نزیک لە نرخی ئێستا بۆ وادەی کریسمس ٩٧٪ی ساڵانە بوو. لەبەر ئەوەی کریپتو هەمیشە مامەڵەی پێوە دەکرێت، بە ڕەگی ٣٦٥ ڕۆژ (١٩.١٠٥) نوسانی یەک-رۆژە ٥.٠٧٧٪، واتە نزیکەی ٢,٤٣٨.٦٧ دۆلارە لە نرخی ئێستادا. بۆ سێ ڕۆژی هەینی تا یەکشەممە بە لێدانی لە ڕەگی سێ (١.٧٣٢) لادانی پێوانەیی دەگاتە ٨.٧٩٣٪."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆت لێیان بەدوور بگریت",
+     "t": [
+      "داواکارییەکانی سنووری زیانی بازاڕ لە دەفتەری داواکاریی کەم-قوولدا لەوانەیە لە نرخێکی زۆر دوورتر لە ئاستی دیاریکراو جێبەجێ ببن؛ نموونەی Kraken بە خزانێکی نزیکەی ١٨٪ پیشان دەدات کە سپڕدی تەسک دڵنیایی بۆ جێبەجێکردنی دادپەروەرانە نییە.",
+      "نوسانی ضمنی ساڵانە بە گریمانەی دابەشبوونی ئاسایی گۆڕدرا بۆ ئۆفقی ڕۆژانە؛ پاشماوە فراوانەکانی سوودی کریپتو واتە جووڵەی ڕاستەقینە دەتوانێت لەم مەزەندەیە گەورەتر بێت. هەروەها ضریبی قووڵایی لە هەنگاوی ٣دا سادەکردنەوەیەکی هێڵییە و کاریگەریی نرخی ڕاستەقینە دەبەستێتەوە بە پێکهاتەی هەر دەفتەرێکی داواکارییەوە.",
+      "کاریگەریی کۆتایی هەفتە لەگەڵ پێشبینیکردنی ئاراستەی نرخدا تێکەڵ مەکە؛ توێژینەوەکان بەردەوامیی شێوازی سوودیان پشتڕاست نەکردووەتەوە و ئەوەی کە دووبارەبووەوەترە، کەمبوونەوەی چالاکی و زیادبوونی تێچووی جێبەجێکردنە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش تۆمارکردنی داواکاری لە کۆتایی هەفتەدا، قووڵایی ١ و ٢ لەسەدی دەفتەری داواکاری پشکنە.",
+    "ڕێژەی قەبارەی کۆتایی هەفتە بە ڕۆژانی کار بۆ هەمان سامان هەژمار بکە.",
+    "وادەی سەرجەمی بژاردەکان و پشووە فەرمییەکان لە رۆژمێری مامەڵەدا نیشانە بکە.",
+    "قەبارەی داواکاری دابەش بکە بەسەر چەند بەشێکدا و خزانی هەر بەشێک تۆمار بکە.",
+    "بۆ ئۆفقی پشووەکان، مەودای نوسان لە نوسانی ضمنی چەند-ڕۆژە مەزەندە بکە."
+   ],
+   "mistakes": [
+    "سپڕدی بەرزەی دەفتەری داواکاری بە هاوتا لەگەڵ تێچووی تەواوی جێبەجێکردن زانین.",
+    "بەکارهێنانی قەرزەلیی ڕۆژانی کار لە کۆتایی هەفتەیەکدا کە قووڵایی بازاڕ کەمترە.",
+    "دروستکردنی ڕێبازی ئاراستەدار تەنها لەسەر بنەمای ڕۆژی هەفتە.",
+    "پشتگوێخستنی تێکەڵەی پشووی فەرمی و وادەی سەرجەمی بەرهەمە هاوەڵەکان لە مەودایەکی کەم-نەختینەدا."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "کۆی داواکارییەکانی کڕین و فرۆشتن لە مەودای دیاریکراودا، بۆ نموونە ١٪، لە نرخی ناوەنددا؛ پێوەری توانای بازاڕ بۆ هەڵمژینی داواکاری."
+    ],
+    [
+     "Slippage",
+     "جیاوازیی نرخی جێبەجێکردنی ڕاستەقینە لەگەڵ نرخی چاوەڕوانکراو یان یەکەم نرخی مامەڵە، بەتایبەت لە داواکارییە گەورەکاندا."
+    ],
+    [
+     "Day-of-the-week effect",
+     "شێوازی رۆژمێری جیاوازیی سوود، قەبارە یان نوسان لە نێوان ڕۆژە جیاوازەکانی هەفتەدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1576,5 +1746,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:18+00:00"
+  }
  }
 }

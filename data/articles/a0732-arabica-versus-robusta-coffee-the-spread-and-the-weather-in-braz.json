@@ -375,6 +375,88 @@
      "نوسان جنوبی ال‌نینیو؛ چرخهٔ اقلیمی اقیانوس آرام که بر تولید محصولات کشاورزی اثر می‌گذارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Arabica vs. Robusta Coffee: Spread, Brazilian and Vietnamese Weather",
+   "dek": "A theoretical and practical guide to reading the Arabica-Robusta spread: why two coffees in two distinct climates are priced differently, what the evidence on cointegration and weather shocks suggests, and how to normalize and analyze this week's 150.5-cent spread.",
+   "sections": [
+    {
+     "h": "Context: Consecutive Rains in Brazil and the 150-cent Arabica-Robusta Spread",
+     "t": [
+      "On December 16, 2026, the March Arabica contract on the ICE exchange closed at 272.50 cents per pound, down −20 points, and the March Robusta contract rose by $36 to $2690 per metric ton. According to StoneX, the spread between the two, which the market calls the \"Arb,\" narrowed to approximately 150.5 cents per pound.",
+      "According to a report published by Ag Malaysia on December 4, months of rainfall in Brazil's primary coffee region deprived trees of the light and dryness necessary for abundant flowering, splitting the bloom into several waves; StoneX expects a 14% decline in Brazilian Arabica production.",
+      "The other side of the story is Vietnam, the main producer of Robusta. In an ICO report summarized by StoneX in January 2026, Asia-Pacific exports grew by 47% and Vietnam's by 60%, with Robusta yielding −16.7% in 2025, while Arabica rose 6% to 9%. Meanwhile, the US Dollar Index on December 21 was at 106.16 with a one-month gain of 2.18%, and Brent crude, which impacts transportation and input costs, closed on December 22 at $93.9 with a one-year return of 55.28%."
+     ]
+    },
+    {
+     "h": "Concept: Two Coffees, Two Climates, One Spread",
+     "t": [
+      "Arabica is grown at high altitudes, primarily in Brazil and Latin America, and is traded in New York in cents per pound; Robusta is grown in warmer lowlands, with Vietnam leading, and is traded in London in dollars per metric ton. The Arabica-Robusta (Arbitrage Spread) is the difference between the two after normalization, simultaneously pricing quality, substitution in roasting blends, and the distinct climatic shocks of the two regions.",
+      "Because the two products grow in separate climates, a weather shock usually impacts one leg of the spread more: unseasonal rain in Brazil puts pressure on Arabica, while Vietnam's harvest and exports determine Robusta supply. Consequently, the spread carries more relative climatic information than the price level itself.",
+      "A technical note: For comparison, convert the Robusta price from dollars per metric ton to cents per pound. The conversion factor can be reconstructed from the market data itself; this eliminates unit error."
+     ]
+    },
+    {
+     "h": "Research Evidence: Cointegration, Weather, and Demand",
+     "t": [
+      "Otero and Milas (2001) in Economic Modelling found two cointegration vectors in the spot prices of four coffee groups: one between Arabica varieties and another between unwashed Arabica and Robusta. Deviations from equilibrium were short-lived and adjustment occurred rapidly; this means the link between Robusta and the Arabica market is not direct and passes through unwashed Arabica (primarily Brazilian).",
+      "Bastianin, Lanza, and Manera (2018) in Agricultural Economics showed that El Niño is beneficial for Colombian coffee production and exports, but the overall effect of ENSO shocks is small, and global demand shocks are more significant than supply shocks. The message for the analyst: distinguish the origin of the shock before attributing any price movement to the weather.",
+      "In another weather-sensitive market, Mu (2007) showed that weather surprises have a significant effect on the mean and conditional volatility of natural gas prices, and volatility is higher on the day of storage report releases. Generalizing this mechanism to coffee means that the \"surprise\" relative to rain forecasts, rather than the rain itself, moves the price."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Monitoring the Spread with Three Layers",
+     "t": [
+      "Price Layer: Convert both contracts to cents per pound and record the Arabica-to-Robusta spread and ratio daily.",
+      "Climate Layer: Track rainfall in Brazil's coffee region during the flowering season and the progress of Vietnam's harvest separately; each primarily moves one leg of the spread.",
+      "Demand and Currency Layer: View the US Dollar Index and global supply-demand balance estimates alongside the weather, as demand shocks can have a larger impact.",
+      "Measure deviations from equilibrium against historical benchmarks and remember that the link between Robusta and Arabica is indirect."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Normalization, Price Ratio, and the 14% Decline Effect",
+     "t": [
+      "Step 1, Implied Robusta Price: If Arabica is 272.50 cents and the spread is 150.5 cents per pound, Robusta is equivalent to 122.0 cents per pound. Step 2, Reconstructing the Conversion Factor: $2690 per metric ton divided by $1.22 per pound yields approximately 2204.92 pounds per metric ton, which is the metric factor; thus, the report's figures are consistent.",
+      "Step 3, Ratio and Spread Share: The Arabica-to-Robusta ratio is 2.234, and the spread accounts for 55.23% of the Arabica price. Step 4, Daily Volatility: The Arabica range was 274.40 minus 266.15, equal to 8.25 cents, and the daily change in Robusta was $36 on a base of $2654, or 1.356%.",
+      "Step 5, Hypothetical Sensitivity: If Brazilian Arabica production (hypothetical) is 40 million bags, StoneX's estimated 14% decline equals 5.6 million bags; more than double the 2.44 million bag surplus that the ICO report recorded for 2025 (a ratio of 2.295). This comparison only shows the scale of the impact, not a balance forecast."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Unit Error: Comparing dollars per metric ton directly with cents per pound makes the spread meaningless; always normalize and verify the factor with data.",
+      "Attributing every movement to weather is a mistake; Colombian evidence shows that demand shocks can be more important and the ENSO effect is small.",
+      "The spread of two contracts with different maturities, sizes, and currencies carries basis risk and separate execution risk; liquidity of the two legs is not simultaneous. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert both contracts to cents per pound.",
+    "Record the Arabica-to-Robusta spread and ratio daily.",
+    "Monitor Brazilian rainfall and Vietnamese harvest separately.",
+    "View the US Dollar Index and global balance alongside the weather.",
+    "Distinguish the origin of each price shock (supply or demand) before interpreting."
+   ],
+   "mistakes": [
+    "Comparing prices without normalization.",
+    "Assuming a direct link between Robusta and all Arabica varieties.",
+    "Reacting to the rain itself instead of the surprise relative to the forecast.",
+    "Ignoring the difference in maturity and liquidity of the two legs of the spread."
+   ],
+   "terms": [
+    [
+     "Arabica-Robusta Arbitrage (Arb)",
+     "The price difference between New York Arabica and London Robusta after normalization."
+    ],
+    [
+     "Cointegration",
+     "The long-term link between several price series where deviation from it is temporary."
+    ],
+    [
+     "ENSO",
+     "El Niño-Southern Oscillation; a Pacific climate cycle that affects agricultural production."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1536,5 +1618,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:12+00:00"
+  }
  }
 }

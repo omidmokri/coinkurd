@@ -426,6 +426,184 @@
      "عاملی که سهام باکیفیت را می‌خرد و سهام کم‌کیفیت را می‌فروشد و در مطالعهٔ اسنس و همکاران بازده غیرعادی معنادار داشت."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on divergence between stock prices and free cash flow",
+   "dek": "A theoretical and practical guide to constructing a divergence signal between stock prices and free cash flow, based on evidence from accruals, investment growth, and the quality factor; with a step-by-step breakdown of Oracle's negative $24.4 billion free cash flow in the latest quarter.",
+   "sections": [
+    {
+     "h": "Context: Revenue growth and cash burn in the AI investment season",
+     "t": [
+      "Oracle reported on December 14 that it recorded a negative $24.4 billion free cash flow in the past quarter, much deeper than the expected negative $14.5 billion. Concurrently, revenue grew by 38% to reach $22.1 billion, and capital expenditures, primarily data centers, reached $30.8 billion compared to $18.6 billion a year ago.",
+      "This picture is not limited to a single company. An estimate published in May showed the capital expenditures of Amazon, Alphabet, Meta, Microsoft, and Oracle near $805 billion in 2026 and $1.1 trillion for the following year, warning that their combined free cash flow might drop to about $4 billion in the third quarter, compared to a post-pandemic quarterly average of $45 billion.",
+      "In contrast, prices and earnings expectations have remained high: FactSet estimates the 2027 earnings growth of the S&P 500 index at 16.4%. Based on site data, the Nasdaq 100 rose 7.5% in the week ending December 21; Amazon is up 18.9% over a year, while Microsoft's one-month change is -7.93%. This is the \"price and free cash flow divergence\" that is the subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: Divergence of accounting earnings, free cash flow, and price",
+     "t": [
+      "Free cash flow equals operating cash flow minus capital expenditures. Divergence occurs when the stock price or reported earnings rise while free cash flow declines. It has two main sources: accruals, which is the gap between accounting earnings and operating cash flow, and capital expenditure spikes.",
+      "Sloan showed that the persistence of current earnings depends on the relative share of its cash component and accrual component, but prices behave as if investors are \"fixated\" on earnings themselves and do not fully reflect the information of these two components until they appear in future earnings.",
+      "On the capital expenditure side, Titman, Wei, and Xie showed that firms that drastically increase their investment subsequently experience negative size-adjusted returns; this relation is stronger for firms with higher cash flow and lower debt, and is consistent with investor underreaction to the consequences of \"empire building\"."
+     ]
+    },
+    {
+     "h": "Research evidence: Hedged portfolios based on cash flow quality",
+     "t": [
+      "In Sloan's study, a hedged portfolio taking a long position in the lowest accruals decile and a short position in the highest generated a size-adjusted return of 10.4% (t-statistic of 4.71) in the first year, 4.8% in the second year, and 2.9% in the third year; meaning the effect is gradually released as information emerges in subsequent earnings.",
+      "Cooper, Gulen, and Schill showed that the asset growth rate is a strong predictor of future abnormal returns, even in large caps, and remains significant compared to accruals and the book-to-market ratio. Novy-Marx also showed that gross profitability relative to assets has roughly the same explanatory power as the book-to-market ratio.",
+      "Asness, Frazzini, and Pedersen constructed the Quality Minus Junk (QMJ) factor: buying high-quality stocks and selling low-quality stocks yielded a monthly abnormal return of 39, 51, and 60 basis points relative to CAPM, three-factor, and four-factor models in the long-term US sample. Their key finding is that the price of quality varies over time, reaching its lowest level at the peak of the internet bubble."
+     ]
+    },
+    {
+     "h": "Analytical framework: Constructing the price and free cash flow divergence signal",
+     "t": [
+      "Construct the free cash flow of the last four quarters from the statement of cash flows and calculate the free cash flow yield by dividing it by market capitalization.",
+      "Record the earnings-cash flow gap (accruals-to-assets) and capital expenditure growth relative to revenue growth as the two components of the signal.",
+      "Negative divergence means price growth coinciding with a drop in free cash flow yield; in the evidence of Sloan and Cooper et al., this combination is associated with weaker future returns.",
+      "View the horizon as multi-year: in Sloan's data, more than half of the hedged return was realized in the first year and the rest over the next two years; the divergence signal is not a short-term timing tool."
+     ]
+    },
+    {
+     "h": "Example on current data: Deconstructing the divergence of Oracle and a hypothetical stock",
+     "t": [
+      "Step 1: Oracle's free cash flow from the difference between operating cash flow of $6.4 billion and capital expenditures of $30.8 billion is -$24.4 billion; the reported figure is reproduced. The gap with market expectation was -$9.9 billion.",
+      "Step 2: Capital expenditure growth was 65.59%, against revenue growth of 38%. The ratio of capital expenditures to quarterly revenue is 139.4% and the operating cash flow margin is 28.96%; meaning capital expenditures were about 4.81 times operating cash flow.",
+      "Step 3: Assess financing. Selling 86.2 million shares at $116 brought in about $9,999.2 million in capital; meaning the cash deficit was covered by issuing equity and bonds, the exact pattern that Titman et al. described regarding heavy-investing firms issuing equity.",
+      "Step 4: Market expectation of the event: The implied option move for Oracle's earnings announcement was 4.7%, while its ten-year average move is 10.2%; the market had priced in only 0.46 times the historical move.",
+      "Step 5: Consider a hypothetical stock with a market capitalization of $300 billion and free cash flow of $12 billion (4% yield). If the price rises 10% and free cash flow drops to $8 billion, the yield drops to 2.42% and the drop is 1.58 percentage points; this is a clear negative divergence.",
+      "Step 6: Scale of evidence: The simple sum of the three-year return of Sloan's portfolio is 18.1% and the 60 basis point monthly return of QMJ roughly translates to about 7.2% per year; these are historical averages of diversified portfolios, not a prediction for a single stock."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Negative free cash flow during the investment period is not necessarily a sign of weakness; Oracle targets a return to positive free cash flow in the second half of fiscal 2028. The divergence signal must be evaluated against the return on investments, not merely by the sign of the number.",
+      "The price of quality varies over time and can remain low for a long time during bubble-like periods; short positions based on divergence in such periods create prolonged losses.",
+      "Reported returns in studies come from diversified portfolios and historical periods, and are smaller after transaction costs and the attenuation of post-announcement drift. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Reconstruct free cash flow yourself from operating cash flow and capital expenditures.",
+    "Compare capital expenditure growth with revenue growth.",
+    "Record the gap between accounting earnings and operating cash flow.",
+    "Examine the source of cash deficit funding (debt or equity issuance).",
+    "Define the signal evaluation horizon as multi-year."
+   ],
+   "mistakes": [
+    "Judging a stock solely based on earnings per share while ignoring its cash quality.",
+    "Equating any negative free cash flow with fundamental weakness, without regard to the investment cycle.",
+    "Using the divergence signal for multi-day timing.",
+    "Generalizing the returns of research portfolios to a single stock."
+   ],
+   "terms": [
+    [
+     "Free Cash Flow",
+     "Operating cash flow minus capital expenditures; the cash that remains for shareholders and creditors after maintaining and expanding assets."
+    ],
+    [
+     "Accruals",
+     "The portion of accounting earnings that has not yet converted to cash; Sloan showed its persistence is lower than the cash component."
+    ],
+    [
+     "FCF Yield",
+     "The ratio of free cash flow to market capitalization; a direct measure for assessing price and cash divergence."
+    ],
+    [
+     "Quality Minus Junk",
+     "A factor that buys high-quality stocks and sells low-quality stocks and had significant abnormal returns in the study by Asness et al."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێبازە مامەڵەییەکان لەسەر بنەمای لادان لە یەکتر (واگرایی) لە نێوان نرخی پشک و قەبارەی پارەی کاشی ئازاد",
+   "dek": "ڕێنمایی تیۆری و کرداری بۆ دروستکردنی ئاماژەی لادان لە یەکتر لە نێوان نرخی پشک و پارەی کاشی ئازاددا، لەسەر بنەمای بەڵگەکانی بڕە قەرزەکان، گەشەی وەبەرهێنان و فاکتەری کوالێتی؛ لەگەڵ لێکوردنەوەی هەنگاو بە هەنگاوی پارەی کاشی ئازادی نێگەتیوی 24.4 ملیار دۆلاری ئۆراکل لە چارەکی ڕابردوودا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: گەشەی داهات و سووتانی پارەی کاش لە چارەکی وەبەرهێنانی زەینی دەستکرددا",
+     "t": [
+      "ئۆراکل لە 14ی کانوونی یەکەمدا ڕایگەیاند کە لە چارەکی ڕابردوودا 24.4 ملیار دۆلار پارەی کاشی ئازادی نێگەتیوی تۆمار کردووە، کە زۆر قووڵترە لە چاوەڕوانیی نێگەتیوی 14.5 ملیار دۆلاری. هاوکات داهات 38% گەشەی کرد و گەیشتە 22.1 ملیار دۆلار و خەرجییە سەرمایەییەکان، کە بە پلەی یەکەم ناوەندەکانی داتان، گەیشتنە 30.8 ملیار دۆلار لە کاتێکدا ساڵی پێشتر 18.6 ملیار دۆلار بوون.",
+      "ئەم وێنەیە تەنها بە یەک کۆمپانیاوە سنوردار نییە. ئەو خەمڵاندنەی کە لە مانگی ئایاردا بڵاوکرایەوە، خەرجییە سەرمایەییەکانی ئەمازون، ئەلفابێت، مێتا، مایکرۆسۆفت و ئۆراکل لە ساڵی 2026دا نزیکەی 805 ملیار دۆلار و بۆ ساڵی پاشتر 1.1 تریلیۆن دۆلار پیشان دەدا و هۆشداری دەدا کە پارەی کاشی ئازادی تێکەڵەیان لە ڕەنگە لە چارەکی سێیەمدا دابەزێت بۆ نزیکەی 4 ملیار دۆلار، لە بەرامبەر تێکڕای چارەکی 45 ملیار دۆلار دوای پەتای کۆرۆنا.",
+      "لە بەرامبەردا، نرخەکان و چاوەڕوانییە بەرزەکانی قازانج بە بەرزی ماونەتەوە: فاکتست گەشەی قازانجی ساڵی 2027ی پێنوێنی S&P 500 بە 16.4% دەخەمڵێنێت. لەسەر بنەمای داتاکانی ماڵپەڕەکە، ناسداک 100 لە هەفتەی کۆتایی هاتوو لە 21ی کانوونی یەکەمدا 7.5% گەشەی کرد؛ ئەمازون لە ماوەی ساڵێکدا 18.9% بەرز بووەوە، لە کاتێکدا گۆڕانکاریی مانگانەی مایکرۆسۆفت -7.93% بووە. ئەمە هەمان «لادان لە یەکتر لە نێوان نرخ و پارەی کاشی ئازاد»ە کە بابەتی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "چەمک: لادانی قازانجی ژمێریاری، پارەی کاشی ئازاد و نرخ",
+     "t": [
+      "پارەی کاشی ئازاد (Free Cash Flow) یەکسانە بە پارەی کاشی کارپێکردن کەمتر لە خەرجییە سەرمایەییەکان. لادان لە یەکتر کاتێک ڕوودەدات کە نرخی پشک یان قازانجی ڕاگەیەندراو بەرزبێتەوە بەڵام پارەی کاشی ئازاد کەمبکاتەوە. دوو سەرچاوەی سەرەکی هەیە: بڕە قەرزەکان (Accruals)، واتە مەودای نێوان قازانجی ژمێریاری و پارەی کاشی کارپێکردن، و بازدانی خەرجییە سەرمایەییەکان.",
+      "سلۆن ئەوەی خستەڕوو کە بەردەوامیی قازانجی ئێستا پەیوەستە بە پشکی ڕێژەیی بەشی کاش و بەشی قەرزی تێیدا، بەڵام نرخەکان بە شێوەیەک ڕەفتار دەکەن کە وابەستەن گۆڕانکاران لەسەر خودی قازانج «جێگیر» بوون و زانیارییەکانی ئەم دوو بەشە تا کاتێک لە قازانجەکانی داهاتوودا دەرنەکەون، بە تەواوی ڕەنگدانەوەیان نابێت.",
+      "لە بەشی خەرجییە سەرمایەییەکاندا، تیتمان، ڤەی و شەی دەریانخست ئەو کۆمپانیایانەی وەبەرهێنانی خۆیان بە شێوەیەکی توند بەرز دەکەنەوە، پاشان گەڕانەوەی ڕێکخراوی نێگەتیویان دەبێت؛ ئەم پەیوەندییە بۆ کۆمپانیاکانی خاوەن پارەی کاشی بەرزتر و قەرزی کەمتر بەهێزترە و هاوسەنگە لەگەڵ کاردانەوەی لاوازی وەبەرهێنەران بەرامبەر بە دەرئەنجامەکانی «ئیمپراتۆرییەت-سازکردن»."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پۆرتفۆلیۆ داپۆشراوەکان لەسەر بنەمای کوالێتی پارەی کاش",
+     "t": [
+      "لە لێکۆڵینەوەکەی سلۆندا، پۆرتفۆلیۆی داپۆشراو بە پێگەی کڕین لە دەیەی کەمترین بڕە قەرزەکان و فرۆشتن لە دەیەی زۆرتریندا، لە ساڵی یەکەمدا 10.4% (ئاماری t یەکسان بە 4.71)، لە ساڵی دووەمدا 4.8% و لە ساڵی سێدەمدا 2.9% گەڕانەوەی ڕێکخراو بە قەبارەی هەبوو؛ واتە کاریگەرییەکە بە هێواشی و بە دەرکەوتنی زانیارییەکان لە قازانجەکانی دواتردا ئازاد دەبێت.",
+      "کۆپەر، گۆلێن و شێل ئەوەیان خستەڕوو کە ڕێژەی گەشەی سامان پێشبینیکەرێکی بەهێزی گەڕانەوەی نائاسایی داهاتووە، تەنانەت لە پشکە گەورەکاندا، و بەراورد بە بڕە قەرزەکان و ڕێژەی بەهای دەفتەری بە بازاڕیشەوە بە مانادار دەمێنێتەوە. نۆڤی-مارکسیش دەریخست کە قازانجناکیی ناخ بەرامبەر بە سامان نزیکەی هەمان هێزی ڕونکەرەوەی ڕێژەی بەهای دەفتەری بە بازاڕی هەیە.",
+      "ئەسێنس، فرازینی و پەدێرسن فاکتەری کوالێتی کەمتر لە پاشماوە (QMJ)یان دروستکرد: کڕینی پشکی کوالێتی بەرز و فرۆشتنی پشکی کوالێتی نزم لە نموونەی درێژخایەنی ئەمریکادا گەڕانەوەی نائاسایی مانگانەی 39، 51 و 60 خاڵی بنەمای هەبوو بەراورد بە مۆدێلەکانی CAPM، سێ فاکتەری و چوار فاکتەری. دۆزینەوەی سەرەکییان ئەوەیە کە نرخی کوالێتی بە تێپەڕبوونی کات دەگۆڕێت و لە لووتکەی حوکمکی ئینتەرنێتدا گەیشتە نزمترین بڕ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی ئاماژەی لادان لە یەکتری نرخ و پارەی کاشی ئازاد",
+     "t": [
+      "پارەی کاشی ئازادی چوار چارەکی ڕابردوو لە ڕوومەتی پارەی کاش دروست بکە و بەهای پارەی کاشی ئازاد (FCF Yield) بە دابەشکردنی بەسەر بەهای بازاڕدا هەژمار بکە.",
+      "کەلێنی قازانج و پارەی کاش (بڕە قەرزەکان بەرامبەر بە سامان) و گەشەی خەرجییە سەرمایەییەکان بەرامبەر بە گەشەی داهات وەکو دوو پێکهاتەی ئاماژەکە تۆمار بکە.",
+      "لادانی نێگەتیوی واتە گەشەی نرخ هاوکات لەگەڵ دابەزینی بەهای پارەی کاشی ئازاد؛ لە بەڵگەکانی سلۆن و کۆپەر و هاوکاراندا ئەم تێکەڵەیە لەگەڵ گەڕانەوەی داهاتووی لاوازتردا بووە.",
+      "ئۆفقەکە بە چەند ساڵی ببینە: لە داتاکانی سلۆندا زیاتر لە نیوەی گەڕانەوەی داپۆشراو لە ساڵی یەکەمدا و ئەوی تری لە دوو ساڵی پاشتردا بەدی هات؛ ئاماژەی لادان لە یەکتر ئامرازی کاتدانانی کورتخایەن نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لێکوردنەوەی لادانی ئۆراکل و پشکێکی خەیاڵی",
+     "t": [
+      "هەنگاوی 1: پارەی کاشی ئازادی ئۆراکل لە جیاوازی پارەی کاشی کارپێکردنی 6.4 ملیار دۆلاری و خەرجییە سەرمایەییەکانی 30.8 ملیار دۆلاری یەکسانە بە -24.4 ملیار دۆلار؛ ژمارەی ڕاگەیەندراو دووبارە بەرهەم دەبێتەوە. مەوداکە لەگەڵ چاوەڕوانی بازاڕدا -9.9 ملیار دۆلار بوو.",
+      "هەنگاوی 2: گەشەی خەرجییە سەرمایەییەکان 65.59% بوو، لە بەرامبەر گەشەی داهاتی 38%. ڕێژەی خەرجییە سەرمایەییەکان بۆ داهاتی چارەک 139.4% و پەراوێزی پارەی کاشی کارپێکردن 28.96%ە؛ واتە خەرجییە سەرمایەییەکان نزیکەی 4.81 هێندەی پارەی کاشی کارپێکردن بووە.",
+      "هەنگاوی 3: دابینکردنی دارایی هەڵسەنگێنە. فرۆشتنی 86.2 ملیۆن پشک بە نرخی 116 دۆلار نزیکەی 9,999.2 ملیۆن دۆلار سەرمایەی هێنا؛ واتە کەلێنی پارەی کاش بە بڵاوکردنەوەی پشک و قەرز داپۆشرا، هەمان ئەو نمووئەیەی کە تیتمان و هاوکارانی دەربارەی کۆمپانیا پر وەبەرهێنەرەکان بە بڵاوکردنەوەی پشک وەسفیان کرد.",
+      "هەنگاوی 4: چاوەڕوانی بازاڕ بۆ ڕووداوەکە: جووڵەی تەمتومانی بژاردەکان بۆ ڕاگەیاندنی ئەنجامەکانی ئۆراکل 4.7% بوو، لە کاتێکدا تێکڕای جووڵەی دەیەیی 10.2%ە؛ بازاڕ تەنها 0.46 هێندەی جووڵەی مێژوویی نرخاندبوو.",
+      "هەنگاوی 5: پشکی خەیاڵی لەبەرچاو بگرە بە بەهای بازاڕی 300 ملیار دۆلار و پارەی کاشی ئازادی 12 ملیار دۆلار (بەهای 4%). ئەگەر نرخ 10% بەرزبێتەوە و پارەی کاشی ئازاد دابەزێت بۆ 8 ملیار دۆلار، ئەوا بەهاکە دەبێتە 2.42% و دابەزینەکەی 1.58 خاڵی لەسەدا دەبێت؛ ئەمە لادانێکی نێگەتیوی ئاشکرایە.",
+      "هەنگاوی 6: قەبارەی بەڵگەکان: کۆکردنەوەی سادەی گەڕانەوەی سێ ساڵەی پۆرتفۆلیۆی سلۆن 18.1%ە و گەڕانەوەی مانگانەی 60 خاڵی بنەمایەی QMJ بە شێوەیەکی سادە دەبێتە نزیکەی 7.2% لە ساڵێکدا؛ ئەمانە تێکڕای مێژوویی پۆرتفۆلیۆ جۆراوجۆرەکانن، نەک پێشبینی بۆ پشکێک."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بێت",
+     "t": [
+      "پارەی کاشی ئازادی نێگەتیوی لە ماوەی وەبەرهێناندا مەرج نییە نیشانەی لاوازی بێت؛ ئۆراکل گەڕانەوە بۆ پارەی کاشی ئازادی پۆزەتیڤی لە نیوەی دووەمی ساڵی دارایی 2028دا ئامانج گرتووە. ئاماژەی لادان دەبێت لەگەڵ گەڕانەوەی وەبەرهێنانەکاندا هەڵسەنگێنرێت، نەک تەنها بە نیشانەی ژمارەکە.",
+      "نرخی کوالێتی بە تێپەڕبوونی کات دەگۆڕێت و لە سەردەمە حوکمکییەکاندا دەتوانێت بۆ ماوەیەکی درێژ نزم بمێنێتەوە؛ پێگەی فرۆشتن لەسەر بنەمای لادان لە ماوەی لەو شێوەیەدا زیانی درێژخایەن دروست دەکات.",
+      "گەڕانەوە ڕاگەیەندراوەکان لە لێکۆڵینەوەکاندا لە پۆرتفۆلیۆ جۆراوجۆرەکان و ماوە مێژووییەکانەوە هاتوون و دوای تێچووی مامەڵە و کەمبوونەوەی کاریگەریی دوای بڵاوکردنەوە، بچووکترن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پارەی کاشی ئازاد خۆت لە پارەی کاشی کارپێکردن و خەرجییە سەرمایەییەکانەوە دروست بکەرەوە.",
+    "گەشەی خەرجییە سەرمایەییەکان لەگەڵ گەشەی داهاتدا بەراورد بکە.",
+    "کەلێنی قازانجی ژمێریاری و پارەی کاشی کارپێکردن تۆمار بکە.",
+    "سەرچاوەی دابینکردنی کەلێنی کاش (قەرز یان بڵاوکردنەوەی پشک) لێکۆڵەوە.",
+    "ئۆفقی هەڵسەنگاندنی ئاماژە بە شێوەی چەند ساڵی دیاری بکە."
+   ],
+   "mistakes": [
+    "بڕیاردان لەسەر پشک تەنها لەسەر بنەمای قازانجی هەر پشکێک و پشتگوێخستنی کوالێتی کاشی.",
+    "بەرامبەر دانانی هەر پارەی کاشی ئازادێکی نێگەتیڤ بە لاوازی بنەڕەتی، بە بێ لەبەرچاوگرتنی خولی وەبەرهێنان.",
+    "بەکارهێنانی ئاماژەی لادان بۆ کاتدانانی چەند ڕۆژی.",
+    "فراوانکردنەوەی گەڕانەوەی پۆرتفۆلیۆ توێژینەوەییەکان بۆ سەر پشکێکی تاک."
+   ],
+   "terms": [
+    [
+     "Free Cash Flow",
+     "پارەی کاشی کارپێکردن کەمتر لە خەرجییە سەرمایەییەکان؛ ئەو کاشەی کە دوای پاراستن و پەرەپێدانی سامانەکان بۆ پشکداران و قەرزدەران دەمێنێتەوە."
+    ],
+    [
+     "Accruals",
+     "بەشێک لە قازانجی ژمێریاری کە هێشتا نەگۆڕدراوە بۆ کاش؛ سلۆن دەریخست کە بەردەوامییەکەی لە بەشی کاش کەمترە."
+    ],
+    [
+     "FCF Yield",
+     "ڕێژەی پارەی کاشی ئازاد بۆ بەهای بازاڕ؛ پێوەری ڕاستەوخۆی هەڵسەنگاندنی لادانی نرخ و کاش."
+    ],
+    [
+     "Quality Minus Junk",
+     "فاکتەرێک کە پشکی کوالێتی بەرز دەکڕێت و پشکی کوالێتی نزم دەفرۆشێت و لە لێکۆڵینەوەکەی ئەسێنس و هاوکاراندا گەڕانەوەی نائاسایی ماناداری هەبوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2160,5 +2338,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:36:49+00:00"
+  }
  }
 }

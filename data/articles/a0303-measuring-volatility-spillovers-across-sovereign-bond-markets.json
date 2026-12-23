@@ -425,6 +425,88 @@
      "فرضیهٔ انتقال نوسان از یک بازار منطقه‌ای به بازار بعدی در توالی ساعات معاملاتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover Across Sovereign Bond Markets",
+   "dek": "A Theoretical and Practical Guide to Measuring Volatility Spillover in Government Bonds: Understand how to isolate actual spillovers from Bank of Japan, Federal Reserve, and European Central Bank shocks in December 2026 using the Diebold-Yilmaz index and the Forbes-Rigobon adjustment.",
+   "sections": [
+    {
+     "h": "December 2026: Three Central Banks, Three Yield Curves",
+     "t": [
+      "The week ending December 18 provided a rare example of simultaneous shocks in government bonds. The Bank of Japan raised its policy rate by 25 basis points to 1.5 percent, and the yield on the 10-year Japanese Government Bond (JGB) rose from about 2.55 percent on December 15 to nearly 2.70 percent on December 18. A week earlier, this same yield had dropped for five consecutive sessions, declining by 4 basis points to 2.595 percent.",
+      "In the United States, the 10-year Treasury yield closed up 10 basis points at 4.98 percent on December 18 and gained 6 basis points over the entire week; website data recorded this yield at 5.02 percent on December 21. In Europe, the Italian BTP-Bund spread reached 102 basis points on December 16, the 10-year BTP yield fell to 4.12 percent, and an ECB deposit rate hike to 2.75 percent was priced in.",
+      "According to Eurex reports, all German maturities from two-year to thirty-year are trading above 3 percent, the German two-year/10-year spread has compressed to 20 basis points, and a 25-basis-point rate hike was priced in for the December meetings of the Federal Reserve and the European Central Bank. The question this article addresses is: which market's volatility spills over to which market, and how do we measure it?"
+     ]
+    },
+    {
+     "h": "Volatility Spillover, Interdependence, and Contagion",
+     "t": [
+      "Volatility spillover refers to the portion of a market's forecast error variance that stems from shocks in another market. Engle, Ito, and Lin contrasted two hypotheses: the \"heat wave\" hypothesis, where volatility exhibits purely domestic autocorrelation, and the \"meteor shower\" hypothesis, where volatility is transmitted from one market to the next; their empirical evidence generally rejected the heat wave hypothesis.",
+      "Diebold and Yilmaz constructed an operational metric: a VAR model is fitted to market volatilities, and Forecast Error Variance Decomposition (FEVD) reveals what percentage of each market's forecast variance originates from shocks in other markets. The total spillover index equals the average of the off-diagonal shares of the matrix, and the 2012 version also measures directional spillovers (\"to others\" and \"from others\") as well as net spillovers.",
+      "Contagion is not the same as interdependence. Forbes and Rigobon demonstrated that heteroskedasticity biases correlation-coefficient-based contagion tests: apparent correlation rises during turbulent periods, even if the transmission mechanism remains unchanged."
+     ]
+    },
+    {
+     "h": "Empirical Evidence on Cross-Market Spillovers",
+     "t": [
+      "In their initial application to 19 global equity markets, Diebold and Yilmaz showed that return spillovers exhibit a smooth, upward trend without spikes, whereas volatility spillovers show no trend and feature clear spikes; this indicates that volatility spillover is an episodic, crisis-driven phenomenon.",
+      "In their 2012 study on daily volatility of US equities, bonds, currencies, and commodities from January 1999 to January 2010, cross-market spillovers were limited prior to the 2007 financial crisis and escalated as the crisis intensified; the most significant spillovers occurred following the Lehman collapse in September 2008.",
+      "Following the heteroskedasticity adjustment, Forbes and Rigobon found virtually no increase in unconditional correlation coefficients, terming it \"interdependence.\" For government bonds, this means that the simultaneous surge in yields during central bank decision week is not necessarily contagion; a common global rate factor driving up variance may simply be at play."
+     ]
+    },
+    {
+     "h": "Framework for Measuring Spillovers in Government Bonds",
+     "t": [
+      "Select your volatility measure: for bonds, use the absolute daily change in the 10-year yield in basis points or its intraday range. Apply a uniform definition and closing time across all countries, as markets close in different time zones.",
+      "Fit a VAR model over a rolling window (e.g., 200 days), keep the forecast horizon fixed, and use generalized variance decomposition so that results are invariant to ordering. Plot the total index, directional spillovers, and net spillovers over time.",
+      "Before labeling an event as contagion, adjust correlation tests for heteroskedasticity and include central bank events (BoJ, Fed, ECB) as dummy variables.",
+      "Asynchronicity in trading hours (Tokyo precedes Europe and the US) can generate spurious spillovers; in daily data, Tokyo's movement on day t may simply be a reaction to New York on day t-1."
+     ]
+    },
+    {
+     "h": "Comparing Weekly Shocks and a Hypothetical Spillover Matrix",
+     "t": [
+      "Step 1, Shock Magnitude: Japan's 10-year yield moved from 2.55 to 2.70 percent, a 15-basis-point move over three sessions; the US 10-year yield rose 6 basis points over the entire week. Their ratio is 2.5; this week, the source shock originated more strongly from Japan.",
+      "Step 2, Simultaneous Levels: With a 4.12 percent BTP yield and a 102-basis-point spread, the implied German 10-year Bund yield is approximately 3.10 percent, which is consistent with the report that \"all German maturities are above 3 percent.\" The difference between the US 10-year yield (5.02 percent) and this figure is 1.92 percentage points. (Dates span December 16 to 21, and results are approximate.)",
+      "Step 3, Hypothetical Three-Market FEVD Matrix: Assume the share of domestic shocks in forecast variance is 70 percent for the US, 60 percent for Germany, and 70 percent for Japan; the US row receives 20 percent from Germany and 10 percent from Japan, the Germany row receives 30 percent from the US and 10 percent from Japan, and the Japan row receives 20 percent from the US and 10 percent from Germany. The sum of off-diagonal shares is 100 out of a total 300 units, resulting in a total spillover index of approximately 33.3 percent; meaning one-third of each market's forecast volatility is, on average, imported.",
+      "Step 4, Directional Spillovers: The US gives 30 + 20 = 50 units to others and receives 20 + 10 = 30 units from others, yielding a net of +20. Germany gives 30 and receives 40 (net -10), while Japan gives 20 and receives 30 (net -10). The sum of net spillovers is zero, serving as a simple matrix validation test. During the BOJ decision week, if the actual matrix shows a positive net for Japan, it indicates the transmission direction has temporarily reversed."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The spillover index is sensitive to window length, forecast horizon, and the number of VAR lags; identical data with a shorter window can generate artificial spikes. Furthermore, a simultaneous surge in yields during a dual central bank decision week, absent a heteroskedasticity adjustment, is mistakenly interpreted as contagion.",
+      "In a high-rate environment, with the US 10-year at 5.02 percent and USD/JPY at 161.684, bond yields are sensitive to policy decisions, and positions established on the basis of a single spillover matrix will face price gaps on announcement days. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define a uniform volatility measure and closing time for all countries.",
+    "Incorporate the central bank decision calendar into the model as event variables.",
+    "Plot the total index and net spillovers on a rolling window.",
+    "Adjust correlation tests for heteroskedasticity.",
+    "Verify that the sum of net spillovers equals zero to ensure matrix accuracy."
+   ],
+   "mistakes": [
+    "Confusing high correlation during turbulent periods with actual contagion.",
+    "Ignoring trading-hour discrepancies among Tokyo, Frankfurt, and New York.",
+    "Interpreting short-term index spikes without testing sensitivity to window length and horizon.",
+    "Comparing yield levels across different dates without noting approximations."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "The average share of other markets' shocks in the forecast error variance of each market within the VAR model."
+    ],
+    [
+     "Contagion vs Interdependence",
+     "Differentiating between shifts in the transmission mechanism during a crisis versus permanent market linkages that simply appear more pronounced due to elevated variance."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "The hypothesis of volatility transmission from one regional market to the next across sequential trading hours."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1644,5 +1726,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:02+00:00"
+  }
  }
 }

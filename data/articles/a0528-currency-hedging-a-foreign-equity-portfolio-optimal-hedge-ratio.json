@@ -439,6 +439,186 @@
      "نسبت پوششی که واریانس بازده پرتفوی به پول داخلی را کمینه می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Foreign Equity Portfolio Currency Hedging: Optimal Hedge Ratio and Its Cost for Non-Dollar Investors",
+   "dek": "Theoretical and Practical Guide to US Equity Currency Hedging for Euro and Yen Investors: Learn to derive the minimum-variance hedge ratio from equity and currency covariance, and calculate its cost step-by-step using rates following the December 2026 monetary decisions.",
+   "sections": [
+    {
+     "h": "Context: The Rate Spread Following the Three December Monetary Decisions",
+     "t": [
+      "On December 9, 2026, the Federal Reserve set the federal funds rate range to 4 to 4.25 percent. The European Central Bank raised the deposit facility rate to 2.75 percent on December 17, effective December 23, and the Bank of Japan raised its policy rate from 1.25 to 1.50 percent. Despite all three hikes, the dollar rate remains the highest.",
+      "In the FX market, the euro futures contract dropped to 1.0750 on December 10, the lowest level since March 2025, with the euro down about 4.5 percent since early November. Site data shows EUR/USD closed at 1.069 on December 22, with a one-year change of -9.14 percent; USD/JPY stood at 161.684. The S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48 percent.",
+      "For European or Japanese investors holding US equities, two simultaneous questions arise: what share of the dollar risk to hedge, and how much the cost of this hedging is given the current rate spread?"
+     ]
+    },
+    {
+     "h": "Concept: Two-Component Return and the Minimum-Variance Hedge Ratio",
+     "t": [
+      "Foreign equity return in domestic currency is approximately the sum of two components: local-currency equity return and currency return. Currency hedging eliminates the second component by selling dollar futures. The hedge ratio is the hedged share of this exposure.",
+      "If the objective is to minimize variance, the optimal hedge ratio equals one plus the covariance of equity return and currency return divided by currency variance. When the foreign currency strengthens during equity sell-offs, the covariance is negative, and a full hedge also removes this natural shock absorber; thus, the optimal ratio becomes less than one.",
+      "The cost of hedging stems from Covered Interest Parity: the forward rate is determined by the interest rate differential of the two currencies, so an investor who sells a higher-yielding currency loses approximately that differential annually. Deviations from this parity, namely the cross-currency basis, represent an additional cost."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Dollar Is a Shock Absorber and Hedging Is Not Free",
+     "t": [
+      "Campbell, Serfaty-de Medeiros, and Viceira showed that between 1975 and 2005, the US dollar, euro, and Swiss franc moved against global equity markets and are attractive for equity investors minimizing risk; for bond investors, the minimum-risk strategy is close to a full hedge. They found little evidence that these investors should adjust their currency positions based on changes in the interest rate differential.",
+      "Du, Tepper, and Verdelhan showed that deviations from covered interest parity are large, persistent, and systematic, cannot be explained by credit risk or transaction costs, and are particularly acute for forward contracts recorded on banks' quarter-end balance sheets.",
+      "A BIS report linked a 1 percentage point increase in the Libor-OIS spread coupled with 1 percent higher hedging demand to a widening of about 45 basis points in the 3-month yen-dollar basis, and reported the hedge ratio of Japanese life insurers on dollar bonds at around 60 to 70 percent. Another study shows that a stronger dollar is associated with larger deviations from this parity and a reduction in cross-border dollar lending.",
+      "The hedging channel model also shows that investors increase their hedge ratios in periods of financial stress in proportion to their net foreign asset holdings, and this behavior, alongside intermediary constraints, causes spot and forward rates to be volatile."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Determine the Hedge Ratio",
+     "t": [
+      "Isolate the asset type: for bonds, evidence supports a near-full hedge; for equities, the optimal ratio depends on the covariance of equity and currency.",
+      "Estimate the covariance: evaluate the correlation between local-currency foreign equity return and currency return over a long horizon as well as separately in periods of stress.",
+      "Calculate the annualized cost of hedging: the short-term rate differential of the two currencies plus the cross-currency basis.",
+      "Check the roll calendar: rolling over futures contracts at quarter-end and year-end is more expensive.",
+      "Determine the ratio as a band and rebalance using a fixed rule, rather than forecasting currency direction."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Cost and Hedge Ratio for Euro and Yen Investors",
+     "t": [
+      "Step 1, rate differential: The midpoint of the Fed's range is 4.125 percent. The approximate annualized hedging cost is 1.375 percentage points for the euro investor and 2.625 percentage points for the yen investor, prior to any cross-currency basis.",
+      "Step 2, currency effect over the past year: The -9.14 percent change in EUR/USD means the dollar appreciated against the euro by about 10.06 percent. The unhedged return of the S&P 500 for a euro investor was approximately 19.39 percent. Assuming the simplifying condition that current hedging costs remain constant throughout the year, the fully hedged return would be about 7.105 percent.",
+      "Step 3, optimal ratio with hypothetical assumptions: Annual equity volatility is 16 percent, currency volatility is 8 percent, and their correlation is -0.3. The covariance is -38.4 and currency variance is 64, making the optimal hedge ratio 0.4.",
+      "Step 4, variance comparison: Unhedged variance is 243.2, fully hedged variance is 256, and at a 0.4 ratio it is 232.96. Under this assumption, a full hedge increases risk compared to the unhedged position.",
+      "Step 5, euro portfolio cost: For a hypothetical 100,000 euro portfolio, a full annual hedge costs about 1,375 euros, and a 0.4 hedge costs about 550 euros. If the cross-currency basis widens by 45 basis points like the BIS sample, the cost of a full hedge increases by an additional 450 euros."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Year-end is an expensive time to roll over: the repo rate for December 31 to January 2 was priced at about 4.34 percent, 9 basis points above the Fed's range, and interest rate parity deviations are more severe at quarter-end.",
+      "Equity-currency covariance is not constant; a ratio estimated using calm-period data may be inaccurate during stress periods, especially when everyone increases their hedges simultaneously.",
+      "Changing the hedge ratio based on currency direction forecasts turns hedging into a speculative trade. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the currency exposure of each foreign asset separately.",
+    "Estimate the correlation of equity and currency returns over a long horizon and stress periods separately.",
+    "Calculate the annualized hedging cost from current short-term rate differentials.",
+    "Keep rollover dates away from quarter-end and year-end, or factor in the additional cost.",
+    "Rebalance the hedge ratio periodically using a fixed rule."
+   ],
+   "mistakes": [
+    "Defaulting to a full hedge of foreign equities without regard to the dollar's shock-absorbing role.",
+    "Ignoring the cross-currency basis when calculating hedging costs.",
+    "Changing the hedge ratio based on the currency's recent one-year return.",
+    "Treating the optimal ratio for equities and bonds as identical."
+   ],
+   "terms": [
+    [
+     "Hedge Ratio",
+     "The hedged share of a portfolio's currency exposure; zero means unhedged and one means fully hedged."
+    ],
+    [
+     "Covered Interest Parity",
+     "The relationship linking the forward exchange rate to the spot rate and the interest rate differential of the two currencies."
+    ],
+    [
+     "Cross-Currency Basis",
+     "Deviation from covered interest parity; the extra cost of borrowing a currency via the forward market or swaps."
+    ],
+    [
+     "Minimum-Variance Hedge",
+     "The hedge ratio that minimizes the variance of portfolio returns in domestic currency."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هجینگی دراوی پۆرتفۆلیۆی پشکی بیانی: ڕێژەی داپۆشینی ئۆپتیماڵ و تێچووەکەی بۆ وەبەرهێنەری نادۆلار",
+   "dek": "ڕێنمایی تیۆری و کردارەکیی هجینگی دراوی پشکی ئەمەریکا بۆ وەبەرهێنەری یۆرۆ و یێن: فێر ببە کاتێک ڕێژەی داپۆشینی کەمترین-ڤاریانس لە کۆڤاریانسی پشک و دراو بە دەست بهێنیت و تێچووەکەی بە ڕێژەکانی پاش بڕیارە دراوییەکانی کانونی یەکەمی 2026 هەنگاو بە هەنگاو بژمێرە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جیاوازیی ڕێژەکان پاش سێ بڕیاری دراویی کانونی یەکەم",
+     "t": [
+      "فیدڕاڵ رێزۆڤ لە 9ی کانونی یەکەمی 2026 مەودای ڕێژەی سوودی فیدڕاڵی گەیاندە 4 بۆ 4.25 کۆمەدا. بانکی ناوەندیی ئەوروپا لە 17ی کانونی یەکەم ڕێژەی تسهیلاتی سپرادەی بەرز کردەوە بۆ 2.75 کۆمەدا کە لە 23ی کانونی یەکەمەوە جێبەجێ دەکرێت، و بانکی ژاپۆن ڕێژەی سیاستیی لە 1.25ەوە گەیاندە 1.50 کۆمەدا. سەرەڕای هەر سێ بەرزکردنەوەکە، ڕێژەی دۆلار هێشتا بەرزترینە.",
+      "لە بازاڕی دراودا، گرێبەستی داهاتووی یۆرۆ لە 10ی کانونی یەکەمدا دابەزی بۆ 1.0750 کە نزمترین ئاست بوو لە ئاداری 2025ەوە و یۆرۆ لە سەرەتای تشرینی دووەمەوە نزیکەی 4.5 کۆمەدا دابەزینی هەبوو. داتای ماڵپەڕەکە دەردەخات کە EUR/USD لە 22ی کانونی یەکەم لەسەر 1.069 داخرا، لەگەڵ گۆڕانکاریی ساڵانەی -9.14 کۆمەدا؛ USD/JPY لەسەر 161.684 بوو. S&P 500یش لە 21ی کانونی یەکەم لەسەر 7349.16 و بە قازانجی ساڵانەی 8.48 کۆمەدا داخرا.",
+      "بۆ وەبەرهێنەری ئەوروپی یان ژاپنی کە پشکی ئەمەریکای هەیە، دوو پرسیار لە یەک کاتدا دێنە ئارا دەستی پێشنیار: چ پشکێک لە مەترسیی دۆلار داپۆشێت، و تێچووی ئەم داپۆشینە بە جیاوازیی ئێستای ڕێژەکان چەندە؟"
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی دوو بەشی و ڕێژەی داپۆشینی کەمترین-ڤاریانس",
+     "t": [
+      "قازانجی پشکی بیانی بە دراوی ناوخۆیی نزیکەی کۆکبوونی دوو بەشە: قازانجی پشک بە دراوی خۆجێیی و قازانجی دراو. هجینگی دراوی (Currency Hedging) بە فرۆشتنی داهاتووی دۆلار، بەشی دووەم لادەبات. ڕێژەی داپۆشین (Hedge Ratio) ئەو پشکەیە کە داپۆشراوە لەم بەرکەوتنە.",
+      "ئگەر ئامانج کەمکردنەوەی ڤاریانس بێت، ڕێژەی داپۆشینی ئۆپتیماڵ یەکسانە بە یەک کۆکردنەوەی کۆڤاریانسی قازانجی پشک و قازانجی دراو دابەش بە ڤاریانسی دراو. کاتێک دراوی بیانی لە کاتی دابەزینی پشکدا بەهێز دەبێت، کۆڤاریانس نەرێنییە و داپۆشینی تەواو، ئەم ڕاگرە سروشتییەش لادەبات؛ کەواتە ڕێژەی ئۆپتیماڵ کەمتر لە یەک دەبێت.",
+      "تێچووی داپۆشین لە یەکسانیی ڕێژەی سوودی داپۆشراو (Covered Interest Parity) دێت: ڕێژەی داهاتوو بە جیاوازیی ڕێژەی سوودی دوو دراو دیاری دەکرێت، کەواتە ئەو وەبەرهێنەرەی دراوێک بە ڕێژەی بەرزتر دەفرۆشێت، نزیکەی هەمان جیاوازی لە ساڵدا لەدەست دەدات. لادان لەم یەکسانییە، واتە بنەمای دراوی پەڕڕینەوە (Cross-Currency Basis)، تێچوویەکی زیادەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: دۆلار ڕاگرە و داپۆشین بەڕوخسەت نییە",
+     "t": [
+      "Campbell، Serfaty-de Medeiros و Viceira دەریانخست لە ماوەی 1975 تا 2005دا دۆلاری ئەمەریکا، یۆرۆ و فرەنکی سویسری پێچەوانەی ئاراستەی بازاڕەکانی پشکی جیهانی جووڵاون و بۆ وەبەرهێنەری پشک کە مەترسی کەم دەکاتەوە سەرنجڕاکێشن؛ بۆ وەبەرهێنەری قەرزنامە، ستراتیژیی کەمترین-مەترسی نزیکە لە داپۆشینی تەواو. ئەوان بەڵگەی ئەوتۆیان نەدۆزییەوە کە ئەم وەبەرهێنەرانە دەبێت پێگەی دراوی بە گۆڕانی جیاوازیی ڕێژەی سوود بگونجێنن.",
+      "Du، Tepper و Verdelhan دەریانخست لادان لە یەکسانیی ڕێژەی سوودی داپۆشراو گەورە، پایەدار و ڕێکوپێکە، بە مەترسیی قەرز یان تێچووی مامەڵە ناوترێتەوە و بۆ گرێبەستە داهاتووەکان کە لە هاوسەنگیی کۆتایی وەرزەی بانکییەکاندا تۆمار دەبن، بەتایبەتی قورسە.",
+      "ڕاپۆرتی BIS بەرزبوونەوەی 1 کۆمەدایی سپڕدی Libor-OIS لەگەڵ 1 کۆمەدا داواکاریی داپۆشینی زیاتر لەگەڵ فراوانبوونی نزیکەی 45 خاڵی بنەمایی بنەمای سێ مانگەی یێن-دۆلار زانی و ڕێژەی داپۆشینی بیمەکارانی تەمەنی ژاپنی لەسەر قەرزنامەی دۆلاری نزیکەی 60 تا 70 کۆمەدا ڕاگەیاند. توێژینەوەیەکی ترش دەردەخات کە دۆلاری بەهێزتر لەگەڵ لادانی گەورەتر لەم یەکسانییە و کەمبوونەوەی قەرزدانی دۆلاری پەڕڕینەوەی سنووردا هەیە.",
+      "مۆدێلی «Hedging Channel»یش دەردەخات کە وەبەرهێنەران لە سەردەمەکانی گرژیی داریدا بە ڕێژەی سەروەتە بیانییە خاوێنەکەیان داپۆشین زیاد دەکەن و هەم ئەم ڕەفتارە لە تەنیشت سنوورداریی واسیتەکانەوە، ڕێژەکانی نەقد و داهاتوو دەبێتە هۆی ناسەقامگیرییان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی دیاریکردنی ڕێژەی داپۆشین",
+     "t": [
+      "جۆری سەروەت جیابکەرەوە: بۆ قەرزنامە، بەڵگەکان داپۆشینی نزیک بە تەواو پشتگیری دەکەن؛ بۆ پشک، ڕێژەی ئۆپتیماڵ بە کۆڤاریانسی پشک و دراو دەبەستێتەوە.",
+      "کۆڤاریانس بخەمڵێنە: هاوکۆکبوونی قازانجی پشکی بیانی بە دراوی خۆجێیی لەگەڵ قازانجی دراو لە ماوەیەکی درێژدا و هەروەها لە ماوەکانی گرژیدا بە جیا بنرخێنە.",
+      "تێچووی ساڵانەی داپۆشین هەژمار بکە: جیاوازیی ڕێژەی کورتخایەنی دوو دراو کۆکردنەوەی بنەمای دراوی پەڕڕینەوە.",
+      "رۆژژمێری نوێکردنەوە ببەینەوە: نوێکردنەوەی گرێبەستی داهاتوو لە کۆتایی وەرز و کۆتایی ساڵدا گرانترە.",
+      "ڕێژە بە مەودا دیاری بکە و بە یاسای جێگیر ڕێکبخەرەوە، نەک بە پێشبینیی ئاراستەی دراو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچوو و ڕێژەی داپۆشین بۆ وەبەرهێنەری یۆرۆ و یێن",
+     "t": [
+      "هەنگاوی 1، جیاوازیی ڕێژە: ناوەڕاستی مەودای فیدڕاڵ رێزۆڤ 4.125 کۆمەدایە. تێچووی نزیکەی ساڵانەی داپۆشین بۆ وەبەرهێنەری یۆرۆ 1.375 و بۆ وەبەرهێنەری یێن 2.625 یەکەی کۆمەدایە، پێش هەر بنەمایەکی دراوی پەڕڕینەوە.",
+      "هەنگاوی 2، کاریگەریی دراو لە ساڵی رابردوودا: گۆڕانکاریی -9.14 کۆمەدایی EUR/USD واتە بەهای دۆلار بەرامبەر یۆرۆ نزیکەی 10.06 کۆمەدا بەرز بووەوە. قازانجی بێداپۆشینی S&P 500 بۆ وەبەرهێنەری یۆرۆ نزیکەی 19.39 کۆمەدا بووە. بە خەمڵاندنی ئاسانکاریی جێگیربوونی تێچووی ئێستای داپۆشین لە تەواوی ساڵدا، قازانجی داپۆشراوی تەواو نزیکەی 7.105 کۆمەدا دەبوو.",
+      "هەنگاوی 3، ڕێژەی ئۆپتیماڵ بە خەمڵاندنە گریمانەییەکان: ناسەقامگیریی ساڵانەی پشک 16 کۆمەدا، ناسەقامگیریی دراو 8 کۆمەدا و هاوکۆکبوونیان -0.3. کۆڤاریانس -38.4 و ڤاریانسی دراو 64ە، کەواتە ڕێژەی داپۆشینی ئۆپتیماڵ 0.4 دەبێت.",
+      "هەنگاوی 4، بەراوردی ڤاریانس: بێداپۆشین ڤاریانس 243.2، بە داپۆشینی تەواو 256 و بە ڕێژەی 0.4 یەکسانە بە 232.96. لەم گریمانەیەدا، داپۆشینی تەواو مەترسییەکە زیاتر دەکات لە دۆخی بێداپۆشین.",
+      "هەنگاوی 5، تێچووی یۆرۆیی پۆرتفۆلیۆ: بۆ پۆرتفۆلیۆی گریمانەیی 100,000 یۆرۆیی، داپۆشینی تەواوی ساڵانە نزیکەی 1,375 یۆرۆ و داپۆشینی 0.4 نزیکەی 550 یۆرۆ تێچووی هەیە. ئەگەر بنەمای دراوی پەڕڕینەوە وەک نموونەی BIS 45 خاڵی بنەمایی فراوان ببێت، تێچووی داپۆشینی تەواو 450 یۆرۆی تر بەرز دەبێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "کۆتایی ساڵ کاتێکی تێچووزۆری نوێکردنەوەیە: ڕێژەی ریپۆ بۆ 31ی کانونی یەکەم تا 2ی کانوونی دووەم نزیکەی 4.34 کۆمەدا، واتە 9 خاڵی بنەمایی بەرزتر لە مەودای فیدڕاڵ رێزۆڤ، نرخێنرابوو و لادان لە یەکسانیی ڕێژەی سوود لە کۆتایی وەرزدا قورسترە.",
+      "کۆڤاریانسی پشک و دراو جێگیر نییە؛ ئەو ڕێژەیەی بە داتای ماوەی ئارام خەمڵێنراوە، لە ماوەی گرژیدا ڕەنگە هەڵە بێت، بەتایبەتی کاتێک هەموو لە یەک کاتدا داپۆشین زیاد دەکەن.",
+      "گۆڕینی ڕێژەی داپۆشین لەسەر بنەمای پێشبینیی ئاراستەی دراو، داپۆشین دەکاتە مامەڵەی سپیکاری. ئەم بابەتە پەروەردەییە، پێشنیاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەرکەوتنی دراوی هەر سەروەتێکی بیانی بە جیا بنووسە.",
+    "هاوکۆکبوونی قازانجی پشک و دراو لە ماوەی درێژ و ماوەی گرژیدا بە جیا بنرخێنە.",
+    "تێچووی ساڵانەی داپۆشین لە جیاوازیی ڕێژە کورتخایەنەکانی ئێستا هەژمار بکە.",
+    "بەروارەکانی نوێکردنەوە لە کۆتایی وەرز و کۆتایی ساڵ بەدوور بگرە یان تێچووی زیادە لەبەر چاو بگرە.",
+    "ڕێژەی داپۆشین بە یاسای جێگیر و خولی ڕێکبخەرەوە."
+   ],
+   "mistakes": [
+    "داپۆشینی تەواوی پشکی بیانی بە شێوەی پێشوەختە، بێ گرنگیدان بە ڕۆڵی ڕاگەی دۆلار.",
+    "گوێنەدان بە بنەمای دراوی پەڕڕینەوە لە هەژمارکردنی تێچووی داپۆشیندا.",
+    "گۆڕینی ڕێژەی داپۆشین لەسەر بنەمای قازانجی ساڵانەی ڕابردووی دراو.",
+    "یەکسانگرتنی ڕێژەی ئۆپتیماڵی پشک و قەرزنامە."
+   ],
+   "terms": [
+    [
+     "Hedge Ratio",
+     "پشکی داپۆشراو لە بەرکەوتنی دراوی پۆرتفۆلیۆیەک؛ سفڕ واتە بێداپۆشین و یەک واتە داپۆشینی تەواو."
+    ],
+    [
+     "Covered Interest Parity",
+     "پەیوەندییەک کە ڕێژەی داهاتووی دراو بە ڕێژەی نەقد و جیاوازیی ڕێژەی سوودی دوو دراو دەبەستێتەوە."
+    ],
+    [
+     "Cross-Currency Basis",
+     "لادان لە یەکسانیی ڕێژەی سوودی داپۆشراو؛ تێچووی زیادەی وەرگرتنی دراو لە ڕێگەی بازاڕی داهاتوو یان سوو‌پ."
+    ],
+    [
+     "Minimum-Variance Hedge",
+     "ڕێژەی داپۆشین کە ڤاریانسی قازانجی پۆرتفۆلیۆ بۆ دراوی ناوخۆیی کەم دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2187,5 +2367,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:47:40+00:00"
+  }
  }
 }

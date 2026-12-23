@@ -382,6 +382,184 @@
      "خرید اسناد کوتاه‌مدت خزانه برای نگه‌داشتن ذخایر در سطح کافی."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Balance Sheet Changes on Banking System Liquidity",
+   "dek": "Educational guide on quantifying the actual share of Federal Reserve balance sheet growth in bank reserves using the H.4.1 accounting identity, the pass-through ratio, the Treasury account effect, and the repo spread over the interest on reserve balances, based on data for the week ending December 16.",
+   "sections": [
+    {
+     "h": "Context: A Re-expanding Balance Sheet and Costlier Repo",
+     "t": [
+      "At its December 9 meeting, the Federal Reserve both raised interest rates by a quarter of a percentage point and emphasized the continuation of its \"ample reserves\" policy in the banking system. The implementation note issued that day set the interest on reserve balances (IORB) at 4.15 percent effective December 10 and the overnight reverse repo rate at 4.0 percent, instructing that Treasury securities be purchased if necessary to maintain reserves at an ample level.",
+      "The Federal Reserve Bank of New York announced that it would purchase approximately USD 10 billion of short-term Treasury bills between December 14 and January 14, bringing to an end the pause that began in mid-August; the Fed's total assets stand at approximately USD 6.7 trillion. Concurrently, year-end repo was priced at about 4.34 percent, 9 basis points above the target range, and financial institutions drew nearly USD 99 billion from the Standing Repo Facility (SRP) across three operations.",
+      "The quantitative question of this article is: out of every dollar of balance sheet expansion, how many cents actually reach bank reserves, which constitute the usable liquidity of the banking system?"
+     ]
+    },
+    {
+     "h": "Concept: The Reserves Accounting Identity and Balance Sheet \"Pass-Through Ratio\"",
+     "t": [
+      "The weekly H.4.1 report divides the Fed's balance sheet into two parts: factors supplying reserves (securities held, loans, and repo) and factors absorbing reserves (currency in circulation, the Treasury General Account or TGA, reverse repo, and other liabilities). Bank reserves are the residual of this identity; figures in the table are in millions of dollars.",
+      "Therefore, the change in reserves equals the change in supplying factors minus the change in absorbing factors other than reserves. We define the \"pass-through\" ratio as the change in reserves divided by the change in supplying factors. A ratio close to 100 percent means that balance sheet growth has directly created bank liquidity; a low ratio means that balance sheet growth has been absorbed by currency or the Treasury account.",
+      "The Treasury General Account is the most volatile absorbing factor. Tax collections and securities sales transfer funds from bank accounts to the Treasury's account at the Fed, reducing reserves without altering the size of the balance sheet."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Reserve Scarcity Threshold and Intermediary Balance Sheet Constraints",
+     "t": [
+      "Copeland, Duffie, and Yang (2025, Quarterly Journal of Economics) demonstrated that the probability of a liquidity crunch in the wholesale dollar market depends on the level of reserves held by the market's largest intermediaries, and that a meaningful delay in intraday payments to these institutions in the preceding two weeks is a leading indicator of stress; in other words, the distribution of reserves matters, not just their aggregate amount.",
+      "Du, Hébert, and Li (Journal of Financial Economics) showed that following the global financial crisis, dealers shifted from net short to net long positions in Treasury securities, and balance sheet and funding costs became priced into bonds; Treasury supply is a likely catalyst for this regime shift.",
+      "A recent Federal Reserve staff paper (FEDS 2026) argues that the binding constraint on balance sheet size is the capacity of the repo market, which stems primarily from money market fund liquidity supply rather than bank demand for reserves; higher policy rates widen this capacity.",
+      "Gagnon, Raskin, Remache, and Sack (2011, IJCB) demonstrated that large-scale asset purchases meaningfully and persistently lowered long-term yields, an effect driven primarily by reductions in risk and term premia; thus, the balance sheet's effect on asset prices is distinct from its effect on reserves."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Monitoring Weekly Bank Liquidity",
+     "t": [
+      "First Metric, Annual Pass-Through Ratio: The one-year change in reserves divided by the one-year change in supplying factors.",
+      "Second Metric, Mean-Wednesday Gap: The difference between the weekly average of reserves and the Wednesday figure, which highlights intra-week pressures.",
+      "Third Metric, TGA Share: The proportion of reserve volatility explained by Treasury account movements.",
+      "Fourth Metric, Price: The spread of the repo rate over the interest on reserve balances. If quantities appear ample but repo trades above IORB, check reserve distribution following the finding of Copeland et al."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: H.4.1 for the Week Ending December 16",
+     "t": [
+      "Step 1, Weekly: Supplying factors increased by USD 5,932 million and reserves by USD 3,418 million; thus, 5,932 minus 3,418 means USD 2,514 million lodged in other absorbing factors. The weekly pass-through ratio is 3,418 ÷ 5,932, or approximately 57.62 percent. In the same week, the change in average TGA was −17,843 million dollars and currency in circulation rose by USD 5,741 million.",
+      "Step 2, Annual: Compared to December 17, 2025, supplying factors have grown by 196,558 and reserves by only 36,669 million dollars; the one-year pass-through ratio is 36,669 ÷ 196,558, or approximately 18.66 percent. Of the remaining 159,889 million dollars, currency in circulation absorbed about 61.44 percent with 98,240 million dollars.",
+      "Step 3, Intra-week: Wednesday reserves were 2,919,473 and the weekly average was 2,995,713 million dollars; that is, 76,240 million dollars lower. On the same day, the TGA at 924,399 was 74,723 million dollars higher than the average of 849,676; therefore, Treasury account movements explain approximately 98.01 percent of the intra-week drop in reserves.",
+      "Step 4, Purchase Scale: The announced purchase of approximately USD 10 billion equals 10,000 million dollars; the single-day jump in the TGA is about 7.47 times the total one-month purchase program.",
+      "Step 5, Price: Year-end repo at 4.34 percent is approximately 4.34 minus 4.15, or 0.19 percentage points higher than the interest on reserve balances; this indicates that despite annual reserve growth, banks demand a premium to lend reserves at year-end. The ratio of reserves to securities held is also 2,995,713 ÷ 6,474,762, or approximately 46.27 percent. The U.S. 10-year yield at the latest website record is 5.02 percent and the dollar index is 106.16."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Do not conflate balance sheet growth with bank liquidity growth; in the example above, less than one-fifth of the one-year growth in supplying factors reached reserves.",
+      "Weekly averages mask intra-week volatility. Tax payment days, auction settlements, and quarter-ends should be analyzed separately, as repo stress typically surfaces on these days.",
+      "Aggregate reserves may be sufficient while reserves held by primary intermediaries are low; this is the essence of the finding that \"reserves were not quite so ample.\" This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have taken the change in supplying factors and the change in reserves from the same table and the same date.",
+    "You have calculated the pass-through ratio on both a weekly and a one-year basis.",
+    "You have placed the Wednesday figure alongside the weekly average.",
+    "You have isolated the share of the Treasury account and currency in circulation from reserve absorption.",
+    "You have compared the repo rate against the interest on reserve balances and the ceiling of the target range."
+   ],
+   "mistakes": [
+    "Reading total balance sheet size as a direct measure of bank liquidity.",
+    "Ignoring Treasury General Account volatility on tax and securities settlement days.",
+    "Relying on aggregate reserves without regard to their distribution among major intermediaries.",
+    "Conflating the balance sheet's effect on bond yields with its effect on reserves."
+   ],
+   "terms": [
+    [
+     "Reserve Balances",
+     "Banks' deposits held at the Federal Reserve; the residual of the reserves supplying and absorbing factors identity."
+    ],
+    [
+     "Treasury General Account (TGA)",
+     "The U.S. Treasury's general account at the Federal Reserve; its increase reduces bank reserves."
+    ],
+    [
+     "Pass-through Ratio",
+     "The ratio of the change in reserves to the change in reserve-supplying factors over a given period."
+    ],
+    [
+     "Reserve Management Purchases",
+     "Purchasing short-term Treasury bills to maintain reserves at an ample level."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆمیکردنی کاریگەریی گۆڕانکارییەکانی هاوسەنگنامە لەسەر نەختینەی سیستمی بانکی",
+   "dek": "فێرکاریی کۆمیکردنی پشکی ڕاستەقینەی گەشەی هاوسەنگنامەی فیدراڵ ڕەزڤ لە یەدەگی بانکییەکاندا بە هاوپەیمانیی ژمێریاریی H.4.1، ڕێژەی پەڕینەوە، کاریگەریی هەژماری خەزێنە و دووریی ڕیپۆ لە سوودی یەدەگ، لەسەر داتاکانی هەفتەی کۆتاییهاتوو لە 16ی کانوونی یەکەم.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: هاوسەنگنامەیەک کە دووبارە گەورە دەبێتەوە و ڕیپۆیەک کە گران بووە",
+     "t": [
+      "فیدراڵ ڕەزڤ لە کۆبوونەوەی 9ی کانوونی یەکەمدا هەم ڕێژەی سوودی یەک لەسەر چواری سەدەیەک بەرز کردەوە و هەم جەختی کردەوە لەسەر ئەوەی سیاسەتی «یەدەگی بەس» لە سیستمی بانکیدا بەردەوام دەبێت. یاداشتە کارگێڕییەکەی هەمان ڕۆژ ڕێژەی سوودی یەدەگی (IORB) لە 10ی کانوونی یەکەمەوە کردە 4.15 درصد و ڕێژەی ڕیپۆی پێچەوانەی شەوانەی بە 4.0 درصد دیاری کرد و فەرمانی دا لە کاتی پێویستدا بە کڕینی سەنەدەکانی خەزێنە، یەدەگ لە ئاستێکی بەسدا ڕابگیرێت.",
+      "فیدراڵ ڕەزڤی نیویۆرک ڕایگەیاند لە نێوان 14ی کانوونی یەکەم و 14ی کانوونی دووەمدا نزیکەی 10 ملیار دۆلار سەنەدی کورتخایەنی خەزێنە دەکڕێت و کۆتایی بەو وەستانە دێنێت کە لە ناوەڕاستی ئابەوە دەستی پێکردبوو؛ کۆی داراییەکانی فیدراڵ نزیکەی 6.7 ترلیۆن دۆلارە. هاوکات، ڕیپۆی پەڕینەوەی ساڵ بە نزیکەی 4.34 درصد نرخێنرا، 9 خاڵی بنکەیی لە سەرووی مەودای ئامانجەوە، و دامەزراوە داراییەکان لە سێ کۆبوونەوەدا نزیکەی 99 ملیار دۆلار لە ئاسانکاریی ڕیپۆی هەمیشەیی (SRP) وەریانگر.",
+      "پرسیاری ئەم وتارە چەندایەتییە: لە هەر دۆلارێک زیادبوونی هاوسەنگنامە، چەند سەنت بە ڕاستی دەگاتە یەدەگی بانکەکان، واتە نەختینەی بەکارهاتووی سیستمی بانکی؟"
+     ]
+    },
+    {
+     "h": "چەمک: هاوپەیمانیی ژمێریاریی یەدەگ و «ڕێژەی پەڕینەوە»ی هاوسەنگنامە",
+     "t": [
+      "ڕاپۆرتی هەفتانەی H.4.1 هاوسەنگنامەی فیدراڵ دابەش دەکات بۆ دوو بەش: هۆکارەکانی دابینکەری یەدەگ (قەواڵەکان لە خاوەندارێتیدا، قەرزەکان و ڕیپۆ) و هۆکارەکانی هەڵمژین (سککە و کاغەزەپارەی لە سووڕاندا، هەژماری گشتیی خەزێنە یان TGA، ڕیپۆی پێچەوانە و قەرزەکانی تر). یەدەگی بانکەکان پاشماوەی ئەم هاوپەیمانییەیە؛ ژمارەکانی خشتەکە بە ملیۆن دۆلارن.",
+      "کەواتە گۆڕانی یەدەگ یەکسانە بە گۆڕانی هۆکارەکانی دابینکەر کەمکردنەوەی گۆڕانی هۆکارەکانی هەڵمژین کە جگە لە یەدەگن. «ڕێژەی پەڕینەوە» (Pass-through) بە گۆڕانی یەدەگ دابەشکراو بەسەر گۆڕانی هۆکارەکانی دابینکەردا پێناسە دەکەین. ڕێژەیەکی نزیک لە 100 درصد واتە گەشەی هاوسەنگنامە بە ڕاستەوخۆ نەختینەی بانکی دروستکردووە; ڕێژەیەکی نزم واتە گەشەی هاوسەنگنامە لە کاغەزەپارە یان هەژماری خەزێنەدا هەڵمژراوە.",
+      "هەژماری گشتیی خەزێنە گۆڕاوترین هۆکاری هەڵمژینە. وەرگرتنی باج و فرۆشتنی قەواڵەکان، پارە لە هەژماری بانکەکانەوە دەگوازێتەوە بۆ هەژماری خەزێنە لەلای فیدراڵ و یەدەگ کەم دەکاتەوە بە بێ ئەوەی قەبارەی هاوسەنگنامە بگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ئاستانەی کەمیی یەدەگ و سنووردارێتیی هاوسەنگنامەی نێوەندگیرەکان",
+     "t": [
+      "کوپلەند، دافی و یانگ (2025، Quarterly Journal of Economics) نیشانیان دا کە ئەگەری قەیرانی نەختینە لە بازاڕی عمدەفروشیی دۆلاردا دەبەسترێتەوە بە ئاستی یەدەگی گەورەترین نێوەندگیرەکانی ئەم بازاڕەوە، و دواکەوتنی مانادار لە پێدانی ناووەڕۆکی ڕۆژانە بەم دامەزراوانە لە دوو هەفتەی پێشوودا، نیشانەی پێشوەختەی گرژییە؛ واتە دابەشبوونی یەدەگ، نەک تەنها کۆی گشتییەکەی، گرنگە.",
+      "دوو، هەبەر و لی (Journal of Financial Economics) نیشانیان دا کە دوای قەیرانی دارایی جیهانی، دیلەرەکان لە پێگەی فرۆشتنی خاوێنەوە گەیشتنە کڕینی خاوێنەی قەواڵەکانی خەزێنە و تێچووی هاوسەنگنامە و دابینکردنی دارایی چوو ناو نرخی قەواڵەکانەوە؛ خستنەڕووی قەواڵەکانی خەزێنە بزوێنەری ئەگەریی ئەم گۆڕانکاریی ڕژێمەیە.",
+      "وتارێکی نوێی کارمەندانی فیدراڵ ڕەزڤ (FEDS 2026) دەمەقاڵێ دەکات کە سنووردارێتیی پابەندکەری قەبارەی هاوسەنگنامە بریتییە لە توانای بازاڕی ڕیپۆ، کە بە پلەی یەکەم لە خستنەڕووی نەختینەی سندوقەکانی بازاڕی پارەوە دێت، نەک داواکاریی بانکەکان بۆ یەدەگ؛ و ڕێژەی سیاسیی بەرزتر ئەم توانایە زیاتر دەکات.",
+      "گانیۆن، ڕاسکین، ڕەماشە و ساک (2011، IJCB) نیشانیان دا کە کڕینە بەرفراوانەکانی قەواڵەکان، نرخە درێژخایەنەکان بە شێوازێکی مانادار و بەردەوام دابەزاند و ئەم کاریگەرییە بە پلەی یەکەم لە کەمبوونەوەی قەرەبووی مەترسی و قەرەبووی ماوەوە بوو؛ کەواتە کاریگەریی هاوسەنگنامە لەسەر نرخی داراییەکان لە کاریگەرییەکەی لەسەر یەدەگ جیاوازە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ چاودێریکردنی هەفتانەی نەختینەی بانکی",
+     "t": [
+      "پێوەری یەکەم، ڕێژەی پەڕینەوەی ساڵانە: گۆڕانی یەک ساڵی یەدەگ دابەشکراو بەسەر گۆڕانی یەک ساڵی هۆکارەکانی دابینکەردا.",
+      "پێوەری دووەم، کەلێنی ناونجی و چوارشەممە: جیاوازیی ناونجی هەفتانەی یەدەگ لەگەڵ ژمارەی ڕۆژی چوارشەممە، کە فشارەکانی ناو هەفتە دەردەخات.",
+      "پێوەری سێیەم، پشکی TGA: چ بەشێک لە نوسانی یەدەگ بە گواستنەوەی هەژماری خەزێنە ڕوون دەبێتەوە.",
+      "پێوەری چوارەم، نرخ: دووریی ڕێژەی ڕیپۆ لە ڕێژەی سوودی یەدەگ. ئەگەر بڕەکان بەس دیار بن بەڵام ڕیپۆ لە سەرووی IORBەوە مامەڵەی پێوە بکرێت، بە پێی دۆزینەوەی کوپلەند و هاوکارەکانی دابەشبوونی یەدەگ بپشکنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: H.4.1 هەفتەی کۆتاییهاتوو لە 16ی کانوونی یەکەم",
+     "t": [
+      "نگاویی 1، هەفتانە: هۆکارەکانی دابینکەر 5,932 ملیۆن دۆلار و یەدەگ 3,418 ملیۆن دۆلار زیاد بوون؛ کەواتە 5,932 کەمکردنەوەی 3,418 واتە 2,514 ملیۆن دۆلار لە هۆکارەکانی تری هەڵمژیندا دانیشت. ڕێژەی پەڕینەوەی هەفتانە 3,418 ÷ 5,932 واتە نزیکەی 57.62 درصدە. لە هەمان هەفتەدا، گۆڕانی ناونجی TGA یەکسان بوو بە −17,843 ملیۆن دۆلار و سککە و کاغەزەپارە لە سووڕاندا 5,741 ملیۆن دۆلار بەرز بووەوە.",
+      "نگاویی 2، ساڵانە: بەراورد بە 17ی کانوونی یەکەمی 2025، هۆکارەکانی دابینکەر 196,558 و یەدەگ تەنها 36,669 ملیۆن دۆلار گەشەیان کردووە؛ ڕێژەی پەڕینەوەی یەک ساڵە 36,669 ÷ 196,558 واتە نزیکەی 18.66 درصدە. لە 159,889 ملیۆن دۆلاری پاشماوە، سککە و کاغەزەپارە لە سووڕاندا بە 98,240 ملیۆن دۆلار نزیکەی 61.44 درصدی هەڵمژیوە.",
+      "نگاویی 3، ناوەخنی هەفتە: یەدەگی ڕۆژی چوارشەممە 2,919,473 و ناونجی هەفتە 2,995,713 ملیۆن دۆلار بوو؛ واتە 76,240 ملیۆن دۆلار کەمتر. لە هەمان ڕۆژدا TGA بە 924,399 ملیۆن دۆلارەوە، 74,723 ملیۆن دۆلار لە سەرووی ناونجی 849,676ەوە بوو؛ کەواتە گواستنەوەی هەژماری خەزێنە نزیکەی 98.01 درصدی دابەزینی ناوەخنی هەفتەی یەدەگ ڕوون دەکاتەوە.",
+      "نگاویی 4، قەبارەی کڕین: کڕینی نزیکەی 10 ملیار دۆلاری ڕاگەیەندراو هاوتاە لەگەڵ 10,000 ملیۆن دۆلار؛ هەڵچوونی یەک ڕۆژی TGA نزیکەی 7.47 بەرانبەری کۆی کڕینی یەک مانگی بەرنامەکەیە.",
+      "نگاویی 5، نرخ: ڕیپۆی پەڕینەوەی ساڵ لە 4.34 درصددا، نزیکەی 4.34 کەمکردنەوەی 4.15 واتە 0.19 خاڵی بنکەیی لە سەرووی ڕێژەی سوودی یەدەگەوەیە؛ واتە سەرەڕای گەشەی ساڵانەی یەدەگ، بانکەکان بۆ پێدانی قەرەزی یەدەگ لە کۆتایی ساڵدا قەرەبوو دەوێن. ڕێژەی یەدەگ بۆ سەر قەواڵەکان لە خاوەندارێتیدا هەروەها 2,995,713 ÷ 6,474,762 واتە نزیکەی 46.27 درصدە. قازانجی 10 ساڵەی ئەمریکا لە دوا تۆماری ماڵپەڕەکەدا 5.02 درصد و پێوەرەی دۆلار 106.16یە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "گەشەی هاوسەنگنامە لەگەڵ گەشەی نەختینەی بانکی بە یەک مەکە؛ لە نموونەکەی سەرەوەدا کەمتر لە یەک لەسەر پێنجی گەشەی یەک ساڵی هۆکارەکانی دابینکەر گەیشتووەتە یەدەگ.",
+      "ناونجی هەفتانە نوسانەکانی ناوەخنی هەفتە دەشارێتەوە. ڕۆژانی پێدانی باج، یەکلاییکردنەوەی حراجی قەواڵەکان و کۆتایی وەرزی بە جیا بپشکنن، چونکە گرژیی ڕیپۆ بە شێوازێکی گشتی لە هەمان ڕۆژاندا دەردەکەوێت.",
+      "کۆی گشتیی یەدەگ لەوانەیە بەس بێت لە کاتێکدا یەدەگ لەلای نێوەندگیرە سەرەکییەکانەوە کەمە؛ ئەمە هەمان دۆزینەوەی «یەدەگ هێندەش بەس نەبوو»یە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی هۆکارەکانی دابینکەر و گۆڕانی یەدەگت لە یەک خشتە و یەک ڕێکەوتدا هەڵگرتووە.",
+    "ڕێژەی پەڕینەوە هەم بە هەفتانە و هەم بە ساڵانە هەژمار کردووە.",
+    "ژمارەی چوارشەممەت لە تەنیشت ناونجی هەفتەوە داناوە.",
+    "پشکی هەژماری خەزێنە و کاغەزەپارە لە سووڕاندا لە هەڵمژینی یەدەگ جیای کردووەتەوە.",
+    "ڕێژەی ڕیپۆت لەگەڵ ڕێژەی سوودی یەدەگ و سەقفەی مەودای ئامانج بەراورد کردووە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی قەبارەی کۆی هاوسەنگنامە وەک پێوەرێکی ڕاستەوخۆی نەختینەی بانکی.",
+    "پشتگوێخستنی نوسانی هەژماری گشتیی خەزێنە لە ڕۆژانی باج و یەکلاییکردنەوەی قەواڵەکاندا.",
+    "پشت بەستن بە کۆی گشتیی یەدەگ بێ گرنگیدان بە دابەشبوونی لە نێوان نێوەندگیرە گەورەکاندا.",
+    "یەکخستنی کاریگەریی هاوسەنگنامە لەسەر قازانجی قەواڵەکان لەگەڵ کاریگەرییەکەی لەسەر یەدەگ."
+   ],
+   "terms": [
+    [
+     "Reserve Balances",
+     "سپاردەکانی بانکەکان لەلای فیدراڵ ڕەزڤ؛ پاشماوەی هاوپەیمانیی هۆکارەکانی دابینکەر و هەڵمژینی یەدەگ."
+    ],
+    [
+     "Treasury General Account (TGA)",
+     "هەژماری جاریی خەزێنەداریی ئەمریکا لەلای فیدراڵ ڕەزڤ؛ زیادبوونی یەدەگی بانکەکان کەم دەکاتەوە."
+    ],
+    [
+     "Pass-through Ratio",
+     "ڕێژەی گۆڕانی یەدەگ بۆ گۆڕانی هۆکارەکانی دابینکەری یەدەگ لە ماوەیەکدا."
+    ],
+    [
+     "Reserve Management Purchases",
+     "کڕینی سەنەدی کورتخایەنی خەزێنە بۆ ڕاگرتنی یەدەگ لە ئاستێکی بەسدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1587,5 +1765,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:32+00:00"
+  }
  }
 }

@@ -394,6 +394,164 @@
      "خانوادهٔ سنجه‌های افت که حداکثر افت و میانگین افت حالت‌های حدی آن هستند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Concentration Risk and Its Impact on Crypto Portfolio Drawdown",
+   "dek": "An educational guide on quantifying weight, factor, and custodial concentration risk in cryptocurrency portfolios using the Herfindahl index, asset contribution to loss, and the lower bound of maximum drawdown, based on one-year data for Bitcoin, Ethereum, and Solana.",
+   "sections": [
+    {
+     "h": "Context: A year with nearly half the value lost and a centralized theft",
+     "t": [
+      "In the data for December 22, Bitcoin closed at $48,033.77 with a one-year change of -45.8%, Ethereum at $1,546.79 with -48.6%, and Solana at $60.41 with -52.03%. All three assets have also risen together in the last week: 8.41%, 11.99%, and 10.06%. The near-perfect correlation of these figures shows that holding multiple cryptocurrencies is not diversification in itself.",
+      "Concentration is not just in asset weights. According to Chainalysis data, cryptocurrency theft reached a record $10 billion in 2026, and the $6.4 billion Binance hack in October accounted for about 65% of total theft losses this year. Meanwhile, USDT and USDC together hold 85.6% of the $282.86 billion stablecoin supply; meaning the \"cash\" portion of the portfolio is also usually dependent on two issuers."
+     ]
+    },
+    {
+     "h": "Concept: Three layers of concentration risk and the Herfindahl index",
+     "t": [
+      "Concentration risk in a crypto portfolio has three layers: weight concentration (a large share of one asset), factor concentration (all assets depending on a common market factor), and custodial concentration (one exchange, one wallet, or one stablecoin issuer). The second layer is the most hidden: Liu, Tsyvinski, and Wu showed that three factors—market, size, and momentum—explain the cross-sectional expected returns of cryptocurrencies; thus, most assets are effectively a bet on the crypto market factor.",
+      "Weight concentration is measured by the Herfindahl-Hirschman Index (HHI): the sum of the squared weights. Its inverse is the \"effective number of assets.\" The impact of concentration on capital is measured by drawdown, which is the distance of the current value from the historical peak; and maximum drawdown (MDD) is the maximum of this distance over the entire history."
+     ]
+    },
+    {
+     "h": "Research evidence: Common factor, simple diversification, and drawdown metrics",
+     "t": [
+      "Liu and Tsyvinski (2021, Review of Financial Studies) showed that the risk and return of cryptocurrencies differ from stocks, currencies, and precious metals, have strong time-series momentum effects, and investor attention indices predict future returns. Corbet et al. (2018, Economics Letters) also found cryptocurrencies to be relatively isolated from other financial assets; therefore, true diversification comes more from outside the crypto class than from within it.",
+      "DeMiguel, Garlappi, and Uppal (2009) found that none of 14 optimization models across seven datasets consistently outperformed the equal-weight (1/N) rule, because estimation error destroys the gains of optimization. They estimated that for 25 assets, about 3,000 months of data are needed for the mean-variance model to beat 1/N; in a market with the short lifespan of crypto, optimization-based weighting can create hidden concentration.",
+      "Chekhlov, Uryasev, and Zabarankin (2005) introduced the \"Conditional Drawdown\" (CDD) family of metrics, of which maximum drawdown and average drawdown are limiting cases, and Magdon-Ismail and Atiya (2004) linked maximum drawdown to mean return and the Sharpe ratio. The message of both: for a concentrated portfolio, variance is not enough and the path of the drawdown must be controlled separately."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring concentration in three layers",
+     "t": [
+      "Calculate the weighted HHI and the effective number of assets; any asset whose weight is more than half the portfolio effectively defines the portfolio.",
+      "Calculate each asset's contribution to the loss of a bad period; if the loss contribution is greater than the weight contribution, risk concentration is higher than weight concentration.",
+      "Take factor concentration seriously: adding another cryptocurrency to the same market factor does not reduce drawdown.",
+      "Measure custodial concentration separately: the share of assets in each exchange and each stablecoin issuer, and read exchange reserve reports periodically."
+     ]
+    },
+    {
+     "h": "Example using today's data: A 60/25/15 portfolio of Bitcoin, Ethereum, and Solana",
+     "t": [
+      "Step 1, HHI: With hypothetical weights of 0.60, 0.25, and 0.15, the index is 0.445 and the effective number of assets is 2.247; in equal weighting, HHI is 0.3333 and the effective number is 3.",
+      "Step 2, one-month loss and each asset's contribution: With monthly changes of -21.6%, -10.3%, and -14.59%, the portfolio return is -17.72%. Bitcoin's contribution to this loss is 12.96 units, meaning 73.12% of the total loss; while its weight was 60%. Risk concentration is higher than weight concentration.",
+      "Step 3, one-year drawdown: The one-year portfolio return is -47.43% and in equal weighting -48.81%; meaning diversification within the crypto class provided almost no protection. Since the current drawdown from any past level is the lower bound of the maximum drawdown, the MDD of this portfolio in the last year has been at least 47.43%, and recovering it requires 90.22% growth.",
+      "Step 4, custodial concentration: If this entire hypothetical $10,000 portfolio is in one exchange, an event like the hack that caused 65% of the year's theft losses could expose the entire $10,000 simultaneously; splitting between two independent custodial locations limits this amount to $5,000 per location."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "One-year change underestimates the maximum drawdown; for accurate measurement, calculate MDD from the daily series.",
+      "Bitcoin's market share in 2026 has fluctuated between 57.3% and 60.6%; a \"market-cap weighted\" portfolio is effectively a Bitcoin-concentrated portfolio.",
+      "An exchange proof-of-reserves report is only a snapshot of one date and does not eliminate operational and hacking risk. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the HHI and the effective number of assets in the portfolio.",
+    "I have compared each asset's contribution to the loss of the worst recent month with its weight.",
+    "I have measured the maximum drawdown from the daily series, not just periodic returns.",
+    "I have recorded the asset share in each exchange and each stablecoin separately."
+   ],
+   "mistakes": [
+    "Diversifying by adding more cryptocurrencies that all depend on the same market factor.",
+    "Optimizing weights with short data and trusting the output.",
+    "Keeping the entire portfolio in one exchange based on the credibility of reserve reports."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "The sum of the squared weights; its inverse is the effective number of assets in the portfolio."
+    ],
+    [
+     "Maximum Drawdown",
+     "The maximum loss from the historical peak to the next trough in the history of a series."
+    ],
+    [
+     "Conditional Drawdown",
+     "A family of drawdown metrics of which maximum drawdown and average drawdown are limiting cases."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی تەرکیز و کاریگەرییەکەی لەسەر دابەزینی سەرمایەی پۆرتفۆلیۆی کریپتۆ",
+   "dek": "فێربوونی پێوانەییکردنی مەترسیی تەرکیزی کێشی، فاکتەری و هەڵگرتن لە پۆرتفۆلیۆی ڕەمەزدا بە شاخسی هێرفیندال، پشکی زیانی هەر دارایییەک و کەمترین ئاستی زۆرترین دابەزین، لەسەر داتای یەک ساڵی بیتکۆین، ئیتیریۆم و سۆلانا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ساڵێک بە دابەزینێکی نزیک لە نیوەی بەها و دزییەکی تەرکیزپێکراو",
+     "t": [
+      "لە داتای ٢٢ی کانوونی یەکەمدا، بیتکۆین لەسەر ٤٨٠٣٣.٧٧ دۆلار بە گۆڕانکاریی یەک ساڵی -٤٥.٨ کۆتایی پێهاتووە، ئیتیریۆم لەسەر ١٥٤٦.٧٩ دۆلار بە -٤٨.٦ لەسەد و سۆلانا لەسەر ٦٠.٤١ دۆلار بە -٥٢.٠٣ لەسەد داخراون. هەرسێ داراییەکە لە هەفتەی ڕابردووشدا پێکەوە بەرز بوونەتەوە: ٨.٤١، ١١.٩٩ و ١٠.٠٦ لەسەد. هاوئاراستەیی نزیکە تەواوی ئەم ژمارانە دەردەخات کە هەبوونی چەند ڕەمەزدایەک بە تەنها خۆی فرەجۆرکاری نییە.",
+      "تەرکیز تەنها لە کێشی داراییەکاندا نییە. بە پێی داتاکانی Chainalysis، دزیی ڕەمەزدا لە ٢٠٢٦دا گەیشتە پێوانەی ١٠ ملیار دۆلار و هاکی ٦.٤ ملیار دۆلاری Binance لە تشرینی یەکەم نزیکەی ٦٥ لەسەدی کۆی زیانی دزیی ئەمساڵی پێکهێنا. لە هەمان کاتدا USDT و USDC پێکەوە ٨٥.٦ لەسەدی خستنەڕووی ٢٨٢.٨٦ ملیار دۆلاری ئەستڵکۆینەکان پێک دەهێنن؛ واتە بەشی «نەختینه»ی پۆرتفۆلیۆش بە گشتی بە دوو بڵاوکەرەوە بەستراوەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ توێخی مەترسیی تەرکیز و شاخسی هێرفیندال",
+     "t": [
+      "مەترسیی تەرکیز لە پۆرتفۆلیۆی کریپتۆدا سێ توێخی هەیە: تەرکیزی کێشی (پشکی گەورەی داراییەک)، تەرکیزی فاکتەری (پەیوەستبوونی هەموو داراییەکان بە فاکتەرێکی هاوبەشی بازاڕەوە) و تەرکیزی هەڵگرتن (ئاڵوگۆڕگەیەک، جزدانێک یان بڵاوکەرەوەیەکی ئەستڵکۆین). توێخی دووەم شاراوەترینە: Liu، Tsyvinski و Wu نیشنیان دا کە سێ فاکتەری بازاڕ، قەبارە و مۆمێنتۆم، قازانجی چاوەڕوانکراوی بڕگەیی ڕەمەزداکان ڕوون دەکەنەوە؛ کەواتە زۆربەی داراییەکان لە ڕاستیدا مەرجێکن لەسەر فاکتەری بازاڕی ڕەمەزدا.",
+      "تەرکیزی کێشی بە شاخسی هێرفیندال-هیرشمن (HHI) دەپێورێت: کۆی چوارگۆشەی کێشەکان. پێچەوانەکەی «ژمارەی کاریگەری داراییەکان»ە. کاریگەریی تەرکیز لەسەر سەرمایە بە دابەزینی سەرمایە (Drawdown) دەپێورێت، واتە دووریی بەهای ئێستا لە بەرزترین بەهای مێژوویی؛ و زۆرترین دابەزین (MDD) زۆرترین ئەم دوورییەیە لە هەموو مێژوودا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: فاکتەری هاوبەش، فرەجۆرکاریی ساکار و پێوەری دابەزین",
+     "t": [
+      "Liu و Tsyvinski (٢٠٢١، Review of Financial Studies) نیشنیان دا کە مەترسی و قازانجی ڕەمەزداکان لەگەڵ پشک، دراو و فلزە گرانبەهاکان جیاوازە، کاریگەریی مۆمێنتۆمی زنجیرەی کاتیی بەهێزیان هەیە و شاخسەکانی سەرنجی وبەرهێنەران قازانجی داهاتوو پێشبینی دەکەن. Corbet و هاوکارانیش (٢٠١٨، Economics Letters) ڕەمەزداکانیان بەراورد بە داراییە مالییەکانی تر بە ڕێژەیی دابڕاو دۆزییەوە؛ بۆیە فرەجۆرکاریی ڕاستەقینە زیاتر لە دەرەوەی پۆلی ڕەمەزداوە دێت وەک لە ناوەوەی.",
+      "DeMiguel، Garlappi و Uppal (٢٠٠٩) لە ١٤ مۆدێلی باشکردن لەسەر حەوت کۆمەڵە داتا هیچ کامیان بە شێوەیەکی جێگیر باشتر لە بنەمای کێشی یەکسان (1/N) نەدۆزییەوە؛ چون هەڵەی خەمڵاندنی سود، باشکردنەکە لەنادەبات. بە خەمڵاندنی ئەوان، بۆ ٢٥ دارایی نزیکەی ٣٠٠٠ مانگ داتا پێویستە بۆ ئەوەی مۆدێلی تێکڕا-ڤاریانس لە 1/N پێش بکەوێت؛ لە بازاڕێکدا کە تەمەنی کریپتۆ کورتە، کێشکردنی باشکەر دەتوانێت تەرکیزی شاراوە دروست بکات.",
+      "Chekhlov، Uryasev و Zabarankin (٢٠٠٥) خێزانی پێوەری «دابەزینی مەرجی» (CDD)یان ناساند کە زۆرترین دابەزین و تێکڕای دابەزین دۆخە سنورییەکانی ئەون، و Magdon-Ismail و Atiya (٢٠٠٤) زۆرترین دابەزینیان بە قازانجی تێکڕا و ڕێژەی شارپ بەستەوە. پەیامی هەردووکیان: بۆ پۆرتفۆلیۆی تەرکیزپێکراو، ڤاریانس بەس نییە و ڕێڕەوی دابەزین دەبێت بە جیا کۆنتڕۆڵ بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی تەرکیز لە سێ توێخدا",
+     "t": [
+      "HHIی کێشی و ژمارەی کاریگەری داراییەکان هەژمار بکەن؛ هەر داراییەک کە کێشەکەی لە نیوەی پۆرتفۆلیۆ زیاتر بێت، لە ڕاستیدا پۆرتفۆلیۆکە دەناسێنێت.",
+      "پشکی هەر داراییەک لە زیانی ماوەیەکی خراپ هەژمار بکەن؛ ئەگەر پشکی زیان لە پشکی کێش زیاتر بێت، مەترسیی تەرکیز لە تەرکیزی کێش زیاترە.",
+      "تەرکیزی فاکتەری بە هەند وەربگرن: زیادکردنی ڕەمەزدایەکی تر بۆ هەمان فاکتەری بازاڕ، دابەزین کەم ناکاتەوە.",
+      "تەرکیزی هەڵگرتن بە جیا هەڵسەنگێنن: پشکی دارایی لە هەر ئاڵوگۆڕگە و هەر بڵاوکەرەوەیەکی ئەستڵکۆیندا، و ڕاپۆرتی یەدەگی ئاڵوگۆڕگە بە خولی بخوێننەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆرتفۆلیۆی 60/25/15ی بیتکۆین، ئیتیریۆم و سۆلانا",
+     "t": [
+      "نگاومی ١، HHI: بە کێشە خەمڵێنراوەکانی ٠.٦٠، ٠.٢٥ و ٠.١٥، شاخسەکە یەکسانە بە ٠.٤٤٥ و ژمارەی کاریگەری دارایی ٢.٢٤٧ە؛ لە کێشی یەکساندا، HHI یەکسانە بە ٠.٣٣٣٣ و ژمارەی کاریگەر دەبێتە ٣.",
+      "نگاومی ٢، زیانی یەک مانگ و پشکی هەر داراییەک: بە گۆڕانکارییە مانگییەکانی -٢١.٦، -١٠.٣ و -١٤.٥٩ لەسەد، قازانجی پۆرتفۆلیۆ -١٧.٧٢ لەسەدە. پشکی بیتکۆین لەم زیانە ١٢.٩٦ یەکە، واتە ٧٣.١٢ لەسەدی کۆی زیانەکەیە؛ لە کاتێکدا کێشەکەی ٦٠ لەسەد بوو. مەترسیی تەرکیز لە تەرکیزی کێش زیاترە.",
+      "نگاومی ٣، دابەزینی یەک ساڵ: قازانجی یەک ساڵی پۆرتفۆلیۆ -٤٧.٤٣ لەسەدە و لە کێشی یەکساندا -٤٨.٨١ لەسەد؛ واتە فرەجۆرکاری لە ناو پۆلی ڕەمەزدادا نزیکەی هیچ پارێزگارییەکی نەکردووە. چون دابەزینی ئێستا لە هەر ئاستێکی ڕابردوو کەمترین ئاستی زۆرترین دابەزینە، MDDی ئەم پۆرتفۆلیۆیە لە ساڵی ڕابردوودا کەمتر نەبووە لە ٤٧.٤٣ لەسەد و قەرەبووکردنەوەی ٩٠.٢٢ لەسەد گەشەی پێویستە.",
+      "نگاومی ٤، تەرکیزی هەڵگرتن: ئەگەر کۆی ئەم پۆرتفۆلیۆ خەمڵێنراوە ١٠,٠٠٠ دۆلارییە لە ئاڵوگۆڕگەیەکدا بێت، ڕووداوێکی لە جۆری هاک کە ٦٥ لەسەدی زیانی دزیی ساڵی دروست کرد، دەتوانێت کۆی ١٠,٠٠٠ دۆلارەکە لە هەمان کاتدا بخاتە مەترسییەوە؛ دابەشکردن لە نێوان دوو شوێنی هەڵگرتنی سەربەخۆدا، ئەم بڕە بۆ ٥٠٠٠ دۆلار لە هەر شوێنێکدا سنووردار دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "گۆڕانکاریی یەک ساڵ زۆرترین دابەزین بە کەمتری لە واقیع نیشان دەدات؛ بۆ پێوانەکردنی ورد، MDD لە زنجیرەی ڕۆژانە هەژمار بکەن.",
+      "پشکی بازاڕی بیتکۆین لە ٢٠٢٦دا لە نێوان ٥٧.٣ و ٦٠.٦ لەسەدا نوسانی هەبووە؛ پۆرتفۆلیۆی «هاوکیێش لەگەڵ بازاڕ» لە ڕاستیدا پۆرتفۆلیۆیەکی تەرکیزپێکراوە لەسەر بیتکۆین.",
+      "ڕاپۆرتی سەلماندنی یەدەگی ئاڵوگۆڕگە تەنها وێنەیەکی مێژوویەکە و مەترسیی کارپێکردن و هاک لانابات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "HHI و ژمارەی کاریگەری داراییەکانی پۆرتفۆلیۆم هەژمار کردووە.",
+    "پشکی هەر داراییەک لە زیانی خراپترین مانگی ڕابردوودا لەگەڵ کێشەکەی بەراورد کردووە.",
+    "زۆرترین دابەزینم لە زنجیرەی ڕۆژانەدا پێوانە کردووە، نەک تەنها قازانجی خولی.",
+    "پشکی دارایی لە هەر ئاڵوگۆڕگە و هەر ئەستڵکۆینێکدا بە جیا تۆمار کردووە."
+   ],
+   "mistakes": [
+    "فرەجۆرکاری بە زیادکردنی ڕەمەزدای زیاتر کە هەموویان بە پشتبەستوون بە فاکتەرێکی بازاڕ.",
+    "باشکردنی کێشەکان بە داتای کورت و متمانە بە ئەنجامەکەی.",
+    "هەڵگرتنی کۆی پۆرتفۆلیۆ لە ئاڵوگۆڕگەیەکدا بە متمانە بە ڕاپۆرتی یەدەگ."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "کۆی چوارگۆشەی کێشەکان؛ پێچەوانەکەی ژمارەی کاریگەری داراییەکانی پۆرتفۆلیۆیە."
+    ],
+    [
+     "Maximum Drawdown",
+     "زۆرترین دابەزین لە بەرزترین بەهای مێژووییەوە تا کفەی داهاتوو لە مێژووی زنجیرەیەکدا."
+    ],
+    [
+     "Conditional Drawdown",
+     "خێزانی پێوەرەکانی دابەزین کە زۆرترین دابەزین و تێکڕای دابەزین دۆخە سنورییەکانی ئەون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2157,5 +2315,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:56:48+00:00"
+  }
  }
 }

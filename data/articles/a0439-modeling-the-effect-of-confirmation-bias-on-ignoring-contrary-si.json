@@ -428,6 +428,174 @@
      "نسبت احتمال مشاهدهٔ یک سیگنال در صورت درستی فرضیه به احتمال آن در صورت نادرستی فرضیه."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Confirmation Bias on Disregarding Contradictory Signals",
+   "dek": "Teaching the Quantification of Confirmation Bias: Learn how far an analyst's belief deviates from Bayesian belief if the analyst dismisses each contradictory signal with a given probability, and how many additional signals are required to change their view; based on US stock market opposing signals in December 2026.",
+   "sections": [
+    {
+     "h": "A Market, Simultaneous Signals in Two Directions",
+     "t": [
+      "The S&P 500 CAPE ratio on December 11, 2026, was approximately 38.3, more than double its historical average of 17.8. A bearish analyst compares this figure to the peak of 44.2 in December 1999. In the same week, FactSet reported the 12-month forward P/E ratio at 16.9, lower than the 5-year average of 19.7 and the 10-year average of 19.1. One of these two figures tells the story of an expensive market, while the other indicates a cheaper market.",
+      "The Nasdaq-100 closed at 25951.63 on December 14, only about 6 units above its 200-day moving average; the distance between the two moving averages had narrowed from 623 units on December 3 to 451 units on December 7, with reports signaling an approaching \"death cross\". However, the same index closed at 27897.92 on December 21, rising 7.5 percent in a single week.",
+      "The VIX index dropped from 25.40 on December 15 to 17.00 on December 21, and the S&P 500 concluded the week ending December 18 with a 3.33 percent gain at 7301.33, reaching 7349.16 on December 21. For someone who has previously formed a bearish outlook, these signals are \"contradictory\"; the question of this article is what quantitative impact ignoring them has on their belief."
+     ]
+    },
+    {
+     "h": "Confirmation Bias in the Language of Probability",
+     "t": [
+      "Nickerson defines confirmation bias as the biased search for or interpretation of evidence in favor of existing beliefs. In modeling, this definition translates into two mechanisms: contradictory evidence is searched for less frequently, or upon receipt, it is given less weight or ignored entirely.",
+      "In Bayesian updating, posterior odds equal prior odds multiplied by the likelihood ratio of each signal. If the accuracy of each signal is θ, a supportive signal multiplies the odds by θ/(1−θ) and a contradictory signal multiplies them by (1−θ)/θ.",
+      "Pouget, Sauvagnat, and Villeneuve proposed a model in which some traders ignore new evidence inconsistent with their favored hypothesis about the state of the world. In the simplified version of this article, each contradictory signal is discarded with probability q, while supportive signals are always processed; q measures the intensity of the bias."
+     ]
+    },
+    {
+     "h": "Market Evidence: Excess Volatility, Excess Volume, and Disagreement",
+     "t": [
+      "According to Pouget et al., confirmation bias provides a unified explanation for several well-known facts: excess volatility, excess trading volume, and momentum. Analyst earnings forecast data showed that belief updating depends on the sign of past signals and prior beliefs, and at the stock level, when past signals have mixed signs, disagreement is greater.",
+      "Park et al., in a field experiment with responses from 502 investors in one of South Korea's largest stock forums, demonstrated that investors prefer messages supporting their prior beliefs, trade more actively, and expect unjustifiably high returns.",
+      "Implication for Today: A market that simultaneously displays a high CAPE and a forward P/E lower than average is precisely the mixed-sign signal scenario for which Pouget et al.'s research predicts greater disagreement."
+     ]
+    },
+    {
+     "h": "A Three-Stage Framework for Measuring Bias in the Analytical Process",
+     "t": [
+      "Log signals prior to interpretation: Record each data point in a table with columns for direction (supportive or contradictory to the hypothesis) and estimated historical accuracy, before deciding on its weight.",
+      "Calculate the two belief paths: Update belief once with all signals (the Bayesian path) and once with only the signals actually used in your analysis (the operational path). The distance between the two is the magnitude of your bias.",
+      "Estimate personal q: Calculate the ratio of recorded contradictory signals that had no effect on the final decision to total contradictory signals; this is your empirical estimate of q for yourself.",
+      "Pre-write the threshold for changing views: Specify the number of contradictory signals required to push belief below equal probability (half) before viewing the data, and stick to it."
+     ]
+    },
+    {
+     "h": "Bearish Belief Versus Four December 2026 Signals",
+     "t": [
+      "Data: The CAPE ratio is 2.15 times the historical average (a signal supporting the bearish view). The forward P/E is 14.21 percent lower than the 5-year average, VIX has dropped 33.07 percent in six days, and the Nasdaq-100 has risen 7.50 percent from December 14 to 21 (three contradictory signals).",
+      "Step 1, Prior odds: The analyst's hypothetical belief in the bearish regime is 0.7; prior odds are 2.33. The hypothetical accuracy of each signal is 0.6, so its error probability is 0.4. Step 2, Supportive CAPE signal brings the odds to 3.5.",
+      "Step 3, Bayesian path: By processing all three contradictory signals, the odds reach 1.037 and the posterior probability reaches 0.509; belief has practically returned to a neutral state.",
+      "Step 4, Confirmatory path with a hypothetical q of 0.5: The probability of ignoring all three signals is 0.125, and belief in this case remains at 0.778. By processing one signal (probability 0.375), the odds are 2.333 and belief is 0.700; by processing two signals (probability 0.375), odds are 1.556 and belief is 0.609; and by processing all three (probability 0.125), it is 0.509.",
+      "Step 5, Magnitude of bias: The weighted average belief of the biased analyst is 0.652, which is 0.143 higher than the Bayesian belief. Step 6, Threshold for changing views: After one more contradictory signal, the Bayesian odds reach 0.691 and probability reaches 0.409; thus, the Bayesian individual changes their view after 4 contradictory signals, but the biased individual with q equal to 0.5 requires an average of 8 contradictory signals."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The example numbers are hypothetical and serve only to demonstrate the mechanism. In practice, signals are not independent; the VIX drop and Nasdaq-100 growth partially reflect a single event, and counting both doubles the weight of that event. The assumption of independence, whether in the Bayesian path or the confirmatory path, shifts belief excessively.",
+      "There is also the reverse risk: overreacting to every new signal is not confirmation bias, but it is equally costly. The goal is to weight in proportion to signal accuracy, not to automatically accept any data that contradicts the current view.",
+      "Estimating signal accuracy can also be biased in itself; the analyst may assign higher accuracy to supportive signals and introduce bias into the model through another channel. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded all signals prior to interpretation, with direction and estimated accuracy?",
+    "Have you calculated your belief using both all signals and only the used signals?",
+    "Have you estimated your rate of ignoring contradictory signals (q)?",
+    "Have you written down the threshold for changing your view before seeing the data?",
+    "Have you examined the dependency of signals on each other to prevent double-counting a single event?"
+   ],
+   "mistakes": [
+    "Counting only supportive signals and justifying the dismissal of contradictory ones with the phrase \"this time is different\".",
+    "Attributing higher accuracy to indicators that align with the current view.",
+    "Following forums and sources that merely echo the current perspective.",
+    "Determining the threshold for changing views after seeing the data."
+   ],
+   "terms": [
+    [
+     "Confirmation Bias",
+     "The tendency to search for and interpret evidence in favor of existing beliefs while downplaying contradictory evidence."
+    ],
+    [
+     "Posterior Odds",
+     "The ratio of the probability of a hypothesis to the probability of a rival hypothesis after processing new evidence."
+    ],
+    [
+     "Likelihood Ratio",
+     "The ratio of the probability of observing a signal given that the hypothesis is true to the probability given that it is false."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی هەڵاواردنی پەسەندکردن لەسەر پشتگوێخستنی ئاماژە پێچەوانەکان",
+   "dek": "فێرکاریی پێوانەکردنی هەڵاواردنی پەسەندکردن: فێر ببن کە ئەگەر شیکاریکەر هەر ئاماژە پێچەوانەیەک بە ئەگەرێکی دیاریکراو لادبات، باوەڕەکەی چەندە لە باوەڕی بەیزی دوور دەکەوێتەوە و بۆ گۆڕینی تێڕوانین پێویستی بە چەند ئاماژەی ترە؛ لەسەر ئاماژە دژبەرەکانی بازاڕی پشکی ئەمریکا لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بازاڕێک، ئاماژە هاوکاتەکان لە دوو ئاراستەدا",
+     "t": [
+      "ڕێژەی CAPEی پشکی S&P 500 لە 11ی کانوونی یەکەمی 2026 نزیکەی 38.3 بوو؛ زیاتر لە دوو هێندەی تێکڕای مێژوویی 17.8. شیکاریکەری ڕەشبین هەمان ژمارە لەگەڵ لووتکەی 44.2 لە کانوونی یەکەمی 1999 بەراورد دەکات. لە هەمان هەفتەدا FactSet ڕێژەی P/Eی پێشنگری 12 مانگەی بە 16.9 ڕاگەیاند؛ نزمتر لە تێکڕای 5 ساڵەی 19.7 و تێکڕای 10 ساڵەی 19.1. یەکێک لەم دوو ژمارەیە گرانبوون و ئەوی تر هەرزانتربوونی بازاڕ دەگێڕنەوە.",
+      "پشکی Nasdaq-100 لە ڕۆژی 14ی کانوونی یەکەم لە 25951.63 داخرا و تەنها نزیکەی 6 یەکە سەرووی تێکڕای جووڵاوی دووسەد ڕۆژە بوو؛ مەودای نێوان دوو تێکڕای جووڵاو لە 623 یەکە لە 3ی کانوونی یەکەمەوە بۆ 451 یەکە لە 7ی کانوونی یەکەم بچووک ببوەوە و ڕاپۆرتەکان باسیان لە نزیکبوونەوەی «تێپەڕبوونی مەرگ» دەکرد. بەڵام هەمان پشک لە ڕۆژی 21ی کانوونی یەکەم لە 27897.92 داخرا و لە یەک هەفتەدا 7.5 کۆمێنت بەرزبووەوە.",
+      "پشکی VIX لە 25.40 لە 15ی کانوونی یەکەمەوە گەیشتە 17.00 لە 21ی کانوونی یەکەم و S&P 500 هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەمی بە 3.33 درصد گەشە لە 7301.33 تەواو کرد و ڕۆژی 21ی کانوونی یەکەم گەیشتە 7349.16. بۆ کەسێک کە پێشتر تێڕوانینی دابەزینی دروست کردووە، ئەم ئاماژانە «پێچەوانە» ن؛ پرسیاری ئەم وتارە ئەوەیە که پشتگوێخستنیان چ کاریگەرییەکی پێوانەیی لەسەر باوەڕی ئەو هەیە."
+     ]
+    },
+    {
+     "h": "هەڵاواردنی پەسەندکردن بە زمانی ئەگەر",
+     "t": [
+      "Nickeron هەڵاواردنی پەسەندکردن (Confirmation Bias) بە گەڕان یان لێکدانەوەی بەڵگەکان بە شێوازێکی لایەنگرانە لە بەرژەوەندی باوەڕە هەنووکەیییەکان پێناسە دەکات. لە مۆدێلکردندا، ئەم پێناسەیە دەگۆڕدرێت بۆ دوو میکانیزم: بەڵگە پێچەوانەکان کەمتر دەگەڕێن بەدوایاندا، یان دوای وەرگرتن، کێشی کەمتریان دەدرێتێ یان بە تەواوی پشتگوێ دەخرێن.",
+      "لە نوێکردنەوەی بەیزی، هەڵی پاشین (Posterior Odds) یەکسانە بە هەڵی پێشین لێدانی ڕێژەی ڕاستنمایی هەر ئاماژەیەک. ئەگەر وردبینی هەر ئاماژەیەک θ بێت، ئاماژەی هاوڕا هەڵەکە لە θ/(1−θ) و ئاماژە پێچەوانەکەی لە (1−θ)/θ دەدات.",
+      "Pouget، Sauvagnat و Villeneuve مۆدێلێکیان پێشنیار کرد کە تێیدا هەندێک لە مامەڵەکاران بەڵگە نوێیە ناگونجاوەکان لەگەڵ گریمانە پەسەندکراوەکەیان سەبارەت بە بارودۆخی جیهان پشتگوێ دەخەن. لە وەشانە ئاسانکراوەی ئەم وتارەدا، هەر ئاماژەیەکی پێچەوانە بە ئەگەری q لادەبرێت و ئاماژە هاوڕاکان هەمیشە پرۆسیس دەکرێن؛ q تینی هەڵاواردنەکە دەپێوێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی بازاڕ: نوسانی زیادە، قەبارەی زیادە و جیاوازی بۆچوون",
+     "t": [
+      "بە وتەی Pouget و هاوکاران، هەڵاواردنی پەسەندکردن ڕوونکردنەوەیەکی تاک بۆ چەند ڕاستییەکی ناسراو دابین دەکات: نوسانی زیادە، قەبارەی مامەڵەی زیادە و مۆمێنتۆم. داتاکانی پێشبینی قازانجی شیکاریکەران دەرخەری ئەوە بوون کە نوێکردنەوەی باوەڕەکان بە نیشانەی ئاماژەکانی ڕابردوو و باوەڕە پێشینەکانەوە گرێ دراوە و لە ئاستی پشکدا، کاتێک ئاماژەکانی ڕابردوو نیشانەی جیاوازیان هەیە، جیاوازی بۆچوون گەورەترە.",
+      "Park و هاوکاران لە تاقیکردنەوەیەکی مەیدانیدا بە وەڵامی 502 وەبەرهێنەر لە یەکێک لە گەورەترین هۆڵەکانی گفتوگۆی پشکی کۆریای باشووردا پیشانیان دا کە وەبەرهێنەران پەیامە پاڵپشتەکانی باوەڕە پێشینەی خۆیان پەسەند دەکەن، بە شێوازێکی چالاکتر مامەڵە دەکەن و سوودبەخشین لە سەرووی ئاستی شیاوی چاوەڕوانکراو بەدەست دەهێنن.",
+      "دەرئەنجام بۆ ئەمڕۆ: بازاڕێک کە هاوکات CAPEی بەرز و P/Eی پێشنگری نزمتر لە تێکڕا نیشان دەدات، بە وردی هەمان دۆخی ئاماژەکانی خاوەن نیشانەی جیاوازە کە توێژینەوەی Pouget و هاوکاران جیاوازی بۆچوونی زیاتری بۆ پێشبینی دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی سێ قۆناغی پێوانەکردنی هەڵاواردن لە پرۆسەی شیکاریدا",
+     "t": [
+      "تۆمارکردنی ئاماژەکان پێش لێکدانەوە: هەر داتایەک لە خشتەیەکدا بە ستوونی ئاراستە (هاوڕا یان پێچەوانەی گریمانە) و وردبینی مێژوویی خەمڵێنراو تۆمار بکە، پێش ئەوەی لەسەر کێشەکەی بڕیار بدەیت.",
+      "ژماردنی دوو ڕێڕەوی باوەڕ: یەک جار باوەڕەکە بە هەموو ئاماژەکانەوە نوێ بکەرەوە (ڕێڕەوی بەیزی) و یەک جار تەنها بەو ئاماژانەی کە بە ڕاستی لە شیکاریی خۆتدا بەکارەت هێناوە (ڕێڕەوی کرداری). مەودای نێوان ئەم دووانە، قەبارەی هەڵاواردنی تۆیە.",
+      "خەمڵاندنی qی کەسی: ڕێژەی ئاماژە پێچەوانە تۆمارکراوەکان کە لە بڕیاری کۆتاییدا هیچ کاریگەرییەکیان نەبووە بەسەر کۆی ئاماژە پێچەوانەکاندا بژمێرە؛ ئەمە خەمڵاندنی ئەزموونیی q بۆ خودی خۆتە.",
+      "ئاستەنگی گۆڕینی تێڕوانین پێشوەختە بنووسە: ژمارەی ئاماژە پێچەوانە کە دەبێت باوەڕەکە بۆ خوارەوەی ئەگەری یەکسان (نیوە) ببات، پێش بینینی داتاکان دیاری بکە و پابەند بە پێوەی بمێنەوە."
+     ]
+    },
+    {
+     "h": "باوەڕی دابەزین بەرانبەر بە چوار ئاماژەکەی کانوونی یەکەمی 2026",
+     "t": [
+      "داتاکان: ڕێژەی CAPE بۆ تێکڕای مێژوویی 2.15 هێندەیە (ئاماژەی هاوڕای دیدی دابەزین). P/Eی پێشنگر 14.21 درصد نزمتر لە تێکڕای 5 ساڵەیە، VIX لە شەش ڕۆژدا 33.07 درصد دابەزیوە و Nasdaq-100 لە 14 تا 21ی کانوونی یەکەم 7.50 درصد بەرز بووەتەوە (سێ ئاماژەی پێچەوانە).",
+      "گامی 1، هەڵی پێشین: باوەڕی گریمانەیی شیکاریکەر بۆ ڕێژیمی دابەزین 0.7ە؛ هەڵی پێشین 2.33. وردبینی گریمانەیی هەر ئاماژەیەک 0.6ە، کەواتە ئەگەری هەڵەکەی 0.4. گامی 2، ئاماژەی هاوڕای CAPE هەڵەکە دەگەیەنێتە 3.5.",
+      "گامی 3، ڕێڕەوی بەیزی: بە پرۆسیسکردنی هەرسێ ئاماژە پێچەوانەکە، هەڵەکە دەگەڕێتەوە بۆ 1.037 و ئەگەری پاشین بۆ 0.509؛ باوەڕ لە پراکتیکدا گەڕاوەتەوە بۆ دۆخی بێلایەن.",
+      "گامی 4، ڕێڕەوی پەسەندکردن با qی گریمانەیی 0.5: ئەگەری پشتگوێخستنی هەرسێ ئاماژەکە 0.125ە و باوەڕ لەم دۆخەدا لە 0.778 دەمێنێتەوە. بە پرۆسیسکردنی یەک ئاماژە (ئەگەری 0.375) هەڵە 2.333 و باوەڕ 0.700ە؛ بە پرۆسیسکردنی دوو ئاماژە (ئەگەری 0.375) هەڵە 1.556 و باوەڕ 0.609؛ و بە پرۆسیسکردنی هەرسێکیان (ئەگەری 0.125) هەمان 0.509.",
+      "گامی 5، قەبارەی هەڵاواردن: تێکڕای کێشکراوی باوەڕی شیکاریکەری لایەنگر 0.652یە، واتە 0.143 بەرزتر لە باوەڕی بەیزی. گامی 6، ئاستەنگی گۆڕینی تێڕوانین: دوای ئاماژەیەکی پێچەوانەی تر، هەڵی بەیزی دەگاتە 0.691 و ئەگەر دەگاتە 0.409؛ کەواتە کەسی بەیزی دوای 4 ئاماژەی پێچەوانە تێڕوانینەکە دەگۆڕێت، بەڵام کەسی لایەنگر با qی یەکسان بە 0.5 بە تێکڕایی پێویستی بە 8 ئاماژەی پێچەوانە هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "ژمارەکانی نموونەکە گریمانەیین و تەنها میکانیزمەکە نیشان دەدەن. لە پراکتیکدا ئاماژەکان سەربەخۆ نین؛ دابەزینی VIX و گەشەی Nasdaq-100 تا ڕادەیەک ڕووداوێکی یەکگرتوو ڕەنگ دەدەنەوە و ژماردنی هەردووکیان، کێشی ئەو ڕووداوە دوو هێندە دەکاتەوە. خەمڵاندنی سەربەخۆیی، چ لە ڕێڕەوی بەیزی و چ لە ڕێڕەوی پەسەندکردندا، باوەڕەکە زیاتر لە پێویست دەجووڵێنێت.",
+      "مەترسی پێچەوانەش بوونی هەیە: کاردانەوەی زیاد لە پێویست بۆ هەر ئاماژەیەکی نوێ، هەڵاواردنی پەسەندکردن نییە بەڵام بە هەمان شێوە تێچووی هەیە. ئامانج، کێشکردنی گونجاو لەگەڵ وردبینی ئاماژەکەیە، نه وەرگرتنی خۆکارانەی هەر داتایەک کە دژ بێت لەگەڵ دیدگای هەنووکەیی.",
+      "خەمڵاندنی وردبینی ئاماژەکانیش دەکرێت خۆی لایەنگرانە بێت؛ شیکاریکەر ڕەنگە وردبینییەکی بەرزتر بداتە ئاماژە هاوڕاکان و هەڵاواردن لە ڕێڕەوێکی ترەوە بخاتە ناو مۆدێلەکەوە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو ئاماژەکانت پێش لێکدانەوە، بە ئاراستە و وردبینی خەمڵێنراوەوە تۆمار کردووە؟",
+    "باوەڕی خۆت هەم بە هەموو ئاماژەکان و هەم بە ئاماژە بەکارهاتووەکانەوە هەژمار کردووە؟",
+    "ڕێژەی پشتگوێخستنی ئاماژە پێچەوانەکان (q)ی خۆت خەمڵاندووە؟",
+    "ئاستەنگی گۆڕینی تێڕوانینت پێش بینینی داتاکان نووسیوە؟",
+    "پەیوەستبوونی ئاماژەکانت بە یەکدییەوە تاوتوێ کردووە تاوەکو ڕووداوێک دوو جار نەژمێردرێت؟"
+   ],
+   "mistakes": [
+    "ژماردنی تەنها ئاماژە هاوڕاکان و پاساوێنەوەی لابردنی ئاماژە پێچەوانەکان بە دەستەواژەی «ئەمجارە جیاوازە».",
+    "نیشدانی وردبینی زیاتر بەو ئاماژانەی کە لەگەڵ دیدگای هەنووکەییدا هاوڕان.",
+    "دوورکەوتنەوە لەو ئەنجوومەن و سەرچاوەیانەی کە تەنها دیدگای هەنووکەیی دووپات دەکەنەوە.",
+    "دیاریکردنی ئاستەنگی گۆڕینی تێڕوانین دوای بینینی داتاکان."
+   ],
+   "terms": [
+    [
+     "Confirmation Bias",
+     "ئارەزووی گەڕان و لێکدانەوەی بەڵگەکان لە بەرژەوەندی باوەڕە هەنووکەیییەکان و کەمکردنەوەی کێشی بەڵگە پێچەوانەکان."
+    ],
+    [
+     "Posterior Odds",
+     "ڕێژەی ئەگەری گریمانەیەک بەسەر ئەگەری گریمانەی ڕکابەردا دوای پرۆسیسکردنی بەڵگە نوێیەکان."
+    ],
+    [
+     "Likelihood Ratio",
+     "ڕێژەی ئەگەری بینینی ئاماژەیەک لە حاڵەتی ڕاستبوونی گریمانەدا بۆ ئەگەری ئەو لە حاڵەتی نادروستی گریمانەکەدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2144,5 +2312,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:50:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:06+00:00"
+  }
  }
 }

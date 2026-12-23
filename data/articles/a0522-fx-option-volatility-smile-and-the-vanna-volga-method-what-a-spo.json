@@ -407,6 +407,97 @@
      "حساسیت وگا به تغییر خود نوسان؛ ریسکی که عمدتاً با باترفلای پوشش داده می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Currency Option Volatility Smile and the Vanna-Volga Method: What the Spot Market Trader Needs to Know",
+   "dek": "Learn how the implied volatility smile in currency options is constructed from three reference rates: ATM, Risk Reversal, and Butterfly; how the Vanna-Volga method translates these three prices into hedging costs; and what a spot market trader can and should not infer from this information.",
+   "sections": [
+    {
+     "h": "Context: JPY in the Intervention Zone and the USD/JPY Negative Skew",
+     "t": [
+      "The USD/JPY currency pair has returned this week to a range that previously triggered currency intervention: the Yen fell below 162 against the Dollar, while in the previous round, Japan and the US had coordinated to purchase over 15 trillion Yen (approximately 96 billion USD). Simultaneously, the Bank of Japan raised the policy rate from 1.25% to 1.50%, a decision made by a 7 to 2 vote.",
+      "According to site data, USD/JPY closed at 161.684 on 2026-12-22 and rose 1.64% in one month; EUR/USD was 1.069 on the same day, with a one-year change of -9.14%. In the options market, the one-month ATM implied volatility for USD/JPY is reported at 5.89 and the one-month 25-delta Risk Reversal at -1.59; for EUR/USD, these two figures are 6.05 and -0.87.",
+      "A negative Risk Reversal means that Dollar put options (Yen calls) are trading more expensively than their equidistant call options. A spot market trader may never buy an option, but this figure indicates which side of the move professional hedgers are willing to pay a premium for; the subject of this article is constructing a smile from these prices and translating it into dollar costs using the Vanna-Volga method."
+     ]
+    },
+    {
+     "h": "Concept: The Three Smile Reference Rates and the Vanna-Volga Logic",
+     "t": [
+      "The Garman-Kohlhagen model in 1983 adapted the Black-Scholes model for currency options with two domestic and foreign interest rates, but it assumes a constant volatility for all strike prices. In practice, implied volatility changes with the strike price, creating a shape resembling a smile or a skewed smile (Skew).",
+      "The currency market quotes the smile not by strike price, but by delta and with three reference rates: ATM volatility, Risk Reversal (RR), and Butterfly (BF) at 25 delta.",
+      "Risk Reversal: The difference between the volatility of a 25-delta call option and a 25-delta put option; its sign indicates the direction of the skew.",
+      "Butterfly: The average volatility of the two 25-delta wings minus the ATM volatility; it indicates the curvature of the smile and the thickness of the tails.",
+      "From these two definitions, the 25-delta call volatility equals ATM plus BF plus half of RR, and the 25-delta put volatility equals ATM plus BF minus half of RR.",
+      "The Vanna-Volga method is a technique for pricing first-generation exotic options in the currency market. Vanna is the sensitivity of Vega to the spot rate, and Volga is the sensitivity of Vega to volatility itself. The logic of the method is: first, calculate the price with constant ATM volatility, then add the cost of hedging the Vanna and Volga of that option using a portfolio of ATM, RR, and BF to the market price; because RR primarily carries Vanna risk and BF primarily carries Volga risk."
+     ]
+    },
+    {
+     "h": "Research Evidence: What the Currency Smile Prices",
+     "t": [
+      "Bates, in a study of the German Mark options during the 1984 to 1991 period, showed that a stochastic volatility model alone cannot explain the evidence of the 'volatility smile,' i.e., the excess implied kurtosis, except with parameters that are inconsistent with the time-series behavior of implied volatility; in other words, the market prices sudden currency rate jumps.",
+      "Castagna and Mercurio explained in 2007 that Vanna-Volga is a common approach for constructing the implied volatility curve in the options market and provided theoretical and practical support for it; it is this simplicity that has made this method a daily tool for currency trading desks.",
+      "Brunnermeier, Nagel, and Pedersen showed that currency rate changes between high-yield and low-yield currencies have negative skewness, and this skewness is related to the sudden unwinding of carry trades during periods of declining risk appetite and funding liquidity; carry losses make future crash risk less likely but more expensive. Fahri et al. also reported that after the autumn of 2008, currency smiles became clearly asymmetric, and disaster risk explains more than one-third of the currency risk premium."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Three Option Rates to Spot Market Reading",
+     "t": [
+      "Read the skew term structure: In USD/JPY, the one-week Risk Reversal is -1.32, one-month is -1.59, and one-year is -0.54; hedging demand is concentrated in short maturities, meaning the market prices the risk of a near-term event higher than long-term risk.",
+      "Place the ATM volatility term structure alongside it: The one-week USD/JPY volatility is 4 and the one-year is 7.93; an upward-sloping curve combined with a short-term negative skew means current spot rate calm is accompanied by fear of a one-sided jump.",
+      "Consider change more important than level: The number inside the parenthesis in the table is the daily change in Risk Reversal; for example, the one-week USD/JPY skew has become less steep with a +0.23 change.",
+      "Obtain the Butterfly from a broker or data platform; without it, only the direction of the skew is known, not the thickness of the tails, and the Vanna-Volga method remains incomplete.",
+      "For the spot trader, the practical application of Vanna-Volga is to understand why known barrier levels and intervention limits are priced more expensively in the options market than in a simple model; this price is the cost of hedging Vanna and Volga, not a directional forecast."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: 25-Delta Volatility and Vanna-Volga Cost for One-Month USD/JPY",
+     "t": [
+      "Step one, constructing the two wings of the smile: The one-month ATM is 5.89 and RR is -1.59. Since the source table lacks a Butterfly, we assume BF to be 0.20 volatility units. The 25-delta call volatility becomes 5.295 and the 25-delta put volatility becomes 6.885; the difference between the two is again -1.59, which confirms the accuracy of the calculation.",
+      "Step two, comparison with EUR/USD with the same assumed BF: The call wing is 5.815 and the put wing is 6.685. The put wing premium relative to ATM in EUR/USD is 0.635 and in USD/JPY is 0.995 volatility units; the ratio of put wing volatility to ATM in USD/JPY is 1.169 and in EUR/USD is 1.105, meaning the relative cost of hedging a Dollar decline against the Yen is about 16.9% higher than ATM.",
+      "Step three, ATM Vega for a hypothetical contract principal of 1,000,000 USD and a one-month maturity: Approximating Vega ≈ Principal × 0.3989 × square root of time, and the square root of one-twelfth of a year being 0.2887, Vega for each one unit of volatility is approximately 1151.62 USD (discount rate ignored for simplicity).",
+      "Step four, Vanna-Volga adjustment: Assume a hypothetical barrier option needs 0.5 units of RR and 0.8 units of BF (in terms of Vega) to neutralize its Vanna and Volga. The price adjustment relative to the constant volatility model is approximately Vega × (0.5 × RR + 0.8 × BF), which reaches -731.28 USD; meaning the current market smile makes this hypothetical structure about 731.28 USD cheaper than the flat Black-Scholes price, because the negative skew outweighs the curvature."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Conventions are not identical: In some pairs, delta is quoted with premium-adjusted and based on the forward rate, and the Risk Reversal sign is sometimes reported based on the base currency and sometimes on the counter currency; a mistake in this convention changes the 25-delta wing strike price and the direction of interpretation.",
+      "The Vanna-Volga method is a practical approximation, not a complete arbitrage-free model; in far-out wings and barrier options near the barrier, simple weighting can yield noticeable error, and desks usually adjust it with survival probability or local-stochastic volatility models.",
+      "Negative skew is not a directional forecast; it represents the price of insurance and can persist for months, and according to evidence, can become even more expensive after carry losses. No number in this article is a trade signal or price target. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check the delta convention (spot or forward, with or without premium adjustment) and the Risk Reversal sign before interpreting.",
+    "Take the three rates ATM, RR, and BF for the same maturity and from the same source and time.",
+    "Read the skew term structure alongside the ATM term structure.",
+    "Consider the daily change in Risk Reversal more important than its absolute level.",
+    "Compare the Vanna-Volga output with the broker's quoted price and explain the discrepancy."
+   ],
+   "mistakes": [
+    "Reading a negative Risk Reversal as a definitive signal of a spot rate crash.",
+    "Constructing smile wings without a Butterfly and drawing conclusions about tail thickness.",
+    "Equating implied volatility with realized volatility and ignoring the volatility risk premium.",
+    "Using Vanna-Volga for very far-out-of-the-money options without testing its error."
+   ],
+   "terms": [
+    [
+     "Risk Reversal",
+     "The difference between the implied volatility of a call option and a put option with equal delta; a measure of smile skew."
+    ],
+    [
+     "Butterfly",
+     "The average volatility of two equal-delta wings minus ATM volatility; a measure of curvature and tail thickness."
+    ],
+    [
+     "Vanna",
+     "Vega sensitivity to changes in the spot rate; a risk primarily hedged with Risk Reversal."
+    ],
+    [
+     "Volga",
+     "Vega sensitivity to changes in volatility itself; a risk primarily hedged with Butterfly."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1613,5 +1704,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:33+00:00"
+  }
  }
 }

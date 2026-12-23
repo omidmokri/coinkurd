@@ -383,6 +383,174 @@
      "بخش از پیش قابل‌مشاهدهٔ بازده مورد انتظار، جدا از تغییر قیمت."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on Term Premium signals",
+   "dek": "A theoretical and practical guide for converting Term Premium estimates into testable signals for duration timing, curve slope, and carry; with a numerical decomposition of the 10-year yield in December 2026 and an assessment of model uncertainty.",
+   "sections": [
+    {
+     "h": "Context: 5% yield and three different estimates of term premium",
+     "t": [
+      "The U.S. 10-year Treasury yield closed at 5.06% on December 1. The Kim-Wright estimate of the 10-year term premium was 0.8733% on November 27, the San Francisco Fed model showed it at 1.30 percentage points, and the ACM estimate, according to a June report, was about 60 basis points; meaning three models, approximately 0.6, 0.9, and 1.3 percentage points for one concept.",
+      "Following the Federal Reserve's interest rate hike to the 4.00%–4.25% range, futures contracts priced in an average rate of 4.64% by June 2027 against the current 4.14%. The 10-year yield was 4.98% on December 18 and the 2-year was 4.81%, and site data recorded the December 21 close at 5.02%.",
+      "“The interest rate is the price of patience. When patience is cheap, everything gets expensive; when patience is expensive, we find out what was truly worth something.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: What is term premium and why is it a signal",
+     "t": [
+      "Long-term yield can be decomposed into two components: the average of expected short-term rates over the life of the bond and the term premium, which is the compensation an investor requires for accepting duration risk instead of rolling over short-term bonds. The second component is not directly observable and is only estimated via models.",
+      "The ACM model performs time-series and cross-sectional pricing of the rate structure using linear regressions, and specification tests favor a model with 5 principal components of yields. The Kim-Wright model is a three-factor, arbitrage-free model that attributed a large portion of the decline in long-term yields after mid-2004 to a drop in term premium.",
+      "The trading logic is simple: if the term premium is high, the expected excess return of holding long-term bonds relative to short-term bonds is also higher; but this is an \"expectation\" and comes with duration risk, not a guaranteed profit."
+     ]
+    },
+    {
+     "h": "Research evidence: Debt supply, carry, and excess return forecasting",
+     "t": [
+      "Greenwood and Vayanos showed that the ratio of maturity-weighted debt to GDP, after controlling for the short-term rate, has a positive relationship with bond yields and future returns; this effect is stronger for longer-term bonds and intensifies after periods when arbitrageurs have incurred losses. Its mechanism is the change in the price of duration risk.",
+      "Cochrane et al. decomposed the expected return of each asset into \"carry\" and expected price appreciation, showing that carry in U.S. Treasuries, global bonds, and other assets predicts returns cross-sectionally and in time series; however, carry strategies are usually exposed to global recession risk, liquidity, and volatility.",
+      "A version of the Kim-Wright model that also incorporates inflation data showed that about two-thirds of the decline in nominal term premium was due to a drop in real term premium. Today, the real yield of 10-year inflation-indexed bonds is 2.90% against a nominal yield of 5.01%, and the breakeven inflation rate is reported at 2.11%; therefore, the signal must also be decomposed into real and inflation components."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three families of term premium-based strategies",
+     "t": [
+      "Duration timing: Convert the deviation of the term premium from its long-term average into a Z-score and adjust the portfolio duration within a predetermined range, proportional to this score; both the signal level and the duration cap must be determined before testing.",
+      "Curve slope: When a large portion of the long-term yield change is from the term premium and not from rate expectations, a slope trade (steepener or flattener) with neutral duration reduces rate-level risk and takes a more direct position on the term premium.",
+      "Carry and roll-down: The difference between the long-term bond yield and the short-term funding rate is the observable part of the expected return and can confirm or reject the term premium signal.",
+      "Cross-asset monitoring: A higher term premium also raises the discount rate for long-term equity cash flows. The S&P 500 index closed at 7349.16 points on December 21 and grew 5.22% in one week; the divergence between equity growth and high term premium is a sign that must be examined in cross-asset testing.",
+      "Since model estimates differ by up to about 0.7 percentage points, construct the signal using the average of several models or only with the direction shared by all of them."
+     ]
+    },
+    {
+     "h": "Example on today's data: Yield decomposition and signal size",
+     "t": [
+      "Step 1: In the San Francisco Fed model, the observed yield of 5.05% minus the expected average overnight rate of 3.75% gives a term premium of 1.30 percentage points, which is 25.74% of the total yield. In the Kim-Wright model, the fitted yield of 4.9560% minus the 0.8733% premium leaves about 4.08% for short-term rate expectations.",
+      "Step 2: In one year, the yield rose from 4.17% to 5.05%, an increase of 0.88 units; the term premium rose from 1.15 to 1.30, an increase of 0.15 units. Thus, only 17.05% of the yield increase was from the term premium, and 0.73 units came from short-term rate expectations. The main signal of 2026 was monetary policy expectations, not risk compensation.",
+      "Step 3, hypothetical signal score: If we assume the historical average of the term premium is 0.5 and its standard deviation is 0.6 percentage points, the current Z-score is 1.33; meaning the premium is higher than usual, but not in the extreme zone.",
+      "Step 4, sensitivity and carry: With a hypothetical duration of 8 for a hypothetical $100,000 portfolio, a 0.15-unit decrease in the term premium, assuming expectations remain constant, provides about a 1.2% or $1,200 price gain. The annual carry is equal to the 5.02% yield minus the midpoint of the policy range, i.e., 4.125%, which is 0.895 percentage points per year or 0.075 units per month. The same calculation in the opposite direction shows the loss from an increase in the premium."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Term premium is a model-based variable, and estimates differ by up to 0.7 percentage points across models; a signal that exists in only one model may be a model error.",
+      "Carry strategies are vulnerable during periods of global recession, liquidity shortages, and volatility spikes; determine position size based on the worst-case rate shift scenario, not the average.",
+      "Changes in monetary policy can shift the expectation component so much that the term premium signal becomes ineffective; just as in the past year, most of the yield increase came from rate expectations. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have read the term premium from at least two independent models.",
+    "I have decomposed the yield change into the expectation component and the premium component.",
+    "I have determined the mean and standard deviation of the signal on past data before testing.",
+    "I have calculated carry and roll-down separately.",
+    "I have measured the portfolio's sensitivity to premium shifts using duration."
+   ],
+   "mistakes": [
+    "Equating yield increases with term premium increases.",
+    "Relying on a single model and ignoring the difference in estimates.",
+    "Forgetting bond supply risk, which changes the price of duration risk.",
+    "Failing to separate the real and inflation components of the term premium."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "Additional compensation for holding long-term bonds relative to rolling over short-term bonds."
+    ],
+    [
+     "ACM Model",
+     "A rate structure model using linear regressions that estimates the term premium."
+    ],
+    [
+     "Carry",
+     "The pre-observable part of the expected return, separate from price changes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای ئاماژەکانی Term Premium",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ گۆڕینی خەمڵاندنەکانی «سەرەی کات» (Term Premium) بۆ ئاماژەی تاقیکردنەوە لە کاتی دیاریکردنی ماوە (Duration)، لێژیی چەماوە و هەڵگرتن؛ لەگەڵ شیکاریی ژمارەیی بۆ قازانجی ١٠ ساڵە لە کانوونی یەکەمی ٢٠٢٦ و پێوانی نادڵنیایی مۆدێلەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی ٥٪ و سێ خەمڵاندنی جیاواز بۆ سەرەی کات",
+     "t": [
+      "قازانجی قەواڵە ١٠ ساڵییەکانی ئەمریکا لە ١ی کانوونی یەکەم لەسەر ٥.٠٦٪ داخرا. خەمڵاندنی کیم-ڕایت بۆ سەرەی کاتی ١٠ ساڵە لە ٢٧ی تشرینی دووەم ٠.٨٧٣٣٪ بوو، مۆدێلی بانکی فیدراڵی سانفرانسیسکۆ ئەو ڕێژەیەی بە ١.٣٠ یەکەی سەدی نیشان دەدا و خەمڵاندنی ACM بەپێی ڕاپۆرتێکی حوزەیران نزیکەی ٦٠ خاڵی بنەڕەتی بوو؛ واتە سێ مۆدێل، نزیکەی ٠.٦، ٠.٩ و ١.٣ یەکەی سەدی بۆ یەک چەمک.",
+      "دوای بەرزکردنەوەی ڕێژەی سوودی بانکی فیدراڵی بۆ مەودای ٤.٠٠ بۆ ٤.٢٥٪، گرێبەستەکانی داهاتوو تێکڕای ڕێژەی ٤.٦٤٪-یان تا حوزەیرانی ٢٠٢٧ لە بەرامبەر ٤.١٤٪-ی ئێستا نرخاند. قازانجی ١٠ ساڵە لە ١٨ی کانوونی یەکەم ٤.٩٨٪ و ٢ ساڵە ٤.٨١٪ بوو و داتاکانی ماڵپەڕەکە داخستنی ٢١ی کانوونی یەکەمیان بە ٥.٠٢٪ تۆمار کردووە.",
+      "«ڕێژەی سوود نرخی ئارامگرتنە. کە ئارامی هەرزان بوو هەموو شت گران دەبێت، و کە ئارامی گران بوو دەردەکەوێت چی بە ڕاستی بەهای هەبووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: سەرەی کات چییە و بۆچی ئاماژەیە",
+     "t": [
+      "قازانجی درێژخایەن دەکرێت بۆ دوو بەش دابەش بکرێت: تێکڕای ڕێژە کورتخایەنە چاوەڕوانکراوەکان لە درێژایی تەمەنی قەواڵەکان و سەرەی کات (Term Premium)، واتە ئەو قەرەبووەی وەبەرهێنەر بۆ قبوڵکردنی مەترسیی ماوە (Duration) لە جیاتی نوێکردنەوەی بەردەوامی قەواڵە کورتخایەنەکان داوای دەکات. بەشی دووەم ڕاستەوخۆ نابینرێت و تەنها بە مۆدێل دەخەمڵێنرێت.",
+      "مۆدێلی ACM نرخاندنی زنجیرەی کاتی و بڕگەیی پێکهاتەی ڕێژەکان بە ڕێگرێسۆنی هێڵی ئەنجام دەدات و تاقیکردنەوەکانی دیاریکردن، مۆدێلێکی بە ٥ پێکهاتەی سەرەکیی قازانجەکان پەسەند دەکەن. مۆدێلی کیم-ڕایت مۆدێلێکی سێ-عامیلی و بێ ئاربیتراژە کە بەشێکی گەورەی دابەزینی قازانجە درێژخایەنەکانی دوای ناوەڕاستی ٢٠٠٤-ی بۆ دابەزینی سەرەی کات گەڕاندەوە.",
+      "لۆژیکی مامەڵەکردن سادەیە: ئەگەر سەرەی کات بەرز بێت، قازانجی زیادەی چاوەڕوانکراوی هەڵگرتنی قەواڵە درێژخایەنەکان بەراورد بە قەواڵە کورتخایەنەکان زیاترە؛ بەڵام ئەمە «چاوەڕوانی»یە و لەگەڵ مەترسیی ماوە (Duration) دایە، نەک قازانجی مسۆگەر."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: خستنەڕووی قەرز، هەڵگرتن و پێشبینیکردنی قازانجی زیادە",
+     "t": [
+      "گرینوود و وایانۆس نیشانیان دا ڕێژەی قەرز بە کێشکردن لەگەڵ وادەی کۆتایی بە بەرهەمی ناوخۆیی، دوای کۆنتڕۆڵکردنی ڕێژەی کورتخایەن، لەگەڵ قازانجی قەواڵەکان و قازانجەکانی داهاتوو پەیوەندیی ئەرێنیی هەیە؛ ئەم کاریگەرییە بۆ قەواڵە درێژترەکان بەهێزترە و دوای ئەو ماوانەی کە ئاربیتراژگەرەکان زیانیان کردووە، توندتر دەبێت. میکانیزمەکەی گۆڕانی نرخی مەترسیی ماوەیە.",
+      "کویجن و هاوکارانی قازانجی چاوەڕوانکراوی هەر سەرمایەیەک بۆ «هەڵگرتن» (carry) و بەرزبوونەوەی نرخی چاوەڕوانکراو دابەش کرد و نیشانیان دا هەڵگرتن لە قەواڵەکانی خەزێنەی ئەمریکا، قەواڵە جیهانییەکان و سەرمایەکانی تر، قازانج بە شێوەی بڕگەیی و زنجیرەی کاتی پێشبینی دەکات؛ بەڵام ستراتیژییەکانی هەڵگرتن بەزۆری لە بەرامبەر مەترسیی پاشەکشەی جیهانی، نەقدینەیی و گۆڕانکارییدا لاوازن.",
+      "وەشانێکی مۆدێلی کیم-ڕایت کە داتای هەڵاوسانیش دەخاتە ناوەوە نیشانی دا نزیکەی دوو لەسەر سێی دابەزینی سەرەی کاتی ناوی (Nominal) لە دابەزینی سەرەی کاتی ڕاستەقینە بووە. ئەمڕۆش قازانجی ڕاستەقینەی قەواڵە ١٠ ساڵییەکان بەپێی هەڵاوسان ٢.٩٠٪-ە لە بەرامبەر قازانجی ناوی ٥.٠١٪ و ڕێژەی سەربەسەری هەڵاوسان ٢.١١٪ ڕاگەیەندراوە؛ کەواتە ئاماژەکە دەبێت بۆ بەشی ڕاستەقینە و هەڵاوسانیش دابەش بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ خێزانی ستراتیژی لەسەر بنەمای سەرەی کات",
+     "t": [
+      "دیاریکردنی ماوە (Duration Timing): لادانی سەرەی کات لە تێکڕای درێژخایەنی خۆی بۆ نمرەی ستاندارد بگۆڕە و ماوەی سەبەتەی قەواڵەکان لە مەودایەکی پێشوەختە دیاریکراودا، بەپێی ئەم نمرەیە ڕێک بخە؛ هەم ئاستی ئاماژە و هەم سەقفی ماوە دەبێت پێش تاقیکردنەوە دیاری بکرێت.",
+      "لێژیی چەماوە: کاتێک بەشێکی گەورەی گۆڕانی قازانجی درێژخایەن لە سەرەی کاتدایە و نەک لە چاوەڕوانیی ڕێژە، مامەڵەی لێژی (steepener یان flattener) بە ماوەی بێلایەن، مەترسیی ئاستی ڕێژە کەم دەکاتەوە و ڕاستەوخۆتر لەسەر سەرەی کات هەڵوێست وەردەگرێت.",
+      "هەڵگرتن و خولانەوە: جیاوازیی قازانجی قەواڵە درێژخایەنەکان و ڕێژەی دابینکردنی دارایی کورتخایەن، بەشی بینراوی قازانجی چاوەڕوانکراوە و دەتوانێت ئاماژەی سەرەی کات پشتڕاست یان ڕەت بکاتەوە.",
+      "چاودێریی نێوان سەرمایەکان: سەرەی کاتی بەرزتر ڕێژەی دابەزینی (Discount rate) ڕۆیشتنی نەختینەیی درێژخایەنی پشکەکانیش بەرز دەکاتەوە. پێنوێنی S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ خاڵ داخرا و لە یەک هەفتەدا ٥.٢٢٪ گەشەی کرد؛ جیاوازیی نێوان گەشەی پشکەکان و سەرەی کاتی بەرز، نیشانەیەکە کە دەبێت لە تاقیکردنەوەی نێوان سەرمایەکاندا لێکۆڵینەوەی بۆ بکرێت.",
+      "چونکە خەمڵاندنی مۆدێلەکان تا نزیکەی ٠.٧ یەکەی سەدی جیاوازییان هەیە، ئاماژەکە بە تێکڕای چەند مۆدێل یان تەنها بە ئاراستەی هاوتای هەموویان دروست بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکاریی قازانج و قەبارەی ئاماژە",
+     "t": [
+      "هەنگاوی ١: لە مۆدێلی بانکی فیدراڵی سانفرانسیسکۆ، قازانجی بینراوی ٥.٠٥٪ کەمکردنەوەی تێکڕای ڕێژەی شەوانەی چاوەڕوانکراوی ٣.٧٥٪، سەرەی کاتی ١.٣٠ یەکەی سەدی دەدات کە ٢٥.٧٤٪-ی کۆی قازانجەکەیە. لە مۆدێلی کیم-ڕایت، قازانجی ڕێکخراوی ٤.٩٥٦٠٪ کەمکردنەوەی سەرەی ٠.٨٧٣٣٪، نزیکەی ٤.٠٨٪ بۆ چاوەڕوانیی ڕێژە کورتەکان دەهێڵێتەوە.",
+      "هەنگاوی ٢: لە یەک ساڵدا، قازانج لە ٤.١٧ بۆ ٥.٠٥٪ گەیشت، واتە ٠.٨٨ یەکە بەرزبوونەوە؛ سەرەی کات لە ١.١٥ بۆ ١.٣٠ گەیشت، واتە ٠.١٥ یەکە. کەواتە تەنها ١٧.٠٥٪-ی بەرزبوونەوەی قازانج لە سەرەی کات بووە و ٠.٧٣ یەکە لە چاوەڕوانیی ڕێژە کورتەکانەوە هاتووە. ئاماژەی سەرەکیی ساڵی ٢٠٢٦ چاوەڕوانیی سیاسەتی دراویی بووە، نەک قەرەبووی مەترسی.",
+      "هەنگاوی ٣، نمرەی ئاماژەی گریمانەیی: ئەگەر تێکڕای مێژوویی سەرەی کات ٠.٥ و لادانی پێوانەییەکەی ٠.٦ یەکەی سەدی دابنێین، نمرەی ستانداردی ئێستا یەکسانە بە ١.٣٣؛ واتە سەرەی بەرزتر لە ئاسایی، بەڵام نەک لە ناوچەی توندڕەودا.",
+      "هەنگاوی ٤، هەستیاری و هەڵگرتن: بە ماوەی گریمانەیی ٨ بۆ سەبەتەیەکی گریمانەیی ١٠٠٠٠٠ دۆلاری، دابەزینی ٠.١٥ یەکەیی سەرەی کات بە گریمانەی جێگیرمانی چاوەڕوانییەکان، نزیکەی ١.٢٪ یان ١٢٠٠ دۆلار قازانجی نرخی دەدات. هەڵگرتنی ساڵانە یەکسانە بە قازانجی ٥.٠٢٪ کەمکردنەوەی ناوەڕاستی مەودای سیاسەتی، واتە ٤.١٢٥٪، کە ٠.٨٩٥ یەکەی سەدی لە ساڵێکدا یان ٠.٠٧٥ یەکە لە مانگێکدا دەبێت. هەمان ژمێرکاری لە ئاراستەی پێچەوانەدا، زیانی بەرزبوونەوەی سەرە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سەرەی کات گۆڕاوێکی مۆدێل-تەوەرە و خەمڵاندنەکان لە نێوان مۆدێلەکاندا تا ٠.٧ یەکەی سەدی جیاوازییان هەیە؛ ئاماژەیەک کە تەنها لە یەک مۆدێلدا هەیە ڕەنگە هەڵەی مۆدێل بێت.",
+      "ستراتژییەکانی هەڵگرتن لە ماوەکانی پاشەکشەی جیهانی، کەمیی نەقدینەیی و بازدانی گۆڕانکارییدا لاوازن؛ قەبارەی هەڵوێست لەسەر بنەمای خراپترین سیناریۆی گۆڕانی ڕێژە دیاری بکە، نەک تێکڕا.",
+      "گۆڕانی سیاسەتی دراویی دەتوانێت بەشی چاوەڕوانکراو بە جۆرێک بگۆڕێت کە ئاماژەی سەرەی کات بێکاریگەر بێت؛ هەر وەک چۆن لە ساڵی ڕابردوودا زۆربەی بەرزبوونەوەی قازانج لە چاوەڕوانیی ڕێژەکانەوە هات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرەی کاتم بەلایەنی کەمەوە لە دوو مۆدێلی سەربەخۆ خوێندووەتەوە.",
+    "گۆڕانی قازانجم بۆ بەشی چاوەڕوانکراو و بەشی سەرە دابەش کردووە.",
+    "تێکڕا و لادانی پێوانەیی ئاماژەم پێش تاقیکردنەوە، لەسەر داتای ڕابردوو دیاری کردووە.",
+    "هەڵگرتن و خولانەوەم بە جیا ژماردووە.",
+    "هەستیاریی سەبەتە بۆ گۆڕانی سەرەم بە ماوە (Duration) پێوانە کردووە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی بەرزبوونەوەی قازانج لەگەڵ بەرزبوونەوەی سەرەی کات.",
+    "پشت بەستن بە یەک مۆدێل و پشتگوێخستنی جیاوازیی خەمڵاندنەکان.",
+    "لەبیرکردنی مەترسیی خستنەڕووی قەواڵەکان، کە نرخی مەترسیی ماوە دەگۆڕێت.",
+    "دابەشنەکردنی بەشی ڕاستەقینە و هەڵاوسانی سەرەی کات."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "قەرەبووی زیادەی هەڵگرتنی قەواڵە درێژخایەنەکان بەراورد بە نوێکردنەوەی بەردەوامی قەواڵە کورتخایەنەکان."
+    ],
+    [
+     "ACM Model",
+     "مۆدێلی پێکهاتەی ڕێژەکان بە ڕێگرێسۆنی هێڵی کە سەرەی کات دەخەمڵێنێت."
+    ],
+    [
+     "Carry",
+     "بەشی پێشوەختە بینراوی قازانجی چاوەڕوانکراو، جیا لە گۆڕانی نرخ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1568,5 +1736,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:49+00:00"
+  }
  }
 }

@@ -408,6 +408,182 @@
      "مطالعهٔ رویداد: روش سنجش اثر یک رویداد بر ارزش دارایی از روی قیمت‌های اطراف آن."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Event Risk and Its Impact on Portfolio Structure",
+   "dek": "Educational guide on quantifying scheduled event risk (earnings reports, central bank decisions, option maturities) using option implied moves, converting it to event standard deviation, and applying it to position sizing and portfolio risk budgeting; with step-by-step calculations on December 2026 earnings reports.",
+   "sections": [
+    {
+     "h": "Context: Intensive Weeks of Scheduled Events",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, which was 26.5 percent higher than the previous day and at the 93.8th percentile of the past year; FRED data shows this index dropped from 25.40 on December 15 to 17.00 on December 21. The S&P 500 closed at 7349.16 on the same day, rising 5.22 percent over the week.",
+      "At the single-stock level, Nike options had priced in an 8.29 percent move in either direction ahead of its earnings report, and an implied move of 7.8 percent was recorded for Micron. In the crypto market, 41 percent of open Bitcoin option positions on Coinbase mature on December 25; meaning the risk of a major market segment is concentrated on a single date."
+     ]
+    },
+    {
+     "h": "Concept: Event Risk as a Separate Variance Component",
+     "t": [
+      "Event Risk is the component of price uncertainty tied to a specific date and distinct from normal daily volatility. Dubinsky, Johannes, Koc, and Seager (2019) demonstrated that option prices can be used to isolate the uncertainty of earnings announcement days from normal volatility, and that this forecasted uncertainty is economically large, time-varying, and informative about future volatility.",
+      "The Implied Move, derived from the straddle price at maturity following the event, represents the market's estimate of the expected absolute move. Assuming a normal distribution of moves, the mean absolute move equals the standard deviation multiplied by the square root of two divided by pi; hence, the event standard deviation is obtained by dividing the implied move by this coefficient.",
+      "Implication for Portfolio Structure: Event risk is not additive unless events are independent. Multiple intra-industry positions reporting within the same week, or the accumulation of maturities on a single date, concentrates risk; therefore, a separate \"event risk budget\" must be defined for each calendar week."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Market Prices Event Risk, But Not Always Perfectly",
+     "t": [
+      "Patell and Wolfson (1979), examining call option prices before and after earnings disclosures, found that Black-Scholes implied variance changes systematically prior to annual earnings releases; meaning investors anticipate the price impact of the event in advance.",
+      "Gao, Xing, and Zhang (2018) showed that equity straddles normally yield negative and significant returns, whereas in-the-money straddles purchased 3 days prior to an earnings announcement generate a highly significant return of 3.34 percent; a result consistent with the underestimation of uncertainty surrounding earnings announcements.",
+      "Savor and Wilson (2013), studying scheduled macroeconomic events, found that the mean excess return on announcement days from 1958 to 2009 was 11.4 basis points compared to 1.1 basis points on other days, and over 60 percent of the annual equity risk premium was earned on announcement days. MacKinlay (1997) also built the standard event study framework on the assumption that the event's impact is instantly reflected in prices."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Implied Move to Position Sizing",
+     "t": [
+      "1) Build the event calendar for every portfolio asset: earnings reports, central bank decisions, macroeconomic data, and major option maturities.",
+      "2) For each event, read the implied move from the straddle, convert it to an event standard deviation, and compare it with the mean and range of historical moves.",
+      "3) Determine the event risk budget as a percentage of capital and calculate the position size once using the implied move and once using the worst historical move; the smaller figure is the cap.",
+      "4) Assume intra-week and intra-industry events are correlated and apply the budget to their aggregate rather than individually.",
+      "5) Following the event, divide the realized move by the implied move and record this ratio to improve budget calibration."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Nike, Micron, and a Hypothetical Portfolio",
+     "t": [
+      "1) Nike: At a price of $34.52, an implied move of 8.29 percent yields a range of $31.66 to $37.38. With a coefficient of 0.7979 (square root of two divided by pi in a normal distribution), the event standard deviation is approximately 10.39 percent.",
+      "2) Comparison with History: The implied move is 0.958 times the mean move of 8.65 percent from the previous four reports, but the historical range spans from 3.64 to 15.50 percent; meaning the worst case is 1.87 times the implied move.",
+      "3) Realization: Nike stock dropped 2.7 percent pre-market, which is 0.33 of the implied move. In Micron, the after-hours drop from approximately $860 to about $790 was -8.14 percent, equating to 1.04 times the 7.8 percent implied move.",
+      "4) Position Sizing: For a hypothetical $100,000 portfolio with a hypothetical event budget of 0.5 percent, the allowable loss is $500. Based on Nike's implied move, the position cap is $6,031.36, and based on the worst historical move, it is $3,225.81.",
+      "5) Market Scale: A VIX of 17.00 with the square root of 252 trading days (15.87) equates to a one-day volatility of 1.071 percent for the S&P 500; thus, Nike's event standard deviation is about 9.70 times a normal market day. If two equally sized positions with intra-week events are perfectly correlated, the implied scenario loss reaches $1,000, exactly twice the budget."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Assuming normality underestimates tail risk: in the Bitcoin option market, puts at an equidistant strike exhibited 32 percentage points higher implied volatility, indicating left-tail risk.",
+      "Pre-market and after-hours moves occur in low liquidity and may diverge from executable prices; also evaluate the realization-to-implied ratio against the next day's closing price.",
+      "The event risk budget is not a substitute for a stop-loss, because price gaps jump right past stop-losses. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the event calendar for every asset prior to the trading week.",
+    "Convert the implied move into an event standard deviation and compare it with the historical range.",
+    "Determine position sizing using the smaller of the two scenarios: implied and worst historical.",
+    "Treat intra-week and intra-industry events as correlated.",
+    "Record the ratio of realized-to-implied moves after every event."
+   ],
+   "mistakes": [
+    "Equating normal daily volatility with event-day risk.",
+    "Determining position size using only the historical mean move.",
+    "Aggregating the risk of correlated events as if they were independent.",
+    "Relying on stop-losses to control post-event price gaps."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "Event Risk: Price uncertainty tied to a specific date, distinct from normal volatility."
+    ],
+    [
+     "Implied Move",
+     "Implied Move: The market's estimate of the absolute price move following an event, extracted from straddle prices."
+    ],
+    [
+     "Straddle",
+     "Straddle: The simultaneous purchase of a call and put option with the same strike price and expiration."
+    ],
+    [
+     "Event Study",
+     "Event Study: A methodology for measuring the impact of an event on asset value using prices surrounding it."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی ڕووداو و کاریگەرییەکەی لەسەر پێکهاتەی پۆرتفۆلیۆ",
+   "dek": "فێرکاریی چەندێتی‌کردنی مەترسیی ڕووداوە کات‌دیاریکراوەکان (ڕاپۆرتی قازانج، بڕیاری بانکی ناوەندی، کاتی کۆتاییهاتنی بژاردەکان) بە بەکارهێنانی جووڵەی تێگەیشتراوی بژاردەکان، گۆڕینی بۆ لادانی پێوانەیی ڕووداو و بەکارهێنانی بۆ دیاریکردنی قەبارەی پۆست و بودجەی مەترسیی پۆرتفۆلیۆ؛ لەگەڵ ئەنجامدانی ژمێرکاریی هەنگاو بە هەنگاو لەسەر ڕاپۆرتەکانی قازانجی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتە پڕ لە ڕووداوە کات‌دیاریکراوەکان",
+     "t": [
+      "پێوەرەی VIX لە 10ی کانوونی یەکەم بە نزیکەی 26 داخرا، کە 26.5 لەسەد بەرزتر بوو لە ڕۆژی پێشوو و لە سەدی 93.8ی ساڵی ڕابردوودا بوو؛ داتاکانی FRED نیشانی دەدەن ئەم پێوەرە لە 25.40 لە 15ی کانوونی یەکەم گەیشتووەتە 17.00 لە 21ی کانوونی یەکەم. S&P 500 لە هەمان ڕۆژدا لەسەر 7349.16 داخرا و لە ماوەی یەک هەفتەدا 5.22 لەسەد بەرز بووەوە.",
+      "لە ئاستی پشکەکاندا، بژاردەکانی مامەڵەکردن پێش ڕاپۆرتی قازانجی نایکی جووڵەیەکی 8.29 لەسەدی لە هەر ئاراستەیەکدا نرخاندبوو و بۆ مایکرۆن جووڵەیەکی تێگەیشتراوی 7.8 لەسەد تۆمار کرابوو. لە بازاڕی کریپتۆدا، 41 لەسەدی پۆستە کراوەکانی بژاردەی بیتکۆین لە کۆین‌بیس لە 25ی کانوونی یەکەم کۆتاییان دێت؛ واتە مەترسیی بەشێکی گەورەی بازاڕ لەسەر یەک ڕێکەوت چڕ بووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو وەک پێکهاتەیەکی جیاواز لە گۆڕانکاری",
+     "t": [
+      "مەترسیی ڕووداو (Event Risk) بەشێکە لە نادیاریی نرخ کە بە ڕێکەوتێکی دیاریکراوەوە بەستراوەتەوە و لە گۆڕانکاریی ئاسایی ڕۆژانە جیاوازە. دوبینسکی، یۆهانس، کێک و سیگەر (2019) نیشانیان دا کە دەکرێت بە بەکارهێنانی نرخی بژاردەکان، نادیاریی ڕۆژی ڕاگەیاندنی قازانج لە گۆڕانکاریی ئاسایی جیا بکرێتەوە و ئەم نادیارییە پێشبینیکراوە لە ڕووی چەندێتییەوە گەورە، گۆڕاو لە کاتدا و زانیاریبەخشە دەربارەی گۆڕانکاریی داهاتوو.",
+      "جووڵەی تێگەیشتراو (Implied Move) کە لە نرخی سترادڵ لە کاتی کۆتاییهاتن دوای ڕووداوەکە بەدەست دێت، خەمڵاندنی بازاڕە بۆ بەهای ڕەهای جووڵەی چاوەڕوانکراو. ئەگەر دابەشبوونی جووڵەکە بە ئاسایی دابنرێت، ناوەندی بەهای ڕەها یەکسانە بە لادانی پێوانەیی لێکدراو لە ڕەگی دوو دابەشکراو بەسەر پی (pi)؛ کەواتە لادانی پێوانەیی ڕووداو لە دابەشکردنی جووڵەی تێگەیشتراو بەسەر ئەم هاوکۆلکەیە بەدەست دێت.",
+      "دەرەنجام بۆ پێکهاتەی پۆرتفۆلیۆ: مەترسیی ڕووداو کۆکەرەوە نییە مەگەر ڕووداوەکان سەربەخۆ بن. چەند پۆستێکی هاوپیشە کە لە یەک هەفتەدا ڕاپۆرت بڵاو دەکەنەوە، یان کۆبوونەوەی کاتی کۆتاییهاتنەکان لەسەر یەک ڕێکەوت، مەترسییەکە چڕ دەکەنەوە؛ کەواتە دەبێت بۆ هەر هەفتەیەکی ساڵنامە «بودجەیەکی مەترسیی ڕووداو»ی جیاواز دیاری بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بازاڕ مەترسیی ڕووداو نرخاندن دەکات، بەڵام نەک هەمیشە بە تەواوی",
+     "t": [
+      "پاتل و وۆڵفسۆن (1979) بە لێکۆڵینەوە لە نرخی بژاردەی کڕین پێش و پاش ئاشکراکردنی قازانج بۆیان دەرکەوت کە گۆڕانکاریی تێگەیشتراوی بلەک-شۆڵز پێش بڵاوکردنەوەی قازانجی ساڵانە بە شێوەیەکی ڕێکخراو دەگۆڕێت؛ واتە وەبەرهێنەران کاریگەریی نرخی ڕووداوەکە لە پێشەوە پێشبینی دەکەن.",
+      "گاو، شینگ و ژانگ (2018) نیشانیان دا کە سترادڵەکانی پشک لە دۆخی ئاساییدا قازانجی نەرێنی و واتاداریان هەیە، بەڵام سترادڵەکانی «لە ناو پارە» (in-the-money) کە 3 ڕۆژ پێش ڕاگەیاندنی قازانج دەکرێن، قازانجی زۆر واتاداری 3.34 لەسەد دەدەن؛ دەرەنجامێک کە لەگەڵ کەم‌خەمڵاندنی نادیاریی دەوروبەری ڕاگەیاندنی قازانجدا گونجاوە.",
+      "ساوەر و ویڵسن (2013) بۆ ڕووداوە گەورە کات‌دیاریکراوەکان بۆیان دەرکەوت کە ناوەندی قازانجی زیادەی ڕۆژی ڕاگەیاندن لە 1958 تا 2009 یەکسان بووە بە 11.4 یەکەی بنەڕەتی بەرامبەر بە 1.1 یەکەی بنەڕەتی لە ڕۆژەکانی تردا و زیاتر لە 60 لەسەدی قازانجی مەترسیی ساڵانەی پشک لە ڕۆژەکانی ڕاگەیاندندا بەدەست هاتووە. مەککینلی (1997)یش چوارچێوەی ستانداردی لێکۆڵینەوەی ڕووداوی لەسەر ئەو گریمانەیە دانا کە کاریگەریی ڕووداوەکە دەستبەجێ لە نرخدا ڕەنگ دەداتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە جووڵەی تێگەیشتراوەوە بۆ قەبارەی پۆست",
+     "t": [
+      "1) ساڵنامەی ڕووداوەکانی هەر داراییەکی پۆرتفۆلیۆکەت دروست بکە: ڕاپۆرتی قازانج، بڕیاری بانکی ناوەندی، داتای گەورە و کاتی کۆتاییهاتنی گەورەی بژاردەکان.",
+      "2) بۆ هەر ڕووداوێک جووڵەی تێگەیشتراو لە سترادڵەکە بخوێنەرەوە، بیگۆڕە بۆ لادانی پێوانەیی ڕووداو و بەراوردی بکە لەگەڵ ناوەند و مەودای جووڵە مێژووییەکان.",
+      "3) بودجەی مەترسیی ڕووداو بە شێوەی لەسەدی سەرمایە دیاری بکە و قەبارەی پۆستەکە جارێک بە جووڵەی تێگەیشتراو و جارێک بە خراپترین جووڵەی مێژوویی بپێوە؛ ژمارە بچووکەکە سەقفەکەیە.",
+      "4) ڕووداوەکانی هەمان هەفتە و هەمان پیشە بە پەیوەندیدار دابنێ و بودجەکە لەسەر کۆی ئەوان جێبەجێ بکە، نەک لەسەر یەک بە یەکیان.",
+      "5) دوای ڕووداوەکە، جووڵەی بەدیهاتوو دابەش بکە بەسەر جووڵەی تێگەیشتراودا و ئەم ڕێژەیە تۆمار بکە بۆ ئەوەی کالیبراسیۆنی بودجەکە باشتر بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نایکی، مایکرۆن و پۆرتفۆلیۆیەکی گریمانەیی",
+     "t": [
+      "1) نایکی: بە نرخی 34.52 دۆلار، جووڵەی تێگەیشتراوی 8.29 لەسەد مەودای 31.66 تا 37.38 دۆلار دەدات. بە هاوکۆلکەی 0.7979 (ڕەگی دوو دابەشکراو بەسەر پی لە دابەشبوونی ئاساییدا)، لادانی پێوانەیی ڕووداو نزیکەی 10.39 لەسەدە.",
+      "2) بەراورد لەگەڵ مێژوو: جووڵەی تێگەیشتراو 0.958 هێندەی ناوەندی جووڵەی 8.65 لەسەدی چوار ڕاپۆرتەکەی پێشووە، بەڵام مەودای مێژوویی لە 3.64 تا 15.50 لەسەد بووە؛ واتە خراپترین دۆخ 1.87 هێندەی جووڵەی تێگەیشتراوە.",
+      "3) بەدیهاتن: پشکی نایکی پێش بازاڕ 2.7 لەسەد دابەزی، واتە 0.33ی جووڵەی تێگەیشتراو. لە مایکرۆن، دابەزین دوای کاتەکانی مامەڵەکردن لە نزیکەی 860 بۆ نزیکەی 790 دۆلار یەکسان بوو بە -8.14 لەسەد، واتە 1.04 هێندەی جووڵەی تێگەیشتراوی 7.8 لەسەدی.",
+      "4) قەبارەی پۆست: بۆ پۆرتفۆلیۆیەکی گریمانەیی 100000 دۆلاری بە بودجەی ڕووداوی گریمانەیی 0.5 لەسەد، زیانی ڕێگەپێدراو 500 دۆلارە. لەسەر بنەمای جووڵەی تێگەیشتراوی نایکی سەقفی پۆستەکە 6031.36 دۆلارە و لەسەر بنەمای خراپترین جووڵەی مێژوویی 3225.81 دۆلارە.",
+      "5) پێوەری بازاڕ: VIX یەکسانە بە 17.00 بە ڕەگی 252 ڕۆژی مامەڵەکردن (15.87) کە هاوتایە لەگەڵ گۆڕانکاریی ڕۆژانەی 1.071 لەسەد بۆ S&P 500؛ کەواتە لادانی پێوانەیی ڕووداوی نایکی نزیکەی 9.70 هێندەی ڕۆژێکی ئاسایی بازاڕە. ئەگەر دوو پۆستی هاوقەبارە بە ڕووداوی هەمان هەفتە بە تەواوی پەیوەندیدار بن، زیانی سیناریۆی تێگەیشتراو دەگاتە 1000 دۆلار، واتە دوو هێندەی بودجەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی ئاساییبوون، کۆتایی دابەشبوونەکە کەم‌دەخەمڵێنێت: لە بازاڕی بژاردەی بیتکۆیندا، پۆتەکان لە مەودای یەکسان لە نرخی 32 یەکەی سەدی گۆڕانکاریی تێگەیشتراوی زیاتریان هەبوو کە نیشاندەری مەترسیی کۆتایی چەپە.",
+      "جووڵەی پێش بازاڕ و دوای کاتەکانی مامەڵەکردن لە نەختینەیی کەمدا تۆمار دەکرێت و لەوانەیە لەگەڵ نرخی جێبەجێکراودا جیاوازی هەبێت؛ ڕێژەی بەدیهاتن بەسەر تێگەیشتراودا لەگەڵ نرخی داخستنی ڕۆژی دواتردا بپێوە.",
+      "بودجەی مەترسیی ڕووداو جێگرەوەی سنووری زیان (stop loss) نییە، چونکە کەلێنی نرخ (price gap) بەسەر سنووری زیاندا باز دەدات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ساڵنامەی ڕووداوی هەر داراییەک پێش هەفتەی مامەڵەکردن نوێ بکەرەوە.",
+    "جووڵەی تێگەیشتراو بگۆڕە بۆ لادانی پێوانەیی ڕووداو و بەراوردی بکە لەگەڵ مەودای مێژوویی.",
+    "قەبارەی پۆست بە بچووکترینی دوو سیناریۆی تێگەیشتراو و خراپترین مێژوویی دیاری بکە.",
+    "ڕووداوەکانی هەمان هەفتە و هەمان پیشە بە پەیوەندیدار دابنێ.",
+    "ڕێژەی جووڵەی بەدیهاتوو بەسەر تێگەیشتراودا دوای هەر ڕووداوێک تۆمار بکە."
+   ],
+   "mistakes": [
+    "یەکگرتوو دانانی گۆڕانکاریی ڕۆژانەی ئاسایی لەگەڵ مەترسیی ڕۆژی ڕووداو.",
+    "دیاریکردنی قەبارەی پۆست تەنها بە ناوەندی جووڵەی مێژوویی.",
+    "کۆکردنەوەی مەترسیی ڕووداوە پەیوەندیدارەکان بە شێوەی سەربەخۆ.",
+    "پشت بەستن بە سنووری زیان بۆ کۆنترۆڵکردنی کەلێنی نرخ دوای ڕووداو."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسیی ڕووداو: نادیاریی نرخ کە بە ڕێکەوتێکی دیاریکراوەوە بەستراوەتەوە، جیاواز لە گۆڕانکاریی ئاسایی."
+    ],
+    [
+     "Implied Move",
+     "جووڵەی تێگەیشتراو: خەمڵاندنی بازاڕ بۆ بەهای ڕەهای جووڵەی نرخ دوای ڕووداو، کە لە نرخی سترادڵ دەرهێنراوە."
+    ],
+    [
+     "Straddle",
+     "سترادڵ: کڕینی هاوکاتی بژاردەی کڕین و فرۆشتن بە نرخی جێبەجێکردن و کاتی کۆتاییهاتنی یەکسان."
+    ],
+    [
+     "Event Study",
+     "لێکۆڵینەوەی ڕووداو: ڕێگەی پێوانی کاریگەریی ڕووداوێک لەسەر بەهای دارایی لەسەر بنەمای نرخەکانی دەوروبەری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1661,5 +1837,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:38+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:53+00:00"
+  }
  }
 }

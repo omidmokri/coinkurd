@@ -411,6 +411,198 @@
      "پیوندهای اقتصادی؛ روابط مشتری و تأمین‌کننده که خبر از مسیر آن‌ها با تأخیر در قیمت‌ها پخش می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Supply Chain News on Semiconductor and Hardware Stocks",
+   "dek": "A tutorial on quantifying how supply chain news—from a supplier's earnings report to raw material export restrictions—propagates through the semiconductor production network, and with what intensity; using abnormal returns, contagion coefficients, and this week's data.",
+   "sections": [
+    {
+     "h": "Context: Micron's Report and the Shadow of Rare Earth Restrictions",
+     "t": [
+      "Last week was a perfect example of supply chain news. On December 17, Micron reported quarterly revenue of 63.61 billion USD against expectations of 62.16 billion USD and provided a revenue guidance of 68.0 billion USD for the next quarter; however, the stock retreated 4.3% in after-hours trading after a 7.6% gain in the regular session.",
+      "The news wave quickly reached other nodes: SanDisk and SK Hynix fell more than 5% before the market opened, and Intel, Marvell, and AMD dropped between 2% and 3%. Micron's management also stated that more than 80% of the current fiscal year's volume is already committed via contracts; meaning a large portion of memory supply is already priced in.",
+      "On the raw materials side, China has begun reviewing new export restrictions on rare earths in response to US semiconductor legislation; a country that controls 91% of the refined production of rare earths used in magnets, and whose suspension of previous restrictions expires on January 10.",
+      "Leverage context also intensifies reactions: in this same period, the Philadelphia Semiconductor Index fell 17.1%, and margin debt balances decreased by 87.6 billion USD in November alone."
+     ]
+    },
+    {
+     "h": "Concepts: Abnormal Return, Contagion Coefficient, and the Bullwhip Effect",
+     "t": [
+      "Supply chain news is any information that changes the cost, volume, or timing of the flow of goods between a supplier and a customer: a ring's earnings report, sales guidance, production stoppage, or export restriction. Measuring its impact has three components: the Abnormal Return of the news source company, i.e., actual return minus the expected return from the market model (beta multiplied by index return); the abnormal return of related companies (customers, suppliers, and competitors); and the ratio of these two, which in this article is called the \"Contagion Coefficient.\"",
+      "A contagion coefficient near zero means the market viewed the news as company-specific; near one means the entire ring reacted with the same magnitude; and greater than one means the dependent ring is more sensitive than the news source, usually due to higher operating leverage or dependence on a specific input.",
+      "The Bullwhip Effect explains why upstream rings are more sensitive: the variance of orders can be greater than the variance of final sales, and this distortion grows larger as we move upstream in the chain, misleading inventory and production decisions.",
+      "“Whoever trades only the news is always second; before the news reaches you, it has already met the price.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Gradual Diffusion of Information in the Production Network",
+     "t": [
+      "Cohen and Frazzini (2008) showed that investors facing attention constraints do not immediately incorporate news about a company's major customers into the supplier's price; a strategy that exploited this delay had a monthly alpha of more than 150 bp, i.e., about 1.5% per month.",
+      "Barrot and Sauvagnat (2016), using natural disasters as firm-specific shocks, showed that when a supplier produces a \"specific\" input, its disruption leads to losses in the production and market value of customers and even spills over to other suppliers of the same customer. According to them, the specificity of the input is a key determinant of shock transmission.",
+      "Hong, Torous, and Valkanov, using 34 industrial portfolios, showed that the returns of some industries lead the overall market by up to two months, while the market, which is followed more closely, only predicts a few industries; a sign of the gradual diffusion of information among assets.",
+      "Hirshleifer et al. (2009) found that when more companies announce earnings on the same day, the immediate price reaction to earnings surprises is weaker and the post-announcement drift is stronger; an important point for the busy semiconductor reporting season.",
+      "Lee et al. (1997) listed four distortion mechanisms: demand signal processing, the \"rationing game,\" order batching, and price fluctuations. In memory shortages, the rationing game (customers over-ordering to secure a larger share) is exactly what makes long-term pre-sale contracts prominent."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Measure the Impact of News",
+     "t": [
+      "Network Map: Extract major customers, suppliers, and direct competitors from major customer disclosures in annual reports and record the share of each relationship in revenue; the economic relationship, not mere industry membership, is the basis for selection.",
+      "Event Window: Measure the initial reaction on the day of the news and the following day, and for slow contagion, track the cumulative abnormal return for up to two months.",
+      "Estimate beta from an independent, pre-event estimation window so the news itself does not contaminate the beta; then calculate the abnormal return for each stock.",
+      "Calculate the contagion coefficient separately for direct competitors, customers, and suppliers; a ratio greater than one in the upstream ring is consistent with the bullwhip effect.",
+      "For supply-side shocks, measure \"input concentration\": the share of the largest supply source multiplied by the intensity of the disruption. A negligible share of the cost of goods sold does not prevent the effect; China's license requirement applies even where these materials are only 0.1% of the product value.",
+      "Busy earnings announcement days underestimate the first-day reaction; on such days, use a longer window as the basis."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Micron News Contagion and NVIDIA's Abnormal Return",
+     "t": [
+      "Step 1, Revenue Surprise: The difference between actual revenue of 63.61 and the expectation of 62.16 billion USD is 1.45 billion USD; divided by the expectation, it gives a positive surprise of about 2.33%.",
+      "Step 2, Guidance Surprise: The 68.0 billion USD guidance against the 67.38 billion USD expectation is only about 0.92% higher; this small gap with the market's more ambitious expectations explains the after-hours drop.",
+      "Step 3, Source Reaction Intensity: Based on another report, the stock went from just under 860 to about 790 USD, which is approximately -8.14%; we take the -4.3% figure from the first report as a conservative basis.",
+      "Step 4, Contagion Coefficient: For memory manufacturers with a drop of more than 5%, the coefficient is at least 1.16; for Intel, Marvell, and AMD with an average of 2.5% (the median of the 2-3% range), the coefficient is about 0.58. The same-commodity ring reacted more sensitively than the source, and the logic rings less than half of that.",
+      "Step 5, NVIDIA's Abnormal Return: The one-week return was 14.42% and the Nasdaq 100 was 7.5%. With a hypothetical beta of 1.5, the expected return is 11.25% and the abnormal return is 3.17%; meaning the memory news did not have a negative contagion on this ring.",
+      "Step 6, Input Concentration: If a supplier with a 91% share reduces exports by about 50% (the same drop seen after the April 2025 restrictions), the simple estimate of the reduction in available supply is 45.5%; this is an approximate ceiling, and reserves and alternative sources reduce it."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Concurrent events are the most important source of error: in the same week, interest rate decisions and inflation data were also released; part of the stock movement may be related to them. Pre-market movements are also not equal to the day's closing return.",
+      "Do not forget the benchmark: The WSTS association has predicted 127% growth for the semiconductor market in 2026 and about 345% growth for the memory sector; on such a high base, even a better-than-expected report may not be considered \"enough.\"",
+      "The hypothetical beta, approximate estimates, and coefficients in this example are only for demonstrating the method, and the result of one event cannot be generalized to all events. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Prepare the customer, supplier, and competitor map before the event.",
+    "Measure the surprise separately for both the reported number and the guidance.",
+    "Estimate beta from an independent, pre-event window.",
+    "Record the contagion coefficient separately for each type of relationship.",
+    "For raw material shocks, measure the geographic concentration of the source.",
+    "Mark concurrent macro events in the event window."
+   ],
+   "mistakes": [
+    "Equating pre-market reaction with the day's closing return.",
+    "Ignoring slow contagion and judging only based on the first day.",
+    "Assuming that a small share of an input in the cost of goods sold means a small effect.",
+    "Comparing the surprise with the consensus estimate when the market's real expectation is higher."
+   ],
+   "terms": [
+    [
+     "Abnormal Return",
+     "Abnormal Return; actual return minus the expected return from the market model."
+    ],
+    [
+     "Bullwhip Effect",
+     "Bullwhip Effect; the amplification of order volatility relative to final sales as one moves upstream in the chain."
+    ],
+    [
+     "Input Specificity",
+     "Input Specificity; the difficulty of replacing a supplier, which determines the intensity of shock transmission."
+    ],
+    [
+     "Economic Links",
+     "Economic Links; customer and supplier relationships through which news propagates to prices with a delay."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی هەواڵەکانی زنجیرەی دابینکردن لەسەر پشکەکانی نیمچەگەیەنەر و ڕەقەواڵە",
+   "dek": "پێگەیاندنی پێوانەیی بۆ ئەوەی کە چۆن و بە چ ڕادەیەک هەواڵێکی زنجیرەی دابینکردن، لە ڕاپۆرتی قازانجی دابینکارێکەوە تا سنووردارکردنی هەناردەی خاوپێکهاتەکان، دەگوازرێتەوە بۆ سەر پشکە پەیوەندیدارەکان لە تۆڕی بەرهەمهێنانی نیمچەگەیەنەردا؛ بە بەکارهێنانی بازدانی ناڕێکی، گرشەی گواستنەوە و داتای هەفتەی ڕابردوو.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕاپۆرتی مایکرۆن و سێبەری سنووردارکردنی کانزا دەگمەنەکان",
+     "t": [
+      "هەفتەی ڕابردوو نموونەیەکی تەواوی هەواڵێکی زنجیرەی دابینکردن بوو. مایکرۆن لە 17ی کانونی یەکەمدا داهاتی وەرزانەی 63.61 ملیار دۆلاری لە بەرانبەر پێشبینیی 62.16 ملیار دۆلار ڕاگەیاند و بۆ وەرزی داهاتوو ڕێنمایی داهاتی بە 68.0 ملیار دۆلار دا؛ لەگەڵ ئەوەشدا، پشکەکە دوای گەشەی 7.6 لەسەدی لە دانیشتنی ئاساییدا، لە مامەڵەکانی دوای داخستنی بازاردا 4.3 لەسەد پاشەکشەی کرد.",
+      "پرشکەی هەواڵەکە خێرا گەیشتە بازنەکانی تر: سەندیسک و ئێس کی هایینیکس پێش کردنەوەی بازاڕ زیاتر لە 5 لەسەد و ئینتل، ماروێل و ئەی ئێم دی نێوان 2 تا 3 لەسەد دابەزین. بەڕێوەبەرایەتیی مایکرۆنیش ڕایگەیاند کە زیاتر لە 80 لەسەدی قەبارەی ساڵی دارایی ئێستا پێشتر بە گرێبەست مسۆگەر کراوە؛ واتە بەشێکی گەورەی خنکانی یادگە، پێشتر نرخی بۆ داندراوە.",
+      "لە لایەنی خاوپێکهاتەکانەوە، چین لێکۆڵینەوەی لەسەر سنووردارکردنی نوێی هەناردەی کانزا دەگمەنەکان دەست پێ کردووە وەک کاردانەوەیەک بەرانبەر بە یاسادانانی نیمچەگەیەنەری ئەمریکا؛ ئەو وڵاتەی کە 91 لەسەدی بەرهەمی پاڵفتەکراوی کانزا دەگمەنەکانی بەکارهاتوو لە مەگناتیسەکاندا پێک دەهێنێت و هەڵپەساردنی سنووردارکردنە پێشووەکانی لە 10ی کانونی دووەمدا کۆتایی دێت.",
+      "ژینگەی قەرزیش کاردانەوەکان تیژتر دەکاتەوە: لە هەمان ماوەدا پێوەرەی نیمچەگەیەنەری فیلادلفیا 17.1 لەسەد دابەزی و پاشماوەی قەرزی مارجین تەنها لە تشرینی دووەمدا 87.6 ملیار دۆلار کەم بووەوە."
+     ]
+    },
+    {
+     "h": "پێناسە: بازدانی ناڕێک، گرشەی گواستنەوە و کاریگەریی قامچی",
+     "t": [
+      "هەواڵی زنجیرەی دابینکردن هەر زانیارییەکە کە تێچوو، قەبارە یان کاتبەندکردنی ڕێڕەوی کالا لە نێوان دابینکار و کڕیاردا بگۆڕێت: ڕاپۆرتی قازانجی بازنەیەک، ڕێنمایی فرۆشتن، پچڕانی بەرهەمهێنان یان سنووردارکردنی هەناردە. پێوانەکردنی کاریگەرییەکەی سێ بەشی هەیە: بازدانی ناڕێکی (Abnormal Return) کۆمپانیای سەرچاوەی هەواڵ، واتە بازدانی ڕاستەقینە کەمتر لە بازدانی چاوەڕوانکراو لە مۆدێلی بازاڕ (بێتا لێکتووژێندراوی بازدان پێوەرە)؛ بازدانی ناڕێکی کۆمپانیا پەیوەندیدارەکان (کڕیار، دابینکار و ڕکابەر)؛ و ڕێژەی نێوان ئەم دووانە کە لەم بابەتەدا بە «گرشەی گواستنەوە» نادەبرێت.",
+      "گرشەی گواستنەوە نزیک لە سفر واتە بازاڕ هەواڵەکەی بۆ کۆمپانیایەکی دیاریکراو بە تەنیا بینیوە؛ نزیک لە یەک واتە تەواوی بازنەکە بە هەمان قەبارە کاردانەوەی هەبووە؛ و گەورەتر لە یەک واتە بازنەی پاشکۆ لە سەرچاوەی هەواڵ هەستیارترە، بە شێوەیەکی باو بە هۆی بەرزیی قەرزداریی کارپێکردن یان پشت بەستن بە ماددەیەکی بنەڕەتیی تایبەتەوە.",
+      "کاریگەریی قامچی (Bullwhip Effect) ڕوون دەکاتەوە کە بۆچی بازنەکانی سەرەوەی زنجیرەکە هەستیارترن: گۆڕاوەی داواکارییەکان دەتوانێت لە گۆڕاوەی فرۆشتنی کۆتایی زیاتر بێت و ئەم تێکچوونە هەرچەندە بەرەو سەرەوەی زنجیرەکە بڕۆین گەورەتر دەبێت و بڕیارەکانی کۆگا و بەرهەمهێنان هەڵە ئاراستە دەکات.",
+      "«ئەوەی تەنها بە هەواڵ مامەڵە دەکات هەمیشە کەسی دووەمە؛ هەواڵ پێش ئەوەی بگاتە تۆ، نرخی بینیوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بڵاوبوونەوەی پلەبەندیی زانیاری لە تۆڕی بەرهەمهێناندا",
+     "t": [
+      "کۆهن و فراتزینی (Cohen & Frazzini, 2008) دەرخستن کە ئەو وەبەرهێنەرانەی ڕووبەڕووی سنوورداریی سەرنج دەنەن، هەواڵی کڕیارە سەرەکییەکانی کۆمپانیایەک لە دەستبەجێبووندا لە نرخی دابینکاردا جێگیر ناکەن؛ ستراتیژێک کە سوودی لەم دواکەوتنە وەرگرت، ئەلفای مانگانەی زیاتر لە 150 خاڵی بنەمای هەبوو، واتە نزیکەی 1.5 لەسەد لە مانگێکدا.",
+      "بارۆ و سۆڤاگنات (Barrot & Sauvagnat, 2016) بە بەکارهێنانی کارەساتە سروشتییەکان وەک شۆکێکی تایبەت بە کۆمپانیایەک دەرخستن کاتێک دابینکارێک خاوپێکهاتەی «تایبەت» بەرهەم دەهێنێت، تێکچوونەکەی دەبێتە هۆی زیان بۆ سەر بەرهەم و بەهای بازاڕی کڕیارەکان و تەنانەت لافاوەکە دەچێتە سەر دابینکارانی تری هەمان کڕیار. بە وتەی ئەوان، تایبەت بوونی خاوپێکهاتەکە دیاریکەرێکی گرنگی گواستنەوەی شۆکەکانە.",
+      "هۆنگ، تۆرۆس و ڤالکانۆڤ بە سی و چوار پۆرتفۆیۆی پیشەسازییەوە دەرخستن کە بازدانی هەندێک لە پیشەسازییەکان تا دوو مانگ لە بازاڕی گشتی پێشترن، لە کاتێکدا بازاڕەکە کە زۆرتر بەدوایدا دەگەڕدرێت، تەنها چەند پیشەسازییەک پێشبینی دەکات؛ نیشانەی بڵاوبوونەوەی پلەبەندیی زانیاری لە نێوان سامانەکاندا.",
+      "هێرشلایفەر، لیم و تێئو (Hirshleifer et al., 2009) بۆیان دەرکەوت کاتێک کۆمپانیای زیاتر لە هەمان ڕۆژدا قازانج ڕادەگەیەنن، کاردانەوەی دەستبەجێی نرخ بۆ سەرسووڕمانی قازانج لاوازترە و ڕاکێشانی دوای ڕاگەیاندن بەهێزترە; خاڵێکی گرنگ بۆ وەرزی قەرەباڵغی ڕاپۆرتی نیمچەگەیەنەرەکان.",
+      "لی، پادمانابان و وانگ (Lee et al., 1997) چوار میکانزیمی تێکچوونیان خستەڕوو: پرۆسێسکردنی ئاماژەی داواکاری، «یاریی پشکاندن»، داواکاری بە کۆمەڵ و نوسانی نرخ. لە کەمیی یادگەدا، یاریی پشکاندن (زیاتربەستنی داواکاری لە لایەن کڕیارەکانەوە بۆ بەدەستهێنانی پشکی زیاتر) هەمان ئەو شتەیە کە گرێبەستەکانی درێژخایەنی پێشفرۆش بەرچاو دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ پێوانەکردنی کاریگەریی هەواڵێک",
+     "t": [
+      "نەخشەی تۆڕ: کڕیارە سەرەکییەکان، دابینکارەکان و ڕکابەرە ڕاستەوخۆکان لە ئاشکراکردنی کڕیارە سەرەکییەکان لە ڕاپۆرتە ساڵانەکاندا دەربهێنە و پشکی هەر پەیوەندییەک لە داهاتدا تۆمار بکە؛ پەیوەندیی ئابووری، نەک تەنها هاوپیشە بوون، بنەمای هەڵبژاردنە.",
+      "پەنجەرەی ڕووداو: کاردانەوەی سەرەتایی لە ڕۆژی هەواڵ و ڕۆژی دواتردا هەڵسەنگێنە و بۆ گواستنەوەی خاو، بازدانی ناڕێکی کۆکراوە تا دوو مانگ بەدواداچوون بکە.",
+      "بێتا لە پەنجەرەیەکی خەمڵاندنی سەربەخۆ و پێش ڕووداو مەزەندە بکە بۆ ئەوەی خودی هەواڵەکە بێتاکە ژەهراوی نەکات؛ پاشان بازدانی ناڕێکی هەر پشکێک بژمێرە.",
+      "گرشەی گواستنەوە بە جیا بۆ ڕکابەری ڕاستەوخۆ، کڕیار و دابینکار هەژمار بکە؛ ڕێژەی گەورەتر لە یەک لە بازنەی سەرەوەی زنجیرەکەدا لەگەڵ کاریگەریی قامچی گونجاوە.",
+      "بۆ شۆکەکانی لایەنی دابینکردن، «چڕی خاوپێکهاتە» هەڵسەنگێنە: پشکی گەورەترین سەرچاوەی دابینکردن لێکتووژێنراوی قورسیی تێکچوون. پشکی ناچیز لە نرخی تەواوکاری ڕێگر نییە لە کاریگەری؛ سنوورداریی مۆڵەتی چین تەنانەت لەو شوێنانەش جێبەجێ دەبێت کە ئەم ماددانە تەنها 0.1 لەسەدی بەهای بەرهەمەکە بن.",
+      "ڕۆژە قەرەباڵغەکانی ڕاگەیاندنی قازانج، کاردانەوەی ڕۆژی یەکەم کەمتر خەمڵاندن دەکەن؛ لەو جۆرە ڕۆژانەدا پەنجەرەی درێژتر بکە بنەما."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گواستنەوەی هەواڵی مایکرۆن و بازدانی ناڕێکی ئێنڤیدیا",
+     "t": [
+      "هەنگاوی 1، سەرسووڕمانی داهات: جیاوازیی داهاتی ڕاستەقینەی 63.61 و چاوەڕوانیی 62.16 ملیار دۆلار یەکسانە بە 1.45 ملیار دۆلار؛ دابەشکردن بەسەر چاوەڕوانیدا، سەرسووڕمانێکی ئەرێنیی نزیکەی 2.33 لەسەد دەدات.",
+      "هەنگاوی 2، سەرسووڕمانی ڕێنمایی: ڕێنمایی 68.0 ملیار دۆلار بەرانبەر بە چاوەڕوانیی 67.38 ملیار دۆلار تەنها نزیکەی 0.92 لەسەد بەرزترە؛ هەمان دابڕانی بچووک لەگەڵ چاوەڕوانییە باڵادەستەکانی بازاڕدا، ڕونکەرەوەی دابەزینی دوای بازاڕە.",
+      "هەنگاوی 3، قورسیی کاردانەوەی سەرچاوە: لەسەر بنەمای ڕاپۆرتێکی تر، پشکەکە لە کەمێک خوار 860ەوە دابەزی بۆ نزیکەی 790 دۆلار کە بە نزیکەیی 8.14- لەسەدە؛ ژمارەی 4.3- لەسەدی ڕاپۆرتی یەکەم بە پارێزگارانە دەکەینە بنەما.",
+      "هەنگاوی 4، گرشەی گواستنەوە: بۆ دروستکەرانی یادگە بە دابەزینی زیاتر لە 5 لەسەد، گرشەکە بەلایەنی کەمەوە 1.16؛ بۆ ئینتل، ماروێل و ئەی ئێم دی بە تێکڕای 2.5 لەسەد (ناوەڕاستی مەودای 2 تا 3)، گرشەکە نزیکەی 0.58ە. بازنەی هاوکالا هەستیارتر لە سەرچاوەکە کاردانەوەی نیشان دا و بازنەکانی لۆژیک (Logic) کەمتر لە نیوەی ئەو.",
+      "هەنگاوی 5، بازدانی ناڕێکی ئێنڤیدیا: بازدانی یەک هەفتەیی 14.42 لەسەد و ناسداک 100 یەکسانە بە 7.5 لەسەد بووە. بە بێتای خەیاڵی 1.5، بازدانی چاوەڕوانکراو دەبێتە 11.25 لەسەد و بازدانی ناڕێک دەبێتە 3.17 لەسەد؛ واتە هەواڵی یادگە گواستنەوەیەکی نەرێنی بۆ ئەم بازنەیە نەبووە.",
+      "هەنگاوی 6، چڕی خاوپێکهاتە: ئەگەر دابینکارێک بە پشکی 91 لەسەدی هەناردە نزیکەی 50 لەسەد کەم بکاتەوە (هەمان دابەزین کە دوای سنووردارکردنەکانی نیسانی 2025 بینرا)، خەمڵاندنی ئاسانی کەمبوونەوەی دابینکردنی بەردەست 45.5 لەسەدە؛ ئەمە سەقفی نزیکەییە و کۆگا و سەرچاوە جێگرەوەکان کەمی دەکەنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ڕووداوە هاوکاتەکان گرنگترین سەرچاوەی هەڵەن: لە هەمان هەفتەدا بڕیاری ڕێژەی سوود و داتای هەڵاوسانیش بڵاو بوونەوە؛ بەشێک لە جووڵەی پشکەکان لەوانەیە پەیوەندی بەو بابەتانەوە هەبێت. جووڵەکانی پێش کردنەوەی بازاڕیش لەگەڵ بازدانی کۆتایی ڕۆژدا یەکسان نین.",
+      "بنەمای بەراورد کردن لە بیر نەکەن: ئەنجومەنی WSTS گەشەی 127 لەسەدی بازاڕی نیمچەگەیەنەر لە 2026 و گەشەی نزیکەی 345 لەسەدی بەشی یادگەی پێشبینی کردووە; لەو جۆرە بنەمایە بەرزەدا، تەنانەت ڕاپۆرتێکی باشتر لە چاوەڕوانیش لەوانەیە بە «بەش» نەزانرێت.",
+      "بێتای خەیاڵی، خەمڵاندنە نزیکەییەکان و گرشەکانی ئەم نموونەیە تەنها بۆ نیشاندانی ڕێگاکەن و ئەنجامی ڕووداوێک ناتوانرێت بۆ سەرجەم ڕووداوەکان گشتاندنی بۆ بکرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نەخشەی کڕیار، دابینکار و ڕکابەر پێش ڕووداو ئامادە بکەن.",
+    "سەرسووڕمانەکە هەم بۆ ژمارەی ڕاگەیەندراو و هەم بۆ ڕێنمایی بە جیا هەڵسەنگێنن.",
+    "بێتا لە پەنجەرەی سەربەخۆ و پێش ڕووداو مەزەندە بکەن.",
+    "گرشەی گواستنەوە بۆ هەر جۆرە پەیوەندییەک بە جیا تۆمار بکەن.",
+    "بۆ شۆکی خاوپێکهاتەکان، چڕی جوگرافیی سەرچاوە هەڵسەنگێنن.",
+    "ڕووداوە گەورە هاوکاتەکان لە پەنجەرەی ڕووداوەکەدا نیشانە بکەن."
+   ],
+   "mistakes": [
+    "یەکخستنی کاردانەوەی پێش بازاڕ لەگەڵ بازدانی کۆتایی ڕۆژدا.",
+    "پشتگوێخستنی گواستنەوەی خاو و بڕیاردان تەنها لەسەر بنەمای ڕۆژی یەکەم.",
+    "بۆچوونی ئەوەی کە پشکی کزەی خاوپێکهاتەیەک لە نرخی تەواوکاریدا واتە کاریگەریی کەم.",
+    "بەراوردکردنی سەرسووڕمان لەگەڵ خەمڵاندنی کۆمەڵە، کاتێک چاوەڕوانیی ڕاستەقینەی بازاڕ بەرزترە."
+   ],
+   "terms": [
+    [
+     "Abnormal Return",
+     "بازدانی ناڕێک؛ بازدانی ڕاستەقینە کەمتر لە بازدانی چاوەڕوانکراو لە مۆدێلی بازاڕ."
+    ],
+    [
+     "Bullwhip Effect",
+     "کاریگەریی قامچی؛ گەورەبوونی نوسانی داواکارییەکان بەرانبەر بە فرۆشتنی کۆتایی لە جووڵە بەرەو سەرەوەی زنجیرەکە."
+    ],
+    [
+     "Input Specificity",
+     "تایبەت بوونی خاوپێکهاتە؛ سەختیی جێگرتنەوەی دابینکارێک کە قورسیی گواستنەوەی شۆک دیاری دەکات."
+    ],
+    [
+     "Economic Links",
+     "پەیوەندییە ئابوورییەکان؛ پەیوەندییەکانی کڕیار و دابینکار کە هەواڵ لە ڕێڕەوی ئەوانەوە بە دواکەوتنەوە لە نرخەکاندا بڵاو دەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1646,5 +1838,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:46+00:00"
+  }
  }
 }

@@ -356,6 +356,180 @@
      "تغییر قواعد پروتکل که با نسخه‌های قبلی ناسازگار است و همهٔ گره‌ها باید برای ماندن در زنجیرهٔ اصلی آن را اجرا کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying event risk around network upgrades and hard forks",
+   "dek": "Event risk quantification tutorial: Learn how to measure abnormal returns, event window volatility ratios, and delay risk around a network upgrade using the event study method; with Ethereum's Glamsterdam test data on the Hoodi network in December 2026.",
+   "sections": [
+    {
+     "h": "Glamsterdam on Hoodi and a market under staking exit pressure",
+     "t": [
+      "The activation of the Ethereum Glamsterdam upgrade on the Hoodi testnet was scheduled for December 15, 2026, at epoch 143616. This upgrade had previously been implemented on the Sepolia testnet on October 6, 2026, and the gas limit on Hoodi reaches approximately 200 million, nearly three times the previous level. Activation on the mainnet is targeted for January 2027, with an initial date of January 26; a date that depends on Hoodi performance and the readiness of client teams.",
+      "This upgrade has already been delayed once: its implementation on Hoodi was initially planned for October but was postponed after a ChainSecurity audit identified potential risks to existing smart contracts associated with EIP-8037.",
+      "The market background is also tense: as of December 15, there were approximately 1.45 million ETH in the staking exit queue, against 336,825 ETH in the entry queue, and the expected exit time was estimated at about 26 days. Ether closed at $1546.79 on December 22; with a weekly change of 11.99% and a one-year change of -48.6%."
+     ]
+    },
+    {
+     "h": "Scheduled event with uncertain outcome",
+     "t": [
+      "Network upgrades and hard forks are events whose dates are announced in advance, but three of their components are uncertain: the actual execution time (delay risk), technical success (risk of error or chain split), and market reaction (volatility risk). Event risk is the aggregate effect of these three components on the return distribution within a specific time window.",
+      "The event study is the standard tool for measuring this effect. According to MacKinlay, its goal is to measure the effect of an economic event on the value of an asset and assumes that in an efficient market, the effect of the event is immediately reflected in prices; therefore, the effect can be measured by examining prices around the event.",
+      "The three main metrics are: Abnormal Return, which is the difference between the actual return and the expected return, the Cumulative Abnormal Return over the entire window, and the ratio of the event window volatility to the normal period volatility. The third metric is of particular importance for cryptocurrencies, as the main effect of the event often appears in volatility, not in average returns."
+     ]
+    },
+    {
+     "h": "Forks change volatility more than returns",
+     "t": [
+      "Şoiman, Mourey, Dumas, and Jimenez-Garces showed with a modified EGARCH model that fork events do not have a significant effect on Bitcoin returns, but have a strong positive effect on its volatility, especially when market dynamics are considered; and after the fork event, volatility remains high for up to three days.",
+      "Evidence from scheduled events in the stock market also shows that prior announcement of the date does not eliminate the event's effect. Field and Hanka, in a study of 1948 IPO lock-up agreements, reported a three-day abnormal return of -1.5% and a sustained 40% increase in trading volume at the end of the lock-up.",
+      "In cryptocurrencies, Keyrock's study on over 16,000 token unlocks showed that 90% of unlocks create negative price pressure, the price effect often begins 30 days before the event, and prices usually return to neutral within about 14 days. These findings are useful for determining the length of the pre- and post-event windows.",
+      "Ethereum historical example: After the activation of Fusaka on December 3, 2025, the price of Ether briefly jumped from $2700 to $3200; a jump that was not sustained and showed that the instantaneous reaction is not the same as the lasting effect."
+     ]
+    },
+    {
+     "h": "Five-step framework for measuring upgrade risk",
+     "t": [
+      "Define windows: Specify the estimation window (normal period before the event), the pre-event window, and the post-event window; for forks, keep at least three days after the event in the window.",
+      "Expected return model: For Ether, Bitcoin can be used as a market index, and the abnormal return can be taken as the difference between the Ether return and the Bitcoin-adjusted return.",
+      "Volatility ratio: Divide the standard deviation of daily returns in the event window by the standard deviation of the estimation window and reduce the position size by the same ratio.",
+      "Delay risk: Record the history of delays for the same upgrade; each delay shifts the event window and increases the cost of holding date-dependent positions.",
+      "Separate concurrent events: Staking exit queues, central bank decisions, and option expirations can occur in the same window, and their effects can be mistakenly attributed to the upgrade."
+     ]
+    },
+    {
+     "h": "Hoodi window and position sizing in higher volatility",
+     "t": [
+      "Step 1, simple abnormal return: In the week ending December 22, Ether changed by 11.99% and Bitcoin by 8.41%. With a hypothetical beta of 1 relative to Bitcoin, the weekly abnormal return of Ether is 3.58 percentage points. This number does not prove the effect of the upgrade, as other events also occurred during the same week.",
+      "Step 2, Fusaka jump: The short-term price jump from $2700 to $3200 was equivalent to 18.52%; a magnitude that shows the event window can create a move several times that of a normal day.",
+      "Step 3, concurrent supply pressure: The ratio of the staking exit queue to the entry queue is 4.30, and the gap between the two is about 1.11 million ETH. The previous gas limit of Hoodi is also estimated at about 66.7 million by dividing 200 million by three.",
+      "Step 4, position size: Consider a hypothetical loss limit of $1000 and a hypothetical daily volatility of 4% in the normal period. With a 1.96 standard deviation coefficient, the normal position size is about $12755.1. If volatility in the event window hypothetically increases by 1.5 times to reach 6%, the same loss limit only allows a position of about $8503.4; meaning 33.33% smaller.",
+      "Example result: If we accept the finding of three days of higher volatility after a fork, the smaller position size makes sense at least until three days after activation on the mainnet, and since the mainnet date itself depends on the Hoodi result, this window must be readjusted with every delay announcement."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The biggest mistake is attributing the entire window movement to the upgrade. In the Hoodi week, the staking exit queue, general market recovery, and macro events were concurrent; without an expected return model and a proper estimation window, the estimated abnormal return is contaminated.",
+      "Technical risks have fat tails: A consensus error or unintended chain split can create a move much larger than the hypothetical coefficients in this example. The ChainSecurity audit that led to the Hoodi delay shows that the risk of existing smart contracts is part of the event risk.",
+      "The results of Bitcoin fork research may not be fully generalizable to scheduled Ethereum upgrades, which usually do not create a competing chain. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the official date, delay history, and technical prerequisites of the upgrade?",
+    "Have you defined the estimation, pre-event, and post-event windows before looking at the data?",
+    "Have you estimated the expected return model (e.g., beta relative to Bitcoin)?",
+    "Have you calculated the ratio of the event window volatility to the normal period?",
+    "Have you readjusted the position size with the event window volatility?",
+    "Have you separated concurrent events such as the staking queue and macro decisions?"
+   ],
+   "mistakes": [
+    "Equating the instantaneous jump after activation with the lasting effect of the upgrade.",
+    "Keeping the position size constant while the event window volatility is higher.",
+    "Ignoring the possibility of delay and the shifting of the event window.",
+    "Generalizing the results of competitive Bitcoin forks to coordinated Ethereum upgrades without examining the differences."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "A method for measuring the effect of an event on asset price by comparing actual returns and expected returns in the window around the event."
+    ],
+    [
+     "Abnormal Return",
+     "The difference between the actual return of an asset and the return that the reference model predicts in the absence of the event."
+    ],
+    [
+     "Hard Fork",
+     "A change in protocol rules that is incompatible with previous versions and all nodes must implement it to remain on the main chain."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی مەترسیی ڕووداو لە دەوروبەری نوێکردنەوەکانی تۆڕ و هاردفۆرکەکان",
+   "dek": "فێرکاریی کەمکردنەوەی مەترسیی ڕووداو: فێربن چۆن بە ڕێگەی لێکۆڵینەوەی ڕووداو، گەڕانەوەی نائاسایی، ڕێژەی گۆڕانکاریی پەنجەرەی ڕووداو و مەترسیی دواخستن لە دەوروبەری نوێکردنەوەیەکی تۆڕدا بپێون؛ بە داتای تاقیکردنەوەی Glamsterdam-ی ئەتێریەم لەسەر تۆڕی Hoodi لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "Glamsterdam لەسەر Hoodi و بازاڕێک لەژێر فشاری دەرچوون لە ستەیکینگ",
+     "t": [
+      "چالاککردنی نوێکردنەوەی Glamsterdam-ی ئەتێریەم لەسەر تۆڕی تاقیکردنەوەی Hoodi بۆ 15ی کانوونی یەکەمی 2026، لە epoch-ی ژمارە 143616، خشتەبەندی کرابوو. ئەم نوێکردنەوەیە پێشتر، لە 6ی تشرینی یەکەمی 2026، لەسەر تۆڕی تاقیکردنەوەی Sepolia جێبەجێ کرابوو و سەقفی گازی (Gas limit) لە Hoodi دەگاتە نزیکەی 200 ملیۆن، کە نزیکەی سێ هێندەی ئاستی پێشووە. چالاککردن لە تۆڕی سەرەکیدا بۆ کانوونی دووەمی 2027 دیاری کراوە و مێژووی سەرەتاییەکەی 26ی کانوونی دووەم بووە؛ مێژوویەک کە بەندە بە کارکردنی Hoodi و ئامادەیی تیمەکانی کڵاینت.",
+      "ئەم نوێکردنەوەیە جارێکیش دواکەوتووە: جێبەجێکردنی لەسەر Hoodi سەرەتا بۆ تشرینی یەکەم پلانی بۆ دانرابوو بەڵام دوای وردبینیی ChainSecurity کە مەترسییە ئەگەرییەکانی بۆ گرێبەستە زیرەکە هەبووەکان پەیوەست بە EIP-8037 دەستنیشان کرد، دواخرا.",
+      "پاشخانی بازاڕیش پڕ لە گرژییە: تا 15ی کانوونی یەکەم نزیکەی 1.45 ملیۆن ئەتەر لە ڕیزی دەرچوون لە ستەیکینگدا بوو، بەرامبەر بە 336825 ئەتەر لە ڕیزی چوونەژوورەوە، و چاوەڕوانی بۆ دەرچوون نزیکەی 26 ڕۆژ مەزەندە دەکرا. ئەتەر ڕۆژی 22ی کانوونی یەکەم لە 1546.79 دۆلار داخرا؛ بە گۆڕانکاریی هەفتانەی 11.99% و گۆڕانکاریی ساڵانەی -48.6%."
+     ]
+    },
+    {
+     "h": "ڕووداوی خشتەبەندی‌کراو بە ئەنجامێکی نادیار",
+     "t": [
+      "نوێکردنەوەی تۆڕ و هاردفۆرک (Hard Fork) ئەو ڕووداوانەن کە مێژووەکەیان لەپێشدا ڕادەگەیەنرێت، بەڵام سێ بەشیان نادیارە: کاتی ڕاستەقینەی جێبەجێکردن (مەترسیی دواخستن)، سەرکەوتنی تەکنیکی (مەترسیی هەڵە یان لکبوونی زنجیرە) و کاردانەوەی بازاڕ (مەترسیی گۆڕانکاری). مەترسیی ڕووداو کۆی کاریگەریی ئەم سێ بەشەیە لەسەر دابەشبوونی گەڕانەوە لە پەنجەرەیەکی کاتیی دیاریکراودا.",
+      "لێکۆڵینەوەی ڕووداو (Event Study) ئامێری ستانداردی پێوانی ئەم کاریگەرییەیە. بە وتەی MacKinlay، ئامانجەکەی پێوانی کاریگەریی ڕووداوێکی ئابوورییە لەسەر بەهای دارایی و وادادەنێت کە لە بازاڕێکی عەقڵانیدا کاریگەریی ڕووداو دەستبەجێ لە نرخەکاندا ڕەنگ دەداتەوە؛ کەواتە دەکرێت کاریگەرییەکە بە پشکنینی نرخەکان لە دەوروبەری ڕووداوەکە بپێورێت.",
+      "سێ پێوەرە سەرەکییەکە بریتین لە: گەڕانەوەی نائاسایی (Abnormal Return) کە جیاوازیی گەڕانەوەی ڕاستەقینە و گەڕانەوەی چاوەڕوانکراوە، گەڕانەوەی نائاسایی کۆکراوە لە تەواوی پەنجەرەکەدا، و ڕێژەی گۆڕانکاریی پەنجەرەی ڕووداو بۆ گۆڕانکاریی خولی ئاسایی. پێوەری سێیەم بۆ دراوە دیجیتاڵییەکان گرنگیی تایبەتی هەیە، چونکە کاریگەریی سەرەکیی ڕووداو زۆرجار لە گۆڕانکاریدا دەردەکەوێت، نەک لە تێکڕای گەڕانەوەدا."
+     ]
+    },
+    {
+     "h": "فۆرکەکان زیاتر گۆڕانکاری دەگۆڕن تا گەڕانەوە",
+     "t": [
+      "Şoiman، Mourey، Dumas و Jimenez-Garces بە مۆدێلی EGARCH-ی دەستکاریکراو نیشانیان دا کە ڕووداوەکانی فۆرک کاریگەریی بەرچاویان لەسەر گەڕانەوەی بیتکۆین نییە، بەڵام کاریگەرییەکی ئەرێنیی بەهێزیان لەسەر گۆڕانکارییەکەی هەیە، بەتایبەت کاتێک دینامیکی بازاڕ لەبەرچاو بگیرێت؛ و دوای ڕووداوی فۆرک، گۆڕانکاری تا سێ ڕۆژ دوای ئەوە بەرز دەمێنێتەوە.",
+      "بەڵگەی ڕووداوە خشتەبەندی‌کراوەکان لە بازاڕی پشکیشدا نیشانی دەدات کە ڕاگەیاندنی پێشوەختەی مێژوو، کاریگەریی ڕووداوەکە ناهێڵێت. Field و Hanka لە پشکنینی 1948 گرێبەستی قفڵکردنی پشکی خستنەڕووی سەرەتایی، گەڕانەوەی نائاسایی سێ ڕۆژەی -1.5% و بەرزبوونەوەی بەردەوامی 40%ی قەبارەی مامەڵەکانیان لە کاتی کۆتاییهاتنی قفڵەکە ڕاگەیاند.",
+      "لە دراوە دیجیتاڵییەکاندا، پشکنینی Keyrock لەسەر زیاتر لە 16000 ئازادکردنی تۆکن نیشانی دا کە 90%ی ئازادکردنەکان فشاری نرخی نەرێنی دروست دەکەن، کاریگەریی نرخی زۆرجار 30 ڕۆژ پێش ڕووداوەکە دەست پێ دەکات و نرخەکان بەزۆری لە ماوەی نزیکەی 14 ڕۆژدا دەگەڕێنەوە باری بێلایەن. ئەم دۆزینەوانە بۆ دیاریکردنی درێژیی پەنجەرەی پێش و پاش ڕووداوەکە بەسوودن.",
+      "نموونەی مێژوویی ئەتێریەم: دوای چالاککردنی Fusaka لە 3ی کانوونی یەکەمی 2025، نرخی ئەتەر بۆ ماوەیەکی کورت لە 2700 بۆ 3200 دۆلار بازیدا؛ بازێک کە بەردەوام نەبوو و نیشانی دا کاردانەوەی لەناکاو لەگەڵ کاریگەریی بەردەوام یەک نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی پێنج قۆناغەی پێوانی مەترسیی نوێکردنەوەیەک",
+     "t": [
+      "دیاریکردنی پەنجەرەکان: پەنجەرەی مەزەندەکردن (خولی ئاسایی پێش ڕووداو)، پەنجەرەی پێش ڕووداو و پەنجەرەی پاش ڕووداو دیاری بکەن؛ بۆ فۆرکەکان لانیکەم سێ ڕۆژ دوای ڕووداوەکە لە پەنجەرەکەدا بهێڵنەوە.",
+      "مۆدێلی گەڕانەوەی چاوەڕوانکراو: بۆ ئەتەر دەکرێت بیتکۆین وەک پێوەرێکی بازاڕ بەکاربهێنرێت و گەڕانەوەی نائاسایی جیاوازیی گەڕانەوەی ئەتەر و گەڕانەوەی دەستکاریکراوی بیتکۆین وەربگیرێت.",
+      "ڕێژەی گۆڕانکاری: لادانی پێوانەیی گەڕانەوەی ڕۆژانە لە پەنجەرەی ڕووداودا دابەشی لادانی پێوانەیی پەنجەرەی مەزەندەکردن بکەن و قەبارەی پۆزیشنەکە بە هەمان ڕێژە بچووک بکەنەوە.",
+      "مەترسیی دواخستن: مێژووی دواخستنەکانی هەمان نوێکردنەوە تۆمار بکەن؛ هەر دواخستنێک، پەنجەرەی ڕووداوەکە دەگوازێتەوە و تێچووی ڕاگرتنی پۆزیشنە پەیوەستەکان بە مێژووەکە زیاتر دەکات.",
+      "ڕووداوە هاوکاتەکان جیا بکەنەوە: ڕیزی دەرچوونی ستەیکینگ، بڕیارەکانی بانکی ناوەندی و کۆتاییهاتنی ئۆپشنەکان دەکرێت لە هەمان پەنجەرەدا ڕووبدەن و کاریگەرییەکەیان بە هەڵە بۆ نوێکردنەوەکە پاڵ بدرێت."
+     ]
+    },
+    {
+     "h": "پەنجەرەی Hoodi و قەبارەی پۆزیشن لە گۆڕانکاریی بەرزتردا",
+     "t": [
+      "هەنگاوی 1، گەڕانەوەی نائاسایی سادە: لە هەفتەی کۆتاییهاتوو بە 22ی کانوونی یەکەم، ئەتەر 11.99% و بیتکۆین 8.41% گۆڕانکارییان کرد. بە بێتا (beta)-ی گریمانەیی 1 بەرامبەر بە بیتکۆین، گەڕانەوەی نائاسایی هەفتانەی ئەتەر 3.58 یەکەی سەدییە. ئەم ژمارەیە کاریگەریی نوێکردنەوەکە نەسەلمێنێت، چونکە ڕووداوی دیکەش لە هەمان هەفتەدا ڕوویان داوە.",
+      "هەنگاوی 2، بازی Fusaka: بازی کورتخایەنی نرخ لە 2700 بۆ 3200 دۆلار یەکسان بوو بە 18.52%; قەبارەیەک کە نیشانی دەدات پەنجەرەی ڕووداو دەکرێت جووڵەیەک دروست بکات کە چەند هێندەی ڕۆژێکی ئاسایی بێت.",
+      "هەنگاوی 3، فشاری خستنەڕووی هاوکات: ڕێژەی ڕیزی دەرچوون بۆ ڕیزی چوونەژوورەوەی ستەیکینگ 4.30یە و کەلێنی ئەم دووانە نزیکەی 1.11 ملیۆن ئەتەرە. سەقفی گازی پێشووی Hoodi-ش بە دابەشکردنی 200 ملیۆن بە سێ نزیکەی 66.7 ملیۆن مەزەندە دەکرێت.",
+      "هەنگاوی 4، قەبارەی پۆزیشن: سەقفی زیانی گریمانەیی 1000 دۆلار و گۆڕانکاریی ڕۆژانەی گریمانەیی 4% لە خولی ئاساییدا لەبەرچاو بگرن. بە کۆفیێنتی 1.96 لادانی پێوانەیی، قەبارەی پۆزیشنی ئاسایی نزیکەی 12755.1 دۆلارە. ئەگەر گۆڕانکاری لە پەنجەرەی ڕووداودا بە گریمانە 1.5 هێندە ببێت و بگاتە 6%، هەمان سەقفی زیان تەنها ڕێگە بە پۆزیشنێکی نزیکەی 8503.4 دۆلاری دەدات؛ واتە 33.33% بچووکتر.",
+      "ئەنجامی نموونەکە: ئەگەر دۆزینەوەی سێ ڕۆژ گۆڕانکاریی بەرزتر دوای فۆرک قبوڵ بکەین، قەبارەی پۆزیشنی بچووکتر لانیکەم تا سێ ڕۆژ دوای چالاککردن لە تۆڕی سەرەکیدا مانای هەیە، و چونکە مێژووی تۆڕی سەرەکی خۆی بەندە بە ئەنجامی Hoodi، ئەم پەنجەرەیە دەبێت لەگەڵ هەر هەواڵێکی دواخستندا دووبارە ڕێکبخرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "گەورەترین هەڵە، پاڵدانی تەواوی جووڵەی پەنجەرەکە بۆ نوێکردنەوەکەیە. لە هەفتەی Hoodi-دا، ڕیزی دەرچوونی ستەیکینگ، گەڕانەوەی گشتیی بازاڕ و ڕووداوە گەورەکان هاوکات بوون؛ بەبێ مۆدێلی گەڕانەوەی چاوەڕوانکراو و پەنجەرەی مەزەندەکردنی گونجاو، گەڕانەوەی نائاسایی مەزەندەکراو پیس بووە.",
+      "مەترسییە تەکنیکییەکان پاشکۆی پان (fat tails)یان هەیە: هەڵەیەکی کۆدەنگی یان لکبوونی نەخوازراوی زنجیرە دەکرێت جووڵەیەک دروست بکات کە زۆر گەورەتر بێت لە کۆفیێنتە گریمانەیییەکانی ئەم نموونەیە. وردبینیی ChainSecurity کە بووە هۆی دواخستنی Hoodi، نیشانی دەدات کە مەترسیی گرێبەستە زیرەکە هەبووەکان بەشێکە لە مەترسیی ڕووداو.",
+      "ئەنجامی توێژینەوەکانی فۆرکی بیتکۆین ڕەنگە بۆ نوێکردنەوە خشتەبەندی‌کراوەکانی ئەتێریەم، کە بەزۆری زنجیرەی ڕکابەر دروست ناکەن، بەتەواوی گشتگیر نەبێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژووی فەرمی، مێژووی دواخستن و پێشمەرجە تەکنیکییەکانی نوێکردنەوەکەت تۆمار کردووە؟",
+    "پەنجەرەی مەزەندەکردن، پێش ڕووداو و پاش ڕووداوت پێش بینینی داتاکان دیاری کردووە؟",
+    "مۆدێلی گەڕانەوەی چاوەڕوانکراو (بۆ نموونە بێتا بەرامبەر بە بیتکۆین)ت مەزەندە کردووە؟",
+    "ڕێژەی گۆڕانکاریی پەنجەرەی ڕووداو بۆ خولی ئاساییت ژماردووە؟",
+    "قەبارەی پۆزیشنت بە گۆڕانکاریی پەنجەرەی ڕووداو دووبارە ڕێکخستووەتەوە؟",
+    "ڕووداوە هاوکاتەکانی وەک ڕیزی ستەیکینگ و بڕیارە گەورەکانت جیا کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "یەک زانینی بازی لەناکاو دوای چالاککردن لەگەڵ کاریگەریی بەردەوامی نوێکردنەوەکە.",
+    "جێگیر ڕاگرتنی قەبارەی پۆزیشن لە کاتێکدا گۆڕانکاریی پەنجەرەی ڕووداو بەرزترە.",
+    "پشتگوێخستنی ئەگەری دواخستن و گواستنەوەی پەنجەرەی ڕووداو.",
+    "گشتگیرکردنی ئەنجامی فۆرکە ڕکابەرەکانی بیتکۆین بۆ نوێکردنەوە هاوئاهەنگەکانی ئەتێریەم بەبێ پشکنینی جیاوازییەکان."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "ڕێگەی پێوانی کاریگەریی ڕووداوێک لەسەر نرخی دارایی بە بەراوردکردنی گەڕانەوەی ڕاستەقینە و گەڕانەوەی چاوەڕوانکراو لە پەنجەرەی دەوروبەری ڕووداوەکەدا."
+    ],
+    [
+     "Abnormal Return",
+     "جیاوازیی گەڕانەوەی ڕاستەقینەی دارایی و ئەو گەڕانەوەیەی کە مۆدێلی سەرچاوە لە نەبوونی ڕووداوەکەدا پێشبینی دەکات."
+    ],
+    [
+     "Hard Fork",
+     "گۆڕینی یاساکانی پرۆتۆکۆڵ کە لەگەڵ وەشانەکانی پێشوو ناگونجێت و هەموو نۆدەکان دەبێت بۆ مانەوە لە زنجیرەی سەرەکیدا جێبەجێی بکەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1544,5 +1718,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:13+00:00"
+  }
  }
 }

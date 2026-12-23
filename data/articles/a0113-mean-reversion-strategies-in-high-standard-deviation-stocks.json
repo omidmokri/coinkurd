@@ -412,6 +412,186 @@
      "تعیین اندازهٔ موقعیت متناسب با عکس نوسان دارایی."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean Reversion Strategies in High Standard Deviation Equities",
+   "dek": "Educational guide on quantifying mean reversion strategies in volatile equities: from defining the standard deviation-scaled signal and short-term reversal evidence to the role of liquidity, transaction costs, and trend continuation risk, with numerical examples on NVIDIA and Tesla.",
+   "sections": [
+    {
+     "h": "Market Context: Forced Liquidation, Weekly Spikes, and Subsiding Fear",
+     "t": [
+      "In November, US margin account debt dropped by $87.6 billion, marking the largest one-month dollar decline in FINRA history, with a cumulative decrease of $119.3 billion over two months; simultaneously, the PHLX Semiconductor Index fell 17.1% during the same period. Forced liquidation creates precisely the non-information-driven price pressure.",
+      "Following this, volatile stocks staged a sharp recovery: by December 21, NVIDIA rallied 14.42% in a single week, though its one-month change remained at -3.11%; Tesla also gained 7.99% in a week.",
+      "The VIX fear index closed at approximately 26 on December 10, sitting at the 93.8th percentile of the past year and above its 12-month average of around 18.5; however, it declined to 17 by December 21."
+     ]
+    },
+    {
+     "h": "Concept: Short-Term Reversal as Liquidity Provision Premium",
+     "t": [
+      "Short-term mean reversion implies that a portion of an extreme price movement is retraced in subsequent days or weeks. In high standard deviation equities, raw movement magnitude is misleading; the signal must be scaled by the stock's own volatility, meaning the z-score equals the period return divided by the standard deviation of that same period.",
+      "The prevailing interpretation in literature is that the returns of short-term reversal strategies represent a liquidity provision premium for market participants forced to buy or sell immediately. Consequently, this return is not constant and varies with market stress and intermediary balance sheet capacity.",
+      "Three horizons must be distinguished: short-term reversal (week to one month), medium-term momentum, and trend-following movement. A strategy targeting short-term reversal effectively positions against momentum and accepts the associated risk."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Reversal, Liquidity, and Costs",
+     "t": [
+      "Jegadeesh (1990) demonstrated that the first-order serial correlation in monthly stock returns is highly significant, meaning last month's losers experience a partial average reversal.",
+      "Avramov, Chordia, and Goyal (2006) found a strong relationship between short-term reversal and stock illiquidity, yet deemed the profits of the contrarian strategy \"smaller than potential transaction costs.\" Nagel (2012) showed that the returns of these strategies are strongly predictable by the VIX, with expected returns and conditional Sharpe ratios surging during turbulent periods.",
+      "Avellaneda and Lee (2010) modeled stock residual returns using a mean-reverting process and reported an annualized Sharpe ratio of 1.44 for PCA-based strategies after fee deduction, though this figure was only 0.9 during the 2003 to 2007 period.",
+      "Bali, Cakici, and Whitelaw (2011) showed that stocks with the highest daily returns in the previous month subsequently underperform, with the return spread between the lowest and highest MAX deciles exceeding 1% per month. Conversely, Daniel and Moskowitz (2016) demonstrated that momentum crashes occur during periods of panic, high volatility, and concurrent market rebounds."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Designing a Reversal Strategy for Volatile Equities",
+     "t": [
+      "Scale the signal: divide the period return by the standard deviation of the same horizon and define the threshold in terms of z-scores rather than raw percentages.",
+      "Assess the regime: according to Nagel's findings, when the VIX is high, the liquidity provision premium is greater; treat the ratio of the VIX to its 12-month average as a regime filter.",
+      "Determine size using inverse volatility so that each position bears an equal risk allocation regardless of the stock's volatility.",
+      "Take costs seriously: during low-volume holiday markets, bid-ask spreads are wider and price slippage is higher, prompting recommendations to reduce position sizing.",
+      "Pre-define exits: establish target exits (z returning close to zero), stop-loss exits (z breaching an upper threshold), and time-based exits."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Z-Score, Position Sizing, and Breakeven Threshold",
+     "t": [
+      "Assuming a hypothetical weekly standard deviation of 6% for NVIDIA and 7% for Tesla, the weekly z-score spike is 2.40 for NVIDIA and 1.14 for Tesla. With a hypothetical threshold of 2, only NVIDIA qualifies as a reversal signal, even though Tesla's percentage surge also appears substantial.",
+      "Regime filter: The ratio of the current VIX of 17 to the 12-month average of 18.5 is 0.92, whereas on December 10, with a VIX of approximately 26, this ratio was 1.41. Based on Nagel's findings, today's expected liquidity provision premium is lower than during the peak turbulence of two weeks ago.",
+      "Sizing and risk: With a hypothetical risk budget of $100 per weekly standard deviation, NVIDIA's position value is $1,666.67, or approximately 11.78 shares at a price of $141.44. If, instead of reverting, the z-score moves from 2.40 to a hypothetical exit threshold of 3, the additional adverse movement is 3.6% with a loss of $60.00.",
+      "Costs versus edge: If a hypothetical 10% of the 14.42% surge retraces, the gross return is 1.442% or $24.03. The hypothetical round-trip cost is 0.2%, equivalent to $3.33, bringing the net edge to $20.70; wider holiday spreads erode this margin more rapidly. The decline in Avellaneda and Lee's Sharpe ratio from 1.44 to 0.9 also equals a 37.50% reduction, indicating that edges decay."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Trend continuation risk: A sharp movement may stem from genuine news rather than liquidity pressure; in such cases, prices do not revert, and the reversal strategy comes into conflict with momentum. Momentum crashes also tend to occur during high-volatility periods.",
+      "Cost risk: In illiquid stocks, reversals are larger, but contrarian profits may fall short of transaction costs; gross estimates omitting costs present an unrealistic picture.",
+      "Estimation risk: Standard deviation fluctuates, and z-scores calculated using historical volatility may become meaningless in a new regime. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The signal is defined in terms of a z-score using the volatility of the corresponding horizon.",
+    "The market volatility regime is evaluated via the ratio of the VIX to its annualized average.",
+    "Position sizing is calculated using inverse volatility and a fixed risk budget.",
+    "Round-trip transaction costs and slippage, particularly during low-volume days, are deducted from the edge.",
+    "Target exits, stop-loss exits, and time-based exits are defined prior to entry.",
+    "The presence of fundamental news driving the movement has been verified."
+   ],
+   "mistakes": [
+    "Comparing raw percentage stock movements against vastly different volatility levels.",
+    "Neglecting transaction costs in illiquid and volatile equities.",
+    "Averaging down without a cap against a trend driven by real news.",
+    "Assuming strategy edge remains constant across all market regimes."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "The tendency of extreme short-term returns to undergo partial correction in the subsequent period."
+    ],
+    [
+     "Z-Score",
+     "The distance of a return from the mean expressed in number of standard deviations."
+    ],
+    [
+     "Liquidity Provision",
+     "Taking the counterparty side of immediate trades and receiving a corresponding premium, which fluctuates with market turbulence."
+    ],
+    [
+     "Inverse-Volatility Sizing",
+     "Determining position sizing inversely proportional to asset volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ ئاستی مامناوەند لە پشکەکاندا بە لادانی پێوانەیی بەرز",
+   "dek": "فێرکاریی پێوانەکردنی ستراتیژییەکانی گەڕانەوە بۆ ئاستی مامناوەند لە پشکە پڕنوسانەکاندا: لە پێناسەکردنی نیشاندەری پێوانەکراو بە لادانی پێوانەیی و بەڵگەکانی گەڕانەوەی کورتخایەنەوە تا ڕۆڵی نەقدینەیی، تێچووی مامەڵە و مەترسیی بەردەوامیی ڕەوت، بە نموونەی ژمارەیی لەسەر NVIDIA و Tesla.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: فرۆشتنی ناچاری، بازدانی هەفتانە و کەمبوونەوەی ترس",
+     "t": [
+      "لە مانگی نۆڤەمبەردا، قەرزی هەژمارەکانی مارجین لە ئەمریکا 87.6 ملیار دۆلار کەم بووەوە کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRA و لە ماوەی دوو مانگدا 119.3 ملیار دۆلار کەمی کرد؛ هاوکات شاخصی نیمچەگەیەنەری PHLX لە هەمان ماوەدا 17.1 لەسەد دابەزی. فرۆشتنی ناچاری بە وردی ئەو دۆخەیە کە پەستانی نرخی نا-زانیاری دروست دەکات.",
+      "دوای ئەوە، پشکە پڕنوسانەکان گەڕانەوەیەکی توندیان هەبوو: NVIDIA تا 21ی دیسەمبەر لە یەک هەفتەدا 14.42 لەسەد گەشەی کرد بەڵام گۆڕانی مانگانەکەی هێشتا ‎-3.11 لەسەد بوو؛ Tesla-ش لە یەک هەفتەدا 7.99 لەسەد بەرز بووەوە.",
+      "شاخصی ترس VIX لە 10ی دیسەمبەردا بە نزیکەی 26 داخرا کە لە سەدەی 93.8ی ساڵی ڕابردوو و بەرزتر لە مامناوەندی 12 مانگەی نزیکەی 18.5 بوو؛ بەڵام تا 21ی دیسەمبەر گەیشتە 17."
+     ]
+    },
+    {
+     "h": "چەمک: گەڕانەوەی کورتخایەن وەک پاداشتی دابینکردنی نەقدینەیی",
+     "t": [
+      "گەڕانەوە بۆ ئاستی مامناوەند (Mean Reversion) لە ئاسۆی کورتدا واتە بەشێک لە جووڵەی توندی نرخ لە ڕۆژان یان هەفتەکانی دواتردا قەرەبوو بکرێتەوە. لە پشکەکان بە لادانی پێوانەیی بەرز، قەبارەی خاوی جووڵە هەڵخەڵەتێنەرە؛ نیشاندەرەکە دەبێت بە نوسانی خودی پشکەکە پێوانە بکرێت، واتە خاڵی z یەکسانە بە قازانجی ماوەکە دابەش بە لادانی پێوانەیی هەمان ماوە.",
+      "لێکدانەوەی زاڵ لە ئەدەبیاتی ئەم بوارەدا ئەوەیە کە قازانجی ستراتیژیی گەڕانەوەی کورتخایەن، پاداشتی دابینکردنی نەقدینەییە بۆ ئەوانەی ناچارن بەپەلە بفرۆشن یان بکڕن. هەر بۆیە ئەم قازانجە جێگیر نییە و بەپێی گرژیی بازاڕ و توانای ترازنامەی نێوەندگیرەکان دەگۆڕێت.",
+      "دەبێت سێ ئاسۆ لە یەکتر جیا بکرێنەوە: گەڕانەوەی کورتخایەن (هەفتە تا یەک مانگ)، مۆمێنتەمی مامناوەند و جووڵە لە ئاراستەی ڕەوت. ئەو ستراتیژییەی ئامانجی گەڕانەوەی کورتخایەنە، لە کرداردا دژ بە مۆمێنتەم هەڵوێست دەگرێت و مەترسییەکەشی قبوڵ دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەڕانەوە، نەقدینەیی و تێچوو",
+     "t": [
+      "Jegadeesh (1990) نیشانی دا پەیوەندیی زنجیرەیی پلەی یەکەم لە قازانجی مانگانەی پشکەکاندا زۆر بەمانایە؛ واتە دۆڕاوەکانی مانگی ڕابردوو بەشێوەی مامناوەند تا ڕادەیەک دەگەڕێنەوە.",
+      "Avramov، Chordia و Goyal (2006) پەیوەندییەکی بەهێزیان لە نێوان گەڕانەوەی کورتخایەن و کەمیی نەقدینەیی پشکدا دۆزییەوە، بەڵام قازانجی ستراتیژیی دژە-ڕەوتیان بە «بچووکتر لە تێچووە ئەگەرییەکانی مامەڵە» دانا. Nagel (2012) نیشانی دا قازانجی ئەم ستراتیژییانە بە VIX بەتەواوی پێشبینیکراوە و قازانجی چاوەڕوانکراو و ڕێژەی شارپی مەرجدارەکەی لە ماوەکانی تلاطمدا هەڵدەکشێت.",
+      "Avellaneda و Lee (2010) قازانجی تایبەتی پشکەکانیان بە پرۆسەی گەڕانەوە بۆ ئاستی مامناوەند مۆدێل کرد و بۆ ستراتیژییەکانی پشت بەستوو بە PCA دوای لێدەرکردنی تێچوو، ڕێژەی شارپی ساڵانەی 1.44یان ڕاگەیاند، بەڵام ئەم ژمارەیە لە ماوەی 2003 تا 2007 تەنها 0.9 بوو.",
+      "Bali، Cakici و Whitelaw (2011) نیشانیان دا ئەو پشکانەی زۆرترین قازانجی ڕۆژانەیان لە مانگی ڕابردوودا هەبووە، دواتر قازانجی کەمتریان دەبێت و جیاوازیی دەیەکەکانی کەمترین و زۆرترین MAX زیاتر لە 1 لەسەد لە مانگێکدایە. لە بەرامبەردا، Daniel و Moskowitz (2016) نیشانیان دا داڕمانی مۆمێنتەم لە ماوەکانی ترس و نوسانی بەرز و هاوکات لەگەڵ گەڕانەوەی بازاڕدا ڕوودەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داڕشتنی ستراتیژیی گەڕانەوە بۆ پشکە پڕنوسانەکان",
+     "t": [
+      "نیشاندەرەکە پێوانە بکە: قازانجی ماوەکە دابەش بە لادانی پێوانەیی هەمان ئاسۆ بکە و سنوورەکە بەپێی z پێناسە بکە، نەک بەپێی لەسەدی خاو.",
+      "رژێمەکە هەڵسەنگێنە: بەپێی دۆزینەوەکەی Nagel، کاتێک VIX بەرزە، پاداشتی دابینکردنی نەقدینەیی زیاترە؛ ڕێژەی VIX بۆ مامناوەندی 12 مانگە وەک پاڵێوەری رژێم لەبەرچاو بگرە.",
+      "قەبارەکە بە نوسانی پێچەوانە دیاری بکە تا هەر هەڵوێستێک، بێ گوێدانە نوسانی پشکەکە، پشکی مەترسیی یەکسانی هەبێت.",
+      "تێچوو بە جددی وەربگرە: لە بازاڕی کەمقەبارەی پشووەکاندا سپریدی نرخ کراوەتر و خلیسکانی نرخ زیاترە و پێشنیار دەکرێت قەبارەی هەڵوێستەکە بچووکتر بکرێتەوە.",
+      "دەرچوون لە پێشەوە پێناسە بکە: هەم دەرچوونی ئامانج (گەڕانەوەی z بۆ نزیک سفر) و هەم دەرچوونی زیان (تێپەڕینی z لە سنووری بەرزتر) و هەم دەرچوونی کاتی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خاڵی z، قەبارەی هەڵوێست و سنووری سەربەسەر",
+     "t": [
+      "بە لادانی پێوانەیی هەفتانەی گریمانەیی 6 لەسەد بۆ NVIDIA و 7 لەسەد بۆ Tesla، خاڵی zی بازدانی هەفتانەی NVIDIA 2.40 و Tesla 1.14یە. بە سنووری گریمانەیی 2، تەنها NVIDIA کاندیدی نیشاندەری گەڕانەوەیە، هەرچەندە بازدانی لەسەدیی Tesla-ش گەورە دەردەکەوێت.",
+      "پاڵێوەری رژێم: ڕێژەی VIXی ئێستای 17 بۆ مامناوەندی 12 مانگەی 18.5 یەکسانە بە 0.92، لە کاتێکدا لە 10ی دیسەمبەردا بە VIXی نزیکەی 26 ئەم ڕێژەیە 1.41 بوو. بەپێی دۆزینەوەکەی Nagel، پاداشتی چاوەڕوانکراوی دابینکردنی نەقدینەیی ئەمڕۆ کەمترە لە لووتکەی تلاطمی دوو هەفتە پێش ئێستا.",
+      "قەبارە و مەترسی: بە بودجەی مەترسیی گریمانەیی 100 دۆلار بەرامبەر بە یەک لادانی پێوانەیی هەفتانە، بەهای هەڵوێستی NVIDIA 1666.67 دۆلار یان نزیکەی 11.78 پشکە بە نرخی 141.44 دۆلار. ئەگەر لە جیاتی گەڕانەوە، z لە 2.40 بگاتە سنووری دەرچوونی گریمانەیی 3، جووڵەی نەخوازراوی زیادەی 3.6 لەسەد و زیانی 60.00 دۆلارە.",
+      "تێچوو بەرامبەر بە لێوار: ئەگەر تەنها 10 لەسەدی گریمانەیی لە بازدانی 14.42 لەسەدییەکە بگەڕێتەوە، قازانجی خاوی 1.442 لەسەد یان 24.03 دۆلارە. تێچووی چوون و هاتنی گریمانەیی 0.2 لەسەد بەرامبەر بە 3.33 دۆلارە و لێواری خاو دەگاتە 20.70 دۆلار؛ سپریدی کراوەتری ڕۆژانی پشووەکان ئەم حاشییەیە خێراتر دەخوات. دابەزینی ڕێژەی شارپی Avellaneda و Lee لە 1.44 بۆ 0.9یش بەرامبەر بە 37.50 لەسەد کەمبوونەوەیە و نیشان دەدات لێوارەکان دادەخورێن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی بەردەوامیی ڕەوت: جووڵەی توند لەوانەیە بەرهەمی هەواڵی ڕاستەقینە بێت نەک پەستانی نەقدینەیی؛ لەو حاڵەتەدا نرخ ناگەڕێتەوە و ستراتیژیی گەڕانەوە دژ بە مۆمێنتەم دەوەستێتەوە. داڕمانی مۆمێنتەمیش لە ماوەکانی نوسانی بەرزدا ڕوودەدات.",
+      "مەترسیی تێچوو: لە پشکە کەم-نەقدینەکاندا، گەڕانەوەکان گەورەترن بەڵام قازانجی دژە-ڕەوت لەوانەیە لە تێچووی مامەڵە کەمتر بێت؛ خەمڵاندنی خاو بەبێ تێچوو، وێنەیەکی ناڕاستەقینە دەدات.",
+      "مەترسیی خەمڵاندن: لادانی پێوانەیی خۆی دەگۆڕێت و zی ژمێردراو بە نوسانی ڕابردوو لەوانەیە لە رژێمی تازەدا بێمانا بێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نیشاندەر بەپێی خاڵی z و بە نوسانی هەمان ئاسۆ پێناسە کراوە.",
+    "رژێمی نوسانی بازاڕ بە ڕێژەی VIX بۆ مامناوەندی ساڵانە لێکدراوەتەوە.",
+    "قەبارەی هەڵوێست بە نوسانی پێچەوانە و بودجەی مەترسیی جێگیر ژمێردراوە.",
+    "تێچووی چوون و هاتن و خلیسکانی نرخ، بەتایبەت لە ڕۆژانی کەمقەبارەدا، لە لێوارەکە لێدەرکراوە.",
+    "دەرچوونی ئامانج، دەرچوونی زیان و دەرچوونی کاتی پێش چوونەژوورەوە پێناسە کراون.",
+    "بوونی هەواڵی بنەڕەتی لە پشت جووڵەکە لێکدراوەتەوە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی لەسەدی خاوی جووڵەی پشکەکان بە نوسانە زۆر جیاوازەکان.",
+    "پشتگوێخستنی تێچووی مامەڵە لە پشکە کەم-نەقدینە و پڕنوسانەکاندا.",
+    "مامناوەندکەمکردنەوە بەبێ سنوور بەرامبەر بە جووڵەیەک کە بە هەواڵی ڕاستەقینە بەردەوامە.",
+    "گریمانەی جێگیربوونی لێواری ستراتیژی لە هەموو رژێمەکانی بازاڕدا."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "ئارەزووی قازانجە توندە کورتخایەنەکان بۆ قەرەبووکردنەوەی بەشەکی لە ماوەی داهاتوودا."
+    ],
+    [
+     "Z-Score",
+     "دووریی قازانج لە مامناوەند بەپێی ژمارەی لادانی پێوانەیی."
+    ],
+    [
+     "Liquidity Provision",
+     "قبوڵکردنی لایەنی بەرامبەری مامەڵە بەپەلەکان و وەرگرتنی پاداشتەکەی، کە بە تلاطمی بازاڕ دەگۆڕێت."
+    ],
+    [
+     "Inverse-Volatility Sizing",
+     "دیاریکردنی قەبارەی هەڵوێست بەپێی پێچەوانەی نوسانی داراییەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2148,5 +2328,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:45+00:00"
+  }
  }
 }

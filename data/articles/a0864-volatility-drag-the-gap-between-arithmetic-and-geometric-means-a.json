@@ -490,6 +490,176 @@
      "قاعدهٔ اندازهٔ موقعیت که نرخ رشد لگاریتمی، یعنی میانگین هندسی ثروت، را بیشینه می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Volatility Drag: The Gap Between Arithmetic and Geometric Means and Its Impact on Capital Growth",
+   "dek": "Educational Guide to Quantifying Volatility Drag: Learn why compound return is approximately equal to the arithmetic mean minus half the variance, and use today's implied volatility of the S&P 500 and Bitcoin to calculate how much of this annualized gap devours capital growth.",
+   "sections": [
+    {
+     "h": "Context: Two Markets, Two Vastly Different Volatility Levels",
+     "t": [
+      "According to the site's data, the VIX closed at 17.0 on December 21, while its 12-month average has been around 18.5. The S&P 500 stood at 7349.16 on the same day, with a one-year change of 8.48 percent.",
+      "In the crypto market, the picture is entirely different: the 30-day implied volatility index BSIV stood at 74.84 on December 23, whereas the DVOL average in 2026 was only 42.4. After reaching a peak of 126199 USD, Bitcoin dropped to a trough of 40832 USD and closed at 48033.77 on December 22.",
+      "This difference matters for long-term capital growth because what remains in the account is the compound return, not the simple average seen in reports."
+     ]
+    },
+    {
+     "h": "Concept: Why the Geometric Mean Is Always Smaller",
+     "t": [
+      "The arithmetic mean is the simple average of periodic returns; the geometric mean is the constant rate that generates the same final wealth. Booth and Fama showed that the compound return is approximately equal to the mean return minus half the variance. This gap is called volatility drag or variance drain.",
+      "Simple Intuition: Losses and gains do not have symmetric effects. Following a drop, a smaller capital remains for recovery, so any two-way fluctuation, even with a zero mean, reduces wealth. The drag grows with the square of volatility, not linearly.",
+      "In a portfolio, a better approximation for each asset's share is subtracting half of its covariance with the portfolio; for this reason, the portfolio's compound return exceeds the weighted average of the components' compound returns, and this excess is called the \"diversification return\"."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Kelly Criterion to Leveraged ETFs",
+     "t": [
+      "Kelly (1956) showed that a gambler who wagers their entire capital every time will go bankrupt with a probability of one in an infinite sequence; his criterion maximizes the logarithmic growth rate, which is the geometric mean, rather than the expected return.",
+      "MacLean, Ziemba, and Thorp concluded that exceeding the Kelly size never yields a profit: risk increases and long-term growth decreases. They warned against the extreme sensitivity of logarithmic calculations to mean estimation errors and recommended reducing the bet size.",
+      "Avellaneda and Zhang demonstrated the term (β−β²)/2 multiplied by the variance integral in the return formula of leveraged ETFs; meaning the holder of a leveraged ETF has a negative exposure to realized variance. In 2008, most of these funds lagged behind their static equivalent strategy.",
+      "The conclusion of these three lines of research is identical: over a long horizon, what determines outcomes is geometric growth, and any factor that raises variance—from leverage to concentration in a volatile asset—consumes part of the arithmetic mean before it reaches the investor's account."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Questions Before Interpreting Average Return",
+     "t": [
+      "Is the reported return arithmetic or compound? Only the compound figure is valid for estimating wealth growth.",
+      "What is the expected volatility? Drag is roughly half the square of annualized volatility, so doubling volatility quadruples the drag.",
+      "What is the leverage? With a leverage coefficient β, the drag term grows with β² and increases faster than the linear rise in return.",
+      "Does diversification and rebalancing help? Since portfolio variance is built from covariances, combining assets with low correlation reduces the total drag and pushes the portfolio's compound return above the weighted average of the components' compound returns.",
+      "Is the position size consistent with geometric growth? A size larger than Kelly reduces long-term growth."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Annualized Drag of the S&P 500 and Bitcoin",
+     "t": [
+      "Step 1, Basic Example: A hypothetical 10000 USD account that gains 50 percent in one period and loses 50 percent in the next has an arithmetic mean of 0; however, the multipliers 1.5 and 0.5 are multiplied together, the growth factor is 0.75, and the account reaches 7500 USD, representing a 25 percent compound loss.",
+      "Step 2, S&P 500: An implied volatility of 17.0 percent means 0.17 per annum. The approximate annualized drag is 0.01445 or about 1.445 percent. With a 12-month average of 18.5 percent, this figure reaches 0.0171 or 1.71 percent; a figure that is not negligible compared to the index's 8.48 percent one-year return.",
+      "Step 3, Bitcoin: With a BSIV of 74.84 percent or 0.7484, the approximate annualized drag is 0.28 or about 28 percent; with this year's DVOL average of 42.4 percent, it is 0.0899 or about 8.99 percent. This means if today's volatility persists, the arithmetic mean must be about 28 percentage points above zero just for compound growth to be zero.",
+      "Step 4, Asymmetry of Drawdown: The ratio of the trough of 40832 to the peak of 126199 USD is 0.3236; returning to the peak requires a growth equivalent to 2.0907 times the remaining capital, i.e., 209.07 percent. For a double-leveraged position, the coefficient (β−β²)/2 is -1, and with an annualized variance of 0.5601, the additional drag term is about -0.5601 per year."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The \"mean minus half variance\" approximation is inaccurate for large fluctuations and fat-tailed distributions, and today's implied volatility is not necessarily next year's realized volatility.",
+      "Leveraged products and daily rebalancing depend on the price path; in a volatile, range-bound market, the leveraged fund suffers losses even if the underlying asset returns to its starting point.",
+      "A position size larger than Kelly, especially with an optimistic mean estimate, reduces growth and increases risk. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "In every performance report, read the compound return separately from the arithmetic mean.",
+    "Estimate annualized drag using half the square of expected volatility.",
+    "For leveraged instruments, incorporate the β² coefficient in the drag calculation.",
+    "Keep the position size below the Kelly estimate.",
+    "Compare today's implied volatility with the historical average of the same market."
+   ],
+   "mistakes": [
+    "Equating the average annual return with the actual capital growth rate.",
+    "Assuming that equal-sized gains and losses offset each other.",
+    "Holding a leveraged ETF long-term in a volatile market without calculating the drag.",
+    "Placing full reliance on the mean estimate in position sizing calculations."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "The gap between the arithmetic and geometric means of return, which is approximately equal to half the variance and reduces the compound growth of capital."
+    ],
+    [
+     "Geometric Mean Return",
+     "The constant periodic rate that generates the same final wealth from the initial capital; the benchmark for true capital growth."
+    ],
+    [
+     "Kelly Criterion",
+     "The position sizing rule that maximizes the logarithmic growth rate, i.e., the geometric mean of wealth."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کێشەی مژینەوەی نوسان (Volatility Drag): مەودای نێوان ناوەندی ژمێراری و ئەندازەیی و کاریگەری لەسەر گەشەی سەرمایە",
+   "dek": "فێربوونی پێوانەکردنی کێشەی مژینەوەی نوسان: فێر دەبن کە بۆچی قازانجی لێکدراو نزیکەی یەکسانە بە ناوەندی ژمێراری کەمکردنەوەی نیوەی ڤاریانس، و بە نوسانی شاراوەی ئەمڕۆی S&P 500 و بێتکۆین حیساب بکەن کە ئەم مەودایە ساڵانە چەندەی گەشەی سەرمایە دەخوات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتی: دوو بازار، دوو ئاستی نوسانی زۆر جیاواز",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، شاخصی VIX لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا، لە کاتێکدا ناوەندی 12 مانگەی نزیکەی 18.5 بووە. شاخصی S&P 500 هەمان ڕۆژ لەسەر 7349.16 ڕاوەستا و گۆڕانکاریی ساڵانەکەی 8.48 لە سەد بوو.",
+      "لە بازاری کریپتۆدا وێنەکە بە تەواوی جیاوازە: شاخصی نوسانی شاراوەی 30 ڕۆژەی BSIV لە 23ی کانوونی یەکەم لەسەر 74.84 دانراوە، لە کاتێکدا ناوەندی DVOL لە ساڵی 2026 تەنها 42.4 بوو. بێتکۆین دوای بەرزایی 126199 دۆلار دابەزی بۆ نزمایی 40832 دۆلار و لە 22ی کانوونی یەکەم لەسەر 48033.77 داخرا.",
+      "ئەم جیاوازییە بۆ گەشەی درێژخایەنی سەرمایە گرنگە، چونکە ئەوەی لە هەژماردا دەمێنێتەوە قازانجی لێکدراوە، نەک ناوەندی سادەی کە لە ڕاپۆرتەکاندا دەبینرێت."
+     ]
+    },
+    {
+     "h": "چەمک: بۆچی ناوەندی ئەندازەیی هەمیشە بچووکترە",
+     "t": [
+      "ناوەندی ژمێراری (Arithmetic Mean) ناوەندی سادەی قازانجی خولییە؛ ناوەندی ئەندازەیی (Geometric Mean) ڕێژەی نەگۆڕە کە هەمان سەروەتی کۆتایی دروست دەکات. Booth و Fama نیشانیان دا کە قازانجی لێکدراو نزیکەی یەکسانە بە ناوەندی قازانچ کەمکردنەوەی نیوەی ڤاریانس. ئەم مەودایە بە کێشەی مژینەوەی نوسان (Volatility Drag) یان Variance Drain نا دەبرێت.",
+      "تێگەیشتنی سادە: زیان و قازانج بە یەک قەبارە کاریگەریی هاوکێش نیان نییە. دوای دابەزین، سەرمایەیەکی بچووکتر بۆ قەرەبووکردنەوە دەمێنێتەوە، کەواتە هەر نوسانێکی دوو لایەنە تەنانەت بە ناوەندی سفریش، سەروەت کەم دەکاتەوە. کێشەی مژینەوە بە چوارگۆشەی نوسان گەشە دەکات، نەک بە شێوەی هێڵی.",
+      "لە پۆرتفۆلیۆدا، نزیککردنەوەی باشتر بۆ پشک بەشداریکردنی هەر داراییەک بریتییە لە کەمکردنەوەی نیوەی کۆڤاریانسی لەگەڵ پۆرتفۆلیۆدا؛ هەر بۆیە قازانجی لێکدراوی پۆرتفۆلیۆ لە ناوەندی کێشکی قازانجی لێکدراوی پێکهاتەکان زیاترە و ئەم زیادەیەیە بە «قازانجی فرەجۆرکردن» نا دەبرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە پێوەرەی Kelly تاوەکو ETFە هێزپێدراوەکان",
+     "t": [
+      "Kelly (1956) نیشانی دا قیمارچییەک کە لە هەر جارێکدا هەموو سەرمایە بخاتە مەترسییەوە، لە درێژەپێدانی سنووردارنەبوودا بە ئەگەری یەک تووشی مایەپووچی دەبێت؛ پێوەرەکەی لە جیاتی قازانجی چاوەڕوانکراو، ڕێژەی گەشەی لۆغاریتمی بەرزترین دەکات کە هەمان ناوەندی ئەندازەیییە.",
+      "MacLean و Thorp و Ziemba کۆکردنەوە کە تێپەڕبوون لە قەبارەی Kelly هەرگیز قازانجی نییە: مەترسی بەرز دەبێتەوە و گەشەی درێژخایەن کەم دەبێتەوە. ئەوان هۆشدارییان دا لە هەستیاری توندی ژمێرە لۆغاریتمییەکان بە هەڵەی مەزنەپێدانی ناوەند و بچووککردنەوەی قەبارەی مەرجیان ڕاسپارد.",
+      "Avellaneda و Zhang لە هاوکێشەی قازانجی ETFە هێزپێدراوەکاندا دەستەواژەی (β−β²)/2 لێکدراوی تێکڕای ڤاریانسیان نیشان دا؛ واتە خاوەنی ETFی هێزپێدراو ڕووبەڕووبوونەوەیەکی نەرێنی لەگەڵ ڤاریانسی بەدیهاتوو هەیە. لە ساڵی 2008 زۆربەی ئەم سندوقانە لە ستراتیژی جێگیری هاوتا دواکەوتن.",
+      "کۆکردنەوەی ئەم سێ هێڵە توێژینەوەییە یەک هاوکێشەیە: لە ئاسۆی درێژخایەندا ئەوەی یەکلاکەرەوەیە گەشەی ئەندازەیییە و هەر هۆکارێک کە ڤاریانس بەرز بکاتەوە، لە هێزەوە تاوەکو چڕبوونەوە لە داراییەکی پڕنوساندا، بەشێک لە ناوەندی ژمێراری پێش گەیشتن بە هەژماری سەرمایەگذار بەکار دەبات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پرسیار پێش شیکردنەوەی ناوەندی قازانچ",
+     "t": [
+      "قازانجی ڕاپۆرتکراو ژمێرارییە یان لێکدراو؟ بۆ مەزنەپێدانی گەشەی سەروەت تەنها ژمارەی لێکدراو بەکارە.",
+      "نوسانی چاوەڕوانکراو چەندە؟ کێشەی مژینەوە نزیکەی نیوەی چوارگۆشەی نوسانی ساڵانەیە، کەواتە دوو قاتبوونی نوسان کێشەی مژینەوە چوار قات دەکات.",
+      "هێز چەندە؟ بە ڕێژەی هێزی β، دەستەواژەی کێشەی مژینەوە بە β² گەورە دەبێت و لە زیادبوونی هێڵی قازانچ خێراتر گەشە دەکات.",
+      "فرەجۆرکردن و ڕێکخستنەوە یارمەتی دەدات؟ لەبەر ئەوەی ڤاریانسی پۆرتفۆلیۆ لە کۆڤاریانسەکان دروست دەبێت، تێکەڵکردنی داراییەکان لەگەڵ پەیوەندی نزمی نێوانیان کێشەی مژینەوەی گشتی کەم دەکاتەوە و قازانجی لێکدراوی پۆرتفۆلیۆ لە ناوەندی کێشکی قازانجی لێکدراوی پێکهاتەکان بەرزتر دەکاتەوە.",
+      "قەبارەی پێگە لەگەڵ گەشەی ئەندازەیی هاوسەنگە؟ قەبارەیەک لە Kelly گەورەتر گەشەی درێژخایەن کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کێشەی مژینەوەی ساڵانەی S&P 500 و بێتکۆین",
+     "t": [
+      "هەنگاوی 1، نموونەی بنەڕەتی: هەژمارێکی مەفتەرزی 10000 دۆلاری کە خولێک 50 لە سەد قازانج و خولی دواتر 50 لە سەد زیان بکات، ناوەندی ژمێراری سفری هەیە؛ بەڵام ڕێژەکانی 1.5 و 0.5 لە یەکتر دەدەن، ڕێژەی گەشە 0.75ە و هەژمارەکە دەگاتە 7500 دۆلار، واتە 25 لە سەد زیانی لێکدراو.",
+      "هەنگاوی 2، S&P 500: نوسانی شاراوەی 17.0 لە سەد واتە 0.17 لە ساڵدا. کێشەی مژینەوەی ساڵانەی نزیکەی 0.01445 یان نزیکەی 1.445 لە سەدە. بە ناوەندی 12 مانگەی 18.5 لە سەد، ئەم ژمارەیە دەگاتە 0.0171 یان 1.71 لە سەد؛ بڕێک کە لە بەرامبەر قازانجی ساڵانەی 8.48 لە سەدی شاخصدا کەم نییە.",
+      "هەنگاوی 3، بێتکۆین: بە BSIV یەکسان بە 74.84 لە سەد یان 0.7484، کێشەی مژینەوەی ساڵانەی نزیکەی 0.28 واتە نزیکەی 28 لە سەدە؛ بە ناوەندی 42.4 لە سەدی DVOLی ئەمساڵ، 0.0899 یان نزیکەی 8.99 لە سەد. واتە ئەگەر نوسانی ئەمڕۆ بەردەوام بێت، ناوەندی ژمێراری دەبێت نزیکەی 28 یەکەی لە سەد سەروی سفرەوە بێت بۆ ئەوەی گەشەی لێکدراو تەنها سفر ببێت.",
+      "هەنگاوی 4، ناهاوسەنگی دابەزین: ڕێژەی نزمایی 40832 بۆ بەرزایی 126199 دۆلار 0.3236ە؛ بۆ گەڕانەوە بۆ بەرزایی، گەشەیەک هاوتا لەگەڵ 2.0907 قات سەرمایەی ماوە واتە 209.07 لە سەد پێویستە. بۆ پێگەیەکی دوو قات هێزپێدراو، ڕێژەی (β−β²)/2 یەکسانە بە -1 و بە ڤاریانسی ساڵانەی 0.5601، دەستەواژەی کێشەی مژینەوەی زیادە نزیکەی -0.5601 لە ساڵێکدا دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدوور بگرن",
+     "t": [
+      "نزیککردنەوەی «ناوەندی کەمکردنەوەی نیوەی ڤاریانس» بۆ نوسانە گەورەکان و دابەشبوونی قەراغ فراوان ورد نییە و نوسانی شاراوەی ئەمڕۆ بە مەرج نییە نوسانی بەدیهاتووی ساڵی داهاتوو بێت.",
+      "بەرهەمە هێزپێدراوەکان و ڕێکخستنەوەی ڕۆژانە بە ڕێگای نرخەوە بەستراونەتەوە؛ لە بازارێکی پڕنوساندا و بێ ڕەوت، تەنانەت ئەگەر دارایی بنەڕەتی بگەڕێتەوە بۆ خاڵی دەستپێک، سندوقی هێزپێدراو زیان دەبینێت.",
+      "قەبارەی پێگە لە Kelly گەورەتر، بەتایبەت بە مەزنەپێدانی گەشبینانەی ناوەند، گەشە کەم دەکاتەوە و مەترسی زیاد دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لە هەر ڕاپۆرتێکی کارکردندا، قازانجی لێکدراو جیا لە ناوەندی ژمێراری بخوێننەوە.",
+    "کێشەی مژینەوەی ساڵانە بە نیوەی چوارگۆشەی نوسانی چاوەڕوانکراو مەزنەپێدان بکەن.",
+    "بۆ ئامرازی هێزپێدراو، ڕێژەی β² بخەنە ناو حیسابی کێشەی مژینەوەوە.",
+    "قەبارەی پێگە لە مەزنەپێدانی Kelly کەمتر ڕاگرن.",
+    "نوسانی شاراوەی ئەمڕۆ لەگەڵ ناوەندی مێژوویی هەمان بازار بەراورد بکەن."
+   ],
+   "mistakes": [
+    "یەکسان دانانی ناوەندی قازانجی ساڵانە لەگەڵ ڕێژەی گەشەی ڕاستەقینەی سەرمایە.",
+    "بیروخیاڵی ئەوەی کە قازانج و زیانی هاوژمار یەکتر سفر دەکەنەوە.",
+    "پاراستنی درێژخایەنی ETFی هێزپێدراو لە بازارێکی پڕنوساندا بێ حیسابکردنی کێشەی مژینەوە.",
+    "متمانەی تەواو بە مەزنەپێدانی ناوەند لە حیساباتی قەبارەی پێگەدا."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "مەودای نێوان ناوەندی ژمێراری و ئەندازەیی قازانچ کە نزیکەی یەکسانە بە نیوەی ڤاریانس و گەشەی لێکدراوی سەرمایە کەم دەکاتەوە."
+    ],
+    [
+     "Geometric Mean Return",
+     "ڕێژەی نەگۆڕی خولیی کە لە سەرمایەی سەرەتاییەوە هەمان سەروەتی کۆتایی دروست دەکات؛ پێوەری گەشەی ڕاستەقینەی سەرمایە."
+    ],
+    [
+     "Kelly Criterion",
+     "یاسای قەبارەی پێگە کە ڕێژەی گەشەی لۆغاریتمی، واتە ناوەندی ئەندازەیی سەروەت، بەرزترین دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2202,5 +2372,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:01+00:00"
+  }
  }
 }

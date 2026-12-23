@@ -544,6 +544,99 @@
      "ڕێژەی قازانجە بەدیهاتوەکان و ڕێژەی زیانە بەدیهاتوەکان؛ بەراوردکردنی ئەم دووانە، پێوەری باوی پێوانەکردنی کاریگەریی ئارەزوومەندانەیە لە داتای هەژمارەکاندا."
     ]
    ]
+  },
+  "en": {
+   "title": "The Sunk Cost Fallacy in Position Management and Related Research",
+   "dek": "Understand why costs already incurred and non-recoverable should not carry weight in the decision to hold or close a position, and how empirical research, from theater ticket experiments to data from thousands of brokerage accounts, has measured this error.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin more than 40% below its August closing price",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22, 2026; its one-month change is -21.6% and its one-year change is -45.8%, although it rose 6.63% that same day. According to CryptoQuant, the December 11 closing price ($46,933) was 40.2% lower than the August 25, 2026 closing price of $78,526.",
+      "Leveraged selling pressure is also not unprecedented: according to ForkLog, citing The Block and Coinalyze data, the forced liquidation of long positions in Bitcoin futures reached $9.97 billion in Q4 2026 through December 10, and the Alternative.me Fear & Greed Index stood at 5 out of 100.",
+      "Ethereum is also trading at $1,546.79 with a one-year change of -48.6%. In such a market, a large segment of holders faces a question: should we hold or close a position taken at a higher price? This is where the sunk cost fallacy enters the decision."
+     ]
+    },
+    {
+     "h": "Concept: Sunk Cost, Escalation of Commitment, and the Disposition Effect",
+     "t": [
+      "Arkes and Blumer (1985) defined the sunk cost effect as the greater tendency to continue an endeavor once money, effort, or time has been invested in it. From a decision theory perspective, the non-recoverable cost is identical in both the 'continue' and 'stop' options and therefore should not change the choice; only future cash flows and risks are relevant to the decision.",
+      "Staw (1976) demonstrated a related phenomenon called Escalation of Commitment: individuals allocated the most resources to the same previous path when they were personally responsible for the negative outcome of a choice. The trading equivalent of this behavior is 'averaging down' to 'prove the correctness' of the initial decision.",
+      "In capital markets, Shefrin and Statman (1985) coined the term Disposition Effect for the tendency to sell winners too early and hold losers too long. The sunk cost is one of the psychological mechanisms of this effect: the purchase price becomes a mental reference point, and closing a position below it is interpreted as 'accepting failure'.",
+      "The purchase price is necessary for tax accounting and performance reporting, but in today's decision, the only relevant question is: given the current value of this position, would I buy this same asset today at this same size?"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Theater Tickets to Brokerage Accounts",
+     "t": [
+      "In Arkes and Blumer's field experiment, season ticket buyers were randomly given full-price or discounted tickets. The non-discounted group (18 people) used an average of 4.11 tickets in the first five shows of the season, versus 3.32 for the $2 discount group (19 people) and 3.29 for the $7 discount group (17 people). The 0.82-show difference shows that money already paid changed subsequent behavior.",
+      "In the same study's questionnaire, in the radar-invisible aircraft project scenario, 41 out of 48 respondents who knew the previous cost chose to continue the project, but in the version without the previous cost, only 10 out of 60 did; that is 85.42% versus 16.67%.",
+      "In an experiment with 240 management students, Staw showed that the average budget allocated to the previously selected division was $11.08 million under high personal responsibility and $8.89 million under low responsibility; a difference of $2.19 million. After a negative outcome, $11.20 million was allocated, and after a positive outcome, $8.77 million; the combination of 'high responsibility and negative outcome' reached $13.07 million.",
+      "Odean (1998), using data from 10,000 accounts at a US discount brokerage, showed that investors significantly prefer realizing gains over realizing losses. Barber and Odean (1999), in an independent sample of 78,000 households for the years 1991 to 1996, reported the Proportion of Gains Realized (PGR) as 0.1442 and the Proportion of Losses Realized (PLR) as 0.0863; meaning the probability of selling a winning stock was 1.671 times that of a losing stock. This ratio went from 2.1 in January to 0.85 in December, which is consistent with year-end tax-loss selling.",
+      "The key finding for the trader is that in the same data, the returns of the winning stocks that were sold were 3.4% higher in the subsequent period than the losing stocks that were held. Thus, the belief behind holding losers—namely, the expectation of their better performance or a mean reversion—turned out to be incorrect on average."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Zero-Based Test and Pre-Commitment Rules",
+     "t": [
+      "Zero-Based Test: Treat the current value of the position as cash and ask if you would buy this same asset today at this same size with that amount. If the answer is no, holding is effectively a new purchase that you do not approve of.",
+      "Report open risk instead of distance to purchase price: For each position, write down the potential loss to the stop-loss in terms of account capital percentage. The number 'how much until break-even' provides no information about the future.",
+      "Pre-commitment rule: Determine the stop-loss and exit condition before entering, based on volatility and risk budget. Deciding on an exit at the moment of loss is exactly the same 'personal responsibility and negative outcome' condition where Staw recorded the highest escalation of commitment.",
+      "Increase volume only with a new thesis: Averaging down is defensible only when there is new information independent of the purchase price and the total risk remains within the budget ceiling after the increase.",
+      "Barber and Odean identified two beliefs behind holding losers: the expectation of better performance from losers and the belief in mean reversion. Before holding, write down evidence independent of your purchase price for each."
+     ]
+    },
+    {
+     "h": "Example on today's data: Hypothetical Bitcoin position bought at $78,526",
+     "t": [
+      "Assume a trader bought 0.2 Bitcoin (hypothetical size) at the August 25 closing price of $78,526. Step 1: The cost basis is $15,705.2. Step 2: Today's value at the $48,033.77 price is $9,606.75. Step 3: The unrealized loss is $6,098.45, which is -38.83%.",
+      "Step 4: To return to the purchase price, Bitcoin must rise 63.48%. This number shows why 'waiting until break-even' is not a trading goal: the market does not know your purchase price, and the probability of reaching it must be assessed independently of it.",
+      "Step 5 (Averaging down scenario): If another 0.2 Bitcoin is added at today's price, the average price reaches $63,279.9 and the required growth to break-even decreases to 31.74%; but the volume doubles to 0.4 Bitcoin. If a decline equal to the recent one-month change (-21.6%) is repeated, the new loss on the total position will be $4,150.12.",
+      "Step 6 (Zero-based test with risk budget): For a hypothetical account worth $50,000 with a hypothetical risk ceiling of 2% per position, the maximum allowed loss is $1,000. With a current value of $9,606.75, this budget only covers 10.41% distance to the stop-loss, i.e., the $43,033.45 level. In this calculation, the $78,526 purchase price plays no role.",
+      "If the answer to the zero-based test is 'I would not take this position today', any option other than reducing or closing must have a reason independent of the purchase price. This is a decision-making framework, not a price forecast."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "There is also a reverse error: hastily closing every losing position just to escape the feeling of failure is also a decision based on the past. The correct criterion is future expected value and open risk, not the profit or loss sign on the screen.",
+      "In a leveraged market, escalation of commitment is more dangerous; adding collateral to prevent forced liquidation is effectively the same as averaging down with leverage. The $9.97 billion liquidation of long positions in the fourth quarter shows this risk is not theoretical.",
+      "Transaction costs and taxes can truly change the decision because they are future flows. Odean's data showed that tax-loss selling is most prominent in December; this is almost the only legitimate path through which the purchase price affects the decision.",
+      "Position and account sizes are hypothetical, and none of the calculations are price forecasts. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before entering, write down the stop-loss, exit condition, and risk ceiling.",
+    "Perform the zero-based test every week for losing positions.",
+    "Report open risk as a percentage of account capital, not distance to purchase price.",
+    "Before adding volume, document new information independent of the purchase price.",
+    "Calculate the ratio of winners to losers in your trading history, using the PGR and PLR methods."
+   ],
+   "mistakes": [
+    "Using the purchase price as an exit target ('I will just wait until break-even').",
+    "Averaging down to justify the first decision, without a new thesis.",
+    "Adding collateral to a leveraged position on the verge of liquidation without reviewing the reason for entry.",
+    "Automatically closing every loss to escape the feeling of failure, without assessing expected value."
+   ],
+   "terms": [
+    [
+     "هزینهٔ ازدست‌رفته (Sunk Cost)",
+     "A cost that has been paid and will not be recovered by any future decision; its effect is the tendency to continue an endeavor in which one has invested."
+    ],
+    [
+     "تشدید تعهد (Escalation of Commitment)",
+     "Allocating more resources to a path previously chosen, especially when the decision-maker is responsible for its negative outcome."
+    ],
+    [
+     "اثر تمایلی (Disposition Effect)",
+     "The tendency of investors to sell winning positions too early and hold losing positions for too long."
+    ],
+    [
+     "PGR و PLR",
+     "Proportion of Gains Realized and Proportion of Losses Realized; comparing these two is the common criterion for measuring the disposition effect in account data."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1727,6 +1820,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:16:32+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:33:55+00:00"
   }
  }
 }

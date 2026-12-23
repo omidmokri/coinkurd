@@ -384,6 +384,178 @@
      "توکنی که نقدشوندگی دارایی ری‌استیک‌شده را آزاد می‌کند و لایهٔ تازه‌ای از شمارش می‌سازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Total Value Locked (TVL) in DeFi: Metric Limitations and Double-Counting",
+   "dek": "Understand what Total Value Locked (TVL) measures and what it does not, why token layering multiplies the figure, and how price drops deflate this number without a single dollar of capital leaving.",
+   "sections": [
+    {
+     "h": "Market Context: Lowest TVL Since Early 2024 During the Crash Week",
+     "t": [
+      "A December 8, 2026 report by Cryptobriefing stated that DeFi TVL fell 17.2% in six days to reach $56.3 billion, the lowest level since early 2024; this figure is approximately 65% below the October 7, 2025 peak. On December 6, Ether dropped about 12.5% and Bitcoin about 14.2%.",
+      "Simultaneously, Aave recorded a record $511 million in liquidated collateral, and its own TVL was reported near $13.8 billion. Ethereum on the platform's data through December 22 registered a -48.6% one-year change at a price of $1546.79, while Solana's one-year change stood at -52.03%.",
+      "The educational question is: what portion of this drop was \"capital outflow\" and what portion was simply \"price change\" and \"double-counting of an asset\" across multiple layers?"
+     ]
+    },
+    {
+     "h": "Concept: TVL Is the Sum of Contract Balances, Not Net User Wealth",
+     "t": [
+      "DefiLlama defines TVL as \"the total value of crypto assets deposited by users in a protocol.\" Borrows are reported separately and, according to the platform's founder, are not counted in TVL to prevent the figure from being inflated by cyclic lending.",
+      "The problem begins when a protocol's receipt itself becomes collateral for another protocol. Ether is staked in Lido to receive stETH; stETH is used as collateral in Aave; it is then utilized again in the restaking layer. Each protocol correctly reports its own balance, but a simple sum counts a single Ether multiple times. For this reason, DefiLlama provides the \"Doublecount\" option for the user.",
+      "“A public ledger shows every transaction, but seeing is not understanding. The future belongs to those who translate raw data into meaning.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: TVL Up to Twice the Redeemable Value",
+     "t": [
+      "Luo, Feng, Xu, and Tasca, by defining \"Total Redeemable Value\" (TRV), showed that the gap between TVL and TRV reached $139.87 billion at the peak on December 2, 2021, and the ratio of TVL to TRV was approximately 2. According to their report, a 25% drop in Ether decreases TVL non-linearly by $1 billion more than TRV.",
+      "Sølvsten and colleagues in a Bank for International Settlements research paper found that 10.5% of protocols rely on external servers to calculate TVL and that 240 identical balance queries were repeated across multiple protocols; their independent estimation on 400 protocols matched published figures for only 46.5%.",
+      "Research on leveraged staking with stETH identified 442 positions over 963 days and showed that these loops intensify the risk of cascading liquidations; meaning that the very structure that inflates TVL makes it shrink faster during a downturn."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Dissecting TVL Change",
+     "t": [
+      "Price Effect: Reconstruct TVL change assuming token counts remain constant and prices change; the remainder is the net flow.",
+      "Double-Counting Effect: Compare TVL with and without the Doublecount option and excluding liquid staking.",
+      "Leverage Effect: View borrows alongside TVL; the loan-to-value ratio shows what portion of the collateral backs leveraged strategies.",
+      "Verification: For major protocols, examine contract balances directly on-chain; matching of published figures is not guaranteed."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Price, Staking Loop, and Reporting Discrepancies",
+     "t": [
+      "Step 1, Data Discrepancy: From $64.4 to $56.3 billion, the drop is $8.1 billion or 12.58%, not 17.2%. This discrepancy indicates that the time bases or reporting methodologies are not identical and every TVL figure must be read with its exact date and source.",
+      "Step 2, Net Price Effect: Ethereum's share is approximately $30.76 billion. If hypothetically 60% of it is Ether collateral or Ether derivatives, a 12.5% drop in Ether alone reduces TVL by about $2.307 billion, without anyone withdrawing capital.",
+      "Step 3, Hypothetical Staking Loop: A user stakes 100 Ether in Lido, places stETH in Aave, borrows Ether at a hypothetical 90% ratio, and restakes and deposits again. Lido's balance is 190 and Aave's collateral is 190, bringing the simple sum of TVL to 380 Ether, while their net capital is 100 Ether: a ratio of 3.8. At a price of $1546.79, the apparent TVL is $587780.2 and the net value is $154679.",
+      "Step 4, Comparison Scale: Stablecoin supply on December 14 was $282.86 billion, meaning about 5.02 times the total DeFi TVL; a large portion of digital dollars is not locked in DeFi contracts at all. EigenLayer's TVL has also dropped from over $20 to about $3 billion, an 85% reduction."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "High TVL does not equate to security or liquidity; when a single Ether has been counted multiple times, it is also liquidated multiple times during a crash, and the rate of decline in the figure exceeds the actual rate of capital outflow.",
+      "Relying on a single dashboard, ignoring calculation methodology, and comparing the TVL of protocols with different counting options are common errors. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The exact date and source of every recorded TVL figure are noted.",
+    "TVL change has been separated into price effect and net flow.",
+    "The double-counting and liquid staking option has been examined.",
+    "Loan volumes have been viewed alongside collateral.",
+    "On-chain balances have been verified for key protocols."
+   ],
+   "mistakes": [
+    "Summing up the TVL of layered protocols and calling it \"real capital.\"",
+    "Interpreting a TVL drop on a price crash day as capital flight.",
+    "Comparing numbers from two sources without aligning the time baseline.",
+    "Using TVL as the benchmark for protocol security."
+   ],
+   "terms": [
+    [
+     "TVL",
+     "The total value of assets that users have deposited in a protocol's contracts."
+    ],
+    [
+     "TVR",
+     "Total Redeemable Value; a metric that removes double-counting and shows underlying value."
+    ],
+    [
+     "Double Counting",
+     "Counting a base asset in multiple protocols when the receipt of one becomes the collateral of another."
+    ],
+    [
+     "Liquid Restaking Token",
+     "A token that unlocks the liquidity of a restaked asset and creates a new layer of counting."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆی بەهای داخراو (TVL) لە دیفای: سنووردارێتییەکانی پێوەرەکە و دووبارە ژماردنەوە",
+   "dek": "تێبگە لەوەی کە کۆی بەهای داخراو (TVL) چی دەپێوێت و چی ناپێوێت، بۆچی چینبەچینکردنی تۆکنەکان وادەکات ژمارەکە چەند هێندە دەربکەوێت و چۆن دابەزینی نرخ، بەبێ دەرچوونی تەنانەت یەک دۆلار سەرمایە، ئەم ژمارەیە بچووک دەکاتەوە.",
+   "sections": [
+    {
+     "h": "چوارچێوەی بابەت: نزمترین TVL لە سەرەتای ٢٠٢٤ لە هەفتەی دابەزیندا",
+     "t": [
+      "ڕاپۆرتی ٨ی دیسەمبەری ٢٠٢٦ی کریپتۆبریفینگ دەڵێت کۆی بەهای داخراوی دیفای لە شەش ڕۆژدا ١٧.٢% دابەزی و گەیشتە ٥٦.٣ ملیار دۆلار کە نزمترین ئاستە لە سەرەتای ٢٠٢٤ەوە؛ ئەم ژمارەیە نزیکەی ٦٥% لە خوار لوتکەی ٧ی ئۆکتۆبەری ٢٠٢٥ەوەیە. لە ٦ی دیسەمبەردا ئەتەر نزیکەی ١٢.٥% و بیتکۆین نزیکەی ١٤.٢% دابەزیون.",
+      "هاوکات ئاڤێ (Aave) ڕیکۆردی ٥١١ ملیۆن دۆلار بارمتەی لیکیویدکراوی تۆمار کرد و TVLی خۆی نزیکەی ١٣.٨ ملیار دۆلار ڕاگەیەندرا. ئەتەریەم لە داتای ماڵپەڕەکەدا تا ٢٢ی دیسەمبەر بە نرخی ١٥٤٦.٧٩ دۆلار گۆڕانکاریی ساڵانەی -٤٨.٦%ی تۆمار کردووە و گۆڕانکاریی ساڵانەی سۆلانا -٥٢.٠٣%یە.",
+      "پرسیاری پەروەردەیی ئەوەیە: چ بەشێکی ئەم دابەزینە «دەرچوونی سەرمایە» بووە و چ بەشێکی تەنها «گۆڕانی نرخ» و «چەندبارە ژماردنی داراییەک» لە چینە جیاوازەکاندا بووە؟"
+     ]
+    },
+    {
+     "h": "چەمک: TVL کۆی پاشەکەوتی گرێبەستەکانە، نەک سەرمایەی پوختی بەکارهێنەران",
+     "t": [
+      "دیفای‌لاما (DefiLlama) TVL بە «کۆی بەهای ئەو داراییە کریپتۆییانەی کە بەکارهێنەران لە پرۆتۆکۆڵێکدا دایانناوە» پێناسە دەکات. قەرزە وەرگیراوەکان (Borrows) بە جیا ڕادەگەیەنرێن و بەپێی ڕوونکردنەوەی دامەزرێنەری ئەم پلاتفۆرمە، بۆ ڕێگریکردن لە ئاوسانی ژمارەکە بەهۆی قەرزدانی خولاوەوە، لە TVLدا ناژمێردرێن.",
+      "کێشەکە لەوێوە دەست پێ دەکات کە پسووڵەی پرۆتۆکۆڵێک، خۆی ببێتە بارمتەی پرۆتۆکۆڵێکی تر. ئەتەر لە لیدۆ (Lido) ستەیک دەکرێت و stETH وەردەگیرێت؛ stETH لە ئاڤێ دەبێتە بارمتە؛ پاشان لە چینی ڕی-ستەیکینگدا دووبارە بەکاردێتەوە. هەر پرۆتۆکۆڵێک بە جیا پاشەکەوتەکەی خۆی بە دروستی ڕادەگەیەنێت، بەڵام کۆکردنەوەی سادە، یەک ئەتەر چەند جارێک دەژمێرێت. دیفای‌لاما هەر بۆیە بژاردەی «Doublecount»ی خستووەتە بەردەستی بەکارهێنەر.",
+      "«دەفتەری گشتی هەموو مامەڵەیەک پیشان دەدات؛ بەڵام بینین تێگەیشتن نییە. داهاتوو هی ئەوانەیە کە داتای خاو دەکەنە مانا.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: TVL تا دوو هێندەی بەهای شیاوی گەڕاندنەوە",
+     "t": [
+      "لۆ، فەنگ، شو و تاسکا بە پێناسەکردنی «کۆی بەهای شیاوی گەڕاندنەوە» (TVR) نیشانیان دا کە جیاوازیی TVL و TVR لە لوتکەی ٢ی دیسەمبەری ٢٠٢١ گەیشتە ١٣٩.٨٧ ملیار دۆلار و ڕێژەی TVL بۆ TVR نزیکەی ٢ بوو. بەپێی ڕاپۆرتی ئەوان، دابەزینی ٢٥ لەسەدیی ئەتەر، TVL بە شێوەیەکی ناهێڵی ١ ملیار دۆلار زیاتر لە TVR کەمدەکاتەوە.",
+      "ساگزی و هاوکارانی لە کارنامەی توێژینەوەیی بانکی نێودەوڵەتیی تسویە (BIS) بۆیان دەرکەوت ١٠.٥%ی پرۆتۆکۆڵەکان بۆ ژماردنی TVL پشت بە سێرڤەری دەرەکی دەبەستن و ٢٤٠ پرسیاری پاشەکەوتی یەکسان لە چەند پرۆتۆکۆڵێکدا دووبارە بوونەتەوە؛ مەزەندەی سەربەخۆی ئەوان لەسەر ٤٠٠ پرۆتۆکۆڵ تەنها بۆ ٤٦.٥%یان لەگەڵ ژمارە بڵاوکراوەکاندا هاوتەریب بوو.",
+      "توێژینەوەی ستەیکینگی قەرزداری (Leveraged Staking) بە stETH، ژمارەی ٤٤٢ هەڵوێستی لە ٩٦٣ ڕۆژدا دەستنیشان کرد و نیشانی دا ئەم خولانە مەترسیی لیکیویدیشنی زنجیرەیی توندتر دەکەن؛ واتە هەمان پێکهاتە کە TVL گەورە نیشان دەدات، لە کاتی دابەزیندا خێراتر بچووکی دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی جیاکردنەوەی گۆڕانی TVL",
+     "t": [
+      "کاریگەریی نرخ: گۆڕانی TVL بە گریمانەی جێگیربوونی ژمارەی تۆکنەکان و گۆڕانی نرخ دووبارە دروست بکەرەوە؛ ئەوەی دەمێنێتەوە، جەریانی پوختە.",
+      "کاریگەریی دووبارە ژماردنەوە: TVL بە بژاردەی Doublecount و بەبێ ئەو بژاردەیە و بەبێ ستەیکینگی شل (Liquid Staking) بەراورد بکە.",
+      "کاریگەریی قەرز (Leverage): قەرزەکان لە تەنیشت TVL ببینە؛ ڕێژەی قەرز بۆ بارمتە نیشان دەدات چ بەشێکی بارمتەکە پشتیوانیی ستراتیژییە قەرزدارییەکانە.",
+      "ڕاستکردنەوە: بۆ پرۆتۆکۆڵە گرنگەکان، پاشەکەوتی گرێبەستەکان ڕاستەوخۆ لەسەر زنجیرە (On-chain) بپشکنە؛ هاوتەریبیی ژمارە بڵاوکراوەکان مسۆگەر نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نرخ، خولی ستەیکینگ و ناگونجانی ڕاپۆرتەکان",
+     "t": [
+      "هەنگاوی ١، ناگونجانی داتا: لە ٦٤.٤ بۆ ٥٦.٣ ملیار دۆلار، دابەزینی ٨.١ ملیار یان ١٢.٥٨%یە، نەک ١٧.٢%. ئەم جیاوازییە نیشان دەدات بنەمای کاتی یان شێوازی ڕاپۆرتەکان یەکسان نییە و هەر ژمارەیەکی TVL دەبێت لەگەڵ ڕێکەوت و سەرچاوە وردەکەی بخوێنرێتەوە.",
+      "هەنگاوی ٢، کاریگەریی پوختی نرخ: پشکی ئەتەریەم نزیکەی ٣٠.٧٦ ملیار دۆلارە. ئەگەر بە گریمانە ٦٠%ی بارمتەی ئەتەر یان مشتەقەکانی ئەتەر بێت، دابەزینی ١٢.٥ لەسەدیی ئەتەر بە تەنیا نزیکەی ٢.٣٠٧ ملیار دۆلار لە TVL کەمدەکاتەوە، بەبێ ئەوەی کەس سەرمایەیەک دەرخستبێت.",
+      "هەنگاوی ٣، خولی گریمانەیی ستەیکینگ: بەکارهێنەرێک ١٠٠ ئەتەر لە لیدۆ ستەیک دەکات، stETH لە ئاڤێ دادەنێت، بە ڕێژەی گریمانەیی ٩٠% ئەتەر قەرز دەکات و دووبارە ستەیک و پاشەکەوت دەکات. پاشەکەوتی لیدۆ ١٩٠ و بارمتەی ئاڤێ ١٩٠یە و کۆی سادەی TVL دەگاتە ٣٨٠ ئەتەر، لە کاتێکدا سەرمایەی پوختی ئەو ١٠٠ ئەتەرە: ڕێژەی ٣.٨. بە نرخی ١٥٤٦.٧٩ دۆلار، TVLی ڕواڵەتی ٥٨٧٧٨٠.٢ دۆلار و بەهای پوخت ١٥٤٦٧٩ دۆلارە.",
+      "هەنگاوی ٤، پێوەری بەراورد: خستنەڕووی ستیبل‌کۆینەکان لە ١٤ی دیسەمبەر ٢٨٢.٨٦ ملیار دۆلار بوو، واتە نزیکەی ٥.٠٢ هێندەی کۆی TVLی دیفای؛ بەشێکی گەورەی دۆلاری دیجیتاڵی هەر لە گرێبەستەکانی دیفایدا داخراو نییە. TVLی ئایگن‌لێر (EigenLayer)یش لە زیاتر لە ٢٠ بۆ نزیکەی ٣ ملیار دۆلار، واتە ٨٥% دابەزیوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "TVLی بەرز هاوتای ئاسایش یان شلێتی (Liquidity) نییە؛ کاتێک یەک ئەتەر چەند جارێک ژمێردرابێت، لە کاتی دابەزینیشدا چەند جارێک لیکیوید دەبێت و خێرایی دابەزینی ژمارەکە لە خێرایی دەرچوونی ڕاستەقینەی سەرمایە زیاترە.",
+      "پشت بەستن بە داشبۆردێک، پشتگوێخستنی شێوازی ژماردن و بەراوردکردنی TVLی پرۆتۆکۆڵەکان بە بژاردەی ژماردنی جیاواز، هەڵە باوەکانن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێکەوتی ورد و سەرچاوەی هەر ژمارەیەکی TVL تۆمار کراوە.",
+    "گۆڕانی TVL بۆ کاریگەریی نرخ و جەریانی پوخت جیا کراوەتەوە.",
+    "بژاردەی دووبارە ژماردنەوە و ستەیکینگی شل پشکنراوە.",
+    "قەبارەی قەرزەکان لە تەنیشت بارمتەکان بینراوە.",
+    "بۆ پرۆتۆکۆڵە سەرەکییەکان پاشەکەوتی سەر زنجیرە ڕاستکردنەوە بۆ کراوە."
+   ],
+   "mistakes": [
+    "کۆکردنەوەی TVLی پرۆتۆکۆڵە چینبەچینەکان و ناونانی بە «سەرمایەی ڕاستەقینە».",
+    "لێکدانەوەی دابەزینی TVL لە ڕۆژی دابەزینی نرخ وەک هەڵاتنی سەرمایە.",
+    "بەراوردکردنی ژمارەکانی دوو سەرچاوە بەبێ یەکخستنی بنەمای کاتی.",
+    "پێوەر دانانی TVL بۆ ئاسایشی پرۆتۆکۆڵ."
+   ],
+   "terms": [
+    [
+     "TVL",
+     "کۆی بەهای ئەو داراییانەی کە بەکارهێنەران لە گرێبەستەکانی پرۆتۆکۆڵێکدا دایانناوە."
+    ],
+    [
+     "TVR",
+     "کۆی بەهای شیاوی گەڕاندنەوە؛ پێوەرێک کە دووبارە ژماردنەوە لادەبات و بەهای بنەڕەتی نیشان دەدات."
+    ],
+    [
+     "Double Counting",
+     "ژماردنی داراییەکی بنەڕەتی لە چەند پرۆتۆکۆڵێکدا، کاتێک پسووڵەیەک ببێتە بارمتەی ئەوی تر."
+    ],
+    [
+     "Liquid Restaking Token",
+     "تۆکنێک کە شلێتیی دارایی ڕی-ستەیککراو ئازاد دەکات و چینێکی نوێ لە ژماردن دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1596,5 +1768,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:16+00:00"
+  }
  }
 }

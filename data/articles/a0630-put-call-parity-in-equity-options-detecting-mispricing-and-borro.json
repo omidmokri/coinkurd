@@ -393,6 +393,184 @@
      "ریسک گران شدن یا فراخوانی وام سهم در طول دورهٔ فروش استقراضی."
     ]
    ]
+  },
+  "en": {
+   "title": "Put-Call Parity in Equity Options: Detecting Mispricing and Borrowing Costs",
+   "dek": "An educational guide on quantifying deviations from Put-Call parity in equity options and extracting the implied stock borrowing cost from option prices, utilizing December 2026 stock loan rates and the new Federal Reserve interest rate.",
+   "sections": [
+    {
+     "h": "Contextual Framework: 978.6% Borrow Fee and 4.25% Interest Rate",
+     "t": [
+      "On December 9, the Federal Reserve brought the interest rate to a range of 4.00 to 4.25 percent. Concurrently in the stock loan market, the annualized borrow fee for certain tickers reached unusual levels: on December 11, JZ at 438.1 percent and BYND at 46.8 percent, with the monthly high being EZGO at 978.6 percent on December 14.",
+      "The options market is also pricing significant information these days; for instance, Nike options implied an 8.29 percent move in either direction ahead of earnings. Closing data records Apple at 342.01 USD and the S&P 500 at 7349.16 units on December 21.",
+      "The core question of this article: When short selling is expensive or impossible, how does the relationship between call and put option prices deviate from theoretical parity, and how can we translate this gap into borrowing costs and mispricing signals?"
+     ]
+    },
+    {
+     "h": "Concept: Parity, Reversal Trades, and the Rebate Rate",
+     "t": [
+      "For European options without dividends, Put-Call parity dictates that: the call price minus the put price equals the stock price minus the present value of the strike price (K). If C − P is less than this amount, puts are expensive relative to calls and the theoretical arbitrage is a \"reversal\": buy call, sell put, and short sell the stock.",
+      "The third leg of this arbitrage is short selling. A seller who borrows a stock receives a \"rebate\" on the sale proceeds; for scarce stocks, the rebate becomes negative. Ofek, Richardson, and Whitelaw used the gap between a stock's rebate and the standard rate as a proxy for short-sale borrowing costs.",
+      "US equity options are typically American-style, and parity holds as an inequality for them; before interpreting any deviation, account for dividends, the possibility of early exercise, and the bid-ask spread."
+     ]
+    },
+    {
+     "h": "Research Evidence: Asymmetric Deviation and Return Predictability",
+     "t": [
+      "Ofek, Richardson, and Whitelaw (2003) demonstrated that deviations from Put-Call parity are asymmetric in the direction of short-sale constraints, widen with the rebate gap, and both the deviations and the rebate gap significantly predict future stock returns.",
+      "Jones and Lamont (2002), using stock loan market data from 1926 to 1933, found that stocks expensive to borrow exhibit high valuations and low subsequent returns; size-adjusted returns for symbols newly entering the loan market were one to two percent per month lower, and despite high costs, shorting them was profitable.",
+      "Engelberg, Reed, and Ringgenberg (2018) showed that the risk of borrow fees increasing or the stock loan being recalled is itself priced: stocks with higher short-selling risk yield lower returns, lower price efficiency, and lower short interest."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Option Price to Implied Borrow Fee",
+     "t": [
+      "Step One: For each maturity, select call and put pairs with the same strike price and close to the stock price, and use the mid-price of the bid and ask.",
+      "Step Two: Calculate the present value of K using the short-term rate: K ÷ (1 + r × T).",
+      "Step Three: Deviation = (S − PV(K)) − (C − P). A positive deviation implies the market has factored in a cost equivalent to this amount to hold the stock over period T.",
+      "Step Four: Implied borrow fee = Deviation ÷ (S × T). Compare this figure with the broker's quoted rate; a large discrepancy signals either option mispricing or loan recall risk.",
+      "Construct these ratios for multiple maturities; the term structure of the implied fee indicates whether the market views stock scarcity as temporary or persistent."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Apple Versus a Scarce Stock",
+     "t": [
+      "Step 1, standard implied rate in the loan schedule: For BYND, the fee is 46.8 and the rebate is -42.9 percent, yielding an algebraic sum of 3.9 percentage points; for JZ, with a 438.1 fee and a -434.2 percent rebate, it similarly results in 3.9. This base rate is 0.35 percentage points below the top of the Federal Reserve's range.",
+      "Step 2, Apple with cheap borrowing: At a price of 342.01 USD, a strike price of 340 USD (hypothetical), a maturity of 0.25 years (hypothetical), and a rate of 4.25 percent, the present value of K is 336.4255 USD and the parity value C − P is 5.5845 USD.",
+      "Step 3, hypothetical 100 USD stock with BYND's borrow fee: The present value of a 100 USD strike is 98.9487, and the three-month borrowing cost is 11.7 USD. If the market fully reflects this cost, C − P should be approximately -10.6487 USD, meaning puts are significantly more expensive than calls.",
+      "Step 4, extracting the reversal: If the observed C − P is -10 USD (hypothetical), the implied borrow fee is 44.21 percent annualized, 2.59 points lower than the stated rate. This gap cannot be directly arbitraged because the underlying short sale is expensive and unstable.",
+      "Step 5, boundary condition: With EZGO's 978.6 percent fee, the borrowing cost for just one month is 81.55 percent of the stock price; under such conditions, parity effectively becomes meaningless, and option prices reflect stock scarcity more than fundamental value."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Loan schedule rates come from a single aggregator and may differ from other brokers' rates; compare the implied fee with your account's actual rate.",
+      "Stock loans may become more expensive or be recalled, forcing the closure of the \"arbitrage\" position before maturity; this is a priced risk in itself.",
+      "Deviations from parity have predicted returns in historical samples, but they are not a guaranteed trading rule. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Use mid-prices and call-put pairs with identical strike prices.",
+    "Subtract pre-maturity dividends from the stock price.",
+    "Align the short-term interest rate with the option's maturity.",
+    "Construct the implied borrow fee across multiple maturities and compare it against the quoted rate.",
+    "Examine the rebate gap alongside the parity deviation."
+   ],
+   "mistakes": [
+    "Interpreting any parity deviation as risk-free arbitrage.",
+    "Ignoring early exercise features in American options.",
+    "Using the last traded price instead of the bid-ask midpoint for thinly traded options.",
+    "Assuming the borrow fee remains constant until maturity."
+   ],
+   "terms": [
+    [
+     "Put-Call Parity",
+     "The relationship C − P = S − PV(K) for European options without dividends."
+    ],
+    [
+     "Rebate Rate",
+     "The rate a short seller receives on sale proceeds; it becomes negative for scarce stocks."
+    ],
+    [
+     "Reversal",
+     "Buying calls, selling puts, and shorting the stock to exploit overpriced puts."
+    ],
+    [
+     "Short-Selling Risk",
+     "The risk of the stock loan becoming more expensive or being recalled during the short selling period."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "یەکخستنی Put-Call لە بژاردەکانی پشکدا: دۆزینەوەی نرخدانی هەڵە و تێچووی قەرزکردن",
+   "dek": "فێربوونی پێوانەکردنی لادان لە یەکخستنی Put-Call لە بژاردەکانی پشکدا و دەرهێنانی تێچووی ناچاری قەرزی پشک لە نرخی بژاردەکان، لەگەڵ نرخەکانی قەرزی پشک لە کانوونی یەکەمی 2026 و سوودی نوێی بانکی ناوەندی ئەمریکا (فیدراڵ ڕەزڤ).",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: کرێی قەرزی 978.6 دردی و سوودی بانکی 4.25 دردی",
+     "t": [
+      "بانکی ناوەندی ئەمریکا (فیدراڵ ڕەزڤ) لە 9ی کانوونی یەکەمدا سوودی بانکی گەیاندە مەودای 4.00 بۆ 4.25 دردی. هاوکات لە بازاڕی قەرزی پشکدا، کرێی ساڵانەی قەرزی هەندێک هێما گەیشتە ژمارەی نائاسایی: لە 11ی کانوونی یەکەمدا JZ بە 438.1 دردی و BYND بە 46.8 دردی، و بەرزترین ژمارەی مانگ EZGO بوو بە 978.6 دردی لە 14ی کانوونی یەکەمدا.",
+      "بازاڕی بژاردەش لەم ڕۆژانەدا زانیاری زۆر دەنرخێنێت؛ بۆ نموونە بژاردەکانی نایکی پێش ڕاپۆرتی قازانج جووڵەیەکی 8.29 دردی لە هەمە ئاراستەیەکدا نیشان دەدان. داتای ماڵپەڕی داخستنی 21ی کانوونی یەکەم ئاپڵی بە 342.01 دۆلار و S&P 500ی بە 7349.16 یەکە تۆمار کردووە.",
+      "پرسیاری ئەم وتارە: کاتێک فرۆشتنی قەرزی (کورتخایەن) گران یان مەحاڵە، پەیوەندی نرخی بژاردەی کڕین و فرۆشتن چۆن لە یەکخستنی زانستی دوور دەبێتەوە و چۆن ئەم دوورکەوتنەوەیە دەکەینە تێچووی قەرز و ئاماژەی نرخدانی هەڵە؟"
+     ]
+    },
+    {
+     "h": "چەمک: یەکخستن، مامەڵەکانی گۆڕین و ڕێژەی ڕیبیت",
+     "t": [
+      "بۆ بژاردە ئەوروپییەکان بێ سوودی نەختینەیی، یەکخستنی Put-Call دەڵێت: نرخی Call کەمتر لە نرخی Put یەکسانە بە نرخی پشک کەمتر لە بەهای ئێستای نرخی جێبەجێکردن (K). ئەگەر C − P لەم بڕە کەمتر بێت، Putـەکان بەراورد بە Callـەکان گرانن و ئاربیتراژی زانستی «پێچەوانە» (Reversal) بریتییە لە: کڕینی Call، فرۆشتنی Put و فرۆشتنی قەرزی پشک.",
+      "بنەمای سێیەمی ئەم ئاربیتراژە فرۆشتنی قەرزییە. فرۆشیارێک کە پشک قەرز دەکات لەسەر پارەی فرۆشتنەکە «ڕیبیت» وەردەگرێت؛ بۆ پشکی کەمیاو ڕیبیت دەبێتە نەرێنی. أۆفەک، ڕیچاردسۆن و وایتلا دوورکەوتنەوەی ڕیبیت پشک لە ڕێژەی ستانداردیان کردە پێوەری تێچووی فرۆشتنی قەرزی.",
+      "بژاردەکانی پشکی ئەمریکا زۆربەی کات ئەمریکین و یەکخستن بۆیان بە شێوەی ناتەواو بەدی دێت؛ پێش شیکردنەوەی هەر لادانێک، سوودی نەختینەیی، ئەگەر وادەبەسەرچوونی زووەوە و مەودای کڕین و فرۆشتن لا بدەن."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لادانی ناتەواو و پێشبینی گەڕانەوە",
+     "t": [
+      "أۆفەک، ڕیچاردسۆن و وایتلا (2003) نیشانیان دا لادان لە یەکخستنی Put-Call لە ئاراستەی سنوردارکردنی فرۆشتنی قەرزی ناتەواوە، لەگەڵ مەودای ڕیبیت گەورەتر دەبێتەوە و هەم لادانەکان و هەم مەودای ڕیبیت پێشبینیکەری ماناداری گەڕانەوەی داهاتووی پشکن.",
+      "جۆنز و لامۆنت (2002) بە داتای بازاڕی قەرزی پشک لە 1926 تا 1933 بۆیان دەرکەوت ئەو پشکانەی قەرزکردنیان گرانە نرخدانی بەرز و گەڕانەوەی دواتریان نزمە؛ گەڕانەوەی ڕێکخراو لەگەڵ قەبارە بۆ هێما نوێیەکانی بازاڕی قەرز یەک بۆ دوو دردی لە مانگێکدا کەمتر بوو و سەرەڕای تێچووی بەرز، فرۆشتنیان قازانجبەخش بوو.",
+      "ئینگلپێرگ، ڕید و ڕینگنپێرگ (2018) نیشانیان دا خودی مەترسی گرانبوون یان بانگکردنەوەی قەرزی پشک دەنرخێنرێت: پشکەکان بە مەترسی فرۆشتنی قەرزی زیاترەوە گەڕانەوەی کەمتر، کارایی نرخی کەمتر و فرۆشتنی قەرزی کەمتریان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە نرخی بژاردەوە بۆ کرێی ناچاری قەرز",
+     "t": [
+      "قۆناغی یەکەم: بۆ هەر ماوەیەکی بەسەرچوون، جووتی Call و Put بە نرخی جێبەجێکردنی یەکسان و نزیک لە نرخی پشک هەڵبژێرن و لە ناوەڕاستی نرخی کڕین و فرۆشتن کەڵک وەربگرن.",
+      "قۆناغی دووەم: بەهای ئێستای K بە ڕێژەی کورتخایەن هەژمار بکەن: K ÷ (1 + r × T).",
+      "قۆناغی سێیەم: لادان = (S − PV(K)) − (C − P). لادانی ئەرێنی واتە بازاڕ بۆ هێشتنەوەی پشک لە ماوەی T دا تێچوویەکی هاوتای ئەم بڕەی لە بەرچاو گرتووە.",
+      "قۆناغی چوارەم: کرێی ناچاری قەرز = لادان ÷ (S × T). ئەم ژمارەیە لەگەڵ ڕێژەی ڕاگەیەندراوی بریکار بەراورد بکەن؛ جیاوازی گەورە یان نیشانەی نرخدانی هەڵەی بژاردەیە یان نیشانەی مەترسی بانگکردنەوەی قەرزە.",
+      "ئەم ڕێژانە بۆ چەند ماوەیەکی بەسەرچوون دروست بکەن؛ پێکهاتەی کاتی کرێی ناچاری نیشان دەدات بازاڕ کەمیاوی پشک بە کاتی دەزانێت یان بەردەوام."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاپڵ بەرامبەر پشکی کەمیاو",
+     "t": [
+      "هەنگاوی 1، ڕێژەی ستانداردی ناچاری لە خشتەی قەرزدا: بۆ BYND کرێ 46.8 و ڕیبیت -42.9 دردییە و کۆی جەبرییان 3.9 یەکەی دردی؛ بۆ JZ ش بە کرێی 438.1 و ڕیبیت -434.2 دردی هەمان 3.9 بەدەست دێت. ئەم ڕێژە بنەڕەتییە 0.35 یەکە لە ژێر سەری مەودای بانکی ناوەندی ئەمریکادایە.",
+      "هەنگاوی 2، ئاپڵ بە قەرزی هەرزان: بە نرخی 342.01 دۆلار، نرخی جێبەجێکردنی 340 دۆلار (بۆچوونی)، ماوەی بەسەرچوونی 0.25 ساڵ (بۆچوونی) و ڕێژەی 4.25 دردی، بەهای ئێستای K یەکسانە بە 336.4255 دۆلار و بڕی یەکخستنی C − P یەکسانە بە 5.5845 دۆلار.",
+      "هەنگاوی 3، پشکی خەیاڵی 100 دۆلاری بە کرێی قەرزی BYND: بەهای ئێستای K سەد دۆلاری 98.9487 و تێچووی قەرز لە سێ مانگدا 11.7 دۆلار. ئەگەر بازاڕ ئەم تێچووە بە تەواوی ڕەنگ بداتەوە، C − P دەبێت دەوروبەری -10.6487 دۆلار بێت، واتە Put زۆر گرانتر لە Call.",
+      "هەنگاوی 4، دەرهێنانی پێچەوانە: ئەگەر C − P ی بینراو -10 دۆلار (بۆچوونی) بێت، کرێی ناچاری قەرز 44.21 دردی ساڵانەیە، 2.59 یەکە کەمتر لە ڕێژەی ڕاگەیەندراو. ئەم مەودایە ناکرێت ڕاستەوخۆ ئاربیتراژ بکرێت، چونکە بنەمای فرۆشتنی قەرزی گران و ناپایدارە.",
+      "هەنگاوی 5، دۆخی سنوری: بە کرێی 978.6 دردی EZGO، تێچووی قەرز تەنها بۆ مانگێک 81.55 دردی نرخی پشکە؛ لە چنین دۆخێکدا یەکخستن بە کردەوە بێمانا دەبێت و نرخی بژاردەکان زیاتر کەمیاوی پشک دەدەنەوە بەر چاو تاوەکو بەهاکەی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "ڕێژەکانی خشتەی قەرز لە کۆکەرەوەیەکەن و ڕەنگە لەگەڵ ڕێژەی بریکارەکانی تر جیاواز بن؛ کرێی ناچاری لەگەڵ ڕێژەی ڕاستەقینەی هەژمارەکەتان بەراورد بکەن.",
+      "قەرزی پشک ڕەنگە گرانتر بێت یان بانگ بکرێتەوە و پۆستەری «ئاربیتراژ» پێش ماوەی بەسەرچوون داخات؛ ئەمە خۆی مەترسییەکی نرخێنراوە.",
+      "لادان لە یەکخستن پێشبینی گەڕانەوە بووە لە نموونە مێژووییەکاندا، نەک ڕێسای مامەڵەی مسۆگەر. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لە نرخی ناوەڕاست و جووتی Call و Put بە نرخی جێبەجێکردنی یەکسان کەڵک وەربگرن.",
+    "سوودی نەختینەیی پێش ماوەی بەسەرچوون لە نرخی پشک کەم بکەنەوە.",
+    "سوودی بانکی کورتخایەن لەگەڵ ماوەی بەسەرچوونی بژاردە هاوئاهەنگ بکەن.",
+    "کرێی ناچاری بۆ چەند ماوەیەکی بەسەرچوون دروست بکەن و لەگەڵ ڕێژەی ڕاگەیەندراو بەراورد بکەن.",
+    "مەودای ڕیبیت لە تەنیشت لادانی یەکخستنەوە لێک بدەنەوە."
+   ],
+   "mistakes": [
+    "شیکردنەوەی هەر لادانێک لە یەکخستن وەک ئاربیتراژی بێ مەترسی.",
+    "پشتگوێخستنی وادەبەسەرچوونی زووەوە لە بژاردە ئەمریکییەکاندا.",
+    "کەڵک وەرگرتن لە دوایین نرخی مامەڵە لە جێگەی ناوەڕاستی پێشنیازەکان لە بژاردە کەممامەڵەکاندا.",
+    "بۆچوونی نەمانی گۆڕانی کرێی قەرز تا ماوەی بەسەرچوون."
+   ],
+   "terms": [
+    [
+     "Put-Call Parity",
+     "پەیوەندی C − P = S − PV(K) بۆ بژاردە ئەوروپییەکان بێ سوودی نەختینەیی."
+    ],
+    [
+     "Rebate Rate",
+     "ئەو ڕێژەیەی کە فرۆشیاری قەرزی لەسەر پارەی فرۆشتن وەردەگرێت؛ لە پشکی کەمیاودا دەبێتە نەرێنی."
+    ],
+    [
+     "Reversal",
+     "کڕینی Call، فرۆشتنی Put و فرۆشتنی قەرزی پشک بۆ سوودوەرگرتن لە Put گران."
+    ],
+    [
+     "Short-Selling Risk",
+     "مەترسی گرانبوون یان بانگکردنەوەی قەرزی پشک لە ماوەی خایەنی فرۆشتنی قەرزیدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1564,5 +1742,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:43+00:00"
+  }
  }
 }

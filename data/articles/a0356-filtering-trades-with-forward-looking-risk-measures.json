@@ -400,6 +400,178 @@
      "تنظیم اندازهٔ موضع به‌گونه‌ای که نوسان انتظاری پرتفو نزدیک یک هدف ثابت بماند."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading filtering strategies with forward-looking risk criteria",
+   "dek": "A theoretical and practical guide to building three regime, size, and event filters from VIX, option implied move, and risk reversal, with step-by-step calculation on volatile December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Fear that shrank by one-third in four sessions",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, jumping 26.5%, placing it at the 93.8th percentile of the past year; the 12-month average was around 18.5, and the recent peak was near 36 on November 20. It then moved from 25.40 on December 15 to 17.00 on December 21.",
+      "Simultaneously, the options market priced in large moves for specific events: the implied move for Nike shares before earnings was 8.29% and for Micron was 7.8%. In the currency market, the one-month implied volatility for USD/JPY was 5.89, and its 25-delta one-month risk reversal was recorded at -1.59.",
+      "At the time of the latest site entry, the S&P 500 is at 7349.16, VIX is at 17.0, and USD/JPY is at 161.684. The question of this article: How do we convert these forward-looking numbers into a trade entry filter?"
+     ]
+    },
+    {
+     "h": "Concept: Forward-looking risk criteria versus backward-looking criteria",
+     "t": [
+      "Realized Volatility is constructed from past prices and reacts to regime changes with a lag. The forward-looking criterion is extracted from option prices: VIX represents the market's expectation of short-term volatility from S&P 500 index option prices, the event implied move is derived from the straddle price, and the risk reversal measures implied skewness.",
+      "A forward-looking risk filter is a pre-determined rule that reduces position size, halts entry, or prohibits holding through an event based on these criteria. The filter does not determine the direction of the trade; it only regulates its permission and size.",
+      "Implied volatility has two components: volatility expectation and volatility risk premium. A filter that only looks at the level does not separate these two."
+     ]
+    },
+    {
+     "h": "Research evidence: Implied volatility contains risk-pricing information",
+     "t": [
+      "Bollerslev, Tauchen, and Zhou (2009, Review of Financial Studies) showed that the difference between implied and realized volatility, i.e., the variance risk premium, explains a significant portion of the time-series variation in stock market returns after 1990, and its predictive power at the quarterly horizon is greater than the price-to-earnings ratio and default spreads.",
+      "Johnson (2017, Journal of Financial and Quantitative Analysis) showed that the shape of the VIX term structure conveys variance risk price information, not the expected change in the VIX itself, and the SLOPE component predicts excess returns of variance swaps, VIX futures, and S&P 500 straddles.",
+      "Moreira and Muir showed that portfolios that take less risk in high volatility have large alphas and higher Sharpe ratios because the change in volatility is not compensated by a proportional change in expected returns. Bekaert, Hoerova, and Lo Duca (2013, Journal of Monetary Economics) also observed that the VIX co-moves with the monetary policy stance, and expansionary policy reduces both risk aversion and uncertainty."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three forward-looking filters",
+     "t": [
+      "Regime filter: Ratio of VIX to the 12-month average; above a pre-determined threshold, new entry is halted.",
+      "Size filter: Exposure coefficient equals target volatility divided by implied volatility; the position is automatically reduced in high volatility.",
+      "Event filter: The event implied move is compared with the average of past moves, and the maximum size is calculated assuming the implied move; in currencies, a strongly negative risk reversal limits trades in the direction of the USD/JPY.",
+      "Set thresholds before backtesting; adjusting them after seeing the result turns the filter into a source of overfitting."
+     ]
+    },
+    {
+     "h": "Example on today's data: S&P 500, Nike, and USD/JPY",
+     "t": [
+      "Regime filter: The ratio of VIX to the 12-month average was 1.41 on December 10 and is now 0.92. With a hypothetical threshold of 1.2, new entry would have been halted on December 10 and is permitted today.",
+      "Size filter: With a hypothetical target volatility of 15%, the exposure coefficient is 0.59 on December 15 and 0.88 on December 21. For a hypothetical $10,000 account, the position size reaches from $5,900 to $8,800.",
+      "Event filter: The 8.29% implied move of Nike on a price of $34.52 is about $2.86. With a hypothetical risk of 1% of the account, i.e., $100, the maximum size becomes 34.97 shares, meaning in practice the largest integer less than that. The ratio of the implied move to the average move of the previous four reports (8.65%) is 0.96; for Oracle, 4.7 to 10.2 is 0.46, which shows the priced-in move was much lower than historical precedent.",
+      "USD/JPY: The implied volatility term structure is upward-sloping (one-week 4 versus one-month 5.89) and the ratio of the absolute value of the risk reversal to one-month volatility is 0.27. With a hypothetical threshold of -1.0 for the risk reversal, bullish USD/JPY trades do not pass this filter, as the market is buying more expensive protection for a decline in this currency pair."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Implied volatility includes a risk premium and is not an unbiased forecast of future volatility; the event implied move is also just an average priced-in value, and the actual range can be much wider, just as Nike's past reactions varied from 3.64% to 15.50%.",
+      "Filters open quickly after a shock because the VIX subsides rapidly; therefore, define the rule for returning to full size gradually. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the ratio of VIX to the 12-month average before every entry.",
+    "Adjust position size using target volatility divided by implied volatility.",
+    "Before an earnings report, compare the implied move with the history of moves.",
+    "In currencies, view the term structure and risk reversal together.",
+    "Record thresholds before backtesting."
+   ],
+   "mistakes": [
+    "Equating implied volatility with an accurate forecast of future volatility.",
+    "Using the filter to determine trade direction instead of size and permission.",
+    "Adjusting thresholds after seeing the backtest result.",
+    "Ignoring implied skewness and looking only at the volatility level."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "Volatility extracted from option prices that shows market expectation along with a risk premium."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between implied and realized variance; the compensation that volatility risk sellers receive."
+    ],
+    [
+     "Risk Reversal",
+     "The difference between implied volatility of calls and puts with the same delta; a measure of implied skewness."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting position size so that the portfolio's expected volatility remains near a fixed target."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی پاڵاوتنی مامەڵەکان بە پێوەرەکانی مەترسیی پێش‌بینیکەر",
+   "dek": "ڕێنمایی تیۆری و کرداری بۆ دروستکردنی سێ پاڵێووری ڕژێم، قەبارە و ڕووداو لە VIX، جووڵەی چاوەڕوانکراوی بژاردەی مامەڵە و ڕیسک‌رێڤیرسال، لەگەڵ هەژمارکردنی هەنگاو بە هەنگاو لەسەر داتای پڕلەتڵەتی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: ترسنۆکییەک کە لە چوار دانیشتندا سێیەکی بچووک بووەوە",
+     "t": [
+      "نیشاندەری VIX لە 10ی کانوونی یەکەمدا بە بازدانی 26.5 لەسەدی نزیکەی 26 داخرا و لە سەدکی 93.8ی ساڵی ڕابردوودا جێگیر بوو؛ ناونجی 12 مانگە نزیکەی 18.5 و لوتکەی تازە نزیکەی 36 لە 20ی تشرینی دووەمدا بوو. پاشان لە 25.40 لە 15ی کانوونی یەکەمەوە گەیشتە 17.00 لە 21ی کانوونی یەکەمدا.",
+      "هاوکات بازاڕی بژاردەی مامەڵە، جووڵە گەورەکانی بۆ ڕووداوە تایبەتەکان نرخاند: جووڵەی چاوەڕوانکراوی پشکەکانی نایکی پێش ڕاپۆرتی سود 8.29 لەسەد و مایکرۆن 7.8 لەسەد بوو. لە بازاڕی دراودا، نوسانی چاوەڕوانکراوی یەک مانگەی دۆلار/یەن 5.89 و ڕیسک‌رێڤیرسالی 25 دێلتای یەک مانگەی ئەو یەکسان بوو بە -1.59 تۆمار کرا.",
+      "لە دوا تۆمارکردنی ماڵپەڕەکەدا، S&P 500 لەسەر 7349.16، VIX لەسەر 17.0 و دۆلار/یەن لەسەر 161.684ە. پرسیاری ئەم وتارە: چۆن ئەم ژمارە پێش‌بینیکەرانە بگۆڕین بۆ پاڵێووریچوونەژوورەوە بۆ مامەڵە؟"
+     ]
+    },
+    {
+     "h": "چەمک: پێوەری مەترسیی پێش‌بینیکەر بەرانبەر بە پێوەری دواکەوتوو",
+     "t": [
+      "نوسانی ئەنجامدراو (Realized Volatility) لە نرخەکانی ڕابردوو دروست دەبێت و بە دواکەوتنەوە وەڵامی گۆڕانی ڕژێم دەداتەوە. پێوەری پێش‌بینیکەر (Forward-Looking) لە نرخی بژاردەی مامەڵە دەردەهێنرێت: VIX چاوەڕوانیی بازاڕ بۆ نوسانی کورتخایەن لە نرخی بژاردەکانی نیشاندەری S&P 500 پیشان دەدات، جووڵەی چاوەڕوانکراوی ڕووداو لە نرخی استرادل بەدەست دێت و ڕیسک‌رێڤیرسال لێژیی چاوەڕوانکراو دەپێوێت.",
+      "پاڵێووری مەترسیی پێش‌بینیکەر ڕێسایەکە کە لە پێشەوە دیاری کراوە و لەسەر بنەمای ئەم پێوەرانە قەبارەی پێگە بچووک دەکاتەوە، چوونەژوورەوە ڕادەگرێت یان ڕاگرتنی لەسەر ڕووداو قەدەغە دەکات. پاڵێوور ئاڕاستەی مامەڵە دیاری ناکات؛ تەنها مۆڵەتپێدان و قەبارەکەی ڕێک دەخات.",
+      "نوسانی چاوەڕوانکراو دوو بەشی هەیە: چاوەڕوانیی نوسان و قەرەبووی مەترسیی نوسان. ئەو پاڵێوورەی تەنها ئاستەکە دەبینێت، ئەم دووانە لە یەک جیا ناکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: نوسانی چاوەڕوانکراو زانیاریی نرخاندنی مەترسیی تێدایە",
+     "t": [
+      "بولرسێلف، تاچن و ژو (2009، Review of Financial Studies) پیشانیان دا جیاوازیی نوسانی چاوەڕوانکراو و ئەنجامدراو، واتە قەرەبووی مەترسیی ڤاریانس، بەشێکی بەرچاو لە گۆڕانکارییە کاتییەکانی بازدەی بازاڕی پشک دوای ساڵی 1990 رووون دەکاتەوە و توانای پێشبینیکردنی لە ئاسۆی وەرزیدا لە ڕێژەی نرخ بۆ سود و سپردی متمانەپێنەکردن زیاترە.",
+      "جۆنسۆن (2017، Journal of Financial and Quantitative Analysis) پیشانی دا شێوەی پێکهاتەی کاتیی VIX زانیاریی نرخی مەترسیی ڤاریانس دەگوازێتەوە، نەک گۆڕانی چاوەڕوانکراوی خودی VIX، و پێکهاتەی لارایی (SLOPE) بازدەی زیادەی سواپی ڤاریانس، داهاتووی VIX و استرادلی S&P 500 پێشبینی دەکات.",
+      "موریرا و مویر پیشانیان دا ئەو پۆرتفۆلیۆیانەی لە نوسانی بەرزدا مەترسیی کەمتر دەگرن، ئەلفای گەورەتر و ڕێژەی شارپی بەرزتریان هەیە، چونکە گۆڕانی نوسان بە گۆڕانی گونجاوی بازدەی چاوەڕوانکراو قەرەبوو ناکرێتەوە. بکارت، هۆرووا و لودوکا (2013، Journal of Monetary Economics) ئەوەشیان بینی کە VIX لەگەڵ پێگەی سیاسەتی دراودا هاوجووڵە و سیاسەتی فراوانکردنیش هەردوو مەترسیلێترسأن و نەبوونی دڵنیایی کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پاڵێووری پێش‌بینیکەر",
+     "t": [
+      "پاڵێووری ڕژێم: ڕێژەی VIX بۆ ناونجی 12 مانگە؛ لە سەرووی ئاستانەی پێشوەختە دیاریکراوەوە، چوونەژوورەوەی نوێ ڕادەگیرێت.",
+      "پاڵێووری قەبارە: ضریبی بەرکەوتن یەکسانە بە نوسانی ئامانج دابەشکراو بەسەر نوسانی چاوەڕوانکراودا؛ پێگە لە نوسانی بەرزدا بە خودکاری بچووک دەبێتەوە.",
+      "پاڵێووری ڕووداو: جووڵەی چاوەڕوانکراوی ڕووداو لەگەڵ ناونجی جووڵەکانی ڕابردوو بەراورد دەکرێت و زۆرترین قەبارە بە مەترزیی جووڵەی چاوەڕوانکراو هەژمار دەکرێت؛ لە دراودا، ڕیسک‌رێڤیرسالی نەرێنیی توند مامەڵە هاوڕا لەگەڵ دۆلار/یەن سنوردار دەکات.",
+      "ئاستانەکان پێش تاقیکردنەوەی مێژوویی دیاری بکەن؛ ڕێکخستنیان دوای بینینی ئەنجام، پاڵێوور دەکاتە سەرچاوەی لەشێواویی زۆر (بۆربرازش)."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: S&P 500، نایکی و دۆلار/یەن",
+     "t": [
+      "پاڵێووری ڕژێم: ڕێژەی VIX بۆ ناونجی 12 مانگە لە 10ی کانوونی یەکەمدا 1.41 بوو و ئێستا 0.92ە. بە ئاستانەی مەملەکەوتی 1.2، چوونەژوورەوەی نوێ لە 10ی کانوونی یەکەمدا دەوەستا و ئەمڕۆ ڕێگەپێدراوە.",
+      "پاڵێووری قەبارە: بە نوسانی ئامانجی مەملەکەوتی 15 لەسەد، ضریبی بەرکەوتن لە 15ی کانوونی یەکەمدا 0.59 و لە 21ی کانوونی یەکەمدا 0.88ە. بۆ هەژماری مەملەکەوتی 10000 دۆلاری، قەبارەی پێگە لە 5900وە دەگاتە 8800 دۆلار.",
+      "پاڵێووری ڕووداو: جووڵەی چاوەڕوانکراوی 8.29 لەسەدی نایکی لەسەر نرخی 34.52 دۆلار نزیکەی 2.86 دۆلارە. بە مەترسیی مەملەکەوتی 1 لەسەدی هەژمارەکە، واتە 100 دۆلار، زۆرترین قەبارە دەبێتە 34.97 پشک، واتە لە کرداردا گەورەترین ژمارەی تەواوی کەمتر لەوە. ڕێژەی جووڵەی چاوەڕوانکراو بۆ ناونجی جووڵەی چوار ڕاپۆرتەکەی پێشوو (8.65 لەسەد) 0.96ە؛ بۆ ئۆراکل 4.7 بۆ 10.2 واتە 0.46، کە پیشان دەدات جووڵەی نرخێندراو زۆر کەمتر لە مێژووەکەی بووە.",
+      "دۆلار/یەن: پێکهاتەی کاتیی نوسانی چاوەڕوانکراو بەرزبەرە (یەک هەفتە 4 بەرانبەر بە یەک مانگ 5.89) و ڕێژەی بەهای ڕەهای ڕیسک‌رێڤیرسال بۆ نوسانی یەک مانگە 0.27ە. بە ئاستانەی مەملەکەوتی نەرێنی 1.0 بۆ ڕیسک‌رێڤیرسال، مامەڵە بەرزبەرەکانی دۆلار/یەن لەم پاڵێوورە تێناپەڕن، چونکە بازاڕ بۆ دابەزینی ئەم جووتە دراوه پۆشاکێکی گرانتر دەکڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "نوسانی چاوەڕوانکراو قەرەبووی مەترسیی تێدایە و پێشبینییەکی بێ لایەنگری نوسانی داهاتوو نییە؛ جووڵەی چاوەڕوانکراوی ڕووداویش تەنها ناونجی نرخێندراوە و مەوادی ڕاستەقینە دەتوانێت زۆر فراوانتر بێت، هەروەک چۆن کاردانەوەکانی ڕابردووی نایکی لە 3.64 تا 15.50 لەسەد گۆڕاو بوو.",
+      "پاڵێوورەکان دوای شۆک بە خێرایی دەکرێنەوە، چونکە VIX بە خێرایی کەم دەبێتەوە؛ بۆیە ڕێسای گەڕانەوە بۆ قەبارەی تەواو بە پلەبەندی پێناسە بکەن. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی VIX بۆ ناونجی 12 مانگە پێش هەر چوونەژوورەوەیەک بخوێنەوە.",
+    "قەبارەی پێگە بە نوسانی ئامانج دابەشکراو بەسەر نوسانی چاوەڕوانکراودا ڕێک بخە.",
+    "پێش ڕاپۆرتی سود، جووڵەی چاوەڕوانکراو لەگەڵ مێژووی جووڵەکان بەراورد بکە.",
+    "لە دراودا، پێکهاتەی کاتی و ڕیسک‌رێڤیرسال پێکەوە ببینە.",
+    "ئاستانەکان پێش تاقیکردنەوە تۆمار بکەن."
+   ],
+   "mistakes": [
+    "یەکسان دانانی نوسانی چاوەڕوانکراو لەگەڵ پێشبینی وردی نوسانی داهاتوو.",
+    "بەکارهێنانی پاڵێوور بۆ دیاریکردنی ئاڕاستەی مامەڵە لە جێگەی قەبارە و مۆڵەتپێدانی.",
+    "ڕێکخستنی ئاستانەکان دوای بینینی ئەنجامی تاقیکردنەوەی مێژوویی.",
+    "گوێپێنەدانی لێژیی چاوەڕوانکراو و تەماشاکردنی تەنها ئاستی نوسان."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "نوسانێک کە لە نرخی بژاردەی مامەڵە دەردەهێنرێت و چاوەڕوانیی بازاڕ لەگەڵ قەرەبووی مەترسییەوە پیشان دەدات."
+    ],
+    [
+     "Variance Risk Premium",
+     "جیاوازیی ڤاریانسی چاوەڕوانکراو و ئەنجامدراو؛ ئەو قەرەبووەی فرۆشیارانی مەترسیی نوسان وەری دەگرن."
+    ],
+    [
+     "Risk Reversal",
+     "جیاوازیی نوسانی چاوەڕوانکراوی بژاردەی کڕین و فرۆشتن بە دێلتای یەکسانەوە؛ پێوەری لێژیی چاوەڕوانکراو."
+    ],
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی پێگە بە جۆرێک کە نوسانی چاوەڕوانکراوی پۆرتفۆلیۆ نزیک بە ئامانجێکی جێگیر بمێنێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2124,5 +2296,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:43+00:00"
+  }
  }
 }

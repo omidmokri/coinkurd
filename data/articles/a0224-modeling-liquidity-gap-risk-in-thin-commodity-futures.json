@@ -434,6 +434,178 @@
      "چرخه‌ای که در آن کاهش نقدشوندگی بازار و افزایش وجه تضمین یکدیگر را تقویت می‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Liquidity Gap Risk in Thin Commodity Futures Contracts",
+   "dek": "An educational guide on quantifying Liquidity Gap Risk in thin commodity futures contracts: Learn why a stop-loss in a thin market is not a ceiling for losses and how to adjust position sizing using the gap scenario, the Amihud illiquidity ratio, and this week's natural gas and platinum data.",
+   "sections": [
+    {
+     "h": "Context: A 7.44% drop in gas in one session and thin year-end order books",
+     "t": [
+      "The January 2027 Henry Hub natural gas futures contract fell 29.00 cents, or 7.44%, on December 17, moving from a December 16 settlement of $3.897 to $3.607 per MMBtu. The catalyst for this move was the storage report: total working gas reached 3,756 Bcf, placing it above the five-year historical range. Prior to this, on December 10, when the price reached an eleven-month high of $3.97, the futures strip settled $0.90 below the front month; the largest discount since January 28, 2026. This gap demonstrates that different months of a commodity can exhibit vastly different behaviors.",
+      "Site data recorded the gas price on December 22 at $3.579, with a one-day change of 2.29% and a one-week change of -7.09%. Platinum, another example of thinner contracts, closed at $1304.0 per ounce on the same day, with a one-year change of -35.23%.",
+      "Simultaneously, the holiday season has reduced market depth. A Goldman Sachs note estimated the top-of-book depth for the S&P 500 E-mini futures contract at $1.5 million; the long-term average for this metric is between $13 million and $18 million, with the $7 million level considered a stress threshold. Under these conditions, relatively small orders have moved the price by 0.4% to 0.6%. When the deepest equity futures contract becomes this diluted, commodity contracts, which are already less deep, are even more sensitive to this phenomenon."
+     ]
+    },
+    {
+     "h": "Concept: The distance between the stop-loss price and the execution price",
+     "t": [
+      "Liquidity gap risk means the price moves from one level to another without sufficient volume in between to execute an order. A stop order becomes a market order once triggered, and as specified by the U.S. Securities and Exchange Commission, its execution price can deviate significantly from the stop-loss price; a stop-limit order may not execute at all. Therefore, a stop-loss does not guarantee a ceiling for losses.",
+      "A thin contract has two characteristics: low volume at each price level and discontinuous order flow. Amihud defined the illiquidity ratio as the average ratio of the absolute daily return to the dollar volume of trades; the larger this ratio, the more each traded dollar moves the price. During low-volume periods, the bid-ask spread also widens, and slippage for market orders increases.",
+      "In the commodity market, the contract size is fixed: each Henry Hub futures contract is equivalent to 10,000 MMBtu of gas. Therefore, any price gap is multiplied directly and without adjustment by this multiplier, and the number of contracts cannot be arbitrarily fractionalized."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why liquidity disappears exactly when needed",
+     "t": [
+      "Amihud in the Journal of Financial Markets (2002) showed that expected market illiquidity has a positive effect on excess returns, but returns have a negative relationship with contemporaneous unexpected illiquidity; meaning a sudden jump in thinness is accompanied by a simultaneous drop in price.",
+      "Brunnermeier and Pedersen in the Review of Financial Studies (2009) showed that margins are destabilizing and that market liquidity and funding liquidity reinforce each other. The result is a liquidity spiral, which explains why market liquidity can suddenly dry up.",
+      "Nagel in the Review of Financial Studies (2012) showed that the returns to providing liquidity are predictable with the VIX index and jump during periods of turmoil; in his view, the withdrawal of liquidity providers who are financially constrained is the primary driver of liquidity evaporation.",
+      "Osler, in a Federal Reserve Bank of New York study (published in the Journal of International Money and Finance), showed that exchange rate trends become unusually rapid at levels where stop-loss orders have accumulated, and these orders sometimes trigger in waves, creating a price cascade. In a thin contract, this same cascade begins with lower volume.",
+      "Extreme example: In April 2020, the WTI contract traded down to -$40.32 per barrel under conditions of low liquidity and limited storage capacity; at that time, Cushing inventories were 76% full."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Position sizing based on the gap, not the stop-loss distance",
+     "t": [
+      "Construct the gap scenario from the contract's own history: the largest recent single-session move, such as the 7.44% in gas on December 17, is the minimum assumption for a gap, not the maximum.",
+      "Assess two losses separately: the planned loss with a stop-loss and the gap scenario loss; for the latter, set a separate ceiling as a percentage of the account.",
+      "Compare the Amihud ratio for the front month and further-out months; a contract with a larger ratio will have a higher cost of emergency exit.",
+      "During low-volume periods, such as year-end holidays, reduce the size; a wider spread and higher volatility mean the same number of contracts carries more risk.",
+      "Place the event calendar alongside the scenario: the weekly storage report was the very event that created the December 17 move."
+     ]
+    },
+    {
+     "h": "Example using today's data: From planned loss to gap loss",
+     "t": [
+      "Step 1, move size: 3.897 minus 3.607 equals $0.29, and with a contract size of 10,000 MMBtu, it becomes $2,900 per contract.",
+      "Step 2, the stop-loss that did not execute: Assume a long position was opened at 3.897 and a stop-loss is placed at 3.80 (hypothetical). The planned loss is $970. If this same move occurs as a gap and the order executes at 3.607, the actual loss will be $2,900, which is 2.99 times the planned loss.",
+      "Step 3, conventional sizing: A hypothetical $50,000 account with 1% risk has $500 in allowed risk. With a hypothetical stop-loss distance of 1.5%, the allowed notional value is $33,333.33. But if a gap of 7.44% occurs, the loss is $2,480, which is 4.96% of the account; nearly five times the planned risk.",
+      "Step 4, sizing with a gap: If the loss ceiling for the gap scenario is 2% of the account, i.e., $1,000, the allowed notional value decreases to $13,440.86. The notional value of a standard gas contract at a price of $3.579 is $35,790; meaning 2.66 times this ceiling. Result: In this hypothetical account, even one standard contract is larger than the gap budget.",
+      "Step 5, Amihud ratio with hypothetical figures: If the front-month contract trades with a 2% return and a hypothetical dollar volume of $400 million, the ratio is 0.005% per million dollars; the back-month contract with the same return and a hypothetical volume of $5 million has a ratio of 0.4, which is 80 times higher. This means exiting the back-month contract on a stressful day moves the price several dozen times more per dollar."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A stop-loss in a thin market is an exit tool, not loss insurance. When stop-loss orders accumulate at one level, their wave-like triggering can itself make the gap larger.",
+      "The account figures, stop-losses, and volumes in this example are hypothetical and only demonstrate the method. A real gap can be larger than the largest recent move, and in liquidity spiral conditions, margin increases occur simultaneously with price losses. This material is educational; it is not financial advice. Omid Dabbaghchi Mokri."
+     ]
+    }
+   ],
+   "checklist": [
+    "For each contract, record the largest recent single-session move as the minimum gap scenario.",
+    "Calculate the gap scenario loss separately from the stop-loss loss and set a percentage ceiling for it.",
+    "Compare the notional value of a contract with the account's gap budget before entering.",
+    "Assess the Amihud ratio of the front month and back months before selecting the maturity.",
+    "Reduce position size during holiday weeks and on the day of storage report releases."
+   ],
+   "mistakes": [
+    "Assuming that the execution price of a stop-loss is the same as the stop-loss price.",
+    "Sizing only based on the stop-loss distance and ignoring the gap resulting from reports.",
+    "Trading in a back-month contract with the same size as the front month, without assessing market depth.",
+    "Ignoring the simultaneity of margin increases and price losses during periods of stress."
+   ],
+   "terms": [
+    [
+     "Liquidity Gap Risk",
+     "The risk of price displacement from one level to another without sufficient volume in between, which causes order execution far from the expected price."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The average ratio of absolute daily return to dollar volume of trades; a measure of the price impact of each traded dollar."
+    ],
+    [
+     "Liquidity Spiral",
+     "A cycle in which declining market liquidity and increasing margins reinforce each other."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌کردنی مەترسیی کەلێنی نەقدینەیی لە گرێبەستە پێشوەختە کەمقووڵەکانی کاڵادا",
+   "dek": "پەروەردەی چۆنییەتی‌پێوانەکردنی مەترسیی کەلێنی نەقدینەیی (Liquidity Gap Risk) لە گرێبەستە پێشوەختە کەمقووڵەکانی کاڵادا: فێر ببن کە بۆچی سنووری زیان لە بازاڕی کەمقووڵدا سەقف و بنکەی زیان نییە و چۆن قەبارەی پێگەکە بە سیناریۆی کەلێن، ڕێژەی نەبوونی نەقدینەیی Amihud و داتاکانی گازی سروشتی و پلاتینی ئەم هەفتەیە ڕێک بخەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی 7.44 کۆدی لەسەدیی گاز لە یەک دانیشتندا و دەفتەرە سفارشە نازکەکانی کۆتایی ساڵ",
+     "t": [
+      "گرێبەستی پێشوەختەی جەنیوەریی 2027ی گازی سروشتیی Henry Hub لە 17ی دیسەمبەردا بە دابەزینی 29.00 سەنت، واتە 7.44 لەسەد، لە تسویەی 3.897 دۆلار لە 16ی دیسەمبەرەوە گەیشتە 3.607 دۆلار بۆ هەر ملیۆن BTU. هاندەری ئەم جووڵەیە ڕاپۆرتی کۆگاکان بوو: کۆی گازی کارا گەیشتە 3,756 ملیار فوت سێجا و لە سەرووی مەودای مێژوویی پێنج ساڵەوە جێگیر بوو. پێش ئەوە، لە 10ی دیسەمبەردا کە نرخ گەیشتبوو بە بەرزترین ئاستی ١١ مانگ واتە 3.97 دۆلار، ستریپی گرێبەستە پێشوەختەکان 0.90 دۆلار لە خوار مانگی نزیکەوە تسویە کرابوو؛ ئەمە گەورەترین داشکاندن بوو لە 28ی جەنیوەریی 2026ەوە. ئەم مەودایە دەردەخات کە مانگە جیاوازەکانی کاڵایەک دەکرێت ڕفتاری زۆر جیاوازیان هەبێت.",
+      "داتاکانی ماڵپەڕەکە نرخی گازی لە 22ی دیسەمبەردا بە 3.579 دۆلار، بە گۆڕانکاریی یەک ڕۆژیی 2.29 لەسەد و گۆڕانکاریی یەک هەفتەیی -7.09 لەسەد تۆمار کردووە. پلاتین، کە نموونەیەکی تری گرێبەستە کەمقووڵترەکانە، لە هەمان ڕۆژدا بە 1304.0 دۆلار بۆ هەر ئۆنسەیەک داخرا و گۆڕانکاریی یەک ساڵەی -35.23 لەسەدە.",
+      "هاوکات وەرزی پشووەکان قوڵایی بازاڕەکانی کەم کردووەتەوە. یاداشتەکەی Goldman Sachs قوڵایی باشترین ئاستی دەفتەری سفارش (Top-of-Book)ی گرێبەستی E-miniی پێوەرի S&P 500ی بە 1.5 ملیۆن دۆلار خەمڵاند؛ ناوەندی درێژخایەنی ئەم پێوەرە لە نێوان 13 تا 18 ملیۆن دۆلاردایە و ئاستی 7 ملیۆن دۆلار سنووری گرژییە. لەم بارودۆخەدا سفارشە ڕێژەییەن بچووکەکان نرخەکەیان 0.4 تا 0.6 لەسەد جووڵاندووە. کاتێک قوڵترین گرێبەستی پێشوەختەی پشک بەو شێوەیە تەنک دەبێتەوە، گرێبەستە کاڵاییەکان کە لە دۆخێکی ئاساییدا قوڵایی کەم تریان هەیە، لە بەرامبەر هەمان دیاردەدا هەستیارترن."
+     ]
+    },
+    {
+     "h": "موشتەق: مەودای نرخی سنووری زیان تا نرخی جێبەجێکردن",
+     "t": [
+      "مەترسیی کەلێنی نەقدینەیی واتە نرخ لە ئاستێکەوە بگاتە ئاستێکی تر، بێ ئەوەی لە مەودای نێوانیاندا قەبارەی پێویست بۆ جێبەجێکردنی سفارش بوونی هەبێت. سفارشی سنووری زیان (Stop Order) دوای چالاکبوون دەبێتە سفارشی بازاڕ و بەپێی ڕاگەیاندنی کۆمیسیونی بۆڕسەی ئەمریکا، نرخی جێبەجێکردنی دەتوانێت بە شێوەیەکی بەرچاو لە نرخی سنووری زیان دوور بکەوێتەوە؛ سفارشی سنووری زیان-مەحدوودیش لەوانەیە هەر جێبەجێ نەکرێت. کەواتە سنووری زیان، سەقفی زیان مسۆگەر ناکات.",
+      "گرێبەستی کەمقووڵ دوو تایبەتمەندی هەیە: قەبارەی کەم لە هەر ئاستێکی نرخدا و پچڕپچڕی لە ڕۆیشتنی سفارشدا. Amihud پێوەری نەبوونی نەقدینەیی (Illiquidity)ی بە ناوەندی ڕێژەی قەدری ڕەهای گەڕانەوەی ڕۆژانە بەسەر قەبارەی دۆلاریی معاملاتدا پێناسە کرد؛ هەرچەند ئەم ڕێژەیە گەورەتر بێت، هەر دۆلارێکی معاملە نرخەکە زیاتر دەجووڵێنێت. لە ماوە کەمقووڵەکانیشدا سپڕدی کڕین و فرۆشتن کراوەتر دەبێت و خلیسکانی (Slippage) سفارشی بازاڕ زیاتر دەبێت.",
+      "لە بازاڕی کاڵادا قەبارەی گرێبەست جێگیرە: هەر گرێبەستێکی پێشوەختەی Henry Hub یەکسانە بە 10,000 ملیۆن BTUی گاز. کەواتە هەر کەلێنێکی نرخ، ڕاستەوخۆ و بێ ڕێکخستن، لەم هاوکۆلکەیەدا دەدەرێت و ژمارەی گرێبەستەکان ناکرێت بە ئارەزووی خۆ ورد بکرێن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بۆچی نەقدینەیی ڕێک لە ساتەوەختی پێویستدا دیار نامێنێت",
+     "t": [
+      "Amihud لە Journal of Financial Markets (2002)دا پیشانی دا کە نەبوونی نەقدینەیی چاوەڕوانکراوی بازاڕ کاریگەریی ئەرێنی لەسەر گەڕانەوەی زیادە هەیە، بەڵام گەڕانەوە پەیوەندییەکی نەرێنی لەگەڵ نەبوونی نەقدینەیی چاوەڕواننەکراوی هاوکاتدا هەیە؛ واتە سەرکەوتنی لەناکاوی کەمقووڵی لەگەڵ دابەزینی هاوکاتی نرخدا هاوڕێیە.",
+      "Brunnermeier و Pedersen لە Review of Financial Studies (2009)دا پیشانیان دا کە بارمتەکان (Margins) ناسەقامگیرکەرن و نەقدینەیی بازاڕ و نەقدینەیی دابینکەران یەکدی بەهێز دەکەن. ئەنجامەکە, مارپیچی نەقدینەیە کە ڕوون دەکاتەوە بۆچی نەقدینەیی بازاڕ دەتوانێت لەناکاوبووەوە وشک ببێت.",
+      "Nagel لە Review of Financial Studies (2012)دا پیشانی دا کە گەڕانەوەی دابینکردنی نەقدینەیی بە پێوەری VIX پێشبینیکراوە و لە ماوە ئاژاوەوییەکاندا هەڵدەکشێت؛ لە روانگەی ئەوەوە، پاشەکشەی دابینکەرانی نەقدینەیی کە لە ڕووی داراییەوە سنووردارن، هاندەری سەرەکیی هەڵمی نەقدینەیییە.",
+      "Osler لە توێژینەوەی بانکی فیدراڵی رزێوی نیویۆرک (بڵاوکراوە لە Journal of International Money and Finance)دا پیشانی دا ڕەوتی نرخی ئاڵوگۆڕی دراو لەو ئاستەلانەی کە سفارشی سنووری زیانەکان کۆ بوونەتەوە بە شێوەیەکی نامۆ خێرا دەبێت و ئەم سفارشانە هەندێک جار شەپۆلاوی چالاک دەبن و تاڤگەی نرخی (Price Cascade) دروست دەکەن. لە گرێبەستە کەمقووڵدا، هەر ئەم تاڤگەیە بە قەبارەیەکی کەمتر دەست پێ دەکات.",
+      "نموونەی سنووردار: لە ئەیلیولی 2020دا گرێبەستی WTI لە دۆخی نەقدینەیی نزم و توانای سنوورداری کۆگاکردن تاوەکو -40.32 دۆلار بۆ هەر بەرمیلێک معاملە کرا؛ لەو کاتەدا کۆگاکانی Cushing 76 لەسەد پڕ بوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: قەبارەی پێگە لەسەر بنەمای کەلێن، نەک مەودای سنووری زیان",
+     "t": [
+      "سیناریۆی کەلێن لە مێژووی خودی گرێبەستەکەوە دروست بکەن: گەورەترین جووڵەی یەک دانیشتنی ئەم دواییە، وەک 7.44 لەسەدی گاز لە 17ی دیسەمبەردا، کەمترین مەرجی کەلێنە، نەک زۆرترینەکەی.",
+      "دوو زیانەکە بە جیا هەڵسەنگێنن: زیانی پلانی بۆ دانراو بە سنووری زیان و زیانی سیناریۆی کەلێن؛ بۆ ئەوەی دووەمیان سەقفێکی جیاواز بە شێوەی لەسەدیی هەژمار دیاری بکەن.",
+      "ڕێژەی Amihud بۆ مانگی نزیک و مانگە دوورەکان بەراورد بکەن؛ ئەو گرێبەستەی ڕێژەیەکی گەورەتری هەبێت، تێچووی کشانەوەی لەناکاوی بەرزتری دەبێت.",
+      "لە ماوە کەمقووڵەکاندا، وەک پشووەکانی کۆتایی ساڵ، قەبارەکە بچووکتر بکەنەوە؛ سپڕدی کراوەتر و نوسانی زیاتر واتە هەمان ژمارەی گرێبەست مەترسیی زیاتری هەیە.",
+      "ڕۆژژمێری ڕووداوەکان لە تەنیشت سیناریۆکەوە دابنێن: ڕاپۆرتی هەفتانەی کۆگاکان هەمان ئەو ڕووداوە بوو کە جووڵەی 17ی دیسەمبەری دروست کرد."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە زیانی پلانی بۆ دانراو تاوەکو زیانی کەلێن",
+     "t": [
+      "هەنگاوی 1، قەبارەی جووڵە: 3.897 کەمکردنەوەی 3.607 یەکسانە بە 0.29 دۆلار و لەگەڵ قەبارەی گرێبەستی 10,000 ملیۆن BTU، دەبێتە 2,900 دۆلار بۆ هەر گرێبەستێک.",
+      "هەنگاوی 2، سنووری زیان کە جێبەجێ نەکرا: مەخەنەبەر پێگەی کڕین لە 3.897 کراوەتەوە و سنووری زیان لە 3.80 (مەخەنەبەر) دابنراوە. زیانی پلانی بۆ دانراو 970 دۆلارە. ئەگەر هەمان جووڵە بە شێوەی کەلێن ڕوو بدات و سفارش لە 3.607دا جێبەجێ ببێت، زیانی ڕاستەقینە 2,900 دۆلار، واتە 2.99 هێندەی زیانی پلانی بۆ دانراو دەبێت.",
+      "هەنگاوی 3، قەبارەپێدانی باو: هەژماری مەخەنەبەری 50,000 دۆلاری بە مەترسیی 1 لەسەد، 500 دۆلار مەترسیی ڕێگەپێدراوی هەیە. بە مەودای سنووری زیانی مەخەنەبەری 1.5 لەسەد، بەهای ئەسمیی ڕێگەپێدراو 33,333.33 دۆلارە. بەڵام ئەگەر کەلێنێکی هاوتوێژ لەگەڵ 7.44 لەسەد ڕوو بدات، زیانەکە دەبێتە 2,480 دۆلار، واتە 4.96 لەسەدی هەژمار؛ نزیکەی پێنج هێندەی مەترسیی پلانی بۆ دانراو.",
+      "هەنگاوی 4، قەبارەپێدان بە کەلێن: ئەگەر سەقفی زیانی سیناریۆی کەلێن بە 2 لەسەد هەژمار بکرێت، واتە 1,000 دۆلار، بەهای ئەسمیی ڕێگەپێدراو بۆ 13,440.86 دۆلار دابەزین دەکات. بەهای ئەسمیی گرێبەستێکی ستانداردی گاز لە نرخی 3.579 دۆلاردا یەکسانە بە 35,790 دۆلار؛ واتە 2.66 هێندەی ئەم سەقفە. ئەنجام: لەم هەژمارە مەخەنەبەرەدا، تەنانەت یەک گرێبەستی ستانداردیش لە بودجەی کەلێن گەورەترە.",
+      "هەنگاوی 5، ڕێژەی Amihud لەگەڵ ژمارە مەخەنەبەرەکان: ئەگەر گرێبەستی مانگی نزیک بە گەڕانەوەی 2 لەسەد و قەبارەی دۆلاریی مەخەنەبەری 400 ملیۆن دۆلار معاملە بکرێت، ڕێژەکە 0.005 لەسەد دەبێت بۆ هەر ملیۆن دۆلارێک؛ گرێبەستی مانگی دوور بە هەمان گەڕانەوە و قەبارەی مەخەنەبەری 5 ملیۆن دۆلار، ڕێژەکەی 0.4ە کە 80 هێندەیە. واتە کشانەوە لە گرێبەستی دوور لە ڕۆژی گرنگدا، بە بەرامبەر هەر دۆلارێک، دەیان هێندەی نرخەکە دەجووڵێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "سنووری زیان لە بازاڕی کەمقووڵدا ئامرازی کشانەوەیە، نەک بیمەی زیان. کاتێک سفارشە سنووری زیانەکان لە ئاستێکدا کۆ دەبنەوە، چالاکبوونی شەپۆلاوییان خۆی دەتوانێت کەلێنەکە گەورەتر بکات.",
+      "ژمارەکانی هەژمار، سنووری زیان و قەبارەکانی ئەم نموونە مەخەنەبەرە و تەنها ڕێگاکە نیشان دەدەن. کەلێنی ڕاستەقینە دەتوانێت لە گەورەترین جووڵەی ئەم دواییەش گەورەتر بێت و لە دۆخی مارپیچی نەقدینەدا، بەرزبوونەوەی بارمتە هاوکات لەگەڵ زیانی نرخ ڕوو دەدات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر گرێبەستێک، گەورەترین جووڵەی یەک دانیشتنی ئەم دواییە وەک کەمترین سیناریۆی کەلێن تۆمار بکەن.",
+    "زیانی سیناریۆی کەلێن بە جیا لە زیانی سنووری زیان هەژمار بکەن و سەقفێکی لەسەدی بۆ دابنێن.",
+    "بەهای ئەسمیی گرێبەستێک پێش چوونەژوورەوە لەگەڵ بودجەی کەلێنی هەژمار بەراورد بکەن.",
+    "ڕێژەی Amihudی مانگی نزیک و مانگە دوورەکان پێش هەڵبژاردنی بەرواری تەواوبوون هەڵسەنگێنن.",
+    "لە هەفتەکانی پشووەکان و ڕۆژی بڵاوکردنەوەی ڕاپۆرتی کۆگاکان، قەبارەی پێگە کەم بکەنەوە."
+   ],
+   "mistakes": [
+    "مەخەنەبەری ئەوەی کە نرخی جێبەجێکردنی سنووری زیان هەمان نرخی سنووری زیانە.",
+    "قەبارەپێدان تەنها لەسەر بنەمای مەودای سنووری زیان و پشتگوێخستنی کەلێنی لێکەوتەی ڕاپۆرتەکان.",
+    "معاملە لە گرێبەستی مانگی دووردا بە هەمان قەبارەی مانگی نزیک، بێ هەڵسەنگاندنی قوڵایی بازاڕ.",
+    "پشتگوێخستنی هاوکاتیی بەرزبوونەوەی بارمتە و زیانی نرخ لە ماوەکانی گرژیدا."
+   ],
+   "terms": [
+    [
+     "Liquidity Gap Risk",
+     "مەترسیی گواستنەوەی نرخ لە ئاستێکەوە بۆ ئاستێکی تر بێ قەبارەی پێویست لە مەودای نێوانیاندا، کە دەبێتە هۆی جێبەجێکردنی سفارش لە دەرەوەی نرخی چاوەڕوانکراو."
+    ],
+    [
+     "Amihud Illiquidity",
+     "ناوەندی ڕێژەی قەدری ڕەهای گەڕانەوەی ڕۆژانە بەسەر قەبارەی دۆلاریی معاملاتدا؛ پێوەرێک لە کاریگەریی نرخی هەر دۆلارێکی معاملە."
+    ],
+    [
+     "Liquidity Spiral",
+     "سوڕێک کە تێیدا کەمبوونەوەی نەقدینەیی بازاڕ و بەرزبوونەوەی بارمتە یەکدی بەهێز دەکەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1659,5 +1831,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:55+00:00"
+  }
  }
 }

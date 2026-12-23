@@ -388,6 +388,93 @@
      "تولیدی که می‌توان سریع و پایدار به بازار افزود و ضربه‌گیر اصلی شوک عرضه است."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the Impact of Geopolitical Shocks on Risk Premiums in the Energy Market",
+   "dek": "A tutorial on quantifying the geopolitical risk premium in oil: Learn how to translate the recent Brent surge, using supply and demand elasticities, into an \"implied missing barrel\" and the implied probability of disruption in the Strait of Hormuz, without treating it as a price forecast.",
+   "sections": [
+    {
+     "h": "Context: Attacks on tankers and Brent's return above $90",
+     "t": [
+      "Brent reached a four-month low of $82.61 on December 15, but after reports of an attack on at least 8 tankers within a 24-hour period, it closed the week ending December 18 at $90.02, a 6.2% gain. On the same day, West Texas Intermediate (WTI) for January delivery stood at $81.25, down 0.32%; this indicates the shock was primarily priced into seaborne oil.",
+      "Based on data recorded by the site, Brent closed at $93.9 on December 22, 2026; 3.63% higher than the previous day and 12.9% higher than a week ago. The December 21 report also notes a 49% year-to-date gain for Brent and lists January WTI at $81.58.",
+      "The site's data for WTI, sourced from FRED, last showed $77.73 on December 15 with a one-month change of -15.47%; a picture that serves as a reminder that before the wave of attacks, the market was in a sell-off phase and the risk premium started building from a low level."
+     ]
+    },
+    {
+     "h": "Concept: Geopolitical risk premium means pricing probability, not missing barrels",
+     "t": [
+      "Kilian demonstrated that oil price shocks are not homogeneous: supply shocks, aggregate demand shocks for industrial commodities, and oil-market-specific demand shocks each have a different effect on the real price of oil and the economy. The geopolitical premium is mostly of the third type: Precautionary Demand, which stems from the fear of future shortages, not current ones.",
+      "Caldara and Iacoviello constructed a news-based index for adverse geopolitical events and showed that higher geopolitical risk is associated with a higher probability of disaster and larger downside risks. In pricing terms, this means the right tail of the oil price distribution becomes fatter, and the buyer is willing to pay to hedge against it.",
+      "Känzig, using high-frequency data around OPEC announcements, showed that negative supply news immediately raises prices, while production decreases gradually and inventories increase. Thus, the price discounts the expectation before the barrels are actually lost; and this time lag is the operational definition of a risk premium."
+     ]
+    },
+    {
+     "h": "Research evidence: Low elasticities and the nearly exhausted buffer",
+     "t": [
+      "Caldara, Cavallo, and Iacoviello estimated supply elasticity at 0.08 and demand elasticity at -0.08, reaching 0.10 for supply and -0.14 for demand in their VAR-compatible version. Such small elasticities mean that a few-percent shift in supply is enough to move the price significantly.",
+      "Piro et al. showed that OPEC's use of spare capacity has reduced price volatility, perhaps by half. The International Energy Agency's report for November 2026 recorded OPEC+ effective spare capacity at only 0.55 million barrels per day against a crude oil supply of 36.27 million barrels; meaning the buffer described by this research is almost unavailable today.",
+      "The same report states the flow through the Strait of Hormuz at 11.8 million barrels per day and global oil supply in November at 103.1 million barrels per day, noting that Persian Gulf oil exports fell by nearly 1 million barrels to 17.8 million barrels per day."
+     ]
+    },
+    {
+     "h": "Analytical framework: Reverse-engineering the premium into implied barrels",
+     "t": [
+      "Step 1, Baseline: Select the last price before the event as the no-premium price; here, the $82.61 Brent low on December 15.",
+      "Step 2, Premium size: Express the distance of the current price from the baseline in dollars and as a percentage of the baseline.",
+      "Step 3, Sensitivity coefficient: The percentage change in price for a 1% supply shortfall is equal to one divided by the difference between supply elasticity and demand elasticity.",
+      "Step 4, Implied barrel: Divide the premium percentage by the sensitivity coefficient and multiply the result by global supply to see how many million barrels per day of disruption the market has seemingly priced in.",
+      "Step 5, Implied probability: Compare the implied barrel with the flow at risk (Hormuz) and the available buffer (spare capacity), and test the result against the Brent-WTI spread.",
+      "The output of this framework is a reading of what is embedded in the price, not a forecast of what will happen; the composition of shocks, in Kilian's terms, is constantly changing."
+     ]
+    },
+    {
+     "h": "Example using today's data: How many barrels of disruption has $93.9 Brent priced in?",
+     "t": [
+      "Step 1, Premium: $93.9 Brent minus the $82.61 baseline equals $11.29, which is 13.67% of the baseline.",
+      "Step 2, Sensitivity coefficient with VAR elasticities of 0.10 and -0.14: Every 1% supply shortfall moves the price by about 4.17%.",
+      "Step 3, Implied barrel: 13.67 divided by 4.17 equals 3.28% of supply; on a global supply of 103.1 million barrels, this is about 3.38 million barrels per day.",
+      "Step 4, Implied probability: If we take the extreme scenario as a complete halt of the 11.8 million barrel Hormuz flow, the 3.38 implied barrel is equivalent to 28.64% of that flow; this can be read as an approximate probability that today's price assigns to the extreme scenario. The 0.55 million barrel effective spare capacity covers only 16.27% of the implied barrel.",
+      "Step 5, Spread test: On December 18, Brent was $90.02 and January WTI was $81.25; the $8.77 spread shows that more risk has been loaded onto international seaborne oil than US land-based oil."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Sensitivity to baseline: If you use the $90.02 close on December 18 instead of the December 15 low, the premium becomes only $3.88. Choosing the baseline is the largest source of error in this method and must always be reported.",
+      "Sensitivity to elasticity: With elasticities of 0.08 and -0.08, the sensitivity coefficient reaches 6.25 and the implied barrel drops to 2.19% of supply; meaning the same price tells a different story under a different elasticity assumption.",
+      "The geopolitical premium can be deflated as quickly as it was built: On December 11, in a sell-off driven by geopolitical news, January WTI fell $4.71 to $77.20 and RBOB gasoline also dropped 12.22 cents.",
+      "Leverage on a geopolitical premium means betting on a political news item; determine position size based on a full premium deflation scenario. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have explicitly selected and recorded the pre-event baseline.",
+    "I have calculated the premium both in dollars and as a percentage of the baseline.",
+    "I have calculated the implied barrel with at least two sets of elasticities.",
+    "I have compared the result with the flow at risk and effective spare capacity.",
+    "I have examined the Brent-WTI spread to identify the location of risk concentration."
+   ],
+   "mistakes": [
+    "Equating the risk premium with an actual supply shortage; the price discounts the expectation before the barrel.",
+    "Ignoring the decomposition of shocks and attributing every price jump to geopolitics.",
+    "Reading the implied probability as a forecast, while it is only a reflection of the current price and model assumptions.",
+    "Forgetting that when spare capacity is negligible, volatility in both directions becomes larger."
+   ],
+   "terms": [
+    [
+     "Geopolitical Risk Premium",
+     "The portion of the price paid for the probability of future disruption, not current supply shortages."
+    ],
+    [
+     "Precautionary Demand",
+     "Oil-market-specific demand that forms for accumulation and hedging due to fear of future shortages."
+    ],
+    [
+     "Effective Spare Capacity",
+     "Production that can be added to the market quickly and sustainably and is the primary buffer for supply shocks."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1585,5 +1672,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:44+00:00"
+  }
  }
 }

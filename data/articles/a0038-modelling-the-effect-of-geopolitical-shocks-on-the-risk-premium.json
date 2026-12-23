@@ -418,6 +418,184 @@
      "عامل نوسان جهانی ارز که بخش بزرگی از بازده سبدهای کری را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Geopolitical Shocks on Emerging Market Currency Risk Premiums",
+   "dek": "Learn how a geopolitical shock enters emerging market currency risk premiums through three channels—oil, the dollar, and sudden-crash probability—and how to quantify its impact using a simple factor model and a rare disaster model.",
+   "sections": [
+    {
+     "h": "Context: Attacks on Oil Tankers, a Strong Dollar, and Capital Outflows from Emerging Markets",
+     "t": [
+      "Brent crude closed the week ending December 18 up 6.2% at $90.02, with a December 21 report putting its year-to-date gain at 49%; the news catalyst for this surge was the escalation of Iranian attacks on oil tankers. Data logged on the website shows the Brent closing price for December 22 at $93.9, representing a one-week gain of 12.9%, meaning that from the December 18 close to December 22, an additional $3.88, equivalent to 4.31%, was added to the price.",
+      "Simultaneously, the dollar index closed at 106.16 on December 21, 2.18% higher than a month prior and 7.85% higher than a year prior. A stronger dollar and more expensive oil are dual pressures squeezing energy-importing currencies simultaneously.",
+      "The capital flows side is also turbulent: according to Reuters, $24.2 billion flowed out of emerging market debt funds, with only $1.4 billion returning in a single week. Net inflows into equities and bonds of these markets totaled $101 billion by the end of November, compared to $281 billion in the same period of the previous year—meaning only 35.94% of last year's level. The futures market was pricing in a 50% probability of two consecutive Federal Reserve rate hikes."
+     ]
+    },
+    {
+     "h": "Concept: Currency Risk Premium as Compensation for Bearing Sudden Crashes",
+     "t": [
+      "The excess return of holding an emerging market currency against the dollar equals the interest rate differential minus currency depreciation. The currency risk premium is the portion of this differential that investors demand for risks that materialize in bad times. Brunnermeier, Nagel, and Pedersen showed that the movement of high-interest currencies against low-interest currencies exhibits negative skewness: smooth, gradual gains followed by sudden, large losses, and these crashes occur during periods of declining risk appetite and funding liquidity.",
+      "Caldara and Iacoviello constructed the GPR index by counting news of adverse geopolitical events and demonstrated that higher geopolitical risk is associated with a higher probability of disasters and larger downside risk. Combining these two findings forms the backbone of this article's model: a geopolitical shock raises the crash probability, and the market demands a higher premium to continue holding the currency.",
+      "The third channel is global currency volatility. Menkhoff and colleagues showed that high-interest currencies are negatively correlated with unexpected shocks in global currency volatility, and a global volatility factor explains over 90% of the cross-sectional return differences across five carry trade portfolios."
+     ]
+    },
+    {
+     "h": "Research and Empirical Evidence: The Oil and Dollar Channels in Practice",
+     "t": [
+      "The experience of May 2026 illustrates the pattern of the oil channel: drone attacks in the Persian Gulf and Iranian maneuvers in the Strait of Hormuz drove up oil prices and US Treasury yields, the Indian rupee and Indonesian rupiah hit historical lows, the dollar index rose by more than 1.5% over six consecutive sessions, and the MSCI Emerging Markets Currency Index fell for three straight days. The reporter notes that Hormuz tensions are quickly reflected in currencies such as the rupee and the ringgit.",
+      "The dollar and interest rate channels were also active in December: following the Federal Reserve's outlook signaling continued rate hikes into 2027, the emerging market currency index fell by about 0.1% and the South African rand by 0.5% against the dollar, while the emerging market equity index rose by 0.3%. The rand had previously hit a one-year low against the dollar in November, with analysts attributing it largely to global factors.",
+      "Brunnermeier and colleagues showed that carry losses reduce future crash risk but increase the price of crash risk; thus, following a shock, even if a currency has depreciated to some extent, the demanded premium does not necessarily return to its previous level."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Two-Part Factor and Rare Disaster Model",
+     "t": [
+      "Part one, the short-term factor model: define weekly currency change as the oil beta multiplied by the oil change plus the dollar beta multiplied by the dollar index change. The oil beta for an energy importer has the opposite sign of that for an exporter; this sign difference is the most crucial distinction among emerging market currencies during Middle Eastern shocks.",
+      "Part two, the rare disaster model: approximate the annual premium as the product of the annual crash probability and the crash size. A geopolitical shock, in the words of Caldara and Iacoviello, primarily shifts the probability rather than the size.",
+      "Part three, the compensation metric: divide the shock loss by the weekly carry to determine how many weeks of carry a single bad week wipes out. This is the negative skewness described by Brunnermeier and colleagues.",
+      "Estimate betas using rolling regressions and always maintain two versions: a calm period and a shock period; betas become larger during shocks."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Brent Up 12.9%, Dollar 0.23% Stronger",
+     "t": [
+      "Step 1, inputs from website data: the one-week growth of Brent is 12.9% and the one-week growth of the dollar index is 0.23%. Betas are assumed: oil beta at 0.05 and dollar beta at 0.6.",
+      "Step 2, energy-importing currency: modeled depreciation equals 0.645 from the oil channel plus 0.138 from the dollar channel, totaling 0.783% in one week.",
+      "Step 3, energy-exporting currency with the same absolute value of oil beta but the opposite sign: 0.645 appreciation from the oil channel minus 0.138 dollar pressure, resulting in a net appreciation of 0.507%. A single shock drives two emerging market currencies in opposite directions.",
+      "Step 4, compensation metric: with a hypothetical annual interest rate differential of 6%, the weekly carry is 0.115%, and the 0.783% currency depreciation is equivalent to 6.81 weeks of carry.",
+      "Step 5, rare disaster model: if the assumed crash size is 15% and its annual probability before the shock is 10%, the premium is 1.5%; if a geopolitical shock raises the probability to 15%, the premium becomes 2.25%, and the carry net of crash risk drops from 4.5% to 3.75%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Beta instability: Step 1 betas are assumed and change during actual shocks. If the dollar beta rises from 0.6 to 1 during a period of stress, the contribution of the dollar channel increases from 0.138% to 0.23%; therefore, test the model with shock-period betas as well.",
+      "Channel synchronization: Menkhoff and colleagues showed that carry trade performs extremely poorly during periods of market turmoil; simply summing the channels ignores the liquidity-amplifying effect, and actual losses can be larger than the model's figure.",
+      "The GPR index is news-based and published with a lag; use it to assess the regime, not for precise entry and exit timing.",
+      "The model's output is a reading of the premium embedded in prices, not a forecast of exchange rates. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have classified the country as an energy importer or exporter.",
+    "I have estimated oil and dollar betas for both calm and shock periods.",
+    "I have translated shock losses into weeks of carry.",
+    "I have explicitly stated the assumed crash probability and size, and tested the sensitivity of the premium to them.",
+    "I have monitored emerging market debt fund flows alongside prices."
+   ],
+   "mistakes": [
+    "Treating all emerging market currencies identically in the face of an oil shock, whereas the sign of the oil beta differs between importers and exporters.",
+    "Treating the interest rate differential as a risk-free return and ignoring the negative skewness of carry returns.",
+    "Assuming a rapid return of the premium to pre-shock levels; carry losses drive up the price of crash risk.",
+    "Relying on a single channel and forgetting global currency volatility."
+   ],
+   "terms": [
+    [
+     "Currency Risk Premium",
+     "The portion of the interest rate differential that investors demand for bearing sudden currency depreciation during bad times."
+    ],
+    [
+     "Geopolitical Risk Index (GPR)",
+     "The news-based index by Caldara and Iacoviello for measuring adverse geopolitical events and threats."
+    ],
+    [
+     "Crash Risk",
+     "The risk of large and sudden movements against the carry trade that imparts negative skewness to returns."
+    ],
+    [
+     "Global FX Volatility",
+     "The global currency volatility factor that explains a large fraction of carry portfolio returns."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی شۆکە جیۆپۆلیتیکییەکان لەسەر پریمیمی مەترسیی دراوە تازەپێگەیشتووەکان",
+   "dek": "فێربن کە چۆن شۆکێکی جیۆپۆلیتیکی لە ڕێگەی سێ کەناڵی نەوت، دۆلار و ئەگەری داڕمانی لەناکاوەوە دەچێتە ناو پریمیمی مەترسیی دراوە تازەپێگەیشتووەکان و چۆن بە مۆدێلێکی سادەی عاملی و مۆدێلێکی «کارەساتە دەگمەنەکان» کاریگەرییەکەی دەکەن بە ژمارە. ئومێد دەباغچی مکری",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: هێرش بۆ سەر نەوتهەڵگرەکان، دۆلاری بەهێز و دەرچوونی سەرمایە لە بازاڕە تازەپێگەیشتووەکان",
+     "t": [
+      "برێنت هەفتەی کۆتاییهاتوو بە ١٨ی دیسەمبەری بە ٦.٢٪ گەشە و بە ٩٠.٠٢ دۆلار داخست و ڕاپۆرتی ٢١ی دیسەمبەر گەشەکەی لە سەرەتای ساڵەوە بە ٤٩٪ دەستنیشان دەکات؛ هۆکاری هەواڵیی ئەم بازدانە، توندتربوونی هێرشەکانی ئێران بۆ سەر نەوتهەڵگرەکان بوو. ئەو داتایەی ماڵپەڕەکە تۆماری کردووە، داخستنی ٢٢ی دیسەمبەری برێنت بە ٩٣.٩ دۆلار و گەشەی هەفتانەی بە ١٢.٩٪ نیشان دەدات؛ واتە لە داخستنی ١٨ی دیسەمبەر تا ٢٢ی دیسەمبەر ٣.٨٨ دۆلاری تر، بەرامبەر بە ٤.٣١٪، چووە سەر نرخەکە.",
+      "هاوکات، شاخصی دۆلار لە ٢١ی دیسەمبەر لە ١٠٦.١٦ یەکە داخرا؛ ٢.١٨٪ بەرزتر لە مانگێک پێشتر و ٧.٨٥٪ بەرزتر لە ساڵێک پێشتر. دۆلاری بەهێزتر و نەوتی گرانتر، دوو گوشارن کە دراوەکانی هاوردەکاری وزە هاوکات دەیانچەوسێنێتەوە.",
+      "لایەنی ڕۆیشتنی سەرمایەش ئارام نییە: بەپێی ڕاپۆرتی ڕۆیتەرز، ٢٤.٢ ملیار دۆلار لە سندوقەکانی قەرزی بازاڕە تازەپێگەیشتووەکان دەرچووە و تەنیا ١.٤ ملیار دۆلار لە یەک هەفتەدا گەڕاوەتەوە. کۆی هاتنی سەرمایە بۆ پشک و قەواڵەی ئەم بازاڕانە تا کۆتایی نۆڤەمبەر ١٠١ ملیار دۆلار بوو، بەرامبەر بە ٢٨١ ملیار دۆلار لە هەمان ماوەی ساڵی پێشوو؛ واتە تەنیا ٣٥.٩٤٪ی ئاستی ساڵی ڕابردوو. بازاڕی ئاتی (Futures)یش ئەگەری دوو بەرزکردنەوەی بەدوای یەکی نرخی فیدراڵ ڕیزێڤی بە ٥٠٪ نرخاندبوو."
+     ]
+    },
+    {
+     "h": "چەمک: پریمیمی مەترسیی دراو، قەرەبووی بەرگەگرتنی داڕمانی لەناکاو",
+     "t": [
+      "قازانجی زیادەی هەڵگرتنی دراوێکی تازەپێگەیشتوو بەرامبەر بە دۆلار یەکسانە بە جیاوازیی نرخی سوود کەمکردنەوەی دابەزینی بەهای دراو. پریمیمی مەترسیی دراو (Currency Risk Premium) بەشێکە لەم جیاوازییە کە وەبەرهێنەر لەبەر ئەو مەترسییانە دەیەوێت کە لە کاتی خراپدا ڕوودەدەن. برۆنەرمایەر، ناگڵ و پادرسن نیشانیان دا کە جووڵەی دراوە خاوەن سوودە بەرزەکان بەرامبەر بە دراوە خاوەن سوودە نزمەکان چەماوەیی (Skewness) نەرێنییان هەیە: قازانجی هێمن و وردەوردە، زیانی لەناکاو و گەورە؛ و ئەم داڕمانانە لە ماوەکانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەی دابینکردنی دارایی ڕوودەدەن.",
+      "کاڵدارا و یاکۆڤیلۆ بە ژماردنی هەواڵی ڕووداوە نەرێنییە جیۆپۆلیتیکییەکان شاخصی GPRیان دروست کرد و نیشانیان دا کە مەترسیی جیۆپۆلیتیکی بەرزتر لەگەڵ ئەگەری زیاتری کارەسات و مەترسیی دابەزینی گەورەتر هاوڕێیە. بەستنەوەی ئەم دوو دۆزینەوەیە، بڕبڕەی پشتی مۆدێلی ئەم بابەتەیە: شۆکی جیۆپۆلیتیکی ئەگەری داڕمان بەرز دەکاتەوە و بازاڕ بۆ بەردەوامبوونی هەڵگرتنی دراو پریمیمی زیاتر داوا دەکات.",
+      "کەناڵی سێیەم، نوسانی جیهانیی دراوە. مێنخۆف و هاوکارانی نیشانیان دا کە دراوە خاوەن سوودە بەرزەکان لەگەڵ شۆکە پێشبینینەکراوەکانی نوسانی جیهانیی دراو پەیوەندیی نەرێنییان هەیە و یەک عاملی نوسانی جیهانی زیاتر لە ٩٠٪ی جیاوازیی قازانجی کاتیی پێنج سەبەتەی کێری (Carry) ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی و ئەزموونی: کەناڵی نەوت و دۆلار لە کرداردا",
+     "t": [
+      "ئەزموونی مانگی مەی ٢٠٢٦ ئەلگۆی کەناڵی نەوت نیشان دەدات: هێرشە فڕۆکە بێفڕۆکەوانەکان لە کەنداوی فارس و جووڵەکانی ئێران لە تەنگەی هورمز نەوت و قازانجی قەواڵەی ئەمریکای بەرز کردەوە، ڕووپیەی هیندستان و ڕووپیەی ئەندۆنیزیا گەیشتنە نزمترین ئاستی مێژوویی، شاخصی دۆلار لە شەش دانیشتنی بەدوای یەکدا زیاتر لە ١.٥٪ بەرز بووەوە و شاخصی دراوە تازەپێگەیشتووەکانی MSCI سێ ڕۆژ بەدوای یەک دابەزی. ڕاپۆرتنووس جەخت دەکاتەوە کە گرژیی هورمز بەخێرایی لە دراوەکانی وەک ڕووپیە و ڕینگیتدا دەردەکەوێت.",
+      "کەناڵی دۆلار و نرخی سوودیش لە دیسەمبەردا چالاکە: پاش دیدگای فیدراڵ ڕیزێڤ کە هەواڵی بەردەوامبوونی بەرزکردنەوەی نرخ لە ٢٠٢٧ی دەدا، شاخصی دراوە تازەپێگەیشتووەکان نزیکەی ٠.١٪ و ڕاندی ئەفریقای باشوور ٠.٥٪ بەرامبەر بە دۆلار دابەزی، لە کاتێکدا شاخصی پشکی تازەپێگەیشتوو ٠.٣٪ بەرز بووەوە. ڕاند پێشتر لە نۆڤەمبەر گەیشتبووە نزمترین ئاستی ساڵانە بەرامبەر بە دۆلار و شیکاران بەشێوەیەکی سەرەکی دەیانخستە ئەستۆی عواملە جیهانییەکان.",
+      "برۆنەرمایەر و هاوکارانی نیشانیان دا کە زیانی کێری مەترسیی داڕمانی داهاتوو کەم دەکاتەوە بەڵام نرخی مەترسیی داڕمان بەرز دەکاتەوە؛ کەواتە پاش شۆکێک، تەنانەت ئەگەر دراوەکە تا ڕادەیەک دابەزیبێت، پریمیمی داواکراو بە زۆر ناگەڕێتەوە بۆ ئاستی پێشوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی دووبەشیی عاملی و کارەساتی دەگمەن",
+     "t": [
+      "بەشی یەکەم، مۆدێلی عاملی کورتخایەن: گۆڕانی هەفتانەی دراو یەکسان بکە بە بێتای نەوت لێکدانی گۆڕانی نەوت لەگەڵ بێتای دۆلار لێکدانی گۆڕانی شاخصی دۆلار. بێتای نەوت بۆ هاوردەکاری وزە نیشانەیەکی پێچەوانەی هەناردەکاری هەیە؛ ئەم جیاوازیی نیشانەیە، گرنگترین جیاکەرەوەی دراوە تازەپێگەیشتووەکانە لە شۆکەکانی ڕۆژهەڵاتی ناوەڕاستدا.",
+      "بەشی دووەم، مۆدێلی کارەساتی دەگمەن (Rare Disaster): پریمیمی ساڵانە بە نزیکەیی یەکسان بکە بە ئەنجامی لێکدانی ئەگەری ساڵانەی داڕمان لە قەبارەی داڕمان. شۆکی جیۆپۆلیتیکی، بە وتەی کاڵدارا و یاکۆڤیلۆ، بەشێوەیەکی سەرەکی ئەگەرەکە دەگۆڕێت نەک قەبارەکە.",
+      "بەشی سێیەم، پێوەری قەرەبوو: زیانی شۆکەکە دابەش بکە بەسەر کێری هەفتانەدا تا دەربکەوێت یەک هەفتەی خراپ چەند هەفتەی کێری لەناو دەبات. ئەمە هەمان چەماوەیی نەرێنییە کە برۆنەرمایەر و هاوکارانی وەسفیان کرد.",
+      "بێتاکان بە ڕێگرێسۆنی خولاوە (Rolling Regression) مەزەندە بکە و هەمیشە دوو وەشانیان هەڵبگرە: ماوەی ئارام و ماوەی شۆک؛ بێتاکان لە شۆکدا گەورەتر دەبن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: برێنت ١٢.٩٪ بەرزتر، دۆلار ٠.٢٣٪ بەهێزتر",
+     "t": [
+      "هەنگاوی ١، دەروازەکان لە داتای ماڵپەڕەکە: گەشەی هەفتانەی برێنت ١٢.٩٪ و گەشەی هەفتانەی شاخصی دۆلار ٠.٢٣٪یە. بێتاکان گریمانەیین: بێتای نەوت ٠.٠٥ و بێتای دۆلار ٠.٦.",
+      "هەنگاوی ٢، دراوی هاوردەکاری وزە: دابەزینی مۆدێلکراو یەکسانە بە ٠.٦٤٥ لە کەناڵی نەوت لەگەڵ ٠.١٣٨ لە کەناڵی دۆلار، واتە ٠.٧٨٣٪ لە یەک هەفتەدا.",
+      "هەنگاوی ٣، دراوی هەناردەکاری وزە بە هەمان قەدری موتڵەقی بێتای نەوت بەڵام نیشانەی پێچەوانە: ٠.٦٤٥ بەهێزبوون لە کەناڵی نەوت کەمکردنەوەی ٠.١٣٨ گوشاری دۆلار، بەکۆی گشتی ٠.٥٠٧٪ بەهێزبوون. شۆکی یەکەیی، دوو دراوی تازەپێگەیشتوو بەرەو دوو ئاراستەی پێچەوانە دەبات.",
+      "هەنگاوی ٤، پێوەری قەرەبوو: بە جیاوازیی نرخی سوودی گریمانەیی ٦٪ ساڵانە، کێری هەفتانە ٠.١١٥٪یە و دابەزینی ٠.٧٨٣٪ی دراوی هاوردەکار بەرامبەرە بە ٦.٨١ هەفتەی کێری.",
+      "هەنگاوی ٥، مۆدێلی کارەساتی دەگمەن: ئەگەر قەبارەی داڕمانی گریمانەیی ١٥٪ و ئەگەری ساڵانەی پێش شۆک ١٠٪ بێت، پریمیم ١.٥٪یە؛ ئەگەر شۆکی جیۆپۆلیتیکی ئەگەرەکە بگەیەنێتە ١٥٪، پریمیم دەبێتە ٢.٢٥٪ و کێریی پاک لە مەترسیی داڕمان لە ٤.٥ بۆ ٣.٧٥٪ کەم دەبێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "نەبوونی جێگیریی بێتا: بێتاکانی هەنگاوی ١ گریمانەیین و لە شۆکی ڕاستەقینەدا دەگۆڕێن. ئەگەر بێتای دۆلار لە ماوەی گرژیدا لە ٠.٦ بۆ ١ بەرز ببێتەوە، پشکی کەناڵی دۆلار لە ٠.١٣٨ بۆ ٠.٢٣٪ دەگات؛ کەواتە مۆدێلەکە بە بێتای ماوەی شۆکیش تاقی بکەرەوە.",
+      "هاوکاتیی کەناڵەکان: مێنخۆف و هاوکارانی نیشانیان دا کە کێری لە ماوەکانی ئاڵۆزیی بازاڕدا ئەنجامێکی زۆر لاوازی هەیە؛ کۆکردنەوەی سادەی کەناڵەکان کاریگەریی بەهێزکەری نەختینە پشتگوێ دەخات و زیانی ڕاستەقینە دەکرێت لە ژمارەی مۆدێلەکە گەورەتر بێت.",
+      "شاخصی GPR هەواڵییە و بە دواکەوتنەوە بڵاو دەبێتەوە؛ لەو بۆ پێوانەکردنی ڕژێم بەکاری بهێنە، نەک کاتبەندیی وردی هاتنەژوورەوە و دەرچوون.",
+      "دەرەنجامی مۆدێلەکە خوێندنەوەیەکە لە پریمیمی شاراوە لە نرخدا، نەک پێشبینیکردنی نرخی دراو. ئەم بابەتە پەروەردەییە، ڕاسپاردەی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "وڵاتەکەم لە ڕووی هاوردەکار یان هەناردەکاری وزە پۆلێن کردووە.",
+    "بێتای نەوت و دۆلارم بۆ هەردوو ماوەی ئارام و ماوەی شۆک مەزەندە کردووە.",
+    "زیانی شۆکەکەم بۆ هەفتەکانی کێری وەرگێڕاوە.",
+    "ئەگەر و قەبارەی داڕمانی گریمانەییم بە ڕاشکاوی نووسیوە و هەستیاریی پریمیمم بۆیان پێوانە کردووە.",
+    "ڕۆیشتنی سندوقەکانی قەرزی تازەپێگەیشتووم لە تەنیشت نرخەوە چاودێری کردووە."
+   ],
+   "mistakes": [
+    "یەکبینینی هەموو دراوە تازەپێگەیشتووەکان بەرامبەر بە شۆکی نەوتی، لە کاتێکدا نیشانەی بێتای نەوت لە نێوان هاوردەکار و هەناردەکاردا جیاوازە.",
+    "وەرگرتنی جیاوازیی نرخی سوود وەک قازانجی بێمەترسی و پشتگوێخستنی چەماوەیی نەرێنیی قازانجی کێری.",
+    "گریمانەی گەڕانەوەی خێرای پریمیم بۆ ئاستی پێش شۆک؛ زیانی کێری نرخی مەترسیی داڕمان بەرز دەکاتەوە.",
+    "پشت بەستن بە یەک کەناڵ و لەبیرکردنی نوسانی جیهانیی دراو."
+   ],
+   "terms": [
+    [
+     "Currency Risk Premium",
+     "بەشێک لە جیاوازیی نرخی سوود کە وەبەرهێنەر لەبەر بەرگەگرتنی دابەزینی لەناکاوی دراو لە کاتی خراپدا داوای دەکات."
+    ],
+    [
+     "Geopolitical Risk Index (GPR)",
+     "شاخصی هەواڵیی کاڵدارا و یاکۆڤیلۆ بۆ پێوانەکردنی ڕووداو و هەڕەشە نەرێنییە جیۆپۆلیتیکییەکان."
+    ],
+    [
+     "Crash Risk",
+     "مەترسیی جووڵە گەورە و لەناکاوەکان بە پێچەوانەی ئاراستەی کێری کە قازانجەکە خاوەن چەماوەیی نەرێنی دەکات."
+    ],
+    [
+     "Global FX Volatility",
+     "عاملی نوسانی جیهانیی دراو کە بەشێکی گەورەی قازانجی سەبەتەکانی کێری ڕوون دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1601,5 +1779,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:07+00:00"
+  }
  }
 }

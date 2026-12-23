@@ -391,6 +391,180 @@
      "ماتریس احتمال‌های ماندن در هر رژیم یا رفتن به رژیم دیگر در هر دوره."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting regime shifts in stock momentum",
+   "dek": "Learn how Hamilton's Markov regime-switching model updates the probability of the market being in a calm or volatile regime and why this probability is critical for stock momentum strategies; with a step-by-step filter on recent S&P 500 data.",
+   "sections": [
+    {
+     "h": "Context: Drawdowns, rebounds, and shifts in market leadership",
+     "t": [
+      "The S&P 500 index fell 11.6% from its October 6 record to November 20 and was still 9.5% below its record on December 10. Then the market rebounded: by December 21, the index closed at 7,349.16 with a one-week return of 5.22%; the Nasdaq 100 closed at 27,897.92 with a weekly return of 7.5%. The VIX stood at 17.0, with a one-month change of −52.63%.",
+      "Simultaneously, market leadership has shifted: the Russell 1000 Value index has outperformed the Russell 1000 Growth by more than 28 percentage points. The Nasdaq 100, at its December 14 close of 25,951.63, was only about 6 points above its 200-day moving average and was approaching a death cross threshold. Such a combination—drawdown, rapid rebound, and style rotation—is the exact environment where momentum is vulnerable."
+     ]
+    },
+    {
+     "h": "Concept: Hidden regime and filtered probability",
+     "t": [
+      "In his seminal 1989 paper, Hamilton modeled occasional and discrete changes in the growth rate of a time series and provided algorithms for inferring these unobservable changes, which also allows for maximum likelihood estimation of parameters. In his application, the shift from positive to negative growth was a recurring feature of the U.S. business cycle, and a typical recession was associated with a permanent 3% drop in the level of GNP.",
+      "In a two-regime Markov regime-switching model, for example, calm and volatile, regimes are defined by different means and volatilities. The probability of remaining in each regime is contained in the transition matrix. Each new observation updates the posterior probability of the regime by comparing its likelihood under each regime; this \"filtered probability\" is the model's primary output for decision-making.",
+      "Key point: A volatile regime is not necessarily a negative return regime; it is a high-volatility regime. A large positive rebound can also increase the probability of a volatile regime."
+     ]
+    },
+    {
+     "h": "Research evidence: Momentum is dependent on market state",
+     "t": [
+      "Cooper, Gutierrez, and Hameed showed that momentum profits are dependent on the market state: from 1929 to 1995, the average monthly momentum profit was 0.93% following positive market returns and −0.37% following negative market returns.",
+      "Daniel and Moskowitz showed that momentum crashes are somewhat predictable: they occur in panic states, following market drawdowns and during high volatility, and coincide with market rebounds. A dynamic strategy weighted based on the forecast of momentum mean and variance nearly doubles the alpha and Sharpe ratio of a static strategy.",
+      "Ang and Bekaert, using a regime-switching model, showed that correlations and volatilities increase in volatile bear markets and that ignoring regimes when a conditional risk-free asset is available is more costly; that is, the value of regime detection lies primarily in the ability to reduce exposure."
+     ]
+    },
+    {
+     "h": "Analytical framework: From regime probability to exposure size",
+     "t": [
+      "Estimate the two-regime model on weekly or monthly index returns and read the persistence of the regimes from the diagonal of the transition matrix.",
+      "Update the filtered probability of the volatile regime each period and compare it with independent indicators such as the VIX.",
+      "Adjust momentum exposure proportionally to the regime probability and variance forecast, rather than using a binary on/off switch.",
+      "Test the result out-of-sample; in-sample fit in regime models always looks better than reality."
+     ]
+    },
+    {
+     "h": "Example using today's data: A Hamilton filter step",
+     "t": [
+      "Step 1, hypothetical parameters: The probability of remaining in the calm regime is 0.95 and in the volatile regime is 0.80 per week. The expected duration of each regime and the long-term probability of the calm regime are as follows.",
+      "Step 2, forecast: After the autumn drawdown, we assume the filtered probability of the volatile regime in the previous week was 0.5. The forecasted probability of the volatile regime for this week is 0.425 and for the calm regime is 0.575.",
+      "Step 3, observation: The weekly S&P 500 return is 5.22%. Assuming a normal distribution with a weekly volatility of 2% for the calm regime and 5% for the volatile regime, the density of this observation is approximately 0.0085 and 0.0415. The posterior probability of the volatile regime reaches 0.783.",
+      "Step 4, implication for momentum: If we approximate the volatile regime with \"post-negative market\" and the calm regime with \"post-positive market\" in the findings of Cooper et al., the expected monthly momentum profit becomes approximately −0.088%, versus 0.93% in the calm regime.",
+      "Educational note on Step 3: A very positive week pushed the probability of the volatile regime from 0.425 to 0.783, because large rebounds are more likely in a high-volatility regime. This is the same pattern as Daniel and Moskowitz, which sees momentum crashes coinciding with market rebounds."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "All parameters in the example are hypothetical and the result is highly sensitive to them; in practice, parameters are estimated via maximum likelihood, and with each re-estimation, past regimes may be redefined.",
+      "Filtered probability reacts to regime shifts with a lag, and smoothed probability uses future information; using the latter in backtesting makes the result unrealistic.",
+      "Historical momentum findings come from long U.S. periods, and mapping regimes to market states is a simplification. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Report the transition matrix and the expected duration of each regime.",
+    "Use only filtered probability, not smoothed, in trading tests.",
+    "Compare model output with independent volatility indicators such as the VIX.",
+    "Adjust momentum exposure with variance forecasts, not just market direction.",
+    "Test the sensitivity of the result to the volatility parameters of each regime."
+   ],
+   "mistakes": [
+    "Equating the volatile regime with a negative return regime.",
+    "Using smoothed probability in backtesting.",
+    "Completely shutting down the strategy with every small increase in volatile regime probability.",
+    "Overfitting by adding too many regimes to short data."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "A model in which a time series switches between hidden regimes with constant transition probabilities."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of a regime at any time based on information up to that time."
+    ],
+    [
+     "Momentum Crash",
+     "A persistent period of negative momentum returns that occurs in panic states and coincides with market rebounds."
+    ],
+    [
+     "Transition Matrix",
+     "A matrix of probabilities of remaining in each regime or moving to another regime in each period."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی دۆخ بۆ ناسینەوەی گۆڕانی دۆخ لە مۆمێنتۆمی پشکدا",
+   "dek": "فێربە کە چۆن مۆدێلی گۆڕینی دۆخی مارکۆفی هێمیڵتۆن ئەگەری بوونی بازار لە دۆخی ئارام یان پڕگرژی نوێ دەکاتەوە و بۆچی ئەم ئەگەرە بۆ ستراتیژیی مۆمێنتۆمی پشک گرنگە؛ لەگەڵ پاڵاوتنی هەنگاوبەهەنگاو لەسەر داتای هەفتەی ڕابردووی S&P 500.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: داڕمان، هەڵبەزین و سووڕانەوەی سەرکردایەتیی بازار",
+     "t": [
+      "شاخۆشی S&P 500 لە تۆمارکراوی 6ی تشرینی یەکەمەوە تا 20ی تشرینی دووەم 11.6 کۆنت هەڵدێرا و لە 10ی کانوونی یەکەمدا هێشتا 9.5 کۆنت لەژێر تۆمارکراوەکەدا بوو. پاشان بازار هەڵبەزی: تا 21ی کانوونی یەکەم شاخۆشی لە 7,349.16 یەکەدا داخرا و بەدەستهێنانی یەک هەفتەیی 5.22 کۆنت بوو؛ ناسداک 100 لە 27,897.92 بە بەدەستهێنانی هەفتەیی 7.5 کۆنت داخرا. VIXیش لە 17.0 یەکەدا جێگیر بوو و گۆڕانی یەک مانگی −52.63 کۆنتە.",
+      "هاوکات، سەرکردایەتیی بازار گۆڕدراوە: شاخۆشی Russell 1000 Value زیاتر لە 28 یەکەی کۆنتی لە Russell 1000 Growth پێش کەوتووە. ناسداک 100یش لە 14ی کانوونی یەکەمدا بە دەرچەی 25,951.63 تەنها نزیکەی 6 یەکە سەرووی تێکڕای جووڵاوی دووسەد ڕۆژە بوو و نزیک ببووەوە لە لێواری تێپەڕبوونی مەرگ. چنین تێکەڵەیەک، واتە داڕمان، هەڵبەزینی خێرا و سووڕانەوەی شێواز، هەمان ئەو ژینگەیە کە مۆمێنتۆم لەخۆیدا لاوازە."
+     ]
+    },
+    {
+     "h": "چەمک: دۆخی شاراوە و ئەگەری پاڵاوتراو",
+     "t": [
+      "هێمیڵتۆن لە وتاری بنەڕەتیی 1989دا گۆڕانکارییە پچڕپچڕ و دابڕاوەکانی لە ڕێژەی گەشەی زنجیرەیەکی کاتیدا مۆدێل کرد و ئەلگۆریتمەکانی بۆ دەرکردنی ئەم گۆڕانکارییە نەبینراوانە پێشکەش کرد کە خەمڵاندنی پارامەتریش بە زۆرترین ڕاستی ئەگەر مومکن دەکات. لە بەکاربردنەکەیدا، گواستنەوە لە گەشەی ئەرێنییەوە بۆ نەرێنی تایبەتمەندی دووبارەبووەوەی سووڕی بازرگانیی ئەمریکا بوو و پاشەکشەی باو لەگەڵ داڕمانی هەمیشەیی 3 کۆنتی لە ئاستی GNPدا بوو.",
+      "لە مۆدێلی گۆڕینی دۆخی مارکۆف (Markov Regime-Switching)دا دوو دۆخ، بۆ نموونە ئارام و پڕگرژی، بە تێکڕا و نوسانی جیاواز پێناسە دەکرێن. ئەگەری ماوەوە لە هەر دۆخێکدا لە ماتریکسی گواستنەوەدا (Transition Matrix) هاتووە. هەر بینراوێکی نوێ، بە بەراوردکردنی ڕاستی ئەگەری لەژێر هەر دۆخێکدا، ئەگەری پاشینی دۆخەکە نوێ دەکاتەوە؛ ئەم «ئەگەری پاڵاوتراو» دەرچەی سەرەکیی مۆدێلەکەیە بۆ بڕیاردان.",
+      "تێبینی سەرەکی: دۆخی پڕگرژی مەرج نییە دۆخی بەدەستهێنانی نەرێنی بێت؛ دۆخی نوسانی بەرزە. هەڵبەزینێکی گەورەی ئەرێنیش دەتوانێت ئەگەری دۆخی پڕگرژی بەرز بکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: مۆمێنتۆم بە دۆخی بازارەوە بەستراوە",
+     "t": [
+      "کوپەر، گوتیرێز و حەمید پیشانیان دا کە قازانجی مۆمێنتۆم بە دۆخی بازارەوە بەستراوە: لە 1929 تا 1995، تێکڕای قازانجی مانگانەی مۆمێنتۆم دوای بەدەستهێنانی ئەرێنیی بازار 0.93 کۆنت و دوای بەدەستهێنانی نەرێنیی بازار −0.37 کۆنت بووە.",
+      "دانیاڵ و مۆشکۆویتز پیشانیان دا کە ڕووخانەکانی مۆمێنتۆم تا ڕادەیەک پێشبینیکراون: لە بارودۆخەکانی تۆقیندا، دوای داڕمانی بازار و لە کاتی نوسانی بەرزدا ڕوودەدەن و هاوکاتن لەگەڵ هەڵبەزینی گەڕانەوەی بازاردا. ستراتیژیی پۆشاکیی کە لەسەر بنەمای پێشبینیکردنی تێکڕا و ڤاریانسی مۆمێنتۆم کێش بکرێت، ئالفا و ڕێژەی شارپی ستراتیژیی جێگیر نزیکەی دوو ئەوەندە دەکات.",
+      "ئانگ و بێکاێرت بە مۆدێلی گۆڕینی دۆخەوە پیشانیان دا کە پەیوەندییەکان و نوسانەکان لە بازارە دابەزیوە پرنوسانەکاندا زیاد دەکەن و پشتگوێخستنی دۆخەکان کاتێک سامانێکی بێ مەترسیی مەرجی لەبەردەستدایە تێچووی زیاتری هەیە؛ واتە بایەخی ناسینەوەی دۆخ زیاتر لە توانا بۆ کەمکردنەوەی بەرکەوتنە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە ئەگەری دۆخەوە تا قەبارەی بەرکەوتن",
+     "t": [
+      "مۆدێلی دوو دۆخییەکە لەسەر بەدەستهێنانی هەفتەیی یاخود مانگانەی شاخۆش خەمڵێنە و سەقامگیریی دۆخەکان لە تیرەی ماتریکسی گواستنەوەوە بخوێنەوە.",
+      "ئەگەری پاڵاوتراوی دۆخی پڕگرژی لە هەر خولێکدا نوێ بکەرەوە و بە نیشانە سەربەخۆکانی وەکو VIX بەراوردی بکە.",
+      "بەرکەوتن لەگەڵ مۆمێنتۆمدا لە جێگەی بڕینەوە و بەستنەوەی تەواو، گونجاو لەگەڵ ئەگەری دۆخ و پێشبینیی ڤاریانس ڕێک بخە.",
+      "ئەنجامەکە لە دەرەوەی نموونە تاقی بکەرەوە؛ ڕازاندنەوەی ناوەوەی نموونە لە مۆدێلە دۆخییەکاندا هەمیشە لە ڕاستی باشتر دەردەکەوێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەنگاوێکی پاڵاوتنی هێمیڵتۆن",
+     "t": [
+      "هەنگاوی 1، پارامەتری مەفرووز: ئەگەری ماوەوە لە دۆخی ئارامدا 0.95 و لە دۆخی پڕگرژیدا 0.80 لە هەر هەفتەیەکدا. تەمەنی چاوەڕوانکراوی هەر دۆخێک و ئەگەری درێژخایەنی دۆخی ئارام بەم جۆرەیە.",
+      "هەنگاوی 2، پێشبینی: دوای داڕمانی پاییز، وا دەنێین کە ئەگەری پاڵاوتراوی دۆخی پڕگرژی لە هەفتەی پێشوودا 0.5 بووبێت. ئەگەری پێشبینیکراوی دۆخی پڕگرژی بۆ ئەم هەفتەیە 0.425 و دۆخی ئارام 0.575ە.",
+      "هەنگاوی 3، بینین: بەدەستهێنانی هەفتەیی S&P 500 بریتییە لە 5.22 کۆنت. بە دانانی دابەشبوونی ئاسایی بە نوسانی هەفتەیی 2 کۆنت بۆ دۆخی ئارام و 5 کۆنت بۆ دۆخی پڕگرژی، چرایی ئەم بینراوە نزیکەی 0.0085 و 0.0415ە. ئەگەری پاشینی دۆخی پڕگرژی دەگاتە 0.783.",
+      "هەنگاوی 4، دەرئەنجام بۆ مۆمێنتۆم: ئەگەر دۆخی پڕگرژی بە «دوای بازاری نەرێنی» و دۆخی ئارام بە «دوای بازاری ئەرێنی» لە دۆزراوەکانی کوپەر و هاوکارانیدا نزیک بکەینەوە، قازانجی مانگانەی چاوەڕوانکراوی مۆمێنتۆم نزیکەی −0.088 کۆنت دەبێت، بەرانبەر بە 0.93 کۆنت لە دۆخی ئارامدا.",
+      "تێبینی پەروەردەیی هەنگاوی 3: هەفتەیەکی زۆر ئەرێنی، ئەگەری دۆخی پڕگرژی لە 0.425ەوە گەیاندە 0.783، چونکە هەڵبەزینە گەورەکان لە دۆخی پرنوساندا ئەگەری زیاتریان هەیە. ئەمە هەمان مۆدێلی دانیاڵ و مۆشکۆویتزە کە ڕووخانی مۆمێنتۆم هاوکات لەگەڵ هەڵبەزینی گەڕانەوەی بازاردا دەبینێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "هەموو پارامەتری نموونە مەفرووزن و ئەنجام بەوان زۆر هەستیارە؛ لە کرداردا، پارامەترەکان بە زۆرترین ڕاستی ئەگەر خەمڵێنراون و بە هەر خەمڵاندنەوەیەکی تر لەوانەیە دۆخە کۆنەکان سەرلەنوێ پێناسە بکرێنەوە.",
+      "ئەگەری پاڵاوتراو بە دواکەوتنەوە وەڵامی گۆڕانی دۆخ دەداتەوە و ئەگەری هۆسارکراو لە زانیاریی داهاتوو کەڵک وەردەگرێت؛ کەڵکوەرگرتن لە هی دووەم لە تاقیکردنەوەی پاشگەزدا ئەنجامەکە ناراستەقینە دەکات.",
+      "دۆزراوە مێژووییەکانی مۆمێنتۆم لە سەردەمە درێژەکانی ئەمریکاوە دەبین و نەخشاندنی دۆخەکان بۆ دۆخی بازار سادەکردنەوەیە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماتریکسی گواستنەوە و تەمەنی چاوەڕوانکراوی هەر دۆخێک ڕاپۆرت بکە.",
+    "تەنها لە ئەگەری پاڵاوتراو، نەک هۆسارکراو، لە تاقیکردنەوەی مامەڵەییدا کەڵک وەربگرە.",
+    "دەرچەی مۆدێلەکە بە نیشانە سەربەخۆکانی نوسانی وەکو VIX بەراورد بکە.",
+    "بەرکەوتن لەگەڵ مۆمێنتۆمدا بە پێشبینیی ڤاریانسەوە ڕێک بخە، نەک تەنها بە ئاڕاستەی بازار.",
+    "هەستیاریی ئەنجام بە پارامەتری نوسانی هەر دۆخێکەوە تاقی بکەرەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی دۆخی پڕگرژی لەگەڵ دۆخی بەدەستهێنانی نەرێنیدا.",
+    "کەڵکوەرگرتن لە ئەگەری هۆسارکراو لە تاقیکردنەوەی پاشگەزدا.",
+    "کوژاندنەوەی تەواوی ستراتیژییەکە لەگەڵ هەر زیادبوونێکی بچووکی ئەگەری دۆخی پڕگرژی.",
+    "ڕازاندنەوەی زیاد لە پێویست بە زیادکردنی دۆخە زۆرەکان بۆ داتای کورت."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "مۆدێلێک کە تیایدا زنجیرەی کاتی لە نێوان دۆخە شاراوەکاندا بە ئەگەرە جێگیرەکانی گواستنەوەدا دەگوازرێتەوە."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری دۆخ لە هەر کاتێکدا لەسەر بنەمای زانیاری تا هەمان کات."
+    ],
+    [
+     "Momentum Crash",
+     "سەردەمی سەقامگیری بەدەستهێنانی نەرێنیی مۆمێنتۆم کە لە دۆخێکی تۆقیندا و هاوکات لەگەڵ هەڵبەزینی بازاردا ڕوودەدات."
+    ],
+    [
+     "Transition Matrix",
+     "ماتریکسی ئەگەرەکانی ماوەوە لە هەر دۆخێکدا یان چوون بۆ دۆخێکی تر لە هەر خولێکدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2095,5 +2269,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:40:22+00:00"
+  }
  }
 }

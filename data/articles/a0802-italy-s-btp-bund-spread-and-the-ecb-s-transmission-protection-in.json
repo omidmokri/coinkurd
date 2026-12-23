@@ -407,6 +407,184 @@
      "حساسیت درصدی قیمت اوراق به تغییر یک واحد درصدی بازدهی."
     ]
    ]
+  },
+  "en": {
+   "title": "The Italian BTP-Bund Spread and the ECB's TPI Tool",
+   "dek": "Understand the components of the 10-year Italian-German sovereign spread, the condition attached to the European Central Bank's Transmission Protection Instrument (TPI), and how to measure this spread quantitatively and objectively during periods of rate hikes.",
+   "sections": [
+    {
+     "h": "Context: ECB Rate Hike and the ~100 bp Spread",
+     "t": [
+      "On December 17, the European Central Bank (ECB) raised the deposit facility rate by 0.25 percentage points, from 2.50% to 2.75%, reaching its highest level since March 2025. The main refinancing operations rate also became 2.90%.",
+      "Nevertheless, the yield on 10-year Italian government bonds (BTPs) remained subdued: reaching 4.12% in mid-December—its lowest level since August 2026—then hovering slightly above 4.13%, and returning to approximately 4.2% concurrently with the central bank's decision. Simultaneously, the ECB revised its 2027 inflation projection upward from 2.5% to 3.1%.",
+      "At the open on December 16, the BTP-Bund spread reached 102 basis points. This occurs while Italy's debt-to-GDP ratio stands at 138.6%, and the 2027 budget plan exceeds the European Union's 3% deficit ceiling.",
+      "In the FX and equity markets, the euro closed at 1.069 USD on December 22, with a one-year change against the dollar of -9.14%, whereas the Euro Stoxx 50 index rose 8.42% over one year at 6160.26 points. The combination of \"weak euro and strong equities\" indicates that no capital flight from the eurozone is currently observed—a condition that keeps the spread compressed."
+     ]
+    },
+    {
+     "h": "Concept: Sovereign Spread and the Transmission Protection Instrument",
+     "t": [
+      "The BTP-Bund spread is the yield differential between 10-year Italian and German bonds. Because both are denominated in euros, foreign exchange risk is eliminated. What remains is a combination of default risk, redenomination risk (the probability of exiting the euro), and the effects of market liquidity and market segmentation.",
+      "The Transmission Protection Instrument (TPI) was introduced in July 2022 to ensure the effective transmission of monetary policy and to be activated against \"disorderly, unwarranted market dynamics.\" Purchases are not restricted ex-ante and focus on public sector securities with a remaining maturity of one to ten years.",
+      "The condition for use is a cumulative list of four criteria: compliance with the EU fiscal framework, absence of severe macroeconomic imbalances, fiscal sustainability, and sound macroeconomic policies. Therefore, the TPI is not an unconditional insurance; a spread driven by fundamental economic conditions is not considered \"unwarranted\" by the central bank.",
+      "Key Distinction: The TPI is designed for the portion of the spread that is not related to fundamentals; thus, an analyst must first separate the fundamental component from the sentiment-driven component of the spread."
+     ]
+    },
+    {
+     "h": "Research Evidence: Fundamental Spread vs. Self-Fulfilling Spread",
+     "t": [
+      "De Grauwe and Ji (2013, Journal of International Money and Finance) showed that a significant portion of the spread surge in eurozone peripheral countries between 2010 and 2011 decoupled from rising debt-to-GDP ratios and fiscal space variables, and was instead accompanied by negative self-fulfilling market sentiment. According to them, the sovereign bond market in a monetary union is \"more fragile and prone to self-fulfilling liquidity crises\" compared to independent countries.",
+      "The same paper demonstrates that in independent countries with equally high debt ratios and fiscal space, such concerns did not materialize. The rationale of the TPI addresses precisely this gap: a country lacking its own central bank is more vulnerable to liquidity attacks.",
+      "Krishnamurthy, Nagel, and Vissing-Jorgensen (2018, Review of Finance) examined the impact of the SMP and OMT programs on the yields of Italian, Spanish, and Portuguese bonds: yields declined significantly, and of this reduction, 37% was attributed to default risk, 13% to redenomination risk, and 50% to the alleviation of market segmentation effects."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Spread Decomposition and Sensitivity Measurement",
+     "t": [
+      "Step 1: Calculate the spread from the yields of two bonds of the same maturity and view its change independently from the general level of interest rates; a deposit rate hike may push both yields up without altering the spread.",
+      "Step 2: Compare each bond's yield with the central bank deposit rate; the Bund's distance from the deposit rate provides an approximation of the term premium, while the BTP's distance also incorporates a credit premium.",
+      "Step 3: Review the four TPI criteria for Italy; a budget deficit exceeding the EU ceiling raises questions regarding fiscal framework compliance.",
+      "Step 4: Measure price sensitivity using modified duration: the percentage change in price is approximately equal to negative duration multiplied by the yield change.",
+      "The 37%, 13%, and 50% shares pertain to the debt crisis period and the SMP and OMT programs, and should not be unadjustedly extrapolated to the TPI or current conditions."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The 102 bp Spread in Practice",
+     "t": [
+      "Step 1, Implicit Bund Yield: With the BTP yield at 4.13% and a spread of 102 basis points on December 16, the 10-year German yield is approximately 3.11%.",
+      "Step 2, Distance from the Deposit Rate: The BTP trades about 1.38 percentage points and the Bund about 0.36 percentage points above the 2.75% deposit rate. Thus, most of the BTP's extra premium stems from Italy-specific risk rather than the general level of interest rates.",
+      "Step 3, Two-Month Change: The BTP yield moved from 4.54% on October 14 to 4.13% on December 16; representing a 41 basis point decrease, despite the central bank rate hike.",
+      "Step 4, Hypothetical Sensitivity: For a bond with a hypothetical modified duration of 8 and a hypothetical spread increase of 0.5 percentage points, the price drops by approximately 4%; on a hypothetical 100,000 EUR position, this equates to roughly 4,000 EUR in unrealized loss.",
+      "Step 5, Hypothetical Decomposition: If the historical shares from the paper by Krishnamurthy et al. are applied purely as an exercise to a hypothetical 100 basis point compression, 37 basis points are attributed to default risk, 13 basis points to redenomination risk, and 50 basis points to market segmentation.",
+      "Step 6, Interest Expense: If the entire 138.6% debt is repriced at the current yield of 4.13% (limiting assumption), the interest expense will be approximately 5.72% of GDP; hence, every 100 basis point change in the spread is meaningful for the budget over the long term."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Spread figures vary by several basis points across sources depending on the recording time and benchmark bonds; comparing two sources with different definitions can indicate a false change.",
+      "The existence of the TPI does not imply a guaranteed ceiling for the spread; its activation depends on the assessment of cumulative criteria and the identification of \"unwarranted\" market movements.",
+      "Evidence from the 2010–2011 period shows that market sentiment can drive spreads independently of fundamentals; a model relying solely on the debt-to-GDP ratio underestimates this tail risk.",
+      "The numerical examples above are constructed using hypothetical data and historical shares, and do not constitute a forecast of future spread trajectories. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have calculated the spread from two co-maturity bonds recorded at the same time.",
+    "You have isolated the change in spread from changes in the general level of interest rates and the deposit rate.",
+    "You have reviewed the country's status against the four TPI criteria.",
+    "You have measured position price sensitivity using modified duration.",
+    "You have accounted for the ECB decision calendar and budget release dates."
+   ],
+   "mistakes": [
+    "Treating the TPI as an unconditional guarantee for purchasing Italian bonds.",
+    "Attributing the entire spread to default risk, whereas evidence shows a large share is driven by market segmentation.",
+    "Comparing spreads from different sources without regard to benchmark bonds and recording times.",
+    "Ignoring the probability of spread spikes driven by market sentiment independent of fundamentals."
+   ],
+   "terms": [
+    [
+     "Transmission Protection Instrument (TPI)",
+     "An ECB bond-purchasing tool to counter disorderly and unwarranted market dynamics, conditional upon four cumulative criteria."
+    ],
+    [
+     "Redenomination Risk",
+     "The risk of converting debt into a currency other than the euro in the event of a country exiting the monetary union."
+    ],
+    [
+     "Modified Duration",
+     "The percentage sensitivity of bond prices to a one percentage point change in yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سپریدی BTP-Bund-ی ئیتاڵیا و ئامێری TPI-ی بانکی ناوەندیی ئەوروپا",
+   "dek": "تێبگە لەوەی کە سپریدی قەرزە دە ساڵییەکانی ئیتاڵیا بەرامبەر بە بۆندی ئەڵمانی لە چ پێکهاتەیەک دروست بووە، ئامێری پاراستنی گواستنەوە (TPI) لە بانکی ناوەندیی ئەوروپادا چ مەرجێکی هەیە و لە ڕۆژانی بەرزبوونەوەی سوودی بانکییدا چۆن دەکرێت ئەم سپریدە بە شێوەیەکی چەندێتی و بێلایەنانە هەڵبسەنگێنرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی سوودی بانکی ناوەندیی ئەوروپا و سپریدی نزیکەی 100 خاڵی بنەڕەتی",
+     "t": [
+      "بانکی ناوەندیی ئەوروپا (ECB) لە ڕۆژی 17ی کانوونی یەکەمدا سوودی سپاردنی بە ڕێژەی 0.25 خاڵی سەدی بەرز کردەوە و لە 2.50 بۆ 2.75 لەسەدی گەیاند؛ کە بەرزترین ئاستە لە ئازاری 2025ەوە. سوودی ئۆپەراسیۆنە سەرەکییەکانی دابینکردنی دارایی گەیشتە 2.90 لەسەد.",
+      "لەگەڵ ئەوەشدا، قازانجی قەرزە دە ساڵییەکانی ئیتاڵیا (BTP) بە هێمنی مایەوە: لە نیوەی کانوونی یەکەمدا گەیشتە 4.12 لەسەد، کە نزمترین ئاستە لە ئابی 2026ەوە، پاشان کەمێک لە سەرووی 4.13 لەسەد جێگیر بوو و هاوکات لەگەڵ بڕیارەکەی بانکی ناوەندی بۆ نزیکەی 4.2 لەسەد گەڕایەوە. بانکی ناوەندیی ئەوروپا هاوکات پێشبینیی هەڵاوسانی ساڵی 2027ی لە 2.5 بۆ 3.1 لەسەد بەرز کردەوە.",
+      "لە کردنەوەی بازاڕ لە 16ی کانوونی یەکەمدا، سپریدی BTP بەرامبەر بە بۆندی ئەڵمانی (Bund) گەیشتە 102 خاڵی بنەڕەتی. ئەمە لە کاتێکدایە کە ڕێژەی قەرز بە بەرهەمی ناوخۆیی ئیتاڵیا 138.6 لەسەد بوو و بەرنامەی بودجەی 2027 لە سەقفی 3 لەسەدی کورتهێنانی یەکێتیی ئەوروپا تێپەڕ دەکات.",
+      "لە بازاڕی دراو و پشکدا، یۆرۆ لە 22ی کانوونی یەکەمدا لە 1.069 دۆلار داخرا و گۆڕانکاریی ساڵانەی بەرامبەر بە دۆلار -9.14 لەسەد بوو، لە کاتێکدا پێوەرەی Euro Stoxx 50 بە 6160.26 خاڵ لە ماوەی ساڵێکدا 8.42 لەسەد بەرز بووەتەوە. تێکەڵەی «یۆرۆی لاواز و پشکی بەهێز» نیشان دەدات کە ئێستا نیشانەی ڕاکردنی سەرمایە لە ناوچەی یۆرۆ نابینرێت؛ دۆخێک کە سپریدەکە بە نزم دەهێڵێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سپریدی حوکمی و ئامێری پاراستنی گواستنەوە",
+     "t": [
+      "سپریدی BTP-Bund جیاوازیی قازانجی قەرزە دە ساڵییەکانی ئیتاڵیا و ئەڵمانیایە و چونکە هەردووکیان بە یۆرۆ دەردەکرێن، مەترسیی گۆڕانکاریی دراو تێیدا نامێنێت. ئەوەی دەمێنێتەوە تێکەڵەیەکە لە مەترسیی نەدانی قەرز، مەترسیی گۆڕینی یەکەی دراو (Redenomination Risk) واتە ئەگەری دەرچوون لە یۆرۆ، و کاریگەرییەکانی شلێتی و جیاکردنەوەی بازاڕ.",
+      "ئامێری پاراستنی گواستنەوە (TPI) لە تەممووزی 2022 ناسێندرا بۆ ئەوەی گواستنەوەی کاریگەری سیاسەتی دراویی بپارێزێت و بەرامبەر بە «جوڵەی ناڕێک و ناڕەوای بازاڕ» چالاک ببێت. کڕینەکان لە پێشەوە سنووردار نەکراون و سەرنج دەخەنە سەر قەرزەکانی کەرتی گشتی بە ماوەی ماوەی پێگەیشتنی یەک بۆ دە ساڵ.",
+      "مەرجی بەکارهێنان، لیستێکی کۆکراوەی چوار پێوەرە: پابەندبوون بە چوارچێوەی دارایی یەکێتیی ئەوروپا، نەبوونی ناهاوسەنگیی گەورەی ماکرۆ، سەقامگیریی دارایی حکوومەت و سیاسەتی ئابووریی ماکرۆی تەندروست. کەواتە TPI بیمەی بێ مەرج نییە؛ ئەو سپریدەی کە لە بنەما داراییەکانەوە سەرچاوە دەگرێت، لە دیدی بانکی ناوەندییەوە «ناڕەوا» هەژمار ناکرێت.",
+      "جیاوازیی سەرەکی: TPI بۆ ئەو بەشەی سپرید دیزاین کراوە کە پەیوەندی بە بنەماکانەوە نییە؛ بۆیە شیکارکار دەبێت سەرەتا بەشی بنەڕەتی و بەشی هەستەکیی سپریدەکە لە یەکتر جیا بکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: سپریدی بنەڕەتی بەرامبەر بە سپریدی خۆبەدیهێن",
+     "t": [
+      "دوگراو و جی (2013، Journal of International Money and Finance) نیشانیان دا کە بەشێکی بەرچاوی بازدانی سپریدی وڵاتانی دەوروبەری ناوچەی یۆرۆ لە 2010 تا 2011 لە بەرزبوونەوەی ڕێژەی قەرز بە بەرهەم و گۆڕاوەکانی بۆشایی دارایی جیا بوو و لەگەڵ هەستە نەرێنییە خۆبەدیهێنەکانی بازاڕدا بوو. بە وتەی ئەوان، بازاڕی قەرزی دەوڵەتی لە یەکێتیی دراویدا بەرامبەر بە وڵاتانی سەربەخۆ «لاوازتر و ئامادەترە بۆ قەیرانی شلێتیی خۆبەدیهێن».",
+      "هەمان وتار نیشانی دەدات کە لە وڵاتانی سەربەخۆدا بە ڕێژەی قەرز و بۆشایی دارایی بە هەمان ئەندازە بەرز، نیگەرانییەکی لەو شێوەیە دروست نەبوو. لۆژیکی TPI هەر ئەم کەلێنەیە: وڵاتێک کە بانکی ناوەندیی خۆی نییە، بەرامبەر بە هێرشی شلێتی لاوازترە.",
+      "کریشنامۆرتی، ناگڵ و ویسینگ‌یۆرگنسن (2018، Review of Finance) کاریگەریی بەرنامەکانی SMP و OMT-یان لەسەر قازانجی قەرزەکانی ئیتاڵیا، ئیسپانیا و پورتوگال لێکۆڵینەوە کرد: قازانجەکان بە شێوەیەکی بەرچاو دابەزی و لەم دابەزینە، 37 لەسەد بۆ مەترسیی نەدانی قەرز، 13 لەسەد بۆ مەترسیی گۆڕینی یەکەی دراو و 50 لەسەد بۆ کەمبوونەوەی کاریگەرییەکانی جیاکردنەوەی بازاڕ گەڕێندرایەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی سپرید و پێوانی هەستیاری",
+     "t": [
+      "هەنگاوی یەکەم: سپریدەکە لە قازانجی دوو قەرزی هاوشێوەی پێگەیشتن حیساب بکە و گۆڕانکارییەکەی لە گۆڕانکاریی ئاستی گشتیی سوودەکان جیا بکەرەوە؛ بەرزبوونەوەی سوودی سپاردن ڕەنگە هەردوو قازانجەکە بەرز بکاتەوە بەبێ ئەوەی سپریدەکە بگۆڕێت.",
+      "هەنگاوی دووەم: قازانجی هەر قەرزێک لەگەڵ سوودی سپاردنی بانکی ناوەندی بەراورد بکە؛ مەودای بۆند لە سوودی سپاردن نزیکەی قازانجی ماوە (Term Premium) و مەودای BTP قازانجی قەرزیشی تێدایە.",
+      "هەنگاوی سێیەم: پێوەرە چوارگۆشەکەی TPI بۆ ئیتاڵیا پێداچوونەوە پێدا بکە؛ کورتهێنانی بودجەی بەرزتر لە سەقفی یەکێتی، پرسی پابەندبوون بە چوارچێوەی دارایی دەورووژێنێت.",
+      "هەنگاوی چوارەم: هەستیاریی نرخ بە ماوەی دەستکاریکراو (Modified Duration) هەڵبسەنگێنە: گۆڕانکاریی سەدیی نرخ نزیکەی یەکسانە بە نێگەتیڤی ماوە لێکدانی گۆڕانکاریی قازانج.",
+      "پشکەکانی 37، 13 و 50 لەسەدی پەیوەستن بە سەردەمی قەیرانی قەرز و بەرنامەکانی SMP و OMT و نابێت بەبێ دەستکاری بۆ TPI یان دۆخی ئەمڕۆ بەکار بهێنرێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سپریدی 102 خاڵی لە کرداردا",
+     "t": [
+      "هەنگاوی 1، قازانجی تێگەیشتراوی بۆند: بە قازانجی 4.13 لەسەدی BTP و سپریدی 102 خاڵی بنەڕەتی لە 16ی کانوونی یەکەمدا، قازانجی دە ساڵیی ئەڵمانیا نزیکەی 3.11 لەسەد بە دەست دێت.",
+      "هەنگاوی 2، مەودا لە سوودی سپاردن: BTP نزیکەی 1.38 خاڵی سەدی و بۆند نزیکەی 0.36 خاڵی سەدی لە سەرووی سوودی سپاردنی 2.75 لەسەدییەوەیە. کەواتە زۆربەی قازانجی زیادەی BTP لە مەترسیی تایبەتی ئیتاڵیاوە دێت، نەک لە ئاستی گشتیی سوودەکان.",
+      "هەنگاوی 3، گۆڕانکاریی دوو مانگە: قازانجی BTP لە 4.54 لەسەد لە 14ی تشرینی یەکەمەوە بۆ 4.13 لەسەد لە 16ی کانوونی یەکەمدا دابەزی؛ واتە 41 خاڵی بنەڕەتی دابەزین، لەگەڵ ئەوەی سوودی بانکی ناوەندی بەرز بووەتەوە.",
+      "هەنگاوی 4، هەستیاریی گریمانەیی: بۆ قەرزێک بە ماوەی دەستکاریکراوی گریمانەیی 8 و بەرزبوونەوەی گریمانەیی 0.5 خاڵی سەدیی سپرید، نرخ نزیکەی 4 لەسەد دادەبەزێت؛ لەسەر پۆزیسیۆنی گریمانەیی 100,000 یۆرۆیی واتە نزیکەی 4,000 یۆرۆ زیانی دەفتەری.",
+      "هەنگاوی 5، شیکردنەوەی گریمانەیی: ئەگەر پشکە مێژووییەکانی وتارەکەی کریشنامۆرتی و هاوکارانی تەنها بۆ مەشق لەسەر گوشرانی گریمانەیی 100 خاڵی بنەڕەتی بەکار بهێنین، 37 خاڵ بۆ مەترسیی نەدانی قەرز، 13 خاڵ بۆ مەترسیی گۆڕینی یەکەی دراو و 50 خاڵ بۆ جیاکردنەوەی بازاڕ دەگەڕێندرێتەوە.",
+      "هەنگاوی 6، تێچووی سوود: ئەگەر کۆی قەرزی 138.6 لەسەدی بە قازانجی ئێستای 4.13 لەسەد نرخاندنەوەی بۆ بکرێت (گریمانەی سنووری)، تێچووی سوود نزیکەی 5.72 لەسەدی بەرهەمی ناوخۆیی دەبێت؛ هەر بۆیە هەر 100 خاڵی بنەڕەتی گۆڕانکاریی سپرید لە درێژخایەندا بۆ بودجە واتادارە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەکانی سپرید بەپێی کاتژمێری تۆمارکردن و قەرزە پێوەرەکان لە سەرچاوە جیاوازەکاندا چەند خاڵێکی بنەڕەتی جیاوازییان هەیە؛ بەراوردکردنی دوو سەرچاوە بە پێناسەی جیاواز دەکرێت گۆڕانکاریی ساختە نیشان بدات.",
+      "بوونی TPI بە واتای سەقفی گەرەنتیی سپرید نییە؛ چالاککردنی پەیوەستە بە هەڵسەنگاندنی پێوەرە کۆکراوەکان و دەستنیشانکردنی «ناڕەوا بوونی» جوڵەی بازاڕ.",
+      "بەڵگەی سەردەمی 2010 تا 2011 نیشان دەدات کە هەستەکانی بازاڕ دەتوانێت سپریدەکە سەربەخۆ لە بنەماکان بجوڵێنێت؛ مۆدێلێک کە تەنها پشت بە ڕێژەی قەرز ببەستێت، ئەم مەترسییە کەم دەخەمڵێنێت.",
+      "نموونە ژمارەییەکانی سەرەوە بە داتای گریمانەیی و پشکە مێژووییەکان دروست کراون و خەمڵاندنی ڕێڕەوی داهاتووی سپرید نین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپریدەکەت لە دوو قەرزی هاوشێوەی پێگەیشتن و لە یەک کاتدا تۆمار کردووە.",
+    "گۆڕانکاریی سپریدت لە گۆڕانکاریی ئاستی گشتیی سوودەکان و سوودی سپاردن جیا کردووەتەوە.",
+    "دۆخی وڵاتت بەرامبەر بە چوار پێوەرەکەی TPI پێداچوونەوە پێدا کردووە.",
+    "هەستیاریی نرخی پۆزیسیۆنەکەت بە ماوەی دەستکاریکراو هەڵسەنگاندووە.",
+    "خشتەی بڕیارەکانی بانکی ناوەندیی ئەوروپا و بڵاوکردنەوەی بودجەت لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "تێگەیشتن لە TPI وەک گەرەنتیی بێ مەرجی کڕینی قەرزەکانی ئیتاڵیا.",
+    "گەڕاندنەوەی کۆی سپرید بۆ مەترسیی نەدانی قەرز، لە کاتێکدا بەڵگەکان پشکێکی گەورە بۆ جیاکردنەوەی بازاڕ نیشان دەدەن.",
+    "بەراوردکردنی سپریدی سەرچاوە جیاوازەکان بەبێ سەرنجدان بە قەرزە پێوەرەکان و کاتژمێری تۆمارکردن.",
+    "پشتگوێخستنی ئەگەری بازدانی سپرید کە لە هەستەکانی بازاڕەوە سەرچاوە دەگرێت سەربەخۆ لە بنەماکان."
+   ],
+   "terms": [
+    [
+     "Transmission Protection Instrument (TPI)",
+     "ئامێری کڕینی قەرزی بانکی ناوەندیی ئەوروپا بۆ ڕووبەڕووبوونەوەی جوڵەی ناڕێک و ناڕەوای بازاڕ، بە مەرجی چوار پێوەری کۆکراوە."
+    ],
+    [
+     "Redenomination Risk",
+     "مەترسیی گۆڕینی قەرز بۆ یەکەی دراوی جگە لە یۆرۆ لە حاڵەتی دەرچوونی وڵاتێک لە یەکێتیی دراوی."
+    ],
+    [
+     "Modified Duration",
+     "هەستیاریی سەدیی نرخی قەرز بەرامبەر بە گۆڕانکاریی یەک خاڵی سەدیی قازانج."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1580,5 +1758,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:51:31+00:00"
+  }
  }
 }

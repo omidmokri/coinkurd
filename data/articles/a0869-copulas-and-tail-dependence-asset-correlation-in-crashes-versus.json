@@ -422,6 +422,172 @@
      "همبستگی محاسبه‌شده فقط روی مشاهده‌هایی که از یک آستانهٔ حدی عبور کرده‌اند؛ ابزار Longin و Solnik."
     ]
    ]
+  },
+  "en": {
+   "title": "Copula and Tail Dependence: Asset Correlation in Crashes Versus Normal Days",
+   "dek": "Learn why the standard correlation coefficient is misleading on crash days, what copulas and tail dependence measure, and how to quantify the crisis correlation effect on portfolio risk using today's Bitcoin, S&P 500, and Gold data.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's 21.6 Percent Drop in a Month When Equities Rose",
+     "t": [
+      "According to the site data, Bitcoin closed at 48033.77 USD on December 22, plunging 21.6 percent over a month, while the S&P 500 gained 2.42 percent and gold rose 2.61 percent over the same month.",
+      "Cointelegraph wrote on December 14 that Bitcoin had dropped over 28 percent in a month, while on the same day the Nasdaq rose nearly 0.7 percent and the S&P 500 about 0.3 percent; more than 177 million USD in leveraged positions were liquidated in 24 hours.",
+      "Bitwise analysis (December 3) showed that from January 2020 to late November 2026, Bitcoin earned most of its returns on days when the Nasdaq-100 moved less than 1 percent; holding it only on the 98 days when the Nasdaq shifted by at least 3 percent would have yielded a 59 percent loss. This means the relationship between the two assets is not identical on normal days and extreme days."
+     ]
+    },
+    {
+     "h": "Concept: Copula, Conditional Correlation, and Tail Dependence Coefficient",
+     "t": [
+      "The Pearson correlation coefficient measures only the linear relationship of the mean and is dependent on volatility. A copula is a function that separates the marginal distributions of each asset from their dependence structure; according to Sklar's theorem, any joint distribution can be decomposed into its margins and a copula.",
+      "The lower tail dependence coefficient is the probability of a severe drop in one asset given a severe drop in the other, as the threshold tends toward the worst quantiles. The Gaussian copula has zero tail dependence, whereas the Student's t copula has symmetric tail dependence, and the Clayton copula has lower tail dependence (equal to 2 to the power of negative theta inverse).",
+      "Key Distinction: Mean dependence can be low while tail dependence is high; this exact difference determines whether an asset is merely a \"diversifier\" or a \"safe haven\" under extreme conditions."
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation Rises in Bear Markets, Not Necessarily in Volatility",
+     "t": [
+      "Longin and Solnik (2001, Journal of Finance), using extreme value theory, showed that the multivariate normal assumption is rejected for the negative tail but not for the positive tail; correlation depends on market trend rather than volatility per se, increasing in bear markets but not in bull markets.",
+      "Forbes and Rigobon (2002, Journal of Finance) showed that the correlation coefficient is conditional on market volatility, and after adjusting for this bias, no increase in unconditional correlation is observed during the 1997 Asian crisis, the 1994 Mexican peso devaluation, and the 1987 crash; they termed this high co-movement \"contagion\".",
+      "Reboredo (2013, Journal of Banking & Finance) separately measured the mean and tail dependence of gold and the USD using copulas and found symmetric tail dependence; Baur and Lucey (2010) also identified gold as a hedge in the mean and a safe haven for equities under extreme conditions. Ang and Bekaert (2002) showed that international diversification remains valuable even with higher correlations in volatile bear markets."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Full-Sample Correlation to Conditional Dependence",
+     "t": [
+      "Estimate correlation separately for normal days and tail days (e.g., the worst 5 percent of returns); the difference between the two is the hidden cost of diversification.",
+      "Before comparing two periods, adjust for the volatility effect; otherwise, an increase in correlation may merely reflect higher volatility.",
+      "Select the appropriate copula based on the shape of the tails: for a portfolio experiencing simultaneous crashes, the Gaussian copula underestimates risk.",
+      "The relationship between Bitcoin and equities is not fixed: the correlation of Bitcoin and S&P 500 returns jumped from 0.01 in 2017 to 2019 to 0.36 in 2020 to 2021."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Estimating Tail Dependence and Its Effect on Portfolio Variance",
+     "t": [
+      "Step 1, One-Month Portfolio Return: A hypothetical portfolio with weights of 0.5 Bitcoin and 0.5 S&P 500, with one-month returns of -21.6 and 2.42 percent respectively, yielded a return of -9.59 percent; diversification halved the loss this month because the two assets did not crash in the same direction.",
+      "Step 2, Empirical Estimation of Tail Dependence: In a hypothetical 1000-day sample with a 5 percent threshold, each asset has 50 days in the lower tail. If in 20 days both are simultaneously in the tail (hypothetically), the empirical tail dependence coefficient is 0.40. Under independence, only 2.5 simultaneous days are expected; meaning the simultaneous occurrence is 8 times the independent case.",
+      "Step 3, Effect of Correlation on Portfolio Variance: With a hypothetical monthly standard deviation of 15 percent for Bitcoin and 5 percent for equities, and weights of 0.5, the squared weights are 0.25 and the variances are 225 and 25. With a correlation of 0.01, the portfolio variance is 62.875, and with a correlation of 0.36, it is 76; the variance has increased by a factor of 1.209.",
+      "Step 4, Cost of Exposure on Extreme Days: According to Bitwise, a hypothetical 10000 USD capital allocated to Bitcoin only during the 98 high-volatility Nasdaq days would have reached 4100 USD with a 59 percent loss.",
+      "Interpretation: A month of divergence (Step 1) does not refute tail dependence; the correct question is how many times co-occurrence happens during the worst days of both markets, regardless of whether monthly returns moved in the same direction."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Tail estimation with a small number of observations is highly unstable: with a 5 percent threshold in the hypothetical sample of Step 2, you have only 50 observations in the tail, and a few more or fewer events shift the coefficient significantly.",
+      "A raw comparison of crisis-period correlation with calm-period correlation without volatility adjustment shows false \"contagion\". This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Estimate correlation separately on normal days and in the lower tail of returns.",
+    "Adjust for the volatility effect before comparing the correlation of two periods.",
+    "Select the copula based on the symmetry or asymmetry of the tails, not out of habit.",
+    "Calculate portfolio variance using the crisis-period correlation as well and compare it with the normal state.",
+    "Define the role of each asset separately: hedge in the mean or safe haven under extreme conditions."
+   ],
+   "mistakes": [
+    "Using a single full-sample correlation coefficient to measure simultaneous crash risk.",
+    "Assuming a Gaussian copula for assets that experience simultaneous crashes.",
+    "Concluding about crisis contagion from volatility-unadjusted correlation.",
+    "Abandoning diversification entirely just because correlation rises in a bear market."
+   ],
+   "terms": [
+    [
+     "Copula",
+     "A function that models the dependence structure of multiple variables separately from the marginal distribution of each."
+    ],
+    [
+     "Lower Tail Dependence",
+     "The probability of an extreme drop in one asset given an extreme drop in another in the worst quantiles."
+    ],
+    [
+     "Exceedance Correlation",
+     "Correlation calculated exclusively on observations that have crossed an extreme threshold; a tool by Longin and Solnik."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاپیولا و وابستەی کلکە: هاوبەشیی دارایییەکان لە کاتی دابەزیندا بەراورد بە ڕۆژانی ئاسایی",
+   "dek": "فێربن بۆچی هاوکێشەی هاوبەشیی ئاسایی لە ڕۆژانی دابەزیندا هەڵخەڵەتێنەرە، کاپیولا و وابستەی کلکە چی دەپێون و چۆن بە بەکارهێنانی داتای ئەمڕۆی بیتکۆین، S&P 500 و زێڕ، کاریگەریی هاوبەشیی قەیران لەسەر مەترسیی سەبەتەی دارایی بە ژمارە دەخەمڵێنین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی ٢١.٦٪ی بیتکۆین لەو مانگەی کە پشکەکان بەرز بوونەوە",
+     "t": [
+      "بەپێی داتای سایتەکە، بیتکۆین لە ٢٢ی دیسەمبەر لەسەر ٤٨٠٣٣.٧٧ دۆلار داخراوە و لە ماوەی یەک مانگدا ٢١.٦٪ دابەزیوە، لە کاتێکدا S&P 500 لە هەمان مانگدا ٢.٤٢٪ و زێڕ ٢.٦١٪ بەرز بوونەتەوە.",
+      "کۆین تێلگراف لە ١٤ی دیسەمبەر نووسیویەتی بیتکۆین لە یەک مانگدا زیاتر لە ٢٨٪ دابەزیوە و لە هەمان ڕۆژدا ناسداک نزیکەی ٠.٧٪ و S&P 500 نزیکەی ٠.٣٪ بەرز بوونەتەوە؛ زیاتر لە ١٧٧ ملیۆن دۆلار پۆزیشنی ئەستۆ (leverage) لە ٢٤ کاتژمێردا لیکوید بوون.",
+      "شیکاریی Bitwise (٣ی دیسەمبەر) نیشانی دا بیتکۆین لە کانوونی دووەمی ٢٠٢٠ تا کۆتایی تشرینی دووەمی ٢٠٢٦ زۆربەی قازانجەکەی لەو ڕۆژانەدا بەدەستهێناوە کە ناسداک-١٠٠ کەمتر لە ١٪ جووڵاوە؛ هێشتنەوەی تەنیا لەو ٩٨ ڕۆژەدا کە ناسداک لانیکەم ٣٪ جووڵاوە، ٥٩٪ زیانی دەدا. واتە پەیوەندیی نێوان دوو دارایی لە ڕۆژانی ئاسایی و ڕۆژانی تونددا یەک نییە."
+     ]
+    },
+    {
+     "h": "چەمک: کاپیولا، هاوبەشیی مەرجدار و هاوکێشەی وابستەی کلکە",
+     "t": [
+      "هاوکێشەی هاوبەشیی پیرسۆن تەنیا پەیوەندیی هێڵیی ناوەندی دەپێوێت و بە گۆڕانکارییەکانەوە بەندە. کاپیولا (Copula) کارپێکەرێکە کە دابەشکارییە پەراوێزییەکانی هەر داراییەک لە پێکهاتەی وابستەیی نێوانیان جیا دەکاتەوە؛ بەپێی تیۆرمی سکلار، هەر دابەشکارییەکی هاوبەش دەکرێت بۆ پەراوێزەکان و کاپیولایەک دابەش بکرێت.",
+      "هاوکێشەی وابستەی کلکەی خواروو (lower tail dependence) ئەگەری دابەزینی توندی داراییەک بە مەرجی دابەزینی توندی ئەوی دیکەیە، کاتێک ئاستەنگەکە بەرەو خراپترین کانتایلەکان دەچێت. کاپیولای گاوسی وابستەیی کلکەی سفرە، لە کاتێکدا کاپیولای t-ی ستودێنت وابستەییی هاوسەنگ و کاپیولای کلایتۆن وابستەیی کلکەی خوارووی (یەکسان بە ٢ بە توانای نێگەتیڤی تێتا) هەیە.",
+      "جیاوازیی سەرەکی: وابستەییی ناوەندی دەکرێت کەم بێت بەڵام وابستەییی کلکە زۆر؛ هەر ئەم جیاوازییە دیاری دەکات داراییەک تەنیا «هەمەجۆرکەر»ە یان «پەناگەی ئارام» لە بارودۆخی تونددا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: هاوبەشی لە بازاڕی دابەزیندا بەرز دەبێتەوە، نەک بە زۆر لە گۆڕانکارییەکاندا",
+     "t": [
+      "لۆنگین و سۆڵنیک (٢٠٠١، Journal of Finance) بە تیۆریی بەها توندەکان نیشانیان دا گریمانەی ئاسایی فرەگۆڕەکی بۆ کلکەی نێگەتیڤ ڕەت دەکرێتەوە بەڵام بۆ کلکەی پۆزەتیڤ نەخێر؛ هاوبەشی بە ڕەوتی بازاڕەوە بەندە نەک بە گۆڕانکاری بە تەنیا، و لە بازاڕی دابەزیندا زیاد دەکات بەڵام لە بازاڕی بەرزبوونەوەدا نەخێر.",
+      "فۆربس و ڕیگۆبۆن (٢٠٠٢، Journal of Finance) نیشانیان دا هاوکێشەی هاوبەشی بە گۆڕانکاریی بازاڕەوە مەرجدارە و دوای ڕێکخستنی ئەم لادانە، لە قەیرانی ئاسیای ١٩٩٧، دابەزینی بەهای پێزۆی مەکسیک لە ١٩٩٤ و داڕمانی ١٩٨٧ هیچ زیادبوونێک لە هاوبەشیی بێ‌مەرجدا نابینرێت؛ ئەوان ئەم پێکەوەجووڵانە بەرزەیان بە «وابستەییی متقابل» ناو برد.",
+      "ڕیبۆرێدۆ (٢٠١٣، Journal of Banking & Finance) بە کاپیولا وابستەییی ناوەندی و توندی زێڕ و دۆلاری بە جیا پێوا و وابستەییی کلکەی هاوسەنگی دۆزییەوە؛ باوەر و لوسی (٢٠١٠)یش زێڕیان لە ناوەنددا وەک دڵنیایی و لە بارودۆخی تونددا وەک پەناگەی ئارامی پشکەکان دۆزییەوە. ئەنگ و بێکارت (٢٠٠٢) نیشانیان دا تەنانەت لەگەڵ هاوبەشییە بەرزەکان لە بازاڕە دابەزیوە پڕگۆڕانکارییەکاندا، هەمەجۆرکردنی نێودەوڵەتی هێشتا بەهای هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە هاوبەشیی کۆی نموونە بۆ وابستەییی مەرجدار",
+     "t": [
+      "هاوبەشی بە جیا بۆ ڕۆژانی ئاسایی و ڕۆژانی کلکە (بۆ نموونە خراپترین ٥٪ی قازانجەکان) مەزەندە بکەن؛ جیاوازیی ئەم دووانە، تێچووی شاراوەی هەمەجۆرکردنە.",
+      "پێش بەراوردکردنی دوو قۆناغ، کاریگەریی گۆڕانکاری ڕێک بخەن؛ ئەگینا زیادبوونی هاوبەشی دەکرێت تەنیا ڕەنگدانەوەی گۆڕانکاریی بەرزتر بێت.",
+      "کاپیولای گونجاو بەپێی شێوەی کلکەکان هەڵبژێرن: بۆ سەبەتەیەک کە دابەزینی پێکەوەیی هەیە، کاپیولای گاوسی مەترسییەکە کەم مەزەندە دەکات.",
+      "پەیوەندیی بیتکۆین و پشکەکان جێگیر نییە: هاوبەشیی قازانجی بیتکۆین و S&P 500 لە ٠.٠١ لە ٢٠١٧ تا ٢٠١٩ بۆ ٠.٣٦ لە ٢٠٢٠ تا ٢٠٢١ بازی دا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەزەندەی وابستەییی کلکە و کاریگەرییەکەی لەسەر ڤاریانسی سەبەتە",
+     "t": [
+      "هەنگاوی ١، قازانجی یەک مانگی سەبەتە: سەبەتەی گریمانەیی بە کێشی ٠.٥ بیتکۆین و ٠.٥ S&P 500 بە قازانجی یەک مانگی -٢١.٦ و ٢.٤٢٪، قازانجی -٩.٥٩٪ی هەبووە؛ هەمەجۆرکردن لەم مانگەدا زیانەکەی نیوە کرد چونکە دوو داراییەکە پێکەوە دانەبەزین.",
+      "هەنگاوی ٢، مەزەندەی ئەزموونیی وابستەییی کلکە: لە نموونەی گریمانەیی ١٠٠٠ ڕۆژە بە ئاستەنگی ٥٪، هەر داراییەک ٥٠ ڕۆژ لە کلکەی خواروودا هەیە. ئەگەر لە ٢٠ ڕۆژدا هەردووکیان پێکەوە لە کلکەدا بن (گریمانەیی)، هاوکێشەی وابستەییی کلکەی ئەزموونی ٠.٤٠یە. لە دۆخی سەربەخۆییدا چاوەڕوانی تەنیا ٢.٥ ڕۆژی پێکەوەیی دەکرێت؛ واتە ڕووداوی پێکەوەیی ٨ هێندەی دۆخی سەربەخۆیە.",
+      "هەنگاوی ٣، کاریگەریی هاوبەشی لەسەر ڤاریانسی سەبەتە: بە لادانی پێوانەییی مانگانەی گریمانەیی ١٥٪ بۆ بیتکۆین و ٥٪ بۆ پشکەکان و کێشی ٠.٥، چوارگۆشەی کێشەکان ٠.٢٥ و ڤاریانسەکان ٢٢٥ و ٢٥ن. بە هاوبەشیی ٠.٠١ ڤاریانسی سەبەتە ٦٢.٨٧٥ و بە هاوبەشیی ٠.٣٦ یەکسان بە ٧٦ دەبێت؛ ڤاریانس ١.٢٠٩ هێندە بووە.",
+      "هەنگاوی ٤، تێچووی ئامادەبوون لە ڕۆژانی تونددا: بەپێی Bitwise، سەرمایەی گریمانەییی ١٠٠٠٠ دۆلاری کە تەنیا لە ٩٨ ڕۆژی پڕگۆڕانکاریی ناسداک لە بیتکۆیندا بوو، بە زیانی ٥٩٪ دەگەیشتە ٤١٠٠ دۆلار.",
+      "لێکدانەوە: یەک مانگ جیاوازی (هەنگاوی ١) وابستەییی کلکە ڕەت ناکاتەوە؛ پرسیاری دروست ئەوەیە کە لە خراپترین ڕۆژەکانی هەردوو بازاڕدا چەند جار پێکەوەیی ڕوو دەدات، نەک ئەوەی قازانجی مانگانە پێکەوە بووە یان نا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەزەندەی کلکە بە ژمارەی کەمی بینین زۆر ناجێگیرە: بە ئاستەنگی ٥٪ لە نموونەی گریمانەییی هەنگاوی ٢ تەنیا ٥٠ بینین لە کلکەدا هەیە و چەند ڕووداوێکی زیاتر یان کەمتر هاوکێشەکە دەگۆڕێت.",
+      "بەراوردکردنی خاوی هاوبەشیی قۆناغی قەیران لەگەڵ قۆناغی ئارام بەبێ ڕێکخستنی گۆڕانکاری، «بڵاوبوونەوە»ی ساختە نیشان دەدات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوبەشی بە جیا لە ڕۆژانی ئاسایی و لە کلکەی خوارووی قازانجەکان مەزەندە بکەن.",
+    "کاریگەریی گۆڕانکاری پێش بەراوردکردنی هاوبەشیی دوو قۆناغ ڕێک بخەن.",
+    "کاپیولا بەپێی هاوسەنگی یان ناهەوسەنگیی کلکەکان هەڵبژێرن، نەک بەپێی ڕاهاتن.",
+    "ڤاریانسی سەبەتە بە هاوبەشیی قۆناغی قەیرانیش حیساب بکەن و لەگەڵ دۆخی ئاسایی بەراورد بکەن.",
+    "ڕۆڵی هەر داراییەک بە جیا پێناسە بکەن: دڵنیایی لە ناوەنددا یان پەناگە لە بارودۆخی تونددا."
+   ],
+   "mistakes": [
+    "بەکارهێنانی یەک هاوکێشەی هاوبەشیی کۆی نموونە بۆ پێوانی مەترسیی دابەزینی پێکەوەیی.",
+    "گریمانەی کاپیولای گاوسی بۆ ئەو داراییانەی دابەزینی پێکەوەییان هەیە.",
+    "دەرەنجامگیری دەربارەی بڵاوبوونەوەی قەیران لە هاوبەشیی ڕێکنەخراو بە گۆڕانکاری.",
+    "وازهێنانی تەواو لە هەمەجۆرکردن تەنیا بەو هۆیەی هاوبەشی لە بازاڕی دابەزیندا بەرز دەبێتەوە."
+   ],
+   "terms": [
+    [
+     "Copula",
+     "کارپێکەرێک کە پێکهاتەی وابستەییی چەند گۆڕەکی بە جیا لە دابەشکاریی پەراوێزیی هەر کامیان مۆدێل دەکات."
+    ],
+    [
+     "Lower Tail Dependence",
+     "ئەگەری دابەزینی توندی داراییەک بە مەرجی دابەزینی توندی ئەوی دیکە لە خراپترین کانتایلەکاندا."
+    ],
+    [
+     "Exceedance Correlation",
+     "هاوبەشیی حیسابکراو تەنیا لەسەر ئەو بینینانەی کە لە ئاستەنگێکی توند تێپەڕیون؛ ئامرازی ئومێد دەباغچی مکری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2142,5 +2308,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:32+00:00"
+  }
  }
 }

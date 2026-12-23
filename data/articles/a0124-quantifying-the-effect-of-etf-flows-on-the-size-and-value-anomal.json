@@ -388,6 +388,170 @@
      "معاملات ناشی از جریان؛ خرید یا فروش مکانیکی اجزای شاخص در پاسخ به ورود یا خروج پول از صندوق‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of ETF Flows on Size and Value Anomalies",
+   "dek": "Educational guide on quantifying how the record USD 2 trillion ETF inflows in 2026, which went almost entirely into large-cap equities, affect the functioning of size and value anomalies; from the mechanisms of flow pressure and declining informational efficiency to step-by-step calculation using current data.",
+   "sections": [
+    {
+     "h": "Context: USD 2 Trillion in Inflows and the Negligible Share of Small-Cap Equities",
+     "t": [
+      "According to InvestmentNews, investors poured approximately USD 2 trillion into U.S. exchange-traded funds and products in 2026, roughly 40 percent higher than the 2025 level. Equity funds attracted about USD 1.3 trillion, compared to USD 921.4 billion in 2025, while technology funds set a record with about USD 91 billion.",
+      "In contrast, small-cap equity funds attracted only USD 20.8 billion, about 30 percent below their five-year average; for every USD 1 of inflow into small-caps, USD 41 went into large-caps.",
+      "According to the site's data, the S&P 500 closed on December 21 at 7349.16 with a one-year return of 8.48 percent, the Russell 2000 at 2695.66 with a one-year return of 7.49 percent, and the Nasdaq 100 at 27897.92 with a one-year return of 11.51 percent. The question is what share of this flow asymmetry contributes to the performance gap between small-cap and large-cap stocks and to the behavior of classical anomalies."
+     ]
+    },
+    {
+     "h": "Concept: Index-Driven Flows and Characteristic-Insensitive Demand",
+     "t": [
+      "The Size Effect and the Value Premium are defined based on fundamental stock characteristics such as market capitalization and the book-to-market ratio. To ensure that accounting variables were known prior to returns, Fama and French matched fiscal year accounting data with returns from July of the following year through June of the year after that, considering a minimum six-month lag to be conservative.",
+      "ETF flows bypass this logic: money entering a market-cap-weighted fund buys all index constituents in proportion to their weights, regardless of the valuation or informational quality of each stock. When the majority of flows go to large-cap and technology funds, mechanical demand tilts toward large-cap and growth stocks.",
+      "Differentiate between two channels of impact: the \"price pressure\" channel, which directly translates flows into price movement, and the \"informational\" channel, which makes stock prices less informative by reducing the incentive for analysis."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Volatility, Comovement, and the Value Premium",
+     "t": [
+      "Ben-David, Franzoni, and Moussawi in the Journal of Finance (2018) showed that stocks with higher ETF ownership exhibit significantly higher volatility, and that ETF ownership increases negative price autocorrelation—a sign of noise driven by flows. These stocks earn a significant risk premium of up to 56 basis points per month.",
+      "Israeli, Lee, and Sridharan showed that higher ETF ownership is associated with higher trading costs (bid-ask spreads and price impact of trades), increased \"stock return comovement\" with the market and industry, a lower response coefficient to future earnings, and a smaller number of covering analysts—a combination that leads to less informative prices for constituent companies.",
+      "Fama and French in their paper \"The Value Premium\" (2021) showed that the value premium—defined as the return of the value portfolio minus the market return—was on average much lower in the second half of the July 1963 to June 2019 period; however, the high volatility of monthly premia does not allow for the rejection of the hypothesis that the expected premium is equal in both halves. This is the period when ETF assets grew rapidly, though their research does not test a causal relationship with ETFs."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Quantifying Flow Impact",
+     "t": [
+      "Flow Ratio: Calculate the share of small-cap equity fund inflows out of total small-cap and large-cap equity flows and compare it with the five-year average.",
+      "Induced Demand: Multiply each fund's inflow by the stock's weight in that fund and divide the result by the stock's market capitalization; this percentage represents the mechanical buying pressure.",
+      "ETF Ownership: Disaggregate size and value portfolios based on the percentage of ETF ownership and compare volatility, autocorrelation, and return comovement.",
+      "Robustness Test: Before attributing premium changes to flows, examine whether the statistical difference is significant or lost within the high volatility of monthly premia."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Flow Share, Induced Buying Pressure, and Performance Gap",
+     "t": [
+      "Step 1, Small-Cap Share: With a 1-to-41 ratio, the share of small-cap equity funds in total small- and large-cap flows is 1 divided by 42, which is approximately 2.38 percent. The implied large-cap flow is USD 852.8 billion, and the implied five-year average small-cap flow is approximately USD 29.71 billion.",
+      "Step 2, Induced Buying Pressure: A hypothetical stock with a 0.5 percent weight in small-cap funds receives about USD 0.104 billion in mechanical buying out of the USD 20.8 billion in inflows. If the market capitalization of this hypothetical stock is USD 2 billion, this purchase equals 5.2 percent of its market value, independently of its valuation or earnings.",
+      "Step 3, Performance Gap: The one-year return of the S&P 500 minus the Russell 2000 is 0.99 percentage points, and the Nasdaq 100 minus the Russell 2000 is 4.02 percentage points. This gap aligns with the flow asymmetry, but given the high volatility of premia, one year of data is insufficient for a causal conclusion.",
+      "Step 4, Risk Impact Scale: A risk premium of up to 56 basis points per month for stocks with high ETF ownership translates to roughly 6.72 percent simple annualized over 12 months; a figure much larger than the 0.99 percentage point gap from the previous step, showing that the effect of ETF ownership must be assessed separately from the size effect."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Correlation between flows and returns does not imply causality: flows themselves may be trailing past returns. Furthermore, high ETF ownership is associated with greater volatility and negative autocorrelation, so flow-driven movements can partially reverse.",
+      "Value and size premia are highly volatile across sub-periods, and the difference in means may not be statistically significant; relying on a single year or a single flow report introduces severe estimation error. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the share of small-cap equity fund flows in total equity flows with the five-year average.",
+    "Calculate the ETF ownership percentage and induced buying pressure for the stocks under review.",
+    "Monitor return comovement with the market and the number of covering analysts.",
+    "Assess the statistical significance of the premium differences before drawing conclusions.",
+    "Link accounting data to returns with a sufficient time lag."
+   ],
+   "mistakes": [
+    "Attributing the entire small-cap and large-cap performance gap to ETF flows.",
+    "Ignoring price reversal following flow pressure in stocks with high ETF ownership.",
+    "Assuming that the value anomaly has disappeared solely due to a lower average in a single sub-period.",
+    "Using accounting data that had not yet been published at the time of portfolio formation."
+   ],
+   "terms": [
+    [
+     "Value Premium",
+     "Value premium; the return of the value stock portfolio minus the return of the market portfolio."
+    ],
+    [
+     "Stock Return Synchronicity",
+     "Stock return comovement; the degree to which a company's return moves in tandem with market and related industry returns."
+    ],
+    [
+     "Flow-Induced Trading",
+     "Flow-driven trading; the mechanical buying or selling of index constituents in response to money entering or exiting funds."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆمپیوتەرکردن و پێوانەکردنی کاریگەریی ڕێڕەوەکانی ETF لەسەر ناتەواوییەکانی قەبارە و بەها",
+   "dek": "فێرکاریی پێوانەکردنی چۆنیەتیی کاریگەریی ڕێڕەوی تۆمارکراوی ٢ تریلیۆن دۆلاری سندووقەکانی ETF لە ساڵی ٢٠٢٦، کە نزیکەی بە تەواوی بۆ پشکە گەورەکان ڕۆیشت، لەسەر کارکردی ناتەواوییەکانی قەبارە و بەها؛ لە سازوکاری پەستانی ڕێڕەو و کەمبوونەوەی کارایی زانیارییەوە تاوەکو هەژمارکردنی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: ٢ تریلیۆن دۆلار ڕێڕەوی هاتوو و پشکی ناچیزەی پشکە بچووکەکان",
+     "t": [
+      "بەپێی ڕاپۆرتی InvestmentNews، وەبەرهێنەران لە ساڵی ٢٠٢٦ دا نزیکەی ٢ تریلیۆن دۆلاریان خستە ناو سندووقەکان و بەرهەمە مامەڵەپێکراوەکانی ئەمریکییەوە کە نزیکەی ٤٠ درصد لە ئاستی ساڵی ٢٠٢٥ زیاترە. سندووقە پشکییەکان نزیکەی ١.٣ تریلیۆن دۆلاریان ڕکێش کرد، لە بەرامبەر ٩٢١.٤ ملیار دۆلار لە ساڵی ٢٠٢٥، و سندووقەکانی تەکنیۆلۆژیا بە نزیکەی ٩١ ملیار دۆلار ڕیکۆریان شکاند.",
+      "لە بەرامبەردا، سندووقەکانی پشکی بچووک تەنها ٢٠.٨ ملیار دۆلاریان ڕکێش کرد کە نزیکەی ٣٠ درصد لە تێکڕای پێنج ساڵەیان کەمترە؛ لە بەرامبەر هەر ١ دۆلاری هاتوو بۆ پشکە بچووکەکان، ٤١ دۆلار بۆ پشکە گەورەکان ڕۆیشتووە.",
+      "بەپێی داتای ماڵپەڕەکە، شاخەی S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ بە قازانجی ساڵانەی ٨.٤٨ درصد، Russell 2000 لەسەر ٢٦٩٥.٦٦ بە قازانجی ساڵانەی ٧.٤٩ درصد و Nasdaq 100 لەسەر ٢٧٨٩٧.٩٢ بە قازانجی ساڵانەی ١١.٥١ درصد داخرا. پرسیارەکە ئەوەیە کە ئەم نایەکسانییەی ڕێڕەوەکان چ پشکێکی هەیە لە کەلێنی کارکردی پشکە بچووک و گەورەکان و لە ڕفتاری ناتەواوییە کلاسیکییەکاندا."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێڕەوی پێوەر، داواکاریی بێئاگادار لە تایبەتمەندییەکان",
+     "t": [
+      "ناتەواویی قەبارە (Size Effect) و ناتەواویی بەها (Value Premium) لەسەر بنەمای تایبەتمەندییە بنەڕەتییەکانی پشکەکان وەک بەهای بازاڕ و ڕێژەی بەهای دەفتەری بە بازاڕ پێناسە دەکرێن. Fama و French بۆ دڵنیابوون لەوەی کە گۆڕاوە پێشنیارکراوەکانی ژمێریاری پێش قازانجەکان ناسرابن، داتای ژمێریاری ساڵی داراییان لەگەڵ قازانجەکانی مانگی تەممووزی ساڵی دواتر تاوەکو حوزەیرانی ساڵی پاش ئەوە گونجاند و ماوەی کەمترین ٦ مانگیان بە پارێزگارانە زانی.",
+      "ڕێڕەوی ETF ئەم لۆژیکە تێدەپەڕێنێت: پارەی هاتوو بۆ سندووقێکی کێشکراباوە لەسەر بنەمای بەهای بازاڕ، هەموو پێکهاتەکانی پێوەرەکە بە ڕێژەی کێشەکەیان دەکڕێت، بێچاوپۆشین لە نرخدانان یان کوالیتی زانیاری هەر پشکێک. کاتێک زۆربەی ڕێڕەوەکە بۆ سندووقە پشکییە گەورەکان و تەکنیۆلۆژیا دەچێت، داواکاری میکانیکی بەرەو پشکە گەورەکان و گەشەسەندووەکان لار دەبێتەوە.",
+      "دوو کەناڵی کاریگەری لە یەک جیابکەنەوە: کەناڵی «پەستانی نرخ» کە ڕێڕەو ڕاستەوخۆ دەگۆڕێت بۆ جووڵەی نرخ، و کەناڵی «زانیاریی» کە بە کەمکردنەوەی تینوی شیکاری، نرخی پشکەکان کەمزانیاری‌تر دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: نوسان، بەیەکەوەجووڵان و قازانجی بەها",
+     "t": [
+      "Ben-David و Franzoni و Moussawi لە Journal of Finance (٢٠١٨) دەرخستن کە ئەو پشکە خاوەندارێتییە زۆرەیان لە ETF هەەیە نوسانی بەڕێژەیەکی بەرچاو بەرزترە و خاوەندارێتیی ETF خۆهاوسەنگی نەرێنی نرخ زیاد دەکات؛ نیشانەیەک لە ژاوەژاوی سەرچاوەگرتوو لە ڕێڕەو. ئەم پشکە بەهای مەترسی مانادار تاوەکو ٥٦ خاڵی بنچینەیی لە مانگێکدا بەدەستدەهێنن.",
+      "Israeli و Lee و Sridharan دەرخستن کە زیادبوونی خاوەندارێتیی ETF لەگەڵ تێچووی مامەڵەی بەرزتر (اسپرد و کاریگەری نرخ لە مامەڵەکاندا)، زیادبوونی «هاوکاتی قازانجی پشک» لەگەڵ بازاڕ و پیشەسازی، کەمبوونەوەی ضریبی کاردانەوە بەرامبەر قازانجی داهاتوو و کەمبوونەوەی ژمارەی شیکارکارانی داپۆشەر هاوڕێیە؛ تێکەڵەیەک کە دەبێتە هۆی نرخگەلی کەمزانیاری‌تر بۆ کۆمپانیا پێکهاتەکانی پێوەرەکە.",
+      "Fama و French لە وتاری «قازانجی بەها» (٢٠٢١) دا دەرخستن کە قازانجی بەها، واتە قازانجی پۆرتفۆلیۆی بەهایی کەمتر لە قازانجی بازاڕ، لە نیوەی دووەمی ماوەی تەممووزی ١٩٦٣ تاوەکو حوزەیرانی ٢٠١٩ بە تێکڕا زۆر کەمتر بووە؛ بەڵام نوسانی بەرزی قازانجی مانگانە ڕێگا نادات فەرەزەی یەکسانی قازانجی چاوەڕوانکراو لە هەردوو نیوەدا ڕەت بکرێتەوە. ئەمە هەمان ئەو ماوەیە کە سەروەت و سامانی ETF بە خێرایی گەشەی کرد، بەڵام توێژینەوەکەیان پەیوەندی هۆکاری لەگەڵ ETF تاقی ناکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ پێوانەکردنی کاریگەریی ڕێڕەو",
+     "t": [
+      "ڕێژەی ڕێڕەو: پشکی ڕێڕەوی هاتنەوەی سندووقە پشکییە بچووکەکان لە کۆی ڕێڕەوی پشکە بچووک و گەورەکان هەژمار بکەن و لەگەڵ تێکڕای پێنج ساڵە بەراوردی بکەن.",
+      "داواکاریی هانگراو: ڕێڕەوی هاتنی هەر سندووقێک لە کێشی پشکەکە لەو سندووقەدا لێکبدەن و ئەنجامەکە دابەشی بەهای بازاڕی پشکەکە بکەن؛ ئەم پرۆسەنتییە، پەستانی کڕینی میکانیکییە.",
+      "خاوەندارێتیی ETF: پۆرتفۆلیۆکانی قەبارە و بەها لەسەر بنەمای پرۆسەنتی خاوەندارێتیی ETF لێکجیا بکەنەوە و نوسان، خۆهاوسەنگی و هاوکاتی قازانج بەراورد بکەن.",
+      "تاقیکردنەوەی سەقامگیری: پێش ڕادەستکردنی گۆڕانی قازانج بە ڕێڕەوەکان، لێکۆڵینەوە بکەن کە ئایا جیاوازی ئاماری مانادارە یان لە نوسانی بەرزی قازانجی مانگانەدا ون دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکی ڕێڕەو، پەستانی کڕینی هانگراو و کەلێنی کارکرد",
+     "t": [
+      "هەنگاوی ١، پشکی پشکی بچووک: بە ڕێژەی ١ بۆ ٤١، پشکی سندووقە پشکییە بچووکەکان لە کۆی گشتی ڕێڕەوی پشکە بچووک و گەورەکان یەکسانە بە ١ دابەشی ٤٢ واتە نزیکەی ٢.٣٨ درصد. ڕێڕەوی شاراوەی پشکە گەورەکان ٨٥٢.٨ ملیار دۆلار و تێکڕای پێنج ساڵەی شاراوەی ڕێڕەوی پشکە بچووکەکان نزیکەی ٢٩.٧١ ملیار دۆلارە.",
+      "هەنگاوی ٢، پەستانی کڕینی هانگراو: پشکی مەفرەزە بە کێشی ٠.٥ درصد لە سندووقە پشکییە بچووکەکاندا، لە ٢٠.٨ ملیار دۆلار ڕێڕەوی هاتوو نزیکەی ٠.١٠٤ ملیار دۆلار کڕینی میکانیکی وەردەگرێت. ئەگەر بەهای بازاڕی ئەم پشکە مەفرەزەیە ٢ ملیار دۆلار بێت، ئەم کڕینە ٥.٢ درصدی بەهای بازاڕەکەیەتی، بێ ئەوەی پەیوەندی بە نرخدانان یان قازانجیەوە هەبێت.",
+      "هەنگاوی ٣، کەلێنی کارکرد: قازانجی ساڵانەی S&P 500 کەمتر لە Russell 2000 یەکسانە بە ٠.٩٩ خاڵی پرۆسەنت و Nasdaq 100 کەمتر لە Russell 2000 یەکسانە بە ٤.٠٢ خاڵی پرۆسەنت. ئەم کەلێنە هاوڕێچەمکە لەگەڵ نایەکسانی ڕێڕەوەکان، بەڵام بە ڕەچاوکردنی نوسانی بەرزی قازانجەکان، یەک ساڵ داتا بۆ ئەنجامی هۆکاری بەشدار نییە.",
+      "هەنگاوی ٤، پێوەرەی کاریگەری مەترسی: قازانجی مەترسی تاوەکو ٥٦ خاڵی بنچینەیی لە مانگێکدا بۆ پشکەکان بە خاوەندارێتی بەرزی ETF، لە حاڵەتی دووبارەبوونەوە لە ١٢ مانگدا دەبێتە نزیکەی ٦.٧٢ درصدی سادە لە ساڵێکدا; ژمارەیەک کە لە کەلێنی ٠.٩٩ خاڵی پرۆسەنتی هەنگاوی پێشوو زۆر گەورەترە و دەردەخات کە کاریگەری خاوەندارێتیی ETF دەبێت جیا لە کاریگەری قەبارە هەڵسەنگێندرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "هاوکێشەی ڕێڕەو و قازانج بە مانای هۆکاری نایەت: ڕێڕەوەکان لەوانەیە خۆیان بەدواداچوونی قازانجی ڕابردوو بکەن. هەروەها خاوەندارێتیی بەرزی ETF لەگەڵ نوسان و خۆهاوسەنگی نەرێنی زیاتر هاوڕێیە، کەواتە جووڵەکانی سەرچاوەگرتوو لە ڕێڕەو دەتوانن تا ڕادەیەک بگەنەوە دواوە.",
+      "قازانجی بەها و قەبارە لە ژێرماوەکاندا زۆر پرنوسانن و جیاوازی تێکڕاکان لە ڕوانگەی ئامارییەوە لەوانەیە مانادار نەبێت؛ پشت بەستن بە یەک ساڵ یاخود یەک ڕاپۆرتی ڕێڕەو، خەمڵاندنی کاریگەرییەکە تووشی هەڵەی قورس دەکات. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی ڕێڕەوی سندووقە پشکییە بچووکەکان لە کۆی ڕێڕەوی پشکی بە تێکڕای پێنج ساڵە بەراورد بکەن.",
+    "بۆ پشکە لێکۆڵراوەکان، پرۆسەنتی خاوەندارێتیی ETF و پەستانی کڕینی هانگراو هەژمار بکەن.",
+    "هاوکاتی قازانج لەگەڵ بازاڕ و ژمارەی شیکارکارانی داپۆشەر بپشکنن.",
+    "پێش ئەنجامگیری، ماناداری ئاماری جیاوازی قازانجەکان هەڵسەنگێنن.",
+    "داتای ژمێریاری بە ماوەی کاتی گونجاو بە قازانجەکانەوە ببەستنەوە."
+   ],
+   "mistakes": [
+    "ڕادەستکردنی کۆی کەلێنی کارکردی پشکە بچووک و گەورەکان بە ڕێڕەوەکانی ETF.",
+    "پشتگوێخستنی گەڕانەوەی نرخ دوای پەستانی ڕێڕەو لە پشکەکان بە خاوەندارێتی بەرزی ETF.",
+    "فەرەزکردنی ئەوەی کە ناتەواویی بەها لەناوچووە، تەنها بە هۆی تێکڕای کەمتر لە ژێرماوەیەکدا.",
+    "بەکارهێنانی داتای ژمێریاری کە لە کاتی پێکهێنانی پۆرتفۆلیۆدا هێشتا بڵاونەکرابووەوە."
+   ],
+   "terms": [
+    [
+     "Value Premium",
+     "قازانجی بەها؛ قازانجی پۆرتفۆلیۆی پشکە بەهاییەکان کەمتر لە قازانجی پۆرتفۆلیۆی بازاڕ."
+    ],
+    [
+     "Stock Return Synchronicity",
+     "هاوکاتی قازانجی پشک؛ ڕادەی بەیەکەوەجووڵانی قازانجی کۆمپانیایەک لەگەڵ قازانجی بازاڕ و پیشەسازی پەیوەندیدار."
+    ],
+    [
+     "Flow-Induced Trading",
+     "مامەڵەکانی سەرچاوەگرتوو لە ڕێڕەو؛ کڕین یان فرۆشتنی میکانیکی پێکهاتەکانی پێوەر لە وەڵام بە هاتنەژوورەوە یان دەرچوونی پارە لە سندووقەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2064,5 +2228,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:55:02+00:00"
+  }
  }
 }

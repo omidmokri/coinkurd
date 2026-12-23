@@ -409,6 +409,182 @@
      "احتمال فیلترشده؛ احتمال قرار داشتن در هر رژیم با استفاده از داده‌های تا لحظهٔ حاضر."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting shifts in contango and backwardation regimes",
+   "dek": "A tutorial on quantifying the detection of commodity term structure regimes using a two-state Markov model: from normalized futures spreads and inventories to Hamilton's filtered probability, with a step-by-step calculation on oil and gas as of December 2026.",
+   "sections": [
+    {
+     "h": "Context: Brent at $93.9 and the term structure that changes weekly",
+     "t": [
+      "Brent closed at $93.9 on December 22, 2026; 12.9% higher than a week earlier and 55.28% higher than a year ago. This jump occurred after Brent had reached a four-month low of $82.61 on December 15, and then, following an attack on at least eight oil tankers within 24 hours, finished the week ending December 18 with a 6.2% gain at $90.02.",
+      "The term structure of prices also signals: on December 21, the WTI January oil contract traded at $81.58 and the more active February contract at $81.09; meaning the near contract is more expensive than the further contract, which is the state of backwardation. The WTI spot price in FRED data was also $77.73 on December 15, with a monthly change of -15.47%. The International Energy Agency has also reported that global observed inventories decreased by 38 million barrels in November.",
+      "In natural gas, the picture is dual: U.S. inventories at 3,756 billion cubic feet are 219 billion cubic feet above the five-year average, but on December 10, the average of the futures strip closed $0.90 lower than the near-month contract; the largest gap since January 28, 2026. The gas price closed at $3.579 on December 22, with a weekly change of -7.09%. The question of this article is: how can one detect that the market has moved from one term structure regime to another?"
+     ]
+    },
+    {
+     "h": "Concept: Contango and backwardation as hidden states of a Markov chain",
+     "t": [
+      "In contango, the further futures price is higher than the near contract, and in backwardation, it is lower. The Theory of Storage explains this gap or \"basis\" using interest rates, storage costs, and convenience yield; convenience yield is the value that the availability of the physical commodity has during a shortage.",
+      "The Markov Regime-Switching model assumes that the observed variable, for example, the normalized spread of two near contracts, follows one of several distributions, and the choice of distribution depends on a \"hidden state.\" States shift with constant or time-varying transition probabilities. Hamilton (1989) introduced this framework for modeling discrete and occasional shifts and provided an algorithm for inferring unobserved states and estimating parameters using the maximum likelihood method.",
+      "Two model outputs are critical for the analyst: the filtered probability, which uses only data up to today, and the expected duration of each regime, which is obtained from the relationship 1 ÷ (1 − p); p is the probability of remaining in the same regime.",
+      "“Price is the market's latest sentence about the future, and tomorrow always has something new to take it back.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Storage, convenience yield, and the regime-dependent relationship",
+     "t": [
+      "Fama and French (1987) found evidence that the basis of commodity contracts changes in response to interest rates and the seasonality of convenience yield; they found predictive power for 10 out of 21 commodities and time-varying risk premiums for five commodities.",
+      "Gorton, Hayashi, and Rouwenhorst (2013), using data from 31 futures contracts and physical inventories from 1969 to 2006, showed that convenience yield decreases non-linearly as inventories increase, and part of the return of backwardation strategies comes from selecting low-inventory commodities. This non-linearity is exactly what makes a two-state model more appropriate than a simple linear regression.",
+      "Alizadeh, Nomikos, and Pouliasis (2008) showed in energy commodities that the relationship between spot and futures prices is regime-dependent and that state-dependent hedge ratios create a significant reduction in portfolio risk. Ang and Bekaert (2002) also showed in interest rates that regime-switching models forecast better out-of-sample than single-regime models, although they do not always reproduce sample moments well."
+     ]
+    },
+    {
+     "h": "Analytical framework: From normalized spread to regime probability",
+     "t": [
+      "Define the observed variable: The percentage spread of two near contracts, i.e., (F1 − F2) ÷ F2, whose positivity indicates backwardation. Annualize it for comparison across commodities.",
+      "Estimate a two-state model: Each state has its own mean and variance, and parameters are estimated by maximum likelihood. For seasonal commodities like gas, isolate the seasonal effect before modeling, as part of the basis changes are seasonal.",
+      "Make transition probabilities dependent on inventories: Since convenience yield changes non-linearly with inventories, the deviation of inventories from the five-year average is a suitable explanatory variable for the transition probability.",
+      "Use only the filtered probability for decision-making and set a predetermined threshold for declaring a regime change; the smoothed probability uses future data and creates a look-ahead bias in backtesting.",
+      "Connect the output to application: In hedging, estimate the hedge ratio separately for each regime; in return analysis, weight the expected roll yield based on the regime probability."
+     ]
+    },
+    {
+     "h": "Example on today's data: WTI spread, gas gap, and a Hamilton filter step",
+     "t": [
+      "Step 1, WTI spread on December 21: 81.58 − 81.09 = $0.49; in percentage terms 0.49 ÷ 81.09 × 100 = 0.604% per month and in simple annual terms 0.604 × 12 = 7.25%. This is a mild backwardation.",
+      "Step 2, natural gas: The $0.90 gap of the contract strip from the near contract relative to the $3.97 level on the same day is 0.90 ÷ 3.97 × 100 = 22.7%; meaning the near winter is priced significantly higher than subsequent months. Simultaneously, the inventory surplus is 219 ÷ 3537 × 100 = 6.2% higher than the five-year average.",
+      "Step 3, model characteristics with hypothetical probabilities: If the probability of remaining in backwardation is 0.95 and in contango is 0.90, the expected duration of the regimes is 1 ÷ (1 − 0.95) = 20 and 1 ÷ (1 − 0.90) = 10 periods, and the long-term probability of backwardation becomes (1 − 0.90) ÷ ((1 − 0.95) + (1 − 0.90)) = 0.667.",
+      "Step 4, one-step forecast: If yesterday's filtered probability for backwardation is 0.40 (hypothetical), the forecasted probability for today is 0.40 × 0.95 + 0.60 × 0.10 = 0.44.",
+      "Step 5, updating with today's data: If the density of the 0.604% spread in the backwardation regime is 0.60 and in the contango regime is 0.15 (both hypothetical, from estimated distributions), the filtered probability becomes 0.44 × 0.60 ÷ (0.44 × 0.60 + 0.56 × 0.15) = 0.759; higher than the 0.7 threshold, so the model declares the backwardation regime today.",
+      "Step 6, interpretation: One day of data has raised the probability from 0.44 to 0.759; this high sensitivity shows why one should not consider a regime change certain with a single observation. Brent has also risen from the $82.61 low to $93.9 (93.9 − 82.61) ÷ 82.61 × 100 = 13.7%; a jump that has come more from supply risk than from a slow change in inventories."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Look-ahead bias: Using smoothed probability in backtesting makes the model's accuracy appear artificially high.",
+      "Unrealistic regimes: The model may identify a single shock, such as an attack on oil tankers, as a new regime; before interpreting, check the expected duration of the regime and the stability of the probabilities.",
+      "Contract roll effect: On expiration and rollover days of the near contract, the spread changes mechanically; data must be adjusted for the expiration date before estimation.",
+      "Parameter instability: As interest rate evidence shows, better out-of-sample forecasting does not mean reproducing all data characteristics accurately; re-estimate the model periodically. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the percentage spread of the near and next contracts on a daily and annual basis.",
+    "I have removed the effect of seasonality and contract rollover days from the data.",
+    "I have included the deviation of inventories from the five-year average as an explanatory variable.",
+    "For decision-making, I have used only the filtered probability, not the smoothed one.",
+    "I have checked the expected duration of each regime with 1 ÷ (1 − p)."
+   ],
+   "mistakes": [
+    "Interpreting one day of positive spread as a definitive regime change.",
+    "Direct comparison of dollar spreads of commodities with different price levels without normalization.",
+    "Ignoring the seasonality of the natural gas term structure.",
+    "One-time estimation of parameters and long-term use without updating."
+   ],
+   "terms": [
+    [
+     "Contango / Backwardation",
+     "Contango is a state where the further futures price is higher than the near contract; backwardation is the opposite state."
+    ],
+    [
+     "Convenience Yield",
+     "Convenience yield; the value of possessing the physical commodity, which rises non-linearly as inventories decrease."
+    ],
+    [
+     "Filtered Probability",
+     "Filtered probability; the probability of being in each regime using data up to the present moment."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکان بۆ گۆڕینی دۆخ (Regime-Switching) بۆ ناسینەوەی گۆڕانکاری لە دۆخەکانی کانتانگۆ و بکواردیشن",
+   "dek": "پەروەردەی قیاسیکردن بۆ ناسینەوەی دۆخی پێکهاتەی کاتیی کاڵاکان بە مۆدێلی مارکۆڤی دوو دۆخی: لە سپڕدی ئاساییبووی گرێبەستە ئایندەییەکان و کۆگاکانەوە تاوەکو ئەگەری پاڵاوتووی هێمڵتن، لەگەڵ هەژمارکردنی هەنگاو بە هەنگاو لەسەر نەوت و گاز لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: برێنت 93.9 دۆلار و پێکهاتەی کاتی کە هەموو هەفتەیەک دەگۆڕێت",
+     "t": [
+      "برێنت لە 22ی کانوونی یەکەمی 2026 لەسەر 93.9 دۆلار داخرا؛ 12.9 کۆنتا بەرزتر لە هەفتەی پێشوو و 55.28 کۆنتا بەرزتر لە ساڵێک لەمەوبەر. ئەم بەرزبوونەوەیە دوای ئەوە روویدا کە برێنت لە 15ی کانوونی یەکەمدا گەیشتبووە نزمترین ئاستی چوار مانگی خۆی واتە 82.61 دۆلار و پاشان بە هێرشکردنە سەر لانیکەم هەشت تانکەری نەوت لە ماوەی 24 کاتژمێردا، هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەمی بە گەشەی 6.2 کۆنتا لەسەر 90.02 دۆلار کۆتایی پێهێنا.",
+      "پێکهاتەی کاتیی نرخەکانیش ئاماژە دەدات: لە 21ی کانوونی یەکەمدا گرێبەستی کانوونی دووەمی نەوتی WTI لەسەر 81.58 دۆلار و گرێبەستی چالاکتری شوبات لەسەر 81.09 دۆلار مامەڵەی پێوە کرا؛ واتە گرێبەستی نزیک گرانترە لە گرێبەستی دوورتر، کە هەمان دۆخی بکواردیشن (Backwardation)ە. نرخی نەقدی WTI لە داتای FRED یشدا لە 15ی کانوونی یەکەمدا 77.73 دۆلار بوو، لەگەڵ گۆڕانکاریی مانگانەی -15.47 کۆنتا. دەزگای نێونەتەوەییی انرژییەش ڕایگەیاندووە کۆگاکانی چاودێریکراوی جیهانی لە تشرینی دووەمدا 38 ملیۆن بەرمیل کەم بوونەتەوە.",
+      "لە غازی سروشتیدا وێنەکە دووانەیە: کۆگاکانی ئەمەریکا بە 3756 ملیار پێ سێجا، 219 ملیار پێ سێجا بەرزترە لە تێکڕای پێنج ساڵە، بەڵام لە 10ی کانوونی یەکەمدا تێکڕای توخمی گرێبەستە ئایندەییەکان (Strip) 0.90 دۆلار نزمتر لە گرێبەستی مانگی نزیک داخرا؛ گەورەترین مەودا لە 28ی کانوونی یەکەمی 2026ـەوە. نرخی گاز لە 22ی کانوونی یەکەمدا لەسەر 3.579 دۆلار داخرا، لەگەڵ گۆڕانکاریی هەفتانەی -7.09 کۆنتا. پرسیاری ئەم وتارە ئەوەیە: چۆن دەکرێت بناسرێت کە بازاڕ لە دۆخێکی پێکهاتەی کاتییەوە بۆ دۆخێکی تر گواستراوەتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: کانتانگۆ و بکواردیشن وەکو دۆخە شاراوەکانی زنجیرەیەکی مارکۆڤ",
+     "t": [
+      "لە کانتانگۆدا (Contango) نرخی ئایندەیی دوورتر بەرزترە لە گرێبەستی نزیک و لە بکواردیشن نزمترە. تئۆریی کۆگاکردن (Theory of Storage) ئەم مەودایە یان «بنەما» (Basis) بە سوودی بانکی، تێچووی کۆگا و سوودی چێژوەرگرتن (Convenience Yield) ڕوون دەکاتەوە؛ سوودی چێژوەرگرتن ئەو بەهایەیە کە بەردەستبوونی کاڵای فیزیکی لە کاتی کەمایەتیدا هەیەتی.",
+      "مۆدێلی گۆڕینی دۆخی مارکۆڤ (Markov Regime-Switching) وا دابنێت کە گۆڕاوی چاودێریکراو، بۆ نموونە سپڕدی ئاساییبووی دوو گرێبەستی نزیک، لە یەکێک لە چەند دابەشبوونێک پەیڕەوی دەکات و هەڵبژاردنی دابەشبوونەکە بە «دۆخێکی شاراوە»وە بەستراوەتەوە. دۆخەکان بە ئەگەری گواستنەوەی نەگۆڕ یان گۆڕاو دەگوازرێنەوە. هێمڵتن (1989) ئەم چوارچێوەیەی بۆ مۆدێلکردنی گواستنەوە پچڕپچڕ و هەندێکجارکان ناساند و ئەلگۆریتمێکی بۆ دەرکردنی ئەنجام لە دۆخە نەبینراوەکان و مەزەندەکردنی مۆڵەتەکان بە ڕێبازی زۆرترین ڕاستنمایی پێشکەش کرد.",
+      "دوو دەرچووی مۆدێل بۆ شیکارکار زۆر گرنگن: ئەگەری پاڵاوتوو (Filtered Probability) کە تەنها لە داتاکانی تاوەکو ئەمڕۆ کەڵک وەردەگرێت، و درێژیی چاوەڕوانکراوی هەر دۆخێک کە لە پەیوەندیی 1 ÷ (1 − p) بەدەست دێت؛ p ئەگەری ماوەتەوە لە هەمان دۆخدا.",
+      "«نرخ دوایین ڕستەیە کە بازاڕ دەربارەی داهاتوو دەیڵێت؛ و سبەی هەمیشە قسەیەکی تازەی پێیە بۆ ئەوەی لێی پاشگەز بێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: کۆگا، سوودی چێژوەرگرتن و پەیوەندیی بەستراو بە دۆخ",
+     "t": [
+      "فاما و فڕەنچ (1987) بەڵگەیان دۆزییەوە کە بنەمای گرێبەستە کاڵایییەکان لە کاردانەوە بە سوودی بانکی و وەرزیبوونی سوودی چێژوەرگرتندا دەگۆڕێت؛ ئەوان بۆ 10 کاڵا لە 21 کاڵا توانای پێشبینیکردن و بۆ پێنج کاڵا قەرەبووی مەترسیی گۆڕاو لە کاتدا دۆزییەوە.",
+      "گۆرتۆن، هایاشی و ڕوونوهورست (2013) بە داتای 31 گرێبەستی ئایندەیی و کۆگای فیزیکی لە 1969 تاوەکو 2006 نیشانیان دا کە سوودی چێژوەرگرتن بە زیادبوونی کۆگاکان بە شێوازێکی ناهێڵی کەم دەکاتەوە و بەشێک لە سوودی ڕێبازەکانی بکواردیشن لە هەڵبژاردنی کاڵا کەم‌کۆگاکانەوە سەرچاوە دەگرێت. ئەم ناهێڵییە სწۆلت هە ئەو شتەیە کە مۆدێلێکی دوو دۆخی لە ڕەگرێسۆنی هێڵیی ساده گونجاوتر دەکات.",
+      "عەلیزاده، نۆمیکۆس و پۆلیاسیس (2008) لە کاڵاکانی انرژیدا نیشانیان دا کە پەیوەندیی نرخی نەقد و ئایندەیی بەستراوە بە دۆخ و ڕێژەکانی داپۆشینی مەترسیی بەستراو بە دۆخ، کەمبوونەوەیەکی بەرچاو لە مەترسیی سەبەتەدا دروست دەکەن. ئانگ و بەکارت (2002) یش لە سوودە بانکییەکاندا نیشانیان دا کە مۆدێلەکانی گۆڕینی دۆخ لە دەرەوەی نموونە باشتر لە مۆدێلەکانی یەک دۆخی پێشبینی دەکەن، هەرچەندە هەمیشە گۆشتاورەکانی نموونە بە شێوازێکی باش دووبارە بەرهەم نایەنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە سپڕدی ئاساییبووەوە تاوەکو ئەگەری دۆخ",
+     "t": [
+      "گۆڕاوی چاودێر پێناسە بکەن: سپڕدی ڕێژەیی دوو گرێبەستی نزیک، واتە (F1 − F2) ÷ F2، کە ئەرێنیبوونی بکواردیشن نیشان دەدات. بۆ بەراوردکردن لە نێوان کاڵاکاندا ئەوە ساڵانە بکەن.",
+      "مۆدێلێکی دوو دۆخی مەزەندە بکەن: هەر دۆخێک تێکڕا و ڤارینسی خۆی هەیە و مۆڵەتەکان بە زۆرترین ڕاستنمایی مەزەندە دەکرێن. بۆ کاڵاکانی وەرزی وەک گاز، کاریگەریی وەرزی پێش مۆدێلکردن جیا بکەنەوە، چونکە بەشێک لە گۆڕانکارییەکانی بنەما وەرزین.",
+      "ئەگەرەکانی گواستنەوە بە کۆگاکانەوە ببەستنەوە: چونکە سوودی چێژوەرگرتن بە کۆگاکان بە شێوازێکی ناهێڵی دەگۆڕێت، لادانی کۆگا لە تێکڕای پێنج ساڵە گۆڕاوێکی ڕونکەرەوەی گونجاوە بۆ ئەگەری گواستنەوە.",
+      "تەنها لە ئەگەری پاڵاوتوو بۆ بڕیاردن کەڵک وەربەڕن و بۆ راگەیاندنی گۆڕانی دۆخ ئاستەنگێکی پێشوەختە لە بەرچاو بگرن؛ ئەگەری هێنراوی نەرم (Smoothed) لە داتاکانی ئایندە کەڵک وەردەگرێت و لە پشکنینی مێژووییدا هەڵەی چاو لە ئایندە دروست دەکات.",
+      "دەرچوو بە بەکارهێنانەوە ببەستنەوە: لە داپۆشینی مەترسیدا، ڕێژەی داپۆشین بۆ هەر دۆخێک بە جیا مەزەندە بکەن؛ لە شیکاریی سووددا، سوودی گەڕانەوەی خولانەوەی (Roll Yield) چاوەڕوانکراو لەسەر بنەمای ئەگەری دۆخ کێش بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سپڕدی WTI، مەودای گاز و هەنگاوێکی پاڵاوتووی هێمڵتن",
+     "t": [
+      "هەنگاوی 1، سپڕدی WTI لە 21ی کانوونی یەکەمدا: 81.58 − 81.09 = 0.49 دۆلار؛ بە شێوەی ڕێژەیی 0.49 ÷ 81.09 × 100 = 0.604 کۆنتا لە مانگێکدا و بە شێوەی ساڵانەی ساده 0.604 × 12 = 7.25 کۆنتا. ئەمە بکواردیشنێکی نەرمە.",
+      "هەنگاوی 2، غازی سروشتی: مەودای 0.90 دۆلاری توخمی گرێبەستەکان لە گرێبەستی نزیک بەراورد بە ئاستی 3.97 دۆلار لە هەمان ڕۆژدا یەکسانە بە 0.90 ÷ 3.97 × 100 = 22.7 کۆنتا؛ واتە زستانی نزیک بە توندی گرانتر لە مانگەکانی دواتر نرخ بۆ دانراوە. هاوکات زیادەی کۆگا 219 ÷ 3537 × 100 = 6.2 کۆنتا بەرزترە لە تێکڕای پێنج ساڵە.",
+      "هەنگاوی 3، تایبەتمەندییەکانی مۆدێل بە ئەگەرە خەیاڵییەکان: ئەگەر ئەگەری ماوەتەوە لە بکواردیشن 0.95 و لە کانتانگۆ 0.90 بێت، درێژیی چاوەڕوانکراوی دۆخەکان 1 ÷ (1 − 0.95) = 20 و 1 ÷ (1 − 0.90) = 10 خولە و ئەگەری درێژخایەنی بکواردیشن (1 − 0.90) ÷ ((1 − 0.95) + (1 − 0.90)) = 0.667 دەبێت.",
+      "هەنگاوی 4، پێشبینیی یەک هەنگاویی: ئەگەر ئەگەری پاڵاوتووی دوێنێ بۆ بکواردیشن 0.40 (خەیاڵی) بێت، ئەگەری پێشبینیکراو بۆ ئەمڕۆ 0.40 × 0.95 + 0.60 × 0.10 = 0.44ە.",
+      "هەنگاوی 5، نوێکردنەوە بە داتای ئەمڕۆ: ئەگەر چرپیی سپڕدی 0.604 کۆنتایی لە دۆخی بکواردیشن 0.60 و لە دۆخی کانتانگۆ 0.15 (هەردووکیان خەیاڵی، لە دابەشبوونە مەزەندەکراوەکان) بێت، ئەگەری پاڵاوتوو یەکسانە بە 0.44 × 0.60 ÷ (0.44 × 0.60 + 0.56 × 0.15) = 0.759؛ بەرزتر لە ئاستەنگی 0.7، کەواتە مۆدێلی ئەمڕۆ دۆخی بکواردیشن ڕاگەیاندووە.",
+      "هەنگاوی 6، ڕوونکردنەوە: یەک ڕۆژ داتا ئەگەری لە 0.44ـەوە گەیاندووە بە 0.759؛ ئەم هەستیارییە بەرزە نیشان دەدات بۆچی نابێت بە یەک چاودێریکردن گۆڕانی دۆخ بە یەکجاری بسەلمێنرێت. برێنتیش لە نزمترین ئاستی 82.61 تاوەکو 93.9 دۆلار (93.9 − 82.61) ÷ 82.61 × 100 = 13.7 کۆنتا بەرز بووەتەوە؛ بەرزبوونەوەیەک کە زیاتر لە مەترسیی دابینکردنەوە هاتووە نەک لە گۆڕانی هێواشی کۆگاکان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دور بکەویتەوە",
+     "t": [
+      "هەڵەی چاو لە ئایندە: بەکارهێنانی ئەگەری هێنراوی نەرم لە پشکنینی مێژووییدا، وردبینیی مۆدێل بە شێوازێکی دەستکرد بەرز نیشان دەدات.",
+      "دۆخە ناتەواوەکان: مۆدێل لەوانەیە شۆکێکی تاک، وەک هێرش بۆ سەر تانکەرەکان، وەک دۆخێکی نوێ بناسێت؛ پێش ڕوونکردنەوە، درێژیی چاوەڕوانکراوی دۆخ و سەقامگیریی ئەگەرەکان پشکنین بکەن.",
+      "کاریگەریی خولانەوەی گرێبەست: لە ڕۆژانی بەسەرچوون و گواستنەوەی گرێبەستی نزیکدا، سپڕد بە شێوازێکی میکانیکی دەگۆڕێت؛ داتا دەبێت پێش مەزەندەکردن بۆ ڕێککەوتی بەسەرچوون ڕێک بخورێت.",
+      "نەسەقامگیریی مۆڵەتەکان: وەک ئەوەی بەڵگەکانی سوودی بانکی نیشان دەدەن، باشتربوونی پێشبینی لە دەرەوەی نموونە بە مانای دووبارە بەرهەمهێنانی وردی هەموو تایبەتمەندییەکانی داتا نییە؛ مۆدێلەکە بە شێوازێکی خولییەوە دووبارە مەزەندە بکەنەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپڕدی ڕێژەیی گرێبەستی نزیک و دواترم بە شێوازێکی ڕۆژانە و ساڵانە هەژمار کردووە.",
+    "کاریگەریی وەرز و ڕۆژانی خولانەوەی گرێبەستم لە داتا لابردووە.",
+    "لادانی کۆگا لە تێکڕای پێنج ساڵەم وەک گۆڕاوی ڕونکەرەوە تێکردووە.",
+    "بۆ بڕیاردن تەنها لە ئەگەری پاڵاوتوو کەڵکم وەرگرتووە، نەک هێنراوی نەرم.",
+    "درێژیی چاوەڕوانکراوی هەر دۆخێکم بە 1 ÷ (1 − p) پشکنین کردووە."
+   ],
+   "mistakes": [
+    "ڕوونکردنەوەی یەک ڕۆژی سپڕدی ئەرێنی وەک گۆڕانی یەکجاریی دۆخ.",
+    "بەراوردی ڕاستەوخۆی سپڕدی دۆلاریی کاڵاکان لەگەڵ ئاستی نرخی جیاواز بێ ئاساییکردن.",
+    "گوێپێنەدانی وەرزیبوونی پێکهاتەی کاتیی غازی سروشتی.",
+    "مەزەندەکردنی یەکجارەکیی مۆڵەتەکان و بەکارهێنانی درێژخایەن بێ نوێکردنەوە."
+   ],
+   "terms": [
+    [
+     "Contango / Backwardation",
+     "کانتانگۆ ئەو دۆخەیە کە نرخی ئایندەیی دوورتر لە گرێبەستی نزیک بەرزترە؛ بکواردیشن دۆخی پێچەوانەیەتی."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی چێژوەرگرتن؛ بەهای بەدەستەوەبوونی کاڵای فیزیکی کە بە کەمبوونی کۆگاکان بە شێوازێکی ناهێڵی بەرز دەبێتەوە."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری پاڵاوتوو؛ ئەگەری بوون لە هەر دۆخێکدا بە بەکارهێنانی داتاکانی تاوەکو ساتی ئێستا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2157,5 +2333,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:21+00:00"
+  }
  }
 }

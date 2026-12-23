@@ -355,6 +355,174 @@
      "پذیرش طرف مقابل معامله‌گران عجول در ازای صرف بازده."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean-reversion strategies in low-beta stocks during low-volatility regimes",
+   "dek": "Understand how short-term price reversal in low-beta stocks changes with the market volatility regime, why liquidity provision returns shrink during periods of low VIX, and how to construct a residual reversal signal step-by-step while accounting for transaction costs.",
+   "sections": [
+    {
+     "h": "Context: VIX pullback from 26 to 17 and the 5.22% weekly gain of the S&P 500",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, 2026, jumping 26.5% in a single day; that close was at the 93.8th percentile of the past year, while the 12-month average is about 18.5. However, on December 21, the VIX reached 17.0, and the S&P 500 grew by 5.22% in one week, closing at 7349.16. The market moved from a high-volatility regime to a low-volatility regime in less than two weeks.",
+      "Simultaneously, low-volatility funds are back in the spotlight. The SPLV fund selects the 100 S&P 500 stocks with the lowest realized volatility; a Zacks report noted a 27% weight for the utilities sector in one such portfolio and nearly 31% for information technology in another. This means low-volatility portfolios have a hidden industrial bias."
+     ]
+    },
+    {
+     "h": "Concept: Short-term reversal as liquidity provision, combined with the low-beta anomaly",
+     "t": [
+      "Short-term reversal means that a stock that has fallen excessively over a week or a month will recover part of that loss in the subsequent period. The modern interpretation is that the buyer of the losing stock is effectively providing liquidity to an impatient seller, and the return is the reward for this service.",
+      "The low-beta anomaly is the second layer: low-beta and low-volatility stocks have historically delivered better risk-adjusted returns than high-beta stocks, contrary to the predictions of basic models. Combining these two creates a strategy that trades short-term deviations from expected returns on low-beta stocks.",
+      "The core question is the regime: if the return on liquidity provision changes with market volatility, what return and cost does this strategy face in a low-volatility regime?",
+      "“An efficient market is not one that never errs; it is one that quickly finds the cheap mistakes.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Reliable reversal, but dependent on regime and cost",
+     "t": [
+      "Jegadeesh (1990) in the Journal of Finance documented significant negative serial correlation in monthly returns; the abnormal return difference between the two extreme deciles from 1934 to 1987 was 2.49% per month. Lehmann (1990) in the Quarterly Journal of Economics showed significant one-week reversals for winners and losers and found the profit sustainable with reasonable transaction costs.",
+      "Nagel (2012) in the Review of Financial Studies identified the returns of reversal strategies as a substitute for liquidity provision returns and showed that this return is highly volatile and predictable by the VIX: expected returns and conditional Sharpe ratios increase sharply as the VIX rises. The inverse result for a low-volatility regime is a smaller return.",
+      "On the beta side, Frazzini and Pedersen (2014) showed that the BAB factor has a positive and significant risk-adjusted return, but its return is low when funding constraints tighten. Blitz and van Vliet (2007) reported a 12% annual alpha gap between global low-volatility and high-volatility portfolios. Novy-Marx and Velikov's critique shows that transaction costs reduce BAB profitability by nearly 60%, and market volatility explains 47% of its time-series variation."
+     ]
+    },
+    {
+     "h": "Analytical framework: Residual reversal signal conditional on regime",
+     "t": [
+      "Regime definition: Compare the VIX to its 12-month average, approximately 18.5; below that is a low-volatility regime.",
+      "Stock universe: Select low-beta stocks, and because low-volatility portfolios have industrial concentration, measure reversal within each industry so the signal is not contaminated by industrial rotation.",
+      "Signal: Residual return equals stock return minus (beta multiplied by market return); divide this by the historical residual standard deviation to obtain a standardized score.",
+      "Execution condition: In a low-volatility regime, tighten the entry threshold and reduce volume, as liquidity provision returns are lower while transaction costs remain constant."
+     ]
+    },
+    {
+     "h": "Example using today's data: Reversal score of a hypothetical low-beta stock",
+     "t": [
+      "Step 1, Regime: The ratio of the current VIX to the 12-month average is 0.919; thus, by definition, the market is in a low-volatility regime.",
+      "Step 2, Expected return: Consider a hypothetical stock with a beta of 0.6. With a 5.22% weekly growth in the S&P 500, its expected weekly return is 3.132%.",
+      "Step 3, Residual return and score: If the actual return of this stock in that same week was -1.5% (hypothetical), the residual return is -4.632%. With a hypothetical weekly standard deviation of 2%, the standardized score is -2.32.",
+      "Step 4, Regime-dependent threshold: Assume your rule in a high-volatility regime is a threshold of -2 and in a low-volatility regime is -2.5 (hypothetical). The score of -2.32 passes the high-volatility regime threshold, but the signal is not valid in the current regime.",
+      "Step 5, Cost: If the hypothetical gross expected reversal is 0.5% and the round-trip cost is 0.2%, the net remains 0.3%; meaning costs consume 40% of the gross return. This same calculation in a low-volatility regime, where the gross return is smaller, narrows the margin further."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Regimes change quickly: The VIX reached 17.0 from 26 in less than two weeks in December. The regime rule must be written in advance and reviewed with every daily close.",
+      "Low-volatility portfolios have industrial concentration; the 27% share of utilities in a sample portfolio shows that part of the \"reversal\" may be the collective movement of an industry to interest rates, not a stock mispricing error.",
+      "Do not expect the gross returns of classic papers without deducting transaction costs and market impact. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have defined the volatility regime with a written, pre-determined rule.",
+    "I have calculated the residual return after deducting the effect of beta and industry.",
+    "I have defined the entry threshold separately for each regime.",
+    "I have deducted the round-trip cost from the expected return.",
+    "I have checked the industrial concentration of the low-beta portfolio."
+   ],
+   "mistakes": [
+    "Equating reversal returns in high-volatility and low-volatility regimes.",
+    "Using raw returns instead of residual returns.",
+    "Ignoring transaction costs in a high-turnover strategy.",
+    "Confusing industrial movement with individual stock pricing error."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "The tendency of short-term losers and winners to recover part of the movement in the subsequent period."
+    ],
+    [
+     "Betting Against Beta (BAB)",
+     "A factor that buys leveraged low-beta stocks and sells high-beta stocks."
+    ],
+    [
+     "Liquidity Provision",
+     "Accepting the counterparty of impatient traders in exchange for a return premium."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سترانژییەکانی گەڕانەوە بۆ ناوەند لە پشکەکاندا لەگەڵ بێتای نزمدا لە ڕێژیمە کەم‌نوسانەکاندا",
+   "dek": "تێبگەن کە چۆن گەڕانەوەی کورتخایەنی نرخ لە پشکە بێتانووزمەکاندا لەگەڵ ڕێژیمی نوسانی بازاڕدا دەگۆڕێت، بۆچی سوودی دابینکردنی شلەسۆیی لە ماوەکانی VIXی نزمدا بچووک دەبێتەوە و چۆن دەکرێت ئاماژەیەکی گەڕانەوەی پاشماوەیی بە هەنگاو بە هەنگاو و بە ڕەچاوکردنی تێچووی مامەڵە دروست بکرێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: گەڕانەوەی VIX لە 26 بۆ 17 و گەشەی 5.22 لە سەدی هەفتانەی S&P 500",
+     "t": [
+      "پێوەرەی VIX لە 10ی کانوونی یەکەمی 2026 نزیکەی 26 یەکە داخرا و لە یەک ڕۆژدا 26.5 لە سەد بازی دا؛ ئەو داخستنە لە سەدکی 93.8ی ساڵی ڕابردوودا بوو، لە کاتێکدا میانگینی 12 مانگە نزیکەی 18.5 یەکە. بەڵام لە 21ی کانوونی یەکەمدا VIX گەیشتە 17.0 یەکە و S&P 500 بە داخستنی 7349.16 یەکە، 5.22 لە سەد لە هەفتەیەکدا گەشەی کرد. بازاڕ لە ماوەی کەمتر لە دوو هەفتەدا لە ڕێژیمی پرنوسانەوە گواستەوە بۆ ڕێژیمی کەم‌نوسان.",
+      "هاوکات، سندوقە کەم‌نوسانەکان دیسانەوە لە چەقی سەرنجداندا دەن. سندوقی SPLV سەد پشکی S&P 500 کە کەمترین نوسانی وەدیهاتوویان هەیە هەڵدەبژێرێت؛ ڕاپۆرتی زێکس پشکی پیشەسازی ئاو و کارەبا لە یەکێک لەم سەبەتانەدا 27 لە سەد و پشکی تەکنەلۆژیای زانیاری لە سەبەتەیەکی تردا نزیکەی 31 لە سەد ناوەبردووە. واتە سەبەتە کەم‌نوسانەکان، هەڵبژاردەیەکی پیشەسازیی شاراوەیان هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: گەڕانەوەی کورتخایەن وەک دابینکردنی شلەسۆیی، لەگەڵ تێکەڵاویی نائاسایی بێتای نزمدا",
+     "t": [
+      "گەڕانەوە بۆ ناوەندی کورتخایەن (Short-Term Reversal) واتە ئەو پشکەی کە لە هەفتەیەکدا یان مانگێکدا زیاتر لە پێویست داکەوتووە، لە ماوەی داهاتوودا بەشێک لە داکەوتووییەکە قەرەبوو بکاتەوە. مانا هاوچەرخەکەی ئەوەیە کە کڕیاری پشکی دۆڕاو لە ڕاستیدا شلەسۆیی بە فرۆشیاری پەلەکەر دەدات و سوودەکەی پاداشتی همین خزمەتگوزارییەیە.",
+      "نائاسایی ببوونی بێتای نزم (Low-Beta Anomaly) توێخی دووەمە: پشکە بێتانووزم و کەم‌نوسانەکان لە درێژماوەدا سوودی ڕێکخراو لەگەڵ مەترسیی باشتر لە پشکە پربتاکان هەبووە، پێچەوانەی پێشبینیی مۆدێلە بنەڕەتییەکان. تێکەڵکردنی ئەم دووانە، سترانژییەک دروست دەکات کە لەسەر پشکە کەم‌نوسانەکان، لادانە کورتخایەنەکان لە سوودی چاوەڕوانکراو مامەڵە دەکات.",
+      "پرسیاری سەرەکیی ڕێژیم ئەوەیە: ئەگەر سوودی دابینکردنی شلەسۆیی لەگەڵ نوسانی بازاڕدا بگۆڕێت، ئایا هەر ئەم سترانژییە لە ڕێژیمی کەم‌نوساندا رووبەڕووی چ سوودێک و چ تێچوویەک دەبێتەوە؟",
+      "«بازاڕی کارا ئەوە نییە کە هەڵە نەکات؛ ئەوەیە کە هەڵەی هەرزان زوو بدۆزێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: گەڕانەوەی جێگەی متمانە، بەڵام بەستراوە بە ڕێژیم و تێچوونەوە",
+     "t": [
+      "جەگدیش (1990) لە Journal of Finance پەیوەندییەکی پەیتاپەیتی نەرێنی و زۆر ماناوەرداری سوودە مانگەکان بە بەڵگە کرد؛ جیاوازیی سوودی نامۆیی دوو دەهەکە توندڕەوەکە لە ماوەی 1934 تا 1987 یەکسان بوو بە 2.49 لە سەد لە مانگێکدا. لێمان (1990) لە Quarterly Journal of Economics گەڕانەوە بەرچاوەکانی براوەکان و دۆڕاوەکانی هەفتەیەکی پیشانی دا و سوودەکەی بە ئاستێکی گونجاوی تێچووی مامەڵە بەردەوام دۆزییەوە.",
+      "ناگڵ (2012) لە Review of Financial Studies سوودی سترانژییەکانی گەڕانەوەی بە جێگرەوەی سوودی دابینکردنی شلەسۆیی زانی و پیشانی دا کە ئەم سوودە بە توندی گۆڕاوە و بە VIX پێشبینیکراوە: سوودی چاوەڕوانکراو و ڕێژەی شارپی مەرجی بەرزبوونەوەی VIX بە توندی بەرز دەبێتەوە. ئەنجامی پێچەوانە بۆ ڕێژیمی کەم‌نوسان، سوودی بچووکترە.",
+      "لە لای بێتاوە، فازینی و پیدرسن (2014) پیشانییان دا کە فاکتەری BAB سوودی ڕێکخراو لەگەڵ مەترسیی ئەرێنی و ماناوەرداری هەیە، بەڵام کاتێک سنووردارکردنەکانی دابینکردنی دارایی تەسک دەبنەوە سوودەکەی نزمە. بلێتز و ڤەن‌ولیت (2007) کەلێنی ئالفای ساڵانەی سەبەتە کەم‌نوسان و پرنوسانە جیهانییەکانیان 12 لە سەد ڕاگەیاند. رەخنەی نۆڤی‌مارکس و ڤەلیکۆڤ دەردەخات کە تێچووی مامەڵەی قازانجی BAB نزیکەی 60 لە سەد کەم دەکاتەوە و نوسانی بازاڕ 47 لە سەدی گۆڕانکارییە کاتییەکانی روون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ئاماژەی گەڕانەوەی پاشماوەیی بە مەرجی ڕێژیم",
+     "t": [
+      "پێناسەی ڕێژیم: VIX لەگەڵ میانگینی 12 مانگەیدا، نزیکەی 18.5 یەکە، بەراورد بکەن؛ نزمتر لەو ڕێژیمی کەم‌نوسانە.",
+      "کۆمەڵگەی پشکەکان: پشکەکان بە بێتای نزم هەڵبژێرن و چونکە سەبەتە کەم‌نوسانەکان چڕبوونەوەی پیشەسازییان هەیە، گەڕانەوە لە ناو هەر پیشەسازییەکدا هەڵسەنگێنن بۆ ئەوەی ئاماژەکە بە سووڕانەوەی پیشەسازی پیس نەبێت.",
+      "ئاماژە: سوودی پاشماوەیی یەکسانە بە سوودی پشک کەمکراوە لە بێتا لێکدراو لە سوودی بازاڕ؛ ئەو دابەشی لادانی پێوەری مێژوویی پاشماوەیی بکەن بۆ ئەوەی خاڵی پێوەر بەدەست بێت.",
+      "مەرجی جێبەجێکردن: لە ڕێژیمی کەم‌نوساندا، ئاستانەی چوونەژوورەوە توندتر و قەبارە بچووکتر بکەن، چونکە سوودی دابینکردنی شلەسۆیی کەمترە بەڵام تێچووی مامەڵە جێگیر دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خاڵی گەڕانەوەی پشکێکی بێتانووزمی مەعریفی",
+     "t": [
+      "هەنگاوی 1، ڕێژیم: ڕێژەی VIXی ئێستا بۆ میانگینی 12 مانگە یەکسانە بە 0.919؛ کەواتە بەپێی پێناسە، بازاڕ لە ڕێژیمی کەم‌نوساندایە.",
+      "هەنگاوی 2، سوودی چاوەڕوانکراو: پشکێکی مەعریفی بە بێتای 0.6 لەبەر چاو بگرن. لەگەڵ گەشەی هەفتانەی 5.22 لە سەدی S&P 500، سوودی چاوەڕوانکراوی هەفتانەی یەکسانە بە 3.132 لە سەد.",
+      "هەنگاوی 3، سوودی پاشماوەیی و خاڵ: ئەگەر سوودی ڕاستەقینەی ئەم پشکە لە هەفتەی خۆیدا −1.5 لە سەد بووبێت (مەعریفی)، سوودی پاشماوەیی یەکسانە بە −4.632 لە سەد. بە لادانی پێوەری هەفتانەی مەعریفی 2 لە سەد، خاڵی پێوەر −2.32یە.",
+      "هەنگاوی 4، ئاستانەی بەستراوە بە ڕێژیم: وا دابنێن بنەمای ئێوە لە ڕێژیمی پرنوساندا ئاستانەی −2 و لە ڕێژیمی کەم‌نوساندا ئاستانەی −2.5 بێت (مەعریفی). خاڵی −2.32 لە ئاستانەی ڕێژیمی پرنوسان تێپەڕ دەبێت، بەڵام لە ڕێژیمی ئێستادا ئاماژەکە جێگەی متمانە نییە.",
+      "هەنگاوی 5، تێچوون: ئەگەر گەڕانەوەی چاوەڕوانکراوی ناخالیسی مەعریفی 0.5 لە سەد و تێچووی چوونوکاتەوە 0.2 لە سەد بێت، خاوێن 0.3 لە سەد دەمێنێتەوە؛ واتە تێچوون 40 لە سەدی سوودی ناخالص دەبات. هەمەم حیساب لە ڕێژیمی کەم‌نوساندا، کە سوودی ناخالص بچووکترە، پەراوێزەکە تەسکتر دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "ڕێژیمەکان خێرا دەگۆڕێن: VIX لە کانوونی یەکەمدا لە کەمتر لە دوو هەفتەدا لە 26ەوە گەیشتە 17.0. بنەمای ڕێژیم دەبێت لە پێشەوە نووسراو بێت و بە هەر داخستنێکی ڕۆژانە پێداچوونەوەی بۆ بکرێت.",
+      "سەبەتە کەم‌نوسانەکان چڕبوونەوەی پیشەسازییان هەیە؛ پشکی 27 لە سەدی ئاو و کارەبا لە سەبەتەیەکی نموونەیدا دەردەخات کە بەشێک لە «گەڕانەوە» ڕەنگە جووڵەی کۆمەڵەی پیشەسازییەک بێت بۆ سەر ڕێژەی سوود، نەک هەڵەی نرخدانانی پشک.",
+      "سوودە ناخالصەکانی وتارە کلاسیکییەکان بێ کەمکردنەوەی تێچووی مامەڵە و کاریگەریی نرخی نەکەنە پێوەری چاوەڕوانی. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژیمی نوسانم بە بنەمای نووسراو و لەپێشدا دیاریکراو دیاری کردووە.",
+    "سوودی پاشماوەیی دوای کەمکردنەوەی کاریگەریی بێتا و پیشەسازی حیساب کردووە.",
+    "ئاستانەی چوونەژوورەوەم بۆ هەر ڕێژیمێک بە جیا پێناسە کردووە.",
+    "تێچووی چوونوکاتەوەم لە سوودی چاوەڕوانکراو کەم کردووەتەوە.",
+    "چڕبوونەوەی پیشەسازیی سەبەتەی بێتانووزمم پشکنیوە."
+   ],
+   "mistakes": [
+    "یەکگرتوو گرتنی سوودی گەڕانەوە لە ڕێژیمی پرنوسان و کەم‌نوساندا.",
+    "بەکارهێنانی سوودی خام لە جیاتی سوودی پاشماوەیی.",
+    "پشتگوێخستنی تێچووی مامەڵە لە سترانژیی پرگەڕانەوەدا.",
+    "تێکەڵکردنی جووڵەی پیشەسازی لەگەڵ هەڵەی نرخی پشکی تاکەکەسی."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "ئارەزووی دۆراوەکان و براوە کورتخایەنەکان بۆ قەرەبووکردنەوەی بەشێک لە جووڵەکە لە ماوەی داهاتوودا."
+    ],
+    [
+     "Betting Against Beta (BAB)",
+     "ئەو فاکتەرەی کە پشکە بێتانووزمە قەرزبەرەکان دەکڕێت و پشکە پربتاکان دەفرۆشێت."
+    ],
+    [
+     "Liquidity Provision",
+     "قبووڵکردنی لایەنی بەرامبەری مامەڵەکارە پەلەکەرەکان لە بەرانبەر پاداشتی سووددا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1558,5 +1726,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:57:46+00:00"
+  }
  }
 }

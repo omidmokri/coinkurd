@@ -415,6 +415,95 @@
      "حساسیت بازده کل سبد به عملکرد تعداد اندکی از اجزا یا یک عامل مشترک."
     ]
    ]
+  },
+  "en": {
+   "title": "Concentration Risk Modeling in Passive Index-Based Portfolios",
+   "dek": "Learn how to quantify the concentration risk of a market-cap-weighted index fund using the Herfindahl-Hirschman Index (HHI) and the \"effective number of holdings,\" and understand through December 2026 data how many independent stocks a 500-stock portfolio actually represents.",
+   "sections": [
+    {
+     "h": "Context: The Flood of Flows into Mega-Caps and the Week Tech Dragged the Index Down",
+     "t": [
+      "In 2026, approximately 2 trillion USD flowed into US exchange-traded funds, nearly 40 percent higher than the 2025 level; equity fund inflows accounted for about 1.3 trillion USD. The key point for the concentration discussion is that for every 1 USD flowing into small-cap funds, 41 USD went to large-cap funds, and technology funds attracted a record of about 91 billion USD.",
+      "The impact of this flow was witnessed in the week of December 7-11: the technology sector (XLK) dropped 6.60 percent in a single week and the S&P 500 closed down 3.16 percent at 7066.17, while the VIX volatility index rose to 23.25. In other words, the decline of a single sector dragged down a large portion of the entire index.",
+      "Data from the website shows that the S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48 percent; over the same period, the Nasdaq 100 gained 11.51 percent and the Russell 2000 grew by only 7.49 percent. The 4.02 percentage point gap between the one-year returns of the Nasdaq 100 and the Russell 2000 illustrates the outperformance of larger-cap stocks."
+     ]
+    },
+    {
+     "h": "Concept: Why \"500 Stocks\" Does Not Necessarily Mean 500-Stock Diversification",
+     "t": [
+      "In a passive market-cap-weighted fund, the weight of each stock is proportional to its market capitalization. Therefore, as a few companies grow larger, the portfolio concentrates toward them without any active decision. Concentration risk refers to the sensitivity of total portfolio returns to the fortunes of a small number of its constituents.",
+      "The standard metric for this phenomenon is the Herfindahl-Hirschman Index (HHI): the sum of squared weights. If weights are expressed in percentage terms, HHI ranges between zero and the product of 100 by 100. Its inverse, namely the product of 100 by 100 divided by HHI, is the \"effective number of holdings\": the number of stocks that, if held in equal weights, would produce the exact same level of concentration.",
+      "By May 2026, the ten largest companies accounted for a record 41 percent of the S&P 500 market capitalization; 14 percentage points higher than the peak of the dot-com bubble. Simply put, out of every dollar entering an S&P 500 fund, about 41 cents goes directly to 10 companies and about 35 cents goes solely to the Magnificent 7 group."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Return Skewness, Estimation Error, and the Impact of Funds Themselves",
+     "t": [
+      "Bessembinder showed that most stocks present in the CRSP database since 1926 have had buy-and-hold returns lower than one-month Treasury bills, and only the top 4 percent of companies explain all net wealth creation in the US market. This positive skewness is the primary reason for the natural concentration of market-cap-weighted indices: big winners receive big weights.",
+      "DeMiguel, Garlappi, and Uppal, in comparing 14 optimization models across seven datasets, found that none consistently outperforms the equal-weight (1/N) rule, because estimation error destroys the gains from optimal diversification; for a portfolio with 25 assets, approximately 3000 months of data are required for the mean-variance model to outperform 1/N. The takeaway for concentration risk: the equal-weight benchmark is a credible standard for measuring index portfolio deviation.",
+      "Ben-David, Franzoni, and Moussawi showed that stocks with higher exchange-traded fund ownership exhibit significantly higher volatility and earn up to 56 basis points per month in risk premium. In other words, passive flows themselves can amplify the risk of large-cap stocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Concentration Measurement",
+     "t": [
+      "The first layer, weighting concentration: calculate the share of the top 10 companies, the HHI, and the effective number of holdings. Barclays data shows that the 10 largest stocks account for about 32 percent of earnings and over 41 percent of the index market capitalization; the gap between these two figures indicates that weight concentration is outpacing earnings share.",
+      "The second layer, factor concentration: a high sector concentration (e.g., technology) means that seemingly independent stocks react to a common factor; the true effective number is even lower than the HHI figure.",
+      "The third layer, scenario stress testing: multiply the hypothetical drop of the concentrated portfolio by its weight to obtain its share of the total index decline and compare it with the actual decline during volatile weeks.",
+      "Comparison with equal weighting: the ratio of the largest stock's weight to the 1/N weight shows how many times more dependent a cap-weighted portfolio is on a single name compared to simple diversification."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Effective Number of Holdings in the S&P 500",
+     "t": [
+      "Step 1, the top three weights: at the end of 2025, NVIDIA's weight was 7.17 percent, Alphabet's 6.39 percent, and Apple's 5.86 percent; the sum of these three is 19.42 percent and their contribution to HHI is 126.58.",
+      "Step 2, the next seven stocks: with a 41 percent share for the top 10 stocks, 21.58 percent remains for the other seven stocks; assuming the simplifying assumption of equal weighting, each has a weight of about 3.08 percent and this group's contribution to HHI is 66.53.",
+      "Step 3, the rest of the index: distribute the remaining 59 percent evenly among 490 stocks based on a hypothetical 500-member assumption; this group's contribution to HHI is only 7.10.",
+      "Step 4, HHI and effective number: the total HHI is 200.21 and the effective number of holdings is approximately 49.9; meaning that in terms of weight concentration, this portfolio behaves like a portfolio with about fifty equal-weighted stocks, not several hundred stocks.",
+      "Step 5, ratio to equal weight: in a 1/N portfolio with 500 hypothetical members, each stock's weight is 0.2 percent; NVIDIA's 7.17 percent weight is 35.85 times this amount.",
+      "Step 6, stress test: if the 10 largest stocks decline by the tech sector's weekly drop of 6.60 percent and the rest of the index remains unchanged, the index falls by 2.71 percent; this figure represents 85.8 percent of the actual 3.16 percent drop that week. In a hypothetical portfolio valued at 10,000 USD, 4,100 USD is exposed to these exact 10 names."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Assuming equal weighting for the second seven stocks and the other 490 stocks is a simplification; the actual weight distribution is more asymmetrical and pushes the true HHI slightly higher. The Step 1 weights pertain to the end of 2025 and should be replaced with the fund's updated holdings list.",
+      "High concentration does not necessarily imply lower returns; according to Bessembinder's findings, market wealth creation has always been concentrated in a minority of companies. The error is ignoring this concentration, not its existence.",
+      "The Step 6 stress test also assumes zero correlation between the top 10 stocks and the rest of the market; during actual drawdowns, correlations increase and the total decline can exceed this estimate. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Extract the share of the top 10 stocks and the weight of the largest stock from the fund's updated asset list.",
+    "Calculate HHI using the sum of squared percentage weights and the effective number of holdings by dividing the product of 100 by 100 by HHI.",
+    "Evaluate the share of a dominant sector (such as technology) separately to uncover hidden factor concentration.",
+    "Run at least one scenario stress test using the actual drawdown of a volatile week.",
+    "Compare the weight of the largest stock with the 1/N benchmark weight."
+   ],
+   "mistakes": [
+    "Equating the number of index constituents with the true degree of portfolio diversification.",
+    "Ignoring overlap: holding both an S&P 500 fund and a Nasdaq 100 fund doubles concentration rather than diversifying it.",
+    "Relying on outdated weights; concentration in market-cap-weighted indices is dynamic and changes with every rally.",
+    "Assuming constant correlation in stress testing; correlations spike during crises."
+   ],
+   "terms": [
+    [
+     "Herfindahl–Hirschman Index (HHI)",
+     "The sum of squared weights of portfolio constituents; the larger it is, the more concentrated the portfolio."
+    ],
+    [
+     "Effective Number of Holdings",
+     "The number of equal-weighted stocks that would produce the same HHI; the inverse of HHI."
+    ],
+    [
+     "Cap-Weighted Index",
+     "An index that sets each constituent's weight proportional to its market capitalization."
+    ],
+    [
+     "Concentration Risk",
+     "The sensitivity of total portfolio returns to the performance of a small number of constituents or a common factor."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2131,5 +2220,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:13+00:00"
+  }
  }
 }

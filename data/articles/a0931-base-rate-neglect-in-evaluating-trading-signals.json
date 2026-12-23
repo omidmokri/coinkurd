@@ -349,6 +349,168 @@
      "استفادهٔ مکرر از یک مجموعه داده برای انتخاب مدل، که نتایج خوب را ممکن است صرفاً حاصل شانس کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Neglecting the Base Rate in Evaluating Trading Signals",
+   "dek": "Understand why a trading signal with a \"70 percent accuracy\" may in practice be wrong more often than right, and how to use Bayes' Rule and the base rate to calculate the true probability of a signal's success step by step.",
+   "sections": [
+    {
+     "h": "Context: The Nasdaq 100 \"Death Cross\" and Signal Hype",
+     "t": [
+      "24/7 Wall St reported on December 15, 2026, that the Nasdaq 100, closing at 25,951.63 units, was only about 6 units above its 200-day moving average, and the gap between the two moving averages had narrowed from about 623 units on December 3 to about 451 units on December 7; meaning the index was on the verge of a \"Death Cross\". A signal frequently accompanied by sensationalist headlines.",
+      "However, the market took a different path: according to site data, the Nasdaq 100 closed at 27,897.92 on December 21, posting a weekly gain of 7.5 percent. The VIX fear index, which was around 26 on December 10 and sat at the 93.8th percentile of the past year, also returned to 17.0."
+     ]
+    },
+    {
+     "h": "Concept: Base Rate, Signal Accuracy, and Posterior Probability",
+     "t": [
+      "The base rate is the prior frequency of an event; for example, what percentage of all periods actually end in a major decline. Signal accuracy has two components: the true positive rate (sensitivity) and the false positive rate. A trader's real question is the \"probability of a decline given the signal,\" which is derived from combining all three using Bayes' Rule.",
+      "Base-rate neglect means the mind relies on specific, \"representative\" evidence while discarding the prior probability. Tversky and Kahneman called this \"insensitivity to prior probabilities of outcomes.\" In trading, its familiar form is: \"This pattern was seen before a crash previously, so a crash is coming now,\" without asking how many times this exact pattern appeared without a crash."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Engineer-Lawyer Experiment to the Replication Crisis",
+     "t": [
+      "Tversky and Kahneman (1974, Science) gave two groups the same description of individuals; one group was told the sample consisted of 70 engineers and 30 lawyers, and the other of 30 engineers and 70 lawyers. Subjects in both conditions reported \"essentially the same probabilities\"; a clear violation of Bayes' Rule. Interestingly, when no specific evidence was given, the prior probability was used correctly.",
+      "Ioannidis (2005, PLOS Medicine) extended this logic to scientific research: the positive predictive value (PPV) of a finding depends on the statistical power, the pre-study odds of true to non-true relationships (R), and the type I error rate (α), and a finding is more likely true than false only when the product of power and R is greater than α. The smaller the effects and the greater the number of tests, the lower the probability of truth.",
+      "In finance, Harvey, Liu, and Zhou (2016, Review of Financial Studies) showed that hundreds of factors have been tested to explain returns and a new factor should have a t-statistic greater than 3.0; in their view, most claimed findings are likely false. Harvey and Liu (2015) also deemed the common \"halving\" adjustment of the Sharpe ratio incorrect, because the necessary adjustment for multiple testing is non-linear, and in one example, using the BHY method yielded a adjusted Sharpe ratio of 0.438 and a 52.0 percent reduction. White (2000, Econometrica) also warned that repeated use of a single time series can make good results merely the product of luck."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Numbers Before Trusting Any Signal",
+     "t": [
+      "Base Rate: Across the entire sample, what percentage of the time has the target event (e.g., a specific decline over a specific horizon) occurred, with or without the signal?",
+      "Sensitivity and False Positive: Out of actual events, what percentage did the signal indicate prior to occurrence, and during periods without events, how many times did it trigger falsely? The precise definition of the signal itself also matters; StockCharts reminds us that crossovers sometimes fail to follow through.",
+      "Posterior Probability: Calculate using Bayes' Rule or Ioannidis's PPV formula and test the condition \"power multiplied by R is greater than α.\"",
+      "Number of Tests: If you have tried dozens of indicators and parameters, raise the significance threshold; Harvey et al. suggest a t-statistic above 3.0."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: How Reliable Is a 70 Percent Signal?",
+     "t": [
+      "Step 1, Reported Evidence: 24/7 Wall St reviewed four Nasdaq 100 death crosses. Only after the March 2, 2022 crossover did the index suffer a 13.7 percent loss a year later; in the other three cases, it was higher one year later (17.5, 54.0, and 40.1 percent). The share of the one-year downward outcome in this small sample is 25 percent, and a sample of 4 is insufficient for any statistical conclusion.",
+      "Step 2, Bayes' Rule with Hypothetical Numbers: Assume the base rate of a major decline is 20 percent, signal sensitivity is 70 percent, and the false positive rate is 30 percent (all hypothetical). The share of \"true signals\" out of all periods is 0.14 and the share of \"false signals\" is 0.24; thus, the probability of a decline given the signal is 0.368 or about 36.8 percent, not 70 percent.",
+      "Step 3, The Same Result Using Ioannidis's Formula: The pre-study odds R is 0.25. The numerator becomes 0.175 and the denominator 0.475, and the PPV is again 0.368. Because 0.175 is smaller than α (0.30), this signal is more likely to be wrong than right according to Ioannidis's condition.",
+      "Step 4, Actual Market Path: The Nasdaq 100 moved from 25,951.63 on December 14 to 27,897.92 on December 21, representing a gain of about 7.50 percent; the same 7.5 percent weekly growth from the site's data. The signal that seemed definitive was not confirmed in this sample, at least in the short term."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "A signal's sensitivity and false positive rates are optimistic if derived from the same data on which the signal was optimized; this is the data snooping hazard described by White.",
+      "The base rate is not static and changes with the market regime; small historical samples like the four reported death crosses do not provide a reliable estimate of it.",
+      "The calculations in this article are for educating on probability logic and make no claims about the future direction of any index. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the base rate of the target event across the entire sample, independently of the signal.",
+    "I have evaluated sensitivity and the false positive rate separately and on out-of-sample data.",
+    "I have calculated the posterior probability using Bayes' Rule, not intuition.",
+    "I have logged the number of tested indicators and parameters and adjusted the significance threshold upward accordingly.",
+    "I have examined the sample size of historical events prior to drawing any conclusions."
+   ],
+   "mistakes": [
+    "Equating \"signal accuracy\" with the \"probability of success given the signal.\"",
+    "Relying on a few prominent historical examples while ignoring cases without consequences.",
+    "Testing dozens of indicators and reporting only the best result.",
+    "Extrapolating the base rate of one market regime to a completely different regime."
+   ],
+   "terms": [
+    [
+     "Base Rate",
+     "The prior frequency of an event in the total population, prior to observing any specific evidence."
+    ],
+    [
+     "Positive Predictive Value (PPV)",
+     "The probability that a positive result is true, which depends on statistical power, pre-study odds, and the type I error rate."
+    ],
+    [
+     "Data Snooping",
+     "Repeated use of a dataset for model selection, which can make good results merely the product of luck."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فەرامۆشکردنی ڕێژەی بنەڕەتی لە هەڵسەنگاندنی ئاماژەکانی بازرگانیکردن",
+   "dek": "تێبگە بۆچی ئاماژەیەکی بازرگانیکردن بە «وردبینی 70 لەسەد» لە کرداردا لەوەی ڕاست بێت، زیاتر هەڵەیە، و چۆن بە یاسای بەیێز و ڕێژەی بنەڕەتی، ئەگەری ڕاستەقینەی سەرکەوتنی ئاماژەیەک بە هەنگاو بە هەنگاو هەژمار بکەیت.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: «پەڕینەوەی مەرگ»-ی ناسداک 100 و جۆشوخرۆشی ئاماژەکان",
+     "t": [
+      "24/7 Wall St لە 15ی کانوونی یەکەمی 2026 ڕایگەیاند ناسداک 100 بە داخستنی لە 25,951.63 خاڵ تەنیا نزیکەی 6 خاڵ لە سەرووی تێکڕای دووسەد ڕۆژەوەیە و مەودای نێوان دوو تێکڕاکە لە نزیکەی 623 خاڵ لە 3ی کانوونی یەکەم بۆ نزیکەی 451 خاڵ لە 7ی کانوونی یەکەم کەمی کردووە؛ واتە پشکەکە لە ئاستی «پەڕینەوەی مەرگ» (Death Cross) بوو. ئاماژەیەک کە زۆرجار لەگەڵ سەردێڕە جۆشوخرۆشەکاندا دێت.",
+      "بەڵام بازاڕ ڕێگەیەکی تری گرتەبەر: بەپێی داتاکانی ماڵپەڕەکە، ناسداک 100 لە 21ی کانوونی یەکەم لەسەر 27897.92 داخرا و گەشەی هەفتانەی 7.5 لەسەدی هەبوو. پشکی ترس VIXیش کە لە 10ی کانوونی یەکەم نزیکەی 26 بوو و لە سەدەی 93.8ی ساڵی ڕابردوو بوو، گەڕایەوە بۆ 17.0."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی بنەڕەتی، وردبینی ئاماژە و ئەگەری پاشین",
+     "t": [
+      "ڕێژەی بنەڕەتی (Base Rate) فرەیی پێشینەی ڕووداوێکە؛ بۆ نموونە چەند لەسەدی هەموو خولەکان بەڕاستی بە دابەزینی گەورە کۆتایی دێن. وردبینی ئاماژە دوو بەشی هەیە: ڕێژەی دەستنیشانکردنی ڕاست (هەستیاری، Sensitivity) و ڕێژەی ئاگادارکردنەوەی هەڵە (False Positive Rate). پرسیاری ڕاستەقینەی بازرگان «ئەگەری دابەزین بە مەرجی ئاماژە»یە کە لە تێکەڵکردنی هەرسێکیان بە یاسای بەیێز (Bayes' Rule) بەدەست دێت.",
+      "فەرامۆشکردنی ڕێژەی بنەڕەتی (Base-rate Neglect) واتە مێشک پشت بە بەڵگەی تایبەت و «نوێنەر» ببەستێت و ئەگەری پێشینە فەرامۆش بکات. تۆڤێرسکی و کانێمان ئەمەیان ناونا «بێهەستی بەرامبەر بە ئەگەری پێشینەی دەرەنجامەکان». لە بازرگانیکردندا، شێوەی ئاشنای ئەوەیە: «ئەم نەخشەیە پێشتر بەر لە داڕمان بینراوە، کەواتە ئێستاش داڕمان دێت»، بەبێ ئەوەی بپرسیت ئەم نەخشەیە چەند جار بەبێ داڕمان دەرکەوتووە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە تاقیکردنەوەی ئەندازیار و پارێزەرەوە تا قەیرانی دووبارەبوونەوە",
+     "t": [
+      "تۆڤێرسکی و کانێمان (1974، Science) بە دوو گرووپ وەسفێکی یەکچەشنیان لە کەسان دا؛ بە گرووپێک وترا نموونەکە لە 70 ئەندازیار و 30 پارێزەر پێکهاتووە و بە ئەوی تر لە 30 ئەندازیار و 70 پارێزەر. تاقیکراوەکان لە هەردوو بارودۆخەکەدا «بە بنەڕەت ئەگەری یەکچەشنیان» ڕاگەیاند؛ پێشێلکردنی ئاشکرای یاسای بەیێز. جێگەی سەرنجە کاتێک هیچ بەڵگەیەکی تایبەت نەدەدرا، ئەگەری پێشینەی ڕاست بەکاردەهێنرا.",
+      "یوئانیدیس (2005، PLOS Medicine) هەمان لۆژیکی بۆ توێژینەوەی زانستی فراوان کرد: بەهای پێشبینیکردنی ئەرێنی (PPV)ی دۆزینەوەیەک بە توانای تاقیکردنەوە، ڕێژەی پێشینەی پەیوەندییە ڕاستەکان بە هەڵەکان (R) و هەڵەی جۆری یەکەم (α) دەبەستێتەوە، و دۆزینەوە تەنیا کاتێک ئەگەری ڕاستبوونی زیاترە کە ئەنجامی لێکدانی توانا لە R لە α گەورەتر بێت. هەرچەند کاریگەرییەکان بچووکتر و تاقیکردنەوەکان زیاتر بن، ئەگەری ڕاستییەکە کەمترە.",
+      "لە داراییدا، هارڤی، لیو و ژۆ (2016، Review of Financial Studies) نیشانیاندا سەدان هۆکار بۆ ڕوونکردنەوەی قازانج تاقیکراونەتەوە و هۆکاری نوێ دەبێت ئامارەی t گەورەتر لە 3.0 هەبێت؛ بە بڕوای ئەوان زۆربەی دۆزینەوە بانگەشەکراوەکان ئەگەری هەیە هەڵە بن. هارڤی و لیو (2015)یش ڕێکخستنی باوی «نیوەکردنی» شارپیان بە هەڵە زانی، چونکە ڕێکخستنی پێویست بۆ تاقیکردنەوە فرەییەکان ناهێڵییە و لە نموونەیەکدا، بە ڕێگەی BHY شارپی ڕێکخراو 0.438 و کەمبوونەوەی 52.0 لەسەدی بەدەست هات. وایت (2000، Econometrica)یش هۆشداری دا بەکارهێنانی دووبارەی زنجیرەیەکی کات، ئەنجامە باشەکان لەوانەیە تەنیا بەهۆی بەختەوە بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار ژمارە بەر لە متمانەکردن بە هەر ئاماژەیەک",
+     "t": [
+      "ڕێژەی بنەڕەتی: لە کۆی نموونەکەدا، ڕووداوی ئامانج (بۆ نموونە دابەزینی دیاریکراو لە ئاسۆی دیاریکراودا) چەند لەسەدی کاتەکان ڕوویداوە، بە ئاماژە یان بەبێ ئاماژە؟",
+      "هەستیاری و ئاگادارکردنەوەی هەڵە: لە ڕووداوە ڕاستەقینەکاندا، ئاماژە چەند لەسەدی پێش ڕوودان نیشان داوە و لە خولەکانی بێ ڕووداودا، چەند جار بەبێ هۆ چالاک بووە؟ پێناسەی وردی خودی ئاماژەکەش گرنگە؛ StockCharts بیر دەخاتەوە پەڕینەوەکان هەندێکجار بەردەوام نابن.",
+      "ئەگەری پاشین: بە یاسای بەیێز یان هاوکێشەی PPVی یوئانیدیس هەژماری بکە و مەرجی «توانا لێکدانی R گەورەتر لە α» تاقی بکەرەوە.",
+      "ژمارەی تاقیکردنەوەکان: ئەگەر دەیان نیشاندەر و پێوانەت تاقی کردووەتەوە، ئاستی گرنگیپێدان بەرز بکەرەوە؛ هارڤی و هاوکارانی ئامارەی t سەرووی 3.0 پێشنیار دەکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاماژەی 70 لەسەدی چەند جێگەی متمانەیە؟",
+     "t": [
+      "هەنگاوی 1، بەڵگە ڕاگەیەندراوەکان: 24/7 Wall St چوار پەڕینەوەی مەرگی ناسداک 100ی پێداچوونەوە بۆ کردووە. تەنیا دوای پەڕینەوەی 2ی ئاداری 2022، پشکەکە ساڵێک دواتر زیانی 13.7 لەسەدی هەبوو؛ لە سێ حاڵەتەکەی تر ساڵێک دواتر بەرزتر بوو (17.5، 54.0 و 40.1 لەسەد). پشکی دەرەنجامی نەرێنیی ساڵانە لەم نموونە بچووکەدا 25 لەسەدە و نموونەی 4یی بۆ هیچ دەرەنجامێکی ئاماری بەس نییە.",
+      "هەنگاوی 2، یاسای بەیێز بە ژمارە گریمانەییەکان: گریمانە بکە ڕێژەی بنەڕەتیی دابەزینی گەورە 20 لەسەد، هەستیاری ئاماژە 70 لەسەد و ڕێژەی ئاگادارکردنەوەی هەڵە 30 لەسەد بێت (هەموو گریمانەیین). پشکی «ئاماژەی ڕاست» لە کۆی خولەکان 0.14 و پشکی «ئاماژەی هەڵە» 0.24ە؛ کەواتە ئەگەری دابەزین بە مەرجی ئاماژە 0.368 یان نزیکەی 36.8 لەسەدە، نەک 70 لەسەد.",
+      "هەنگاوی 3، هەمان دەرەنجام بە هاوکێشەی یوئانیدیس: ڕێژەی پێشینەی R یەکسانە بە 0.25. ڕووی کەرتەکە دەبێتە 0.175 و ژێرەکەی 0.475 و PPV دیسان 0.368ە. چونکە 0.175 لە α واتە 0.30 بچووکترە، ئەم ئاماژەیە بەپێی مەرجی یوئانیدیس ئەگەری هەیە زیاتر هەڵە بێت تا ڕاست.",
+      "هەنگاوی 4، ڕێڕەوی ڕاستەقینەی بازاڕ: ناسداک 100 لە 25,951.63 لە 14ی کانوونی یەکەم بۆ 27897.92 لە 21ی کانوونی یەکەم گەیشت، واتە نزیکەی 7.50 لەسەد گەشە؛ هەمان گەشەی هەفتانەی 7.5 لەسەدی داتاکانی ماڵپەڕەکە. ئاماژەیەک کە بە دڵنیایی دەهات، لەم نموونەیەدا بەلایەنی کەمەوە لە کورتخایەندا پشتڕاست نەکرایەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەکانی هەستیاری و ئاگادارکردنەوەی هەڵەی ئاماژەیەک، ئەگەر لە هەمان داتا بەدەست هاتبێت کە ئاماژەکەی لەسەر باشکراوە، گەشبینانەن؛ ئەمە هەمان مەترسیی گەڕان بەدوای داتادا (Data Snooping)یە کە وایت وەسفی کرد.",
+      "ڕێژەی بنەڕەتی جێگیر نییە و لەگەڵ ڕژێمی بازاڕدا دەگۆڕێت؛ نموونە مێژووییە بچووکەکان وەک چوار پەڕینەوەی مەرگی ڕاگەیەندراو، خەمڵاندنێکی جێگەی متمانەیان لێوە بەدەست نایەت.",
+      "هەژمارەکانی ئەم وتارە بۆ فێرکردنی لۆژیکی ئەگەرەکانە و دەربارەی ئاراستەی داهاتووی هیچ پشکێک بانگەشەیەکی نییە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی بنەڕەتیی ڕووداوی ئامانجم لە کۆی نموونەکەدا، سەربەخۆ لە ئاماژە، هەژمار کردووە.",
+    "هەستیاری و ڕێژەی ئاگادارکردنەوەی هەڵەم بە جیا و لەسەر داتای دەرەوەی نموونە پێوانە کردووە.",
+    "ئەگەری پاشینم بە یاسای بەیێز هەژمار کردووە، نەک بە تێگەیشتنی سەرەتایی.",
+    "ژمارەی نیشاندەر و پێوانە تاقیکراوەکانم تۆمار کردووە و ئاستی گرنگیپێدانم بەپێی پێویست بەرز کردووەتەوە.",
+    "قەبارەی نموونەی ڕووداوە مێژووییەکانم بەر لە هەر دەرەنجامێک پشکنیوە."
+   ],
+   "mistakes": [
+    "یەک زانینی «وردبینی ئاماژە» لەگەڵ «ئەگەری سەرکەوتن بە مەرجی ئاماژە».",
+    "پشت بەستن بە چەند نموونەیەکی دیاری مێژوویی و فەرامۆشکردنی حاڵەتەکانی بێ دەرەنجام.",
+    "تاقیکردنەوەی دەیان نیشاندەر و ڕاگەیاندنی تەنیا باشترین ئەنجام.",
+    "فراوانکردنی ڕێژەی بنەڕەتیی ڕژێمێکی بازاڕ بۆ ڕژێمێکی تەواو جیاواز."
+   ],
+   "terms": [
+    [
+     "Base Rate",
+     "فرەیی پێشینەی ڕووداوێک لە کۆی کۆمەڵگەدا، بەر لە بینینی هەر بەڵگەیەکی تایبەت."
+    ],
+    [
+     "Positive Predictive Value (PPV)",
+     "ئەگەری ڕاستبوونی دەرەنجامێکی ئەرێنی، کە بە توانای تاقیکردنەوە، ڕێژەی پێشینە و هەڵەی جۆری یەکەم دەبەستێتەوە."
+    ],
+    [
+     "Data Snooping",
+     "بەکارهێنانی دووبارەی کۆمەڵە داتایەک بۆ هەڵبژاردنی مۆدێل، کە ئەنجامە باشەکان لەوانەیە تەنیا بەهۆی بەختەوە بێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1541,5 +1703,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:46+00:00"
+  }
  }
 }

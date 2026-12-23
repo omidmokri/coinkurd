@@ -460,6 +460,186 @@
      "تفاضل بازده اوراق اسمی و اوراق تورم‌محافظت‌شدهٔ هم‌سررسید؛ معیاری بازاری از تورم انتظاری."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting changes in inflation regimes",
+   "dek": "Educational guide on quantifying inflation regime probability: learn how Hamilton's Markov-switching model updates the probability of a \"high-inflation regime\" from the latest CPI figure, and why regime uncertainty itself, independently of inflation volatility, matters for the bond and FX markets.",
+   "sections": [
+    {
+     "h": "Market context: 3.7 percent inflation versus calm long-term expectations",
+     "t": [
+      "According to the U.S. Bureau of Labor Statistics (BLS) report released on December 10, 2026, the Consumer Price Index for All Urban Consumers (CPI-U) fell 0.1 percent on a monthly basis in November, but the 12-month rate remained at 3.7 percent. The core index (excluding food and energy) rose 0.2 percent in the same month and 2.9 percent over the year.",
+      "The composition of this inflation is uneven: the energy index increased 13.9 percent and the food index 3.4 percent in the 12 months ending in November. This gap between headline and core inflation raises a regime question: are we facing a transient energy shock or a persistent shift in the level and volatility of inflation?",
+      "Households and the bond market also fail to provide a unified response. The 5-year breakeven inflation rate on December 21 stood at 2.13 percent and the 5-year 5-year forward inflation expectation at 2.17 percent, while the University of Michigan's final December survey recorded a 1-year inflation expectation of 3.5 percent and a 5-year expectation of 3.2 percent.",
+      "The Federal Reserve on December 9 brought the rate to the 4.00 to 4.25 percent range, and the median of members' projections shows core PCE inflation at 3.3 percent for 2026 and 2.7 percent for 2027. Based on data recorded by the site, the 10-year Treasury yield on December 21 was 5.02 percent and the dollar index was 106.16 units."
+     ]
+    },
+    {
+     "h": "Concept: Hidden state, transition matrix, and filtered probability",
+     "t": [
+      "Hamilton in his foundational 1989 paper modeled occasional, discrete shifts in the growth rate of a series and provided an algorithm for inferring these unobserved shifts, which also enables parameter estimation via Maximum Likelihood. In the inflation application, it is assumed that inflation in each hidden state has its own specific mean and standard deviation.",
+      "The hidden state follows a Markov chain: the probability of remaining in the high-inflation regime from one month to the next is denoted by p, and the probability of remaining in the low-inflation regime by q. Three practical outputs emerge from this structure: the filtered probability of the regime using data up to today, the expected duration of each regime equal to 1/(1−p), and the long-term (ergodic) probability of each regime.",
+      "Evans and Wachtel showed that this same model allows the uncertainty regarding future inflation to be decomposed into two components: the \"certainty equivalent\" component, which ignores uncertainty about the future regime, and the \"regime uncertainty\" component, which measures precisely this doubt."
+     ]
+    },
+    {
+     "h": "Research evidence: Regimes matter in both macroeconomics and bond pricing",
+     "t": [
+      "In Hamilton's empirical application, periodic transition from positive to negative growth was a recurring feature of the U.S. business cycle and could serve as an objective criterion for defining a recession; estimates showed that a typical recession is accompanied by a permanent drop of about 3 percent in the level of gross national product.",
+      "Evans and Wachtel found that rational forecasts derived from the Markov model are consistent with survey inflation expectations, and survey forecast dispersion moves more in tandem with the regime uncertainty component than with the certainty equivalent component; furthermore, only the regime component had meaningful explanatory power in forecasting unemployment.",
+      "Ang, Bekaert, and Wei, using a regime-switching term structure model, decomposed the nominal rate into the real rate, expected inflation, and the inflation risk premium. According to their findings, the unconditional real rate curve in the U.S. is nearly flat and around 1.3 percent, and the inflation risk premium, which increases with maturity, fully explains the usual upward slope of the nominal curve.",
+      "Ang and Bekaert, in comparing interest rate data from the U.S., Germany, and the UK, showed that regime-switching models forecast better out-of-sample than single-regime models, although they do not always reproduce sample moments well."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers for identifying the inflation regime",
+     "t": [
+      "Observation layer: Instead of a single number, feed at least headline inflation, core inflation, and the energy share into the model. A large headline-core gap is usually a sign of a supply shock, and a single-variable model may misinterpret it as a persistent regime shift.",
+      "Expectations layer: Put market breakeven rates and survey expectations side by side. If the market's long-term expectation remains calm while households' short-term expectation is high, the market has not yet priced in a persistent regime shift.",
+      "Probability layer: Update the filtered probability each month with the new figure and base analytical decisions on the persistence of the probability over several consecutive months rather than a single-month jump.",
+      "Construct the approximate real rate from the difference between the nominal yield and the maturity-matched breakeven rate; comparing it with the historical level reported in the literature shows which real-rate regime monetary policy is in."
+     ]
+    },
+    {
+     "h": "Example using today's data: Updating the high-inflation regime probability with the November figure",
+     "t": [
+      "Step 1, observed gaps: Headline inflation minus core is 0.8 percentage points; Michigan 1-year expectation minus 5-year expectation is 0.3 percentage points; and 12-month inflation minus the 5-year breakeven rate is 1.57 percentage points. The third gap implies the market views current inflation as largely transient.",
+      "Step 2, approximate 10-year real rate: 5.02 minus the 10-year breakeven rate (2.16 on December 22) equals 2.86 percent; that is, 1.56 percentage points higher than the unconditional real rate of about 1.3 percent reported by Ang and co-authors.",
+      "Step 3, hypothetical model parameters: The probability of staying in the high-inflation regime p is assumed to be 0.95 and in the low-inflation regime q to be 0.97. The expected duration of the high-inflation regime is 20 months and of the low-inflation regime about 33.3 months, and the long-term probability of the high-inflation regime comes out to 0.375.",
+      "Step 4, forecasting and updating: If the filtered probability of the high-inflation regime in the previous month was 0.60 (hypothetical), the forecasted probability for November is 0.582 and the low-inflation regime probability is 0.418. With a hypothetical likelihood of 0.30 for the November figure in the high-inflation regime and 0.10 in the low-inflation regime, the new filtered probability reaches 0.807.",
+      "Step 5, Evans-Wachtel decomposition: With assumed means of 4.5 and 2.5 percent and assumed standard deviations of 1.2 and 0.5 for the two regimes, the low-inflation regime probability is 0.193 and expected inflation is 4.114 percent. The certainty equivalent variance is 1.210 and the variance arising from regime uncertainty is 0.623; meaning about 34.0 percent of total uncertainty stems from doubt about the regime itself."
+     ]
+    },
+    {
+     "h": "Execution risk and pitfalls to avoid",
+     "t": [
+      "The result of Step 4 is heavily dependent on the assumed likelihoods and transition probabilities. Ang and Bekaert remind us that regime-switching models, despite better forecasting, do not always correctly reproduce data moments; therefore, test parameter estimation across different sample windows.",
+      "Data quality can also manufacture spurious regimes: according to the November PCE preview report, consumer price data from October 1 to November 12, 2025, were not collected, which can introduce base effects into annual rates. Examine the November 2026 figure for this issue before entering it into the model.",
+      "Regime probability is not a price forecast; it is a tool for measuring uncertainty, and any \"high-inflation\" label can be revised as subsequent data come in. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have entered headline inflation, core inflation, and the energy share separately into the model.",
+    "You have estimated transition probabilities rather than copying them from another paper.",
+    "You have calculated the expected duration of each regime from the persistence probability and compared it with historical experience.",
+    "You have decomposed uncertainty into a certainty equivalent component and a regime component.",
+    "You have examined market breakeven rates and survey expectations simultaneously."
+   ],
+   "mistakes": [
+    "Treating a single monthly jump in headline inflation as a persistent regime shift.",
+    "Equating the filtered probability with the smoothed probability, which also utilizes future data.",
+    "Ignoring the inflation risk premium when reading the breakeven rate as pure expected inflation.",
+    "Trusting a model that has performed well only in-sample."
+   ],
+   "terms": [
+    [
+     "Markov Switching",
+     "A model in which time-series parameters change with a hidden state, and this state follows a Markov chain."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in each regime using available data up to that point."
+    ],
+    [
+     "Regime Uncertainty",
+     "The part of future inflation uncertainty that arises from doubt about the future regime."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and inflation-protected bond yields of the same maturity; a market-based measure of expected inflation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلە مەرجحەکان بۆ دیاریکردنی گۆڕانکاری لە مەرجە هەڵاوسانەکاندا",
+   "dek": "پەروەردەیی بەکۆمیتەکردنی ئەگەری مەرجی هەڵاوسان: فێر ببە کە چۆن مۆدێلی مارکۆڤ-سویچینگی هەمڵتۆن لە ژمارەی نوێی CPI-یەوە ئەگەری «مەرجی هەڵاوسانی بەرز» نوێ دەکاتەوە و بۆچی ناڵەباریی خودی مەرجەکە، جیا لە نوسانی هەڵاوسان، بۆ بازاڕی قەرز و ناسنامەی دراو گرنگە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەڵاوسانی 3.7 لە سەدی لە بەرامبەر چاوەڕوانییە هێورە درێژخایەنەکاندا",
+     "t": [
+      "بەگوێرەی ڕاپۆرتی ئیدارەی ئاماری کار لە ئەمریکا (BLS) کە لە 10ی کانوونی یەکەمی 2026 بڵاو کرایەوە، پێوەرەی نرخەکانی بەکارهێنەر (CPI-U) لە تشرینی دووەمدا 0.1 لە سەد دابەزینی مانگانەی بەخۆیەوە بینی، بەڵام ڕێژەی 12 مانگی هێشتا 3.7 لە سەد بوو. پێوەری سەرەکی (بەبێ خۆراک و ئەنێرجی) لە هەمان مانگدا 0.2 لە سەد و لە ماوەی یەک ساڵدا 2.9 لە سەد بەرز بووەوە.",
+      "تێکەڵەی ئەم هەڵاوسانە یەکلایەنە نییە: پێوەری ئەنێرجی لە 12 مانگی کۆتایی هاتوو بۆ تشرینی دووەمدا 13.9 لە سەد و پێوەری خۆراک 3.4 لە سەد زیاتر بوون. هەر ئەم جیاوازییەی نێوان هەڵاوسانی گشتی و سەرەکی، پرسیارێکی مەرجی دروست دەکات: ئایا لەگەڵ شۆکێکی کاتیی ئەنێرجیداین یان لەگەڵ گواستنەوەیەکی بەردەوام لە ئاست و نوسانی هەڵاوساندا؟",
+      "ماڵباتەکان و بازاڕی قەرزیش وەڵامێکی یەکسان نادەنەوە. ڕێژەی سەر-بە-سەری هەڵاوسانی 5 ساڵە (Breakeven) لە 21ی کانوونی یەکەمدا 2.13 لە سەد و ڕێژەی چاوەڕوانکراوی 5 ساڵە لە 5 ساڵی داهاتوودا 2.17 لە سەد بوو، لە کاتێکدا لە ڕاپرسی کۆتایی کانوونی یەکەمی زانکۆی میشیگاندا چاوەڕوانی هەڵاوسانی یەک ساڵە 3.5 لە سەد و چاوەڕوانیی 5 ساڵە 3.2 لە سەد تۆمار کرا.",
+      "فیدڕاڵ ڕێزێرڤ لە 9ی کانوونی یەکەمدا ڕێژەکەی گەیاندە مەودای 4.00 بۆ 4.25 لە سەد و ناوەڕاستی پێشبینیی ئەندامان هەڵاوسانی سەرەکیی PCE بە 3.3 لە سەد بۆ 2026 و 2.7 لە سەد بۆ 2027 پیشان دەدات. لەسەر بنەمای ئەو داتایەی کە ماڵپەڕەکە تۆماری کردووە، قازانجی 10 ساڵەی گەنجینە لە 21ی کانوونی یەکەمدا 5.02 لە سەد و پێوەری دراو 106.16 یەکە بوو."
+     ]
+    },
+    {
+     "h": "مۆفۆم: دۆخی شاراوە، ماتریسی گواستنەوە و ئەگەری پاڵاوتەراو",
+     "t": [
+      "هەمڵتۆن لە وتارە بنەڕەتییەکەی ساڵی 1989دا گواستنەوە کات بە کات و پسراوەکانی لە ڕێژەی گەشەی زنجیرەیەکدا مۆدێل کرد و ئەلگۆریتمێکی بۆ دەرکردنی ئەم گواستنەوە چاودێری نەکراوانە پێشکەش کرد کە خەمڵاندنی پارامەتەرەکان بە ڕێگەی زۆرینەی ڕاستیچنەیی (Maximum Likelihood)ـش دەکرێت. لە بەکارهێنانی هەڵاوساندا، وای دابنێ کە هەڵاوسان لە هەر دۆخێکی شاراودا ناوەند و لادانی پێوەرەی تایبەت بە خۆی هەیە.",
+      "دۆخی شاراوە شوێن زنجیرەیەکی مارکۆڤ دەکەوێت: ئەگەری ماوەتەوە لە مەرجی هەڵاوسانی بەرزدا لە مانگێکەوە بۆ مانگی دواتر ناوی دەنێین p و ئەگەری ماوەتەوە لە مەرجی هەڵاوسانی نزمدا q. سێ دەرچەی بەکارهاتوو لەم پێکهاتەیە دێنە دەرەوە: ئەگەری پاڵاوتەراوی مەرجەکە بە داتاکانی تا ئەمڕۆ، تەمەنی چاوەڕوانکراوی هەر مەرجێک بەرامبەرە بە 1/(1−p) و ئەگەری درێژخایەنی (ئەرگۆدیکی) هەر مەرجێک.",
+      "ایڤانز و واچتڵ دەرخستن کە بە هەمان ئەم مۆدێل دەتوانرێت ناڵەباری دەربارەی هەڵاوسانی داهاتوو بۆ سەر دوو بەش دابەش بکرێت: بەشی «هاوتای دڵنیایی» (Certainty Equivalent) کە ناڵەباری دەربارەی مەرجی داهاتوو پشتگوێ دەخات، و بەشی «ناڵەباری مەرج» (Regime Uncertainty) کە بە وردی همین تردید دەپێوێت."
+     ]
+    },
+    {
+     "h": "بەڵگەنامە لێکۆڵینەوەییەکان: مەرجەکان هەم لە ئابووریی گشتیدا واتایان هەیە و هەم لە نرخی قەرزدا",
+     "t": [
+      "لە بەکارهێنانی ئەزموونیی هەمڵتۆندا، گواستنەوەی خولیی لە گەشەی ئەرێنییەوە بۆ گەشەی نەرێنی تایبەتمەندییەکی دووبارەبووەوەی خولی بازرگانیی ئەمریکا بوو و دەکرا پێوەرێکی بابەتی بۆ پێناسەکردنی پاشەکشە بێت؛ خەمڵاندنەکان پیشانیان دەدا کە پاشەکشەی ئاسایی لەگەڵ دابەزینی بەردەوامی نزیکەی 3 لە سەدی ئاستی بەرهەمی ناخۆیی نیشتمانیدا هاوڕێ بوو.",
+      "ایڤانز و واچتڵ بۆیان دەرکەوت کە پێشبینییە عەقڵانییەکانی سەرچاوە گرتوو لە مۆدێلی مارکۆڤ لەگەڵ چاوەڕوانییە هەڵاوسانییەکانی ڕاپرسییەکاندا گونجاوە و پەرتبوونی پێشبینییەکانی ڕاپرسی زیاتر لەگەڵ بەشی ناڵەباری مەرجدا جووڵەی هاوبەش دەکات تا لەگەڵ بەشی هاوتای دڵنیاییدا؛ سەرەڕای ئەوەش، تەنها بەشی مەرجی لە پێشبینی بێکاریدا هێزی ڕوونکەرەوەی مانادار هەبوو.",
+      "ئەنگ، بێکارەت و وی بە مۆدێلی پێکهاتەی کاتیی خاوەن سویچی مەرج، نرخی ڕێژەیی کردە نرخی ڕاستەقینە، هەڵاوسانی چاوەڕوانکراو و قازانجی مەترسیی هەڵاوسان لێک جیا کردەوە. بەگوێرەی ڕاپۆرتی ئەوان، چەماوەی نرخی ڕاستەقینەی مەرجدارنەکراو لە ئەمریکادا نزیکەی تەختە و دەوروبەری 1.3 لە سەدە و قازانجی مەترسیی هەڵاوسان کە لەگەڵ گەیشتن بە مۆڵەتدا زیاد دەکات، هەڵکێشی بەرزبووەوەی ئاسایی چەماوەی ڕێژەیی بە تەواوی دەڕوونکاتەوە.",
+      "ئەنگ و بێکارەت لە بەراوردکردنی داتاکانی نرخی سووی ئەمریکا، ئەڵمانیا و بەریتانیادا پیشانیان دا کە مۆدێلەکانی مەرج-سویچینگ لە دەرەوەی نموونەدا باشتر لە مۆدێلی تاک-مەرجی پێشبینی دەکەن، هەرچەندە هەمیشە گۆڕاوە نموونەییەکان بە شێوازێکی باش دووبارە ناڕوخێنن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چین بۆ دەستنیشانکردنی مەرجی هەڵاوسان",
+     "t": [
+      "چینی چاودێری: لە جیاتی یەک ژمارە، کەمترینی هەڵاوسانی گشتی، هەڵاوسانی سەرەکی و پشکی ئەنێرجی بخە ناو مۆدێلەکەوە. جیاوازییە گەورەکەی گشتی و سەرەکی زۆربەی کات نیشانەی شۆکێکی دابینکردنە و مۆدێلی تاک-گۆڕاو ڕەنگە بیبەستێت بە گۆڕانی بەردەوامی مەرجەوە.",
+      "چینی چاوەڕوانییەکان: ڕێژەی سەر-بە-سەری بازاڕ و چاوەڕوانییەکانی ڕاپرسی لە تەنیشت یەک دانە. ئەگەر چاوەڕوانیی درێژخایەنی بازاڕ هێور بمێنێت و چاوەڕوانیی کورتخایەنی ماڵباتەکان بەرز بێت، ئەوا بازاڕ هێشتا گۆڕانی بەردەوامی مەرجی نرخێنەری نەکردووە.",
+      "چینی ئەگەر: ئەگەری پاڵاوتەراو هەموو مانگێک بە ژمارەی نوێوە نوێ بکەرەوە و بڕیاری شیکاری لەسەر بنەمای بەردەوامیی ئەگەر لە چەند مانگێکی بەدوای یەکدا دابنێ، نەک لەسەر بازییەکی تاک-مانگانە.",
+      "نرخی ڕاستەقینەی نزیکەیی لە جیاوازیی قازانجی ڕێژەیی و ڕێژەی سەر-بە-سەری هاو-مۆڵەت دروست بکە؛ بەراوردکردنی لەگەڵ ئاستی مێژوویی ڕاپۆرتکراو لە ئەدەبیاتدا پیشانی دەدات سیاسەتی دراوی لە چ مەرجێکی نرخی ڕاستەقینەدا هەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نوێکردنەوەی ئەگەری مەرجی هەڵاوسانی بەرز بە ژمارەی تشرینی دووەم",
+     "t": [
+      "هەنگاوی 1، جیاوازییە چاودێریکراوەکان: هەڵاوسانی گشتی کەمکردنەوەی سەرەکی یەکسانە بە 0.8 یەکەی لە سەد؛ چاوەڕوانیی یەک ساڵەی میشیگان کەمکردنەوەی چاوەڕوانیی 5 ساڵە 0.3 یەکەی لە سەد؛ و هەڵاوسانی 12 مانگە کەمکردنەوەی ڕێژەی سەر-بە-سەری 5 ساڵە 1.57 یەکەی لە سەد. جیاوازیی سێیەم واتە بازاڕ هەڵاوسانی ئێستا بە زۆری کاتیی دەبینێت.",
+      "هەنگاوی 2، نرخی ڕاستەقینەی نزیکەیی 10 ساڵە: 5.02 کەمکردنەوەی نرخی سەر-بە-سەری 10 ساڵە (2.16 لە 22ی کانوونی یەکەمدا) یەکسانە بە 2.86 لە سەد؛ واتە 1.56 یەکەی لە سەد بەرزتر لە نرخی ڕاستەقینەی مەرجدارنەکراوی نزیکەی 1.3 لە سەدی کە ئەنگ و هاوکارەکانی ڕاپۆرتیان کرد.",
+      "هەنگاوی 3، پارامەتەرە گریمانەیییەکانی مۆدێل: ئەگەری ماوەتەوە لە مەرجی هەڵاوسانی بەرزدا p یەکسانە بە 0.95 و لە مەرجی هەڵاوسانی نزمدا q یەکسانە بە 0.97 دادەنرێت. تەمەنی چاوەڕوانکراوی مەرجی هەڵاوسانی بەرز 20 مانگ و مەرجی هەڵاوسانی نزم نزیکەی 33.3 مانگە و ئەگەری درێژخایەنی مەرجی هەڵاوسانی بەرز 0.375 بە دەست دێت.",
+      "هەنگاوی 4، پێشبینی و نوێکردنەوە: ئەگەر ئەگەری پاڵاوتەراوی مەرجی هەڵاوسانی بەرز لە مانگی پێشوودا 0.60 (گریمانەیی) بێت، ئەگەری پێشبینیکراو بۆ تشرینی دووەم 0.582 و ئەگەری مەرجی هەڵاوسانی نزم 0.418ە. بە ڕاستیچنەیی گریمانەیی 0.30 بۆ ژمارەی تشرینی دووەم لە مەرجی هەڵاوسانی بەرزدا و 0.10 لە مەرجی هەڵاوسانی نزمدا، ئەگەری پاڵاوتەراوی نوێ دەگاتە 0.807.",
+      "هەنگاوی 5، دابەشکردنی ایڤانز و واچتڵ: بە ناوەندی گریمانەیی 4.5 و 2.5 لە سەد و لادانی پێوەرەی گریمانەیی 1.2 و 0.5 بۆ هەردوو مەرجەکە، ئەگەری مەرجی هەڵاوسانی نزم 0.193 و هەڵاوسانی چاوەڕوانکراو 4.114 لە سەد دەبێت. ڤاریانسی هاوتای دڵنیایی 1.210 و ڤاریانسی سەرچاوە گرتوو لە ناڵەباری مەرج دەبێتە 0.623؛ واتە نزیکەی 34.0 لە سەدی کۆی ناڵەباری لە تردید دەربارەی خودی مەرج دێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵدانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "ئەنجامی هەنگاوی 4 بە توندی بە ڕاستیچنەییەکان و ئەگەرەکانی گواستنەوەی گریمانەیییەوە بەستراوەتەوە. ئەنگ و بێکارەت بیرخستنەوە دەکەن کە مۆدێلەکانی مەرج-سویچینگ سەرەڕای پێشبینیی باشتر، هەمیشە گۆڕاوەکانی داتا بە ڕاستی دووبارە ناکەنەوە؛ کەواتە خەمڵاندنی پارامەتەرەکە بە پەنجەرەکانی نموونەی جیاواز تاقی بکەرەوە.",
+      "کوڵیتەی داتاش مەرجی درۆزن دروست دەکات: بەگوێرەی ڕاپۆرتی پێش-نیشاندانی PCEی تشرینی دووەم، داتاکانی نرخی بەکارهێنەر لە 1ی تشرینی یەکەمەوە تا 12ی تشرینی دووەمی 2025 کۆنکرانەوە و هەر ئەمە دەتوانێت لە ڕێژە ساڵانەییەکاندا لاریی بنەڕەتی دروست بکات. ژمارەی تشرینی دووەمی 2026 پێش چوونە ناو مۆدێلەوە لەم ڕوانگەیەوە بپشکنە.",
+      "ئەگەری مەرجی پێشبینیی نرخ نییە؛ ئامرازێکە بۆ پێوانی ناڵەباری و هەر نیشانەیەکی «پرتورم» بە چوونە ناوەی داتای داهاتوو دەتوانرێت پێداچوونەوەی بۆ بکرێت. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەڵاوسانی گشتی، سەرەکی و پشکی ئەنێرجیت بە جیا خستووەتە ناو مۆدێلەوە.",
+    "ئەگەرەکانی گواستنەوەت خەمڵاندووە، نەک ئەوەی لە وتارێکی ترەوە کۆپییان بکەیت.",
+    "تەمەنی چاوەڕوانکراوی هەر مەرجێکت لە ئەگەری ماوەتەوە ژماردووە و لەگەڵ ئەزموونی مێژووییدا بەراورد کردووە.",
+    "ناڵەباریت دابەش کردووە بۆ سەر بەشی هاوتای دڵنیایی و بەشی مەرجی.",
+    "ڕێژەی سەر-بە-سەری بازاڕ و چاوەڕوانییەکانی ڕاپرست لە هەمان کاتدا پشکنیوە."
+   ],
+   "mistakes": [
+    "بازییەکی مانگانە لە هەڵاوسانی گشتیدا بە گۆڕانی بەردەوامی مەرج دابنێیت.",
+    "یەک زانینی ئەگەری پاڵاوتەراو لەگەڵ ئەگەری نەرمکراو کە لە داتاکانی داهاتووش کەڵک وەردەگرێت.",
+    "پشتگوێ خستنی قازانجی مەترسیی هەڵاوسان لە کاتی خوێندنەوەی ڕێژەی سەر-بە-سەر وەک چاوەڕوانیی خاوێنی هەڵاوسان.",
+    "متمانە بە مۆدێلێک کە تەنها لە ناو نموونەدا کارکردنی باش بووە."
+   ],
+   "terms": [
+    [
+     "Markov Switching",
+     "مۆدێلێک کە تیایدا پارامەتەرەکانی زنجیرەی کاتی بە دۆخێکی شاراوە دەگۆڕێن و ئەم دۆخە شوێن زنجیرەی مارکۆڤ دەکەوێت."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە هەر مەرجێکدا بە کەڵک وەرگرتن لە داتاکانی بەردەست تا خودی ئەو ساتە."
+    ],
+    [
+     "Regime Uncertainty",
+     "بەشێک لە ناڵەباریی هەڵاوسانی داهاتوو کە لە تردید دەربارەی مەرجی داهاتوو سەرچاوە دەگرێت."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی قازانجی قەرزی ڕێژەیی و قەرزی پارێزراو لە هەڵاوسانی هاو-مۆڵەت؛ پێوەرێکی بازاڕی لە هەڵاوسانی چاوەڕوانکراو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1729,5 +1909,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:47+00:00"
+  }
  }
 }

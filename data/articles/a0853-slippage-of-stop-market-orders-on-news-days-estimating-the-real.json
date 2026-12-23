@@ -451,6 +451,186 @@
      "حجم سفارش‌های موجود در بهترین قیمت خرید و فروش؛ معیار مستقیم عمق لحظه‌ای بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Slippage of Market Stop-Loss Orders on News Days: Estimating the True Cost of Exit",
+   "dek": "Learn why a Stop-Market order often executes further away from the designated price at the moment of news release, and how to numerically estimate the true cost of exit before entry, using data from the Bank of England and Federal Reserve decisions in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two Surprising Monetary Decisions and a Shallow Market",
+     "t": [
+      "On December 18, the market had priced in an 80% probability of a Bank of England rate hike, but the Monetary Policy Committee kept the rate at 4.00% with a 5-to-4 vote. Upon the announcement, GBP/USD fell from approximately 1.2800 to a daily low near 1.2714, then recovered its losses and closed the day about 0.30% higher.",
+      "Nine days earlier, the Federal Reserve raised the rate to the 4.00%–4.25% range, and USD/JPY jumped rapidly from 161.25 before the announcement to 161.58. Simultaneously, a note from Goldman Sachs estimated the depth of the best level of the S&P 500 E-mini futures order book at $1.5 million, while the long-term average is between $13 million and $18 million.",
+      "Now, the market has also entered the year-end holidays: lower volume, wider spreads, and according to the same report, market orders are filled further away from the observed price. The S&P 500 closed at 7349.16 on December 21, and the VIX reached 17.0."
+     ]
+    },
+    {
+     "h": "Concept: Slippage, Price Gaps, and the Execution Sequence of Stop-Loss Orders",
+     "t": [
+      "A market stop-loss order has two stages: when the price reaches the trigger level, it becomes a market order and is executed at the best available price in the order book. Therefore, it has execution certainty but no price certainty. Slippage is the distance between the actual execution price and the trigger level.",
+      "The true cost of exit has three components: half of the bid-ask spread, the market impact of the order on a shallow book, and the price gap where the price jumps over the stop-loss level without trading. On a news day, the third component is dominant because, according to Andersen et al., news surprises create \"jumps\" in the conditional mean of the price.",
+      "Another important point is that stop-losses are not independent of each other. Osler's research showed that the exchange rate trend becomes abnormally fast when it reaches levels where stop-loss orders have accumulated, and these orders sometimes trigger in waves, creating a price cascade."
+     ]
+    },
+    {
+     "h": "Research Evidence: Stop-Loss Cascades, News Asymmetry, and Liquidity Evaporation",
+     "t": [
+      "Osler (2005) found that the price reaction to stop-losses is larger and more persistent than the reaction to take-profit orders, and most results are significant for a few hours, not a few days. Practical takeaway: stop-loss slippage is not a single random event, but part of a mechanism that reinforces the short-term trend.",
+      "Andersen, Bollerslev, Diebold, and Vega (2003), using six years of intraday currency data, showed that the market reacts asymmetrically to news and bad news has a larger effect than good news; meaning stop-loss slippage in the direction that absorbs bad news is usually larger.",
+      "Nagel (2012) showed that the return of liquidity provision is well-predictable by the VIX and jumps during periods of turbulence; the main factor is the withdrawal of liquidity providers. The lower the liquidity, the deeper the order book the same exit order traverses.",
+      "Kaminski and Lo (2014) showed that if the price follows a random walk, a stop-loss policy always reduces the expected return and can only create a positive \"stop premium\" in processes such as momentum or regime change. Thus, the cost of slippage must be weighed alongside this potential benefit, not separately."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Exit Budgeting Before Entry",
+     "t": [
+      "1) Calculate the planned loss from the entry distance to the trigger level, but consider it the \"minimum loss,\" not its ceiling.",
+      "2) Build a pessimistic scenario for news days: assume execution occurs near the low or high of the news-moment range. The range of previous similar events is the best initial estimate.",
+      "3) Compare the order book depth with the normal benchmark; when depth reaches a fraction of the historical average, the price impact of each order multiplies.",
+      "4) Do not place the stop-loss level on round numbers and high-density points, because that is where the cascade forms.",
+      "5) Adjust position size based on the pessimistic scenario loss, not the planned loss; this adjustment is more necessary in low-volume holiday markets."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Cost of Exit on the Bank of England Decision Day",
+     "t": [
+      "1) News-moment range: A drop from 1.2800 to 1.2714 is $0.0086 or 86 pips, which becomes 0.67% of the pre-news price.",
+      "2) Hypothetical position: Buying 100,000 GBP at 1.2850 with a market stop-loss at 1.2780 (both hypothetical). The planned loss is $0.0070 per pound, i.e., $700.",
+      "3) Pessimistic scenario: If the order is filled near the 1.2714 low, the slippage is $0.0066 or $660, and the total loss reaches $1360; i.e., 1.94 times the planned loss. This figure is not the actual execution price of a specific trader, but a logical ceiling for the cost based on the reported range.",
+      "4) The irony: The pound closed about 0.30% higher at the end of the day, and the reference rate on December 22 was also 1.2786; so the triggered stop-loss not only had slippage but closed the position right before the price reversal. This is the same cost that Kaminski and Lo describe for markets close to a random walk.",
+      "5) Liquidity effect in stock futures: The $1.5 million depth is only 11.5% of the $13 million long-term average floor. If regular orders move the price by 0.4% to 0.6%, at the 7349.16 index level, this equals 29.40 to 44.09 points, and for a $100,000 hypothetical position, it adds $400 to $600 to the exit cost.",
+      "6) The USD/JPY jump on the Federal Reserve day was 0.33 JPY or 0.20%; smaller than the pound, because the decision was as expected. The size of the surprise, not the news itself, determines the size of the gap."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "A stop-limit order caps the slippage, but in a price gap, it may not execute at all and increase the open loss. Choosing between these two is choosing between price risk and execution risk, not eliminating risk.",
+      "The drop in VIX from 25.40 on December 15 to 17.00 on December 21 does not mean the return of market depth at all hours; hours outside the main session and holiday days remain shallow. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have checked the exact release time of important weekly news before setting the stop-loss.",
+    "I have estimated the pessimistic scenario loss using the range of previous similar events.",
+    "I have adjusted the position size based on the pessimistic loss, not the planned loss.",
+    "I have not placed the stop-loss on a round number or a high-density level.",
+    "I have compared the order book depth and trading hour with normal conditions."
+   ],
+   "mistakes": [
+    "Equating the trigger level and the execution price of a market stop-loss.",
+    "Using a stop-limit order without a plan for when the price jumps over it.",
+    "Keeping the position size constant during holiday days despite the wider spread.",
+    "Ignoring that a stop-loss in a random walk market reduces the expected return."
+   ],
+   "terms": [
+    [
+     "Slippage",
+     "Slippage; the distance between the actual execution price and the price the trader expected or the order trigger level."
+    ],
+    [
+     "Stop-Market Order",
+     "An order that becomes a market order when the price reaches the trigger level; execution is guaranteed, price is not."
+    ],
+    [
+     "Price Cascade",
+     "Price cascade; the wave-like activation of accumulated stop-losses that accelerates price movement."
+    ],
+    [
+     "Top-of-Book Liquidity",
+     "The volume of orders available at the best bid and ask price; a direct measure of instantaneous market depth."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "خلیشانی فەرمانی سنووردارکردنی زیان لە بازاڕ لە ڕۆژانی هەواڵدا: مەزەندەکردنی تێچووی ڕاستەقینەی دەرچوون",
+   "dek": "فێربن بۆچی فەرمانی سنووردارکردنی زیانی بازاڕ (Stop-Market) لە ساتەوەختی بڵاوبوونەوەی هەواڵدا زۆرجار لەو نرخەی دیاری کراوە دوورتر جێبەجێ دەبێت و چۆن دەکرێت تێچووی ڕاستەقینەی دەرچوون پێش چوونەژوورەوە، بە بەکارهێنانی داتاکانی بڕیاری بانکی ئینگلتەرا و فیدراڵ ڕیزێڤ لە کانوونی یەکەمی 2026، بە شێوەیەکی ژمارەیی مەزەندە بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو بڕیاری دراویی چاوەڕواننەکراو و بازاڕێکی کەم-قووڵ",
+     "t": [
+      "لە 18ی کانوونی یەکەمدا، بازاڕ بە ئەگەری 80٪ چاوەڕوانی بەرزکردنەوەی سوودی بانکی ئینگلتەرای دەکرد، بەڵام کۆمیتەی سیاسەتی دراویی بە دەنگی 5 بەرامبەر 4 سوودەکەی لە 4.00٪ هێشتەوە. بە ڕاگەیاندنی بڕیارەکە، پاوەند/دۆلار لە نزیکەی 1.2800 بۆ نزمترین ئاستی ڕۆژانە نزیک بە 1.2714 دابەزی و پاشان زیانەکانی قەرەبوو کردەوە و ڕۆژەکەی بە نزیکەی 0.30٪ بەرزتر داخست.",
+      "نۆ ڕۆژ پێشتر، فیدراڵ ڕیزێڤ سوودی بۆ مەودای 4.00 بۆ 4.25٪ بەرزکردەوە و دۆلار/ین لە 161.25 پێش ڕاگەیاندنەکە بە خێرایی بۆ 161.58 بازیدا. هاوکات تێبینییەک لە گۆڵدمان ساکس قووڵایی باشترین ئاستی دەفتەری فەرمانی گرێبەستەکانی داهاتووی E-mini شاخصی S&P 500ی بە 1.5 ملیۆن دۆلار مەزەندە کردبوو؛ لە کاتێکدا تێکڕای درێژخایەن لە نێوان 13 بۆ 18 ملیۆن دۆلارە.",
+      "ئێستاش بازاڕ چووەتە ناو پشووەکانی کۆتایی ساڵ: قەبارەی کەمتر، جیاوازی کڕین و فرۆشتن (Spread) پانتر و بە وتەی هەمان ڕاپۆرت، فەرمانەکانی بازاڕ لە نرخێکی دوورتر لەوەی بینراوە پڕ دەبنەوە. شاخصی S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 داخرا و VIX گەیشتە 17.0."
+     ]
+    },
+    {
+     "h": "چەمک: خلیشان، جیاوازی نرخ و ڕیزبەندی جێبەجێکردنی فەرمانی سنووردارکردنی زیان",
+     "t": [
+      "فەرمانی سنووردارکردنی زیانی بازاڕ دوو قۆناغی هەیە: کاتێک نرخ دەگاتە ئاستی چالاکبوون (Trigger)، دەبێتە فەرمانێکی بازاڕ و بە باشترین نرخی بەردەست لە دەفتەری فەرمانەکان جێبەجێ دەکرێت. کەواتە گەرەنتی جێبەجێکردنی هەیە، بەڵام گەرەنتی نرخی نییە. خلیشان (Slippage) مەودای نێوان نرخی جێبەجێکردنی ڕاستەقینە تا ئاستی چالاکبوونە.",
+      "تێچووی ڕاستەقینەی دەرچوون سێ بەشی هەیە: نیوەی جیاوازی کڕین و فرۆشتن، کاریگەری نرخی فەرمانەکە لەسەر دەفتەری کەم-قووڵ (Market Impact) و جیاوازی نرخ (Gap) کە تێیدا نرخ بەبێ مامەڵەکردن بەسەر ئاستی سنووردارکردنی زیاندا باز دەدات. لە ڕۆژی هەواڵدا بەشی سێیەم زاڵە، چونکە بە وتەی ئەندەرسن و هاوکارانی، سەرسوڕمانەکانی هەواڵ «بازدان» لە تێکڕای مەرجدارکراوی نرخدا دروست دەکەن.",
+      "خاڵێکی گرنگی دیکە ئەوەیە کە سنووردارکردنی زیانەکان سەربەخۆ نین. توێژینەوەی ئەسلەر دەریخست ڕەوتی دراوی بیانی کاتێک دەگاتە ئەو ئاستانەی کە فەرمانەکانی سنووردارکردنی زیانیان تێدا کۆ بووەتەوە، بە شێوەیەکی نائاسایی خێرا دەبێت و ئەم فەرمانانە هەندێکجار بە شەپۆل چالاک دەبن و ئاوەڵەی نرخ (Price Cascade) دروست دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ئاوەڵەی سنووردارکردنی زیان، نایەکسانی هەواڵ و هەڵچوونی نەختینەیی",
+     "t": [
+      "ئەسڵەر (2005) بۆی دەرکەوت کاردانەوەی نرخ بەرامبەر سنووردارکردنی زیانەکان گەورەتر و بەردەوامترە لە کاردانەوە بەرامبەر فەرمانەکانی سنووردارکردنی قازانج و زۆربەی ئەنجامەکان بۆ چەند کاتژمێرێک مانادارن، نەک چەند ڕۆژ. پەیامی پراکتیکی: خلیشانی سنووردارکردنی زیان ڕووداوێکی هەڕەمەکیی تاک نییە، بەڵکو بەشێکە لەو میکانیزمەی کە ڕەوتی کورتخایەن بەهێز دەکات.",
+      "ئەندەرسن، بۆلێرسێلف، دیبوڵد و ڤێگا (2003) بە شەش ساڵ داتای ساتەوەختی دراو نیشانیان دا بازاڕ بەرامبەر هەواڵ بە شێوەیەکی نایەکسان کاردانەوەی دەبێت و هەواڵی خراپ کاریگەری گەورەتری لە هەواڵی باش هەیە؛ واتە خلیشانی سنووردارکردنی زیان لەو لایەنەی هەواڵی خراپ هەڵدەمژێت بەزۆری گەورەترە.",
+      "ناگڵ (2012) نیشانی دا قازانجی دابینکردنی نەختینەیی بە VIX بە باشی پێشبینی دەکرێت و لە سەردەمانی ئاڵۆزیدا باز دەدات؛ هۆکاری سەرەکی، پاشەکشەی دابینکەرانی نەختینەییە. هەرچەند نەختینەیی کەمتر بێت، هەمان فەرمانی دەرچوون دەفتەری فەرمانی قووڵتر دەبڕێت.",
+      "کامینسکی و لۆ (2014) نیشانیان دا ئەگەر نرخ لە گەشتی هەڕەمەکی شوێن هەڵبگرێت، سیاسەتی سنووردارکردنی زیان هەمیشە قازانجی چاوەڕوانکراو کەم دەکاتەوە و تەنها لە پرۆسەکانێک وەک مۆمێنتۆم یان گۆڕانی ڕژێم دەتوانێت «قازانجی وەستان»ی ئەرێنی دروست بکات. کەواتە تێچووی خلیشان دەبێت لە تەنیشت ئەم سوودە ئەگەرییە هەڵسەنگێندرێت، نەک بە جیا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی دەرچوون پێش چوونەژوورەوە",
+     "t": [
+      "1) زیانی پلاندانراو لە مەودای چوونەژوورەوە تا ئاستی چالاکبوون هەژمار بکەن، بەڵام بە «کەمترین زیان» دایبنێن، نەک سەقفی ئەو.",
+      "2) بۆ ڕۆژانی هەواڵ سیناریۆیەکی ڕەشبینانە دروست بکەن: گریمانە بکەن جێبەجێکردن لە نزیک نزمترین یان بەرزترین ئاستی مەودای ساتەوەختی هەواڵ ڕوودەدات. مەودای ڕووداوە هاوشێوەکانی پێشوو باشترین مەزەندەی سەرەتاییە.",
+      "3) قووڵایی دەفتەری فەرمانەکان بە پێوەری ئاسایی بەراورد بکەن؛ کاتێک قووڵایی دەگاتە بەشێک لە تێکڕای مێژوویی، کاریگەری نرخی هەر فەرمانێک چەند بەرامبەر دەبێت.",
+      "4) ئاستی سنووردارکردنی زیان لەسەر ژمارە خڕەکان و خاڵە پڕچڕەکان دانەنێن، چونکە هەر لەوێ ئاوەڵە دروست دەبێت.",
+      "5) قەبارەی پێگە بە زیانی سیناریۆی ڕەشبینانە ڕێک بخەن، نەک بە زیانی پلاندانراو؛ لە بازاڕە کەم-قەبارەکانی پشوودا ئەم ڕێکخستنە پێویستترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی دەرچوون لە ڕۆژی بڕیاری بانکی ئینگلتەرا",
+     "t": [
+      "1) مەودای ساتەوەختی هەواڵ: دابەزین لە 1.2800 بۆ 1.2714 یەکسانە بە 0.0086 دۆلار یان 86 پیپ کە دەکاتە 0.67٪ی نرخی پێش هەواڵ.",
+      "2) پێگەی گریمانەیی: کڕینی 100000 پاوەند لە 1.2850 بە سنووردارکردنی زیانی بازاڕ لە 1.2780 (هەردووکیان گریمانەیین). زیانی پلاندانراو 0.0070 دۆلار بەرامبەر هەر پاوەندێک، واتە 700 دۆلارە.",
+      "3) سیناریۆی ڕەشبینانە: ئەگەر فەرمانەکە لە نزیک نزمترین ئاستی 1.2714 پڕ بێتەوە، خلیشان 0.0066 دۆلار یان 660 دۆلارە و کۆی زیان دەگاتە 1360 دۆلار؛ واتە 1.94 بەرامبەری زیانی پلاندانراو. ئەم ژمارەیە نرخی جێبەجێکردنی ڕاستەقینەی مامەڵەکارێکی دیاریکراو نییە، بەڵکو سەقفێکی لۆژیکی تێچووە لەسەر بنەمای مەودای ڕاگەیەندراو.",
+      "4) گاڵتەجاڕییەکە: پاوەند لە کۆتایی ڕۆژدا نزیکەی 0.30٪ بەرزتر داخرا و نرخی ڕێژەیی 22ی کانوونی یەکەمیش 1.2786 بوو؛ کەواتە سنووردارکردنی زیانی چالاککراو نەک تەنها خلیشانی هەبوو، بەڵکو پێگەکەی ڕێک پێش گەڕانەوەی نرخ داخست. ئەمە هەمان ئەو تێچووەیە کە کامینسکی و لۆ بۆ بازاڕەکانی نزیک لە گەشتی هەڕەمەکی وەسفی دەکەن.",
+      "5) کاریگەری نەختینەیی لە داهاتووی پشکەکان: قووڵایی 1.5 ملیۆن دۆلاری تەنها 11.5٪ی نزمترین تێکڕای درێژخایەنی 13 ملیۆن دۆلارییە. ئەگەر فەرمانە ئاساییەکان نرخ 0.4 بۆ 0.6٪ بجووڵێنن، لەسەر ئاستی 7349.16ی شاخصەکە ئەمە یەکسانە بە 29.40 بۆ 44.09 یەکە و بۆ پێگەی گریمانەیی 100000 دۆلاری 400 بۆ 600 دۆلار تێچووی دەرچوونی زیادە دروست دەکات.",
+      "6) بازدانی دۆلار/ین لە ڕۆژی فیدراڵ ڕیزێڤ 0.33 یەن یان 0.20٪ بوو؛ بچووکتر لە پاوەند، چونکە بڕیارەکە بەپێی چاوەڕوانی بوو. قەبارەی سەرسوڕمان، نەک خودی هەواڵەکە، دیاریکەری قەبارەی جیاوازییەکەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "فەرمانی سنووردارکردنی زیانی سنووردار (Stop-Limit) خلیشان سنووردار دەکات، بەڵام لە جیاوازی نرخدا لەوانەیە هەر جێبەجێ نەبێت و زیانی کراوە گەورەتر بکات. هەڵبژاردن لە نێوان ئەم دووانەدا، هەڵبژاردنە لە نێوان مەترسی نرخ و مەترسی جێبەجێ نەبوون، نەک نەهێشتنی مەترسی.",
+      "دابەزینی VIX لە 25.40 لە 15ی کانوونی یەکەم بۆ 17.00 لە 21ی کانوونی یەکەم بە مانای گەڕانەوەی قووڵایی بازاڕ لە هەموو کاتژمێرەکاندا نییە؛ کاتژمێرەکانی دەرەوەی دانیشتنی سەرەکی و ڕۆژانی پشووەکان هێشتا کەم-قووڵن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی وردی بڵاوبوونەوەی هەواڵە گرنگەکانی هەفتەم پێش دانانی سنووردارکردنی زیان پشکنیوە.",
+    "زیانی سیناریۆی ڕەشبینانەم بە مەودای ڕووداوە هاوشێوەکانی پێشوو مەزەندە کردووە.",
+    "قەبارەی پێگەم لەسەر بنەمای زیانی ڕەشبینانە، نەک زیانی پلاندانراو، ڕێک خستووە.",
+    "سنووردارکردنی زیانم لەسەر ژمارەی خڕ یان ئاستی پڕچڕ دانەناوە.",
+    "قووڵایی دەفتەری فەرمانەکان و کاتی مامەڵەکردنم لەگەڵ بارودۆخی ئاسایی بەراورد کردووە."
+   ],
+   "mistakes": [
+    "یەک زانینی ئاستی چالاکبوون و نرخی جێبەجێکردنی سنووردارکردنی زیانی بازاڕ.",
+    "بەکارهێنانی سنووردارکردنی زیانی سنووردار بەبێ بەرنامە بۆ ئەو حاڵەتەی نرخ بەسەریدا باز دەدات.",
+    "جێگیر هێشتنی قەبارەی پێگە لە ڕۆژانی پشوودا سەرەڕای جیاوازی پانتر.",
+    "پشتگوێخستنی ئەوەی کە سنووردارکردنی زیان لە بازاڕی گەشتی هەڕەمەکی قازانجی چاوەڕوانکراو کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Slippage",
+     "خلیشان؛ مەودای نرخی جێبەجێکردنی ڕاستەقینە تا ئەو نرخەی مامەڵەکار چاوەڕوانی دەکرد یان ئاستی چالاکبوونی فەرمان."
+    ],
+    [
+     "Stop-Market Order",
+     "فەرمانێک کە بە گەیشتنی نرخ بە ئاستی چالاکبوون دەبێتە فەرمانی بازاڕ؛ جێبەجێکردن گەرەنتییە، نرخ نا."
+    ],
+    [
+     "Price Cascade",
+     "ئاوەڵەی نرخ؛ چالاکبوونی شەپۆلی سنووردارکردنی زیانە کۆبووەکان کە جووڵەی نرخ خێراتر دەکات."
+    ],
+    [
+     "Top-of-Book Liquidity",
+     "قەبارەی فەرمانە بەردەستەکان لە باشترین نرخی کڕین و فرۆشتن؛ پێوەری ڕاستەوخۆی قووڵایی ساتەوەختی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2175,5 +2355,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:53+00:00"
+  }
  }
 }

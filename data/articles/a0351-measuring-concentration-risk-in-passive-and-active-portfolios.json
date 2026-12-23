@@ -410,6 +410,182 @@
      "دانه‌درشتی؛ اثر شوک‌های خاص شرکت‌های بسیار بزرگ بر کل که با تنوع میانگین نمی‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Concentration Risk in Passive and Active Portfolios",
+   "dek": "A theoretical and practical guide to measuring concentration risk using the Herfindahl index and the \"effective number of holdings\"; understand why an index fund with over a hundred tickers may be equivalent in diversification to an equal-weighted twenty-stock active portfolio.",
+   "sections": [
+    {
+     "h": "Context: Passive Capital Flows Toward Large-Cap Equities",
+     "t": [
+      "In 2026, investors poured approximately $2 trillion into U.S. mutual funds and exchange-traded products, with equity funds capturing about $1.3 trillion of that total. For every $1 flowing into small-cap equity funds, $41 went to large-cap equities. This passive flow drives up the weight of mega-cap companies in indices and, consequently, within passive investors' own portfolios.",
+      "The ten largest companies now account for a record 41% of the S&P 500 market capitalization—14 percentage points higher than the peak of the dot-com bubble. This means that out of every dollar invested in this index, roughly 41 cents goes to the top ten companies and about 35 cents goes to the Magnificent Seven. The S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92 on December 21.",
+      "The annual rebalancing of the Nasdaq 100 was also executed prior to the market open on December 21, with five companies, including Anthropic via the fast-track mechanism, added to the index; the entry of large newcomer companies abruptly alters the index weighting structure."
+     ]
+    },
+    {
+     "h": "Concept: Herfindahl, Effective Number, and Hidden Concentration",
+     "t": [
+      "The Herfindahl-Hirschman Index (HHI) is the sum of squared weights. If weights are expressed in percentage terms, a single-asset portfolio has an HHI of 10000, and an N-asset equal-weighted portfolio has an HHI of 10000 divided by N. Its inverse, namely 10000 divided by HHI, is the \"Effective Number of Holdings\": how many equal-weighted assets the actual portfolio is equivalent to in terms of concentration.",
+      "In a passive portfolio, concentration is not the manager's choice but stems from the size distribution of companies, automatically increasing as large-cap stocks grow. In an active portfolio, concentration is a deliberate decision by the manager, and its risk is reflected not only in absolute volatility but also in tracking error relative to the benchmark.",
+      "The number of tickers is not a metric of diversification; the Nasdaq 100 has 101 tickers due to multiple share classes of certain companies, but its effective number is much lower."
+     ]
+    },
+    {
+     "h": "Research Evidence: Skewness, Granularity, and Estimation Error",
+     "t": [
+      "Bessembinder showed that most common stocks in the CRSP database since 1926 have had buy-and-hold returns lower than one-month Treasury bills, and that the top 4% of companies explain the entire net wealth creation of the U.S. stock market. According to him, this positive skewness explains why low-diversification active strategies often lag the market average: a concentrated portfolio has a high probability of missing those few mega-winners.",
+      "Gabaix demonstrated that the argument of \"averaging out firm-level shocks\" fails when the distribution of company sizes is fat-tailed, and that the idiosyncratic movements of the top 100 U.S. companies account for roughly one-third of output growth volatility. The implication for the passive investor is clear: the idiosyncratic risk of a few large companies is not eliminated in a capitalization-weighted index.",
+      "DeMiguel, Garlappi, and Uppal found across 14 models and seven datasets no model that consistently outperformed the 1/N equal-weight rule, and estimated that the window required for mean-variance superiority with 25 assets is approximately 3000 months. Ang and Bekaert also showed that market correlations increase during volatile downturns; that is, the benefits of diversification diminish precisely when they are needed most."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Two Types of Portfolios",
+     "t": [
+      "Top-Ten Weight Share: The simplest metric and comparable to public reports, but blind to the distribution within those top ten assets.",
+      "HHI and Effective Number: For a passive portfolio, the partial HHI of the top ten weights provides a lower bound for the full HHI and consequently an upper bound for the effective number; for an active portfolio, calculate the HHI using the actual weights.",
+      "Company-Level Aggregation: Aggregate different share classes of a single company; the Nasdaq 100 weight-cap rules are also defined at the company level: no company may exceed 24% and the sum of companies with weights above 4.5% cannot exceed 48%.",
+      "Factor Concentration: The ten largest companies may all depend on a single narrative, such as artificial intelligence investment; analysts expect 14.0% earnings growth for the Magnificent Seven and 17.3% for the other 493 companies for 2027, so market capitalization concentration is not synonymous with earnings growth concentration."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Nasdaq 100 Versus a Hypothetical Active Portfolio",
+     "t": [
+      "Step 1, Top-Ten Ticker Share: Weights of 12.17, 8.36, 7.94, 7.24, 5.01, 4.59, 4.55, 4.52, 4.49, and 4.20 percent total 63.07 percent of the index, with the remaining 36.93 percent distributed among other tickers. Alphabet's two share classes at 4.49 and 4.20 percent amount to 8.69 percent at the company level.",
+      "Step 2, Partial HHI and Effective Number: The sum of the squares of these ten weights is 458.56. Because other tickers only increase the HHI further, the effective number of the index is at most approximately 21.81; meaning that the holder of an index fund with 101 tickers holds, in terms of concentration, at most the equivalent of this many equal-weighted stocks.",
+      "Step 3, Hypothetical Active Portfolio: An active portfolio with 20 equal-weighted stocks, each at 5 percent, has an HHI of 500 and an effective number of 20. Thus, the actual difference in effective number between the two portfolios is negligible; the primary difference lies in which companies the active portfolio lacks, and following Bessembinder's finding, omitting the major winners is the primary risk of a concentrated portfolio.",
+      "Step 4, Weight-Cap Test: The sum of the weights of companies above 4.5 percent in this data, including the aggregation of Alphabet's two classes, is 63.07 percent; 15.07 percentage points above the methodology's 48 percent cap. This discrepancy indicates that the weights from this source are not identical to the official capped weights, and concentration measurement must be repeated using the official weights from the fund or index publisher.",
+      "Step 5, Passive Investor Dollars: From a hypothetical $10000 investment in the S&P 500, roughly $4100 goes to the top ten companies and about $3500 goes to the Magnificent Seven. In this year's flows, the share of large-cap equities out of the total inflows into large- and small-cap equities has been approximately 97.6 percent; this very flow reinforces concentration."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Passive does not mean diversified: When idiosyncratic shocks to large companies do not average out, the decline of one of the top three or four weights shifts the entire index portfolio.",
+      "Optimizing weights to reduce concentration carries its own estimation error; the data window required for mean-variance superiority with 50 assets is estimated at roughly 6000 months, or 500 years.",
+      "Correlations rise in a bear market, and the effective number calculated during calm periods overestimates true diversification during a crisis. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you obtained official and capped weights from the index publisher or fund?",
+    "Have you aggregated different share classes of a company at the company level?",
+    "Have you reported HHI and the effective number alongside the top-ten weight share?",
+    "Have you examined the joint dependency of large assets on a single factor or narrative?",
+    "Have you assessed diversification against bear-market correlations as well?"
+   ],
+   "mistakes": [
+    "Equating the number of tickers with the true diversification of the portfolio.",
+    "Assuming that the idiosyncratic risk of large companies is eliminated in a capitalization-weighted index.",
+    "Constructing a concentrated active portfolio without regard to the return skewness of individual stocks.",
+    "Relying on weights optimized over a short data window."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "Herfindahl-Hirschman Index; the sum of squared weights, where a larger value indicates a more concentrated portfolio."
+    ],
+    [
+     "Effective Number of Holdings",
+     "Effective number of holdings; the inverse of HHI, which indicates how many equal-weighted assets the portfolio is equivalent to."
+    ],
+    [
+     "Positive Skewness",
+     "Positive skewness; the concentration of total market returns in a small number of winning stocks."
+    ],
+    [
+     "Granularity",
+     "Granularity; the impact of idiosyncratic shocks of very large companies on the aggregate that cannot be diversified away through averaging."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی مەترسیی چڕبوون لە پۆتفۆلیۆ ناچالاک و چالاکەکاندا",
+   "dek": "ڕێنمایی تیۆری و کرداریی هەڵسەنگاندنی مەترسیی چڕبوون بە پاوەرۆکەی هێرفیندال و \"ژمارەی کاریگەری داراییەکان\"؛ تێبگەن بۆچی سندووقێکی پاوەرۆکەیی بە زیاتر لە سەد هێماوە ڕەنگە لە ڕووی فرەچەشنییەوە لەگەڵ سەبەتەیەکی چالاکی بیست پشکی هاووزن یەکسان بێت.",
+   "sections": [
+    {
+     "h": "بۆچوونی بنەڕەتی: لێشاوی سەرمایەی ناچالاک بەرەو پشکە گەورەکان",
+     "t": [
+      "لە ساڵی 2026 وەبەرهێنەران نزیکەی 2 ترلیۆن دۆلاریان خستە ناو سندووقەکان و بەرهەمە مامەڵەپێکراوەکانی بۆرسەی ئەمەریکا، کە سندووقە پشکییەکان نزیکەی 1.3 ترلیۆن دۆلاریان مژجیان. لە بەرانبەر هەر 1 دۆلاری هاتوو بۆ سندووقە پشکییە بچووکەکان، 41 دۆلار بۆ پشکە گەورەکان ڕۆیشت. ئەم لێشاوی ناچالاکە، کێشی کۆمپانیا گەورەکان لە پاوەرۆکەکاندا و لە ئەنجامدا لە سەبەتەی خودی وەبەرهێنەرانی ناچالاکدا بەرز دەکاتەوە.",
+      "دە کۆمپانیا گەورەکە ئێستا ڕیکۆردی 41 پۆرسەنت لە بەهای بازاڕی S&P 500ـی بە دەستەوەیە؛ 14 یەکەی پۆرسەنت زیاتر لە لوتکەی کەفقی دات‌کام. واتە لە هەر دۆلارێک وەبەرهێنان لەم پاوەرۆکەیەدا نزیکەی 41 سەنت دەگاتە دە کۆمپانیا و نزیکەی 35 سەنت دەگاتە گرووپی حەوت زەبەلاحەکەی تەکنەلۆجیا. S&P 500 لە 21ی کانوونی یەکەم لە 7349.16 و ناسداک 100 لە 27897.92 داخرا.",
+      "ڕێکخستنەوەی ساڵانەی ناسداک 100ـیش پێش کردنەوەی 21ی کانوونی یەکەم جێبەجێ کرا و پێنج کۆمپانیا، لەوانەش Anthropic بە میکانیزمی هاتنەژووری خێرا، بۆ پاوەرۆکەکە زیاد کران؛ هاتنی کۆمپانیا گەورە نوێیەکان، پێکهاتەی کێشی پاوەرۆکەکە بەیەکجاری دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "موشتووک: هێرفیندال، ژمارەی کاریگەر و چڕبوونی شاراوە",
+     "t": [
+      "پاوەرۆکەی هێرفیندال-هیرشمن (Herfindahl-Hirschman Index) کۆمەڵەی توانا دووەکانی کێشەکانە. ئەگەر کێشەکان بەپێی پۆرسەنت بن، سەبەتەیەک بە یەک داراییەوە HHIـەکەی یەکسانە بە 10000 و سەبەتەی هاووزنی N دارایی HHIـەکەی یەکسانە بە 10000 دابەشکراو بەسەر N. پێچەوانەکەی، واتە 10000 دابەشکراو بەسەر HHI، بریتییە لە \"ژمارەی کاریگەری داراییەکان\" (Effective Number of Holdings): سەبەتەی ڕاستەقینە لە ڕووی چڕبوونەوە بەرانبەری چەند داراییەکی هاووزنە.",
+      "لە پۆتفۆلیۆی ناچالاکدا، چڕبوون هەڵبژاردەی بەڕێوەبەر نییە بەڵکو لە دابەشبوونی قەبارەی کۆمپانیاکانەوە سەرچاوە دەگرێت و بە گەشەی پشکە گەورەکان خۆبەخۆ زیاد دەکات. لە پۆتفۆلیۆی چالاکدا، چڕبوون بڕیارێکی هۆشیارانەی بەڕێوەبەرە و مەترسیسەکەی بێجگە لە ناسەقامگیری ڕەها، لە دوورکەوتنەوە لە پاوەرۆکەی بنەمایشدا دەبینرێت.",
+      "ژمارەی هێماوەکان پێوەری فرەچەشنی نییە؛ ناسداک 100 بەهۆی دوو پۆلی پشکی هەندێک کۆمپانیاوە 101 هێماوەی هەیە، بەڵام ژمارەی کاریگەری زۆر لەوە کەمترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لاربوونەوە، کۆمپانیا زەبەلاحەکان و هەڵەی مەزەندە",
+     "t": [
+      "Bessembinder نیشانی دا زۆرینەی پشکە ئاساییەکان لە بنکەدراوەی CRSP لە 1926ەوە قازانجی کڕین و هێشتنەوەیان کەمتر بووە لە بەڵگەنامە خەزێنەیییە یەک مانگییەکان و 4 پۆرسەنتی کۆمپانیا پێشەنگەکان تەواوی دروستکردنی سەروەتی پوختەی بازاڕی پشکی ئەمەریکا روونکردەوە. بە وتەی ئەو ئەم لاربوونەوە ئەرێنییە دەڕوونکاتەوە بۆچی ڕێبازە چالاکە کەم چڕەکان زۆر جار لە ناوەندی بازاڕ دواکەوتوون: سەبەتەی چڕ ئەگەرێکی بەرزی هەیە کە ئەو چەند براوە گەورەیەی تێدا نەبێت.",
+      "Gabaix نیشانی دا پاساوی \"ناوەندبوونی شۆکە کۆمپانیاییەکان\" لە حاڵەتی پانبوونی کلکی دابەشبوونی قەبارەی کۆمپانیاکاندا شکست دەهێنێت و جووڵە تایبەتەکانی 100 کۆمپانیا گەورەکەی ئەمەریکا نزیکەی یەک لە سێی ناسەقامگیری گەشەی بەرهەمهێنان ڕوون دەکەنەوە. دەرئەنجام بۆ وەبەرهێنەری ناچالاک روونە: مەترسی تایبەتی چەند کۆمپانیایەکی گەورە لە پاوەرۆکەی کێشراودا ناڕەشێتەوە.",
+      "DeMiguel و Garlappi و Uppal لە 14 مۆدێل و حەوت کۆمەڵە دراودا هیچ مۆدێلێکیان نەدۆزییەوە کە بە شێوەیەکی بەردەوام لە بنەمای هاووزنی 1/N باشتر بێت و مەزەندەیان کرد پەنجەرەی پێویست بۆ سەرۆکایەتی ناوەند-ڤاریانس بە 25 داراییەوە نزیکەی 3000 مانگە. Ang و Bekaertیش نیشانیان دا پەیوەندی نێوان بازاڕەکان لە ماوە دابەزیوە ناسەقامگیرەکاندا زیاد دەکات؛ واتە سوودەکانی فرەچەشنی ڕاست لە کاتی پێویستدا بچووکتر دەبنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ دوو جۆر سەبەتە",
+     "t": [
+      "پشکی دە داراییە گەورەکە: سادەترین پێوەر و بەراوردکراوە لەگەڵ ڕاپۆرتە گشتییەکان، بەڵام بەرانبەر بە دابەشبوونی ناو ئەم دە داراییە نابینایە.",
+      "HHI و ژمارەی کاریگەر: بۆ سەبەتەی ناچالاک، HHIـی بەشەکیی دە کێشە گەورەکە سنووری خوارووی HHIـی تەواو و لە ئەنجامدا سنووری سەروی ژمارەی کاریگەر دابین دەکات؛ بۆ سەبەتەی چالاک، HHI لەسەر کێشە ڕاستەقینەکان هەژمار بکە.",
+      "کۆکردنەوە لە ئاستی کۆمپانیادا: پۆلە جیاوازەکانی پشکی کۆمپانیایەک کۆبکەرەوە؛ ڕێساکانی سەقف کێشی ناسداک 100ـیش لە ئاستی کۆمپانیادا پێناسە کراون: هیچ کۆمپانیایەک زیاتر لە 24 پۆرسەنت و کۆی کۆمپانیاکانی خاوەن کێشی سەروو 4.5 پۆرسەنت زۆرترین 48 پۆرسەنت.",
+      "چڕبوونی فاکتەری: دە کۆمپانیا گەورەکە ڕەنگە هەموویان وابەستەی یەک گێڕانەوە بن، وەک وەبەرهێنانی هۆشی دەستکرد؛ شیکارکاران بۆ ساڵی 2027 گەشەی قازانجی 14.0 پۆرسەنتیان بۆ حەوت زەبەلاحەکە و 17.3 پۆرسەنتیان بۆ 493 کۆمپانیای تر چاوەڕوان کردووە، کەواتە چڕبوونی بەهای بازاڕ لەگەڵ چڕبوونی گەشەی قازانجدا یەک نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر دراوی ئەمڕۆ: ناسداک 100 بەرانبەر سەبەتەیەکی چالاکی خەیاڵی",
+     "t": [
+      "هەنگاوی 1، پشکی دە هێماوە گەورەکە: کێشەکانی 12.17، 8.36، 7.94، 7.24، 5.01، 4.59، 4.55، 4.52، 4.49 و 4.20 پۆرسەنت پێکەوە 63.07 پۆرسەنتی پاوەرۆکەکەن و 36.93 پۆرسەنتی ماوە لە نێوان هێماوەکانی تردا دابەش بووە. دوو پۆلی پشکی ئەلفابێت بە 4.49 و 4.20 پۆرسەنتەوە لە ئاستی کۆمپانیادا دەبنە 8.69 پۆرسەنت.",
+      "هەنگاوی 2، HHIـی بەشەکی و ژمارەی کاریگەر: کۆمەڵەی توانا دووەکانی ئەم دە کێشەیە بریتییە لە 458.56. لەبەر ئەوەی هێماوەکانی تر تەنها HHI بەرزتر دەکەنەوە، ژمارەی کاریگەری پاوەرۆکەکە زۆرترین نزیکەی 21.81ە؛ واتە خاوەنی سندووقێکی پاوەرۆکەیی بە 101 هێماوەوە، لە ڕووی چڕبوونەوە زۆرترین بەرانبەری هەمان ژمارە پشکی هاووزن دەپارێزێت.",
+      "هەنگاوی 3، سەبەتەی چالاکی خەیاڵی: سەبەتەیەکی چالاک بە 20 پشکی هاووزنەوە، هەریەکەیان 5 پۆرسەنت، HHIـەکەی 500 و ژمارەی کاریگەری 20 هەیە. کەواتە جیاوازی ڕاستەقینەی دوو سەبەتەکە لە ژمارەی کاریگەردا ناچیزە؛ جیاوازی سەرەکی لەوەدەیە کە سەبەتەی چالاک کامیان لە کۆمپانیاکان پێ نییە، و بەپێی دۆزینەوەی Bessembinder، پشتگوێخستنی براوە گەورەکان مەترسی سەرەکیی سەبەتەی چڕە.",
+      "هەنگاوی 4، تاقیکردنەوەی سەقفی کێشی: کۆی کێشی کۆمپانیاکانی سەروو 4.5 پۆرسەنت لەم دراوەدا، لەگەڵ کۆکردنەوەی دوو پۆلی ئەلفابێتدا، هەمان 63.07 پۆرسەنتە؛ 15.07 یەکەی پۆرسەنت زیاتر لە سەقفی 48 پۆرسەنتی ڕێبازەکە. ئەم ناگونجانە نیشانی دەدات کێشەکانی ئەم سەرچاوەیە لەگەڵ کێشی فەرمیی سەقفکراودا یەک نین و پێوانی چڕبوون دەبێت بە کێشە فەرمییەکانی سندووق یان بڵاوکەرەوەی پاوەرۆکە دوبارە بکرێتەوە.",
+      "هەنگاوی 5، دۆلارەکانی وەبەرهێنەری ناچالاک: لە سەرمایەی خەیاڵی 10000 دۆلاری لە S&P 500ـدا، نزیکەی 4100 دۆلار دەگاتە دە کۆمپانیا و نزیکەی 3500 دۆلار دەگاتە حەوت زەبەلاحەکەی تەکنەلۆجیا. لە لێشاوەکانی ئەمساڵدا، پشکی پشکە گەورەکان لە کۆی هاتوو بۆ پشکە گەورە و بچووکەکان نزیکەی 97.6 پۆرسەنت بووە؛ هەمان ئەم لێشاوە چڕبوون پەرە پێ دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ناچالاک مانای ئەوە نییە کە فرەچەشنە: کاتێک شۆکی تایبەتی کۆمپانیا گەورەکان ناوەند نابێت، رووخانی یەکێک لە سێ یان چوار کێشە یەکەمەکان تەواوی سەبەتەی پاوەرۆکەیی دەجووڵێنێت.",
+      "باشترکردنی کێشەکان بۆ کەمکردنەوەی چڕبوون خۆی هەڵەی مەزەندەی هەیە؛ پەنجەرەی دراوی کە بۆ سەرۆکایەتی ناوەند-ڤاریانس بە 50 داراییەوە پێویستە نزیکەی 6000 مانگ، یان 500 ساڵ، مەزەندە کراوە.",
+      "پەیوەندییەکان لە بازاڕی دابەزراودا بەرز دەبنەوە و ژمارەی کاریگەری ژمێرراو لە ماوە هێمنەکاندا، فرەچەشنی ڕاستەقینە لە قەیراندا زیاد مەزەندە دەکات. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کێشە فەرمی و سەقفکراوەکانت لە بڵاوکەرەوەی پاوەرۆکە یان سندووق وەرگرتووە.",
+    "پۆلە جیاوازەکانی پشکی کۆمپانیایەکت لە ئاستی کۆمپانیادا کۆکردووەتەوە.",
+    "HHI و ژمارەی کاریگەر لە تەنیشت پشکی دە داراییە گەورەکەوە ڕاپۆرت کردووە.",
+    "وابەستەییی هاوبەشی داراییە گەورەکان بە فاکتەرێک یان گێڕانەوەیەکەوە تاوتوێ کردووە.",
+    "فرەچەشنییەت لەگەڵ پەیوەندییەکانی ماوەی دابەزینیشدا هەڵسەنگاندووە."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی ژمارەی هێماوە لەگەڵ فرەچەشنی ڕاستەقینەی سەبەتە.",
+    "گریمانەی ئەوەی کە مەترسی تایبەتی کۆمپانیا گەورەکان لە پاوەرۆکەی کێشراودا دەسڕێتەوە.",
+    "دروستکردنی سەبەتەی چالاکی چڕ بێگوێدانە لاربوونی قازانجی پشکی تاکەکەسی.",
+    "متمانە بە کێشە باشترکراوەکان بە پەنجەرەی دراوی کورتەوە."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "پاوەرۆکەی هێرفیندال-هیرشمن؛ کۆمەڵەی توانا دووەکانی کێشەکان کە هەرچەندە گەورەتر بێت سەبەتەکە چڕترە."
+    ],
+    [
+     "Effective Number of Holdings",
+     "ژمارەی کاریگەری داراییەکان؛ پێچەوانەی HHI کە دەڵێت سەبەتەکە بەرانبەری چەند داراییەکی هاووزنە."
+    ],
+    [
+     "Positive Skewness",
+     "لاربوونی ئەرێنی؛ چڕبوونی قازانجی کۆی بازاڕ لە ژمارەیەکی کەم لە پشکە براوەکاندا."
+    ],
+    [
+     "Granularity",
+     "زەبەلاحی؛ کاریگەری شۆکە تایبەتەکانی کۆمپانیا زۆر گەورەکان لەسەر کۆی گشتی کە بە فرەچەشنی ناوەند نابێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1621,5 +1797,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:44+00:00"
+  }
  }
 }

@@ -411,6 +411,176 @@
      "مجموع یارانهٔ بلوک و کارمزدی که به استخراج‌کنندگان برای حفاظت از شبکه پرداخت می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Halving Events and Supply Dynamics on Long-Term Behavior",
+   "dek": "Educational guide on quantifying the reduction in Bitcoin's supply inflation rate at each halving and comparing it with the structure of long-term cycles; understand why the supply shock diminishes in each cycle and what replaces it in explaining long-term behavior.",
+   "sections": [
+    {
+     "h": "Context: The longest bear market, two and a half years after the fourth halving",
+     "t": [
+      "Following its all-time high of $126,199 in October 2025, Bitcoin dropped to $40,832 on December 5, 2026, marking a drawdown of over 65% from its peak, according to FXStreet. Crypto Briefing notes this decline, lasting approximately 425 days, as the longest bear market in its history; previous troughs formed 363 to 406 days after the peak, with drawdowns ranging from 76% to over 85%.",
+      "On the supply side, the block reward following the April 20, 2024 halving is 3.125 bitcoins, with the next halving in April 2028 reducing it to 1.5625. Mining revenue has dropped to a record low of approximately $21 per petahash per day, and network difficulty decreased by 7.18% at block 979,776 on December 12; transaction fees accounted for only about 1.1% of miners' rewards. Bitcoin closed at $48,033.77 on December 22."
+     ]
+    },
+    {
+     "h": "Concept: The Halving as a Geometric Reduction in the Supply Inflation Rate",
+     "t": [
+      "Bitcoin's supply cap is 21 million units, and every 210,000 blocks (approximately every four years) the block reward is halved; the last bitcoin will be mined at height 6,930,000 around the year 2140. The key takeaway for long-term behavior is that with each halving, new issuance is cut in half, but the existing supply grows only marginally; thus, the supply inflation rate is approximately halved.",
+      "Consequently, the magnitude of the \"supply shock\" in each period is smaller relative to the total market. If the cyclical narrative relies solely on the supply shock, one should expect cycle amplitudes to diminish, allowing other factors such as demand, leverage, and investor attention to take a larger share.",
+      "The second channel is the network security budget: miner revenue equals block subsidy multiplied by price plus fees. Each halving cuts the dollar-denominated subsidy in half at a constant price."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price, Security, and Crypto-Specific Market Factors",
+     "t": [
+      "Pagnotta (2022) in the Review of Financial Studies demonstrates that miners allocate resources to secure the network in exchange for block rewards, Bitcoin's design leads to multiple equilibria, and the price-security feedback amplifies the impact of fundamental shocks on volatility; meaning that the subsidy reduction transmits its effects through security and price simultaneously.",
+      "Easley, O'Hara, and Basu (2019) in the Journal of Financial Economics model the role of mining rewards, transaction fees, price, and waiting times in the emergence of transaction fees; as the subsidy shrinks, the long-term sustainability of the network becomes more dependent on fees, whereas the fee share today stands at approximately 1.1%.",
+      "Liu and Tsyvinski (2021) found that cryptocurrency returns are exposed to network factors but not production factors, and that time-series momentum and investor attention metrics predict future returns. Cheah and Fry (2015) also reported evidence of speculative bubbles in Bitcoin prices. Both findings warn that long-term behavior cannot be explained solely by the supply schedule."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for the Long-Term Impact of the Halving",
+     "t": [
+      "Supply Inflation Rate: Annual issuance divided by mined supply; compare this figure before and after each halving.",
+      "Dollar-Denominated Mining Subsidy: Daily issuance multiplied by price; and the price required to keep this subsidy constant following the next halving.",
+      "Fee Share of Mining Revenue: Serving as an indicator of the network's readiness for subsidy reduction.",
+      "Cycle Structure: Record the drawdown depth from the peak and the time elapsed from peak to trough across successive cycles, and compare the trend with the diminishing supply shock."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Supply Inflation, Dollar Subsidy, and Cycle Compression",
+     "t": [
+      "Step 1, Issuance: Targeting one block every 10 minutes, 144 blocks and 450 bitcoins are issued daily, translating to 164,250 bitcoins per year. In the recent period, blocks arrived every 10.8 minutes, yielding only about 133.3 blocks per day; the difficulty adjustment is designed precisely to restore this rate.",
+      "Step 2, Mined Supply: Up to the fourth halving at block 840,000, a cumulative total of 19,687,500 bitcoins had been issued. From that block up to 979,776, exactly 139,776 blocks were added with a reward of 3.125, adding 436,800 bitcoins, bringing the total supply to approximately 20,124,300.",
+      "Step 3, Supply Inflation Before and After the Fifth Halving: The current rate is 0.816% per year. At the 2028 halving, the supply will reach 20,343,750, annual issuance will drop to 82,125, and the inflation rate will become 0.404%. The issuance reduction is 82,125 bitcoins per year, meaning that at today's prices, approximately $3.94 billion worth of new supply will not enter the market annually.",
+      "Step 4, Dollar Subsidy and Cycle: Today's daily subsidy is approximately $21.6 million; to maintain it after 2028, the price must reach $96,067.54. Concurrently, the median cycle drawdown has shifted from 81% in previous cycles to about 65% in the current cycle, while the peak-to-trough duration has extended from a maximum of 406 days in the past to 425 days: the cycle has become shallower yet more protracted."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Three or four cycles do not constitute a sufficient statistical sample for causal conclusions. Ethereum, with a different supply schedule, exhibited a one-year change of -48.6%, which is close to Bitcoin's -45.8%; this alignment indicates that shared market factors, rather than the halving schedule alone, shape long-term behavior.",
+      "Pressure on mining revenue is two-way: lower difficulty reduces production costs, but the price-security feedback can amplify shocks. Supply calculations are precise, but translating them into prices is an assumption, not a conclusion. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the supply inflation rate yourself from the block height and reward schedule, rather than relying on pre-made charts.",
+    "Keep the dollar-denominated mining subsidy and the price required for its stability after the next halving updated.",
+    "Monitor the fee share of mining revenue on a monthly basis.",
+    "Record the depth and duration of each cycle in a consistent table and compare it with previous cycles.",
+    "Evaluate Bitcoin's behavior alongside a cryptocurrency with a different supply schedule to isolate shared market factors."
+   ],
+   "mistakes": [
+    "Assuming that each halving generates a supply shock equal in magnitude to the preceding period.",
+    "Extrapolating a three-cycle pattern into the future without accounting for sample size.",
+    "Ignoring demand, leverage, and investor attention as the primary drivers of returns.",
+    "Conflating a reduction in issuance with a definitive price increase."
+   ],
+   "terms": [
+    [
+     "Halving (هاوینگ)",
+     "The halving of the Bitcoin block reward every 210,000 blocks, approximately every four years."
+    ],
+    [
+     "Supply Inflation (تورم عرضه)",
+     "Annual issuance of new units divided by the existing supply."
+    ],
+    [
+     "Hashprice (درآمد هر واحد هش)",
+     "Expected daily miner revenue per unit of computational power."
+    ],
+    [
+     "Security Budget (بودجهٔ امنیت)",
+     "The sum of the block subsidy and transaction fees paid to miners for securing the network."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی رووداوەکانی هاوینگ و گۆڕانکارییەکانی خستنەڕوو لەسەر ڕەفتاری درێژخایەن",
+   "dek": "فێربوونی کەمکردنەوەی ڕێژەی هەاوسانی خستنەڕووینی بیتکۆین لە هەر هاوینگێکدا و بەراوردکردنی لەگەڵ پێکهاتەی سووڕە درێژخایەنەکان؛ تێبگەن کە بۆچی شۆکی خستنەڕوو لە هەر دورەیەکدا بچووکتر دەبێتەوە و چی جێگەی دەگرێتەوە لە ڕونکردنەوەی ڕەفتاری درێژخایەندا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: درێژترین بازاڕی دابەزین، دوو ساڵ و نیو دوای هاوینگی چوارەم",
+     "t": [
+      "بیتکۆین دوای بەرزترین ئاستی مێژوویی 126199 دۆلار لە تشرینی یەکەمی 2025، لە 5ی کانوونی یەکەمی 2026دا دابەزی بۆ 40832 دۆلار و بە پێی ڕاپۆرتی FXStreet زیاتر لە 65 لەسەد لە لووتکە دورکەوتەوە. Crypto Briefing ئەم دابەزینە بە نزیکەی 425 ڕۆژ بە درێژترین بازاڕی دابەزینی مێژووی خۆی دەزانێت؛ نزمترین ئاستەکانی پێشوو 363 تا 406 ڕۆژ دوای لووتکە دروست بووبوون و دابەزینەکەیان 76 تا زیاتر لە 85 لەسەد بوو.",
+      "لە لایەنی خستنەڕووەوە، پاداشتی هەر بلۆکێک لە هاوینگی 20ی نیسانی 2024دا بریتییە لە 3.125 بیتکۆین و هاوینگی داهاتوو لە نیسانی 2028دا دەیگەیەنێتە 1.5625. داهاتی کێڵگەکان گەیشتووەتە نزمترین ئاستی مێژوویی کە نزیکەی 21 دۆلارە بۆ هەر پتاهەشێک لە ڕۆژێکدا و سەختیی تۆڕ لە 12ی کانوونی یەکەمدا لە بلۆکی 979776دا بە ڕێژەی 7.18 لەسەد دابەزی؛ کرێکان تەنها نزیکەی 1.1 لەسەدی پاداشتی کێڵگەکان پێکدەهێنن. بیتکۆین لە 22ی کانوونی یەکەمدا لەسەر 48033.77 دۆلار داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: هاوینگ وەک کەمبوونەوەی ئەندازەیی ڕێژەی هەاوسانی خستنەڕوو",
+     "t": [
+      "سەقفی خستنەڕووی بیتکۆین 21 ملیۆن دانەیە و لە هەر 210000 بلۆکدا (بە نزیکەیی هەر چوار ساڵ جارێک) پاداشتی بلۆک نیوە دەبێتەوە؛ دوا بیتکۆین لە بەرزیی 6930000 و دەوروبەری ساڵی 2140 کێڵ دەبێت. خاڵی سەرەکی بۆ ڕەفتاری درێژخایەن ئەوەیە کە لە هەر هاوینگێکدا، بڵاوکردنەوەی نوێ نیوە دەبێتەوە، بەڵام خستنەڕووی ئێستا تەنها بە ڕێژەیەکی کەم گەورەتر بووەتەوە؛ کەواتە ڕێژەی هەاوسانی خستنەڕوو (Supply Inflation) بە نزیکەیی نیوە دەبێتەوە.",
+      "لە ئەنجامدا، قەبارەی «شۆکی خستنەڕوو» لە هەر دورەیەکدا بەراورد بە تەواوی بازاڕ بچووکترە. ئەگەر گێڕانەوەی سووڕیی تەنها پشت بە شۆکی خستنەڕوو ببەستێت، دەبێت چاوەڕوان بین مەودای سووڕەکان بچووکتر ببنەوە و هۆکارەکانی تر وەک خواست، لێڤەرێج و سەرنجی وەبەرهێنەران پشکی زیاتر وەربگرن.",
+      "کەناڵی دووەم، بودجەی ئاسایشی تۆڕە: داهاتی کێڵگەکان یەکسانە بە سەبسیدیی بلۆک لێکدراوی نرخ کۆکردنەوەی کرێ. هەر هاوینگێک سەبسیدیی دۆلاری لە نرخێکی جێگیردا نیوە دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: نرخ، ئاسایش و هۆکارە تایبەتەکانی بازاڕی کریپتۆ",
+     "t": [
+      "پاگنوتا (Pagnotta, 2022) لە گۆڤاری Review of Financial Studies دەردەخات کە کێڵگەکان بۆ پاداشتی بلۆک سەرچاوەکان بۆ پاراستنی تۆڕ تەرخان دەکەن، دیزاینی بیتکۆین دەبێتە هۆی هاوسەنگییە جۆراوجۆرەکان و کاردانەوەی نرخ-ئاسایش کاریگەریی شۆکە بنەڕەتییەکان لەسەر گۆڕانکارییەکان بەهێزتر دەکات؛ واتە کەمبوونەوەی سەبسیدی کاریگەریی خۆی لە ڕێگەی ئاسایش و نرخەوە بە شێوەی هاوکات دەگوازێتەوە.",
+      "ایزلی، اوهارا و باسو (Easley, O'Hara & Basu, 2019) لە گۆڤاری Journal of Financial Economics ڕۆڵی پاداشتی کێڵگە، کرێ، نرخ و کاتی چاوەڕوانییان لە سەرهەڵدانی کرێی مامەڵەدا مۆدێل کردووە؛ لەگەڵ بچووکبوونەوەی سەبسیدیدا، بەردەوامیی درێژخایەنی تۆڕ زیاتر پشت بە کرێ دەبەستێت، لە کاتێکدا پشکی کرێ لە ئێستادا نزیکەی 1.1 لەسەدە.",
+      "لیو و تسیوینسکی (Liu & Tsyvinski, 2021) بۆیان دەرکەوت کە قازانجی دراوە کریپتۆکان لە ژێر کاریگەریی هۆکارەکانی تۆڕدان بەڵام نەک هۆکارەکانی بەرهەمهێنان، و مۆمێنتۆمی زنجیرەی کات و پێوەرەکانی سەرنجی وەبەرهێنەران قازانجی داهاتوو پێشبینی دەکەن. چیه و فرای (Cheah & Fry, 2015یش بەڵگەیان لەسەر بوق و پفە دەستکردەکان لە نرخی بیتکۆیندا ڕاگەیاند. هەردوو دۆزینەوەکە هۆشداری دەدەن کە ڕەفتاری درێژخایەن تەنها بە خشتەی خستنەڕوو ڕوونناکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ کاریگەریی درێژخایەنی هاوینگ",
+     "t": [
+      "ڕێژەی هەاوسانی خستنەڕوو: بڵاوکردنەوەی ساڵانە دابەشکراو بەسەر خستنەڕووی کێڵکراودا؛ ئەم ژمارەیە پێش و دوای هەر هاوینگێک بەراورد بکەن.",
+      "سەبسیدیی دۆلاری کێڵگە: بڵاوکردنەوەی ڕۆژانە لێکدراوی نرخ؛ و ئەو نرخەی کە پێویستە بۆ ئەوەی ئەم سەبسیدییە دوای هاوینگی داهاتوو بە جێگیری بمێنێتەوە.",
+      "پشکی کرێ لە داهاتی کێڵگە، وەک نیشانەی ئامادەیی تۆڕ بۆ کەمبوونەوەی سەبسیدی.",
+      "پێکهاتەی سووڕ: قووڵایی دابەزین لە لووتکە و مەودای کاتیی لووتکە تا نزمترین ئاست لە سووڕە بەدوایەکداهاتووەکاندا تۆمار بکەن و ڕەوتی ئەوە بەراورد بکەن لەگەڵ بچووکبوونەوەی شۆکی خستنەڕوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەاوسانی خستنەڕوو، سەبسیدیی دۆلاری و تەسکبوونەوەی سووڕ",
+     "t": [
+      "هەنگاوی 1، بڵاوکردنەوە: بە ئامانجی یەک بلۆک لە هەر 10 خولەکێکدا، ڕۆژانە 144 بلۆک و 450 بیتکۆین بڵاو دەبێتەوە، واتە 164250 بیتکۆین لە ساڵێکدا. لە دورەی ئەم دواییەدا بلۆکەکان هەر 10.8 خولەک جارێک دەتەقینەوە کە تەنها نزیکەی 133.3 بلۆکە لە ڕۆژێکدا؛ ڕێکخستنی سەختی بە وردی بۆ گەڕانەوەی ئەم ڕێژەیەیە.",
+      "هەنگاوی 2، خستنەڕووی کێڵکراو: تا هاوینگی چوارەم لە بلۆکی 840000دا، کۆی گشتیی 19687500 بیتکۆین بڵاوکرابووەوە. لەو بلۆکەوە تا 979776، بڕی 139776 بلۆک بە پاداشتی 3.125 واتە 436800 بیتکۆین زیاد بووە و خستنەڕوو نزیکەی 20124300ە.",
+      "هەنگاوی 3، هەاوسانی خستنەڕوو پێش و دوای هاوینگی پێنجەم: ڕێژەی ئێستا 0.816 لەسەدە لە ساڵێکدا. لە هاوینگی 2028دا خستنەڕوو دەگاتە 20343750 و بڵاوکردنەوەی ساڵانە دەگاتە 82125 و ڕێژەی هەاوسانی دەبێتە 0.404 لەسەد. کەمبوونەوەی بڵاوکردنەوە 82125 بیتکۆینە لە ساڵێکدا واتە بە نرخی ئەمڕۆ، خستنەڕوویەکی نوێ بە بەهای نزیکەی 3.94 ملیار دۆلار لە ساڵێکی تردا نایەتە بازاڕەوە.",
+      "هەنگاوی 4، سەبسیدیی دۆلاری و سووڕ: سەبسیدیی ڕۆژانەی ئەمڕۆ نزیکەی 21.6 ملیار دۆلارە؛ بۆ جێگیر بمانی لە دوای 2028دا نرخ دەبێت بگاتە 96067.54 دۆلار. هاوکات ناوەندی دابەزینی سووڕ لە 81 لەسەد لە سووڕەکانی پێشوودا گەیشتووەتە نزیکەی 65 لەسەد لە سووڕی ئێستادا، بەڵام کاتی لووتکە تا نزمترین ئاست لە زۆرترین حاڵەتدا لە 406 ڕۆژ لە ڕابردوودا گەیشتووەتە 425 ڕۆژ: سووڕەکە کەمتر قووڵە بەڵام کشاوەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "سێ یان چوار سووڕ وەک نموونەی ئاماری بەس نین بۆ گەیشتن بە ئەنجامی هۆکاری. ئێتیریۆم بە خستنەڕوویەکی جیاوازەوە، گۆڕانکاریی ساڵانەی -48.6 لەسەدی هەیە کە نزیکە لە -45.8 لەسەدی بیتکۆین؛ ئەم هاوتاییە دەردەخات کە هۆکارە هاوبەشەکانی بازاڕ، نەک تەنها خشتەی هاوینگ، ڕەفتاری درێژخایەن شکل دەدەن.",
+      "پەستان لەسەر داهاتی کێڵگە دوو لایەنەیە: سەختی کەمتر تێچووی بەرهەمهان نزم دەکاتەوە، بەڵام کاردانەوەی نرخ-ئاسایش دەتوانێت شۆکەکان بەهێزتر بکات. ژماردنەکانی خستنەڕوو وردن، بەڵام وەرگێڕانیان بۆ سەر نرخ گریمانەیەکە، نەک ئەنجام. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی هەاوسانی خستنەڕوو لە بەرزیی بلۆک و خشتەی پاداشتەوە بە خۆتان بژمێرن، نەک لە خشتە ئامادەکراوەکان.",
+    "سەبسیدیی دۆلاری کێڵگە و ئەو نرخەی کە پێویستە بۆ جێگیربوونی لە دوای هاوینگی داهاتوو بە نوێکراوەیی بهێڵنەوە.",
+    "پشکی کرێ لە داهاتی کێڵگەدا بە شێوەی مانگانە چاودێری بکەن.",
+    "قووڵایی و درێژیی هەر سووڕێک لە خشتەیەکی جێگیردا تۆمار بکەن و بە سووڕەکانی پێشوو بەراورد بکەن.",
+    "ڕەفتاری بیتکۆین لە تەنیشت دراوەیەکی کریپتۆوە لەگەڵ خشتەیەکی خستنەڕووی جیاوازدا هەڵسەنگێنن بۆ ئەوەی هۆکاری هاوبەشی بازاڕ جیا بێتەوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەر هاوینگێک شۆکێکی خستنەڕووی قەبارە یەکسانی دورەی پێشوو دروست دەکات.",
+    "گشتاندنی مۆدێلی سێ سووڕ بۆ داهاتوو بێ ڕەچاوکردنی قەبارەی نموونە.",
+    "پشتگوێخستنی خواست، لێڤەرێج و سەرنجی وەبەرهێنەران وەک بزوێنەری سەرەکیی قازانج.",
+    "تێکەڵکردنی کەمبوونەوەی بڵاوکردنەوە لەگەڵ بەرزبوونەوەی یەکجاریی نرخ."
+   ],
+   "terms": [
+    [
+     "Halving (هاوینگ)",
+     "نیوەبوونەوەی پاداشتی بلۆکی بیتکۆین لە هەر 210000 بلۆکدا، بە نزیکەیی هەر چوار ساڵ جارێک."
+    ],
+    [
+     "Supply Inflation (تورم عرضه)",
+     "بڵاوکردنەوەی ساڵانەی یەکە نوێیەکان دابەشکراو بەسەر خستنەڕووی ئێستادا."
+    ],
+    [
+     "Hashprice (درآمد هر واحد هش)",
+     "داهاتی ڕۆژانەی چاوەڕوانکراوی کێڵگە بۆ هەر یەکەیەک لە توانای ژمێرکاری."
+    ],
+    [
+     "Security Budget (بودجهٔ امنیت)",
+     "کۆی گشتیی سەبسیدیی بلۆک و ئەو کرێیەی کە بە کێڵگەکان دەدرێت بۆ پاراستنی تۆڕەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1622,5 +1792,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:42+00:00"
+  }
  }
 }

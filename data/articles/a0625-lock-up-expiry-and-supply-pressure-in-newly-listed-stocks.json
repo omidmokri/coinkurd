@@ -419,6 +419,184 @@
      "فشار قیمت؛ افت موقت قیمت برای جذب عرضهٔ بزرگ در بازاری با تقاضای کم‌کشش."
     ]
    ]
+  },
+  "en": {
+   "title": "Lock-up Expiry and Supply Pressure in Newly Listed Stocks",
+   "dek": "Understand how the expiry of a stock lock-up period following an IPO creates a pre-announced supply shock, and calculate the magnitude and absorption of this pressure step-by-step using the release data for SpaceX and Anthropic in December 2026.",
+   "sections": [
+    {
+     "h": "Context: The Wave of Share Releases in the Largest IPOs of 2026",
+     "t": [
+      "December 2026 is a 'lock-up expiry' month for newly listed U.S. stocks. The 180-day IPO lock-up period for SpaceX expired on December 8, making up to 797.6 million shares available for sale after market close; at the time of writing, the stock was trading at $134.77, slightly below its $135 IPO price.",
+      "The following week, on December 15, up to 303 million shares held by pre-IPO shareholders of Anthropic were released; the company had priced its shares at $83 on November 18. This portion alone represents approximately 31% of the shares sold in the IPO, and the total lock-up program covers approximately 15.5 billion equivalent shares. Simultaneously, Nasdaq announced that Anthropic would be added to the Nasdaq 100 index effective December 21 under the 'fast entry' rule.",
+      "At the market level, the Nasdaq 100 closed at 27,897.92 on December 21, posting a 7.5% weekly gain; the S&P 500 also reached 7,349.16 with a 5.22% weekly gain. Thus, the supply pressure resulting from the lock-up expiry is occurring in an environment where overall demand for growth stocks is strong."
+     ]
+    },
+    {
+     "h": "Concept: Stock Lock-up, a Predictable Supply Shock",
+     "t": [
+      "A Lock-up Agreement prohibits executives, venture capital funds, and early shareholders from selling their shares for a period, typically 180 days. The expiry of this period is a pre-announced historical date; therefore, in an efficient market, it should not generate predictable abnormal returns, yet evidence suggests otherwise.",
+      "Brau and Gompers tested three explanations in a sample of 2,794 IPOs: signaling quality, a commitment mechanism to reduce moral hazard, and the role of investment banks. The results supported the 'commitment hypothesis': companies with higher moral hazard have longer lock-up periods.",
+      "The key ratio for measuring the intensity of the shock is the 'size of the release relative to the float': the larger the number of released shares compared to shares in public hands, the greater the price discount the market requires to absorb them. Corwin also showed in secondary offerings that the price discount is positively related to the size of the offering and the inelasticity of demand."
+     ]
+    },
+    {
+     "h": "Research Evidence: Negative Abnormal Returns and Permanent Volume Jumps",
+     "t": [
+      "Field and Hanka (2001, Journal of Finance) examined 1,948 lock-up agreements and found a statistically significant three-day abnormal return of -1.5% around the lock-up expiry date. Trading volume also increased permanently by approximately 40%.",
+      "In the same study, abnormal returns and volume were much larger in companies with venture capital (VC) backing, as VC funds sell more aggressively than executives and other shareholders. Therefore, the composition of locked-up shareholders is as important as the number of shares.",
+      "Corwin (2003) reported the average price discount for secondary offerings in the 1980s and 1990s at approximately 2.2% and showed that this discount is consistent with temporary price pressure, especially in securities with relatively inelastic demand. Lock-up expiry is a form of this supply pressure, with the difference that its date is known from the beginning."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Variables for Evaluating the Lock-up Expiry Window",
+     "t": [
+      "Relative Size: The number of released shares relative to shares sold in the IPO and relative to total shares outstanding.",
+      "Holder Composition: The share of venture capital funds in the released shares; Field and Hanka's evidence shows this group is a more active seller.",
+      "Profit Status: The distance of the current price from the IPO price. In the case of SpaceX, the early release condition was tied to the price closing at least 30% above the IPO price; such clauses make the incentive to sell price-dependent.",
+      "Compensatory Demand: Events such as index inclusion (for Anthropic, entry into the Nasdaq 100) that create forced buying by index funds simultaneously with the new supply."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Measuring Supply Pressure in Anthropic and SpaceX",
+     "t": [
+      "Step 1, Implied Size of Anthropic IPO: If 303 million shares represent about 31% of the shares sold, the IPO share count is approximately 977.4 million shares, and the total lock-up program is about 15.86 times that; this is consistent with the report's 'more than 15 times' figure.",
+      "Step 2, Nominal Value of the Released Portion: 303 million shares at the $83 IPO price is worth approximately $25,149 million; this is the minimum scale of potential supply that the market must absorb.",
+      "Step 3, SPCX Example in August: More than 911 million shares released was about 1.43 times the 639 million shares sold in the IPO and about 6.91% of the 13.18 billion shares outstanding; the stock had fallen more than 13% the day before.",
+      "Step 4, SpaceX Price Condition: The threshold of 30% above the IPO price is $175.5. At a price of $134.77, the stock was 0.17% below the IPO price and needed a gain of 30.22% to reach the threshold; meaning the price incentive to sell at this level is weak.",
+      "Step 5, Volume Absorption by Field and Hanka's Criterion: For a stock with a hypothetical average daily volume of 20 million shares, a permanent 40% increase in volume brings it to 28 million. If a hypothetical 20% of the 303 million released shares, i.e., 60.6 million shares, are sold and only the 8 million extra volume is the absorber, full absorption takes about 7.6 trading days.",
+      "Step 6, Average Effect on a Hypothetical Position: Based on the historical average of -1.5%, a hypothetical position worth $10,000 experiences an average negative abnormal return of about $150 over the three-day window; an average figure around which there is large dispersion."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The -1.5% average does not mean a certain decline in every case; simultaneous events such as index inclusion or earnings reports can completely mask the supply effect. Relying on an average pattern to make decisions about a specific stock is a common statistical error.",
+      "Traders who take short positions before the lock-up expiry date face the cost of borrowing shares and the risk of a 'Short Squeeze' in stocks with low float. Also, early release clauses may shift the actual supply date.",
+      "Even without heavy selling, the increase in available shares can keep volatility high; this is the same warning analysts gave after the first SPCX release. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have extracted the lock-up expiry dates and the number of shares for each stage from the prospectus and reputable reports.",
+    "I have measured the release size relative to shares sold and total shares outstanding.",
+    "I have examined the share of venture capital funds in the released shares.",
+    "I have read the price-dependent early release clauses.",
+    "I have identified compensatory demand events such as index inclusion within the same interval."
+   ],
+   "mistakes": [
+    "Assuming that all released shares are sold on the first day.",
+    "Ignoring shareholder composition and treating executives as identical to venture capital funds.",
+    "Interpreting the historical average of abnormal returns as a definitive forecast for a single stock.",
+    "Neglecting the coincidence of lock-up expiry with index inclusion or earnings events."
+   ],
+   "terms": [
+    [
+     "Lock-up Expiry",
+     "Lock-up Expiry; the date on which pre-IPO shareholders are permitted to sell their shares."
+    ],
+    [
+     "Abnormal Return",
+     "Abnormal Return; the difference between the actual return and the expected return, which was estimated at an average of -1.5% around the lock-up expiry."
+    ],
+    [
+     "Commitment Hypothesis",
+     "Commitment Hypothesis; Brau and Gompers' explanation that views the lock-up as a mechanism to reduce executive moral hazard."
+    ],
+    [
+     "Price Pressure",
+     "Price Pressure; a temporary drop in price to absorb large supply in a market with inelastic demand."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆتاییهاتنی ماوەی قفڵکردن (Lock-up Expiry) و پەستانی خستنەڕوو لە پشکە تازەکاندا",
+   "dek": "تێبگە لەوەی کە چۆن کۆتاییهاتنی ماوەی قفڵکردنی پشکەکان دوای خستنەڕووی سەرەتایی، شۆکێکی خستنەڕووی پێشوەختە ڕاگەیەندراو دروست دەکات، و بە بەکارهێنانی داتاکانی ئازادکردنی پشکەکانی SpaceX و Anthropic لە کانوونی یەکەمی 2026، قەبارە و مژینی ئەم پەستانە هەنگاو بە هەنگاو هەژمار بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شەپۆلی ئازادکردنی پشکەکان لە گەورەترین خستنەڕووە سەرەتاییەکانی 2026",
+     "t": [
+      "مانگی کانوونی یەکەمی 2026 بۆ پشکە تازەکانی ئەمریکا مانگی «کۆتاییهاتنی قفڵکردن»ە. ماوەی قفڵکردنی 180 ڕۆژەی خستنەڕووی سەرەتایی SpaceX لە 8ی کانوونی یەکەم کۆتایی هات و تا 797.6 ملیۆن پشک دوای داخستنی بازاڕ بوون بە فرۆشراو؛ لە کاتی نووسینی ئەم ڕاپۆرتەدا، پشکەکە بە 134.77 دۆلار و کەمێک خوار نرخی خستنەڕووی 135 دۆلاری مامەڵەی پێوە دەکرا.",
+      "هەفتەی دواتر، لە 15ی کانوونی یەکەم، تا 303 ملیۆن پشک لە پشکدارانی پێش خستنەڕووی Anthropic ئازاد کرا؛ ئەو کۆمپانیایەی کە لە 18ی تشرینی دووەم پشکەکانی خۆی بە نرخی 83 دۆلار خستبووە ڕوو. ئەم بەشە بە تەنیا نزیکەی 31 لەسەدی ئەو پشکانەیە کە لە خستنەڕووی سەرەتاییدا فرۆشراون و کۆی بەرنامەی قفڵکردنەکە نزیکەی 15.5 ملیار پشکی هاوتەریب دەگرێتەوە. هاوکات ناسداک ڕایگەیاند Anthropic بە پێی ڕێسای «چوونەژوورەوەی خێرا» لە 21ی کانوونی یەکەمەوە بۆ پێنوێنی ناسداک 100 زیاد دەکرێت.",
+      "لە ئاستی بازاڕدا، پێنوێنی ناسداک 100 لە 21ی کانوونی یەکەم لە 27897.92 داخرا و گەشەی هەفتانەی 7.5 لەسەدی هەبوو؛ S&P 500یش بە گەشەی هەفتانەی 5.22 لەسەد گەیشتە 7349.16. کەواتە پەستانی خستنەڕووی ناشی لە کۆتاییهاتنی قفڵکردن لە ژینگەیەکدا ڕوودەدات کە داواکاری گشتی بۆ پشکە گەشەسەندووەکان بەهێزە."
+     ]
+    },
+    {
+     "h": "چەمک: قفڵکردنی پشک، شۆکی خستنەڕووی پێشبینیکراو",
+     "t": [
+      "گرێبەستی قفڵکردن (Lock-up Agreement) بەڕێوەبەران، سندوقەکانی سەرمایەگوزاری مەترسیدار و پشکدارانی سەرەتایی بۆ ماوەیەک، بەزۆری 180 ڕۆژ، لە فرۆشتنی پشک قەدەغە دەکات. کۆتاییهاتنی ئەم ماوەیە مێژوویەکی پێشوەختە ڕاگەیەندراوە؛ بۆیە لە بازاڕێکی کارادا نابێت قازانجی نائاسایی پێشبینیکراو دروست بکات، بەڵام بەڵگەکان پێچەوانەکەی نیشان دەدەن.",
+      "براو و گومپەرز لە نموونەی 2,794 خستنەڕووی سەرەتایی پشکدا سێ ڕوونکردنەوەیان تاقی کردەوە: نیشاندانی کوالێتی، ئامرازی پابەندبوون بۆ کەمکردنەوەی مەترسی ئەخلاقی، و ڕۆڵی بانکەکانی سەرمایەگوزاری. ئەنجامەکان پشتیوانییان لە «گریمانەی پابەندبوون» کرد: ئەو کۆمپانیایانەی مەترسی ئەخلاقی زیاتریان هەیە، ماوەی قفڵکردنی درێژتریان هەیە.",
+      "ڕێژەی سەرەکی بۆ پێوانی توندی شۆکەکە، «قەبارەی ئازادکردن بەراورد بە پشکە ئازادەکان»ە: هەرچەند ژمارەی پشکە ئازادکراوەکان بەراورد بە پشکەکانی دەستی خەڵک گەورەتر بێت، بازاڕ بۆ مژینی پێویستی بە داشکاندنی نرخی زیاتر دەبێت. کۆروینیش لە خستنەڕووە لاوەکییەکاندا نیشانی دا کە داشکاندنی نرخ پەیوەندییەکی ئەرێنی لەگەڵ قەبارەی خستنەڕوو و کەم-کێشبوونی داواکاری هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی نائاسایی نەرێنی و بازهەڵدانی هەمیشەیی قەبارە",
+     "t": [
+      "فێڵد و هانکا (2001، Journal of Finance) 1,948 گرێبەستی قفڵکردنیان لێکۆڵینەوە کرد و لە دەوروبەری ڕێکەوتی کۆتاییهاتنی قفڵکردندا قازانجی نائاسایی سێ ڕۆژەی -1.5 لەسەدییان دۆزییەوە کە لە ڕووی ئامارییەوە بەرچاوە. قەبارەی مامەڵەکانیش بە شێوەیەکی هەمیشەیی نزیکەی 40 لەسەد زیادی کرد.",
+      "لە هەمان توێژینەوەدا، قازانجی نائاسایی و قەبارە لەو کۆمپانیایانەی سەرمایەی مەترسیداریان (VC) هەبوو زۆر گەورەتر بوو، چونکە سندوقە مەترسیدارەکان توندوتیژتر لە بەڕێوەبەران و پشکدارانی تر دەفرۆشن. کەواتە پێکهاتەی پشکدارانی قفڵکراو بە ئەندازەی ژمارەی پشکەکان گرنگە.",
+      "کۆروین (2003) تێکڕای داشکاندنی نرخی خستنەڕووە لاوەکییەکانی لە دەیەکانی 1980 و 1990 بە نزیکەی 2.2 لەسەد ڕاگەیاند و نیشانی دا ئەم داشکاندنە لەگەڵ پەستانی کاتیی نرخدا گونجاوە، بەتایبەت لەو کاغەزانەدا کە داواکارییەکی کەم-کێشیان هەیە. کۆتاییهاتنی قفڵکردن لە جۆری هەمان پەستانی خستنەڕووە، بەو جیاوازییەی کە ڕێکەوتەکەی لە سەرەتاوە دیارە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار گۆڕاو بۆ هەڵسەنگاندنی پەنجەرەی کۆتاییهاتنی قفڵکردن",
+     "t": [
+      "قەبارەی ڕێژەیی: ژمارەی پشکە ئازادکراوەکان بەراورد بە پشکە خستنەڕووکراوەکان لە خستنەڕووی سەرەتایی و بەراورد بە کۆی پشکە بڵاوکراوەکان.",
+      "پێکهاتەی خاوەن پشکەکان: پشکی سندوقە مەترسیدارەکان لە پشکە ئازادکراوەکاندا؛ بەڵگەکانی فێڵد و هانکا نیشان دەدەن ئەم گروپە فرۆشیاری چالاکترن.",
+      "دۆخی قازانج: مەودای نرخی ئێستا لە نرخی خستنەڕوو. لە بارەی SpaceX، مەرجی ئازادکردنی پێشوەختە بە داخستنی نرخ بە لایەنی کەمەوە 30 لەسەد سەرووی نرخی خستنەڕوو گرێدرابوو؛ ئەم جۆرە بەندانە پاڵنەری فرۆشتن بە نرخەوە دەبەستنەوە.",
+      "داواکاری قەرەبووکەرەوە: ڕووداوەکانی وەک چوونەژوورەوە بۆ پێنوێن (بۆ Anthropic چوونەژوورەوە بۆ ناسداک 100) کە کڕینی ناچاری سندوقەکانی پێنوێن هاوکات لەگەڵ خستنەڕووی نوێ دروست دەکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانی پەستانی خستنەڕوو لە Anthropic و SpaceX",
+     "t": [
+      "هەنگاوی 1، قەبارەی ناڕاستەوخۆی خستنەڕووی سەرەتایی Anthropic: ئەگەر 303 ملیۆن پشک نزیکەی 31 لەسەدی پشکە خستنەڕووکراوەکان بێت، ژمارەی پشکەکانی خستنەڕووی سەرەتایی نزیکەی 977.4 ملیۆن پشکە و کۆی بەرنامەی قفڵکردنەکە نزیکەی 15.86 هێندەی ئەوە دەبێت؛ لەگەڵ دەستەواژەی «زیاتر لە 15 هێندە»ی ڕاپۆرتەکەدا گونجاوە.",
+      "هەنگاوی 2، بەهای ناوی بەشی ئازادکراو: 303 ملیۆن پشک بە نرخی خستنەڕووی 83 دۆلار نزیکەی 25149 ملیۆن دۆلار بەهای هەیە؛ ئەمە کەمترین پێوەری خستنەڕووی ئەگەرییە کە بازاڕ دەبێت مژی بکات.",
+      "هەنگاوی 3، نموونەی SPCX لە ئابدا: زیاتر لە 911 ملیۆن پشک ئازادکراو نزیکەی 1.43 هێندەی 639 ملیۆن پشکە فرۆشراوەکەی خستنەڕووی سەرەتایی و نزیکەی 6.91 لەسەدی 13.18 ملیار پشکە بڵاوکراوەکە بوو؛ پشکەکە ڕۆژێک پێش ئەوە زیاتر لە 13 لەسەد دابەزیبوو.",
+      "هەنگاوی 4، مەرجی نرخی SpaceX: ئاستەنگی 30 لەسەد سەرووی نرخی خستنەڕوو یەکسانە بە 175.5 دۆلار. بە نرخی 134.77، پشکەکە 0.17 لەسەد خوار نرخی خستنەڕوو بوو و بۆ گەیشتن بە ئاستەنگەکە پێویستی بە گەشەی 30.22 لەسەد بوو؛ واتە پاڵنەری نرخی فرۆشتن لەم ئاستەدا لاوازە.",
+      "هەنگاوی 5، مژینی قەبارە بە پێوەری فێڵد و هانکا: بۆ پشکێک بە تێکڕای قەبارەی ڕۆژانەی گریمانەیی 20 ملیۆن پشک، زیادبوونی هەمیشەیی 40 لەسەدی قەبارە دەیگەیەنێتە 28 ملیۆن. ئەگەر 20 لەسەدی گریمانەیی لە 303 ملیۆن پشکە ئازادکراوەکە واتە 60.6 ملیۆن پشک بفرۆشرێت و تەنیا قەبارەی زیادەی 8 ملیۆنی مژەری ئەوە بێت، مژینی تەواو نزیکەی 7.6 ڕۆژی مامەڵەکردن دەخایەنێت.",
+      "هەنگاوی 6، کاریگەری تێکڕا لەسەر پێگەی گریمانەیی: لەسەر بنەمای تێکڕای مێژوویی -1.5 لەسەد، پێگەیەکی گریمانەیی بە بەهای 10,000 دۆلار لە پەنجەرەی سێ ڕۆژەدا بە تێکڕا نزیکەی 150 دۆلار قازانجی نائاسایی نەرێنی ئەزموون دەکات؛ ژمارەیەک کە تێکڕایە و بڵاوبوونەوەیەکی گەورەی لە دەوروبەردا هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تێکڕای -1.5 لەسەد بە مانای دابەزینی یەکلاکەرەوە لە هەر حاڵەتێکدا نییە؛ ڕووداوە هاوکاتەکان وەک چوونەژوورەوە بۆ پێنوێن یان ڕاپۆرتی قازانج دەتوانن کاریگەری خستنەڕووەکە بە تەواوی داپۆشن. پشت بەستن بە ئەلگۆریتمێکی تێکڕایی بۆ بڕیاردان لەسەر پشکێکی دیاریکراو، هەڵەیەکی ئاماریی باوە.",
+      "مامەڵەکارانێک کە پێش ڕێکەوتی کۆتاییهاتنی قفڵکردن پێگەی فرۆشتنی قەرزکراو (Short) وەردەگرن، ڕووبەڕووی تێچووی قەرزی پشک و مەترسی «پەستانی فرۆشتنی قەرزکراو» (Short Squeeze) لە پشکەکاندا بە ئازادی کەم دەبنەوە. هەروەها بەندەکانی ئازادکردنی پێشوەختە لەوانەیە ڕێکەوتی ڕاستەقینەی خستنەڕوو بگۆڕن.",
+      "تەنانەت بەبێ فرۆشتنی قورس، زیادبوونی پشکە بەردەستەکان دەتوانێت گۆڕانکاری نرخ بەرز ڕابگرێت؛ ئەمە هەمان ئەو هۆشدارییەیە کە شیکاران دوای یەکەم ئازادکردنی SPCX دایان. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێکەوتەکانی کۆتاییهاتنی قفڵکردن و ژمارەی پشکەکانی هەر قۆناغێکم لە نامەی ئومێد و ڕاپۆرتە متمانەپێکراوەکانەوە دەرهێناوە.",
+    "قەبارەی ئازادکردنم بەراورد بە پشکە خستنەڕووکراوەکان و کۆی پشکە بڵاوکراوەکان پێوانە کردووە.",
+    "پشکی سندوقە مەترسیدارەکانم لە پشکە ئازادکراوەکاندا لێکۆڵینەوە لێ کردووە.",
+    "بەندەکانی ئازادکردنی پێشوەختەی بەستراو بە نرخەوەم خوێندووەتەوە.",
+    "ڕووداوەکانی داواکاری قەرەبووکەرەوە وەک چوونەژوورەوە بۆ پێنوێنم لە هەمان مەودادا دەستنیشان کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەموو پشکە ئازادکراوەکان لە ڕۆژی یەکەمدا دەفرۆشرێن.",
+    "پشتگوێخستنی پێکهاتەی پشکداران و بە یەکسان دانانی بەڕێوەبەران لەگەڵ سندوقە مەترسیدارەکان.",
+    "لێکدانەوەی تێکڕای مێژوویی قازانجی نائاسایی وەک پێشبینییەکی یەکلاکەرەوە بۆ پشکێک.",
+    "غەفڵەت لە هاوکاتبوونی کۆتاییهاتنی قفڵکردن لەگەڵ چوونەژوورەوە بۆ پێنوێن یان ڕووداوەکانی قازانج."
+   ],
+   "terms": [
+    [
+     "Lock-up Expiry",
+     "کۆتاییهاتنی ماوەی قفڵکردن؛ ڕێکەوتێک کە پشکدارانی پێش خستنەڕوو مۆڵەتی فرۆشتنی پشکەکانیان پێ دەدرێت."
+    ],
+    [
+     "Abnormal Return",
+     "قازانجی نائاسایی؛ جیاوازی قازانجی ڕاستەقینە لەگەڵ قازانجی چاوەڕوانکراو، کە لە دەوروبەری کۆتاییهاتنی قفڵکردندا بە تێکڕا -1.5 لەسەد خەمڵێنرا."
+    ],
+    [
+     "Commitment Hypothesis",
+     "گریمانەی پابەندبوون؛ ڕوونکردنەوەی براو و گومپەرز کە قفڵکردن بە ئامرازی کەمکردنەوەی مەترسی ئەخلاقی بەڕێوەبەران دەزانێت."
+    ],
+    [
+     "Price Pressure",
+     "پەستانی نرخ؛ دابەزینی کاتیی نرخ بۆ مژینی خستنەڕووی گەورە لە بازاڕێکدا بە داواکارییەکی کەم-کێش."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1594,5 +1772,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:53:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:54:56+00:00"
+  }
  }
 }

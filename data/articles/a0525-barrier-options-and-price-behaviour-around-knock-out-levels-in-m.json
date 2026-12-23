@@ -439,6 +439,186 @@
      "تفاوت نوسان ضمنی اختیار خرید و فروش 25 دلتا؛ نمایندهٔ عدم تقارن انتظارات."
     ]
    ]
+  },
+  "en": {
+   "title": "Barrier options and price behavior around Knock-Out levels in major currency pairs",
+   "dek": "A theoretical and practical guide to barrier options in the FX market: why Greeks explode near the Knock-Out level, how discrete barrier monitoring shifts the barrier, and how far EUR/USD and USD/JPY are today from critical levels in terms of daily standard deviations.",
+   "sections": [
+    {
+     "h": "Context: Low implied volatility and the Yen in the intervention zone",
+     "t": [
+      "According to the Saxo FX option table on December 22, the one-month at-the-money (ATM) implied volatility for EUR/USD was 6.05 and the one-week was 5.25; for USD/JPY, these figures were 5.89 and 4. The one-month 25-delta risk reversal for EUR/USD was -0.87 and for USD/JPY was -1.59; meaning the market pays more for Yen calls than for Dollar calls.",
+      "USD/JPY closed at 161.684 on December 22. According to Al Jazeera, the Yen reached below 162 against the Dollar on December 16, approaching a floor that had previously led to intervention; the Yen had gone below 163 in July, and Japan and the US bought more than 15 trillion Yen in a coordinated effort.",
+      "EUR/USD closed at 1.069. According to the MQL5 option market review on December 18, the largest option expiry was at the 1.0750 level with a volume of 5.7 billion Euros. Such levels, along with barrier levels, form the map of market \"hotspots\" in the spot market."
+     ]
+    },
+    {
+     "h": "Concept: Knock-Out, Knock-In, and In-Out parity",
+     "t": [
+      "A barrier option is an option whose payoff depends on whether the underlying asset price crosses a barrier level during the life of the contract. The \"Knock-Out\" type is active from the start and is voided upon crossing the barrier; the \"Knock-In\" type only becomes active after crossing. The sum of an \"In\" option and an \"Out\" option with the same strike price and expiry yields the price of a standard (Vanilla) option.",
+      "The basis for FX option pricing is the Garman-Kohlhagen model, which extended Black-Scholes to include both domestic and foreign interest rates; closed-form barrier option formulas are built on this same framework.",
+      "Reverse Barrier: A barrier located in the option's profit zone; for example, a Euro call option with an Up-and-Out barrier above the strike price. The intrinsic value of such a contract is high just below the barrier and suddenly drops to zero upon crossing; Jessen and Poulsen describe it as \"the big difference between just crossing and not crossing.\"",
+      "Discrete monitoring: Most real-world contracts check the barrier at discrete moments (e.g., once a day) rather than continuously; this difference must be corrected in pricing."
+     ]
+    },
+    {
+     "h": "Research evidence: Pricing difficulty and dynamics near the barrier",
+     "t": [
+      "Broadie, Glasserman, and Kou (Mathematical Finance, 1997) showed that a barrier option with discrete monitoring can be priced with remarkable accuracy using the continuous formula, provided that the barrier is moved away from the underlying asset by a factor of exp(β σ √Δt); with β approximately 0.5826.",
+      "Jessen and Poulsen (Quantitative Finance, 2013) tested model performance on Dollar-Euro barrier options: continuous-path models performed almost equally well, but models with jumps (Merton and Gamma Variance) performed significantly worse. They considered the barrier option \"half an order of magnitude more difficult\" to price than a standard option and spoke of \"Greeks explosion and gap risk\" in reverse options.",
+      "Osler showed that when the exchange rate reaches levels of stop-loss order clusters, the trend becomes unusually fast and these orders sometimes trigger in waves. Hedging a barrier option after crossing has a similar mechanism: the hedging position that is no longer needed must be closed suddenly; this is an analogy and not a direct finding about barriers."
+     ]
+    },
+    {
+     "h": "Analytical framework: The map of barriers in four steps",
+     "t": [
+      "List critical levels: large standard option expiries, reported barrier levels, and levels where the monetary authority has previously intervened.",
+      "Express the price distance to each level in terms of daily implied standard deviations, not in pips; a fixed distance of several pips has a different meaning in low volatility than in high volatility.",
+      "Incorporate the effect of discrete monitoring: the effective barrier in the continuous model is slightly further away than the contract barrier.",
+      "Read asymmetry from the risk reversal: the negative sign for USD/JPY means the market pays a premium for a sudden Dollar-Yen drop (intervention risk); barriers above the price in such a market are accompanied by gap risk."
+     ]
+    },
+    {
+     "h": "Example on today's data: Distance to barrier and daily monitoring correction",
+     "t": [
+      "Step 1: For simplification, we assume the year has 256 trading days (hypothetical) so that the root of the one-day Δt is exactly one-sixteenth. With a one-month volatility of 6.05 percent, the daily standard deviation of EUR/USD is 0.378 percent or 0.00378.",
+      "Step 2: Assume an Up-and-Out barrier for a Euro call option at the 1.0750 level (hypothetical; the same level as the large expiry). With a spot price of 1.0679 in the Saxo table, the distance is 0.0071, which is 0.665 percent; equivalent to 1.76 daily standard deviations.",
+      "Step 3: Broadie-Glasserman-Kou correction for daily monitoring: the product β σ √Δt is 0.002202. Using the linear approximation exp(x) ≈ 1 + x for small x, the shift factor is 1.002202 and the effective barrier in the continuous formula becomes 1.07737; which is about 24 pips further than the contract barrier.",
+      "Step 4: USD/JPY: With a price of 161.58 in the Saxo table and a hypothetical barrier of 163 (slightly above the level the Yen went below in July), the distance is 0.879 percent. The daily standard deviation with 5.89 percent volatility is 0.368 percent; so the barrier is 2.39 daily standard deviations away.",
+      "Step 5: In-Out parity: If a hypothetical standard option is priced at 100 pips and its Knock-Out version at 35 pips, the Knock-In version with the same strike and expiry should be 65 pips. The cheapness of the Knock-Out is the price of accepting the risk of invalidation."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Barrier levels are usually not public, and market reports about them are incomplete; building an analysis based on rumors of \"barrier defense\" without a source is dangerous.",
+      "Continuous models performed better than jump models in the Jessen and Poulsen test, but in a market with intervention risk like the Yen, a real jump occurs and a distance of 2.39 standard deviations can be covered in one move.",
+      "The linear approximation of exp and the 256-day assumption are only to demonstrate the mechanism; in actual calculation, use the exponential function and an accurate calendar.",
+      "Barrier levels, option prices, and calendar assumptions in the hypothetical example are for demonstration of the mechanism only. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the price distance to each critical level expressed in terms of daily standard deviations?",
+    "Has the monitoring type (continuous or discrete) and barrier correction been included?",
+    "Has the risk reversal sign been checked to assess asymmetry?",
+    "Are the potential intervention levels of the monetary authority listed alongside the barrier levels?",
+    "Has In-Out parity been used to check prices?"
+   ],
+   "mistakes": [
+    "Equating a large standard option expiry with a barrier level; the hedging mechanism for these two is different.",
+    "Measuring the distance to the barrier only in pips, without regard for implied volatility.",
+    "Using the continuous monitoring formula for a contract with daily monitoring without correction.",
+    "Ignoring gap risk in reverse barrier options."
+   ],
+   "terms": [
+    [
+     "Knock-Out / Knock-In",
+     "An option that is voided or activated, respectively, when the price crosses the barrier."
+    ],
+    [
+     "Reverse Barrier",
+     "A barrier located in the option's profit zone, near which the Greeks change drastically."
+    ],
+    [
+     "Continuity Correction",
+     "Shifting the barrier in the continuous formula to compensate for discrete monitoring."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "The difference in implied volatility between 25-delta calls and puts; a proxy for expectation asymmetry."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بژاردەکانی بەربەست (Barrier) و ڕفتاری نرخ لە دەوروبەری ئاستەکانی Knock-Out لە جوت‌دراوە سەرەکییەکاندا",
+   "dek": "ڕێنمایی تیۆری و کرداریی بژاردەکانی بەربەست لە بازاڕی دراودا: بۆچی گریکەکان لە نزیک ئاستی Knock-Out دەتەقنەوە، چۆن پشکنینی پچڕاو بەربەستەکە دەگوازێتەوە و مەودای ئەمڕۆی EUR/USD و USD/JPY تا ئاستە حساسەکان بەپێی لادانی پێوانەیی ڕۆژانە چەندە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: نوسانی ضمنی کەم و یەن لە مەودای دەوەردانتدا",
+     "t": [
+      "بەپێی خشتەی بژاردەی دراوی Saxo لە ٢٢ی کانوونی یەکەمدا، نوسانی ضمنی لە پاراتدا (ATM) بۆ ماوەی یەک مانگ بۆ EUR/USD بەڕێژەی 6.05 و بۆ یەک هەفتە 5.25 بوو؛ بۆ USD/JPY ئەم ژمارانە 5.89 و 4 بوون. مەترسی ڕیڤورساڵی 25 دەلتای یەک مانگە بۆ EUR/USD بەڕێژەی -0.87 و بۆ USD/JPY بەڕێژەی -1.59 بوو؛ واتە بازاڕ بۆ بژاردەی کڕینی یەن زیاتر لە بژاردەی کڕینی دۆلار دەدات.",
+      "USD/JPY لە ٢٢ی کانوونی یەکەمدا لەسەر 161.684 داخرا. بەپێی ڕاپۆرتی جەزیرە، یەن لە ١٦ی کانوونی یەکەمدا دابەزی بۆ خوار 162 بەرانبەر دۆلار و نزیک بووەوە لەو بنکەیەی کە پێشتر بووە هۆی دەوەردان؛ یەن لە تەممووزدا دابەزیبوو بۆ خوار 163 و ژاپۆن و ئەمریکا بەشێوەیەکی هەماهەنگ زیاتر لە 15 تریلیۆن یەنیان کڕی.",
+      "EUR/USD لەسەر 1.069 داخرا. بەپێی پێداچوونەوەی بازاڕی بژاردەی MQL5 لە ١٨ی کانوونی یەکەمدا، گەورەترین بەسەرچوونی بژاردە لە ئاستی 1.0750 بە قەبارەی 5.7 ملیار یۆرۆ بوو. ئەم جۆرە ئاستانە، لەگەڵ ئاستەکانی بەربەستدا، نەخشەی «خاڵە حساسەکان»ی بازاڕی نەقد پێکدەهێنن."
+     ]
+    },
+    {
+     "h": "چەمک: Knock-Out، Knock-In و هاوسەنگیی ناوەوە-دەرەوە",
+     "t": [
+      "بژاردەی بەربەست ئەو بژاردەیەیە کە پێدانی پارەکەی بە تێپەڕبوونی نرخی دراوی بنەڕەتی لە ئاستێکی بەربەست لە درێژایی تەمەنی گرێبەستەکەدا دەبەسترێتەوە. جۆری «Knock-Out» لە سەرەتاوە کارایە و بە تێپەڕبوونی بەربەستەکە هەڵدەوەشێتەوە؛ جۆری «Knock-In» تەنها دوای تێپەڕبوون کارا دەبێت. کۆمەڵەی بژاردەیەکی «In» و «Out» بە نرخی جێبەجێکردن و بەسەرچوونی یەکسانەوە، نرخی بژاردەی ئاسایی (Vanilla) دەدات.",
+      "بنەمای نرخدانانی بژاردەی دراو مۆدێلی گارمن-کولهاگنە کە بلک-شۆڵزی بۆ بوونی دوو نرخی سودی ناوخۆیی و دەرەکی فراوان کرد؛ هاوکێشە تەواوەکانی بژاردەی بەربەست لەسەر هەمان چوارچێوە دروست دەکرێن.",
+      "بەربەستی پێچەوانە (Reverse Barrier): ئەو بەربەستەی کە لە ناوچەی سودی بژاردەکەدا دەبێت؛ بۆ نموونە بژاردەی کڕینی یۆرۆ بە بەربەستی Up-and-Out سەرووتر لە نرخی جێبەجێکردن. بەهای زاتیی چنین گرێبەستێک ڕێک لە ژێر بەربەستەکەدا گەورەیە و بە تێپەڕبوون لەناکاو دەبێتە سفر؛ جێسن و پۆڵسەن ئەوە بە «جیاوازی گەورەی نێوان ڕێک-تێپەڕبوون و نەتێپەڕبوون» وەسف دەکەن.",
+      "پشکنینی پچڕاو: زۆربەی گرێبەستە ڕاستەقینەکان بەربەست لە چرکە ساتە پچڕاوەکاندا (بۆ نموونە ڕۆژێ جارێک) دەپشکنن، نەک بە بەردەوامی؛ ئەم جیاوازییە دەبێت لە نرخداناندا ڕاست بکرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەختیی نرخدانان و دینامیکی نزیک بەربەست",
+     "t": [
+      "بڕادی، گڵاسەرمان و کۆ (Mathematical Finance، 1997) نیشانیان دا کە بژاردەی بەربەست لەگەڵ پشکنینی پچڕاو دەتوانرێت بە وردییەکی سەرسوڕهێنەر لە هاوکێشەی بەردەوامدا نرخدانانی بۆ بکرێت، بە مەرجێک بەربەستەکە بە ئەندازەی ضریب exp(β σ √Δt) لە دراوی بنەڕەتی دوور بکەوێتەوە؛ لەگەڵ β بە نزیکەیی 0.5826.",
+      "جێسن و پۆڵسەن (Quantitative Finance، 2013) کارایی مۆدێلەکانیان لەسەر بژاردەکانی بەربەستی دۆلار-یۆرۆ تاقیکردەوە: مۆدێلە خاوەن مسیرە بەردەوامەکان بە نزیکەیی بە یەک ئاست باش کارا بوون، بەڵام مۆدێلە خاوەن سەرکێشییەکان (مێرتۆن و ڤاریانسی گاما) بە شێوەیەکی بەرچاو خراپتر بوون. ئەوان بژاردەی بەربەستیان بە «نیو پلەی گەورەیی سەختتر» لە بژاردەی ئاسایی زانی بۆ نرخدانان و باسیان لە «تەقینەوەی گریکەکان و مەترسی کەلێن» لە بژاردە پێچەوانەکاندا کرد.",
+      "ئۆسلەر نیشانی دا کاتێک نرخی دراو دەگاتە ئاستەکانی کۆبوونەوەی داواکارییەکانی حد ضرر، ڕەوتەکە بە شێوەیەکی ناسایی خێرا دەبێت و ئەم داواکارییانە هەندێک جار بە شێوەی شەپۆل کارا دەبن. پۆششی مەترسی بژاردەی بەربەست دوای تێپەڕبوون، میکانیزمێکی هاوشێوەی هەیە: پێگەی پۆشش کە ئیتر پێویست نییە دەبێت لەناکاو داخرێت؛ ئەمە بەراوردکارییە و نەک دۆزراوەیەکی ڕاستەوخۆ دەربارەی بەربەستەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی بەربەستەکان لە چوار هەنگاودا",
+     "t": [
+      "ئاستە حساسەکان ڕیز بکەن: بەسەرچوونە گەورەکانی بژاردەی ئاسایی، ئاستە ڕاگەیەندراوەکانی بەربەست و ئەو ئاستەی کە دەسەڵاتی دراوی پێشتر تێیدا دەوەردانی کردووە.",
+      "مەودای نرخ تا هەر ئاستێک بەپێی لادانی پێوانەیی ڕۆژانەی ضمنی دەرببڕن، نەک بەپێی پیپ؛ مەودای جێگیری چەند پیپییەک لە نوسانی کەمدا مانایەکی تری هەیە تا لە نوسانی بەرزدا.",
+      "کاریگەریی پشکنینی پچڕاو ڕەچاو بکەن: بەربەستی کاریگەر لە هاوکێشەی بەردەوامدا کەمێک دوورترە لە بەربەستی گرێبەستەکە.",
+      "ناڕێکی لە مەترسی ڕیڤورساڵ بخوێنەوە: نیشانەی نەرێنیی USD/JPY واتە بازاڕ بۆ دابەزینی لەناکاوی دۆلار-یەن (مەترسی دەوەردان) قەرەبوو دەدات؛ بەربەستەکانی سەرووی نرخ لە چنین بازاڕێکدا لەگەڵ مەترسی کەلێن هەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای تا بەربەست و ڕاستکردنەوەی پشکنینی ڕۆژانە",
+     "t": [
+      "هەنگاوی 1: بۆ ئاسانکاری، ساڵ بە 256 ڕۆژی معاملاتی دادەنێین (بۆ نموونە) بۆ ئەوەی ڕیشەی Δtی ڕۆژێک بە تەواوی ببێتە یەک لە شانزەیەک. بە نوسانی یەک مانگی 6.05 درصد، لادانی پێوانەیی ڕۆژانەی EUR/USD یەکسانە بە 0.378 درصد یان 0.00378.",
+      "هەنگاوی 2: خەیاڵ بکەن بەربەستی Up-and-Outی بژاردەی کڕینی یۆرۆ لەسەر ئاستی 1.0750 بێت (بۆ نموونە؛ هەمان ئاستی بەسەرچوونی گەورە). بە نرخی نەقدی 1.0679 لە خشتەی Saxo، مەوداکە 0.0071 یان 0.665 درصدە؛ بەرانبەرە بە 1.76 لادانی پێوانەیی ڕۆژانە.",
+      "هەنگاوی 3: ڕاستکردنەوەی بڕادی-گڵاسەرمان-کۆ بۆ پشکنینی ڕۆژانە: ئەنجامی β σ √Δt یەکسانە بە 0.002202. بە نزیککردنەوەی هێڵیی exp(x) ≈ 1 + x بۆ xی بچووک، ضریبی گواستنەوە 1.002202 و بەربەستی کاریگەر لە هاوکێشەی بەردەوامدا دەبێتە 1.07737؛ واتە بە نزیکەیی 24 پیپ دوورتر لە بەربەستی گرێبەستەکە.",
+      "هەنگاوی 4: USD/JPY: بە نرخی 161.58 لە خشتەی Saxo و بەربەستی خەیاڵی 163 (کەمێک سەرووی ئەو ئاستەی کە یەن لە تەممووزدا دابەزی بۆ خوارەوەی)، مەوداکە 0.879 درصدە. لادانی پێوانەیی ڕۆژانە بە نوسانی 5.89 درصد یەکسانە بە 0.368 درصد؛ کەواتە بەربەستەکە 2.39 لادانی پێوانەیی ڕۆژانە دوورترە.",
+      "هەنگاوی 5: هاوسەنگیی ناوەوە-دەرەوە: ئەگەر بژاردەی ئاسایی خەیاڵی 100 پیپ و وەشانە Knock-Outـەکەی 35 پیپ نرخی هەبێت، وەشانە Knock-Inـەکەی بە هەمان نرخی جێبەجێکردن و بەسەرچوون دەبێت 65 پیپ بێت. هەرزانیی Knock-Out هەمان بهای قبووڵکردنی مەترسی هەڵوەشاندنەوەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "ئاستەکانی بەربەست بە شێوەیەکی گشتی گشتی نین و ڕاپۆرتەکانی بازاڕ لەبارەیانەوە کەموکوڕیان هەیە؛ دروستکردنی شیکاری لەسەر بنەمای دەنگۆی «بەرگریکردن لە بەربەست» بێ سەرچاوە، مەترسیدارە.",
+      "مۆدێلە بەردەوامەکان لە تاقیکردنەوەی جێسن و پۆڵسەن لە مۆدێلە سەرکێشییەکان باشتر بوون، بەڵام لە بازاڕێکدا کە مەترسی دەوەردانی هەیە وەک یەن، سەرکێشیی ڕاستەقینە ڕوودەدات و مەودای 2.39ی لادانی پێوانەیی دەتوانێت لە جووڵەیەکدا داپۆشدرێت.",
+      "نزیککردنەوەی هێڵیی exp و خەیاڵکردنی 256 ڕۆژ تەنها بۆ پیشاندانی میکانیزمەکەیە؛ لە حیساباتی ڕاستەقینەدا لە فەنکشنە نموونییەکە و ڕۆژژمێری ورد کەڵک وەربگرن.",
+      "ئاستەکانی بەربەست، نرخەکانی بژاردە و خەیاڵکردنی ڕۆژژمێری لە نموونە خەیاڵییەکەدا هەن و تەنها میکانیزمەکە نیشان دەدەن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا مەودای نرخ تا هەر ئاستێکی حساس بەپێی لادانی پێوانەیی ڕۆژانە دەربڕدراوە؟",
+    "ئایا جۆری پشکنین (بەردەوام یان پچڕاو) و ڕاستکردنەوەی بەربەست ڕەچاو کراوە؟",
+    "ئایا نیشانەی مەترسی ڕیڤورساڵ بۆ هەڵسەنگاندنی ناڕێکی پشکنراوە؟",
+    "ئایا ئاستەکانی دەوەردانی ئەگەریی دەسەڵاتی دراوی لە پاڵ ئاستەکانی بەربەستدا هاتوون؟",
+    "ئایا هاوسەنگیی ناوەوە-دەرەوە بۆ کۆنترۆڵکردنی نرخەکان بەکار هاتووە؟"
+   ],
+   "mistakes": [
+    "یەکخستنی بەسەرچوونی گەورەی بژاردەی ئاسایی لەگەڵ ئاستی بەربەست؛ میکانیزمەی پۆششی مەترسی ئەم دووانە جیاوازە.",
+    "پێوانەکردنی مەودا تا بەربەست تەنها بەپێی پیپ، بێ ئاگابوون لە نوسانی ضمنی.",
+    "بەکارهێنانی هاوکێشەی پشکنینی بەردەوام بۆ گرێبەستێک بە پشکنینی ڕۆژانە بێ ڕاستکردنەوە.",
+    "پشتگوێخستنی مەترسی کەلێن لە بژاردەکانی بەربەستی پێچەوانەدا."
+   ],
+   "terms": [
+    [
+     "Knock-Out / Knock-In",
+     "ئەو بژاردەیەی کە بە تێپەڕبوونی نرخ لە بەربەست بەدوای یەکدا هەڵدەوەشێتەوە یان کارا دەبێت."
+    ],
+    [
+     "Reverse Barrier",
+     "ئەو بەربەستەی کە لە ناوچەی سودی بژاردەکەدا هەیە و لە نزیکیدا گریکەکان بە توندی دەگۆڕێن."
+    ],
+    [
+     "Continuity Correction",
+     "گواستنەوەی بەربەست لە هاوکێشەی بەردەوامدا بۆ قەرەبووکردنەوەی پشکنینی پچڕاو."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "جیاوازی نوسانی ضمنی بژاردەی کڕین و فرۆشتنی 25 دەلتا؛ نوێنەری ناڕێکی چاوەڕوانییەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1642,5 +1822,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:44:50+00:00"
+  }
  }
 }

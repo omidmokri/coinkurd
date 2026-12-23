@@ -408,6 +408,90 @@
      "قرارداد بیمهٔ اعتباری روی بدهی یک دولت که اسپرد آن ترکیبی از ریسک نکول و صرف ریسک است."
     ]
    ]
+  },
+  "en": {
+   "title": "The US Debt Ceiling and the X-date: Impact on Short-Term Treasury Bills and Sovereign CDS",
+   "dek": "Understand why, as the US debt ceiling approaches its binding stage, the yields of Treasury bills maturing near the \"X-date\" and the price of US sovereign CDS move independently of the rest of the curve, and how to quantify this effect using today's data.",
+   "sections": [
+    {
+     "h": "Context: The debt ceiling becoming binding in February",
+     "t": [
+      "A Reuters report on December 18, 2026, states that the US debt ceiling will likely become binding in February. The same report notes that the year-end repo rate is priced at approximately 4.34%, which is 9 basis points above the Federal Reserve's target range of 4.0% to 4.25%, and that banks have borrowed nearly $99 billion from the Standing Repo Facility (SRF) in a few sessions.",
+      "Simultaneously, the supply of Treasury bills (T-bills) is very heavy: in the week ending December 13, $703 billion in Treasury securities were sold, of which $585 billion were short-term bills; the stock of Treasury bills reached $7.61 trillion, and its share of total marketable securities reached 23.4%.",
+      "At the long end of the curve, the 10-year yield closed at 5.02% according to data, and the dollar index is at 106.16 points. The question this article addresses is where on the curve and in which instruments the pressure is first observed as the debt ceiling approaches."
+     ]
+    },
+    {
+     "h": "Concept: The X-date, securities exposed to delay, and sovereign CDS contracts",
+     "t": [
+      "The X-date is the day when the Treasury, after reaching the ceiling and exhausting \"extraordinary measures,\" no longer has a way to fund itself. In the 2023 crisis, this date could have been June 1.",
+      "Since the practical risk is a delay in the payment of principal or coupons rather than a default in the sense of debt cancellation, the market concentrates risk on securities that mature just after the X-date. Treasury bills normally carry a \"money premium\" due to their safety and liquidity, and a decrease in perceived safety erodes this premium.",
+      "A sovereign Credit Default Swap (CDS) contract is the buyer's insurance against a government credit event. Because the insurance seller would also suffer severe damage in the event of a US default, this market is shallow, and its price reflects risk premiums and hedging demand more than the actual probability of default."
+     ]
+    },
+    {
+     "h": "Empirical research: What the 2011, 2013, and 2023 standoffs showed",
+     "t": [
+      "Cashin et al. (2017), by examining the 2011 and 2013 standoffs, showed that the yields of all Treasury securities rose by 4 to 8 basis points, while the excess yield of securities exposed to principal payment delays was significantly larger in 2013.",
+      "Cassidy (2025) shows that during debt ceiling periods, the Treasury allows more securities to mature than it issues; this supply volatility has exceeded 1% of GDP in recent years and has distorted the convenience premium and corporate credit pricing.",
+      "In 2023, the price of the one-year US CDS reached 166 basis points, exceeding the levels of 2011 and 2013; the five-year CDS was about 100 basis points lower, and the net notional amount of contracts was only $5.5 billion. Longstaff et al. (2011) also showed that a single principal component explains 64% of the changes in sovereign CDS spreads, and on average, about one-third of the spread is a risk premium.",
+      "A study in the Journal of Finance (2021) showed that the convenience premium of the US safe asset can be extracted from the Treasury basis, and its widening is associated with an immediate strengthening of the dollar; therefore, debt ceiling pressure can also reach the currency market through the convenience premium channel."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers for monitoring X-date risk",
+     "t": [
+      "First layer, the securities curve: Compare the yields of securities maturing before and after the estimated X-date. A \"kink\" in the curve near this date is a sign of pricing for delay risk, not an expectation of interest rate changes.",
+      "Second layer, supply and liquidity: During the ceiling period, the net supply of securities decreases and the convenience premium changes; therefore, the difference between securities yields and the repo rate and the demand for the SRF facility must be viewed together.",
+      "Third layer, CDS: Monitor the one-year CDS spread alongside the five-year. Inversion (one-year higher than five-year) means the market views the risk as short-term and event-driven.",
+      "After the standoff is resolved, the Treasury usually rebuilds its cash account by issuing a heavy volume of securities, which itself is a new pressure on short-term liquidity."
+     ]
+    },
+    {
+     "h": "Example using today's data: The cost of the X-date premium and the implied probability of CDS",
+     "t": [
+      "Step 1, repo and securities gap: The year-end repo is 4.34% and the ceiling of the target range is 4.25%; the difference is 0.09 percentage points or 9 basis points. The discount rate for three-month bills on December 18 was 4.30%, which is 0.04 percentage points below the repo.",
+      "Step 2, supply composition: The share of short-term bills from the weekly sale is 585 divided by 703, about 0.832 or 83.2%. If $7.61 trillion in bills is 23.4% of the total, the total marketable securities are about $32.52 trillion.",
+      "Step 3, the cost of the X-date premium on a 13-week (91-day) bill with a hypothetical par value of $1,000,000 and a 360-day convention: The price at a 4.30% discount rate is about $989,130.56. If a security maturing after the X-date yields 8 basis points more (the range of 2011 and 2013), the rate becomes 4.38% and the price becomes $988,928.33; a difference of $202.23 per million.",
+      "Step 4, implied probability from CDS: With a spread of 166 basis points and a hypothetical recovery rate of 40%, the risk-neutral default intensity is approximately 166 divided by (100 minus 40), which is 2.767% per year. If about one-third of the spread is a risk premium, the default risk component remains about 1.845%. The annual cost of hedging for a hypothetical notional of $10,000,000 is $166,000.",
+      "Interpretation: A difference of a few hundred dollars per million seems small, but for money market funds that cannot hold securities exposed to delay, this kink in the curve is the reason for forced selling and shifting to safer maturities."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The X-date is not a fixed number; it depends on tax receipts and daily expenditures, and its estimates shift with every Treasury report. The debt ceiling is currently only described as \"likely binding in February.\"",
+      "The US CDS market is shallow, and its price can be influenced more by hedging demand and risk premiums than by the actual probability of default; converting the spread directly into probability without considering the one-third risk premium exaggerates the estimate. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the estimated X-date from the latest official estimates and reputable reports.",
+    "Compare the yields of securities before and after the X-date and measure the kink in the curve.",
+    "Monitor the difference between securities yields and the repo rate and the use of the SRF facility simultaneously.",
+    "View the one-year and five-year CDS together and pay attention to their inversion.",
+    "When converting CDS spreads to probability, explicitly state the assumed recovery rate and the share of the risk premium."
+   ],
+   "mistakes": [
+    "Equating the risk of payment delay with permanent default and the cancellation of principal debt.",
+    "Reading the jump in short-term securities yields during the debt ceiling period as an expectation of interest rate hikes.",
+    "Ignoring the heavy issuance of securities after the resolution of the standoff and its effect on liquidity.",
+    "Using the shallow US CDS as a precise gauge of default probability."
+   ],
+   "terms": [
+    [
+     "X-date",
+     "The day when the Treasury, after reaching the debt ceiling and exhausting extraordinary measures, can no longer pay all obligations on time."
+    ],
+    [
+     "Money Premium",
+     "The lower yield that an investor accepts for the safety and liquidity of Treasury securities, which erodes as perceived safety decreases."
+    ],
+    [
+     "Sovereign CDS",
+     "A credit insurance contract on a government's debt whose spread is a combination of default risk and risk premium."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1615,5 +1699,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:49:44+00:00"
+  }
  }
 }

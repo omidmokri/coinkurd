@@ -401,6 +401,180 @@
      "عامل سوم منحنی بازده که حرکت سررسیدهای میانی را نسبت به دو سر منحنی توصیف می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Strategies Based on Yield Curve Deviations from Equilibrium Models",
+   "dek": "A theoretical and practical guide for measuring the distance of the U.S. Treasury yield curve from factor models and expectations theory, constructing a DV01-neutral butterfly, and understanding the limitations of this framework using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: An Almost Flat Curve Following the Federal Reserve Hike",
+     "t": [
+      "The Federal Reserve raised the policy rate by a quarter of a percentage point to a range of 4.00 to 4.25 percent, and subsequent futures contracts priced in an average rate of 4.64 percent by June 2027 compared to the current 4.14 percent. The dollar index, at 106.16 on December 21, has risen by 7.85 percent over the year.",
+      "On December 18, the 10-year yield closed at 4.98 percent and the 2-year at 4.81 percent. According to website data, the 10-year yield on December 21 was 5.02 percent and the 2-year yield on the same day was 4.86 percent; the difference between the two ends of the curve is only a few hundredths of a percentage point.",
+      "The shape of the middle of the curve is also unusual: on November 30, the 2-year yield was 4.74, the 5-year 4.76, and the 30-year 5.31 percent; meaning the short-to-middle section is nearly flat while the long section is sloped. Such a shape raises the main question of this paper: which point on the curve is \"expensive\" or \"cheap\" relative to an equilibrium model?"
+     ]
+    },
+    {
+     "h": "Concept: Equilibrium Model, Residual, and Relative Value",
+     "t": [
+      "\"Equilibrium model\" here refers to any framework that reconstructs the yield of each maturity from several common variables: level, slope, and curvature factor models, no-arbitrage models with term premium, or expectations theory which considers yield as the average of expected future short-term rates plus term premium.",
+      "Residual: The difference between the observed yield and the model yield. A negative residual means the actual yield is lower and the bond price is higher than the model (expensive), and a positive residual means cheap.",
+      "Assumption of Mean Reversion: The relative value strategy assumes that large residuals revert toward zero, but only if the model is correctly specified and the market regime has not changed.",
+      "Butterfly: A combination of two wings (short and long maturities) against the body (middle maturity) weighted by DV01, which makes it immune to parallel shifts of the curve and largely to slope changes, focusing primarily on curvature."
+     ]
+    },
+    {
+     "h": "Research Evidence: Three Factors, Term Premium, and Regimes",
+     "t": [
+      "Litterman and Scheinkman, as recounted by Bliss, showed that three factors explain most of the rate movements, and the first factor covers an average of 89.5 percent of changes; the assumption of parallel movement of all maturities in Macaulay duration is incorrect, and the third factor is \"curvature\" or \"hump.\"",
+      "Adrian, Crump, and Moench priced the time series and cross-section of the curve simultaneously using linear regressions, and model specification tests preferred five principal yield components; meaning three factors are not always sufficient to explain pricing details, and part of the \"deviation\" could be an omitted factor.",
+      "Kim and Wright, using a three-factor no-arbitrage model, attributed a large portion of the decline in long-term yields after mid-2004 to the decrease in term premium, and about two-thirds of it to the real term premium; thus, deviation from the expectations path can be a reflection of risk premium rather than pricing error.",
+      "Diebold, Singleton, and Yin showed that regime-switching risks priced in play a fundamental role in explaining expected excess returns, and the famous \"hump\" is largely a low-volatility regime phenomenon; Ang and Bekaert also found that regime-switching models forecast better out-of-sample. Additionally, Estrella and Hardouvelis showed that a positive curve slope is associated with future increases in real activity."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Layers from Model to Execution",
+     "t": [
+      "Choose the base model: for quick relative value, the level-slope-curvature factor model; for separating expectations from risk premium, the no-arbitrage model.",
+      "Express each maturity's residual as a standard score (z-score) relative to the history of that same residual so that a \"large\" deviation has a numerical definition.",
+      "Weight based on DV01 so that the position is neutral to parallel shifts; otherwise, the curvature decision turns into a hidden bet on the rate level.",
+      "Assess the regime before entering: near central bank decisions, matching the scenario described by Diebold, Singleton, and Yin, curvature behavior can change and residuals may become larger rather than smaller."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The 5-Year Residual and the 2–5–30 Butterfly",
+     "t": [
+      "Step 1 (Slope): The difference between the 10-year and 2-year on December 18 is 0.17 and on December 21 is 0.16 percentage points; the curve is nearly flat in this section.",
+      "Step 2 (Expectations Theory): The simplified average of the current rate of 4.14 and the priced rate for June 2027, which is 4.64, equals 4.39 percent. The 2-year yield of 4.86 percent is about 0.47 percentage points above this path; this gap is a combination of term premium and the expectation of further increases after June, not necessarily \"cheapness.\"",
+      "Step 3 (Simple Linear Model): Using linear interpolation between the 2-year at 4.74 and the 30-year at 5.31 percent, the maturity gap is 28 years and the model yield for the 5-year is 4.8011 percent. The 5-year residual is -0.0411, meaning about 4.11 basis points \"more expensive\" than the model line.",
+      "Step 4 (Butterfly): The wings spread minus the body equals 0.53 percentage points. If the hypothetical historical mean of this spread is 0.30 and its hypothetical standard deviation is 0.12, the z-score equals 1.92.",
+      "Step 5 (DV01 Weight): For a hypothetical 10 million dollar 5-year body with a hypothetical DV01 of 460 dollars per million, the body DV01 is 4600 dollars and each wing takes 2300 dollars; the nominal value of the 2-year wing becomes 12.11 and the 30-year wing becomes 1.35 million dollars."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Model Error: The 4.11 basis point residual in Step 3 is the product of a straight line; with a three- or five-factor model, its sign might flip. The finding by Adrian and colleagues regarding the preference for five components gives this exact warning.",
+      "Variable Term Premium: The 0.47 percentage point gap in Step 2 can persist for months or grow larger because the term premium itself is a state variable.",
+      "Regime Change: The z-score is built on the assumption of a constant historical mean and standard deviation; in a volatile regime, this assumption breaks down.",
+      "Funding costs, repo, and maturity liquidity differences reduce the butterfly return, and position sizing must be adjusted for the worst-case scenario, not the average. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have fixed the base model and estimation period before viewing the residuals.",
+    "I have converted the residual into a z-score relative to its own history.",
+    "I have determined the wing weights using DV01, not equal nominal values.",
+    "I have reviewed the calendar of central bank decisions and data releases.",
+    "I have compared the result with at least one other model."
+   ],
+   "mistakes": [
+    "Confusing term premium with bond \"cheapness.\"",
+    "Equal weighting to the nominal values of the wings and unintentionally converting the butterfly into a slope bet.",
+    "Trusting the z-score during a period when the volatility regime has changed.",
+    "Ignoring repo and carry costs in calculating expected returns."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The extra return demanded by a long-term bondholder compared to rolling over short-term bonds."
+    ],
+    [
+     "DV01",
+     "The change in dollar value of a position for a one-basis-point change in yield."
+    ],
+    [
+     "Curvature Factor",
+     "The third factor of the yield curve that describes the movement of middle maturities relative to the two ends of the curve."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی مامەڵەکردن لەسەر بنەمای لادانی چەماوەی سوود لە مۆدێلە هاوسەنگەکان",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ پێوانی مەودای چەماوەی سوودی خەزێنەی ئەمریکا لە مۆدێلە فاکتۆرییەکان و تیۆری چاوەڕوانییەکان، دروستکردنی باتەرفلای کە بەرامبەر بە DV01 بێلایەن بێت و ناسینی سنووردارێتییەکانی ئەم چوارچێوەیە بە داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بوار و بابەت: چەماوەیەکی نزیک بە تەخت دوای بەرزکردنەوەی سوودی فیدراڵی",
+     "t": [
+      "بانکی ناوەندیی ئەمریکا (فیدراڵ ڕیزێڤ) ڕێژەی سوودی سیاسەتی بە چارەکێکی یەکەی سەدی بۆ مەودای 4.00 تا 4.25 لەسەد بەرزکردەوە و گرێبەستەکانی داهاتوو دوای ئەوە تێکڕای ڕێژەی 4.64 لەسەدیان تا حوزەیرانی 2027 بەرامبەر بە 4.14 لەسەدی ئێستا نرخاند. پێوەرەی دۆلاریش بە 106.16 یەکە لە 21ی کانوونی یەکەم، لە ماوەی ساڵێکدا 7.85 لەسەد بەرز بووەتەوە.",
+      "لە 18ی کانوونی یەکەمدا سوودی دە ساڵە 4.98 و دوو ساڵە 4.81 لەسەد داخرا. بەپێی داتای ماڵپەڕەکە، سوودی دە ساڵە لە 21ی کانوونی یەکەم 5.02 لەسەد و سوودی دوو ساڵە لە هەمان ڕۆژدا 4.86 لەسەد بوو؛ جیاوازیی هەردوو سەری چەماوەکە تەنها چەند سەد یەکەیەکی سەدییە.",
+      "شێوەی ناوەڕاستی چەماوەکەش نائاساییە: لە 30ی تشرینی دووەمدا سوودی دوو ساڵە 4.74، پێنج ساڵە 4.76 و سی ساڵە 5.31 لەسەد بوو؛ واتە بەشی کورت تا ناوەڕاست نزیک بە تەخت و بەشی درێژ لێژە. ئەم شێوەیە پرسیاری سەرەکیی ئەم وتارە دەوروژێنێت: کام خاڵی چەماوەکە بەرامبەر بە مۆدێلێکی هاوسەنگ «گران» یان «هەرزان»ە؟"
+     ]
+    },
+    {
+     "h": "چەمک: مۆدێلی هاوسەنگ، پاشماوە و بەهای ڕێژەیی",
+     "t": [
+      "«مۆدێلی هاوسەنگ» لێرەدا بە هەر چوارچێوەیەک دەوترێت کە سوودی هەر ماوەیەک لە چەند گۆڕاوێکی هاوبەش دروست دەکاتەوە: مۆدێلە فاکتۆرییەکانی ئاست، لێژی و چەمانەوە، مۆدێلە بێ ئاربیترێژەکان لەگەڵ پاداشتی مەترسی، یان تیۆری چاوەڕوانییەکان کە سوود بە تێکڕای ڕێژە کورتخایەنەکانی داهاتوو لەگەڵ پاداشتی ماوە (Term Premium) دەزانێت.",
+      "پاشماوە (Residual): جیاوازیی سوودی بینراو لەگەڵ سوودی مۆدێل. پاشماوەی نەرێنی واتە سوودی ڕاستەقینە کەمتر و نرخی قەرزەکان بەرزترە لە مۆدێل (گران)، و پاشماوەی ئەرێنی واتە هەرزان.",
+      "فەرزی گەڕانەوە: ستراتیژیی بەهای ڕێژەیی وادادەنێت کە پاشماوە گەورەکان بەرەو سفر دەگەڕێنەوە، بەڵام تەنها ئەگەر مۆدێلەکە بە دروستی دیاری کرابێت و ڕژێمی بازاڕ نەگۆڕابێت.",
+      "باتەرفلای (Butterfly): تێکەڵەیەک لە دوو باڵ (ماوەی کورت و درێژ) بەرامبەر بە جەستە (ماوەی ناوەڕاست) کە بە کێشکردن لەسەر بنەمای DV01 بەرامبەر بە جوڵەی هاوتەریبی چەماوەکە و تا ڕادەیەکی زۆر بەرامبەر بە گۆڕانی لێژی بێ هەستیار دەبێت و بە پلەی یەکەم لەسەر چەمانەوە بڕیار دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سێ فاکتۆر، پاداشتی ماوە و ڕژێمەکان",
+     "t": [
+      "لیترمان و شاینکمان بە گێڕانەوەی بلیس نیشانیان دا سێ فاکتۆر زۆربەی جوڵەی ڕێژەکان ڕوون دەکەنەوە و فاکتۆری یەکەم بە تێکڕا 89.5 لەسەدی گۆڕانکارییەکان دادەپۆشێت؛ فەرزی جوڵەی هاوتەریبی هەموو ماوەکان لە ماوەی ماکالی دروست نییە و فاکتۆری سێیەم «چەمانەوە» یان «کۆپان»ە.",
+      "ئادریان، کرامپ و موێنچ بە ڕێگرێسۆنی هێڵی، زنجیرە کاتی و بڕگەی چەماوەکەیان بەیەکەوە نرخاند و تاقیکردنەوەکانی دیاریکردنی مۆدێلی بە پێنج پێکهاتەی سەرەکیی سوودەوە پەسەند کرد؛ واتە سێ فاکتۆر بۆ ڕوونکردنەوەی وردەکارییەکانی نرخاندن هەمیشە بەس نییە و بەشێک لە «لادان» دەکرێت فاکتۆرێکی لەبیرکراو بێت.",
+      "کیم و ڕایت بە مۆدێلی سێ فاکتۆریی بێ ئاربیترێژ بەشێکی گەورەی دابەزینی سوودە درێژخایەنەکانی دوای ناوەڕاستی 2004یان بۆ کەمبوونەوەی پاداشتی ماوە گەڕاندەوە و نزیکەی دوو لەسەر سێی ئەوە بۆ پاداشتی ماوەی ڕاستەقینە؛ کەواتە لادان لە ڕێڕەوی چاوەڕوانییەکان دەکرێت ڕەنگدانەوەی پاداشتی مەترسی بێت، نەک هەڵەی نرخ.",
+      "دای، سینگڵتۆن و یانگ نیشانیان دا مەترسییەکانی گۆڕانی ڕژێمی نرخێنراو لە ڕوونکردنەوەی سوودی زیادەی چاوەڕوانکراو ڕۆڵی سەرەکییان هەیە و «کۆپان»ە بەناوبانگەکە بە پلەی یەکەم دیاردەی ڕژێمی کەم-لەرەلەرە؛ ئینگ و بەکەرت-یش بۆیان دەرکەوت مۆدێلە ڕژێمییەکان لە دەرەوەی نموونە باشتر پێشبینی دەکەن. هەروەها ئەسترێلا و هاردوولیس نیشانیان دا لێژیی ئەرێنیی چەماوەکە لەگەڵ بەرزبوونەوەی داهاتووی چالاکیی ڕاستەقینە هاوڕێیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چین لە مۆدێلەوە تا جێبەجێکردن",
+     "t": [
+      "مۆدێلی بنەڕەتی هەڵبژێرە: بۆ بەهای ڕێژەییی خێرا، مۆدێلی فاکتۆریی ئاست-لێژی-چەمانەوە؛ بۆ جیاکردنەوەی چاوەڕوانییەکان لە پاداشتی مەترسی، مۆدێلی بێ ئاربیترێژ.",
+      "پاشماوەی هەر ماوەیەک بە شێوەی نمرەی ستاندارد (z) بەرامبەر بە مێژووی هەمان پاشماوە دەرببڕە تا لادانی «گەورە» پێناسەیەکی ژمارەیی هەبێت.",
+      "کێشکردن لەسەر بنەمای DV01 ئەنجام بدە تا پێگەکە بەرامبەر بە جوڵەی هاوتەریب بێلایەن بێت؛ ئەگەرنا بڕیار لەسەر چەمانەوە بە مەرجی شاراوە لەسەر ئاستی ڕێژە دەگۆڕێت.",
+      "پێش چوونەژوورەوە، ڕژێمەکە بپێوە: لە نزیکی بڕیارەکانی بانکی ناوەندی، هەمان ئەو سیناریۆیەی دای، سینگڵتۆن و یانگ وەسفیان کردووە، ڕەفتاری چەمانەوە دەکرێت بگۆڕێت و پاشماوە گەورەتر بێت، نەک بچووکتر."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاشماوەی پێنج ساڵە و باتەرفلای 2-5-30",
+     "t": [
+      "هەنگاوی 1 (لێژی): جیاوازیی دە ساڵە و دوو ساڵە لە 18ی کانوونی یەکەم 0.17 و لە 21ی کانوونی یەکەم 0.16 یەکەی سەدییە؛ چەماوەکە لەم بەشەدا نزیک بە تەختە.",
+      "هەنگاوی 2 (تیۆری چاوەڕوانییەکان): تێکڕای سادەکراوی ڕێژەی ئێستا 4.14 و ڕێژەی نرخێنراو بۆ حوزەیرانی 2027 واتە 4.64 یەکسانە بە 4.39 لەسەد. سوودی دوو ساڵەی 4.86 لەسەد نزیکەی 0.47 یەکەی سەدی لەم ڕێڕەوە بەرزترە؛ ئەم مەودایە تێکەڵەیەکە لە پاداشتی ماوە و چاوەڕوانیی بەرزبوونەوەی زیاتر دوای حوزەیران، نەک بە مەرج «هەرزانی».",
+      "هەنگاوی 3 (مۆدێلی هێڵیی سادە): بە ناوخۆیی کردنی هێڵی لەنێوان دوو ساڵەی 4.74 و سی ساڵەی 5.31 لەسەد، مەودای ماوەی 28 ساڵ و سوودی مۆدێل بۆ پێنج ساڵە 4.8011 لەسەدە. پاشماوەی پێنج ساڵەی 0.0411- واتە نزیکەی 4.11 خاڵی بنەڕەتی «گرانتر» لە هێڵی مۆدێل.",
+      "هەنگاوی 4 (باتەرفلای): سپریدی باڵ کەمکردنەوەی جەستە یەکسانە بە 0.53 یەکەی سەدی. ئەگەر تێکڕای مێژوویی گریمانەیی ئەم سپریدە 0.30 و لادانی پێوانەیی گریمانەیی 0.12 بێت، نمرەی z یەکسان دەبێت بە 1.92.",
+      "هەنگاوی 5 (کێشی DV01): بۆ جەستەی گریمانەیی 10 ملیۆن دۆلاریی پێنج ساڵە بە DV01ی گریمانەیی 460 دۆلار بەرامبەر بە هەر ملیۆنێک، DV01ی جەستە 4600 دۆلارە و هەر باڵێک 2300 دۆلار پشکی بەردەکەوێت؛ بەهای ئەسمیی باڵی دوو ساڵە 12.11 و باڵی سی ساڵە 1.35 ملیۆن دۆلار دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵەی مۆدێل: پاشماوەی 4.11 خاڵی بنەڕەتی لە هەنگاوی 3 بەرهەمی هێڵێکی ڕاستە؛ بە مۆدێلی سێ یان پێنج فاکتۆرییەوە ڕەنگە نیشانەکەی بگۆڕێت. دۆزینەوەی ئادریان و هاوکارانی لەسەر پەسەندکردنی پێنج پێکهاتە هەر ئەم هۆشدارییە دەدات.",
+      "پاداشتی ماوەی گۆڕاو: مەودای 0.47 یەکەی سەدیی هەنگاوی 2 دەکرێت مانگەکان بمێنێتەوە یان گەورەتر بێت، چونکە پاداشتی ماوە خۆی گۆڕاوی دۆخە.",
+      "گۆڕانی ڕژێم: نمرەی z لەسەر فەرزی جێگیربوونی تێکڕا و لادانی پێوانەییی مێژوویی بنیات نراوە؛ لە ڕژێمی پڕ-لەرەلەردا ئەم فەرزە دەشکێت.",
+      "تێچووی دابینکردنی دارایی، ڕیپۆ و جیاوازیی نەقدینەیی ماوەکان سوودی باتەرفلای کەم دەکاتەوە و قەبارەی پێگەکە دەبێت بە خراپترین سیناریۆ، نەک تێکڕا، ڕێکبخرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مۆدێلی بنەڕەتی و ماوەی مەزەندەکردنەکەم پێش بینینی پاشماوەکان جێگیر کردووە.",
+    "پاشماوەکەم بۆ نمرەی z بەرامبەر بە مێژووی خۆی گۆڕیوە.",
+    "کێشی باڵەکانم بە DV01 دیاری کردووە، نەک بە بەهای ئەسمیی یەکسان.",
+    "ڕۆژژمێری بڕیارەکانی بانکی ناوەندی و بڵاوکردنەوەی داتاکانم پشکنیوە.",
+    "ئەنجامەکەم بە کەمترین مۆدێلێکی تر بەراورد کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی پاداشتی ماوە لەگەڵ «هەرزانی»ی قەرزەکان.",
+    "کێشکردنی یەکسان بۆ بەهای ئەسمیی باڵەکان و گۆڕانی نەویستراوی باتەرفلای بۆ مەرجی لێژی.",
+    "متمانەکردن بە نمرەی z لەو ماوەیەی ڕژێمی لەرەلەر گۆڕاوە.",
+    "لەبەرچاونەگرتنی تێچووی ڕیپۆ و هەڵگرتن لە حیسابکردنی سوودی چاوەڕوانکراو."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "سوودی زیادە کە خاوەنی قەرزە درێژخایەنەکان بەرامبەر بە گەڕاندنەوەی قەرزە کورتخایەنەکان داوای دەکات."
+    ],
+    [
+     "DV01",
+     "گۆڕانی بەهای دۆلاریی پێگەیەک بەرامبەر بە یەک خاڵی بنەڕەتی گۆڕانی سوود."
+    ],
+    [
+     "Curvature Factor",
+     "فاکتۆری سێیەمی چەماوەی سوود کە جوڵەی ماوە ناوەڕاستەکان بەرامبەر بە دوو سەری چەماوەکە وەسف دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1623,5 +1797,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:23+00:00"
+  }
  }
 }

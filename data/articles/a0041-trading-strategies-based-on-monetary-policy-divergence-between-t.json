@@ -431,6 +431,186 @@
      "تورم میانگین پیراسته؛ سنجهٔ تورم پایه که RBA با حذف اقلام دارای بیشترین و کمترین تغییر قیمت محاسبه می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Strategies Based on Monetary Policy Divergence Between the Federal Reserve and the Reserve Bank of Australia",
+   "dek": "Learn how to assess the monetary policy divergence between the Federal Reserve and the Reserve Bank of Australia across three layers: rate level, policy direction, and expected path, and combine four quantitative signals—carry, Taylor, event, and commodity—using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The Federal Reserve Raised Rates While the Reserve Bank of Australia Remained at 4.85%",
+     "t": [
+      "On December 9, 2026, the Federal Reserve voted unanimously to raise the federal funds rate by 25 basis points, bringing the target range to 4.00%–4.25%. One day prior, the Reserve Bank of Australia (RBA) kept the cash rate steady at 4.85%, the highest level since 2008, marking its first pause after five rate hikes that same year.",
+      "The inflation picture in the two economies is not aligned. In Australia, annual consumer inflation rose from 4.3% to 4.9% in October, and the trimmed mean inflation increased from 3.6% to 3.8%, while the RBA's target range is 2%–3%. In the United States, annual consumer inflation was recorded at 3.7% through November, with core inflation at 2.9%.",
+      "The foreign exchange market has priced this asymmetry in favor of the dollar: AUD/USD fell to 0.6400 on December 16, a 17-month low, and the US dollar index hit a 21-month peak of 106.25 that same day. The dollar index closed at 106.16 on December 21, gaining 2.18% over the month; over the same period, the monthly change in copper was -1.62%, and the ASX 200 index stood at 8875.3, up 3.29%.",
+      "The subtle point is that Australia's nominal rate is still higher than that of the US, but the policy directions have reversed: the Federal Reserve is raising rates, and markets have priced in rate cuts for the RBA starting from mid-2027. This very separation between \"level\" and \"direction\" is the subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: The Three Layers of Divergence; Rate Level, Policy Direction, and Expected Path",
+     "t": [
+      "Monetary policy divergence must be evaluated across three layers. The first layer is the rate level differential, which forms the basis of carry trades: holding a high-yielding currency against a low-yielding one. The second layer is policy direction, indicating which central bank is further along in its tightening cycle. The third layer is the expected path, which is reflected in interest rate contract pricing, where any surprise relative to it moves the currency price.",
+      "According to the Uncovered Interest Rate Parity (UIP) theory, the high-yielding currency should depreciate by the interest rate differential to neutralize carry profits; however, empirical evidence rejects this parity, and literature refers to it as the \"uncovered interest rate parity puzzle.\" Part of this puzzle is explained by crash risk: high-yielding currencies rise gradually and fall abruptly.",
+      "From the perspective of the Taylor Rule, what the foreign exchange market tracks is not merely today's rate, but the inflation gap from target and the output gap, which determine the central bank's future reaction. If an economy's inflationary pressure exceeds its target, the market expects greater tightening from its central bank, and its currency's value responds ahead of the central bank's action.",
+      "“A central bank can set the price of money, but it cannot set how much people trust that money.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: The Taylor Rule, Tightening Shocks, and Carry Crash Risk",
+     "t": [
+      "Molodtsova and Papell (2009) showed that models incorporating Taylor Rule fundamentals possess out-of-sample short-term forecasting power for 11 out of 12 currencies during the floating exchange rate era, and this evidence is much stronger in Taylor models than in monetary and purchasing power parity models.",
+      "Eichenbaum and Evans (1995) found that a US monetary policy tightening shock leads to a sustained and significant appreciation of the dollar in nominal and real terms, and to persistent deviations from interest rate parity in favor of US rates; meaning the effect of an unexpected hike does not end in a single day.",
+      "Brunnermeier, Nagel, and Pedersen (2008) demonstrated that currency movements between high-yield and low-yield currencies exhibit negative skewness, driven by the abrupt unwinding of carry trades during periods of declining risk appetite and funding liquidity. Menkhoff et al. (2012) also showed that global FX volatility explains over 90% of the cross-sectional return differences across five carry portfolios, and these portfolios perform poorly during turbulent periods.",
+      "For the Australian dollar, the commodity layer is also significant: Chen and Rogoff (2002) showed that the global price of Australia's and New Zealand's commodity exports has a \"strong and persistent\" effect on these countries' floating real exchange rates. Therefore, monetary policy divergence in AUD/USD is always combined with the commodity cycle."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Signals and One Alignment Rule",
+     "t": [
+      "Level Signal: The nominal and real rate differential of the two central banks is calculated. A positive sign favors the high-yielding currency, but its weight must be adjusted by global FX volatility, as carry returns suffer precisely during volatile periods.",
+      "Taylor Signal: Each country's inflation gap from its central bank's target is compared. The country with the larger gap will likely experience more tightening, which, according to out-of-sample evidence, favors that country's currency.",
+      "Event Signal: The evaluation metric is the surprise relative to expectations rather than the decision itself. Because the effect of a US tightening shock is persistent, the multi-day reaction following the meeting is more important than the minute-of-release volatility.",
+      "Commodity Signal: The trend of copper and other Australian commodity exports is monitored as an independent fundamental of the AUD. Commodity weakness can neutralize Australia's interest rate advantage.",
+      "Alignment Rule: Each signal is assigned +1, 0, or -1, and the analysis result is considered \"strong\" only when at least three signals are aligned. When the level signal contradicts the other three signals, the framework reports a \"neutral\" state, and the size of each experimental position is reduced."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A 0.725 Percentage Point Rate Differential Versus One Day of Volatility",
+     "t": [
+      "Step 1, midpoint of the Fed's target range: (4.00 + 4.25) ÷ 2 = 4.125%. Step 2, nominal differential: 4.85 − 4.125 = 0.725 percentage points in favor of the Australian dollar.",
+      "Step 3, simple real rate (policy rate minus inflation): Australia with trimmed mean inflation at 4.85 − 3.8 = 1.05%; US with annual inflation at 4.125 − 3.7 = 0.425%; real differential 1.05 − 0.425 = 0.625 percentage points, still in favor of Australia.",
+      "Step 4, Taylor signal: the midpoint of the RBA's target range is (2 + 3) ÷ 2 = 2.5%, and the trimmed inflation gap from it is 3.8 − 2.5 = 1.3 percentage points. The US inflation gap from the Fed's 2% target is 3.7 − 2 = 1.7 percentage points. The larger US gap, combined with the continuation of Fed rate hikes, tilts the Taylor signal toward the US dollar.",
+      "Step 5, carry value for a hypothetical position of 100,000 AUD at an exchange rate of 0.6400: dollar value of 100,000 × 0.6400 = $64,000; approximate annual carry income without broker fees of 64,000 × 0.725 ÷ 100 = $464, and monthly of 464 ÷ 12 = $38.67.",
+      "Step 6, break-even point: a decline of 0.725% wipes out an entire year's carry income; meaning the rate dropping to 0.6400 × (1 − 0.725 ÷ 100) = 0.6354. The 0.51% drop in the AUD on December 16 alone neutralized 0.51 ÷ 0.725 × 100 = 70.3% of a full year's carry income.",
+      "Score Summary: Level signal +1 for AUD, Taylor signal -1, event signal -1 (Fed rate hike and RBA pause), and commodity signal -1 (-1.62% monthly change in copper). Result: three signals contradict the rate level, and the 0.725% differential is very small compared to daily volatility; the framework assesses simple carry in this situation as \"low quality.\""
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Crash Risk: The negative skewness of carry trades means months of small income can be lost in a few days; this danger is magnified during periods of declining funding liquidity.",
+      "Event Risk: The RBA Governor has stated uncertainty over whether 4.85% is sufficient to curb inflation and that another hike is possible, but the board will not react to a single data point ahead of the February meeting; therefore, the expected path can invert in a single meeting.",
+      "Model Risk: The simple real rate is calculated using past inflation rather than expected inflation, and the choice of inflation metric (headline or trimmed) changes the signal's sign. Furthermore, real carry returns depend on the broker's swap rate rather than the policy rate.",
+      "Volatility Risk: Because carry portfolios perform poorly during spikes in global FX volatility, position sizing must be reduced prior to high-risk events, not after them. This educational material does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the nominal and real rate differential between the two central banks using a uniform inflation metric.",
+    "I have separately measured each country's inflation gap from its central bank's target.",
+    "I have compared annual carry income against the currency pair's daily volatility.",
+    "I have examined the trend of Australia's export commodities as an independent signal.",
+    "I have scheduled the next meeting dates for both central banks and the release of inflation data in my calendar."
+   ],
+   "mistakes": [
+    "Confusing a \"higher rate\" with a \"stronger currency\" without regard for policy direction.",
+    "Evaluating currency reaction solely at the minute of the decision's release while ignoring the shock's persistent effect.",
+    "Calculating carry profits using the policy rate instead of the actual broker swap rate.",
+    "Increasing carry position size right before high-volatility events."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "Carry trade; holding a high-yielding currency against a low-yielding one to earn the interest rate differential."
+    ],
+    [
+     "Uncovered Interest Parity (UIP)",
+     "Uncovered interest rate parity; the hypothesis stating that interest rate differentials are offset by expected changes in exchange rates."
+    ],
+    [
+     "Trimmed Mean Inflation",
+     "Trimmed mean inflation; a core inflation measure calculated by the RBA by excluding items with the highest and lowest price changes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای جیاوازیی سیاسەتی نەختینەیی نێوان فیدراڵ ڕیزێڤ و بانکی ناوەندیی ئوسترالیا",
+   "dek": "فێربن چۆن جیاوازیی سیاسەتی نەختینەیی فیدراڵ ڕیزێڤ و بانکی ناوەندیی ئوسترالیا لە سێ چیندا هەڵبسەنگێنن: ئاستی سوود، ئاڕاستەی سیاسەت و ڕێڕەوی چاوەڕوانکراو، و بە بەکارهێنانی داتاکانی کانوونی یەکەمی 2026 چوار نیشاندەری هەڵگرتن (Carry)، تایلۆر، ڕووداو و کاڵا بە شێوەیەکی چەندێتی لە تەنیشت یەک دابنێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: فیدراڵ ڕیزێڤ سوودی بەرزکردەوە و بانکی ناوەندیی ئوسترالیا لە 4.85٪ مایەوە",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمی 2026 بە دەنگێکی یەکگرتوو سوودی فیدراڵ فەندزی 25 خاڵی بنەڕەتی بەرزکردەوە و مەودای ئامانجەکەی گەیاندە 4.00 بۆ 4.25٪. ڕۆژێک پێش ئەوە، بانکی ناوەندیی ئوسترالیا (RBA) سوودی نەقدیی لە 4.85٪، کە بەرزترین ئاستە لە 2008ەوە، جێگیر ڕاگرت؛ ئەمە یەکەم وەستان بوو دوای پێنج بەرزکردنەوەی سوود لە هەمان ساڵدا.",
+      "وێنەی هەڵاوسانی دوو ئابوورییەکە هاوئاڕاست نییە. لە ئوسترالیا هەڵاوسانی ساڵانەی بەکاربەر لە تشرینی یەکەم لە 4.3 بۆ 4.9٪ بەرزبووەوە و هەڵاوسانی ناوەندیی پاککراوە (Trimmed Mean) لە 3.6 بۆ 3.8٪ بەرزبووەوە، لە کاتێکدا ئامانجی RBA مەودای 2 بۆ 3٪یە. لە ئەمریکا هەڵاوسانی ساڵانەی بەکاربەر تا تشرینی دووەم 3.7٪ و هەڵاوسانی بنەڕەتی 2.9٪ تۆمار کرا.",
+      "بازاڕی دراو ئەم ناهاوسەنگییەی بە قازانجی دۆلار خوێندەوە: AUD/USD لە 16ی کانوونی یەکەم گەیشتە 0.6400، کە نزمترین ئاستی 17 مانگی ڕابردووە، و پێوەرەی دۆلار لە هەمان ڕۆژدا لوتکەی 21 مانگەی 106.25ی تۆمار کرد. پێوەرەی دۆلار لە 21ی کانوونی یەکەم لە 106.16 داخرا و لە ماوەی یەک مانگدا 2.18٪ بەرزبووەوە؛ لە هەمان ماوەدا گۆڕانی مانگانەی مس -1.62٪ بوو و پێوەرەی ASX 200 بە گەشەی 3.29٪ لە 8875.3 خاڵ وەستا.",
+      "خاڵی ورد ئەوەیە کە سوودی ئاسمانیی ئوسترالیا هێشتا لە ئەمریکا بەرزترە، بەڵام ئاڕاستەی سیاسەتەکان پێچەوانە بووەتەوە: فیدراڵ ڕیزێڤ لە حاڵی بەرزکردنەوەی سووددایە و بازاڕەکان بۆ RBA دابەزینی سوود لە ناوەڕاستی 2027یان نرخاندووە. هەر ئەم جیاوازییەی نێوان «ئاست» و «ئاڕاستە» بابەتێکی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ چینی جیاوازی؛ ئاستی سوود، ئاڕاستەی سیاسەت و ڕێڕەوی چاوەڕوانکراو",
+     "t": [
+      "جیاوازیی سیاسەتی نەختینەیی دەبێت لە سێ چیندا هەڵبسەنگێنرێت. چینی یەکەم جیاوازیی ئاستی سوودەکانە کە بنەمای مامەڵەکانی هەڵگرتن (Carry Trade)ە: هێشتنەوەی دراوی خاوەن سوودی بەرز بەرامبەر دراوی خاوەن سوودی نزم. چینی دووەم ئاڕاستەی سیاسەتە؛ واتە کام بانکی ناوەندی لە سووڕی توندکردنەوەدا پێشەنگە. چینی سێیەم ڕێڕەوی چاوەڕوانکراوە کە لە نرخی گرێبەستەکانی سوودی بانکی ڕەنگ دەداتەوە و هەر سەرسوڕمانێک بەرامبەر بەوە، نرخی دراو دەجوڵێنێت.",
+      "بەپێی تیۆریی یەکسانیی سوودی بانکیی داپۆشراونەکراو (UIP)، دراوی خاوەن سوودی بەرز دەبێت بە ئەندازەی جیاوازیی سوودەکە لاواز ببێت تا قازانجی هەڵگرتن بێلایەن بکرێت؛ بەڵام بەڵگە ئەزموونییەکان ئەم یەکسانییە ڕەت دەکەنەوە و ئەدەبیاتی ئابووری بە «مەتەڵی سوودی بانکیی داپۆشراونەکراو» ناوی دەبات. بەشێک لەم مەتەڵە بە مەترسیی داڕمانی لەناکاو ڕوون دەکرێتەوە: دراوە خاوەن سوودە بەرزەکان بە هێمنی بەرز دەبنەوە و بە لەناکاو دادەڕمێن.",
+      "لە ڕوانگەی یاسای تایلۆر (Taylor Rule)، ئەوەی بازاڕی دراو بەدوایدا دەگەڕێت تەنها سوودی ئەمڕۆ نییە، بەڵکو مەودای هەڵاوسان لە ئامانج و کەلێنی بەرهەمهێنانە کە کاردانەوەی داهاتووی بانکی ناوەندی دیاری دەکات. ئەگەر فشاری هەڵاوسانی ئابوورییەک بەرامبەر بە ئامانجەکەی زیاتر بێت، بازاڕ چاوەڕوانی توندکردنەوەی زیاتری لە بانکی ناوەندییەکەی هەیە و بەهای دراوەکەی پێشتر لە کردەوەی بانکی ناوەندی کاردانەوە نیشان دەدات.",
+      "«بانکی ناوەندی دەتوانێت نرخی پارە دیاری بکات، بەڵام ناتوانێت دیاری بکات خەڵک چەندە متمانەیان بەو پارەیە هەبێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: یاسای تایلۆر، شۆکە توندکردنەوەییەکان و مەترسیی داڕمانی هەڵگرتن",
+     "t": [
+      "مۆلۆدتسۆڤا و پاپڵ (2009) نیشانیان دا ئەو مۆدێلانەی بنەماکانی یاسای تایلۆر دەخەنە ناو خۆیان، لە سەردەمی نرخی دراوی مەلەواندا بۆ 11 دراو لە 12 دراو توانای پێشبینیکردنی کورتخایەنی دەرەکیی نموونەیان هەیە و ئەم بەڵگانە لە مۆدێلەکانی تایلۆردا زۆر بەهێزترن لە مۆدێلە نەختینەییەکان و یەکسانیی هێزی کڕین.",
+      "ئایشێنباوم و ئیڤانز (1995) بۆیان دەرکەوت کە شۆکی توندکردنەوەیی سیاسەتی نەختینەیی ئەمریکا دەبێتە هۆی بەهێزبوونی بەردەوام و ماناداری دۆلار لە بەهای ئاسمانی و ڕاستەقینە و بۆ لادانە بەردەوامەکان لە یەکسانیی سوودی بانکی بە قازانجی سوودەکانی ئەمریکا؛ واتە کاریگەریی بەرزبوونەوەیەکی چاوەڕواننەکراو لە یەک ڕۆژدا کۆتایی نایەت.",
+      "برۆنەرمایەر، ناگڵ و پێدەرسێن (2008) نیشانیان دا جوڵەکانی دراو لە نێوان دراوە خاوەن سوودە بەرز و نزمەکاندا چەمانەوەی نەرێنییان هەیە و ئەم چەمانەوەیە لە کردنەوەی لەناکاوی مامەڵەکانی هەڵگرتن لە سەردەمەکانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی دابینکردنی دارایی سەرچاوە دەگرێت. مێنکەهۆف و هاوکارانیش (2012) نیشانیان دا ناجێگیریی جیهانیی بازاڕی دراو زیاتر لە 90٪ی جیاوازیی قازانجی کاتیی پێنج سەبەتەی هەڵگرتن ڕوون دەکاتەوە و ئەم سەبەتانە لە سەردەمەکانی ئاڵۆزیدا قازانجی لاوازیان هەیە.",
+      "بۆ دۆلاری ئوسترالی چینی کاڵاییش گرنگە: چێن و ڕۆگاف (2002) نیشانیان دا نرخی جیهانیی هەناردەی کاڵایی ئوسترالیا و نیوزیلاند کاریگەرییەکی «بەهێز و بەردەوام»ی لەسەر نرخی دراوی ڕاستەقینەی مەلەوانی ئەم وڵاتانە هەیە. کەواتە جیاوازیی سیاسەتی نەختینەیی لە AUD/USD هەمیشە لەگەڵ سووڕی کاڵاکاندا تێکەڵ دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار نیشاندەر و یەک یاسای هاوئاڕاستیی",
+     "t": [
+      "نیشاندەری ئاست: جیاوازیی سوودی ئاسمانی و ڕاستەقینەی دوو بانکی ناوەندی هەژمار دەکرێت. نیشانەی ئەرێنی بە قازانجی دراوی خاوەن سوودی بەرزە، بەڵام کێشەکەی دەبێت بە ناجێگیریی جیهانیی دراو ڕێک بخرێت، چونکە قازانجی هەڵگرتن بە وردی لە سەردەمە پڕناجێگیرەکاندا زیانی پێ دەگات.",
+      "نیشاندەری تایلۆر: مەودای هەڵاوسانی هەر وڵاتێک لە ئامانجی بانکی ناوەندییەکەی بەراورد دەکرێت. وڵاتێک کە مەودای گەورەتری هەیە، ئەگەری هەیە توندکردنەوەی زیاتری لە پێش بێت و ئەمە، بەپێی بەڵگە دەرەکییەکانی نموونە، بە قازانجی دراوی ئەو وڵاتەیە.",
+      "نیشاندەری ڕووداو: پێوەری هەڵسەنگاندن، سەرسوڕمان بەرامبەر بە چاوەڕوانییەکانە نەک خودی بڕیارەکە. چونکە کاریگەریی شۆکی توندکردنەوەیی ئەمریکا بەردەوامە، کاردانەوەی چەند ڕۆژەی دوای دانیشتنەکە گرنگترە لە ناجێگیریی خولەکی بڵاوکردنەوەکە.",
+      "نیشاندەری کاڵایی: ڕەوتی مس و هەناردە کاڵاییەکانی تری ئوسترالیا وەک بنەمای سەربەخۆی AUD چاودێری دەکرێت. لاوازیی کاڵاکان دەتوانێت باڵادەستیی سوودی بانکیی ئوسترالیا بێلایەن بکات.",
+      "یاسای هاوئاڕاستیی: بە هەر نیشاندەرێک +1، 0 یان -1 دەدرێت و تەنها کاتێک ئەنجامی شیکارییەکە «بەهێز» دەژمێردرێت کە لانیکەم سێ نیشاندەر هاوئاڕاست بن. کاتێک نیشاندەری ئاست لەگەڵ سێ نیشاندەرەکەی تر ناکۆکە، چوارچێوەکە دۆخی «بێلایەن» ڕاپۆرت دەکات و قەبارەی هەر پۆزیسیۆنێکی تاقیکاری کەم دەکرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاوازیی سوودی 0.725٪ بەرامبەر بە یەک ڕۆژ ناجێگیری",
+     "t": [
+      "هەنگاوی 1، خاڵی ناوەندیی مەودای فیدراڵ: (4.00 + 4.25) ÷ 2 = 4.125٪. هەنگاوی 2، جیاوازیی ئاسمانی: 4.85 − 4.125 = 0.725 یەکەی سەدی بە قازانجی دۆلاری ئوسترالی.",
+      "هەنگاوی 3، سوودی ڕاستەقینەی سادە (سوودی سیاسەتی کەمکردنی هەڵاوسان): ئوسترالیا بە هەڵاوسانی ناوەندیی پاککراوە 4.85 − 3.8 = 1.05٪؛ ئەمریکا بە هەڵاوسانی ساڵانە 4.125 − 3.7 = 0.425٪؛ جیاوازیی ڕاستەقینە 1.05 − 0.425 = 0.625 یەکەی سەدی، هێشتا بە قازانجی ئوسترالیا.",
+      "هەنگاوی 4، نیشاندەری تایلۆر: ناوەندی مەودای ئامانجی RBA یەکسانە بە (2 + 3) ÷ 2 = 2.5٪ و مەودای هەڵاوسانی پاککراوە لەوەوە 3.8 − 2.5 = 1.3 یەکەی سەدییە. مەودای هەڵاوسانی ئەمریکا لە ئامانجی 2٪ی فیدراڵ 3.7 − 2 = 1.7 یەکەی سەدییە. مەودای گەورەتری ئەمریکا، لەگەڵ بەردەوامیی بەرزکردنەوەی سوودی فیدراڵ، نیشاندەری تایلۆر بەرەو دۆلاری ئەمریکا دەبات.",
+      "هەنگاوی 5، بەهای هەڵگرتن بۆ پۆزیسیۆنێکی گریمانەیی 100000 دۆلاری ئوسترالی لە نرخی 0.6400: بەهای دۆلاری 100000 × 0.6400 = 64000 دۆلار؛ داهاتی هەڵگرتنی ساڵانەی نزیکەیی بەبێ تێچووی بریکار 64000 × 0.725 ÷ 100 = 464 دۆلار و مانگانە 464 ÷ 12 = 38.67 دۆلار.",
+      "هەنگاوی 6، خاڵی سەربەسەر: دابەزینێک بە ئەندازەی 0.725٪ کۆی داهاتی هەڵگرتنی یەک ساڵ لەناو دەبات؛ واتە گەیشتنی نرخ بۆ 0.6400 × (1 − 0.725 ÷ 100) = 0.6354. دابەزینی 0.51٪ی AUD لە ڕۆژی 16ی کانوونی یەکەم بە تەنها 0.51 ÷ 0.725 × 100 = 70.3٪ی داهاتی هەڵگرتنی یەک ساڵی تەواوی بێلایەن کردووە.",
+      "کۆکردنەوەی خاڵەکان: نیشاندەری ئاست +1 بۆ AUD، نیشاندەری تایلۆر -1، نیشاندەری ڕووداو -1 (بەرزکردنەوەی سوودی فیدراڵ و وەستانی RBA) و نیشاندەری کاڵایی -1 (گۆڕانی مانگانەی -1.62٪ی مس). ئەنجام: سێ نیشاندەر ناکۆکن لەگەڵ ئاستی سوود و جیاوازیی 0.725٪ بەرامبەر بە ناجێگیریی ڕۆژانە زۆر بچووکە؛ چوارچێوەکە، هەڵگرتنی سادە لەم دۆخەدا بە «کوالێتی نزم» هەڵدەسەنگێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی داڕمان: چەمانەوەی نەرێنیی مامەڵەکانی هەڵگرتن واتە چەند مانگ داهاتی بچووک دەکرێت لە چەند ڕۆژێکدا لەدەست بچێت؛ ئەم مەترسییە لە سەردەمەکانی کەمبوونەوەی نەختینەیی دابینکردنی دارایی زیاترە.",
+      "مەترسیی ڕووداو: سەرۆکی RBA وتوویەتی دڵنیا نییە 4.85٪ بۆ کۆنتڕۆڵکردنی هەڵاوسان بەس بێت و بەرزکردنەوەیەکی تر ئەگەری هەیە، بەڵام دەستەی بەڕێوەبەر پێش دانیشتنی شوبات کاردانەوە بۆ داتایەکی تاک نیشان نادات؛ کەواتە ڕێڕەوی چاوەڕوانکراو دەکرێت لە دانیشتنێکدا پێچەوانە ببێتەوە.",
+      "مەترسیی مۆدێل: سوودی ڕاستەقینەی سادە بە هەڵاوسانی ڕابردوو هەژمار دەکرێت نەک هەڵاوسانی چاوەڕوانکراو، و هەڵبژاردنی پێوەری هەڵاوسان (کۆی گشتی یان پاککراوە) نیشانەی نیشاندەرەکە دەگۆڕێت. هەروەها قازانجی ڕاستەقینەی هەڵگرتن بە سوودی سووپی بریکارەوە بەندە نەک سوودی سیاسەتی بانکی.",
+      "مەترسیی ناجێگیری: چونکە سەبەتەکانی هەڵگرتن لە کاتی بازدانی ناجێگیریی جیهانیی دراودا لاواز کار دەکەن، قەبارەی پۆزیسیۆن دەبێت پێش ڕووداوە پڕمەترسییەکان کەم بکرێتەوە، نەک دوای ئەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی سوودی ئاسمانی و ڕاستەقینەی دوو بانکی ناوەندیم بە پێوەری هەڵاوسانی یەکسان هەژمار کردووە.",
+    "مەودای هەڵاوسانی هەر وڵاتێک لە ئامانجی بانکی ناوەندییەکەی بە جیا هەڵسەنگاندووە.",
+    "داهاتی هەڵگرتنی ساڵانەم بە ناجێگیریی ڕۆژانەی جووتە دراوەکە بەراورد کردووە.",
+    "ڕەوتی کاڵا هەناردەیییەکانی ئوسترالیام وەک نیشاندەری سەربەخۆ لێکۆڵینەوە لێ کردووە.",
+    "مێژووی دانیشتنی داهاتووی هەردوو بانکی ناوەندی و بڵاوکردنەوەی داتاکانی هەڵاوسانم لە ڕۆژژمێردا هەیە."
+   ],
+   "mistakes": [
+    "یەکخستنی «سوودی بەرزتر» لەگەڵ «دراوی بەهێزتر» بەبێ سەرنجدان بە ئاڕاستەی سیاسەت.",
+    "هەڵسەنگاندنی کاردانەوەی دراو تەنها لە خولەکی بڵاوکردنەوەی بڕیارەکە و پشتگوێخستنی کاریگەریی بەردەوامی شۆکەکە.",
+    "هەژمارکردنی قازانجی هەڵگرتن بە سوودی سیاسەتی بانکی لە جیاتی سوودی سووپی ڕاستەقینەی بریکار.",
+    "بەرزکردنەوەی قەبارەی پۆزیسیۆنی هەڵگرتن ڕێک پێش ڕووداوە پڕناجێگیرەکان."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "مامەڵەی هەڵگرتن؛ هێشتنەوەی دراوی خاوەن سوودی بەرز بەرامبەر دراوی خاوەن سوودی نزم بۆ بەدەستهێنانی جیاوازیی سوودی بانکی."
+    ],
+    [
+     "Uncovered Interest Parity (UIP)",
+     "یەکسانیی سوودی بانکیی داپۆشراونەکراو؛ گریمانەیەک کە دەڵێت جیاوازیی سوودی بانکی بە گۆڕانی چاوەڕوانکراوی نرخی دراو قەرەبوو دەکرێتەوە."
+    ],
+    [
+     "Trimmed Mean Inflation",
+     "هەڵاوسانی ناوەندیی پاککراوە؛ پێوەری هەڵاوسانی بنەڕەتی کە RBA بە لابردنی ئەو کاڵایانەی زۆرترین و کەمترین گۆڕانی نرخیان هەیە، هەژماری دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2179,5 +2359,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:15+00:00"
+  }
  }
 }

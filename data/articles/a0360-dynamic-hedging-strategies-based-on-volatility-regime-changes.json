@@ -387,6 +387,182 @@
      "نسبت پوشش حداقل‌واریانس؛ کوواریانس سبد و ابزار پوشش تقسیم بر واریانس ابزار پوشش."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Hedging Strategies Based on Volatility Regime Shifts",
+   "dek": "A theoretical and practical guide to regime-based hedging: Learn how to identify volatility regimes with separate entry and exit thresholds using the logic of Markov regime-switching models, determine a distinct hedge ratio for each regime, and calculate the hedge size for a hypothetical portfolio step-by-step using the actual VIX path from the past week.",
+   "sections": [
+    {
+     "h": "Context: Rapid VIX exit from the high-fear range in one week",
+     "t": [
+      "According to the market report published on December 11, the VIX index closed at approximately 26 on December 10, which was 26.5% higher than the previous session, pushing it into the 25 to 30 range; a range that is historically a sign of high fear. The recent peak was recorded near 36 on November 20, and the December 10 close was at the 93.8th percentile of the past year, while the 12-month average is around 18.5.",
+      "FRED data shows the path of the return day by day: 25.40 on December 15, 23.77 on December 16, 20.38 on December 17, 17.39 on December 18, and 17.00 on December 21. This means the market returned from a high-volatility regime to a calm regime in less than one trading week.",
+      "According to the site's data, the VIX stood at 17.0 on December 21 with a weekly change of -30.92% and a monthly change of -52.63%, and the S&P 500 closed at 7349.16 points on the same day with a weekly gain of 5.22%. For someone with a static hedge, such a turn means one week of insufficient coverage and the next week of excessive and costly coverage."
+     ]
+    },
+    {
+     "h": "Concept: Volatility regime, persistence probability, and state-dependent hedge ratio",
+     "t": [
+      "In Markov Regime Switching models, the market is at any moment in one of several hidden states, for example, \"calm\" and \"high-volatility,\" and each state has its own mean, volatility, and correlation. Transitions between states are described by a transition probability matrix; if the probability of staying in a regime is p, the expected duration of that regime is equal to one divided by (1 minus p).",
+      "The minimum-variance hedge ratio in each regime is equal to the covariance of the portfolio returns and the hedging instrument divided by the variance of the hedging instrument in that same regime. Because market correlation increases in high-volatility bear markets, the value of hedging increases in the very period when diversification works less effectively.",
+      "An operational point is \"hysteresis\": the threshold for entering a high-volatility regime must be higher than the exit threshold. With a single threshold, small fluctuations around the boundary constantly open and close the hedge, and the transaction cost consumes the benefit of the hedge."
+     ]
+    },
+    {
+     "h": "Empirical research: Regime-based hedge ratio and out-of-sample forecasting",
+     "t": [
+      "Alizadeh and Nomikos (2004) in the Journal of Futures Markets estimated the index futures hedge ratio using a Markov regime-switching model and reported that in the FTSE 100 market, the hedge ratios of this model performed better than competing models in reducing portfolio risk.",
+      "Ang and Bekaert (2002) in the Review of Financial Studies showed that the correlation of international stock market returns increases in high-volatility bear markets; in their model, international diversification remains valuable despite the regimes, and currency hedging adds more benefit. The cost of ignoring regimes is small for an all-equity portfolio, but it becomes large when a conditional risk-free asset is available.",
+      "The same two researchers in the Journal of Business & Economic Statistics (2002) showed that interest rate regime-switching models are better than single-regime models in out-of-sample forecasting, and the estimated regimes in the US correspond well with business cycles.",
+      "Kroner and Sultan (1993) found that a time-varying hedge ratio provides greater risk reduction than conventional models, and this advantage is greater than the transaction cost for most investors. Moreira and Muir (2017) also showed that portfolios that take less risk in high volatility have a higher Sharpe ratio because the change in volatility is not compensated by a proportional change in expected returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps of regime-based hedging",
+     "t": [
+      "Select the state variable: The VIX level is simple and transparent; a Markov model on returns or realized volatility is more precise but provides the regime probability with a lag and estimation error.",
+      "Define dual thresholds: Entry into the high-volatility regime at the lower bound of the high-fear range, i.e., 25, and exit only when the index returns below the 12-month average of about 18.5.",
+      "Estimate the hedge ratio of each regime separately and only with the data of that same regime, not with the average of the entire period; this is the logic of the state-dependent hedge ratio.",
+      "Adjust the hedge only when the regime changes, not daily; the advantage of a variable hedge is meaningful only when it exceeds the transaction cost.",
+      "Before implementation, test the rule out-of-sample; the superiority of a regime model in-sample alone is not sufficient."
+     ]
+    },
+    {
+     "h": "Example on today's data: Futures hedge size of a hypothetical portfolio in two regimes",
+     "t": [
+      "Step 1 (Notional value of the contract): With the S&P 500 at 7349.16 and a hypothetical multiplier of $50 per unit, the notional value of each futures contract is $367,458 (the difference between futures and spot is set aside for simplicity).",
+      "Step 2 (Full beta hedge): For a $5,000,000 hypothetical portfolio with a hypothetical beta of 1.1, a full hedge requires 14.97 short contracts.",
+      "Step 3 (Hedge ratio of each regime): If the hypothetical hedge ratio of the calm regime is 0.3 and the high-volatility regime is 0.8, the calm hedge is 4.49 contracts (rounded to 4) and the high-volatility hedge is 11.98 contracts (rounded to 12); a regime change means shifting 8 contracts.",
+      "Step 4 (Shift value): 8 contracts are equivalent to $2,939,664 in notional value; meaning every false regime change imposes a trade of this size for no reason.",
+      "Step 5 (Effect of hysteresis on the past week's path): With VIX at 25.40 on December 15, the portfolio enters the high-volatility regime. With a single threshold of 25, the hedge would have been removed on December 16 at 23.77, while this level was 1.28 times the 12-month average. With an exit threshold of 18.5, the hedge is maintained until December 18 (17.39) and then transferred to the calm regime.",
+      "Step 6 (Persistence and volatility scale): With a hypothetical persistence probability of 0.9 in the high-volatility regime, its expected duration is 10 days. If the hypothetical annual volatility target is 15% and we take VIX as the estimate of future volatility, the risk-on weight today is 0.88 and was 0.59 on December 15."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Regime detection is always lagged: VIX changed -30.92% in one week; a rule that decides only with daily data misses part of the move.",
+      "The high-volatility regime hedge ratio is estimated with sparse data because this regime is shorter and rarer; report its estimation error with a confidence interval.",
+      "Basis risk and margin calls remain: The actual portfolio is not identical to the index, and the futures hedge requires liquidity during market rallies.",
+      "The numbers in this example, including hedge ratios, persistence probability, and volatility target, are hypothetical and are not a prescription for any real portfolio. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written down the state variable and the two entry and exit thresholds before starting.",
+    "I have estimated the hedge ratio of each regime separately and with the data of that same regime.",
+    "I have tested the rule on out-of-sample data.",
+    "I have calculated the notional value of each regime shift and its transaction cost.",
+    "I have set aside sufficient liquidity for margin calls during market rallies."
+   ],
+   "mistakes": [
+    "Using a single threshold for entry and exit and consequently opening and closing the hedge repeatedly.",
+    "Estimating a static hedge ratio from the entire period, while correlation increases in a high-volatility bear market.",
+    "Relying on the in-sample superiority of a regime model without out-of-sample testing.",
+    "Adjusting the hedge daily without comparing risk reduction with transaction costs."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "A model that views the market in several hidden states with separate parameters and describes transitions between them with probability."
+    ],
+    [
+     "Hysteresis",
+     "Hysteresis; setting the exit threshold lower than the entry threshold so that small fluctuations around the boundary do not trigger a state change."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "Minimum-variance hedge ratio; covariance of the portfolio and the hedging instrument divided by the variance of the hedging instrument."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ (پۆشینی مەترسی) دینامیکی لەسەر بنەمای گۆڕانکارییەکانی ڕژێمی نوسان",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ پۆشینی مەترسی بەپێی ڕژێم: فێربن چۆن ڕژێمی نوسان بە دوو ئاستەنگی جیاواز بۆ چوونەژوورەوە و دەرچوون و بە لۆژیکی مۆدێلەکانی گۆڕانی ڕژێمی مارکۆڤ دەستنیشان بکەن، بۆ هەر ڕژێمێک ڕێژەی پۆشینی تایبەت دیاری بکەن و بە بەکارهێنانی ڕێڕەوی ڕاستەقینەی VIX لە هەفتەی ڕابردوودا، قەبارەی پۆشینی سەبەتەیەکی گریمانەیی بە هەنگاو بە هەنگاو حیساب بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەرچوونی خێرای VIX لە مەودای ترسی بەرز لە ماوەی یەک هەفتەدا",
+     "t": [
+      "بەپێی ڕاپۆرتی بازاڕ کە لە ١١ی دیسەمبەر بڵاوکرایەوە، پێنوێنی VIX لە ١٠ی دیسەمبەر لە دەوروبەری ٢٦ داخرا کە ٢٦.٥٪ بەرزتر بوو لە دانیشتنی پێشوو و وای لێکرد بچێتە مەودای ٢٥ بۆ ٣٠؛ مەودایەک کە لە ڕووی مێژووییەوە نیشانەی ترسی بەرزە. لوتکەی ئەم دواییە نزیکەی ٣٦ لە ٢٠ی نۆڤەمبەر تۆمار کرابوو و داخستنی ١٠ی دیسەمبەر لە سەدەی ٩٣.٨ی ساڵی ڕابردوو بوو، لە کاتێکدا تێکڕای ١٢ مانگە نزیکەی ١٨.٥ە.",
+      "داتای FRED ڕێڕەوی گەڕانەوەکە ڕۆژ بە ڕۆژ نیشان دەدات: ٢٥.٤٠ لە ١٥ی دیسەمبەر، ٢٣.٧٧ لە ١٦ی دیسەمبەر، ٢٠.٣٨ لە ١٧ی دیسەمبەر، ١٧.٣٩ لە ١٨ی دیسەمبەر و ١٧.٠٠ لە ٢١ی دیسەمبەر. واتە بازاڕ لە کەمتر لە هەفتەیەکی مامەڵەکردندا لە ڕژێمی نوسانی بەرزەوە گەڕایەوە بۆ ڕژێمی ئارام.",
+      "بەپێی داتای ماڵپەڕەکە، VIX لە ٢١ی دیسەمبەر بە گۆڕانکاری هەفتانەی -٣٠.٩٢٪ و گۆڕانکاری مانگانەی -٥٢.٦٣٪ لە ١٧.٠ وەستا و S&P 500 لە هەمان ڕۆژدا بە گەشەی هەفتانەی ٥.٢٢٪ لە ٧٣٤٩.١٦ یەکە داخرا. بۆ کەسێک کە پۆشینی جێگیری هەیە، ئەم جۆرە گۆڕانکارییە واتە هەفتەیەک پۆشینی کەم و هەفتەی دواتر پۆشینی زیادە و تێچووی زۆر."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی نوسان، ئەگەری مانەوە و ڕێژەی پۆشینی پەیوەست بە دۆخ",
+     "t": [
+      "لە مۆدێلەکانی گۆڕانی ڕژێمی مارکۆڤ (Markov Regime Switching)، بازاڕ لە هەر ساتێکدا لە یەکێک لە چەند دۆخێکی شاراوەدایە، بۆ نموونە «ئارام» و «نوسانی بەرز»، و هەر دۆخێک تێکڕا، نوسان و پەیوەندی تایبەت بە خۆی هەیە. گواستنەوە لە نێوان دۆخەکان بە ماتریکسی ئەگەری گواستنەوە وەسف دەکرێت؛ ئەگەر ئەگەری مانەوە لە ڕژێمێکدا p بێت، تەمەنی چاوەڕوانکراوی ئەو ڕژێمە یەکسانە بە یەک دابەش بەسەر (١ کەمکردنەوەی p).",
+      "ڕێژەی پۆشینی کەمترین-ڤاریانس لە هەر ڕژێمێکدا یەکسانە بە کۆڤاریانسی قازانجی سەبەتە و ئامێری پۆشین دابەش بەسەر ڤاریانسی ئامێری پۆشین لە هەمان ڕژێمدا. چونکە پەیوەندی بازاڕەکان لە بازاڕە دابەزیوە نوسان بەرزەکاندا بەرز دەبێتەوە، بەهای پۆشین لە هەمان ئەو ماوەیەدا زیاتر دەبێت کە فرەچەشنکردن کەمتر کار دەکات.",
+      "تێبینی جێبەجێکردن، «پاشماوە» (Hysteresis)ە: ئاستەنگی چوونەژوورەوە بۆ ڕژێمی نوسانی بەرز دەبێت بەرزتر بێت لە ئاستەنگی دەرچوون. بە ئاستەنگێکی تاک، نوسانە بچووکەکانی دەوروبەری سنوورەکە، پۆشینەکە بەردەوام دەکاتەوە و دادەخات و تێچووی مامەڵە، سوودی پۆشینەکە دەخوات."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: ڕێژەی پۆشینی ڕژێم-تەوەر و پێشبینی دەرەکی-نموونە",
+     "t": [
+      "Alizadeh و Nomikos (٢٠٠٤) لە Journal of Futures Markets ڕێژەی پۆشینی داهاتووی پێنوێنەکەیان بە مۆدێلی گۆڕانی ڕژێمی مارکۆڤ مەزەندە کرد و ڕایانگەیاند کە لە بازاڕی FTSE 100 ڕێژەکانی پۆشینی ئەم مۆدێلە لە کەمکردنەوەی مەترسی پۆرتفۆلیۆدا لە مۆدێلە ڕکابەرەکان باشتر کاریان کردووە.",
+      "Ang و Bekaert (٢٠٠٢) لە Review of Financial Studies نیشانیان دا پەیوەندی قازانجی بازاڕەکانی پشکە نێودەوڵەتییەکان لە بازاڕە دابەزیوە نوسان بەرزەکاندا زیاد دەکات؛ لە مۆدێلەکەیاندا فرەچەشنکردنی نێودەوڵەتی لەگەڵ بوونی ڕژێمەکان هێشتا بەنرخە و پۆشینی دراوی سوودی زیاتر زیاد دەکات. تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی تەواو-پشک کەمە، بەڵام کاتێک سەرمایەی بێ-مەترسی مەرجدار لەبەردەست بێت گەورە دەبێت.",
+      "هەمان دوو توێژەر لە Journal of Business & Economic Statistics (٢٠٠٢) نیشانیان دا مۆدێلەکانی گۆڕانی ڕژێمی ڕێژەی سوود لە پێشبینی دەرەکی-نموونەدا لە مۆدێلە تاک-ڕژێمییەکان باشن و ڕژێمە مەزەندەکراوەکان لە ئەمریکا تا ڕادەیەکی باش لەگەڵ سووڕە بازرگانییەکان دەگونجێن.",
+      "Kroner و Sultan (١٩٩٣) بۆیان دەرکەوت ڕێژەی پۆشینی گۆڕاو بە کات کەمکردنەوەی مەترسی زیاتری لە مۆدێلە باوەکان دەدات و ئەم سوودە بۆ زۆربەی وەبەرهێنەران زیاترە لە تێچووی مامەڵە. Moreira و Muir (٢٠١٧)یش نیشانیان دا پۆرتفۆلیۆکان کە لە نوسانی بەرزدا مەترسی کەمتر وەردەگرن ڕێژەی شارپی بەرزتریان هەیە، چونکە گۆڕانی نوسان بە گۆڕانی گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی پۆشینی ڕژێم-تەوەر",
+     "t": [
+      "گۆڕاوی دۆخ هەڵبژێرن: ئاستی VIX سادە و ڕوونە؛ مۆدێلی مارکۆڤ لەسەر قازانج یان نوسانی بەدیهاتوو وردترە بەڵام ئەگەری ڕژێم بە دواکەوتن و هەڵەی مەزەندەکردن دەدات.",
+      "ئاستەنگی دووانە دیاری بکەن: چوونەژوورەوە بۆ ڕژێمی نوسانی بەرز لە سنووری خوارەوەی مەودای ترسی بەرز واتە ٢٥، و دەرچوون تەنها کاتێک پێنوێنەکە بگەڕێتەوە بۆ ژێر تێکڕای ١٢ مانگەی نزیکەی ١٨.٥.",
+      "ڕێژەی پۆشینی هەر ڕژێمێک بە جیا و تەنها بە داتاکانی هەمان ڕژێم مەزەندە بکەن، نەک بە تێکڕای کۆی ماوەکە؛ ئەمە هەمان لۆژیکی ڕێژەی پۆشینی پەیوەست بە دۆخە.",
+      "پۆشینەکە تەنها کاتی گۆڕانی ڕژێم ڕێک بخەن، نەک ڕۆژانە؛ سوودی پۆشینی گۆڕاو کاتێک مانای هەیە کە لە تێچووی مامەڵە زیاتر بێت.",
+      "پێش جێبەجێکردن، بنەماکە بە شێوەی دەرەکی-نموونە تاقی بکەنەوە؛ باشیی مۆدێلی ڕژێمی لە ناو نموونەدا بە تەنها بەس نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی پۆشینی داهاتووی سەبەتەیەکی گریمانەیی لە دوو ڕژێمدا",
+     "t": [
+      "هەنگاوی ١ (بەهای ئەسمیی گرێبەست): بە S&P 500 لە ٧٣٤٩.١٦ و کۆێفیسیێنتی گریمانەیی ٥٠ دۆلار بۆ هەر یەکە، بەهای ئەسمیی هەر گرێبەستێکی داهاتوو ٣٦٧٤٥٨ دۆلارە (جیاوازی داهاتوو و نەقد بۆ سادەیی لابراوە).",
+      "هەنگاوی ٢ (پۆشینی تەواوی بێتا): بۆ سەبەتەی گریمانەیی ٥٠٠٠٠٠٠ دۆلاری بە بێتای گریمانەیی ١.١، پۆشینی تەواو پێویستی بە ١٤.٩٧ گرێبەستی فرۆشتن هەیە.",
+      "هەنگاوی ٣ (ڕێژەی پۆشینی هەر ڕژێم): ئەگەر ڕێژەی پۆشینی گریمانەیی ڕژێمی ئارام ٠.٣ و ڕژێمی نوسانی بەرز ٠.٨ بێت، پۆشینی ئارام ٤.٤٩ گرێبەست (خڕکراوە بۆ ٤) و پۆشینی نوسانی بەرز ١١.٩٨ گرێبەست (خڕکراوە بۆ ١٢)ە؛ گۆڕانی ڕژێم واتە گواستنەوەی ٨ گرێبەست.",
+      "هەنگاوی ٤ (بەهای گواستنەوە): ٨ گرێبەست یەکسانە بە ٢٩٣٩٦٦٤ دۆلار بەهای ئەسمی؛ واتە هەر گۆڕانی ڕژێمی هەڵە، مامەڵەیەکی بەم قەبارەیە بەبێ هۆکار دەسەپێنێت.",
+      "هەنگاوی ٥ (کاریگەری پاشماوە لەسەر ڕێڕەوی هەفتەی ڕابردوو): بە VIX یەکسان بە ٢٥.٤٠ لە ١٥ی دیسەمبەر، سەبەتەکە دەچێتە ڕژێمی نوسانی بەرز. بە ئاستەنگێکی تاکی ٢٥، پۆشینەکە لە ١٦ی دیسەمبەر بە ٢٣.٧٧ هەڵدەگیرا، لە کاتێکدا ئەم ئاستە ١.٢٨ هێندەی تێکڕای ١٢ مانگە بوو. بە ئاستەنگی دەرچوونی ١٨.٥، پۆشینەکە تا ١٨ی دیسەمبەر (١٧.٣٩) دەمێنێتەوە و پاشان دەگوازرێتەوە بۆ ڕژێمی ئارام.",
+      "هەنگاوی ٦ (مانەوە و پێوانەی نوسان): بە ئەگەری مانەوەی گریمانەیی ٠.٩ لە ڕژێمی نوسانی بەرز، تەمەنی چاوەڕوانکراوی ١٠ ڕۆژە. ئەگەر ئامانجی نوسانی گریمانەیی ساڵانە ١٥٪ بێت و VIX بە مەزەندەی نوسانی داهاتوو وەربگرین، کێشی مەترسی-وەرگر ئەمڕۆ ٠.٨٨ و لە ١٥ی دیسەمبەر ٠.٥٩ بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "دەستنیشانکردنی ڕژێم هەمیشە بە دواکەوتنە: VIX لە یەک هەفتەدا -٣٠.٩٢٪ گۆڕا؛ بنەمایەک کە تەنها بە داتای ڕۆژانە بڕیار دەدات، بەشێک لە جوڵەکە لەدەست دەدات.",
+      "ڕێژەی پۆشینی ڕژێمی نوسانی بەرز بە داتای کەم مەزەندە دەکرێت، چونکە ئەم ڕژێمە کورتتر و دەگمەنترە؛ هەڵەی مەزەندەکردنی بە مەودای دڵنیاییەوە ڕاپۆرت بکەن.",
+      "مەترسی بنەڕەتی و بانگهێشتی پارەی زامنکردن ماوە: سەبەتەی ڕاستەقینە لەگەڵ پێنوێنەکە یەک نییە و پۆشینی داهاتوو لە بەرزبوونەوەی بازاڕدا، نەقدینەیی دەوێت.",
+      "ژمارەکانی ئەم نموونەیە، لەوانە ڕێژەکانی پۆشین، ئەگەری مانەوە و ئامانجی نوسان، گریمانەیین و بۆ هیچ سەبەتەیەکی ڕاستەقینە ڕێنمایی نین. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕاوی دۆخ و دوو ئاستەنگی چوونەژوورەوە و دەرچوونم پێش دەستپێکردن بە نووسراوی ئامادە کردووە.",
+    "ڕێژەی پۆشینی هەر ڕژێمێکم بە جیا و بە داتای هەمان ڕژێم مەزەندە کردووە.",
+    "بنەماکەم لەسەر داتای دەرەکی-نموونە تاقی کردووەتەوە.",
+    "بەهای ئەسمیی هەر گواستنەوەیەکی ڕژێم و تێچووی مامەڵەکەیانم حیساب کردووە.",
+    "نەقدینەیی پێویست بۆ بانگهێشتی پارەی زامنکردن لە بەرزبوونەوەی بازاڕدا تەرخان کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ئاستەنگێکی تاک بۆ چوونەژوورەوە و دەرچوون و لە ئەنجامدا بەردەوام کردنەوە و داخستنی پۆشین.",
+    "مەزەندەکردنی ڕێژەی پۆشینی جێگیر لە کۆی ماوەکە، لە کاتێکدا پەیوەندی لە بازاڕی دابەزیوی نوسان بەرزدا زیاد دەکات.",
+    "متمانەکردن بە باشیی ناو-نموونەی مۆدێلی ڕژێمی بەبێ تاقیکردنەوەی دەرەکی-نموونە.",
+    "ڕێکخستنی ڕۆژانەی پۆشین بەبێ بەراوردکردنی کەمکردنەوەی مەترسی لەگەڵ تێچووی مامەڵە."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "مۆدێلێک کە بازاڕ لە چەند دۆخێکی شاراوەدا بە پارامێتری جیا دەبینێت و گواستنەوە لە نێوانیاندا بە ئەگەر وەسف دەکات."
+    ],
+    [
+     "Hysteresis",
+     "پاشماوە؛ دانانی ئاستەنگی دەرچوون نزمتر لە ئاستەنگی چوونەژوورەوە تا نوسانی بچووک لە دەوروبەری سنوور، گۆڕانی دۆخ دروست نەکات."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "ڕێژەی پۆشینی کەمترین-ڤاریانس؛ کۆڤاریانسی سەبەتە و ئامێری پۆشین دابەش بەسەر ڤاریانسی ئامێری پۆشین."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1566,5 +1742,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:52:46+00:00"
+  }
  }
 }

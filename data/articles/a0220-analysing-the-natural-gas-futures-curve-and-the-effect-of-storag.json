@@ -404,6 +404,174 @@
      "قیمت آتی نظری برابر قیمت نقد به‌علاوهٔ هزینهٔ تأمین مالی و انبار، بدون بازده نگهداری."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the Natural Gas Futures Curve Structure and the Impact of Storage Constraints",
+   "dek": "Understand why the Henry Hub natural gas futures curve takes a specific shape in winter, how inventory levels and carrying costs determine its slope, and how to calculate the implied convenience yield step-by-step using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Full Inventories at the Peak of the Withdrawal Season",
+     "t": [
+      "The weekly storage report showed that U.S. working gas inventories reached 3,756 Bcf for the week ending December 11, with a net withdrawal of 55 billion cubic feet (Bcf); this is 219 Bcf above the five-year average and 153 Bcf above last year, exceeding the historical five-year range.",
+      "Prices reacted to this surplus: the January 2027 contract settled at 3.607 USD per million British thermal units (MMBtu) on December 17, down 29.00 cents, or 7.44%. Previously, the front month had reached an 11-month high of 3.97 USD on December 10, and the 12-month strip was 0.90 USD below the front month on that same day, the widest gap since January 28, 2026. The last recorded price on the site is 3.579 USD."
+     ]
+    },
+    {
+     "h": "Concept: Theory of Storage and Convenience Yield",
+     "t": [
+      "According to the Theory of Storage, the difference between futures and spot prices, known as the basis, is composed of three elements: financing cost (interest rate), storage cost, and convenience yield, which is the benefit of having the physical commodity available during a shortage.",
+      "When storage is abundant, the convenience yield is small and distant prices are higher than near ones (contango). When stocks are low or seasonal demand is intense, the convenience yield exceeds the carrying cost and the curve becomes downward-sloping (backwardation). In natural gas, the heating season and limited withdrawal capacity make this convenience yield seasonal.",
+      "In natural gas, read the curve shape separately for winter and summer months; comparing the front month with the 12-month strip average does not hide seasonality but rather summarizes it."
+     ]
+    },
+    {
+     "h": "Research Evidence: Basis, Seasonality, and Term Structure",
+     "t": [
+      "Fama and French (1987), by examining 21 commodities, showed that the basis reacts to both interest rates and the seasonality of the convenience yield; they found evidence of futures price predictability for 10 out of 21 commodities and evidence of time-varying expected premiums for five commodities.",
+      "Erb and Harvey (2005) showed that an equal-weighted, long-only commodity futures portfolio had roughly zero excess return over 25 years, and holding a futures contract is essentially a bet on the future term structure of prices; strategies that combine term structure and momentum have had higher returns and lower risk.",
+      "The role of physical storage constraints was demonstrated by the April 2020 WTI oil event: when Cushing inventories were 76% full and liquidity dried up, the contract price fell to -40.32 USD per barrel. The same logic, in reverse, is seen in natural gas: a lack of withdrawal capacity during extreme cold causes the near months to spike. For comparison, WTI is at 77.73 USD in the latest site record, with a one-month change of -15.47%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading the Curve in Four Steps",
+     "t": [
+      "Compare inventory levels with the five-year average and the previous year; the relative surplus is the primary benchmark for pressure on near-term months.",
+      "Assess the curve slope using the difference between the front month and the 12-month strip, and separately with the winter-summer spread.",
+      "Construct the Full Carry cost from the risk-free rate and storage cost, and compare it with the actual spread; the gap between the two is the implied convenience yield.",
+      "Compare the futures price with fundamental forecasts: a large difference usually indicates a weather risk premium, not an error-free forecast."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Inventory Surplus, Carrying Cost, and Implied Convenience Yield",
+     "t": [
+      "Step 1, Inventory Surplus: 3,756 minus 3,537 equals 219 Bcf, and 219 ÷ 3,537 gives about a 6.19% surplus relative to the five-year average, consistent with the 6.2% figure from the American Gas Association report.",
+      "Step 2, Curve Slope on December 10: The 12-month strip was 3.97 minus 0.90, which is 3.07 USD; that is 0.90 ÷ 3.97 or about 22.67% below the front month, which is a severe seasonal backwardation.",
+      "Step 3, Contract Value: Each Henry Hub contract is 10,000 MMBtu; at a price of 3.579 USD, the notional value is 35,790 USD, and each 0.001 USD tick is worth 10 USD. The 0.29 USD drop in the January contract in one day was equivalent to 2,900 USD per contract.",
+      "Step 4, Three-Month Carrying Cost: With a 4.30% rate for three-month Treasury bills, the financing cost is 3.579 × 4.30% × 0.25, which is about 0.0385 USD. With a hypothetical storage cost of 0.10 USD for three months, the full carry is 0.1385 USD and the theoretical three-month futures price is about 3.7175 USD.",
+      "Step 5, Implied Convenience Yield: If the contract three months out trades in the market 0.30 USD lower than the front month (hypothetical), the implied convenience yield is 0.1385 + 0.30, which is 0.4385 USD, or about 12.25% of the spot price for one season; this figure shows how much the market pays for gas availability in winter.",
+      "Step 6, Comparison with Forecast: The 3.607 USD January settlement is 0.577 USD higher than the 3.03 USD average forecast for the Henry Hub spot price for winter; for each contract, this is 5,770 USD. This gap can be interpreted as a cold risk premium and forecast uncertainty."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Front-month natural gas contracts are highly volatile in winter; a 7.44% drop in one day occurred this very month. Measure position size by the 10,000 MMBtu notional value, not by the margin.",
+      "Backwardation does not mean a guaranteed roll yield; the future spot price can fall toward the futures price, eliminating the roll return.",
+      "Storage costs and financing rates in the example are approximate and hypothetical; for real analysis, you need contractual storage rates and precise calendar spreads. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have compared inventory levels with the five-year average and the previous year.",
+    "You have read the difference between the front month and the 12-month strip separately from the seasonal spread.",
+    "You have constructed the full carrying cost using the daily risk-free rate.",
+    "You know the notional value and tick value of the contract before any risk calculation.",
+    "You have viewed the weather forecast and cold scenario alongside the curve."
+   ],
+   "mistakes": [
+    "Generalizing the winter curve slope to the entire year.",
+    "Equating backwardation with a forecast of rising spot prices.",
+    "Ignoring the financing cost in the basis calculation.",
+    "Calculating risk using the margin instead of the contract's notional value."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "The implied benefit of holding the physical commodity available; it becomes large when stocks are low and pushes the curve downward."
+    ],
+    [
+     "Strip",
+     "The average price of several consecutive contracts (usually 12 months); used to summarize the level of the futures curve."
+    ],
+    [
+     "Full Carry",
+     "The theoretical futures price equal to the spot price plus the cost of financing and storage, without the convenience yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی پێکهاتەی چەماوەی داهاتووی گازی سروشتی و کاریگەریی سنووردارکردنەکانی کۆگاکردن",
+   "dek": "تێبگە لەوەی بۆچی چەماوەی داهاتووی گازی سروشتیی هێنری هاب لە وەرزی زستاندا شێوازێکی تایبەت وەردەگرێت، چۆن کۆگاکراوەکان و تێچووی هەڵگرتن لێژاییەکەی دیاری دەکەن، و چۆن بە داتاکانی ئەم هەفتەیە، قازانجی هەڵگرتنی ناڕاستەوخۆ (Convenience Yield) بە قۆناغ بە قۆناغ هەڵدەسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کۆگاکانی پڕ لە لووتکەی وەرزی بەرهەمهێنان",
+     "t": [
+      "ڕاپۆرتی هەفتانەی یەدەگەکان نیشانی دا کە یەدەگی گازی کارای ئەمریکا لە هەفتەی کۆتاییهاتوو بە ١١ی کانوونی یەکەم بە کشانەوەی پوختی ٥٥ ملیار پێ سێجا (Bcf) گەیشتە ٣,٧٥٦ Bcf؛ واتە ٢١٩ Bcf بەرزتر لە تێکڕای پێنج ساڵە و ١٥٣ Bcf بەرزتر لە ساڵی ڕابردوو، و زیاتر لە مەودای مێژوویی پێنج ساڵە.",
+      "نرخەکان کاردانەوەیان بۆ ئەم زیادەییە هەبوو: گرێبەستی کانوونی دووەمی ٢٠٢٧ لە ١٧ی کانوونی یەکەم بە دابەزینی ٢٩.٠٠ سەنت، واتە ٧.٤٤٪، لەسەر ٣.٦٠٧ دۆلار بۆ هەر ملیۆن یەکەی گەرمیی بەریتانی (MMBtu) یەکلایی بووەوە. پێش ئەوە، مانگی پێشوو لە ١٠ی کانوونی یەکەم گەیشتبووە بەرزترین ئاستی ١١ مانگە واتە ٣.٩٧ دۆلار و ستریپی ١٢ مانگە لە هەمان ڕۆژدا ٠.٩٠ دۆلار لە خوار مانگی پێشوو بوو، گەورەترین مەودا لە ٢٨ی کانوونی دووەمی ٢٠٢٦. دوایین نرخی تۆمارکراو لە ماڵپەڕەکەدا ٣.٥٧٩ دۆلارە."
+     ]
+    },
+    {
+     "h": "چەمک: تیۆریی کۆگاکردن و قازانجی هەڵگرتن",
+     "t": [
+      "بەپێی تیۆریی کۆگاکردن (Theory of Storage)، جیاوازیی نرخی داهاتوو و نەخت، واتە بێیس (Basis)، لە سێ بەش پێکدێت: تێچووی دابینکردنی دارایی (ڕێژەی سوو)، تێچووی کۆگاکردن و قازانجی هەڵگرتن (Convenience Yield)، واتە سوودی هەبوونی کاڵای فیزیکی لەبەردەستدا لە کاتی کەمییدا.",
+      "کاتێک کۆگا پڕە، قازانجی هەڵگرتن بچووکە و نرخەکانی دوورتر بەرزترن لە نزیکترەکان (کانتانگۆ). کاتێک یەدەگەکان کەمە یان خواست لە وەرزێکدا زۆرە، قازانجی هەڵگرتن لە تێچووی هەڵگرتن زیاتر دەبێت و چەماوەکە دادەبەزێت (بەکوارداشن). لە گازی سروشتیدا، وەرزی گەرمکردنەوە و توانای سنوورداری کشانەوە، ئەم قازانجی هەڵگرتنە وەرزەیی دەکات.",
+      "لە گازی سروشتیدا، شێوەی چەماوەکە بە جیا بۆ مانگەکانی زستان و هاوین بخوێنەرەوە؛ بەراوردکردنی مانگی پێشوو لەگەڵ تێکڕای ستریپی ١٢ مانگە، وەرزەییبوون ناشارێتەوە بەڵکو پوختی دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بێیس، وەرزەییبوون و پێکهاتەی کاتی",
+     "t": [
+      "فاما و فرنچ (١٩٨٧) بە لێکۆڵینەوە لە ٢١ کاڵا نیشانیان دا بێیس هەم بۆ ڕێژەی سوو و هەم بۆ وەرزەییبوونی قازانجی هەڵگرتن کاردانەوەی هەیە؛ ئەوان بۆ ١٠ کاڵا لە ٢١ کاڵا بەڵگەی هێزی پێشبینیکردنی نرخی داهاتوو و بۆ پێنج کاڵا بەڵگەی قازانجی چاوەڕوانکراوی گۆڕاو لە کاتدا دۆزییەوە.",
+      "ئێرب و هارڤی (٢٠٠٥) نیشانیان دا سەبەتەی هاوکێش و تەنها کڕینی داهاتووی کاڵاکان لە ٢٥ ساڵدا نزیکەی قازانجی زیادەی سفریان هەبووە و هەڵگرتنی گرێبەستی داهاتوو لە بنەڕەتدا بارمتەیەکە لەسەر پێکهاتەی کاتی داهاتووی نرخەکان؛ ئەو ستراتیژیانەی کە پێکهاتەی کاتی و مۆمێنتۆم تێکەڵ دەکەن قازانجی بەرزتر و مەترسیی کەمتریان هەبووە.",
+      "ڕۆڵی سنوورداربوونی فیزیکیی کۆگا، ڕووداوی نیسانی ٢٠٢٠ی نەوتی WTI نیشانی دا: کاتێک کۆگاکانی کاشینگ ٧٦٪ پڕ بوو و نەختینەیی کەم بووەوە، نرخی گرێبەستەکە بۆ نێگەتیڤ ٤٠.٣٢ دۆلار بۆ هەر بەرمیلێک دابەزی. هەمان لۆژیک، بە ئاڕاستەی پێچەوانە، لە گازی سروشتیدا دەبینرێت: کەمیی توانای کشانەوە لە سەرمای تونددا، مانگە نزیکەکان بەرز دەکاتەوە. بۆ بەراورد، WTI لە دوایین تۆماری ماڵپەڕەکەدا ٧٧.٧٣ دۆلارە و گۆڕانی یەک مانگەی -١٥.٤٧٪یە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: خوێندنەوەی چەماوەکە لە چوار قۆناغدا",
+     "t": [
+      "یەدەگی کۆگا لەگەڵ تێکڕای پێنج ساڵە و ساڵی ڕابردوو بەراورد بکە؛ زیادەی ڕێژەیی پێوەری یەکەمی فشارە لەسەر مانگە نزیکەکان.",
+      "لێژایی چەماوەکە بە جیاوازیی مانگی پێشوو و ستریپی ١٢ مانگە، و بە جیا بە سپریدی زستان-هاوین هەڵبسەنگێنە.",
+      "تێچووی هەڵگرتنی تەواو (Full Carry) لە ڕێژەی بێ مەترسی و تێچووی کۆگا دروست بکە و لەگەڵ سپریدی ڕاستەقینە بەراورد بکە؛ مەودای نێوانیان، قازانجی هەڵگرتنی ناڕاستەوخۆیە.",
+      "نرخی داهاتوو لەگەڵ پێشبینییە بنەڕەتییەکان بەراورد بکە: جیاوازیی زۆر بەزۆری قازانجی مەترسیی کەشوهەوا نیشان دەدات، نەک پێشبینیی بێ هەڵە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: زیادەی کۆگا، تێچووی هەڵگرتن و قازانجی هەڵگرتنی ناڕاستەوخۆ",
+     "t": [
+      "قۆناغی ١، زیادەی کۆگا: ٣,٧٥٦ کەمکردنەوەی ٣,٥٣٧ یەکسانە بە ٢١٩ Bcf و ٢١٩ دابەشکردنی ٣,٥٣٧ نزیکەی ٦.١٩٪ زیادە بەراورد بە تێکڕای پێنج ساڵە دەدات، هاوتەریب لەگەڵ ژمارەی ٦.٢٪ی ڕاپۆرتی کۆمەڵەی گازی ئەمریکا.",
+      "قۆناغی ٢، لێژایی چەماوەکە لە ١٠ی کانوونی یەکەم: ستریپی ١٢ مانگە یەکسان بوو بە ٣.٩٧ کەمکردنەوەی ٠.٩٠ واتە ٣.٠٧ دۆلار؛ واتە ٠.٩٠ دابەشکردنی ٣.٩٧ یان نزیکەی ٢٢.٦٧٪ لە خوار مانگی پێشوو، کە بەکوارداشنێکی وەرزەییی توندە.",
+      "قۆناغی ٣، بەهای گرێبەست: هەر گرێبەستێکی هێنری هاب ١٠,٠٠٠ MMBtu یە؛ بە نرخی ٣.٥٧٩ دۆلار، بەهای ئەسمیی ٣٥,٧٩٠ دۆلارە و هەر تیکێکی ٠.٠٠١ دۆلاری ١٠ دۆلار بەهای هەیە. دابەزینی ٠.٢٩ دۆلاری گرێبەستی کانوونی دووەم لە یەک ڕۆژدا بۆ هەر گرێبەستێک بەرامبەر بوو بە ٢,٩٠٠ دۆلار.",
+      "قۆناغی ٤، تێچووی هەڵگرتنی سێ مانگە: بە ڕێژەی ٤.٣٠٪ی سندەکانی خەزێنەی سێ مانگە، تێچووی دابینکردنی دارایی ٣.٥٧٩ × ٤.٣٠٪ × ٠.٢٥ واتە نزیکەی ٠.٠٣٨٥ دۆلارە. بە تێچووی کۆگای گریمانەیی ٠.١٠ دۆلار بۆ سێ مانگ، هەڵگرتنی تەواو ٠.١٣٨٥ دۆلار و نرخی داهاتووی سێ مانگەی تیۆریی نزیکەی ٣.٧١٧٥ دۆلار دەبێت.",
+      "قۆناغی ٥، قازانجی هەڵگرتنی ناڕاستەوخۆ: ئەگەر گرێبەستی سێ مانگ دواتر لە بازاڕدا ٠.٣٠ دۆلار نزمتر لە مانگی پێشوو مامەڵەی پێوە بکرێت (گریمانەیی)، قازانجی هەڵگرتنی ناڕاستەوخۆ ٠.١٣٨٥ + ٠.٣٠ واتە ٠.٤٣٨٥ دۆلار، یان نزیکەی ١٢.٢٥٪ی نرخی نەخت بۆ وەرزێکە؛ ئەم ژمارەیە نیشانی دەدات بازاڕ بۆ لەبەردەستبوونی گاز لە زستاندا چەند پارە دەدات.",
+      "قۆناغی ٦، بەراورد لەگەڵ پێشبینی: یەکلاییبوونی ٣.٦٠٧ دۆلاری کانوونی دووەم، ٠.٥٧٧ دۆلار بەرزترە لە پێشبینیی تێکڕای ٣.٠٣ دۆلاری نرخی نەختی هێنری هاب بۆ زستان؛ بۆ هەر گرێبەستێک ٥,٧٧٠ دۆلار. ئەم کەلێنە دەکرێت قازانجی مەترسیی سەرمایە و نادیاریی پێشبینی ناوببرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گرێبەستەکانی مانگی پێشووی گازی سروشتی لە زستاندا زۆر ناجێگیرن؛ دابەزینی ٧.٤٤٪ لە یەک ڕۆژدا لە هەمان مانگدا ڕوویدا. قەبارەی پۆزیسیۆنەکە بە بەهای ئەسمیی ١٠,٠٠٠ MMBtu هەڵبسەنگێنە نەک بە پارەی زامن (Margin).",
+      "بەکوارداشن بە واتای قازانجی زامنکراوی گۆڕان (Roll) نییە؛ نرخی نەختی داهاتوو دەکرێت بەرەو نرخی داهاتووی نزم دابەزێت و قازانجی گۆڕان لەناو ببات.",
+      "تێچووی کۆگا و ڕێژەی دابینکردنی دارایی لە نموونەکەدا نزیکەیین و گریمانەیین؛ بۆ شیکاریی ڕاستەقینە پێویستت بە ڕێژە گرێبەستییەکانی کۆگا و سپریدە تقویمییە وردەکانە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "یەدەگی کۆگات لەگەڵ تێکڕای پێنج ساڵە و ساڵی ڕابردوو بەراورد کردووە.",
+    "جیاوازیی مانگی پێشوو و ستریپی ١٢ مانگە بە جیا لە سپریدی وەرزەیی خوێندراوەتەوە.",
+    "تێچووی هەڵگرتنی تەواوت بە ڕێژەی بێ مەترسیی ڕۆژ دروست کردووە.",
+    "بەهای ئەسمی و بەهای تیکی گرێبەستت پێش هەر ژماردنێکی مەترسی دەزانیت.",
+    "پێشبینیی کەشوهەوا و سیناریۆی سەرمات لە تەنیشت چەماوەکە بینیوە."
+   ],
+   "mistakes": [
+    "گشتاندنی لێژایی چەماوەی زستانە بۆ هەموو ساڵەکە.",
+    "یەکخستنی بەکوارداشن لەگەڵ پێشبینیی بەرزبوونەوەی نرخی نەخت.",
+    "پشتگوێخستنی تێچووی دابینکردنی دارایی لە ژماردنی بێیسدا.",
+    "ژماردنی مەترسی بە پارەی زامن (Margin) لە جیاتی بەهای ئەسمیی گرێبەست."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "سوودی ناڕاستەوخۆی هەڵگرتنی کاڵای فیزیکی لەبەردەستدا؛ کاتێک یەدەگەکان کەمە گەورە دەبێت و چەماوەکە دادەبەزێنێت."
+    ],
+    [
+     "Strip",
+     "تێکڕای نرخی چەند گرێبەستێکی یەک لە دوای یەک (بەزۆری ١٢ مانگ)؛ بۆ پوختکردنی ئاستی چەماوەی داهاتوو بەکاردێت."
+    ],
+    [
+     "Full Carry",
+     "نرخی داهاتووی تیۆریی یەکسانە بە نرخی نەخت لەگەڵ تێچووی دابینکردنی دارایی و کۆگا، بەبێ قازانجی هەڵگرتن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1591,5 +1759,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:11+00:00"
+  }
  }
 }

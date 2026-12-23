@@ -451,6 +451,98 @@
      "پناهگاه امن؛ دارایی‌ای که در شرایط حدی بازار با سهام همبستگی منفی یا صفر دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Correlation Regime Shifts on Diversification Effectiveness",
+   "dek": "An educational guide on quantifying how the effective number of independent portfolio bets and portfolio volatility change when asset correlations shift from a calm regime to a crisis regime, and determining what share of the risk spike is attributable to correlation versus volatility itself.",
+   "sections": [
+    {
+     "h": "Context: From November Fear to December Calm",
+     "t": [
+      "The S&P 500 index fell 11.6% from its October 6 record to November 20, with the VIX fear index reaching nearly 36 on that same November 20. On December 10, amid concerns over AI financing, the VIX jumped 26.5% in a single session, closing at approximately 26; a figure in the 93.8th percentile of the past year and well above the twelve-month average of about 18.5.",
+      "On the same day, assets that typically act as diversifiers lost value in tandem with equities: spot gold fell 3.9% and silver dropped 8.0%, as the market priced in interest rate hikes and a more hawkish outlook. Bitcoin has also returned -21.6% over the last month, and COMEX gold is currently trading at $3607.3.",
+      "The picture is now reversed: the VIX closed at 17.0 on December 21, and the S&P 500 rose 5.22% in one week. This volatility between two regimes poses the core question of this article: how much of its effectiveness does diversification lose exactly when it is needed most?"
+     ]
+    },
+    {
+     "h": "Concept: Effective Number of Bets and Risk Spike Decomposition",
+     "t": [
+      "For an equally weighted portfolio of N assets with identical volatility and average correlation ρ, the portfolio variance is equal to the variance of each asset multiplied by (1/N + (1 - 1/N) × ρ). The inverse of this coefficient is the \"Effective Number of Bets\": if ρ is zero, it equals N, and if ρ reaches one, the entire portfolio collapses into a single bet.",
+      "A Correlation Regime is a period during which the average level of correlations and volatilities remains stably distinct; for example, a calm regime with low correlation and a crisis regime with high correlation and volatility.",
+      "The portfolio risk spike during a transition to a crisis has two components: the increase in individual asset volatility and the increase in correlation. Separating these two identifies what portion of the loss is a \"diversification failure.\"",
+      "“Systemic risk is the danger each of us is safe from alone and all of us drown in together.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation Rises in Bear Markets",
+     "t": [
+      "Longin & Solnik (2001) showed that the assumption of multivariate normality is rejected for the negative tail but not for the positive tail; correlation is linked to market trends, not just volatility, and it increases in a bear market but not in a bull market.",
+      "Ang & Bekaert (2002), using a regime-switching model where correlation and volatility increase during bad periods, showed that international diversification remains valuable; the cost of ignoring regimes for an all-equity portfolio is small, but it becomes large when a conditional risk-free asset is available.",
+      "DeMiguel et al. (2009) found that none of the fourteen optimization models consistently outperformed the equal-weight rule; for 25 assets, about 3000 months of data are required for a mean-variance model to outperform equal weighting. This means that accurate correlation estimation is itself the greatest obstacle.",
+      "Engle (2002) introduced the Dynamic Conditional Correlation (DCC) model, which is estimated using simple two-step methods and is the standard tool for daily correlation monitoring. Klein et al. (2018), using the multivariate GARCH BEKK model, showed that unlike gold, Bitcoin has a positive correlation with bear markets and lacks stable hedging capability; and Baur & Lucey (2010) found that gold is a safe haven on average and in extreme conditions, but this property is short-lived."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Diversification Effectiveness in Each Regime",
+     "t": [
+      "Estimate correlations using the DCC model or a short rolling window and record the portfolio's average pairwise correlation daily.",
+      "Define the regime by combining market trends and volatility; correlation is more sensitive to a downward trend than to pure volatility.",
+      "Calculate the effective number of bets for each regime separately and stress-test portfolio risk using the crisis regime correlation, not the historical average.",
+      "Assess the role of each diversifier based on the type of shock: in an interest rate tightening shock, gold may fall in tandem with equities, as occurred on December 10.",
+      "Instead of estimation-sensitive optimization, use simpler weighting as a baseline and deviate from it only with stable evidence."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Ten Assets, Two Regimes, Two VIX Levels",
+     "t": [
+      "Step 1, Calm Regime: A hypothetical portfolio of 10 equally weighted assets with a hypothetical average correlation of 0.2; the variance coefficient is 0.28 and the effective number of bets is about 3.57.",
+      "Step 2, Crisis Regime: With a hypothetical correlation of 0.6, the variance coefficient is 0.64 and the effective number of bets becomes only about 1.56; ten assets effectively collapse into one and a half independent bets.",
+      "Step 3, Portfolio Volatility in Two Regimes: We assume today's VIX of 17.0 is the calm regime volatility and the peak of nearly 36 on November 20 is the crisis regime volatility. Portfolio volatility in calm is about 9.00 and in crisis is about 28.80; that is, 3.2 times higher.",
+      "Step 4, Decomposition of the Spike: If only volatility reached 36 and correlation remained at 0.2, portfolio volatility would be about 19.05. Thus, 10.05 units of the spike are due to volatility itself and 9.75 units are due to the increase in correlation; nearly half of the risk spike is a diversification failure.",
+      "Step 5, Diversification Benefit: The ratio of portfolio volatility to single-asset volatility is about 0.53 in calm and 0.80 in crisis; meaning risk reduction drops from about 47 percent to 20 percent.",
+      "Step 6, Cost of Estimation Data: According to DeMiguel et al., 3000 months of data for 25 assets means 250 years; therefore, the crisis regime correlation must be tested via scenarios, not by multi-year historical averages."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The effective number of bets formula assumes equal volatility and uniform correlation; in a real portfolio, a high-volatility asset like Bitcoin with a one-year return of -45.8% can dominate risk beyond its weight share.",
+      "The correlation estimated in a calm regime becomes obsolete exactly at the moment of transition to a crisis; long windows show this change too late, and short windows are too noisy.",
+      "Correlations, number of assets, and using the VIX as the volatility for all assets in this example are hypothetical and simplifications. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor the portfolio's average pairwise correlation daily.",
+    "Calculate the effective number of bets separately for the calm and crisis regimes.",
+    "Decompose the risk spike into the volatility share and the correlation share.",
+    "Assess the role of each diversifier separately for growth shocks and rate shocks.",
+    "Perform stress tests using the crisis regime correlation."
+   ],
+   "mistakes": [
+    "Relying on long-term average correlation for crisis risk management.",
+    "Assuming that gold or Bitcoin provide a hedge in every type of shock.",
+    "Counting the number of assets instead of the number of independent bets.",
+    "Optimizing weights precisely with error-prone estimated correlations."
+   ],
+   "terms": [
+    [
+     "Effective Number of Bets",
+     "Effective Number of Independent Bets; the count of perfectly independent assets that would produce the same portfolio risk reduction."
+    ],
+    [
+     "Correlation Regime",
+     "Correlation Regime; a period with a stable and distinct level of asset correlation and volatility."
+    ],
+    [
+     "DCC",
+     "Dynamic Conditional Correlation; a model for estimating time-varying correlation."
+    ],
+    [
+     "Safe Haven",
+     "Safe Haven; an asset that has a negative or zero correlation with equities under extreme market conditions."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2201,5 +2293,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:58:41+00:00"
+  }
  }
 }

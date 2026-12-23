@@ -391,6 +391,174 @@
      "پیش‌بینی‌پذیری بازده سهام یک شرکت از روی بازده مشتریان اصلی آن، به دلیل توجه محدود سرمایه‌گذاران."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Stock Behavior Following Supply Chain Supply Shocks",
+   "dek": "Understand how a supply shock in a supply chain node cascades to the stocks of customers, competitors, and other suppliers, why the market prices this information with a delay, and how to measure the severity of the shock and the input's cost share step-by-step using rare earth elements data and memory this December.",
+   "sections": [
+    {
+     "h": "Context: The Renewed Threat of Rare Earth Elements Export Restrictions",
+     "t": [
+      "According to a December 23 report, Beijing is considering fresh rare earth export restrictions in response to U.S. semiconductor legislation. China currently requires export licenses for seven of the 17 rare earth elements, exports of three elements have dropped by about 50 percent following the April 2025 restrictions, and the suspension of partial controls ends on January 10. China's share of refined production for magnets stands at 91 percent and of advanced permanent magnet production at 94 percent.",
+      "The price impact of this concentration has been observed previously: dysprosium oxide reached $4,100 per kilogram in North America on October 30, 242 percent higher than the $1,200 price on March 31, and traded at 20 times China's domestic price.",
+      "Sensitivity is also high in the semiconductor chain: following the release of Micron's quarterly results, its stock dropped about 8 percent in after-hours trading; Micron, SanDisk, and SK hynix fell over 5 percent prior to the opening, and Intel, Marvell, and AMD dropped between 2 and 3 percent. Website data shows weekly growth of 7.99 percent for Tesla and 14.42 percent for Nvidia."
+     ]
+    },
+    {
+     "h": "Concept: Three Channels of Supply Shock Transmission to Stock Prices",
+     "t": [
+      "A supply shock occurs when a chain node, due to a natural disaster, sanction, export restriction, or production disruption, fails to deliver the input at the usual quantity or price. The first channel is the direct impact on the affected company. The second channel is downstream contagion: customers obtaining a specific input from that supplier experience production losses. The third channel is lateral contagion: other suppliers of that same customer are also harmed because the customer's production has halted.",
+      "The key point is that the importance of an input is measured not by its cost share, but by its irreplaceability. China's restrictions have even targeted commodities where controlled materials constitute only 0.1 percent of the product's value.",
+      "A low cost share of an input does not imply low risk; a cheap yet irreplaceable input can halt the entire production line."
+     ]
+    },
+    {
+     "h": "Research Evidence: Contagion in the Production Network and Pricing Delay",
+     "t": [
+      "Barrot and Sauvagnat in the Quarterly Journal of Economics (2016) identified firm-specific shocks using the occurrence of natural disasters and showed that when the damaged supplier produces a specific input, customers suffer production losses, this loss translates into a significant drop in market value, and the shock also spills over to other suppliers. Their finding: input specificity is a major factor in propagating shocks through the economy.",
+      "Cohen and Frazzini in the Journal of Finance (2008), by identifying companies' main customers, showed that due to limited investor attention, stock prices do not instantly reflect the news of economically linked firms; a long-short trading strategy based on this delay generated a monthly alpha of over 150 basis points.",
+      "The classic paper on the Bullwhip Effect in Management Science (1997) demonstrated that the variance of orders can exceed the variance of sales, and this distortion grows larger the further upstream one goes. Research in Mineral Economics also documented that China's share of rare earth elements supply surged from 21 percent in 1985 to 97 percent in the 2005-2011 period, and the export price of neodymium oxide jumped from around $25 in early 2010 to a peak of $340 per kilogram in July 2011."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Exposure Map and Reaction Window",
+     "t": [
+      "Chain Map: For each company, extract key suppliers and customers from annual reports and determine which inputs are specific and have low substitutability.",
+      "Shock Severity: Assess input price changes and the geographical concentration of supply; a 91 percent concentration of refining in a single country means rapid substitution is virtually impossible.",
+      "Cost Share versus Stoppage Risk: Separate the impact of an input price increase on profit margins from the risk of production stoppage; the latter is typically larger.",
+      "Reaction Window: Track the reaction of related stocks in the days and weeks following the shock, not just on the news day; evidence of pricing delay shows that information is transmitted gradually.",
+      "Policy Calendar: Log the control suspension end date of January 10 as a risk event in the calendar."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Shock Severity, Cost Share, and Contagion Coefficient",
+     "t": [
+      "Step 1, Historical Shock Severity: Neodymium oxide surged from $25 to $340 per kilogram, representing a 1,260 percent growth.",
+      "Step 2, This Year's Shock Severity: Dysprosium oxide reached $1,200 to $4,100 per kilogram; a 241.67 percent growth matching the reported rounded figure of 242 percent.",
+      "Step 3, Cost Share: For a hypothetical product priced at $40,000 where the controlled material constitutes 0.1 percent of its value, the input share is $40. A 241.67 percent growth raises the cost by $96.67, which is only 0.24 percent of the product price; thus, the primary threat is shortage and stoppage, not profit margins.",
+      "Step 4, Contagion Coefficient in the Memory Chain: Micron's share dropped from around $860 to about $790, an 8.14 percent decline. The 2 to 3 percent drop in Intel, Marvell, and AMD relative to that yields a contagion coefficient between 0.25 and 0.37.",
+      "Step 5, Economic Value of the Delay: A monthly alpha of 150 basis points, meaning 1.5 percent per month, reaches 18 percent in a simple twelve-month aggregation; a figure prior to transaction costs and pertaining to the research sample period that indicates the magnitude of historical inefficiency."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Supply shocks are not always negative: alternative suppliers may benefit from higher prices, as observed in the dysprosium market. A one-sided analysis that assumes all supply chain companies are loss-making distorts the picture.",
+      "The contagion coefficient is derived from a single event, and Micron's event was an earnings guidance shock rather than a pure supply shock; furthermore, historical returns resulting from pricing delay may have diminished following the publication of the research and with transaction costs. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "List each company's key suppliers and customers and mark specific inputs.",
+    "Assess the geographical concentration of key input supplies.",
+    "Estimate the cost effect and production stoppage effect separately.",
+    "Monitor the reaction of related stocks in the few weeks following the shock.",
+    "Log policy dates such as the expiration of export control suspensions in the risk calendar."
+   ],
+   "mistakes": [
+    "Measuring input importance solely by its share in the cost of goods sold.",
+    "Focusing exclusively on the affected company while neglecting downstream customers and lateral suppliers.",
+    "Assuming the market has priced in all information regarding related companies on the news day.",
+    "Equating a demand shock or earnings guidance with a supply shock."
+   ],
+   "terms": [
+    [
+     "Input Specificity",
+     "The degree of specificity and low substitutability of a supplier's input; the primary factor in the intensity of shock contagion to customers."
+    ],
+    [
+     "Bullwhip Effect",
+     "The amplification of order volatility relative to sales volatility when moving upstream in the supply chain."
+    ],
+    [
+     "Customer Momentum",
+     "The predictability of a company's stock returns from the returns of its main customers, due to limited investor attention."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێداچوونەوەی ڕەفتاری پشکەکان دوای شۆکەکانی دابینکردن لە زنجیرەی دابینکردندا",
+   "dek": "تێبگە لەوەی کە چۆن شۆکێکی دابینکردن لە حەلقەیەکی زنجیرەی دابینکردندا دەگوازرێتەوە بۆ پشکی کڕیاران، ڕکابەران و دابینکارانی تر، بۆچی بازار ئەم زانیارییانە بە نرخێکی دواکەوتوو نرخدانەدان دەکات، و چۆن توندیی شۆکەکە و پشکی ماددەی سەرەتایی لە تێچوودا بە داتای توخمە دەگمەنەکانی زەوی و بیرگە لە مانگی کانونی یەکەمی ئەم ساڵدا هەنگاو بە هەنگاو هەڵسەنگێنە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: هەڕەشەی دووبارەی سنووردارکردنی هاوردەکردنی توخمە دەگمەنەکانی زەوی",
+     "t": [
+      "بەپێی ڕاپۆرتی ٢٣ی کانونی یەکەم، پەکین لە وەڵامی یاسادانانی نیوەتەپکەرەکانی ئەمەریکادا سنووردارکردنێکی نوێی هاوردەکردنی توخمە دەگمەنەکانی زەوی تاووتوێ دەکات. چین ئێستا مەرجی بۆ هەناردەکردنی حەوت توخم لە کۆی ١٧ توخمی دەگمەنی زەوی داناوە، هەناردەکردنی سێ توخم دوای سنووردارکردنەکانی نیسانی ٢٠٢٥ نزیکەی ٥٠ درصد کەمبووەوە و ڕاگرتنی بەشێک لە کۆنتڕۆڵەکان لە ١٠ی کانوونی دووەمدا کۆتایی دێت. پشکی چین لە بەرهەمهێنانی توخمە پاڵاوتووەکان بۆ موگناتیس ٩١ درصد و لە بەرهەمهێنانی موگناتیسی هەمیشەیی پێشکەوتوو ٩٤ درصد بووە.",
+      "کاریگەریی نرخی ئەم چڕبوونەوەیە پێشتر بینراوە: ئۆکسیدی دیسپڕۆزیۆم لە ٣٠ی تشرینی یەکەمدا لە ئەمەریکای باکوور گەیشتە ٤,١٠٠ دلار بۆ هەر کیلۆگرامێک، کە ٢٤٢ درصد بەرزتر بوو لە نرخی ١,٢٠٠ دلاریی ٣١ی ئادار، و بە ٢٠ ئەوەندەی نرخی ناوخۆیی چین مامەڵەی پێوە دەکرا.",
+      "لە زنجیرەی نیوەتەپکەرەکانیشدا هەستیاری بەرزە: دوای ڕاگەیاندنی ئەنجامە وەرزییەکانی Micron، پشکەکەی لە مامەڵەکانی دوای بازاردا نزیکەی ٨ درصد دابەزی؛ Micron، SanDisk و SK hynix پێش کردنەوەی بازار زیاتر لە ٥ درصد و Intel، Marvell و AMD لە نێوان ٢ تا ٣ درصد دابەزین. داتاکانی ماڵپەڕەکە گەشەی هەفتانەی Tesla بە ٧.٩٩ درصد و Nvidia بە ١٤.٤٢ درصد نیشان دەەن."
+     ]
+    },
+    {
+     "h": "چەمک: سێ ڕێڕەوی گواستنەوەی شۆکی دابینکردن بۆ نرخی پشک",
+     "t": [
+      "شۆکی دابینکردن (Supply Shock) کاتێک ڕوودەدات کە حەلقەیەکی زنجیرەکە، بە هۆی کارەساتی سروشتی، سزای ئابووری، سنووردارکردنی هەناردەکردن یان تێکچوونی بەرهەمهێنانی، نەتوانێت ماددەی سەرەتایی بە بڕ یان نرخی ئاسایی دابین بکات. ڕێڕەوی یەکەم، کاریگەریی ڕاستەوخۆیە لەسەر کۆمپانیا زیانلێکەوتووەکە. ڕێڕەوی دووەم، گواستنەوەیە بۆ قۆناغی خوارەوە: ئەو کڕیارانەی ماددەی تایبەت (Specific Input) لەو دابینکارە وەردەگرن بەرهەمهێنانیان لەدەست دەدەن. ڕێڕەوی سێیەم، گواستنەوەی لاوەکییە: دابینکارانی تری هەمان کڕیاریش زیانیان پێ دەگات چونکە بەرهەمهێنانی کڕیارەکە وەستاوە.",
+      "خاڵی سەرەکی ئەوەیە کە گرنگیی ماددەی سەرەتایی بە پشکەکەی لە تێچوودا هەڵناسەنگرێت بەڵکو بە شوێنگرەوەنەبوونی. سنووردارکردنەکانی چین تەنانەت ئەو کاڵایانەیان کردووەتە ئامانج کە ماددە کۆنتڕۆڵکراوەکان تەنها ٠.١ درصدی بەهای بەرهەمەکە پێشکەش دەکەن.",
+      "پشکی کەمی ماددەی سەرەتایی لە نرخی تەواوکاردا، بە مانای مەترسیی کەمی ئەو نییە؛ ماددەی سەرەتایی هەرزان بەڵام بێ شوێنگرەوە دەتوانێت تەواوی هێڵی بەرهەمهێنان ڕابگرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: گواستنەوە لە تۆڕی بەرهەمهێنان و دواکەوتنی نرخدانان",
+     "t": [
+      "Barrot و Sauvagnat لە Quarterly Journal of Economics (2016) شۆکە تایبەتەکانی کۆمپانیایان بە ڕوودانی کارەساتە سروشتییەکان ناساندەوە و نیشانیان دا کاتێک دابینکاری زیانلێکەوتوو ماددەی سەرەتایی تایبەت بەرهەم دەهێنێت، کڕیاران زیانی بەرهەمهێنانیان بەر دەکەوێت، ئەم زیانە دەگۆڕێت بۆ دابەزینی بەرچاوی بەهای بازار و شۆکەکە بۆ دابینکارانی تریش بڵاو دەبێتەوە. ئەنجامەکەیان: تایبەت بوونی ماددەی سەرەتایی هۆکارێکی گرنگی بڵاوبوونەوەی شۆکە لە ئابووریدا.",
+      "Cohen و Frazzini لە Journal of Finance (2008) بە ناسینەوەی کڕیارە سەرەکییەکانی کۆمپانیاکان نیشانیان دا بەهۆی سنوورداربوونی سەرنجی وەبەرهێنەران، نرخی پشک هەواڵەکانی کۆمپانیا پەیوەندیدارە ئابوورییەکان بەبێ دواکەوتن نیشان نادات؛ ستراتیژیی کڕین و فرۆشتنی هاوکات لەسەر بنەمای ئەم دواکەوتنە، ئەلفای مانگانەی زیاتر لە ١٥٠ خاڵی بنەمای هەبوو.",
+      "موتالی ئاڵۆزی کاریگەریی شلاق (Bullwhip Effect) لە Management Science (1997) نیشانی دا واریانسی داواکارییەکان دەتوانێت لە واریانسی فرۆشتن زیاتر بێت و ئەم تێکچوونە هەرچەندە بەرەو سەرەوە دەچین گەورەتر دەبێت. توێژینەوەیەک لە Mineral Economicsیشدا تۆماری کرد کە پشکی چین لە دابینکردنی توخمە دەگمەنەکانی زەوی لە ٢١ درصد لە ١٩٨٥ بۆ ٩٧ درصد لە ٢٠٠٥ تا ٢٠١١ بەرزبووەوە و نرخی هەناردەکردنی ئۆکسیدی نێۆدیمیۆم لە نزیکەی ٢٥ دلار لە سەرەتای ٢٠١٠ بۆ لووتکەی ٣٤٠ دلار بۆ هەر کیلۆگرامێک لە تەممووزی ٢٠١١ بەرزبووەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی ڕووبەڕووبوونەوە و پەنجەرەی کاردانەوە",
+     "t": [
+      "نەخشەی زنجیرە: بۆ هەر کۆمپانیایەک، دابینکاران و کڕیارە سەرەکییەکان لە ڕاپۆرتە ساڵانەکاندا دەربهێنە و دیاری بکە کام ماددە سەرەتاییانە تایبەتن و کەمتر شوێنگرەوەیان هەەیە.",
+      "توندیی شۆک: گۆڕانی نرخی ماددەی سەرەتایی و چڕبوونی جوگرافیی دابینکردن هەڵسەنگێنە؛ چڕبوونی ٩١ درصدی پاڵاوتن لە یەک وڵاتدا واتە جێگرتنەوەی خێرا نزیکەی مەحاڵە.",
+      "پشکی تێچوو بەرامبەر مەترسیی ڕاوەستان: کاریگەریی بەرزبوونەوەی نرخی ماددەی سەرەتایی لەسەر لێواری قازانج لە مەترسیی ڕاوەستانی بەرهەمهێنان جیابکەرەوە؛ دووەمیان بە گشتی گەورەترە.",
+      "پەنجەرەی کاردانەوە: کاردانەوەی پشکە پەیوەندیدارەکان لە ڕۆژەکان و هەفتەکانی دوای شۆکەکەدا بەدواداچوون بکە، نەک تەنها ڕۆژی هەواڵ؛ بەڵگەکانی دواکەوتنی نرخدانان نیشان دەەن کە زانیارییەکان بە شێوەیەکی پلەبەندی دەگوازرێنەوە.",
+      "ڕۆژژمێری سیاسەتی: ڕێکەوتی کۆتایی هاتنی ڕاگرتنی کۆنتڕۆڵەکان لە ١٠ی کانوونی دووەمدا وەک رووداوی مەترسی لە ڕۆژژمێردا تۆمار بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: توندیی شۆک، پشکی تێچوو و ضریبی گواستنەوە",
+     "t": [
+      "هەنگاوی ١، توندیی شۆکی مێژوویی: ئۆکسیدی نێۆدیمیۆم لە ٢٥ بۆ ٣٤٠ دلار بۆ هەر کیلۆگرامێک، واتە ١,٢٦٠ درصد گەشەی کرد.",
+      "هەنگاوی ٢، توندیی شۆکی ئەمساڵ: ئۆکسیدی دیسپڕۆزیۆم لە ١,٢٠٠ بۆ ٤,١٠٠ دلار بۆ هەر کیلۆگرامێک بەرزبووەوە؛ گەشەی ٢٤١.٦٧ درصد کە لەگەڵ ژمارە خنکێنراوی ٢٤٢ درصدی ڕاگەیەندراودا یەک دەگرێتەوە.",
+      "هەنگاوی ٣، پشکی تێچوو: بۆ بەرهەمێکی خەیاڵی بە نرخی ٤٠,٠٠٠ دلار کە ماددە کۆنتڕۆڵکراوەکە ٠.١ درصدی بەهایەتی، پشکی ماددەی سەرەتایی ٤٠ دلارە. گەشەی ٢٤١.٦٧ درصدی تێچووەکە بەرز دەکاتەوە بۆ ٩٦.٦٧ دلار کە تەنها ٠.٢٤ درصدی نرخی بەرهەمەکەیە؛ کەواتە هەڕەشەی سەرەکی، کەمبوونەوە و ڕاوەستانە نەک لێواری قازانج.",
+      "هەنگاوی ٤، ضریبی گواستنەوە لە زنجیرەی بیرگەدا: پشکی Micron لە نزیکەی ٨٦٠ بۆ نزیکەی ٧٩٠ دلار، واتە ٨.١٤ درصد دابەزی. دابەزینی ٢ تا ٣ درصدی Intel، Marvell و AMD بەرامبەر بەو، ضریبێکی گواستنەوە لە نێوان ٠.٢٥ و ٠.٣٧ دەدات.",
+      "هەنگاوی ٥، بەهای ئابووریی دواکەوتن: ئەلفای مانگانەی ١٥٠ خاڵی بنەما، واتە ١.٥ درصد لە مانگێکدا، لە کۆکردنەوەی سادەی دوانزە مانگەدا دەگاتە ١٨ درصد؛ ژمارەیەک پێش تێچووی مامەڵە و پەیوەندیدار بە ماوەی نموونەی توێژینەوەکە کە قەبارەی ناتوانایی مێژوویی نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەوینەوە",
+     "t": [
+      "شۆکی دابینکردن هەموو کات خراپ نییە: دابینکارە جێگرەوەکان ڕەنگە لە نرخە بەرزەکان سوودمەند بن، هەروەک چۆن لە بازاری دیسپڕۆزیۆمدا بینرا. شیکاریی یەکلاپەنە کە هەموو کۆمپانیاکانی زنجیرەکە بە زیانلێکەوتوو دادەنێت، وێنەکە دەگۆڕێت.",
+      "ضریبی گواستنەوە لە ڕووداوێکەوە دەستکەوتووە و ڕووداوی Micron شۆکێکی ڕێنمایی داهات بوو نەک شۆکی پەسنی دابینکردن؛ هەروەها گەڕانەوە مێژووییەکانی ناشی لە دواکەوتنی نرخدانان ڕەنگە دوای بڵاوبوونەوەی توێژینەوەکە و بە تێچووی مامەڵە کەمبووبنەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دابینکار و کڕیارە سەرەکییەکانی هەر کۆمپانیایەک لیست بکە و ماددە سەرەتاییە تایبەتەکان نیشان بکە.",
+    "چڕبوونی جوگرافیی دابینکردنی ماددە سەرەتاییە سەرەکییەکان هەڵسەنگێنە.",
+    "کاریگەریی تێچوو و کاریگەریی ڕاوەستانی بەرهەمهێنان بە جیابوونی خەمڵێنە.",
+    "کاردانەوەی پشکە پەیوەندیدارەکان لە چەند هەفتەی دوای شۆکەکەدا بەدواداچوون بکە.",
+    "ڕێکەوتە سیاسەتییەکان وەک کۆتایی هاتنی ڕاگرتنی کۆنتڕۆڵی هەناردەکردن لە ڕۆژژمێری مەترسیدا تۆمار بکە."
+   ],
+   "mistakes": [
+    "هەڵسەنگاندنی گرنگیی ماددەی سەرەتایی تەنها بە پشکەکەی لە نرخی تەواوکاردا.",
+    "چڕبوونەوەی تەنها لەسەر کۆمپانیا زیانلێکەوتووەکە و پشتگوێخستنی کڕیارەکان و دابینکارە لاوەکییەکان.",
+    "دانانی ئەم گریمانەیەی کە بازار هەموو زانیاریی کۆمپانیا پەیوەندیدارەکانی لە ڕۆژی هەواڵدا نرخدانان کردووە.",
+    "بەرامبەر دانانی شۆکی خواست یان ڕێنمایی داهات لەگەڵ شۆکی دابینکردندا."
+   ],
+   "terms": [
+    [
+     "Input Specificity",
+     "ئاستی تایبەت بوون و کەمتر شوێنگرەوە بوونی ماددەی سەرەتایی دابینکارێک؛ هۆکاری سەرەکیی توندیی گواستنەوەی شۆک بۆ کڕیاران."
+    ],
+    [
+     "Bullwhip Effect",
+     "گەورەتر بوونی نوسانی داواکارییەکان بەراورد بە نوسانی فرۆشتن لە جووڵە بەرەو سەرەوەی زنجیرەی دابینکردندا."
+    ],
+    [
+     "Customer Momentum",
+     "پێشبینی کراوی گەڕانەوەی پشکی کۆمپانیایەک لەسەر بنەمای گەڕانەوەی کڕیارە سەرەکییەکانی، بەهۆی سنوورداربوونی سەرنجی وەبەرهێنەران."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1596,5 +1764,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:42:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:43:04+00:00"
+  }
  }
 }

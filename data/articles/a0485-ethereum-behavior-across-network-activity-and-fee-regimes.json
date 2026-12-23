@@ -405,6 +405,172 @@
      "صف اعتبارسنج‌هایی که منتظر خروج از استیکینگ‌اند و ETH آن‌ها پس از دورهٔ انتظار نقدشونده می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of Ethereum's Behavior Across Different Network Activity and Fee Regimes",
+   "dek": "Understand how the base fee level, gas consumption distance from the block target, and staking inflow and outflow flows shape Ethereum's supply regime and price behavior, by calculating the break-even burn fee, net supply inflation, and exit queue ratio on today's network and market data.",
+   "sections": [
+    {
+     "h": "Contextual Foundation: Near-Floor Fees, Long Exit Queue, and Price Under Pressure",
+     "t": [
+      "Ethereum network data recorded the price at $1546.79 on December 22: a 1-day change of 3.99 percent, 1-week of 11.99 percent, 1-month of -10.3 percent, and 1-year of -48.6 percent. Bitcoin closed on the same day at $48033.77 with a 1-year change of -45.8 percent.",
+      "At the network layer, fees have remained very low: according to CryptoSlate, fee burning by October 9 offset only 2.07 percent of gross issuance for 2026, and supply increased by approximately 0.64 percent; the sampled base fee on the same day was about 0.335 gwei, while a base fee of approximately 13.85 gwei with a gas limit of 60 million is required to fully offset issuance.",
+      "Concurrently, the staking flow has reversed: on December 15, about 1.45 million ETH were in the exit queue and 336,825 ETH in the entry queue, with an expected exit wait time estimated at around 26 days; nevertheless, 44.5 million ETH, equivalent to 36.4 percent of the circulating supply, remained staked. A few days prior, Aave recorded a record $511 million in forced collateral liquidations, simultaneously with Ethereum reaching its lowest level since 2023."
+     ]
+    },
+    {
+     "h": "Concept: Three Regimes That Separate Ethereum's Behavior",
+     "t": [
+      "In the EIP-1559 fee mechanism, every transaction pays a base fee which is burned; the base fee rises when blocks are fuller than the target and falls when they are emptier. With an elasticity factor of 2, a 60-million gas limit corresponds to a 30-million target. Therefore, the \"activity regime\" can be defined by the distance of gas consumption from the target, and the \"fee regime\" by the distance of the base fee from the break-even burn level.",
+      "The third regime is the supply regime: if the burn exceeds gross issuance, supply is deflationary; otherwise, it is inflationary. The fourth regime is the staking flow: the ratio of the exit queue to the entry queue indicates how liquid supply will change in the coming weeks. Labeling these regimes simultaneously provides a more accurate picture of the on-chain drivers of price."
+     ]
+    },
+    {
+     "h": "Research Evidence: Network, Fee, and Staking Factors",
+     "t": [
+      "Liu and Tsyvinski in the Review of Financial Studies (2021) demonstrated that cryptocurrency returns are exposed to network factors rather than production factors, and that the time-series momentum effect and investor attention indices predict future returns. That is, network activity metrics are valid explanatory variables.",
+      "Easley, O'Hara, and Basu in the Journal of Financial Economics (2019) showed through a game-theoretic model that the emergence of transaction fees depends on mining rewards, fees, price, and waiting time. Liu et al. in their empirical analysis of EIP-1559 found that this mechanism has a small effect on the gas fee level and consensus security; thus, the fee level is driven primarily by block space demand rather than mechanism design.",
+      "The study \"The Tokenomics of Staking\" in the NBER working paper series (2025) showed that the correlation between the staking ratio and the reward rate is positive in the cross-section but negative in the time series, and that the staking ratio positively predicts excess returns. The decline in the staking ratio during a long exit queue period is a monitorable variable within this framework."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Ethereum Network Regime Matrix",
+     "t": [
+      "Fee Regime: The ratio of the weekly average base fee to the break-even burn fee; below 1 indicates inflationary supply.",
+      "Activity Regime: The ratio of average gas consumption to the block target; high target sustainability indicates competition for block space and upward fee pressure.",
+      "Staking Regime: The ratio of the exit queue to the entry queue and the number of waiting days; a ratio above 1 indicates higher liquid supply in the coming weeks.",
+      "Volatility Regime: Measure Ethereum's implied volatility alongside Bitcoin's; a wide divergence signals Ethereum-specific risk.",
+      "Leverage Regime: Monitor the volume of forced liquidations in lending protocols; record liquidations typically coincide with sharp price drops."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Base Fee to Net Supply Inflation",
+     "t": [
+      "Step 1, Burn Share: 16,524.553 burned ETH divided by 796,623.377 gross issued ETH is 2.074 percent; the exact reported figure.",
+      "Step 2, Distance to Break-Even: The base fee of 0.335 gwei is only 2.42 percent of the 13.85 gwei break-even fee; the base fee must increase by 41.34 times for supply to transition from inflationary to neutral.",
+      "Step 3, Daily Burn with Linear Approximation: If the daily break-even burn is 2,992 ETH and gas consumption remains constant, at a 0.335 gwei fee the daily burn is about 72.37 ETH. Annual gross issuance at this same rate is 1,092,080 ETH, representing 0.894 percent per year relative to the 122.116 million supply.",
+      "Step 4, Net Inflation: Daily net issuance is 2,919.63 ETH and annual net issuance is 1,065,664.95 ETH, representing 0.873 percent of supply. The dollar value of daily gross issuance at today's price is $4,627,995.68; in a low-fee regime, the burn offsets only a small fraction of it.",
+      "Step 5, Staking Regime and Volatility: The ratio of the 1.45-million exit queue to the 336,825 entry queue is 4.30. Ethereum's 7-day implied volatility is 66.33 percent and Bitcoin's is 61.12 percent; the 1.09 ratio indicates the market is pricing an additional risk premium for Ethereum."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The Step 3 calculation is linear and assumes gas consumption remains constant; in reality, increased activity drives up both fees and gas consumption, and changes to the gas limit shift the break-even level. Network figures are from a sample dated October 9 and must be updated with fresh data.",
+      "Network regimes have different speeds of change: the exit queue clears over several weeks, but fees can multiply within a single high-traffic day. None of these labels alone determines price direction, and crypto returns also depend on attention and momentum factors. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the weekly average base fee with the break-even burn fee.",
+    "Evaluate gas consumption relative to the block target, not its limit.",
+    "Record the staking exit-to-entry queue ratio and waiting days weekly.",
+    "Monitor Ethereum and Bitcoin implied volatilities side by side.",
+    "Track forced liquidations in lending protocols as a leverage indicator."
+   ],
+   "mistakes": [
+    "Assuming Ethereum is permanently bearish without checking the current base fee.",
+    "Equating an increase in transaction count with an increase in burning when the base fee is near the floor.",
+    "Ignoring the supply released from the staking exit queue.",
+    "Relying on a single regime label for price forecasting."
+   ],
+   "terms": [
+    [
+     "Base Fee",
+     "The burnable portion of the fee in the EIP-1559 mechanism, which adjusts as blocks are fuller or emptier relative to the target."
+    ],
+    [
+     "Break-even Burn",
+     "The burn level that completely offsets gross issuance and keeps supply neutral."
+    ],
+    [
+     "Exit Queue",
+     "The queue of validators waiting to exit staking whose ETH becomes liquid after the waiting period."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری ئیثێریەم لە ڕژێمە جیاوازەکانی چالاکیی تۆڕ و کرێی مامەڵەدا",
+   "dek": "تێبگە لەوەی چۆن ئاستی کرێی بنەڕەتی، مەودای بەکارهێنانی گاز لە ئامانجی بلۆک و ڕەوتی هاتن و چوونەدەرەوەی ستەیکینگ، ڕژێمی دابینکردن و ڕەفتاری نرخی ئیثێریەم دیاری دەکەن؛ بە هەژمارکردنی کرێی سەربەسەری سووتاندن، هەڵاوسانی پوختی دابینکردن و ڕێژەی ڕیزی چوونەدەرەوە لەسەر داتاکانی ئەمڕۆی تۆڕ و بازاڕ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کرێی نزیک لە بنەما، ڕیزی درێژی چوونەدەرەوە و نرخ لەژێر گوشاردا",
+     "t": [
+      "داتاکانی ماڵپەڕی ئیثێریەم لە ٢٢ی کانوونی یەکەم نرخی ١٥٤٦.٧٩ دۆلاری تۆمار کردووە: گۆڕانی یەک ڕۆژە ٣.٩٩٪، یەک هەفتەیی ١١.٩٩٪، یەک مانگە -١٠.٣٪ و یەک ساڵە -٤٨.٦٪. بیتکۆین لە هەمان ڕۆژدا بە ٤٨٠٣٣.٧٧ دۆلار لەگەڵ گۆڕانی یەک ساڵەی -٤٥.٨٪ داخرا.",
+      "لە چینی تۆڕدا، کرێکان زۆر نزم ماونەتەوە: بەپێی ڕاپۆرتی CryptoSlate، سووتاندنی کرێ تا ٩ی تشرینی یەکەم تەنها ٢.٠٧٪ی بڵاوکردنەوەی پوختی ساڵی ٢٠٢٦ی قەرەبوو کردەوە و دابینکردن نزیکەی ٠.٦٤٪ زیادی کرد؛ کرێی بنەڕەتی نموونەگیراو لە هەمان ڕۆژدا نزیکەی ٠.٣٣٥ gwei بوو، لە کاتێکدا بۆ قەرەبووکردنەوەی تەواوی بڵاوکردنەوە، کرێی بنەڕەتی نزیکەی ١٣.٨٥ gwei لەگەڵ سەقفی گازی ٦٠ ملیۆن پێویستە.",
+      "هاوکات، ڕەوتی ستەیکینگ پێچەوانە بووەتەوە: لە ١٥ی کانوونی یەکەم نزیکەی ١.٤٥ ملیۆن ETH لە ڕیزی چوونەدەرەوە و ٣٣٦,٨٢٥ ETH لە ڕیزی هاتنەژوورەوە بوون و چاوەڕوانی چوونەدەرەوە نزیکەی ٢٦ ڕۆژ مەزەندە کرا؛ لەگەڵ ئەوەشدا ٤٤.٥ ملیۆن ETH، بەرامبەر بە ٣٦.٤٪ی دابینکردنی سووڕاوە، هێشتا ستەیک کرابوو. چەند ڕۆژێک پێشتر، Aave ڕیکۆردی ٥١١ ملیۆن دۆلار تسویەی زۆرەملێی بارمتەی تۆمار کرد، هاوکات لەگەڵ گەیشتنی ئیثێریەم بە نزمترین ئاست لە ساڵی ٢٠٢٣."
+     ]
+    },
+    {
+     "h": "چەمک: سێ ڕژێم کە ڕەفتاری ئیثێریەم لە یەکتر جیا دەکەنەوە",
+     "t": [
+      "لە میکانیزمی کرێی EIP-1559 هەر مامەڵەیەک کرێیەکی بنەڕەتی دەدات کە دەسووتێنرێت؛ کرێی بنەڕەتی کاتێک بلۆکەکان لە ئامانج پڕتر بن بەرز دەبێتەوە و کاتێک بەتاڵتر بن دادەبەزێت. بە هاوکۆلکەی کێشانی ٢، سەقفی گازی ٦٠ میلیۆنی بەرامبەرە بە ئامانجی ٣٠ میلیۆنی. کەواتە «ڕژێمی چالاکی» دەکرێت بە مەودای بەکارهێنانی گاز لە ئامانج و «ڕژێمی کرێ» بە مەودای کرێی بنەڕەتی لە ئاستی سەربەسەری سووتاندن پێناسە بکرێت.",
+      "ڕژێمی سێیەم، ڕژێمی دابینکردنە: ئەگەر سووتاندن لە بڵاوکردنەوەی پوخت زیاتر بێت دابینکردن کەمکەرەوەیە و بە پێچەوانەوە هەڵاوسێنەرە. ڕژێمی چوارەم، ڕەوتی ستەیکینگ: ڕێژەی ڕیزی چوونەدەرەوە بۆ ڕیزی هاتنەژوورەوە نیشان دەدات دابینکردنی نەقدکراو لە هەفتەکانی داهاتوودا چۆن دەگۆڕێت. نیشانەکردنی هاوکاتی ئەم ڕژێمانە، وێنەیەکی وردتری هۆکارە ناوخۆییەکانی تۆڕی نرخ دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: هۆکارەکانی تۆڕ، کرێ و ستەیکینگ",
+     "t": [
+      "Liu و Tsyvinski لە Review of Financial Studies (٢٠٢١) نیشانیاندا گەڕانەوەی دراوە دیجیتاڵییەکان لەژێر کاریگەریی هۆکارەکانی تۆڕدان نەک هۆکارەکانی بەرهەمهێنان، و کاریگەریی مۆمێنتەمی زنجیرە کاتی بەهێز و پێوەرەکانی سەرنجی وەبەرهێنەران گەڕانەوەی داهاتوو پێشبینی دەکەن. واتە پێوەرەکانی چالاکیی تۆڕ لەنێو گۆڕاوە ڕوونکەرەوە باوەڕپێکراوەکانن.",
+      "Easley، O'Hara و Basu لە Journal of Financial Economics (٢٠١٩) بە مۆدێلی تیۆری یارییەکان نیشانیاندا سەرهەڵدانی کرێی مامەڵە بە پاداشتی کانزاکردن، کرێ، نرخ و کاتی چاوەڕوانی بەستراوەتەوە. Liu و هاوکاران لە شیکردنەوەی ئەزموونیی EIP-1559 بۆیان دەرکەوت ئەم میکانیزمە کاریگەرییەکی کەمی لەسەر ئاستی کرێی گاز و ئاسایشی کۆدەنگی هەیە؛ کەواتە ئاستی کرێ زیاتر لە هەر شتێک سەر بە داواکاریی بۆشایی بلۆکە، نەک دیزاینی میکانیزم.",
+      "توێژینەوەی «The Tokenomics of Staking» لە کۆمەڵە وتارە کارییەکانی NBER (٢٠٢٥) نیشانیدا پەیوەندیی ڕێژەی ستەیکینگ و ڕێژەی پاداشت لە مەودای کورتدا ئەرێنی بەڵام لە زنجیرە کاتیدا نەرێنییە و ڕێژەی ستەیکینگ گەڕانەوەی زیادە بەشێوەیەکی ئەرێنی پێشبینی دەکات. دابەزینی ڕێژەی ستەیکینگ لە ماوەی ڕیزی درێژی چوونەدەرەوە، لەم چوارچێوەیەدا گۆڕاوێکی شیاوی چاودێرییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی ڕژێمی تۆڕی ئیثێریەم",
+     "t": [
+      "ڕژێمی کرێ: ڕێژەی کرێی بنەڕەتیی ناوەندی هەفتانە بۆ کرێی سەربەسەری سووتاندن؛ ژێر ١ واتە دابینکردنی هەڵاوسێنەر.",
+      "ڕژێمی چالاکی: ڕێژەی بەکارهێنانی گازی ناوەندی بۆ ئامانجی بلۆک؛ سەقامگیریی بەرزی ئامانج واتە کێبڕکێ بۆ بۆشایی بلۆک و گوشاری بەرزبوونەوەی کرێ.",
+      "ڕژێمی ستەیکینگ: ڕێژەی ڕیزی چوونەدەرەوە بۆ هاتنەژوورەوە و ژمارەی ڕۆژەکانی چاوەڕوانی؛ ڕێژەی سەرووی ١ واتە دابینکردنی نەقدکراوی زیاتر لە هەفتەکانی داهاتوودا.",
+      "ڕژێمی گۆڕانکاری: گۆڕانکاریی ناڕاستەوخۆی ئیثێریەم لەپاڵ بیتکۆین بپێون؛ جیاوازیی گەورە نیشانەی مەترسیی تایبەتی ئیثێریەمە.",
+      "ڕژێمی قەرز (Leverage): قەبارەی تسویە زۆرەملێکان لە پرۆتۆکۆڵەکانی قەرزدان چاودێری بکەن؛ تسویە ڕیکۆردییەکان بەزۆری لەگەڵ دابەزینی توندی نرخ هاوکاتن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە کرێی بنەڕەتییەوە تا هەڵاوسانی پوختی دابینکردن",
+     "t": [
+      "هەنگاوی ١، پشکی سووتاندن: ١٦,٥٢٤.٥٥٣ ETHی سووتێنراو دابەش بە ٧٩٦,٦٢٣.٣٧٧ ETHی بڵاوکردنەوەی پوخت، ٢.٠٧٤٪یە؛ هەمان ژمارەی ڕاپۆرتکراو.",
+      "هەنگاوی ٢، مەودا تا سەربەسەری: کرێی بنەڕەتیی ٠.٣٣٥ gwei تەنها ٢.٤٢٪ی کرێی سەربەسەری ١٣.٨٥ gweiیە؛ کرێی بنەڕەتی دەبێت ٤١.٣٤ هێندە ببێت تا دابینکردن لە هەڵاوسێنەرەوە بۆ بێلایەن بگۆڕێت.",
+      "هەنگاوی ٣، سووتاندنی ڕۆژانە بە نزیککردنەوەی هێڵی: ئەگەر سووتاندنی سەربەسەری ڕۆژانە ٢,٩٩٢ ETH بێت و بەکارهێنانی گاز جێگیر بمێنێتەوە، لە کرێی ٠.٣٣٥ gwei سووتاندنی ڕۆژانە نزیکەی ٧٢.٣٧ ETHیە. بڵاوکردنەوەی پوختی ساڵانە بە هەمان خێرایی ١,٠٩٢,٠٨٠ ETH و بەراورد بە دابینکردنی ١٢٢.١١٦ میلیۆنی، ٠.٨٩٤٪ لە ساڵێکدا.",
+      "هەنگاوی ٤، هەڵاوسانی پوخت: بڵاوکردنەوەی پوختی ڕۆژانە ٢,٩١٩.٦٣ ETH و ساڵانە ١,٠٦٥,٦٦٤.٩٥ ETHیە کە ٠.٨٧٣٪ی دابینکردن دەبێت. بەهای دۆلاریی بڵاوکردنەوەی پوختی ڕۆژانە بە نرخی ئەمڕۆ ٤,٦٢٧,٩٩٥.٦٨ دۆلارە؛ لە ڕژێمی کرێی نزمدا، سووتاندن تەنها بەشێکی کەمی ئەوە قەرەبوو دەکاتەوە.",
+      "هەنگاوی ٥، ڕژێمی ستەیکینگ و گۆڕانکاری: ڕێژەی ڕیزی چوونەدەرەوەی ١.٤٥ ملیۆن بۆ ڕیزی هاتنەژوورەوەی ٣٣٦,٨٢٥، بەرامبەرە بە ٤.٣٠. گۆڕانکاریی ناڕاستەوخۆی ٧ ڕۆژەی ئیثێریەم ٦٦.٣٣٪ و بیتکۆین ٦١.١٢٪یە؛ ڕێژەی ١.٠٩ نیشان دەدات بازاڕ بۆ ئیثێریەم قازانجی مەترسیی زیادە نرخ دادەنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەژمارکردنی هەنگاوی ٣ هێڵییە و گریمانە دەکات بەکارهێنانی گاز جێگیر دەمێنێتەوە؛ لە کرداردا بەرزبوونەوەی چالاکی هەم کرێ بەرز دەکاتەوە و هەم بەکارهێنانی گاز، و گۆڕانی سەقفی گاز ئاستی سەربەسەری دەگۆڕێت. ژمارەکانی تۆڕ لە نموونەیەکی پەیوەندیدار بە ٩ی تشرینی یەکەمە و دەبێت بە داتای نوێ نوێ بکرێتەوە.",
+      "ڕژێمەکانی تۆڕ خێرایی گۆڕانی جیاوازیان هەیە: ڕیزی چوونەدەرەوە لە ماوەی چەند هەفتەیەکدا بەتاڵ دەبێت، بەڵام کرێ دەکرێت لە ڕۆژێکی پڕ مامەڵەدا چەند هێندە ببێت. هیچ کام لەم نیشانانە بەتەنها ئاراستەی نرخ دیاری ناکات و گەڕانەوەی دراوە دیجیتاڵییەکان بە هۆکارەکانی سەرنج و مۆمێنتەمیش بەستراوەتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کرێی بنەڕەتیی ناوەندی هەفتانە لەگەڵ کرێی سەربەسەری سووتاندن بەراورد بکە.",
+    "بەکارهێنانی گاز بەراورد بە ئامانجی بلۆک، نەک سەقفەکەی، بپێوە.",
+    "ڕێژەی ڕیزی چوونەدەرەوە بۆ هاتنەژوورەوەی ستەیکینگ و ڕۆژەکانی چاوەڕوانی هەموو هەفتەیەک تۆمار بکە.",
+    "گۆڕانکاریی ناڕاستەوخۆی ئیثێریەم و بیتکۆین لەپاڵ یەکتر چاودێری بکە.",
+    "تسویە زۆرەملێکانی پرۆتۆکۆڵەکانی قەرزدان وەک پێوەری قەرز (Leverage) بەدواداچوون بکە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی ئیثێریەم هەمیشە کەمکەرەوەیە، بەبێ پشکنینی کرێی بنەڕەتیی ئێستا.",
+    "بە یەک زانینی بەرزبوونەوەی ژمارەی مامەڵەکان لەگەڵ بەرزبوونەوەی سووتاندن، کاتێک کرێی بنەڕەتی نزیک لە بنەمایە.",
+    "پشتگوێخستنی دابینکردنی ئازادکراو لە ڕیزی چوونەدەرەوەی ستەیکینگ.",
+    "پشت بەستن بە یەک نیشانەی ڕژێم بۆ پێشبینیکردنی نرخ."
+   ],
+   "terms": [
+    [
+     "Base Fee",
+     "بەشی سووتاندنی کرێ لە میکانیزمی EIP-1559 کە بە پڕتر یان بەتاڵتر بوونی بلۆکەکان بەراورد بە ئامانج ڕێک دەخرێت."
+    ],
+    [
+     "Break-even Burn",
+     "ئاستی سووتاندن کە بڵاوکردنەوەی پوخت بەتەواوی قەرەبوو دەکاتەوە و دابینکردن بێلایەن دەهێڵێتەوە."
+    ],
+    [
+     "Exit Queue",
+     "ڕیزی پشتڕاستکەرەوەکان (Validators) کە چاوەڕوانی چوونەدەرەوە لە ستەیکینگ دەکەن و ETHەکەیان دوای ماوەی چاوەڕوانی نەقد دەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1589,5 +1755,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:45:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:46:31+00:00"
+  }
  }
 }

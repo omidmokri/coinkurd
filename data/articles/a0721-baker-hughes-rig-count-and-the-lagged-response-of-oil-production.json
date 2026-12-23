@@ -363,6 +363,97 @@
      "چاه حفرشده اما تکمیل‌نشده؛ ذخیره‌ای که فاصلهٔ حفاری تا تولید را تغییر می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Baker Hughes Rig Count and the Lag in Production Response to Oil Prices",
+   "dek": "Understand what the Baker Hughes weekly rig count data measures, why oil production responds to prices with a lag via drilling new wells, and how this lag can be quantified using supply elasticity and break-even prices on this week's data.",
+   "sections": [
+    {
+     "h": "Context: Rig Increase Coinciding with Monthly Crude Oil Decline",
+     "t": [
+      "Baker Hughes reported in the report for the week ending December 18 that the total U.S. oil and gas rig count increased by four to 612, up 70 rigs or 13% year-over-year. Oil rigs increased by four to 476, the highest level since April 2025, while gas rigs remained unchanged at 126.",
+      "This increase comes as site data shows WTI crude settled at 77.73 USD on 2026-12-15, changing by -15.47% over a month; Brent was at 93.9 USD on 2026-12-22, rising 12.9% over a week. U.S. crude oil inventories also fell by 2.1 million barrels in the week ending December 11 to 422.5 million barrels.",
+      "The Dallas Fed Energy Survey for the fourth quarter of 2026, gathered from 118 company responses between December 2 and 10, shows the oil production index rose from 20.7 to 32.1, while the business activity index dropped from 38.8 to 20.1; the average WTI during the survey period was 85 USD. The question addressed by this article is: what price are the rigs added today responding to, and when will the resulting production arrive?"
+     ]
+    },
+    {
+     "h": "Concept: The Price, Drilling, and Production Chain",
+     "t": [
+      "Baker Hughes statistics count the number of active rigs currently drilling, not production; for this reason, the media calls it a \"leading indicator of future production.\" Several links lie between price changes and production changes.",
+      "Capital Decision: Companies adjust drilling budgets based on futures prices and the break-even price of new wells.",
+      "Contracting and Rig Relocation: Increases or decreases in rigs are typically seen several months after price changes.",
+      "Drilling, Completion, and Tie-in: Drilled but uncompleted wells (DUCs) can shorten or lengthen the gap from drilling to production.",
+      "Existing Well Production: This component is largely price-insensitive and declines based on natural reservoir pressure depletion.",
+      "The result is that short-term oil supply is highly inelastic, and the primary response to price occurs through new wells and with a lag; the benchmark of comparison is the drilling break-even price, reported in the Dallas survey as averaging 66 USD per barrel, and around 43 USD to cover operating costs for existing wells."
+     ]
+    },
+    {
+     "h": "Empirical Research: Why Production Reacts Late and Drilling Reacts Early",
+     "t": [
+      "Anderson, Kellogg, and Salant in the Journal of Political Economy (2018) showed that existing well production in Texas does not respond to price incentives, but drilling activity and its costs react strongly to prices. They transformed the Hotelling model into a \"drilling problem\" where reservoir pressure limits each well's production.",
+      "Bjørnland et al., using North Dakota data, estimated the supply elasticity of shale wells to be positive and in the range of 0.3 to 0.9, while finding no such response for conventional wells. At the broader market level, Caldara, Cavallo, and Iacoviello estimated supply elasticity at about 0.08 and around 0.10 in a VAR model; meaning shale flexibility is high at the wellhead level but gets diluted at the global supply level.",
+      "Kilian showed that oil price shocks originate from different sources—supply, aggregate demand, and specific oil demand—and do not have identical effects; Känzig also demonstrated that negative news about supply immediately pushes prices up, and production decreases gradually. Both findings serve as a reminder that rig responses depend on the origin and persistence of price changes."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading Rig Data Alongside Prices and Costs",
+     "t": [
+      "Prefer year-over-year change to weekly change; weekly fluctuations of four or five rigs carry significant noise.",
+      "Analyze oil and gas rigs separately; gas rigs respond to natural gas prices and LNG export contracts, not to WTI.",
+      "Compare price against drilling break-even: a high margin above break-even explains rig increases, and nearing it makes future declines likely.",
+      "Assume the lag explicitly and, using supply elasticity, estimate the scale of potential production response as a range rather than a single definitive number.",
+      "Consider OPEC+ decisions as well: the group has postponed its decision on 2027 production targets to the June meeting, which keeps futures price uncertainty high for drilling planning."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Break-Even Margin and Production Response Range",
+     "t": [
+      "Step One, year-over-year rig growth: Last year the total count was 542 rigs, making the year-over-year growth 12.9%, which aligns with the reported rounded figure of 13%.",
+      "Step Two, distance to break-even: WTI at 77.73 USD is 11.73 USD above the average drilling break-even of 66 USD; prices must fall another 15.09% to reach break-even, roughly matching the -15.47% drop of the past month. This is what connects the rig increase to past prices, including the survey period's 85 USD average.",
+      "Step Three, total response range: With a total supply elasticity of 0.10 and a one-month drop of -15.47%, the potential supply change is -1.547%. Applying this same percentage solely for scale comparison to U.S. production of 13.7 million barrels per day yields approximately -0.212 million barrels per day.",
+      "Step Four, wellhead shale range: With an elasticity of 0.3 to 0.9, the shale well response to that same price drop is between -4.641% and -13.923%. We assume this response reaches production with a hypothetical lag of 6 months from rig decreases; therefore, if prices remain low, their effect will be seen in the second-half production figures of next year, not in this week's rig data which still reflects prior higher prices."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Rig count is an imperfect measure of activity: rig productivity, well lateral lengths, and uncompleted well inventories change over time, and no fixed relationship exists between rigs and production. Research elasticities are also estimated for specific periods and regions.",
+      "The break-even price is a survey average and varies between 62 USD and 70 USD across regions; using a single figure for the entire industry conceals true sensitivity. Geopolitical shocks, such as attacks on tankers, can also move Brent independently of shale supply.",
+      "The numerical examples in this article are educational ranges and do not constitute oil production or price forecasts. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Use year-over-year rig changes rather than weekly changes as your benchmark.",
+    "Read oil and gas rigs separately.",
+    "Compare the current price against drilling break-even and existing well operating costs.",
+    "Explicitly assume and document the lag between price, rigs, and production.",
+    "Identify the origin of price shocks (supply, aggregate demand, geopolitics) prior to interpretation."
+   ],
+   "mistakes": [
+    "Interpreting rig increases as an immediate surge in production.",
+    "Expecting existing well production to respond to price drops.",
+    "Equating shale wellhead elasticity with overall market supply elasticity.",
+    "Ignoring changes in rig productivity in multi-year comparisons."
+   ],
+   "terms": [
+    [
+     "Rig Count",
+     "The weekly count of active rigs currently drilling published by Baker Hughes; a leading indicator of upstream activity."
+    ],
+    [
+     "Breakeven Price",
+     "The price at which drilling a new well becomes profitable; a benchmark for comparing current prices in drilling decisions."
+    ],
+    [
+     "Supply Elasticity",
+     "The percentage change in production for a one percent change in price; very small for oil in the short run."
+    ],
+    [
+     "DUC",
+     "A drilled but uncompleted well; an inventory buffer that alters the time lag from drilling to production."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1584,5 +1675,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:41:42+00:00"
+  }
  }
 }

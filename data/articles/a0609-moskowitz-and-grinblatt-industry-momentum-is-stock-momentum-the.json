@@ -381,6 +381,174 @@
      "تنظیم نوسان؛ تغییر اندازهٔ پوزیشن به نسبت معکوس نوسان پیش‌بینی‌شده برای ثابت نگه داشتن ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Industry Momentum from Moskowitz and Grinblatt: Is Stock Momentum the Same as Industry Momentum?",
+   "dek": "Understand why Moskowitz and Grinblatt attributed a large portion of stock momentum profits to industry momentum, how to decompose a stock's return into an industry component and a firm-specific component, and what the sharp rotation of US market sectors in December 2026 says about the time horizon of this effect.",
+   "sections": [
+    {
+     "h": "Context: Sharp sector rotation in the week ending December 18",
+     "t": [
+      "In the five trading sessions ending December 18, the Technology Select Sector SPDR Fund (XLK) rose 7.32% and the S&P 500 (SPY) rose only 2.22%; meaning technology outperformed the broader market by 5.1 percentage points, while Consumer Staples (XLP) fell 2.10%.",
+      "Interestingly, in the relative sector rankings published on December 16, Health Care (XLV) was ranked 1st and Consumer Staples (XLP) was ranked 2nd, while Technology (XLK) was ranked 11th, i.e., last.",
+      "At the index level, the S&P 500 closed at 7349.16 on 2026-12-21, and the Nasdaq 100 remained the leader with a one-year return of 11.51% versus 8.48%. This picture is exactly the question posed by Moskowitz and Grinblatt: Is stock momentum actually industry momentum?"
+     ]
+    },
+    {
+     "h": "Concept: Decomposing stock returns into industry and firm-specific components",
+     "t": [
+      "Momentum means the persistence of relative returns: stocks that have outperformed in the past 6 to 12 months tend to continue to outperform on average in subsequent months. Moskowitz and Grinblatt decomposed each stock's return into two components: the stock's average industry return and the stock's excess return relative to its industry.",
+      "The Industry Momentum strategy buys stocks of winning industries and sells stocks of losing industries. If stock momentum profits come primarily from the industry component, then after controlling for the industry effect, single-stock momentum should lose a large portion of its profits.",
+      "Mechanistically, common industry information is gradually incorporated into prices; this is the same gradual market reaction to new information reported by Chan, Jegadeesh, and Lakonishok."
+     ]
+    },
+    {
+     "h": "Research evidence: The industry explains a large portion of momentum profits",
+     "t": [
+      "Moskowitz and Grinblatt (1999) identified industry momentum as the source of a large portion of momentum trading profits over intermediate horizons and showed that industry momentum, excluding 12-month single-stock momentum, captures these profits almost entirely. They also found that trading based on single-stock momentum with a short historical horizon is a weak strategy.",
+      "Hong, Torous, and Valkanov, using thirty-four industry portfolios, showed that some industries lead the overall market by up to two months, while the market only predicts a few industries; evidence of the gradual diffusion of information across industries. Chordia and Shivakumar also showed that price momentum is explainable by the systematic component of earnings momentum.",
+      "On the other hand, Daniel and Moskowitz showed that momentum suffers from consecutive crashes in panic states, following market declines and coinciding with market reversals, and Barroso and Santa-Clara showed that volatility-managed momentum almost eliminates crashes and nearly doubles the Sharpe ratio."
+     ]
+    },
+    {
+     "h": "Analytical framework: Testing the industry before relying on stock momentum",
+     "t": [
+      "Decompose each stock's 12-month return into an industry component (the return of the sector fund or index) and a firm-specific component; if most of the return comes from the industry, your signal is actually an industry signal and has less true diversification.",
+      "Keep the evaluation horizon intermediate (6 to 12 months) and do not rely on one-week rankings; the paper's evidence evaluates the short horizon as weak for single-stock momentum.",
+      "Adjust position size with realized volatility to limit the risk of momentum crashes during volatile periods.",
+      "After a sharp market decline, consider the probability of a sudden reversal of losers; this is the condition for a momentum crash."
+     ]
+    },
+    {
+     "h": "Example using today's data: The cost of industry momentum with a one-week horizon",
+     "t": [
+      "Step 1, Technology excess return: 7.32 minus 2.22 equals 5.10 percentage points, which matches the reported figure of 5.1. The relative return of Consumer Staples was also -4.32 percentage points.",
+      "Step 2, Short-term momentum test: Assume someone bought XLP (ranked 2nd) and sold XLK (ranked 11th) based on the rankings published on December 16. The return of this long-short position in the five sessions ending December 18 is -9.42 percentage points; meaning industry momentum with a one-week horizon acted in exactly the opposite direction.",
+      "Step 3, Decomposing a stock's return: Consider a (hypothetical) stock with a 12-month return of 30% whose industry has grown by 22% (hypothetical). The firm-specific component is 8% and the industry's share of the total return is 73.33%; according to Moskowitz and Grinblatt's finding, the bulk of the predictive power lies in this industry component.",
+      "Step 4, Comparing indices: The outperformance of the Nasdaq 100 over the S&P 500 is 3.03 percentage points over one year and 2.79 percentage points over one month; a large portion of this outperformance comes from the high weight of technology, meaning it is more of an industry effect than the sum of firm-specific effects.",
+      "Step 5, Volatility adjustment: With a $100,000 portfolio (hypothetical), a target annual volatility of 12%, and a realized volatility of 24% (hypothetical) for the momentum position, the leverage factor would be 0.5 and the position size $50,000."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Moskowitz and Grinblatt's results are for 6 to 12-month horizons and historical US market data; one-week data, like the example above, only illustrate the horizon and are not a statistical test of the effect.",
+      "The industry momentum portfolio has high concentration; if several winning stocks are all from the same industry, the true risk is much greater than the number of tickers. Momentum crashes also occur during sharp market reversals.",
+      "Deduct transaction costs and monthly turnover before comparing returns. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The return of each winning stock is decomposed into an industry component and a firm-specific component.",
+    "An intermediate momentum measurement horizon is selected.",
+    "The industry concentration of the portfolio is checked before entry.",
+    "Position size is adjusted by realized volatility.",
+    "The scenario of a sharp market reversal after a decline is considered."
+   ],
+   "mistakes": [
+    "Treating ten winning stocks from one industry as ten independent signals.",
+    "Building a sector rotation strategy based on one-week rankings.",
+    "Ignoring the risk of momentum crashes during panic periods.",
+    "Using a fixed position size across all volatility regimes."
+   ],
+   "terms": [
+    [
+     "Industry Momentum",
+     "Industry momentum; buying stocks of past winning industries and selling stocks of losing industries based on intermediate-term returns."
+    ],
+    [
+     "Momentum Crash",
+     "Momentum crash; infrequent but consecutive periods of negative returns for the momentum strategy, which usually occur simultaneously with market reversals after a decline."
+    ],
+    [
+     "Volatility Scaling",
+     "Volatility adjustment; changing position size in inverse proportion to predicted volatility to keep risk constant."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆمێنتۆمی سەندەقا لە Moskowitz و Grinblatt: ئایا مۆمێنتۆمی پشک هەمان مۆمێنتۆمی سەندەقە",
+   "dek": "تێبگەن لەوەی کە بۆچی Moskowitz و Grinblatt بەشێکی گەورەی قازانجی مۆمێنتۆمی پشکیان بۆ مۆمێنتۆمی سەندەق گەڕاندەوە، چۆن بازدەهی پشکێک بۆ بەشی سەندەق و بەشی تایبەت بە کۆمپانیا لێک جیادەکەینەوە و سووڕانەوە توندەکەی بەشەکانی بازاڕی ئەمریکا لە کانوونی یەکەمی 2026 دەربارەی ئۆفقی زمانی ئەم کاریگەرییە چی دەڵێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سووڕانەوەی توندی بەشەکان لەو هەفتەیەی بە 18ی کانوونی یەکەم کۆتایی دێت",
+     "t": [
+      "لە پێنج دانیشتنی مامەڵەکردندا کە بە 18ی کانوونی یەکەم کۆتایی هاتن، سندوقی بەشی تەکنەلۆجیا (XLK) ڕێژەی 7.32 درصد و سندوقی S&P 500 (SPY) تەنها 2.22 درصد گەشەیان کرد؛ واتە تەکنەلۆجیا 5.1 یەکەی درصد لە کۆی بازاڕ باشتر بوو، لە کاتێکدا کاڵا بنەڕەتییەکانی بەکاربەر (XLP) 2.10 درصد دابەزی.",
+      "تێبینییە سەرنجڕاکێشەکە ئەوەیە کە لە پۆلێنکردنی ڕێژەیی بەشەکاندا کە لە 16ی کانوونی یەکەم بڵاوکرایەوە، تەندروستی (XLV) پلەی 1 و کاڵا بنەڕەتییەکان (XLP) پلەی 2یان هەبوو و تەکنەلۆجیا (XLK) لە پلەی 11 واتە کۆتاییدا بوو.",
+      "لە ئاستی پێوەرەکاندا، S&P 500 لە 2026-12-21 لەسەر 7349.16 خاڵ داخرا و Nasdaq 100 بە بازدەهی یەک ساڵەی 11.51 درصد بەرامبەر 8.48 درصد پێشەنگ مایەوە. ئەم وێنەیە بە دقی هەمان ئەو پرسیارەیە کە Moskowitz و Grinblatt خستیانەڕوو: ئایا مۆمێنتۆمی پشک لە ڕاستیدا مۆمێنتۆمی سەندەقە؟"
+     ]
+    },
+    {
+     "h": "مفهوم: لێکجیابوونەوەی بازدەهی پشک بۆ بەشی سەندەق و بەشی تایبەت",
+     "t": [
+      "مۆمێنتۆم (Momentum) واتە بەردەوامی بازدەهی ڕێژەیی: ئەو پشکانەی لە 6 بۆ 12 مانگی ڕابردوودا باشتر بوون لە مانگەکانی داهاتووشدا بە تێکڕا باشتر کار دەکەن. Moskowitz و Grinblatt بازدەهی هەر پشکێکیان دابەش کردە سەر دوو بەش: تێکڕای بازدەهی سەندەقی ئەو پشکە و زیادەی بازدەهی پشکەکە بە سەندەقەکەی.",
+      "ستراتیژیی مۆمێنتۆمی سەندەق (Industry Momentum) پشکی سەندەقە سەرکەوتووەکان دەڕوێت و پشکی سەندەقە دۆڕاوەکان دەفرۆشێت. ئەگەر قازانجی مۆمێنتۆمی پشک بە پلەی یەکەم لە بەشی سەندەقەوە بێت، ئەوا دوای کۆنتڕۆڵکردنی کاریگەریی سەندەق، مۆمێنتۆمی تاکە پشک دەبێت بەشێکی گەورەی قازانجەکەی لەدەست بدات.",
+      "لە ڕوانگەی سازوکارەوە، زانیارییە هاوبەشەکانی سەندەقێک بە هێواشی لە نرخەکاندا بڵاودەبنەوە؛ هەمان کاردانەوەی هێواشی بازاڕ بۆ زانیارییە نوێیەکان کە Chan و Jegadeesh و Lakonishok ڕایانگەیاند."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەندەق بەشێکی گەورەی قازانجی مۆمێنتۆم روونکەردەکاتەوە",
+     "t": [
+      "Moskowitz و Grinblatt (1999) مۆمێنتۆمی سەندەقیان بە سەرچاوەی بەشێکی گەورەی قازانجی مامەڵەکانی مۆمێنتۆم لە ئۆفقە مامناوەندەکاندا ناساند و پیشانیان دا کە مۆمێنتۆمی سەندەق، جگە لە مۆمێنتۆمی 12 مانگەی تاکە پشک، ئەم قازانجانە بە نزیکەیی بە تەواوی لەخۆدەگرێت. ئەوان هەروەها بۆیان دەرکەوت کە مامەڵەکردن لەسەر بنەمای مۆمێنتۆمی تاکە پشک لەگەڵ ئۆفقی مێژوویی کورتدا ستراتیژییەکی لاوازە.",
+      "Hong و Torous و Valkanov بە سی و چوار پۆرتفۆی سەندەقی پیشانیان دا هەندێک لە سەندەقەکانی بازاڕی گشتی تا دوو مانگ پێشتر ئاراستە دەکەن، لە کاتێکدا بازاڕ تەنها چەند سەندەقێک پێشبینی دەکات؛ شاهیدێک بۆ بڵاوبوونەوەی هێواشی زانیاری لە نێوان سەندەقەکاندا. Chordia و Shivakumarیش پیشانیان دا کە مۆمێنتۆمی نرخ لەگەڵ بەشی سیستەماتیکی مۆمێنتۆمی قازانجدا ڕونکراوەیە.",
+      "لە لایەکی ترەوە، Daniel و Moskowitz پیشانیان دا مۆمێنتۆم لە دۆخەکانی تۆقیندا، دوای دابەزینی بازاڕ و هاوکات لەگەڵ گەڕانەوەی بازاڕدا تووشی داڕمانی بەدوای یەک دەبێت، و Barroso و Santa-Clara پیشانیان دا بەڕێوەبردنی مەترسی گۆڕاوی مۆمێنتۆم، داڕمانەکان بە نزیکەیی لەناودەبات و ڕێژەی شارپ نزیکەی دوو قات دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی سەندەق پێش پشتبەستن بە مۆمێنتۆمی پشک",
+     "t": [
+      "بازدەهی 12 مانگەی هەر پشکێک دابەش بکە بۆ بەشی سەندەق (بازدەهی سندوق یان پێوەری بەش) و بەشی تایبەت؛ ئەگەر زۆرینەی بازدەهەکە لە سەندەقەوە هاتبوو، نیشاندەری تۆ لە ڕاستیدا نیشاندەری سەندەقە و فرەچەشنی ڕاستەقینەی کەمتری هەیە.",
+      "ئۆفقی هەڵسەنگاندن لە مامناوەنددا (6 بۆ 12 مانگ) ڕابگرە و پشت بە پۆلێنکردنی یەک هەفتەیی مەبەستە؛ بەڵگەکانی وتارەکە، ئۆفقی کورت بۆ مۆمێنتۆمی تاکە پشک بە لاواز هەڵدەسەنگێنن.",
+      "قەبارەی پۆزیشن لەگەڵ لادانی پێکهاتوو ڕێکخە بۆ ئەوەی لە سەردەمە پڕ لادانەکاندا، مەترسی داڕمانی مۆمێنتۆم سنوردار بێت.",
+      "دوای دابەزینی توندی بازاڕ، ئەگەری گەڕانەوەی لەنکاوی دۆڕاوەکان لەبەرچاو بگرە؛ ئەمە هەمان بارودۆخی داڕمانی مۆمێنتۆمە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی مۆمێنتۆمی سەندەق بە ئۆفقی یەک هەفتەیی",
+     "t": [
+      "نگاوە 1، بازدەهی زیادەی تەکنەلۆجیا: 7.32 کەمکردنەوەی 2.22 یەکسانە بە 5.10 یەکەی درصد کە لەگەڵ ژمارەی 5.1ی ڕاگەیەندراو یەکە. بازدەهی ڕێژەیی کاڵا بنەڕەتییەکانیش -4.32 یەکەی درصد بووە.",
+      "نگاوە 2، تاقیکردنەوەی مۆمێنتۆمی کورتماوە: خەیاڵ بکە کەسێک لەسەر بنەمای پۆلێنکردنی بڵاوکراوە لە 16ی کانوونی یەکەم، XLP (پلەی 2) کڕیوە و XLK (پلەی 11) فرۆشتووە. بازدەهی ئەم پۆزیشنە کڕین-فرۆشتنە لە پێنج دانیشتنیدا کە بە 18ی کانوونی یەکەم کۆتایی دێت -9.42 یەکەی درصدە؛ واتە مۆمێنتۆمی سەندەق بە ئۆفقی یەک هەفتەیی بە دقی لە ئاراستەی پێچەوانەدا کارکرد.",
+      "نگاوە 3، لێکجیابوونەوەی بازدەهی پشکێک: پشکێک (خەیاڵی) بە بازدەهی 12 مانگەی 30 درصد لەبەرچاو بگرە کە سەندەقەکەی 22 درصد (خەیاڵی) گەشەی کردووە. بەشی تایبەتی پشک 8 درصد و پشکی سەندەق لە کۆی بازدەهەکە 73.33 درصدە؛ بەپێی دۆزینەوەی Moskowitz و Grinblatt، بەشی سەرەکی هێزی پێشبینی لەم بەشی سەندەقەدایە.",
+      "نگاوە 4، بەراوردکردنی پێوەرەکان: پێشەنگی Nasdaq 100 بەسەر S&P 500 لە ساڵێکدا 3.03 و لە مانگێکدا 2.79 یەکەی درصدە؛ بەشێکی گەورەی ئەم پێشەنگییە لە کێشی بەرزی تەکنەلۆجیاوە دێت، واتە زیاتر کاریگەرییەکی سەندەقییە تا کۆمەڵەی کاریگەرییە تایبەتەکانی کۆمپانیاکان.",
+      "نگاوە 5، ڕێکخستنی لادان: بە پۆرتفۆی 100,000 دۆلاری (خەیاڵی)، ئامانجی لادانی ساڵانەی 12 درصد و لادانی پێکهاتووی 24 درصد (خەیاڵی) بۆ پۆزیشنی مۆمێنتۆم، زەرعی ئەهرامی 0.5 و قەبارەی پۆزیشنی 50,000 دۆلار دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور بکەوینەوە",
+     "t": [
+      "ئەنجامەکانی Moskowitz و Grinblatt بۆ ئۆفقی 6 بۆ 12 مانگە و داتای مێژوویی بازاڕی ئەمریکایە؛ داتاکانی یەک هەفتە، وەک نموونەی سەرەوە، تەنها ئۆفقەکە پیشان دەدەن و تاقیکردنەوەی ئاماری کاریگەری نیین.",
+      "پۆرتفۆی مۆمێنتۆمی سەندەق تەرکیزی بەرزی هەیە؛ ئەگەر چەند پشکێکی سەرکەوتو هەموویان لە سەندەقێکەوە بن، مەترسی ڕاستەقینە زۆر زیاترە لە ژمارەی هێماکان. داڕمانەکانی مۆمێنتۆمیش لە گەڕانەوە توندەکانی بازاڕدا ڕوودەدەن.",
+      "تێچووی مامەڵەکان و گواستنەوەی مانگانە پێش بەراوردکردنی بازدەهەکان کەم بکەرەوە. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بازدەهی هەر پشکێکی سەرکەوتوو بۆ بەشی سەندەق و بەشی تایبەت لێک جیاکراوەتەوە.",
+    "ئۆفقی پێوانەکردنی مۆمێنتۆم بە مامناوەند هەڵبژێردراوە.",
+    "تەرکیزی سەندەقی پۆرتفۆ پێش چوونەژوورەوە لێکۆڵینەوەی بۆ کراوە.",
+    "قەبارەی پۆزیشن لەگەڵ لادانی پێکهاتوو ڕێکخراوە.",
+    "سیناریۆی گەڕانەوەی توندی بازاڕ دوای دابەزین لێکۆڵینەوەی بۆ کراوە."
+   ],
+   "mistakes": [
+    "یەک زانینی دە پشکی سەرکەوتووی سەندەقێک لەگەڵ دە نیشاندەری سەربەخۆدا.",
+    "دروستکردنی ستراتیژیی سووڕانەوەی بەشەکان لەسەر بنەمای پۆلێنکردنی یەک هەفتەیی.",
+    "گوێپێنەدان بە مەترسی داڕمانی مۆمێنتۆم لە سەردەمە تۆقێنەرەکاندا.",
+    "بەکارهێنانی قەبارەی جێگیری پۆزیشن لە هەموو ڕژێمەکانی لاداندا."
+   ],
+   "terms": [
+    [
+     "Industry Momentum",
+     "مۆمێنتۆمی سەندەق؛ کڕینی پشکی سەندەقە سەرکەوتووەکانی ڕابردوو و فرۆشتنی پشکی سەندەقە دۆڕاوەکان لەسەر بنەمای بازدەهی مامناوەند."
+    ],
+    [
+     "Momentum Crash",
+     "داڕمانی مۆمێنتۆم؛ سەردەمە کەم دووبارەبووەکانی بەڵام بەدوای یەکی بازدەهی نەرێنی ستراتیژیی مۆمێنتۆم کە بە معمول هاوکات لەگەڵ گەڕانەوەی بازاڕ دوای دابەزین ڕوودەدات."
+    ],
+    [
+     "Volatility Scaling",
+     "ڕێکخستنی لادان؛ گۆڕینی قەبارەی پۆزیشن بە ڕێژەی پێچەوانەی لادانی پێشبینیکراو بۆ بە جێگیر ڕاگرتنی مەترسی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1566,5 +1734,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:38:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T20:39:21+00:00"
+  }
  }
 }
