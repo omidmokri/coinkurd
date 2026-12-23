@@ -1,0 +1,1709 @@
+{
+ "slug": "a0629-equity-option-greeks-delta-gamma-theta-and-vega-with-a-numerical",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:38:52+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2,
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6,
+     7,
+     11
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     11
+    ],
+    [
+     11
+    ],
+    [],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    6
+   ]
+  ],
+  "mistakes": [
+   [
+    8,
+    9
+   ],
+   [
+    6
+   ],
+   [
+    5
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1 ÷ 2",
+      "result": "0.5",
+      "given": {}
+     },
+     {
+      "expr": "0.5 × 0.5",
+      "result": "0.25",
+      "given": {}
+     },
+     {
+      "expr": "0.30 × 0.30 ÷ 2",
+      "result": "0.045",
+      "given": {
+       "implied volatility (hypothetical)": 0.3,
+       "risk-free rate (hypothetical)": 0.045
+      }
+     },
+     {
+      "expr": "0.30 × 0.5",
+      "result": "0.15",
+      "given": {}
+     },
+     {
+      "expr": "(0.045 + 0.045) × 0.25 ÷ 0.15",
+      "result": "0.15",
+      "given": {}
+     },
+     {
+      "expr": "0.15 - 0.15",
+      "result": "0",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 ÷ 2",
+      "result": "0.5",
+      "given": {}
+     },
+     {
+      "expr": "0.55962 × 100",
+      "result": "55.962",
+      "given": {}
+     },
+     {
+      "expr": "1 ÷ (1 + 0.045 × 0.25)",
+      "result": "0.98888",
+      "given": {
+       "risk-free rate (hypothetical)": 0.045
+      }
+     },
+     {
+      "expr": "141.44 × 0.55962",
+      "result": "79.1527",
+      "given": {
+       "strike = spot (hypothetical)": 141.44
+      }
+     },
+     {
+      "expr": "141.44 × 0.98888 × 0.5",
+      "result": "69.9336",
+      "given": {}
+     },
+     {
+      "expr": "79.1527 - 69.9336",
+      "result": "9.219",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(0.55962 - 0.55567) ÷ 0.01",
+      "result": "0.395",
+      "given": {}
+     },
+     {
+      "expr": "141.44 × 0.30 × 0.5",
+      "result": "21.216",
+      "given": {
+       "implied volatility (hypothetical)": 0.3,
+       "strike = spot (hypothetical)": 141.44
+      }
+     },
+     {
+      "expr": "0.395 ÷ 21.216",
+      "result": "0.01862",
+      "given": {}
+     },
+     {
+      "expr": "141.44 × 0.395 × 0.5",
+      "result": "27.9344",
+      "given": {}
+     },
+     {
+      "expr": "27.9344 ÷ 100",
+      "result": "0.2793",
+      "given": {}
+     },
+     {
+      "expr": "0.2793 × 100",
+      "result": "27.93",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "141.44 × 0.395 × 0.30 ÷ (2 × 0.5)",
+      "result": "16.76064",
+      "given": {
+       "implied volatility (hypothetical)": 0.3,
+       "strike = spot (hypothetical)": 141.44,
+       "risk-free rate (hypothetical)": 0.045,
+       "days per year": 365
+      }
+     },
+     {
+      "expr": "0.045 × 141.44 × 0.5",
+      "result": "3.1824",
+      "given": {}
+     },
+     {
+      "expr": "16.76064 + 3.1824",
+      "result": "19.94304",
+      "given": {}
+     },
+     {
+      "expr": "19.94304 ÷ 365",
+      "result": "0.05464",
+      "given": {}
+     },
+     {
+      "expr": "0.05464 × 100",
+      "result": "5.464",
+      "given": {}
+     },
+     {
+      "expr": "0.05464 ÷ 9.219 × 100",
+      "result": "0.59",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "141.44 × 0.05",
+      "result": "7.072",
+      "given": {
+       "price move (hypothetical)": 0.05,
+       "strike = spot (hypothetical)": 141.44,
+       "vol drop in points (hypothetical)": 5
+      }
+     },
+     {
+      "expr": "0.01862 × 7.072",
+      "result": "0.1317",
+      "given": {}
+     },
+     {
+      "expr": "0.55962 × 7.072",
+      "result": "3.9576",
+      "given": {}
+     },
+     {
+      "expr": "0.5 × 0.018618 × 7.072 × 7.072",
+      "result": "0.4656",
+      "given": {
+       "gamma unrounded": 0.018618
+      }
+     },
+     {
+      "expr": "3.9576 + 0.4656",
+      "result": "4.4232",
+      "given": {}
+     },
+     {
+      "expr": "4.4232 × 100",
+      "result": "442.32",
+      "given": {}
+     },
+     {
+      "expr": "0.2793 × 5",
+      "result": "1.3965",
+      "given": {}
+     },
+     {
+      "expr": "0.279344 × 5",
+      "result": "1.3967",
+      "given": {
+       "vega per vol point unrounded": 0.279344
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "یونانی‌های اختیار معامله سهام: دلتا، گاما، تتا و وگا با مثال عددی روی یک سهم",
+   "dek": "راهنمای نظری و عملی محاسبهٔ دلتا، گاما، تتا و وگا در مدل Black-Scholes، گام‌به‌گام با جدول نرمال استاندارد روی اختیار خرید سه‌ماههٔ هم‌قیمت انویدیا، و خواندن اثر نوسان ضمنی پیرامون گزارش سود.",
+   "sections": [
+    {
+     "h": "بستر موضوع: حرکت ضمنی پیش از گزارش سود و افت تند VIX",
+     "t": [
+      "در 16 دسامبر و پیش از گزارش فصلی نایکی، قیمت اختیارها حرکتی 8.29 درصدی در هر دو جهت را قیمت‌گذاری کرده بود؛ نزدیک به میانگین 8.65 درصدی حرکت مطلق پس از چهار گزارش قبلی. پس از انتشار، درآمد فصلی 11 درصد کاهش یافت و به 11.02 میلیارد دلار رسید و سهم در معاملات پیش از بازار 2.7 درصد افت کرد و به 33.08 دلار رسید؛ حرکتی کمتر از آنچه اختیارها انتظار داشتند.",
+      "هم‌زمان VIX با تغییر هفتگی -30.92 درصد روی 17.0 بسته شد و سهم انویدیا با بستهٔ 141.44 دلار در 21 دسامبر، 14.42 درصد رشد هفتگی ثبت کرد. در بازار اختیار، به گزارش Cboe، معاملات با سررسید همان روز (0DTE) امسال به‌طور میانگین حدود 64 درصد معاملات اختیار شاخص SPX را تشکیل داده است؛ جایی که گاما و تتا در شدیدترین حالت خود هستند. فهم یونانی‌ها برای خواندن چنین هفته‌ای ضروری است."
+     ]
+    },
+    {
+     "h": "مفهوم: چهار حساسیت قیمت اختیار",
+     "t": [
+      "در مدل Black و Scholes (1973)، قیمت اختیار خرید تابع قیمت سهم (S)، قیمت اعمال (K)، زمان تا سررسید (T)، نرخ بهره (r) و نوسان (σ) است. «یونانی‌ها» (Greeks) مشتق‌های جزئی این قیمت‌اند: دلتا (Delta) حساسیت به S و برابر N(d1) برای اختیار خرید؛ گاما (Gamma) نرخ تغییر دلتا، برابر φ(d1)/(Sσ√T)؛ وگا (Vega) حساسیت به σ، برابر Sφ(d1)√T؛ و تتا (Theta) کاهش ارزش با گذر زمان.",
+      "در این روابط d1 = [ln(S/K) + (r + σ²/2)T] / (σ√T) و d2 = d1 − σ√T است؛ N تابع توزیع تجمعی نرمال استاندارد و φ چگالی آن است. Garman و Kohlhagen (1983) همین چارچوب را با دو نرخ بهره به اختیار ارز گسترش دادند؛ یعنی منطق یونانی‌ها به ساختار مدل وابسته است، نه به نوع دارایی."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: نوسان ضمنی پیرامون اطلاعیه‌ها",
+     "t": [
+      "Patell و Wolfson (1979) با بررسی قیمت اختیار خرید در روزهای پیش و پس از افشای سود سالانه نشان دادند نرخ واریانس ضمنی مدل Black-Scholes تغییرات نظام‌مند دارد؛ یعنی سرمایه‌گذاران اثر انتشار سود را پیشاپیش در قیمت اختیار وارد می‌کنند. این همان چیزی است که وگا اندازه می‌گیرد.",
+      "Ederington و Lee (1996) در بازار اختیار اوراق خزانه، یورودلار و مارک آلمان نشان دادند انحراف معیار ضمنی پیش از اطلاعیه‌های مهم بالا می‌رود و پس از انتشار معمولاً کاهش می‌یابد. Dubinsky، Johannes، Kaeck و Seeger (2019) با جداکردن عدم‌قطعیت روز اعلام سود از نوسان عادی روزانه، نتیجه گرفتند عدم‌قطعیت قیمت‌گذاری‌شده از نظر کمی بزرگ و در طول زمان متغیر است و دربارهٔ نوسان آینده اطلاعات دارد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: خواندن یونانی‌ها در سطح پوزیشن",
+     "t": [
+      "دلتا را به «سهم معادل» تبدیل کنید: دلتا × 100 × تعداد قرارداد؛ این عدد نشان می‌دهد پوزیشن معادل چند سهم است.",
+      "گاما را با سناریوی حرکت بسنجید: تغییر دلتا ≈ گاما × ΔS و سود تقریبی ≈ دلتا × ΔS + نصف گاما × ΔS².",
+      "پیش از رویداد، وگا را در افت احتمالی نوسان ضمنی پس از اعلام ضرب کنید؛ شواهد نشان می‌دهد این افت نظام‌مند است.",
+      "تتا را نسبت به قیمت اختیار بسنجید (درصد فرسایش روزانه)، نه فقط به دلار."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: اختیار خرید سه‌ماههٔ هم‌قیمت روی انویدیا",
+     "t": [
+      "گام 1، ورودی‌ها و d1: S = K = 141.44 دلار (اختیار هم‌قیمت فرضی)، T = 0.25 سال، σ فرضی 0.30 و r فرضی 0.045. چون S = K، لگاریتم صفر است. ریشهٔ دوم 0.25 برابر 0.5 است، پس σ√T = 0.15 و d1 = (0.045 + 0.045) × 0.25 / 0.15 = 0.15 و d2 = 0.15 − 0.15 = 0.",
+      "گام 2، دلتا و قیمت: از جدول نرمال استاندارد N(0.15) = 0.55962 و N(0) = 0.5. دلتا 0.55962 است، یعنی هر قرارداد 100سهمی معادل حدود 55.96 سهم است. با تقریب ضریب تنزیل 1/(1 + rT) = 0.98888، قیمت اختیار برابر 141.44 × 0.55962 − 141.44 × 0.98888 × 0.5 ≈ 9.219 دلار است.",
+      "گام 3، گاما و وگا: چگالی φ(0.15) را از اختلاف دو خانهٔ جدول تقریب می‌زنیم: (0.55962 − 0.55567) / 0.01 = 0.395. گاما برابر 0.395 / (141.44 × 0.30 × 0.5) = 0.01862 است. وگا برابر 141.44 × 0.395 × 0.5 = 27.9344 به ازای تغییر 1.00 در σ، یعنی 0.2793 دلار به ازای هر واحد درصد نوسان، یا 27.93 دلار برای هر قرارداد.",
+      "گام 4، تتا: جزء نوسان 141.44 × 0.395 × 0.30 / (2 × 0.5) = 16.76 و جزء بهره با صرف‌نظر از تنزیل 0.045 × 141.44 × 0.5 = 3.18 است؛ مجموع 19.94 دلار در سال، یعنی حدود 0.05464 دلار در روز یا 5.46 دلار برای هر قرارداد؛ معادل 0.59 درصد قیمت اختیار در هر روز.",
+      "گام 5، سناریو: اگر سهم فرضاً 5 درصد (7.072 دلار) بالا برود، دلتا حدود 0.1317 افزایش می‌یابد و سود تقریبی هر سهم 3.9576 + 0.4656 = 4.4232 دلار، یعنی 442.32 دلار برای هر قرارداد است. اما اگر هم‌زمان نوسان ضمنی فرضاً 5 واحد درصد افت کند، وگا 1.3967 دلار از هر سهم کم می‌کند؛ الگویی شبیه آنچه پس از گزارش‌های سود رخ می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "یونانی‌ها تقریب محلی‌اند: برای حرکت‌های بزرگ مانند رشد هفتگی 14.42 درصدی انویدیا، دلتا و گاما خود تغییر می‌کنند و تقریب مرتبهٔ دوم خطا دارد.",
+      "نوسان ضمنی ثابت نیست؛ مدل Black-Scholes نوسان ثابت فرض می‌کند، در حالی که شواهد تغییرات نظام‌مند آن را پیرامون اطلاعیه‌ها نشان می‌دهد.",
+      "در اختیارهای نزدیک سررسید، گاما و تتا هر دو بسیار بزرگ می‌شوند و پوزیشن کوچک می‌تواند در چند ساعت تغییر ماهیت دهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "دلتای کل پوزیشن را به سهم معادل تبدیل کرده‌ام.",
+    "سناریوی حرکت 5 درصدی را با گاما محاسبه کرده‌ام.",
+    "پیش از رویداد سود، اثر افت نوسان ضمنی را با وگا سنجیده‌ام.",
+    "فرسایش روزانهٔ تتا را به‌صورت درصدی از قیمت اختیار می‌دانم."
+   ],
+   "mistakes": [
+    "خرید اختیار درست پیش از گزارش سود بدون درنظرگرفتن افت نوسان ضمنی پس از آن.",
+    "استفاده از دلتا برای حرکت‌های بزرگ بدون اصلاح گاما.",
+    "نادیده‌گرفتن تتای شدید اختیارهای 0DTE."
+   ],
+   "terms": [
+    [
+     "Delta",
+     "حساسیت قیمت اختیار به قیمت دارایی پایه؛ برای اختیار خرید در مدل Black-Scholes برابر N(d1)."
+    ],
+    [
+     "Gamma",
+     "نرخ تغییر دلتا با تغییر قیمت دارایی پایه."
+    ],
+    [
+     "Vega",
+     "تغییر قیمت اختیار به ازای تغییر نوسان ضمنی."
+    ],
+    [
+     "Theta",
+     "کاهش ارزش اختیار با گذر زمان، با فرض ثابت ماندن سایر عوامل."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Nike options price in 8.29% move ahead of Thursday earnings",
+   "url": "https://journalarta.com/en/2026/12/16/nike-options-price-in-8-29-move-ahead-of-thursday-earnings/",
+   "publisher": "Journal Arta",
+   "date": "2026-12-16",
+   "excerpt": "options pricing in an 8.29% move in either direction … The implied move is close to the 8.65% average absolute move after Nike's past four earnings reports. … Those reactions ranged from 3.64% to 15.50%, illustrating how widely the outcome can vary. … Using Monday’s $34.52 closing price, the implied move corresponds to a range of roughly $31.66 to $37.38.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Nike shares fall as second-quarter revenue and earnings miss Wall Street estimates",
+   "url": "https://finviz.com/news/435107/nike-shares-fall-27-as-second-quarter-revenue-and-earnings-miss-wall-street-estimates",
+   "publisher": "Finviz",
+   "date": "2026-12-18",
+   "excerpt": "declined 2.7% to $33.08 in pre-market trading … Quarterly revenue fell 11% year-on-year to $11.02 billion … approximately $100 million below consensus estimates … Earnings per share reached $0.37 … missing analyst expectations by $0.01",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Vol Report: Cboe Sees 2027 Runway for Exchange-Traded Derivatives",
+   "url": "https://www.tradersmagazine.com/am/vol-report-cboe-sees-2027-runway-for-exchange-traded-derivatives/",
+   "publisher": "Traders Magazine",
+   "date": "2026-12-16",
+   "excerpt": "ETD volume through the first ten months of 2026 was 126.21 billion contracts, up 30.1% from the year-earlier period. ... maybe four to eight percent of retail accounts at online brokers were enabled to trade options; today we’re around 15 to 17 percent. ... 0DTE trading has averaged roughly 64 percent of SPX options trading this year ... The mix in 0DTE trading has been healthy, with 55 to 60 percent retail and the rest institutional.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The Pricing of Options and Corporate Liabilities",
+   "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:81:y:1973:i:3:p:637-54",
+   "publisher": "University of Chicago Press (EconPapers record)",
+   "date": "1973",
+   "excerpt": "By Fischer Black and Myron Scholes; The Pricing of Options and Corporate Liabilities",
+   "authors": "Fischer Black, Myron Scholes",
+   "venue": "Journal of Political Economy",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Foreign currency option values",
+   "url": "https://econpapers.repec.org/RePEc:eee:jimfin:v:2:y:1983:i:3:p:231-237",
+   "publisher": "Elsevier",
+   "date": "1983",
+   "excerpt": "Foreign currency option values ... Mark B. Garman and Steven W. Kohlhagen ... Journal of International Money and Finance, 1983, vol. 2, issue 3, 231-237",
+   "authors": "Mark B. Garman, Steven W. Kohlhagen",
+   "venue": "Journal of International Money and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Anticipated Information Releases Reflected in Call Option Prices",
+   "url": "https://www.gsb.stanford.edu/faculty-research/publications/anticipated-information-releases-reflected-call-option-prices",
+   "publisher": "Elsevier",
+   "date": "1979-08-01",
+   "excerpt": "captures the ex ante information content of a financial reporting event … call option prices on dates leading up to and passing through the disclosure date … investors anticipate that the future release of annual earnings numbers will affect security prices … systematic changes in variance rates implied by the Black-Scholes option pricing model",
+   "authors": "James M. Patell, Mark A. Wolfson",
+   "venue": "Journal of Accounting and Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Creation and Resolution of Market Uncertainty: The Impact of Information Releases on Implied Volatility",
+   "url": "https://econpapers.repec.org/RePEc:cup:jfinqa:v:31:y:1996:i:04:p:513-539_02",
+   "publisher": "Cambridge University Press",
+   "date": "1996-12-01",
+   "excerpt": "We model and examine the impact of information releases on market uncertainty ... the pre-release ISD will impound the anticipated impact of important releases on price volatility ... the ISD will normally decline post-release as this uncertainty is resolved ... The ISDs that we consider are from the T-Bond, Eurodollar, and Deutschemark options markets. ... Our evidence supports both hypotheses. ... the observed tendency for the ISD to fall on Fridays and rise on Mondays",
+   "authors": "Louis H. Ederington, Jae Ha Lee",
+   "venue": "Journal of Financial and Quantitative Analysis",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Option Pricing of Earnings Announcement Risks",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v32y2019i2p646-687..html",
+   "publisher": "Oxford University Press (RePEc record)",
+   "date": "2019-02-01",
+   "excerpt": "This paper uses option prices to learn about the equity price uncertainty surrounding information released on earnings announcement dates. To do this, we introduce reduced-form models and estimators to separate price uncertainty about earnings announcements from normal day-to-day volatility. Empirically, we find strong support for the importance of earnings announcements. We find that the anticipated price uncertainty is quantitatively large, varies across time, and is informative about the future return volatility.",
+   "authors": "Andrew Dubinsky, Michael Johannes, Andreas Kaeck, Norman J. Seeger",
+   "venue": "The Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Standard normal table — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Standard_normal_table",
+   "publisher": "Wikipedia",
+   "excerpt": "This table gives a probability that a statistic is less than Z (i.e. between negative infinity and Z). | z | +0.00 | +0.01 | +0.02 | +0.03 | +0.04 | ... | 0.1 | 0.53983 | 0.54380 | 0.54776 | 0.55172 | 0.55567 | 0.55962 | ...",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 999,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 629,
+ "queue_by": "editor",
+ "publish_at": "2027-03-14T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

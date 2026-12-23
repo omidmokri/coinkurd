@@ -1,0 +1,1668 @@
+{
+ "slug": "a0032-regime-switching-models-for-forecasting-volatility-spillover-bet",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:37:20+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "GBPUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     3
+    ],
+    [
+     3
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     11
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     11
+    ],
+    [
+     13
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     3,
+     5
+    ],
+    [
+     1,
+     2,
+     4,
+     5
+    ],
+    [
+     13
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    [
+     14
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    11
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    1
+   ]
+  ],
+  "mistakes": [
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ]
+  ],
+  "terms": [
+   [
+    10,
+    11
+   ],
+   [
+    9
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1.0723 - 1.0684",
+      "result": "0.0039",
+      "given": {}
+     },
+     {
+      "expr": "0.0039 ÷ 1.0709 × 100",
+      "result": "0.364",
+      "given": {}
+     },
+     {
+      "expr": "1.2800 - 1.2714",
+      "result": "0.0086",
+      "given": {}
+     },
+     {
+      "expr": "0.0086 ÷ 1.2800 × 100",
+      "result": "0.672",
+      "given": {}
+     },
+     {
+      "expr": "0.672 ÷ 0.364",
+      "result": "1.85",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.069 ÷ 1.2786",
+      "result": "0.8361",
+      "given": {}
+     },
+     {
+      "expr": "(100 + -9.14) ÷ (100 + -5.18) × 100 - 100",
+      "result": "-4.18",
+      "given": {}
+     },
+     {
+      "expr": "4.00 - 2.75",
+      "result": "1.25",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.40 × 0.90 + 0.60 × 0.03",
+      "result": "0.378",
+      "given": {
+       "احتمال فرضی رژیم تنش": 0.4,
+       "مکمل": 0.6,
+       "ماندن فرضی در تنش": 0.9,
+       "گذار فرضی آرام به تنش": 0.03,
+       "ماندن فرضی در آرام": 0.97
+      }
+     },
+     {
+      "expr": "0.378 × 0.90 + (1 - 0.378) × 0.03",
+      "result": "0.359",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.378 × 60 + (1 - 0.378) × 30",
+      "result": "41.34",
+      "given": {
+       "سرریز فرضی رژیم آرام": 30,
+       "سرریز فرضی رژیم تنش": 60
+      }
+     },
+     {
+      "expr": "(0.378 × 0.7 + (1 - 0.378) × 0.3) × 0.364",
+      "result": "0.164",
+      "given": {
+       "ضریب فرضی آرام": 0.3,
+       "ضریب فرضی تنش": 0.7
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های رژیم‌سوئیچینگ برای پیش‌بینی سرریزی نوسان بین EUR و GBP",
+   "dek": "راهنمای نظری و عملی ترکیب شاخص سرریز نوسان دیبولد–یلماز با مدل مارکوف‌سوئیچینگ: بیاموزید که چرا سرریز نوسان میان یورو و پوند به‌صورت جهشی و رژیمی رفتار می‌کند و چگونه با ماتریس گذار، احتمال رژیم پرسرریز را برای روزهای آینده برآورد کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دو بانک مرکزی، دو روز پیاپی، دو واکنش متفاوت",
+     "t": [
+      "بانک مرکزی اروپا در 17 دسامبر 2026 سه نرخ کلیدی خود را 25 واحد پایه بالا برد و نرخ سپرده را از 2.50 به 2.75 درصد رساند؛ بالاترین سطح از مارس 2025. نرخ وام‌های هفتگی 2.90 و نرخ اضطراری شبانه 3.15 درصد تعیین شد.",
+      "واکنش یورو کوتاه و برگشت‌پذیر بود: EUR/USD از حدود 1.0709 پیش از تصمیم به 1.0723 جهید، پس از پایان نشست خبری لاگارد تا حدود 1.0684 افت کرد و تا ساعت 11 به وقت نیویورک دوباره نزدیک 1.0706 بازگشت.",
+      "یک روز بعد بانک انگلستان با رأی 5 به 4 نرخ را در 4.00 درصد نگه داشت، در حالی که بازار احتمال 80 درصدی افزایش را قیمت‌گذاری کرده بود. GBP/USD از حدود 1.2800 تا کف روزانهٔ نزدیک 1.2714 سقوط کرد و سپس روز را حدود 0.30 درصد بالاتر بست.",
+      "تورم دو اقتصاد نزدیک به هم است: تورم سالانهٔ بریتانیا در نوامبر 3.6 درصد ماند و تورم منطقهٔ یورو از 4.0 به 3.7 درصد رسید. بر پایهٔ داده‌ای که سایت ثبت کرده، EUR/USD در 22 دسامبر در 1.069 و GBP/USD در 1.2786 بسته شد؛ تغییر یک‌سالهٔ آن‌ها به‌ترتیب -9.14 و -5.18 درصد بود."
+     ]
+    },
+    {
+     "h": "مفهوم: سرریز نوسان، رژیم پنهان و پیش‌بینی چندگامی",
+     "t": [
+      "انگل، ایتو و لین دو فرضیه را رو‌در‌روی هم گذاشتند: «موج گرما» که در آن نوسان هر بازار فقط به تاریخچهٔ خودش وابسته است، و «بارش شهاب» که در آن نوسان از یک بازار به بازار بعدی سرریز می‌کند؛ شواهد آنان عموماً علیه فرضیهٔ موج گرما بود.",
+      "دیبولد و یلماز سرریز را با تجزیهٔ واریانس خطای پیش‌بینی در یک مدل VAR تعمیم‌یافته می‌سنجند که به ترتیب متغیرها حساس نیست و سرریز کل و جهت‌دار (از یورو به پوند و بالعکس) را جدا گزارش می‌کند.",
+      "مدل مارکوف‌سوئیچینگ همیلتون این شاخص را به دو یا چند حالت پنهان، مثلاً «سرریز آرام» و «سرریز تنش»، نسبت می‌دهد. زنجیرهٔ مارکوف با احتمال‌های گذار، پیش‌بینی چندگامی احتمال هر رژیم را ممکن می‌کند و پارامترها با حداکثر درست‌نمایی برآورد می‌شوند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سرریز نوسان جهشی است و رژیم‌ها پیش‌بینی را بهتر می‌کنند",
+     "t": [
+      "دیبولد و یلماز در کاربرد روی 19 بازار سهام جهانی نشان دادند سرریز بازده روندی آرام و صعودی بدون جهش دارد، اما سرریز نوسان بدون روند و با جهش‌های آشکار رفتار می‌کند؛ این همان امضای آماری رفتار رژیمی است.",
+      "در نسخهٔ 2012، همین نویسندگان سرریزهای روزانهٔ نوسان را میان بازارهای سهام، اوراق، ارز و کالای آمریکا از ژانویه 1999 تا ژانویه 2010 اندازه گرفتند و نشان دادند سنجه‌های جهت‌دار تصویر دقیق‌تری از منبع و مقصد شوک می‌دهند.",
+      "انگ و بکارت در مسئلهٔ تخصیص بین‌المللی دارایی، بازده‌ها را با فرایند رژیم‌سوئیچینگی مدل کردند که هم‌بستگی و نوسان در دوره‌های بد افزایش می‌یابد؛ به گزارش آنان هم‌بستگی بازارها در بازارهای نزولی پرنوسان بالا می‌رود.",
+      "انگ و بکارت در مطالعهٔ نرخ بهرهٔ آمریکا، آلمان و بریتانیا نیز دریافتند مدل‌های رژیم‌سوئیچینگ خارج از نمونه بهتر از مدل‌های تک‌رژیمی پیش‌بینی می‌کنند و افزودن اطلاعات بین‌المللی نرخ کوتاه‌مدت و اسپرد سررسیدی، طبقه‌بندی رژیم را بهبود می‌دهد؛ نکته‌ای مستقیم برای جفت یورو–پوند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از نوسان روزانه تا احتمال رژیم پرسرریز",
+     "t": [
+      "نوسان روزانهٔ EUR/USD و GBP/USD را بسازید؛ اگر فقط قیمت بسته شدن در دسترس است، از قدر مطلق بازده روزانه استفاده کنید و در روزهای خبری دامنهٔ درون‌روز را جداگانه ثبت کنید.",
+      "روی پنجرهٔ غلتان، VAR تعمیم‌یافته برآورد و سرریز جهت‌دار یورو به پوند و پوند به یورو را محاسبه کنید.",
+      "روی سری شاخص سرریز، مدل مارکوف دوحالته برازش دهید و احتمال فیلترشده و ماتریس گذار را استخراج کنید.",
+      "تقویم بانک‌های مرکزی را متغیر کمکی کنید: تصمیم‌های پشت‌سرهم مانند 17 و 18 دسامبر، احتمال گذار به رژیم تنش را موقتاً بالا می‌برند.",
+      "اثر هر رژیم را جدا گزارش کنید؛ به گزارش انگ و بکارت هزینهٔ نادیده گرفتن رژیم‌ها برای سبد تمام‌سهام کوچک است، اما وقتی دارایی بدون ریسک شرطی در سبد باشد افزایش می‌یابد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: دامنهٔ شوک و پیش‌بینی دوگامی رژیم سرریز",
+     "t": [
+      "گام 1، دامنهٔ شوک روز تصمیم: دامنهٔ EUR/USD در روز بانک مرکزی اروپا برابر 0.0039 یا 0.364 درصد قیمت پیش از تصمیم بود؛ افت GBP/USD در روز بانک انگلستان 0.0086 یا 0.672 درصد بود. شوک پوند حدود 1.85 برابر شوک یورو بود.",
+      "گام 2، نرخ متقاطع: EUR/GBP ضمنی با قیمت‌های 22 دسامبر برابر 0.8361 است و با تغییرات یک‌ساله، یورو در برابر پوند حدود 4.18 درصد تضعیف شده است. فاصلهٔ نرخ سیاستی دو بانک هم 1.25 واحد درصد است.",
+      "گام 3، ماتریس گذار فرضی: احتمال ماندن در رژیم آرام 0.97 و در رژیم تنش 0.90 فرض می‌شود و احتمال فیلترشدهٔ امروز برای رژیم تنش 0.40 است. احتمال رژیم تنش برای فردا 0.378 و برای پس‌فردا حدود 0.359 به دست می‌آید؛ یعنی بدون شوک تازه، رژیم تنش آهسته محو می‌شود.",
+      "گام 4، سرریز انتظاری: اگر شاخص سرریز یورو به پوند در رژیم آرام 30 و در رژیم تنش 60 درصد باشد (فرضی)، مقدار انتظاری برای فردا 41.34 درصد است. با ضریب انتقال فرضی 0.3 در رژیم آرام و 0.7 در رژیم تنش، شوکی هم‌اندازهٔ 0.364 درصدی یورو، واکنش انتظاری حدود 0.164 درصد در نوسان پوند پدید می‌آورد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "داده‌های نرخ مرجع بانک مرکزی اروپا فقط قیمت بسته شدن روزانه را می‌دهند؛ جهش درون‌روزی مانند افت 18 دسامبر پوند که تا پایان روز جبران شد، در این داده دیده نمی‌شود و ممکن است رژیم تنش کمتر از واقع برآورد شود.",
+      "احتمال‌های گذار در مثال فرضی‌اند؛ برآورد واقعی با پنجرهٔ کوتاه ناپایدار است و هر جهش منفرد می‌تواند به‌اشتباه رژیم جدید تلقی شود. نتایج را با پنجره‌های نمونهٔ متفاوت و خارج از نمونه بیازمایید.",
+      "سرریز نوسان دربارهٔ اندازهٔ نوسان است، نه جهت قیمت؛ بالا بودن احتمال رژیم تنش هیچ نشانه‌ای از جهت حرکت یورو یا پوند نمی‌دهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سرریز جهت‌دار هر دو سو (یورو به پوند و پوند به یورو) را جدا محاسبه کرده‌اید.",
+    "تقویم تصمیم بانک‌های مرکزی را به‌عنوان متغیر کمکی وارد کرده‌اید.",
+    "طول عمر انتظاری هر رژیم را از احتمال ماندن به دست آورده‌اید.",
+    "پیش‌بینی خارج از نمونه را با مدل تک‌رژیمی مقایسه کرده‌اید.",
+    "محدودیت داده‌های فقط‌بسته‌شدن را در تفسیر لحاظ کرده‌اید."
+   ],
+   "mistakes": [
+    "یکی گرفتن هم‌بستگی بازده با سرریز نوسان.",
+    "استفاده از VAR با ترتیب دلخواه متغیرها بدون تجزیهٔ تعمیم‌یافته.",
+    "تفسیر احتمال رژیم تنش به‌عنوان سیگنال جهت قیمت.",
+    "نادیده گرفتن اطلاعات نرخ بهرهٔ بین‌المللی در طبقه‌بندی رژیم."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "سهم شوک‌های یک بازار در واریانس خطای پیش‌بینی بازار دیگر."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "فرضیه‌ای که نوسان را قابل سرایت از بازاری به بازار دیگر می‌داند، در برابر فرضیهٔ موج گرما."
+    ],
+    [
+     "Transition Probability",
+     "احتمال رفتن از یک رژیم به رژیم دیگر در گام بعد در زنجیرهٔ مارکوف."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "ECB rate decision December 2026: rate hike, Lagarde",
+   "url": "https://www.babypips.com/news/headline-ecb-rate-decision-december-2026-rate-hike-lagarde",
+   "publisher": "BabyPips",
+   "date": "2026-12-17",
+   "excerpt": "raised its three key interest rates by 25 basis points on Thursday, Dec. 17 ... [the deposit facility rate rose] to 2.75% from 2.50% ... EUR/USD: about 1.0706 at 11:00 a.m. ET, little changed from about 1.0709 just before the decision ... EUR/USD briefly popped to about 1.0723 after the decision ... then slipped to around 1.0684 shortly after Lagarde's press conference ended ... The pair drifted back near 1.0706 by 11:00 a.m. ET, almost where it started. ... EUR/USD popped, dipped and drifted back within a few hours of the hike.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "ECB raises rates (December 2026)",
+   "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-17",
+   "excerpt": "The European Central Bank lifted its key interest rate by 0.25% on Thursday, from 2.50% to 2.75%, ... The new 2.75% level is the deposit rate's highest since March 2025. ... Banks will pay 2.90% for weekly loans from the ECB and 3.15% for overnight loans, starting December 23.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bailey's swing vote and the pound's wild Thursday",
+   "url": "https://www.babypips.com/news/headline-baileys-swing-vote-and-the-pounds-wild-thursday-2026-12-18",
+   "publisher": "BabyPips",
+   "date": "2026-12-18",
+   "excerpt": "Markets had priced in an 80% chance of a rate hike, but the Bank of England (BOE) had other plans. ... catching traders who had largely expected a 25 bps hike off guard. ... the Monetary Policy Committee voted 5 to 4 to keep its benchmark interest rate at 4.00% ... five voted to hold rates steady, while four wanted to raise them to 4.25%. ... once the announcement hit at noon London time, the pound took a hit across the board. ... GBP/USD tumbled from around 1.2800 to a session low near 1.2714 ... helped GBP/USD erase its losses and finish roughly 0.30% higher on the day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Split decision — the Bank of England holds rates in a five-to-four vote as the ECB raises its rates",
+   "url": "https://equalsmoney.com/currency-news/split-decision-2026-12-18",
+   "publisher": "Equals Money",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of England held rates at 4% in a five-to-four vote ... Four of the nine policymakers voted for a rise ... The ECB raised its rates by a quarter point, as expected ... lifted its inflation forecast for next year to 3.1% from 2.5% ... the Bank cut its peak inflation forecast to about 4%, from about 5%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "UK inflation holds at 3.6% in November as cheaper fuel offsets food and clothing",
+   "url": "https://stockanalysis.com/news/uk-inflation-november-2026/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-16",
+   "excerpt": "UK consumer prices rose 3.6% in the 12 months through November, unchanged from October. ... rose 2.8% over 12 months, unchanged from October. ... Services inflation held at 3.7%. ... The 3.6% rate is above the Bank of England's 2% target.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Euro zone inflation eases from 4.0% to 3.7% in November, below forecasts",
+   "url": "https://stockanalysis.com/news/eurozone-inflation-eases-november-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-01",
+   "excerpt": "eased from 4.0% in October to 3.7% in November. ... Economists polled by Reuters had expected 3.9%. ... Core inflation, which leaves out energy, food, alcohol and tobacco, eased from 2.6% to 2.4%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Meteor Showers or Heat Waves? Heteroskedastic Intra-daily Volatility in the Foreign Exchange Market",
+   "url": "https://ideas.repec.org/a/ecm/emetrp/v58y1990i3p525-42.html",
+   "publisher": "Econometric Society",
+   "date": "1990-05-01",
+   "excerpt": "This paper seeks to explain the causes of volatility clustering in exchange rates. ... the empirical evidence is generally against the null hypothesis of the heat wave. [Abstract summary as read on the page: heat wave = volatility depends only on the market's own history; meteor shower = volatility spills over from one market to the next within the trading day; GARCH on intraday data; a volatility-based VAR shows how news in one market affects hourly volatility in others.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Financial Asset Return and Volatility Spillovers, with Application to Global Equity Markets",
+   "url": "https://ideas.repec.org/a/wly/econjl/v119y2009i534p158-171.html",
+   "publisher": "Royal Economic Society / Wiley",
+   "date": "2009-01-01",
+   "excerpt": "[Abstract summary as read on the page: a simple measure of interdependence of asset returns and/or volatilities, with separate return and volatility spillover measures, applied to 19 global equity markets from the early 1990s onward.] ... return spillovers display a gently increasing trend but no bursts ... volatility spillovers display no trend but clear bursts.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Better to give than to receive: Predictive directional measurement of volatility spillovers",
+   "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:28:y:2012:i:1:p:57-66",
+   "publisher": "Elsevier",
+   "date": "2012-01-01",
+   "excerpt": "generalized vector autoregressive framework in which forecast-error variance decompositions are invariant to the variable ordering ... measures of both the total and directional volatility spillovers ... daily volatility spillovers across US stock, bond, foreign exchange and commodities markets, from January 1999 to January 2010.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "International Asset Allocation With Regime Shifts",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:15:y:2002:i:4:p:1137-1187",
+   "publisher": "EconPapers/RePEc",
+   "date": "2002-10-01",
+   "excerpt": "Correlations between international equity market returns tend to increase in highly volatile bear markets, which has led some to doubt the benefits of international diversification. This article solves the dynamic portfolio choice problem of a U.S. investor faced with a time-varying investment opportunity set modeled using a regime-switching process which may be characterized by correlations and volatilities that increase in bad times. International diversification is still valuable with regime changes and currency hedging imparts further benefit. The costs of ignoring the regimes are small for all-equity portfolios but increase when a conditionally risk-free asset can be held.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle",
+   "url": "https://ideas.repec.org/a/ecm/emetrp/v57y1989i2p357-84.html",
+   "publisher": "Econometric Society",
+   "date": "1989-03-01",
+   "excerpt": "This paper models occasional, discrete shifts in the growth rate of a nonstationary series. Algorithms for inferring these unobserved shifts are presented, a byproduct of which permits estimation of parameters by maximum likelihood. An empirical application of this technique suggests that the periodic shift from a positive growth rate to a negative growth rate is a recurrent feature of the U.S. business cycle and indeed could be used as an objective criterion for defining and measuring economic recessions. The estimated parameter values suggest that a typical economic recession is associated with a 3 percent permanent drop in the level of GNP.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Switches in Interest Rates",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i2p163-82.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-04-01",
+   "excerpt": "We examine the econometric performance of regime-switching models for interest rate data from the United States, Germany, and the United Kingdom. Regime-switching models forecast better out-of-sample than single-regime models, including an affine multifactor model, but do not always match moments very well. Regime-switching models incorporating international short-rate and term spread information forecast better, match sample moments better, and classify regimes better than univariate regime-switching models. Finally, the regimes in interest rates correspond reasonably well with business cycles, at least in the United States.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1069,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 32,
+ "queue_by": "omid",
+ "publish_at": "2027-03-06T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   }
+  ]
+ }
+}

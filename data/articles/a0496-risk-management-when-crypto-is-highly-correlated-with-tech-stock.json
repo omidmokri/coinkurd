@@ -1,0 +1,1628 @@
+{
+ "slug": "a0496-risk-management-when-crypto-is-highly-correlated-with-tech-stock",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:38:29+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     3
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     3
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [],
+    [
+     3
+    ],
+    [
+     3,
+     1,
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     3
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [],
+   [
+    3
+   ],
+   [],
+   [
+    5,
+    6
+   ]
+  ],
+  "mistakes": [
+   [
+    3
+   ],
+   [
+    8
+   ],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.36 - 0.01",
+      "result": "0.35",
+      "given": {}
+     },
+     {
+      "expr": "0.36 ÷ 0.01",
+      "result": "36",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.36 × 60 ÷ 25",
+      "result": "0.864",
+      "given": {
+       "فرضی: نوسان سالانهٔ بیت‌کوین (درصد)": 60,
+       "فرضی: نوسان سالانهٔ نزدک 100 (درصد)": 25
+      }
+     },
+     {
+      "expr": "0.36 × 0.36",
+      "result": "0.1296",
+      "given": {}
+     },
+     {
+      "expr": "0.1296 × 100",
+      "result": "12.96",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.8 × 60 ÷ 25",
+      "result": "1.92",
+      "given": {
+       "فرضی: نوسان سالانهٔ بیت‌کوین (درصد)": 60,
+       "فرضی: نوسان سالانهٔ نزدک 100 (درصد)": 25,
+       "فرضی: همبستگی رژیم تنش": 0.8
+      }
+     },
+     {
+      "expr": "0.8 × 0.8",
+      "result": "0.64",
+      "given": {
+       "فرضی: همبستگی رژیم تنش": 0.8
+      }
+     },
+     {
+      "expr": "10000 × 0.864",
+      "result": "8640",
+      "given": {
+       "فرضی: موقعیت بیت‌کوین (دلار)": 10000
+      }
+     },
+     {
+      "expr": "10000 × 1.92",
+      "result": "19200",
+      "given": {
+       "فرضی: موقعیت بیت‌کوین (دلار)": 10000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "5 × 0.864",
+      "result": "4.32",
+      "given": {}
+     },
+     {
+      "expr": "10000 × 4.32 ÷ 100 + 10000 × 5 ÷ 100",
+      "result": "932",
+      "given": {
+       "فرضی: هر موقعیت (دلار)": 10000
+      }
+     },
+     {
+      "expr": "5 × 1.92",
+      "result": "9.6",
+      "given": {}
+     },
+     {
+      "expr": "10000 × 9.6 ÷ 100 + 10000 × 5 ÷ 100",
+      "result": "1460",
+      "given": {
+       "فرضی: هر موقعیت (دلار)": 10000
+      }
+     },
+     {
+      "expr": "1460 ÷ 20000 × 100",
+      "result": "7.3",
+      "given": {
+       "فرضی: کل سبد (دلار)": 20000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10000 × (100 - 59) ÷ 100",
+      "result": "4100",
+      "given": {
+       "فرضی: سرمایه (دلار)": 10000
+      }
+     },
+     {
+      "expr": "-21.6 - 5.21",
+      "result": "-26.81",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های مدیریت ریسک در شرایط همبستگی بالای کریپتو با فناوری",
+   "dek": "درک کنید که چرا همبستگی میانگین بیت‌کوین و نزدک ریسک واقعی سبد را کمتر از حد نشان می‌دهد و چگونه با بتای شرطی، نسبت پوشش و سقف مواجههٔ ترکیبی، ریسک «روزهای تنش مشترک» را کمّی و محدود کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: واگرایی یک‌ماهه، هم‌جهتی در روزهای بزرگ",
+     "t": [
+      "در دادهٔ سایت، بیت‌کوین در 22 دسامبر در 48033.77 دلار بسته شد؛ تغییر یک‌ماهه −21.6 درصد و تغییر هفتگی 8.41 درصد. نزدک 100 در 21 دسامبر در 27897.92 واحد بسته شد؛ با تغییر 5.21 درصد در یک ماه و 7.5 درصد در یک هفته. یعنی در افق ماهانه دو دارایی واگرا بوده‌اند و در افق هفتگی هم‌جهت.",
+      "گزارش بیت‌وایز (Bitwise) که 3 دسامبر منتشر شد نشان می‌دهد از ژانویهٔ 2020 تا اواخر نوامبر 2026، در 58 درصد جلسه‌ها QQQ کمتر از 1 درصد حرکت کرده و در آن روزها بیت‌کوین و QQQ فقط در 54 درصد موارد هم‌جهت بوده‌اند؛ اما در هر سه روزی که QQQ بیش از 5 درصد جابه‌جا شد، بیت‌کوین هم‌جهت با آن حرکت کرد. نگهداری بیت‌کوین فقط در 98 روزی که نزدک 100 دست‌کم 3 درصد نوسان داشت، به زیان 59 درصدی می‌انجامید.",
+      "در سمت سهام فناوری، بدهی حساب‌های مارجین آمریکا در نوامبر 87.6 میلیارد دلار کاهش یافت و شاخص نیمه‌هادی فیلادلفیا 17.1 درصد افت کرد؛ در بازار رمزارز نیز لیکوئید شدن موقعیت‌های خرید بیت‌کوین از ابتدای فصل چهارم به 9.97 میلیارد دلار رسید. هر دو بازار هم‌زمان در حال کاهش اهرم بوده‌اند."
+     ]
+    },
+    {
+     "h": "مفهوم: همبستگی میانگین در برابر همبستگی شرطی دنباله",
+     "t": [
+      "همبستگی میانگین (Unconditional Correlation) همهٔ روزها را با وزن برابر ترکیب می‌کند؛ اما ریسک سبد در چند روز معدود ساخته می‌شود. داده‌های بیت‌وایز همین را نشان می‌دهد: در روزهای آرام، هم‌جهتی نزدیک به سکه‌انداختن است و در روزهای بسیار بزرگ، کامل.",
+      "بتای شرطی (Conditional Beta) به‌صورت همبستگی ضرب در نسبت نوسان بیت‌کوین به نوسان نزدک تعریف می‌شود. نسبت پوشش حداقل واریانس (Minimum-Variance Hedge Ratio) همین بتاست و درصدی از واریانس که با این پوشش حذف می‌شود برابر مجذور همبستگی است. پس با همبستگی پایین، پوشش با شاخص سهام ریسک کمی را حذف می‌کند، اما در رژیم تنش اثرش ناگهان بزرگ می‌شود.",
+      "پیامد عملی: محدودیت‌های ریسک باید بر پایهٔ همبستگی رژیم تنش تنظیم شوند، نه بر پایهٔ همبستگی میانگین دورهٔ آرام."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از جزیرهٔ جدا تا دارایی ریسکی",
+     "t": [
+      "لیو و تسیوینسکی (2021) نشان دادند که بیت‌کوین، ریپل و اتریوم به بیشتر عوامل رایج بازار سهام و کلان اقتصادی مواجهه ندارند و بازده آن‌ها با عوامل خاص بازار رمزارز مانند مومنتوم سری زمانی و شاخص‌های توجه سرمایه‌گذار پیش‌بینی می‌شود.",
+      "کوربت و همکاران (2018) رمزارزها را نسبتاً جدا از دارایی‌های مالی یافتند، اما تأکید کردند که پیوندها در زمان تغییر می‌کنند و بازتاب شوک‌های بیرونی‌اند. صندوق بین‌المللی پول گزارش داد که همبستگی بازده بیت‌کوین و S&P 500 از 0.01 در 2017 تا 2019 به 0.36 در 2020 تا 2021 جهش کرد.",
+      "کلاین و همکاران (2018) با مدل BEKK-GARCH دریافتند بیت‌کوین برخلاف طلا با بازارهای نزولی همبستگی مثبت دارد و قابلیت پوشش پایداری ندارد. کاراو (2023) نشان داد قیمت بیت‌کوین فقط از اواخر 2020 به اعلام‌های سیاست پولی آمریکا مانند سایر دارایی‌های ریسکی واکنش نشان می‌دهد.",
+      "لونگن و سولنیک (2001) برای بازارهای سهام نشان دادند همبستگی به روند بازار مرتبط است و در بازارهای نزولی افزایش می‌یابد، نه در بازارهای صعودی؛ الگویی که با داده‌های روزهای بزرگ بیت‌وایز سازگار است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه لایهٔ کنترل ریسک",
+     "t": [
+      "لایهٔ اول، دو بتا: بتای دورهٔ آرام و بتای دورهٔ تنش را جداگانه برآورد کنید و برای سقف مواجهه، بتای تنش را به کار ببرید.",
+      "لایهٔ دوم، سقف مواجههٔ ترکیبی: موقعیت رمزارز و سهام فناوری را یک ریسک واحد ببینید و زیان سناریوی «حرکت 5 درصدی نزدک» را روی مجموع آن‌ها بسنجید، چون در چنین روزهایی هم‌جهتی کامل دیده شده است.",
+      "لایهٔ سوم، پایش اهرم: کاهش هم‌زمان اهرم در دو بازار، مانند افت بدهی مارجین و لیکوئیدیشن‌های فصل چهارم، نشانهٔ افزایش احتمال حرکت‌های هم‌جهت است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بتا، نسبت پوشش و زیان سناریو",
+     "t": [
+      "گام 1: افزایش همبستگی گزارش صندوق بین‌المللی پول 0.35 واحد است و همبستگی جدید 36 برابر مقدار قبلی است.",
+      "گام 2: با نوسان سالانهٔ فرضی 60 درصد برای بیت‌کوین و 25 درصد برای نزدک، بتای آرام با همبستگی 0.36 برابر 0.864 است و پوشش حداقل واریانس فقط 0.1296 از واریانس، یعنی 12.96 درصد، را حذف می‌کند.",
+      "گام 3: در رژیم تنش با همبستگی فرضی 0.8، بتا 1.92 می‌شود و سهم واریانس حذف‌شدنی به 0.64 می‌رسد. برای موقعیت فرضی 10,000 دلاری بیت‌کوین، اندازهٔ پوشش در دو رژیم 8640 و 19200 دلار است.",
+      "گام 4: سبد فرضی شامل 10,000 دلار بیت‌کوین و 10,000 دلار سهام فناوری را در روزی با افت 5 درصدی نزدک می‌سنجیم. با بتای آرام، افت بیت‌کوین 4.32 درصد و زیان کل 932 دلار است؛ با بتای تنش، افت بیت‌کوین 9.6 درصد و زیان کل 1460 دلار، یعنی 7.3 درصد کل سبد.",
+      "گام 5: یافتهٔ بیت‌وایز را به پول تبدیل می‌کنیم: 10,000 دلار فرضی که فقط در 98 روز پرنوسان نزدک در بیت‌کوین بوده، با زیان 59 درصدی به 4100 دلار می‌رسید. همچنین عملکرد یک‌ماههٔ بیت‌کوین 26.81 واحد درصد از نزدک 100 عقب بوده است؛ همبستگی بالا در روزهای بزرگ با واگرایی بزرگ در افق ماهانه منافاتی ندارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نوسان‌ها و همبستگی رژیم تنش در این مثال فرضی‌اند؛ برآورد واقعی آن‌ها به پنجرهٔ زمانی و روش وابسته است و در دنباله‌ها با خطای بزرگ همراه است.",
+      "نمونهٔ روزهای بیش از 5 درصد نزدک فقط سه روز بوده است؛ هم‌جهتی کامل در سه روز، برآورد آماری قابل اتکایی از همبستگی دنباله نیست.",
+      "پوشش با قراردادهای شاخص هزینهٔ تأمین مالی، ریسک پایه و خطر لیکوئیدیشن دارد و در روزهای آرام می‌تواند خودش منبع زیان باشد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "همبستگی و بتا را جداگانه برای روزهای آرام و روزهای پرنوسان برآورد کنید.",
+    "موقعیت‌های رمزارز و سهام فناوری را در یک سقف ریسک مشترک بشمارید.",
+    "سناریوی حرکت 5 درصدی نزدک را روی کل سبد اجرا و زیان آن را ثبت کنید.",
+    "نسبت پوشش را با تغییر رژیم همبستگی بازبینی کنید.",
+    "داده‌های اهرم هر دو بازار، مانند بدهی مارجین و لیکوئیدیشن‌ها، را پایش کنید."
+   ],
+   "mistakes": [
+    "اتکا به همبستگی میانگین پایین برای نتیجه‌گیری اینکه بیت‌کوین تنوع‌بخش سهام فناوری است.",
+    "فرض اینکه بیت‌کوین مانند طلا در بازار نزولی پناهگاه است.",
+    "پوشش ثابت با بتای دورهٔ آرام که در روز تنش کمتر از نصف اندازهٔ لازم است.",
+    "نتیجه‌گیری آماری از چند روز معدود دنباله‌ای."
+   ],
+   "terms": [
+    [
+     "Conditional Beta",
+     "بتای شرطی؛ حساسیت بازده بیت‌کوین به نزدک در یک رژیم مشخص، برابر همبستگی ضرب در نسبت نوسان‌ها."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "نسبت پوشش حداقل واریانس؛ اندازهٔ موقعیت پوششی که واریانس سبد را کمینه می‌کند و سهم حذف‌شده‌اش مجذور همبستگی است."
+    ],
+    [
+     "Tail Dependence",
+     "وابستگی دنباله؛ هم‌حرکتی دو دارایی در حرکت‌های بسیار بزرگ که می‌تواند از همبستگی میانگین بسیار بیشتر باشد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin made more gains on days when Nasdaq 100 remained flat: Bitwise",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-made-more-gains-on-days-when-nasdaq-100-remained-flat-bitwise-202612030504",
+   "publisher": "FXStreet",
+   "date": "2026-12-03",
+   "excerpt": "Bitcoin (BTC) made most of its gains from January 2020 to late November 2026 on days when the Nasdaq-100 moved less than 1% ... QQQ moved less than 1% in either direction on 58% of the sessions studied. ... On those days, Bitcoin and QQQ moved in the same direction just 54% of the time. ... In the past decade, there hasn't been a single day when the 90-day correlation was 'high,' ... Bitcoin moved in the same direction as QQQ on all three days when the fund shifted by more than 5%. ... The Nasdaq-100 moved 5% or more in either direction on about 1% of the days the report studied. ... Hougan added that those sessions accounted for just 3.4% of Bitcoin's total price movement over the period. ... Hougan added that holding Bitcoin only on the 98 days when the Nasdaq-100 swung at least 3% would have produced a 59% loss.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Crypto Prices Move More in Sync With Stocks, Posing New Risks",
+   "url": "https://www.imf.org/en/blogs/articles/2022/01/11/crypto-prices-move-more-in-sync-with-stocks-posing-new-risks",
+   "publisher": "IMF Blog",
+   "date": "2022-01-11",
+   "excerpt": "returns on Bitcoin and the S&P 500 had a correlation coefficient of 0.01 in 2017–19. That correlation jumped to 0.36 for 2020–21, indicating the assets increasingly moved together.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Americans borrowed a record $1.50 trillion from their brokers this year to buy stocks. In two months, that debt shrank by $119.3 billion ... This time, about 8% is gone, and hedge funds have already turned against tech stocks. November alone wiped out $87.6 billion, the largest one-month dollar drop in FINRA's records. ... The decline edges past the $118 billion slide in late 2008, FINRA data shows. ... Investors cut margin balances by $87.6 billion in November to $1.36 trillion, per FINRA data going back to 1997 ... the PHLX Semiconductor Index fell 17.1% ... November's $1.36 trillion balance is still higher than any month on record before May 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin leverage rebounds despite historic liquidations",
+   "url": "https://cointribune.com/en/bitcoin-leverage-rebounds-despite-historic-liquidations",
+   "publisher": "Cointribune",
+   "date": "2026-12-11",
+   "excerpt": "Nearly 10 billion dollars of long positions on bitcoin have been liquidated since October ... The fourth quarter of 2026 shows the second highest amount of long liquidations in Bitcoin history. Despite this historic purge, open interest increased by 9% after the last crash. ... have reached $9.97 billion since the start of the fourth quarter. This amount is more than triple the $3.09 billion recorded between July and September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Risks and Returns of Cryptocurrency",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i6p2689-2727..html",
+   "publisher": "Oxford University Press",
+   "date": "2021-06-01",
+   "excerpt": "We establish that the risk-return tradeoff of cryptocurrencies (Bitcoin, Ripple, and Ethereum) is distinct from those of stocks, currencies, and precious metals. Cryptocurrencies have no exposure to most common stock market and macroeconomic factors. ... In contrast, we show that the cryptocurrency returns can be predicted by factors which are specific to cryptocurrency markets. Specifically, we determine that there is a strong time-series momentum effect and that proxies for investor attention strongly forecast cryptocurrency returns.",
+   "authors": "Yukun Liu, Aleh Tsyvinski",
+   "venue": "Review of Financial Studies, 34(6)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Bitcoin is not the New Gold – A comparison of volatility, correlation, and portfolio performance",
+   "url": "https://econpapers.repec.org/RePEc:eee:finana:v:59:y:2018:i:c:p:105-116",
+   "publisher": "EconPapers/RePEc",
+   "date": "2018-10-01",
+   "excerpt": "Secondly, we implement a BEKK-GARCH model to estimate time-varying conditional correlations. Gold plays an important role in financial markets with flight-to-quality in times of market distress. Our results show that Bitcoin behaves as the exact opposite and it positively correlates with downward markets. Lastly, we analyze the properties of Bitcoin as portfolio component and find no evidence for stable hedging capabilities. We conclude that Bitcoin and Gold feature fundamentally different properties as assets and linkages to equity markets. Our results hold for the broad cryptocurrency index CRIX.",
+   "authors": "Tony Klein, Hien Pham Thu, Thomas Walther",
+   "venue": "International Review of Financial Analysis, 59",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy and Bitcoin",
+   "url": "https://ideas.repec.org/a/eee/jimfin/v137y2023ics0261560623000815.html",
+   "publisher": "Elsevier",
+   "date": "2023-01-01",
+   "excerpt": "I empirically study the impact of monetary policy on Bitcoin, and show that is has evolved over time. First, based on high-frequency data, the paper documents that Bitcoin prices did not immediately respond to US monetary policy announcements in the past; they only started doing so in late 2020, in a manner similar to other risky asset prices. ... I confirm the contractionary impact of a US monetary tightening in the post-2020 time period, but show that, historically, a US tightening used to persistently increase rather than decrease Bitcoin prices. ... and link increased Bitcoin demand to East Asian economies subject to capital controls, particularly China. ... its recent responses to monetary policy confirm its role as a primarily speculative asset",
+   "authors": "Sören Karau",
+   "venue": "Journal of International Money and Finance, 137",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Exploring the dynamic relationships between cryptocurrencies and other financial assets",
+   "url": "https://ideas.repec.org/a/eee/ecolet/v165y2018icp28-34.html",
+   "publisher": "Elsevier (RePEc listing)",
+   "date": "2018-04-01",
+   "excerpt": "analyse, in the time and frequency domains, the relationships between three popular cryptocurrencies and a variety of other financial assets. We find evidence of the relative isolation of these assets from the financial and economic assets. Our results show that cryptocurrencies may offer diversification benefits for investors with short investment horizons. Time variation in the linkages reflects external economic and financial shocks.",
+   "authors": "Shaen Corbet, Andrew Meegan, Charles Larkin, Brian Lucey, Larisa Yarovaya",
+   "venue": "Economics Letters, 165",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Extreme Correlation of International Equity Markets",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:2:p:649-676",
+   "publisher": "Journal of Finance",
+   "date": "2001-04-01",
+   "excerpt": "Empirically, we reject the null hypothesis of multivariate normality for the negative tail, but not for the positive tail. We also find that correlation is not related to market volatility per se but to the market trend. Correlation increases in bear markets, but not in bull markets.",
+   "authors": "François Longin, Bruno Solnik",
+   "venue": "Journal of Finance, 56(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1053,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 496,
+ "queue_by": "omid",
+ "publish_at": "2027-03-13T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}

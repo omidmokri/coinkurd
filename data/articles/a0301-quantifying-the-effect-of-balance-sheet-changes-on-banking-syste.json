@@ -1,0 +1,1591 @@
+{
+ "slug": "a0301-quantifying-the-effect-of-balance-sheet-changes-on-banking-syste",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:37:54+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     7,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     5,
+     4,
+     3,
+     1,
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     5
+    ],
+    [
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [],
+   [
+    3
+   ],
+   [],
+   [
+    4,
+    5
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    8
+   ],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5932 - 3418",
+      "result": "2514",
+      "given": {}
+     },
+     {
+      "expr": "3418 ÷ 5932 × 100",
+      "result": "57.62",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "36669 ÷ 196558 × 100",
+      "result": "18.66",
+      "given": {}
+     },
+     {
+      "expr": "196558 - 36669",
+      "result": "159889",
+      "given": {}
+     },
+     {
+      "expr": "98240 ÷ 159889 × 100",
+      "result": "61.44",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2995713 - 2919473",
+      "result": "76240",
+      "given": {}
+     },
+     {
+      "expr": "924399 - 849676",
+      "result": "74723",
+      "given": {}
+     },
+     {
+      "expr": "74723 ÷ 76240 × 100",
+      "result": "98.01",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10 × 1000",
+      "result": "10000",
+      "given": {
+       "millions per billion": 1000
+      }
+     },
+     {
+      "expr": "74723 ÷ 10000",
+      "result": "7.47",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.34 - 4.15",
+      "result": "0.19",
+      "given": {}
+     },
+     {
+      "expr": "2995713 ÷ 6474762 × 100",
+      "result": "46.27",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر تغییرات ترازنامه بر نقدینگی سیستم بانکی",
+   "dek": "آموزش کمی‌سازی سهم واقعی رشد ترازنامهٔ فدرال رزرو در ذخایر بانک‌ها با اتحاد حسابداری H.4.1، نسبت عبور، اثر حساب خزانه و فاصلهٔ ریپو از نرخ بهرهٔ ذخایر، روی داده‌های هفتهٔ منتهی به 16 دسامبر.",
+   "sections": [
+    {
+     "h": "بستر موضوع: ترازنامه‌ای که دوباره بزرگ می‌شود و ریپویی که گران شده است",
+     "t": [
+      "فدرال رزرو در نشست 9 دسامبر هم نرخ را یک‌چهارم واحد درصد بالا برد و هم تأکید کرد سیاست «ذخایر کافی» در نظام بانکی را ادامه می‌دهد. یادداشت اجرایی همان روز نرخ بهرهٔ ذخایر (IORB) را از 10 دسامبر 4.15 درصد و نرخ ریپوی معکوس شبانه را 4.0 درصد تعیین کرد و دستور داد در صورت لزوم با خرید اسناد خزانه، ذخایر در سطح کافی نگه داشته شود.",
+      "فدرال رزرو نیویورک اعلام کرد بین 14 دسامبر و 14 ژانویه حدود 10 میلیارد دلار اسناد کوتاه‌مدت خزانه می‌خرد و به توقفی که از اواسط اوت آغاز شده بود پایان می‌دهد؛ کل دارایی‌های فدرال حدود 6.7 تریلیون دلار است. هم‌زمان، ریپوی گذر سال حدود 4.34 درصد قیمت‌گذاری شد، 9 واحد پایه بالاتر از دامنهٔ هدف، و مؤسسات مالی در سه جلسه نزدیک 99 میلیارد دلار از تسهیلات ریپوی دائمی (SRP) گرفتند.",
+      "پرسش این مقاله کمّی است: از هر دلار افزایش ترازنامه، چند سنت واقعاً به ذخایر بانک‌ها، یعنی نقدینگی قابل‌استفادهٔ نظام بانکی، می‌رسد؟"
+     ]
+    },
+    {
+     "h": "مفهوم: اتحاد حسابداری ذخایر و «نسبت عبور» ترازنامه",
+     "t": [
+      "گزارش هفتگی H.4.1 ترازنامهٔ فدرال را به دو بخش تقسیم می‌کند: عوامل تأمین‌کنندهٔ ذخایر (اوراق در مالکیت، وام‌ها و ریپو) و عوامل جذب‌کننده (اسکناس در گردش، حساب عمومی خزانه یا TGA، ریپوی معکوس و سایر بدهی‌ها). ذخایر بانک‌ها باقی‌ماندهٔ این اتحاد است؛ ارقام جدول به میلیون دلار است.",
+      "بنابراین تغییر ذخایر برابر است با تغییر عوامل تأمین‌کننده منهای تغییر عوامل جذب‌کنندهٔ غیر از ذخایر. «نسبت عبور» (Pass-through) را تغییر ذخایر تقسیم بر تغییر عوامل تأمین‌کننده تعریف می‌کنیم. نسبت نزدیک به 100 درصد یعنی رشد ترازنامه مستقیماً نقدینگی بانکی ساخته است؛ نسبت پایین یعنی رشد ترازنامه در اسکناس یا حساب خزانه جذب شده است.",
+      "حساب عمومی خزانه پرنوسان‌ترین عامل جذب‌کننده است. دریافت مالیات و فروش اوراق، پول را از حساب بانک‌ها به حساب خزانه نزد فدرال منتقل می‌کند و ذخایر را بی‌آنکه اندازهٔ ترازنامه تغییر کند کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: آستانهٔ کمیابی ذخایر و محدودیت ترازنامهٔ واسطه‌ها",
+     "t": [
+      "کوپلند، دافی و یانگ (2025، Quarterly Journal of Economics) نشان دادند احتمال بحران نقدینگی در بازار عمده‌فروشی دلار به سطح ذخایر بزرگ‌ترین واسطه‌های این بازار بستگی دارد، و تأخیر معنادار در پرداخت‌های درون‌روزی به این مؤسسات در دو هفتهٔ قبل، نشانهٔ پیش‌نگر تنش است؛ یعنی توزیع ذخایر، نه فقط مجموع آن، مهم است.",
+      "دو، هبر و لی (Journal of Financial Economics) نشان دادند پس از بحران مالی جهانی، دیلرها از موقعیت خالص فروش به خالص خرید اوراق خزانه رسیدند و هزینهٔ ترازنامه و تأمین مالی وارد قیمت اوراق شد؛ عرضهٔ اوراق خزانه محرک محتمل این تغییر رژیم است.",
+      "یک مقالهٔ تازهٔ کارکنان فدرال رزرو (FEDS 2026) استدلال می‌کند محدودیت الزام‌آور اندازهٔ ترازنامه ظرفیت بازار ریپو است، که عمدتاً از عرضهٔ نقدینگی صندوق‌های بازار پول می‌آید، نه تقاضای بانک‌ها برای ذخایر؛ و نرخ سیاستی بالاتر این ظرفیت را بیشتر می‌کند.",
+      "گانیون، راسکین، رماشه و ساک (2011، IJCB) نشان دادند خریدهای گستردهٔ اوراق، نرخ‌های بلندمدت را به‌طور معنادار و پایدار کاهش داد و این اثر عمدتاً از کاهش صرف ریسک و صرف دوره بود؛ پس اثر ترازنامه بر قیمت دارایی‌ها از اثر آن بر ذخایر جداست."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار سنجه برای پایش هفتگی نقدینگی بانکی",
+     "t": [
+      "سنجهٔ اول، نسبت عبور سالانه: تغییر یک‌سالهٔ ذخایر تقسیم بر تغییر یک‌سالهٔ عوامل تأمین‌کننده.",
+      "سنجهٔ دوم، شکاف میانگین و چهارشنبه: تفاوت میانگین هفتگی ذخایر با رقم روز چهارشنبه، که فشارهای درون‌هفته‌ای را نشان می‌دهد.",
+      "سنجهٔ سوم، سهم TGA: چه بخشی از نوسان ذخایر را جابه‌جایی حساب خزانه توضیح می‌دهد.",
+      "سنجهٔ چهارم، قیمت: فاصلهٔ نرخ ریپو از نرخ بهرهٔ ذخایر. اگر کمیت‌ها کافی به نظر برسند اما ریپو بالاتر از IORB معامله شود، طبق یافتهٔ کوپلند و همکاران توزیع ذخایر را بررسی کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: H.4.1 هفتهٔ منتهی به 16 دسامبر",
+     "t": [
+      "گام 1، هفتگی: عوامل تأمین‌کننده 5,932 میلیون دلار و ذخایر 3,418 میلیون دلار افزایش یافت؛ پس 5,932 منهای 3,418 یعنی 2,514 میلیون دلار در سایر عوامل جذب‌کننده نشست. نسبت عبور هفتگی 3,418 ÷ 5,932 یعنی حدود 57.62 درصد است. در همین هفته، تغییر میانگین TGA برابر −17,843 میلیون دلار بود و اسکناس در گردش 5,741 میلیون دلار بالا رفت.",
+      "گام 2، سالانه: نسبت به 17 دسامبر 2025، عوامل تأمین‌کننده 196,558 و ذخایر فقط 36,669 میلیون دلار رشد کرده‌اند؛ نسبت عبور یک‌ساله 36,669 ÷ 196,558 یعنی حدود 18.66 درصد است. از 159,889 میلیون دلار باقی‌مانده، اسکناس در گردش با 98,240 میلیون دلار حدود 61.44 درصد را جذب کرده است.",
+      "گام 3، درون‌هفته: ذخایر روز چهارشنبه 2,919,473 و میانگین هفته 2,995,713 میلیون دلار بود؛ یعنی 76,240 میلیون دلار کمتر. در همان روز TGA با 924,399 میلیون دلار، 74,723 میلیون دلار بالاتر از میانگین 849,676 بود؛ پس جابه‌جایی حساب خزانه حدود 98.01 درصد افت درون‌هفته‌ای ذخایر را توضیح می‌دهد.",
+      "گام 4، مقیاس خرید: خرید حدود 10 میلیارد دلاری اعلام‌شده معادل 10,000 میلیون دلار است؛ جهش یک‌روزهٔ TGA حدود 7.47 برابر کل خرید یک‌ماههٔ برنامه است.",
+      "گام 5، قیمت: ریپوی گذر سال در 4.34 درصد، حدود 4.34 منهای 4.15 یعنی 0.19 واحد درصد بالاتر از نرخ بهرهٔ ذخایر است؛ یعنی با وجود رشد سالانهٔ ذخایر، بانک‌ها برای وام‌دادن ذخیره در پایان سال صرف می‌خواهند. نسبت ذخایر به اوراق در مالکیت نیز 2,995,713 ÷ 6,474,762 یعنی حدود 46.27 درصد است. بازده 10 سالهٔ آمریکا در آخرین ثبت سایت 5.02 درصد و شاخص دلار 106.16 است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "رشد ترازنامه را با رشد نقدینگی بانکی یکی نگیرید؛ در مثال بالا کمتر از یک‌پنجم رشد یک‌سالهٔ عوامل تأمین‌کننده به ذخایر رسیده است.",
+      "میانگین هفتگی نوسان‌های درون‌هفته‌ای را پنهان می‌کند. روزهای پرداخت مالیات، تسویهٔ حراج اوراق و پایان فصل را جداگانه بررسی کنید، چون تنش ریپو معمولاً در همین روزها ظاهر می‌شود.",
+      "مجموع ذخایر ممکن است کافی باشد در حالی که ذخایر نزد واسطه‌های اصلی کم است؛ این همان یافتهٔ «ذخایر آن‌قدرها هم کافی نبود» است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تغییر عوامل تأمین‌کننده و تغییر ذخایر را از یک جدول و یک تاریخ برداشته‌اید.",
+    "نسبت عبور را هم هفتگی و هم یک‌ساله حساب کرده‌اید.",
+    "رقم چهارشنبه را کنار میانگین هفته گذاشته‌اید.",
+    "سهم حساب خزانه و اسکناس در گردش را از جذب ذخایر جدا کرده‌اید.",
+    "نرخ ریپو را با نرخ بهرهٔ ذخایر و سقف دامنهٔ هدف مقایسه کرده‌اید."
+   ],
+   "mistakes": [
+    "خواندن اندازهٔ کل ترازنامه به‌عنوان معیار مستقیم نقدینگی بانکی.",
+    "نادیده‌گرفتن نوسان حساب عمومی خزانه در روزهای مالیات و تسویهٔ اوراق.",
+    "تکیه بر مجموع ذخایر بدون توجه به توزیع آن میان واسطه‌های بزرگ.",
+    "یکی‌گرفتن اثر ترازنامه بر بازده اوراق با اثر آن بر ذخایر."
+   ],
+   "terms": [
+    [
+     "Reserve Balances",
+     "سپرده‌های بانک‌ها نزد فدرال رزرو؛ باقی‌ماندهٔ اتحاد عوامل تأمین‌کننده و جذب‌کنندهٔ ذخایر."
+    ],
+    [
+     "Treasury General Account (TGA)",
+     "حساب جاری خزانه‌داری آمریکا نزد فدرال رزرو؛ افزایش آن ذخایر بانک‌ها را کاهش می‌دهد."
+    ],
+    [
+     "Pass-through Ratio",
+     "نسبت تغییر ذخایر به تغییر عوامل تأمین‌کنندهٔ ذخایر در یک دوره."
+    ],
+    [
+     "Reserve Management Purchases",
+     "خرید اسناد کوتاه‌مدت خزانه برای نگه‌داشتن ذخایر در سطح کافی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Factors Affecting Reserve Balances of Depository Institutions and Condition Statement of Federal Reserve Banks (H.4.1), December 17, 2026",
+   "url": "https://www.federalreserve.gov/releases/h41/20261217/",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-17",
+   "excerpt": "Averages of daily figures | Week ended Dec 16, 2026 | Change from week ended Dec 9, 2026 | Change from Dec 17, 2025 | Wednesday Dec 16, 2026. Reserve balances with Federal Reserve Banks: 2,995,713 | +3,418 | +36,669 | 2,919,473. Total factors supplying reserve funds: 6,797,141 | +5,932 | +196,558 | 6,801,632. Securities held outright: 6,474,762 | +3,352 | +224,296 | 6,478,384. Bills: 595,306 | +3,359 | +394,370 | 598,906. Reverse repurchase agreements: 332,744 | +416 | +1,175 | 339,458. U.S. Treasury, General Account: 849,676 | -17,843 | +16,583 | 924,399. Currency in circulation: 2,524,291 | +5,741 | +98,240 | 2,526,909.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Implementation Note issued December 9, 2026",
+   "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "raise the interest rate paid on reserve balances to 4.15 percent, effective December 10, 2026 ... Conduct standing overnight reverse repurchase agreement operations at an offering rate of 4.0 percent ... When appropriate, increase the System Open Market Account holdings of securities through purchases of Treasury bills ... to maintain an ample level of reserves ... Roll over at auction all principal payments from the Federal Reserve's holdings of Treasury securities ... Reinvest all principal payments from the Federal Reserve's holdings of agency securities into Treasury bills.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US funding markets face modest year-end stress, but debt ceiling risks loom (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+   "publisher": "Reuters via Kitco",
+   "date": "2026-12-18",
+   "excerpt": "The market has priced repos at the turn of this year ... at around 4.34% on Wednesday, broker-dealer Curvature Securities said ... or 9 basis points above the Fed's target range of 4.0%-4.25%. ... expects the 'turn' to fall back toward 4.25% as the year comes to a close. ... US banks and other financial institutions borrowed nearly $99 billion from the SRP ... over three trading sessions from the end of November to the beginning of December ... The central bank announced plans last Friday to purchase $10 billion in Treasury securities ... between mid-December and mid-January ... The debt limit is likely to become binding in February",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed restarts reserve management purchases, ending four-month pause with $10 billion in Treasury bill buying",
+   "url": "https://political.org/2026/12/11/new-york-fed-restarts-reserve-management-purchases-ending-four-month-pause-with-10-billion-in-treasury-bill-buying/",
+   "publisher": "political.org",
+   "date": "2026-12-11",
+   "excerpt": "\"The Federal Reserve will buy about $10 billion in short-term Treasury securities between December 14 and January 14.\" \"The move means the Fed will again buy Treasury bills in large enough size to grow its overall balance sheet.\" \"It ends a pause that began in mid-August.\" \"The RMPs will be joined by $12.4 billion in reinvestment purchases\" \"Overall Fed holdings stand at $6.7 trillion and could grow by $100 billion to $200 billion due to RMPs.\" \"The program began in December 2025 at about $40 billion a month and held that pace through the period ending April 13.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement, December 9, 2026",
+   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Reserves Were Not So Ample After All",
+   "url": "https://doi.org/10.1093/qje/qjae034",
+   "publisher": "Oxford University Press",
+   "date": "2025-02-01",
+   "excerpt": "We show that the likelihood of a liquidity crunch in wholesale U.S. dollar funding markets depends on levels of reserve balances at the financial institutions that are the most active intermediaries of these markets. Heightened risk of an imminent liquidity crunch is signaled by significant delays in intraday payments to these large financial institutions over the prior two weeks. Our study contributes to the broader dialogue surrounding the Federal Reserve’s ongoing quantitative tightening.",
+   "authors": "Adam Copeland, Darrell Duffie, Yilin Yang",
+   "venue": "Quarterly Journal of Economics 140(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Intermediary Balance Sheets and the Treasury Yield Curve",
+   "url": "https://ideas.repec.org/p/nbr/nberwo/30222.html",
+   "publisher": "NBER (IDEAS/RePEc); published in Journal of Financial Economics",
+   "date": "2023",
+   "excerpt": "We document a regime change in the Treasury market post-Global Financial Crisis (GFC): dealers switched from net short to net long Treasury bonds. We construct net-long and net-short curves that account for balance sheet and financing costs, and show that actual yields moved from the net short curve pre-GFC to the net long curve post-GFC. Our theory shows the regime shift caused negative swap spreads and co-movement among swap spreads, dealer positions, and covered-interest-parity violations. ... We highlight Treasury supply as a plausible driver of this regime shift.",
+   "authors": "Wenxin Du, Benjamin Hébert, Wenhao Li",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Beyond Reserves: The Federal Reserve's Balance Sheet and the Repo Market",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2026041pap.pdf",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026",
+   "excerpt": "We present a new constraint on the size of the Fed's balance sheet: repo market capacity ... repo market capacity—driven by money market fund liquidity supply—is the binding constraint on the Fed's balance sheet, not bank reserve demand ... higher policy rates expand repo capacity, allowing the central bank to operate with a smaller balance sheet.",
+   "authors": null,
+   "venue": "Finance and Economics Discussion Series 2026-041",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases",
+   "url": "https://www.ijcb.org/journal/v7n1/financial-market-effects-federal-reserves-large-scale-asset-purchases",
+   "publisher": "International Journal of Central Banking",
+   "date": "2011-03-01",
+   "excerpt": "The target federal funds rate has been \"effectively at its lower bound of zero\" since December 2008 ... The authors find \"economically meaningful and long-lasting reductions in longer-term interest rates\" on a range of securities, including securities not included in the purchase programs. The reductions \"primarily reflect lower risk premiums, including term premiums\" rather than \"lower expectations of future short-term interest rates.\"",
+   "authors": "Joseph Gagnon, Matthew Raskin, Julie Remache, Brian Sack",
+   "venue": "International Journal of Central Banking 7(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1103,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 301,
+ "queue_by": "omid",
+ "publish_at": "2027-03-08T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

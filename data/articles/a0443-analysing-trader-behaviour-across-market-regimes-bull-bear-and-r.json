@@ -1,0 +1,2157 @@
+{
+ "slug": "a0443-analysing-trader-behaviour-across-market-regimes-bull-bear-and-r",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:38:17+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     2,
+     3,
+     1
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    []
+   ],
+   [
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     12,
+     11
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     10
+    ],
+    [
+     9
+    ],
+    [
+     14
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     15,
+     13
+    ],
+    [
+     11
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    11
+   ],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    9
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "339.1 - 259.5",
+      "result": "79.6",
+      "given": {}
+     },
+     {
+      "expr": "79.6 ÷ 339.1 × 100",
+      "result": "23.47",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "14 ÷ 8",
+      "result": "1.75",
+      "given": {}
+     },
+     {
+      "expr": "45 ÷ 58 × 100",
+      "result": "77.59",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.93 - (-0.37)",
+      "result": "1.30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "30 ÷ 200",
+      "result": "0.15",
+      "given": {
+       "hypothetical winning positions": 200,
+       "hypothetical winners closed": 30,
+       "hypothetical losing positions": 160,
+       "hypothetical losers closed": 10
+      }
+     },
+     {
+      "expr": "10 ÷ 160",
+      "result": "0.0625",
+      "given": {}
+     },
+     {
+      "expr": "0.15 ÷ 0.0625",
+      "result": "2.4",
+      "given": {}
+     },
+     {
+      "expr": "0.148 ÷ 0.098",
+      "result": "1.51",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار معامله‌گران در رژیم‌های مختلف بازار (صعودی، نزولی، رنج)",
+   "dek": "درک کنید که سوگیری‌های رفتاری معامله‌گران در بازار صعودی، نزولی و رنج یکسان ظاهر نمی‌شوند؛ با شواهد پژوهشی، سنجه‌های قابل اندازه‌گیری برای ژورنال معاملاتی و محاسبهٔ گام‌به‌گام روی دادهٔ بیت‌کوین و S&P 500 در دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دو بازار، دو رژیم و یک ماه پر از ترس",
+     "t": [
+      "شاخص ترس و طمع رمزارزها از 4 تا 17 دسامبر هر روز زیر 10 بود؛ طولانی‌ترین دورهٔ تک‌رقمی پیشین هشت روز در ژوئن 2022 بود. دارندگان بیت‌کوین 45 روز پیاپی کوین را با زیان فروخته‌اند که سومین رشتهٔ طولانی تاریخ شبکه است و رکورد آن 58 روز است. دارندگان کوتاه‌مدت فقط در سه روز 14.48 میلیارد دلار زیان خالص تحقق دادند.",
+      "در بازار سهام رژیم متفاوت است: S&P 500 از رکورد 6 اکتبر تا 20 نوامبر 11.6 درصد افت کرد اما طبق دادهٔ سایت در 21 دسامبر با رشد هفتگی 5.22 درصد در 7349.16 بسته شد و تغییر یک‌سالهٔ آن 8.48 درصد است؛ VIX در همان روز 17.0 بود. بیت‌کوین در 22 دسامبر 48033.77 بود، با تغییر یک‌سالهٔ -45.8 درصد. یک معامله‌گر چندبازاره هم‌زمان در دو رژیم متضاد تصمیم می‌گیرد."
+     ]
+    },
+    {
+     "h": "مفهوم: رژیم بازار به عنوان متغیر شرطی رفتار",
+     "t": [
+      "رژیم صعودی (Bull)، نزولی (Bear) و رنج (Range) سه وضعیت پایدار روند و نوسان‌اند. پژوهش‌ها احتمال پایان یک بازار صعودی یا نزولی را تابعی از عمر آن و متغیرهایی مانند نرخ بهره مدل کرده‌اند و فرض گام تصادفی را برای هر دو رد کرده‌اند؛ یعنی رژیم‌ها ساختار زمانی دارند و ذهن معامله‌گر هم به این ساختار واکنش می‌دهد.",
+      "ایدهٔ اصلی این مقاله این است که سوگیری‌های رفتاری ثابت نیستند و شدت آن‌ها به رژیم بستگی دارد: در رژیم صعودی توجه و ریسک‌پذیری بالا می‌رود، در رژیم نزولی اجتناب از اطلاعات و نگه داشتن زیان غالب می‌شود، و در رژیم رنج معامله‌گری بیش از حد بی‌آنکه روندی برای پوشش هزینه‌ها باشد، آسیب اصلی است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: توجه، اثر تمایلی و ریسک‌پذیری پس از سود و زیان",
+     "t": [
+      "Karlsson، Loewenstein و Seppi (2009) نشان دادند سرمایه‌گذاران در بازارهای صعودی حساب‌های خود را بیشتر از بازارهای ثابت یا نزولی بررسی می‌کنند؛ «اثر شترمرغ» (Ostrich Effect) یعنی پس از خبر بد سر را زیر برف کردن. Cooper، Gutierrez و Hameed (2004) نیز دریافتند سود ماهانهٔ مومنتوم از 1929 تا 1995 پس از بازده مثبت بازار 0.93 درصد و پس از بازده منفی -0.37 درصد بوده است.",
+      "Odean (1998) با دادهٔ 10,000 حساب نشان داد سرمایه‌گذاران سودها را زودتر از زیان‌ها تحقق می‌دهند (اثر تمایلی)؛ نسبت سودهای تحقق‌یافته (PGR) در کل سال 0.148 و نسبت زیان‌های تحقق‌یافته (PLR) 0.098 بود، اما در دسامبر جای این دو عوض شد (PGR برابر 0.108 و PLR برابر 0.128) که با فروش مالیاتی سازگار است. Odean (1999) هم نشان داد اوراقی که افراد می‌خرند به‌طور میانگین 3.3 درصد کمتر از اوراقی که می‌فروشند بازده دارند؛ هزینه‌ای که در بازار رنج و پرمعامله برجسته‌تر است.",
+      "مطالعه‌ای روی بازار اختیار معامله شاخص تایوان (2010) رابطهٔ مثبت قوی میان نتیجهٔ معاملات قبلی و ریسک‌پذیری بعدی یافت: معامله‌گران پس از سود صبحگاهی بعدازظهر ریسک بالاتر از میانگین می‌گیرند. Kogan و همکاران با دادهٔ 200,000 معامله‌گر خرد نشان دادند همان افراد در سهام و طلا خلاف روند، اما در رمزارزها شبیه مومنتوم معامله می‌کنند؛ پس رفتار به نوع بازار و رژیم آن وابسته است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ژورنال رفتاری شرطی به رژیم",
+     "t": [
+      "برچسب رژیم: هر معامله را هنگام ثبت با رژیم بازار همان دارایی (صعودی، نزولی یا رنج) علامت بزنید تا آمار رفتار به تفکیک رژیم قابل استخراج باشد.",
+      "سنجهٔ اثر تمایلی: نسبت PGR به PLR را برای هر رژیم جداگانه حساب کنید؛ نسبت بزرگ‌تر از 1 یعنی سودها زودتر از زیان‌ها بسته می‌شوند.",
+      "سنجهٔ توجه: دفعات بازبینی حساب یا پلتفرم را در هفته ثبت کنید؛ کاهش شدید بازبینی در رژیم نزولی نشانهٔ اثر شترمرغ است.",
+      "سنجهٔ پیش‌معاملگی: در رژیم رنج تعداد معاملات و بازده خالص پس از هزینه را مقایسه کنید.",
+      "سنجهٔ ریسک پس از نتیجه: اندازهٔ موقعیت پس از روزهای سودده و زیان‌ده را مقایسه کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سنجش ترس در بیت‌کوین و ژورنال فرضی",
+     "t": [
+      "گام 1، عمق زیان تحقق‌نیافته: ارزش تحقق‌یافتهٔ دارندگان کوتاه‌مدت 339.1 و ارزش بازار آن‌ها 259.5 میلیارد دلار است؛ زیان تحقق‌نیافته 79.6 میلیارد دلار، یعنی 23.47 درصد بهای تمام‌شده. این همان ناحیه‌ای است که اثر تمایلی به نگه داشتن زیان و اثر شترمرغ به کاهش بازبینی دامن می‌زنند.",
+      "گام 2، شدت رژیم ترس: رشتهٔ 14 روزهٔ شاخص زیر 10، 1.75 برابر رکورد پیشین هشت‌روزه است و رشتهٔ 45 روزهٔ فروش با زیان به 77.59 درصد رکورد 58 روزه رسیده است.",
+      "گام 3، شکاف مومنتوم میان رژیم‌ها: اختلاف سود ماهانهٔ مومنتوم پس از بازار مثبت و منفی 1.30 واحد درصد است؛ یعنی قاعده‌ای که در رژیم صعودی سهام کار می‌کند، در رژیم نزولی نتیجهٔ معکوس داده است.",
+      "گام 4، ژورنال فرضی: معامله‌گری در رژیم نزولی از 200 موقعیت سودده فرضی 30 مورد و از 160 موقعیت زیان‌ده فرضی 10 مورد را بسته است: PGR برابر 0.15، PLR برابر 0.0625 و نسبت 2.4. این نسبت بالاتر از نسبت 1.51 نمونهٔ Odean است، پس اثر تمایلی این معامله‌گر در رژیم نزولی شدیدتر است و قاعدهٔ خروج از پیش تعیین‌شده لازم دارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "برچسب رژیم را پس از وقوع تعیین نکنید؛ تعیین رژیم با دادهٔ آینده (Look-ahead) آمار رفتاری را بی‌اعتبار می‌کند. همچنین Pagan و Sossounov (2003) دریافتند یک گام تصادفی ساده بازارهای صعودی و نزولی تاریخ‌گذاری‌شده را تقریباً به همان خوبی توضیح می‌دهد، هرچند مطالعهٔ Lunde و Timmermann این فرض را با مدل وابستگی به عمر رد کرده است؛ پس رژیم یک برچسب احتمالی است، نه قطعی.",
+      "رفتار در یک بازار را به بازار دیگر تعمیم ندهید: همان افرادی که در سهام خلاف روند عمل می‌کنند، در رمزارزها روندگیرند.",
+      "سنجه‌های رفتاری ابزار خودشناسی‌اند، نه سیگنال جهت بازار؛ ترس شدید جمعی لزوماً پایان روند نزولی را نشان نمی‌دهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "هر معامله را با برچسب رژیم همان لحظه ثبت کنید.",
+    "نسبت PGR به PLR را ماهانه و به تفکیک رژیم حساب کنید.",
+    "دفعات بازبینی حساب را در رژیم‌های مختلف مقایسه کنید.",
+    "در رژیم رنج سقف تعداد معاملات تعیین کنید.",
+    "اندازهٔ موقعیت پس از روزهای سودده را پایش کنید."
+   ],
+   "mistakes": [
+    "یکسان فرض کردن رفتار خود در همهٔ رژیم‌ها.",
+    "کنار گذاشتن بازبینی حساب در رژیم نزولی.",
+    "تعمیم الگوی رفتاری سهام به رمزارزها.",
+    "افزایش ریسک پس از سود به جای پیروی از قاعدهٔ اندازهٔ موقعیت."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "تمایل به فروش زودهنگام دارایی‌های سودده و نگه داشتن طولانی دارایی‌های زیان‌ده."
+    ],
+    [
+     "Ostrich Effect",
+     "اجتناب از اطلاعات و بازبینی کمتر حساب پس از خبر یا بازار نامطلوب."
+    ],
+    [
+     "Market Regime",
+     "وضعیت نسبتاً پایدار روند و نوسان بازار که احتمال پایان آن به عمرش وابسته است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Fear and Greed Index Stays Below 10 for 14 Days as Bitcoin Rebounds 4%",
+   "url": "https://financefeeds.com/fear-and-greed-index-stays-below-10-for-14-days-as-bitcoin-rebounds-4/",
+   "publisher": "FinanceFeeds",
+   "date": "2026-12-17",
+   "excerpt": "The index has recorded a reading below 10 every day from December 4 through December 17 ... identifies the previous longest single-digit streak as eight days, from June 14 through June 21, 2022. ... At approximately 12:20 UTC, Bitcoin traded at $45,702, up 4.0% over the preceding 24 hours. ... The funds recorded approximately $281.6 million in net outflows on Wednesday, December 16 ... Bitcoin ETF withdrawals have exceeded $1 billion over the latest five trading sessions ... Bitcoin closed June 21 near $20,723. ... By July 21, however, Bitcoin had recovered to approximately $23,165. ... On September 21, 2022, Bitcoin closed near $18,547",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin sold at a loss for 45 straight days, third-longest streak on record",
+   "url": "https://cryptobriefing.com/bitcoin-sold-at-loss-45-consecutive-days/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-21",
+   "excerpt": "Bitcoin holders have now sold coins at a loss for 45 consecutive days, according to on-chain analyst Maartunn. That makes it the third-longest such streak in the network's history. The record is 58 days, set around the 2015 cycle low. Second place goes to a 49-day run that followed the 2022 bottom.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Short-Term Holders Realize $14.48B in Net Losses Across Three Days",
+   "url": "https://cryptoquant.com/insights/quicktake/6b253e5ad432cc468b961905-Bitcoin-Short-Term-Holders-Realize-1448B-in-Net-Losses-Across-Three-Days-Surpass",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-18",
+   "excerpt": "Bitcoin's short-term holders experienced three major waves of realized losses between December 5 and December 17, 2026 ... December 5: $5.21 billion — 42.5% higher. December 11: $4.76 billion — 30.2% higher. December 17: $4.50 billion — 23.0% higher. Combined net realized losses across these three days reached $14.48 billion. Meanwhile, the Short-Term Holder Realized Cap stands at $339.1 billion, compared with a Market Cap of $259.5 billion, indicating an aggregate unrealized loss of approximately $79.6 billion, or 23.5% of the cohort's cost basis.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "How long did 27 market sell-offs last?",
+   "url": "https://www.trefis.com/stock/spy/articles/633813/how-long-did-27-market-sell-offs-last/2026-12-11",
+   "publisher": "Trefis",
+   "date": "2026-12-11",
+   "excerpt": "The S&P 500 fell 11.6% from its Oct. 6 record to Nov. 20. On Dec. 10 it was 9.5% below that record. ... The six biggest buyers in the AI build-out have added $403 billion of debt in a year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Market States and Momentum",
+   "url": "https://academicnewsletter.sufe.edu.cn/info/361185",
+   "publisher": "Wiley (Journal of Finance)",
+   "date": "2004",
+   "excerpt": "Momentum profits depend on the state of the market, as predicted. ... From 1929 to 1995, the mean monthly momentum profit following positive market returns is 0.93% ... whereas the mean profit following negative market returns is -0.37%. ... The up-market momentum reverses in the long-run.",
+   "authors": "Michael J. Cooper, Roberto C. Gutierrez Jr., Allaudeen Hameed",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The ostrich effect: Selective attention to information",
+   "url": "https://link.springer.com/article/10.1007/s11166-009-9060-6",
+   "publisher": "Springer",
+   "date": "2009-04-01",
+   "excerpt": "We develop and test a model which links information acquisition decisions to the hedonic utility of information. ... Individuals should monitor and attend to information more actively given preliminary good news but “put their heads in the sand” by avoiding additional information given adverse prior news. We test for such an “ostrich effect” in a finance context, examining the account monitoring behavior of Scandinavian and American investors in two datasets. In both datasets, investors monitor their portfolios more frequently in rising markets than when markets are flat or falling.",
+   "authors": "Niklas Karlsson, George Loewenstein, Duane Seppi",
+   "venue": "Journal of Risk and Uncertainty",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Are Investors Reluctant to Realize Their Losses?",
+   "url": "https://faculty.haas.berkeley.edu/odean/papers/disposition/disposit.pdf",
+   "publisher": "The Journal of Finance",
+   "date": "1998-10-01",
+   "excerpt": "I obtained the trading records from 1987 through 1993 for 10,000 accounts ... [Table I, entire year] PLR 0.098 PGR 0.148 ... [December] PLR 0.128 PGR 0.108 ... [January through November] PLR 0.094 PGR 0.152 ... the average excess return over the following year is 3.4 percent more than it is for losers that are not sold.",
+   "authors": "Terrance Odean",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Are Cryptos Different? Evidence from Retail Trading",
+   "url": "https://www.nber.org/papers/w31317",
+   "publisher": "NBER / Elsevier",
+   "date": "2024-01-01",
+   "excerpt": "Trading in cryptocurrencies has grown rapidly over the last decade, primarily dominated by retail investors. Using a dataset of 200,000 retail traders from eToro ... Retail traders in our sample are contrarian in stocks and gold ... the same traders follow a momentum-like strategy in cryptocurrencies.",
+   "authors": "Shimon Kogan, Igor Makarov, Marina Niessner, Antoinette Schoar",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Prior Consequences and Subsequent Risk Taking: New Field Evidence from the Taiwan Futures Exchange",
+   "url": "https://econpapers.repec.org/RePEc:inm:ormnsc:v:56:y:2010:i:4:p:606-620",
+   "publisher": "INFORMS",
+   "date": "2010",
+   "excerpt": "We use a data set from market participants in the Taiwan Stock Exchange Capitalization Weighted Stock Index options markets to demonstrate a strong positive relationship between prior trading outcomes and subsequent risk taking. In particular, investors in this market take above-average risks in afternoon trading after morning gains. The phenomenon is prevalent in all three types of market makers' accounts and across different types of market participants. Our findings are consistent with the argument that prior outcomes affect subsequent risk taking through a relationship that is sensitive to the model parameters (i.e., expected return, trading period, and curvature of the value function), because prospect theory can predict both increased and decreased levels of subsequent risk taking.",
+   "authors": null,
+   "venue": "Management Science",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Duration Dependence in Stock Prices: An Analysis of Bull and Bear Markets",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v22y2004p253-273.html",
+   "publisher": "American Statistical Association",
+   "date": "2004-07-01",
+   "excerpt": "models \"the (instantaneous) probability that a bull or bear market terminates as a function of its age\" and state variables such as interest rates. A random walk model is rejected for both bull and bear markets. Rising interest rates have their strongest effect on bear markets, lowering the bear market hazard rate.",
+   "authors": "Asger Lunde, Allan Timmermann",
+   "venue": "Journal of Business & Economic Statistics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Do Investors Trade Too Much?",
+   "url": "https://econweb.ucsd.edu/~jandreon/Econ264/papers/Odean%20AER%201999.pdf",
+   "publisher": "American Economic Association",
+   "date": "1999-12-01",
+   "excerpt": "but on average the securities they buy underperform those they sell. ... the average return to a purchased security is 3.3 percent lower than the average return to a security sold. ... There are 97,483 such trades: 49,948 purchases and 47,535 sales. ... The trades file includes the records of all trades made in the 10,000 accounts from January 1987 through December 1993.",
+   "authors": "Terrance Odean",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "A simple framework for analysing bull and bear markets",
+   "url": "https://ideas.repec.org/a/jae/japmet/v18y2003i1p23-46.html",
+   "publisher": "John Wiley & Sons",
+   "date": "2003-01-01",
+   "excerpt": "The paper defines bull and bear markets and uses an algorithm based on that definition to split equity price series into bull and bear periods ... \"a pure random walk provides as good an explanation of bull and bear markets\"",
+   "authors": "Adrian R. Pagan, Kirill A. Sossounov",
+   "venue": "Journal of Applied Econometrics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1033,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 443,
+ "queue_by": "omid",
+ "publish_at": "2027-03-10T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

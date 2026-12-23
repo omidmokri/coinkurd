@@ -1,0 +1,1650 @@
+{
+ "slug": "a0231-quantifying-the-effect-of-european-real-interest-rate-changes-on",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:37:43+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     1,
+     2,
+     13
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     3,
+     4,
+     6
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     12
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     3,
+     5,
+     6
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     6,
+     4,
+     3,
+     5,
+     13
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     10
+    ],
+    [
+     13,
+     3
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     14,
+     10
+    ],
+    [
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3,
+    6
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10
+   ],
+   [
+    12
+   ]
+  ],
+  "mistakes": [
+   [
+    13
+   ],
+   [
+    2
+   ],
+   [
+    10
+   ],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3.22 - 3.1",
+      "result": "0.12",
+      "given": {}
+     },
+     {
+      "expr": "2.75 - 3.7",
+      "result": "-0.95",
+      "given": {}
+     },
+     {
+      "expr": "2.84 - 0.12",
+      "result": "2.72",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3607.3 ÷ 1.069",
+      "result": "3374.5",
+      "given": {}
+     },
+     {
+      "expr": "(100 + -17.78) ÷ (100 + -9.14) × 100 - 100",
+      "result": "-9.51",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.82 × 0.82 × 100",
+      "result": "67.2",
+      "given": {}
+     },
+     {
+      "expr": "0.31 × 0.31 × 100",
+      "result": "9.6",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.12 ÷ 100",
+      "result": "120",
+      "given": {
+       "سبد فرضی (یورو)": 100000
+      }
+     },
+     {
+      "expr": "0.12 + 0.25",
+      "result": "0.37",
+      "given": {
+       "افزایش فرضی نرخ": 0.25
+      }
+     },
+     {
+      "expr": "100000 × 0.37 ÷ 100",
+      "result": "370",
+      "given": {}
+     },
+     {
+      "expr": "100000 × 2.84 ÷ 100",
+      "result": "2840",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر تغییرات نرخ بهره واقعی اروپا بر تقاضای طلا",
+   "dek": "آموزش کمی‌سازی نرخ بهرهٔ واقعی منطقهٔ یورو و هزینهٔ فرصت نگه‌داری طلا برای سرمایه‌گذار اروپایی: بیاموزید که چرا پس از افزایش نرخ بانک مرکزی اروپا، نرخ واقعی یورو هنوز نزدیک صفر است، چگونه قیمت طلا را به یورو بازسازی کنید و چه بخشی از تقاضا اصلاً به نرخ واقعی حساس نیست.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افزایش نرخ اروپا در سال افت طلا",
+     "t": [
+      "بانک مرکزی اروپا در 17 دسامبر 2026 نرخ سپرده را 0.25 واحد درصد بالا برد و از 2.50 به 2.75 درصد رساند؛ بالاترین سطح از مارس 2025. هم‌زمان پیش‌بینی تورم سال آینده را از 2.5 به 3.1 درصد افزایش داد.",
+      "تورم منطقهٔ یورو در نوامبر از 4.0 به 3.7 درصد کاهش یافت و تورم هسته از 2.6 به 2.4 درصد رسید. بازده 10 سالهٔ بوند آلمان در 22 دسامبر از 3.22 درصد گذشت و بازده 2 ساله به 3.07 درصد رسید.",
+      "بر پایهٔ داده‌ای که سایت ثبت کرده، طلای COMEX در 22 دسامبر در 3607.3 دلار بسته شد با تغییر یک‌سالهٔ -17.78 درصد، و EUR/USD در 1.069 با تغییر یک‌سالهٔ -9.14 درصد. بازده واقعی 10 سالهٔ آمریکا (TIPS) در 18 دسامبر 2.84 درصد بود.",
+      "در سوی تقاضا، به گزارش شورای جهانی طلا، تقاضای سرمایه‌گذاری فصل سوم 479 تن بود؛ صندوق‌های قابل معامله (ETF) 211 تن ورودی داشتند و موجودی آن‌ها به رکورد 4256 تن رسید، اما تقاضای شمش و سکه به 268 تن کاهش یافت. شورا تصریح می‌کند نرخ‌های بالاتر هزینهٔ فرصت نگه‌داری طلا را افزایش داده است."
+     ]
+    },
+    {
+     "h": "مفهوم: نرخ واقعی به‌عنوان هزینهٔ فرصت طلای بی‌بازده",
+     "t": [
+      "طلا جریان نقدی ندارد؛ پس هزینهٔ فرصت آن بازده واقعی دارایی بدون ریسک هم‌ارز است. بارسکی و سامرز در تبیین معمای گیبسون نشان دادند شوکی که نرخ بازده واقعی زیربنایی اقتصاد را بالا ببرد، قیمت نسبی تعادلی طلا را پایین می‌آورد.",
+      "برای سرمایه‌گذار اروپایی، نرخ واقعی مرتبط نه بازده TIPS آمریکا، بلکه بازده اسمی یورو منهای تورم انتظاری منطقهٔ یورو است. یک تقریب ساده، بازده بوند منهای پیش‌بینی تورم بانک مرکزی اروپاست؛ تقریب دیگر، نرخ سپرده منهای تورم جاری است که نرخ واقعی پسین را می‌دهد.",
+      "قیمت طلا برای اروپایی به یورو تعیین می‌شود؛ بنابراین تغییر نرخ واقعی یورو از دو کانال عمل می‌کند: مستقیماً از راه هزینهٔ فرصت، و غیرمستقیم از راه نرخ ارز EUR/USD که قیمت دلاری را به یورو تبدیل می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: رابطهٔ قوی در آمریکا، ضعیف‌تر در داده‌های بلندمدت اروپایی",
+     "t": [
+      "ارب و هاروی با داده‌های ماهانه از آغاز معاملات TIPS در 1997 همبستگی بازده واقعی 10 ساله و قیمت واقعی طلا را -0.82 گزارش کردند؛ اما در نمونهٔ بلندتر بریتانیا این همبستگی به -0.31 کاهش می‌یابد و فقط 9 درصد تغییرات قیمت واقعی طلا در بریتانیا را توضیح می‌دهد.",
+      "بائور و لوسی با بررسی رابطهٔ ثابت و متغیر با زمانِ بازده طلا با بازده سهام و اوراق نشان دادند طلا به‌طور میانگین پوشش ریسک (Hedge) در برابر سهام و در شرایط حدی بازار پناهگاه امن (Safe Haven) است، اما این خاصیت کوتاه‌عمر است؛ یعنی بخشی از تقاضای طلا انگیزهٔ حفاظتی و موقت دارد و تابع نرخ واقعی نیست.",
+      "تقاضای رسمی هم به نرخ واقعی کم‌حساس است: به گزارش شورای جهانی طلا، بانک‌های مرکزی در اکتبر 40 تن خریدند؛ لهستان با 140 تن خرید از ابتدای سال در صدر بود و بانک ملی چک نیز 3 تن خرید."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه‌گام برای سنجش حساسیت تقاضای طلای اروپایی",
+     "t": [
+      "نرخ واقعی یورو را با دو تقریب بسازید: بازده بوند 10 ساله منهای تورم انتظاری، و نرخ سپرده منهای تورم جاری؛ واگرایی این دو، تفاوت انتظارات بلندمدت و موضع سیاستی فعلی را نشان می‌دهد.",
+      "قیمت طلا را به یورو تبدیل و بازده یک‌سالهٔ آن را جدا از بازده دلاری محاسبه کنید؛ تضعیف یورو بخشی از افت دلاری را برای اروپایی خنثی می‌کند.",
+      "تقاضا را تفکیک کنید: جریان صندوق‌های ETF و شمش و سکه به هزینهٔ فرصت حساس‌ترند، در حالی که خرید بانک‌های مرکزی اروپایی مانند لهستان انگیزهٔ ذخیره‌ای دارد.",
+      "ضریب تعیین (R²) هر رابطهٔ ساده را از مربع همبستگی بخوانید تا بدانید نرخ واقعی چه سهمی از تغییرات را توضیح می‌دهد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نرخ واقعی یورو، طلای یورویی و هزینهٔ فرصت",
+     "t": [
+      "گام 1، نرخ واقعی یورو: بازده بوند 10 ساله منهای پیش‌بینی تورم 3.1 درصدی برابر 0.12 درصد است؛ نرخ سپرده منهای تورم نوامبر -0.95 درصد می‌شود. فاصلهٔ نرخ واقعی 10 سالهٔ آمریکا و تقریب اروپایی 2.72 واحد درصد است.",
+      "گام 2، طلای یورویی: قیمت هر اونس به یورو 3374.5 یورو است و بازده یک‌سالهٔ طلا برای سرمایه‌گذار یورویی حدود -9.51 درصد بوده، در برابر -17.78 درصد به دلار.",
+      "گام 3، قدرت توضیحی: مربع همبستگی -0.82 در داده‌های آمریکا 67.2 درصد و مربع همبستگی -0.31 در داده‌های بریتانیا 9.6 درصد است؛ عددی نزدیک به 9 درصد گزارش‌شده. پس در افق‌های طولانی اروپایی، نرخ واقعی فقط بخش کوچکی از قیمت طلا را توضیح می‌دهد.",
+      "گام 4، هزینهٔ فرصت یک سبد فرضی 100000 یورویی: با نرخ واقعی 0.12 درصد، نگه‌داری طلا سالانه 120 یورو بازده واقعی را از دست می‌دهد. اگر یک افزایش فرضی دیگر به اندازهٔ 0.25 واحد درصد بدون تغییر تورم انتظاری رخ دهد، نرخ واقعی به 0.37 و هزینهٔ فرصت به 370 یورو می‌رسد؛ در مقابل، سبدی هم‌اندازه به دلار با نرخ واقعی 10 سالهٔ آمریکا 2840 دلار هزینهٔ فرصت دارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پیش‌بینی تورم بانک مرکزی اروپا جایگزین کامل تورم انتظاری بازار نیست؛ تقریب نرخ واقعی با آن ممکن است چند ده واحد پایه خطا داشته باشد و علامت نرخ واقعی را در نزدیکی صفر تغییر دهد.",
+      "ارب و هاروی هشدار می‌دهند طلا در افق‌های تا 20 سال پوشش ضعیفی در برابر تورم و پوشش نامطمئنی در برابر ارز است و قیمت واقعی بالا در گذشته با بازده پایین بعدی همراه بوده است؛ رابطهٔ نرخ واقعی را بدون توجه به سطح ارزش‌گذاری تعمیم ندهید.",
+      "اعداد گام 4 فرضی‌اند و فقط سازوکار هزینهٔ فرصت را نشان می‌دهند، نه جهت آیندهٔ قیمت طلا. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ واقعی یورو را با دست‌کم دو تقریب محاسبه کرده‌اید.",
+    "بازده طلا را هم به دلار و هم به یورو سنجیده‌اید.",
+    "تقاضای سرمایه‌گذاری را از خرید بانک‌های مرکزی جدا کرده‌اید.",
+    "قدرت توضیحی رابطه را از مربع همبستگی خوانده‌اید.",
+    "انگیزهٔ پناهگاه امن را در دوره‌های تنش بازار سهام در نظر گرفته‌اید."
+   ],
+   "mistakes": [
+    "استفاده از بازده TIPS آمریکا به‌جای نرخ واقعی یورو برای سرمایه‌گذار اروپایی.",
+    "نادیده گرفتن اثر نرخ ارز بر قیمت یورویی طلا.",
+    "تعمیم همبستگی دورهٔ TIPS به همهٔ دوره‌ها و بازارها.",
+    "یکی گرفتن افزایش نرخ اسمی با افزایش نرخ واقعی وقتی پیش‌بینی تورم هم بالا رفته است."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "نرخ بهرهٔ اسمی منهای تورم انتظاری یا جاری؛ هزینهٔ فرصت واقعی نگه‌داری دارایی بی‌بازده."
+    ],
+    [
+     "Gibson's Paradox",
+     "هم‌حرکتی سطح قیمت‌ها و نرخ بهره در دوران استاندارد طلا که بارسکی و سامرز آن را با قیمت نسبی طلا توضیح دادند."
+    ],
+    [
+     "Safe Haven",
+     "دارایی‌ای که در شرایط حدی بازار، با بازار سهام همبستگی منفی یا صفر دارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "ECB raises rates (December 2026)",
+   "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-17",
+   "excerpt": "The European Central Bank lifted its key interest rate by 0.25% on Thursday, from 2.50% to 2.75%, ... The new 2.75% level is the deposit rate's highest since March 2025. ... Banks will pay 2.90% for weekly loans from the ECB and 3.15% for overnight loans, starting December 23.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Split decision — the Bank of England holds rates in a five-to-four vote as the ECB raises its rates",
+   "url": "https://equalsmoney.com/currency-news/split-decision-2026-12-18",
+   "publisher": "Equals Money",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of England held rates at 4% in a five-to-four vote ... Four of the nine policymakers voted for a rise ... The ECB raised its rates by a quarter point, as expected ... lifted its inflation forecast for next year to 3.1% from 2.5% ... the Bank cut its peak inflation forecast to about 4%, from about 5%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Euro zone inflation eases from 4.0% to 3.7% in November, below forecasts",
+   "url": "https://stockanalysis.com/news/eurozone-inflation-eases-november-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-01",
+   "excerpt": "eased from 4.0% in October to 3.7% in November. ... Economists polled by Reuters had expected 3.9%. ... Core inflation, which leaves out energy, food, alcohol and tobacco, eased from 2.6% to 2.4%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Germany 10-Year Bund yield — news stream",
+   "url": "https://tradingeconomics.com/germany/government-bond-yield/news/600706",
+   "publisher": "Trading Economics",
+   "date": "2026-12-22",
+   "excerpt": "2026-12-17: Germany’s 10-year Bund yield climbed above 3.15% ... 2026-12-18: Germany’s 10-year Bund yield was little changed at 3.18% ... 2026-12-22: Germany’s 10-year Bund yield rose above 3.22%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Germany 2 Year Bond Yield",
+   "url": "https://tradingeconomics.com/germany/2-year-note-yield",
+   "publisher": "Trading Economics",
+   "date": "2026-12-22",
+   "excerpt": "The yield on Germany 2 Year Bond Yield rose to 3.07% on December 22, 2026. Over the past month, the yield has remained flat, and it is 0.92 points higher than a year ago.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Gold Demand Trends Q3 2026: Investment — Healthy ETF demand contrasts with weaker bar and coin buying",
+   "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/investment",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Investment demand (excl. OTC) reached 479t in Q3, 14% below the exceptionally strong level recorded in Q3’25 … Global gold ETFs attracted 211t of inflows, taking holdings to a record 4,256t … Bar and coin demand fell to 268t as retail investors awaited a clear price trend. … expectations that US interest rates would remain higher for longer … higher interest rates raised the opportunity cost of holding gold",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "Central bank gold buying marches on in October",
+   "url": "https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october",
+   "publisher": "World Gold Council",
+   "date": "2026-12-03",
+   "excerpt": "Central banks' gold buying painted a robust picture this month, having bought 40t of gold in October. ... China and Poland lead with 26t and 17t respectively. Central Asian countries had a divergence with Uzbekistan buying 7t while Kazakhstan sold 6t. Bolivia, Turkey and Russia also sold in October, posting 1t, 2t and 9t net sales respectively. ... Poland tops the scoreboard when it comes to y-t-d gold purchases, buying 140t so far this year. The NBP was reported to have reached its 700t target in early November ... China has added 129t to its gold reserves y-t-d, second to Poland. China's official gold reserves now stand at 8% of total reserves, or around 2,435t ... Uzbekistan's gold now stands at 91% of total reserves, or about 454t. ... The Czech National Bank also bought 3t of gold this month ... Other central banks with net purchases this month include Georgia (3t), Malaysia (1t) and Jordan (1t). ... Russia has sold 72t of gold y-t-d, lowering its total gold holdings to 2,255t. ... The Central Bank of the Republic of Turkey sold 2t of gold in October, with its y-t-d sales standing at 83t.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P113_The_golden_dilemma.pdf",
+   "publisher": "CFA Institute",
+   "date": "2013-07-01",
+   "excerpt": "Month-end observations since the inception of TIPS trading in 1997 are used. … The correlation between 10-year TIPS real yields and the real price of gold is –0.82. … A longer data sample from the United Kingdom shows that the correlation between real yields and the real price of gold falls to –0.31 … explained 9% of the variation in the U.K. real price of gold. … Investors face the following dilemma: The real price of gold is historically very high and may revert to the mean",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Gibson's Paradox and the Gold Standard",
+   "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:96:y:1988:i:3:p:528-50",
+   "publisher": "University of Chicago Press",
+   "date": "1988-06-01",
+   "excerpt": "A shock that raises the underlying real rate of return in the economy reduces the equilibrium relative price of gold.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Wiley",
+   "date": "2010-05-01",
+   "excerpt": "constant and time-varying relationships between gold returns and stock and bond returns ... gold is a hedge against stocks on average and a safe haven in extreme stock market conditions ... the safe haven property is short-lived.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "web",
+   "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed (DFII10)",
+   "url": "https://fred.stlouisfed.org/series/DFII10",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-18",
+   "excerpt": "DFII10, 10-year inflation-indexed Treasury yield: 2026-12-18: 2.84 Percent, Not Seasonally Adjusted, Daily",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://doi.org/10.2469/faj.v69.n4.1",
+   "publisher": "CFA Institute / Taylor & Francis",
+   "date": "2013-07-01",
+   "excerpt": "gold may be a good inflation hedge over many centuries but a poor one over horizons up to 20 years, and an unreliable currency hedge ... the current real price of gold is high, and past high real prices were followed by low returns.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1052,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 231,
+ "queue_by": "omid",
+ "publish_at": "2027-03-06T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   }
+  ]
+ }
+}

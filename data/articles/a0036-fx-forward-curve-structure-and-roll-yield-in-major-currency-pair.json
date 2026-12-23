@@ -1,0 +1,2256 @@
+{
+ "slug": "a0036-fx-forward-curve-structure-and-roll-yield-in-major-currency-pair",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:37:21+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "USDJPY",
+  "GBPUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     11
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     12
+    ]
+   ],
+   [
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     1,
+     4,
+     5
+    ],
+    [
+     2,
+     4,
+     6
+    ],
+    [
+     3,
+     4,
+     7
+    ],
+    [
+     9
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     13,
+     14
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     8,
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    13
+   ],
+   [
+    11
+   ],
+   [
+    14
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "-1 × -9.14",
+      "result": "9.14",
+      "given": {}
+     },
+     {
+      "expr": "-1 × -5.18",
+      "result": "5.18",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(4.00 + 4.25) ÷ 2",
+      "result": "4.125",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.069 × (1 + 4.125 ÷ 100) ÷ (1 + 2.75 ÷ 100)",
+      "result": "1.0833",
+      "given": {}
+     },
+     {
+      "expr": "(1.0833 - 1.069) × 10000",
+      "result": "143",
+      "given": {
+       "ضریب تبدیل به پیپ": 10000
+      }
+     },
+     {
+      "expr": "(1.069 - 1.0833) ÷ 1.0833 × 100",
+      "result": "-1.32",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "161.684 × (1 + 1.50 ÷ 100) ÷ (1 + 4.125 ÷ 100)",
+      "result": "157.61",
+      "given": {}
+     },
+     {
+      "expr": "161.684 - 157.61",
+      "result": "4.07",
+      "given": {}
+     },
+     {
+      "expr": "(161.684 - 157.61) ÷ 157.61 × 100",
+      "result": "2.58",
+      "given": {}
+     },
+     {
+      "expr": "161.684 × (1 + 1.50 ÷ 100 ÷ 4) ÷ (1 + 4.125 ÷ 100 ÷ 4)",
+      "result": "160.63",
+      "given": {}
+     },
+     {
+      "expr": "(161.684 - 160.63) ÷ 160.63 × 100 × 4",
+      "result": "2.62",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.2786 × (1 + 4.125 ÷ 100) ÷ (1 + 4 ÷ 100)",
+      "result": "1.2801",
+      "given": {}
+     },
+     {
+      "expr": "(1.2801 - 1.2786) × 10000",
+      "result": "15",
+      "given": {
+       "ضریب تبدیل به پیپ": 10000
+      }
+     },
+     {
+      "expr": "(1.2786 - 1.2801) ÷ 1.2801 × 100",
+      "result": "-0.12",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.58 ÷ 7.93",
+      "result": "0.33",
+      "given": {}
+     },
+     {
+      "expr": "1.32 ÷ 6.58",
+      "result": "0.20",
+      "given": {}
+     },
+     {
+      "expr": "100000 × 2.58 ÷ 100",
+      "result": "2580",
+      "given": {
+       "اصل فرضی (دلار)": 100000
+      }
+     },
+     {
+      "expr": "100000 × 7.93 ÷ 100",
+      "result": "7930",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-1 × -1.59",
+      "result": "1.59",
+      "given": {}
+     },
+     {
+      "expr": "80 ÷ 100 × 25",
+      "result": "20",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل ساختار منحنی آتی ارز و بازده رول در جفت‌ارزهای اصلی",
+   "dek": "بیاموزید که منحنی نرخ‌های آتی ارز چگونه از اختلاف نرخ بهره ساخته می‌شود، بازده رول در یورو/دلار، دلار/ین و پوند/دلار با نرخ‌های تازهٔ بانک‌های مرکزی چقدر است و چرا این بازده بدون ریسک سقوط به دست نمی‌آید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: چهار بانک مرکزی، چهار مسیر متفاوت برای نرخ بهره",
+     "t": [
+      "در هفته‌های پایانی سال، اختلاف نرخ بهره میان ارزهای اصلی دوباره جابه‌جا شد. فدرال رزرو در 9 دسامبر با رأی 12 به صفر، دامنهٔ هدف نرخ وجوه فدرال را به 4.00 تا 4.25 درصد رساند. بانک مرکزی اروپا نرخ سپرده را از 2.50 به 2.75 درصد بالا برد، بانک ژاپن نرخ کلیدی را از 1.25 به 1.50 درصد رساند و بانک انگلستان با رأی 5 به 4 نرخ بانکی را در 4 درصد نگه داشت.",
+      "در همین فاصله یورو/دلار در 22 دسامبر در 1.069، دلار/ین در 161.684 و پوند/دلار در 1.2786 بسته شد. یورو در یک سال 9.14 درصد و پوند 5.18 درصد در برابر دلار ارزش از دست داده‌اند، در حالی که دلار/ین 3.41 درصد بالاتر از یک سال پیش است.",
+      "بازار نیز هنوز ادامهٔ مسیر را قیمت‌گذاری می‌کند: به گزارش MUFG، احتمال 80 درصدی برای افزایش 25 واحد پایه‌ای نرخ فدرال در 27 ژانویه در قیمت‌ها لحاظ شده است. هر تغییر در این انتظار، مستقیماً شیب منحنی قیمت‌های آتی ارز را تغییر می‌دهد."
+     ]
+    },
+    {
+     "h": "مفهوم: نرخ آتی، امتیازهای آتی و بازده رول",
+     "t": [
+      "نرخ آتی (Forward Rate) پیش‌بینی بازار از نرخ آینده نیست؛ قیمتی است که از برابری نرخ بهرهٔ پوشش‌داده‌شده (Covered Interest Parity) به دست می‌آید: نرخ آتی برابر است با نرخ نقد ضرب در نسبت «یک به‌علاوهٔ نرخ بهرهٔ ارز مظنه» به «یک به‌علاوهٔ نرخ بهرهٔ ارز پایه» برای همان سررسید. ارزی که بهرهٔ کمتری دارد، در بازار آتی با صرف (Premium) و ارز پربهره با کسر (Discount) معامله می‌شود.",
+      "اختلاف نرخ آتی و نقد را «امتیازهای آتی» (Forward Points) می‌نامند. اگر این امتیازها را برای سررسیدهای یک‌هفته‌ای تا یک‌ساله کنار هم بگذاریم، «منحنی آتی ارز» شکل می‌گیرد. شیب این منحنی دو جزء دارد: مسیر مورد انتظار اختلاف نرخ بهره در هر سررسید، و انحراف از برابری پوشش‌داده‌شده که در ادبیات «پایهٔ ارزی متقاطع» (Cross-Currency Basis) نام دارد.",
+      "بازده رول (Roll Yield) سودی است که دارندهٔ قرارداد آتی فقط از همگرایی نرخ آتی به نرخ نقد می‌گیرد، به شرط ثابت ماندن نرخ نقد. خریدار ارز پربهره در بازار آتی، آن را با کسر می‌خرد و اگر نرخ نقد تغییر نکند، این کسر به سود تبدیل می‌شود؛ این همان «کری» (Carry) در قالب قرارداد آتی است.",
+      "بازده رول، سود تضمین‌شده نیست؛ فقط بخشی از بازده است که پیش از هر حرکت قیمتی معلوم است. کل بازده برابر است با بازده رول به‌علاوهٔ تغییر نرخ نقد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: نرخ آتی پیش‌بین بی‌طرف نیست، اما کری ریسک سقوط دارد",
+     "t": [
+      "فاما (Fama, 1984) در Journal of Monetary Economics نشان داد که بیشتر تغییرات نرخ‌های آتی ناشی از تغییر صرف ریسک است و جزء صرف با جزء نرخ نقد مورد انتظار همبستگی منفی دارد. پیامد عملی این یافته آن است که به‌طور میانگین، حرکت نرخ نقد کسر یا صرف آتی را خنثی نمی‌کند و بازده رول در بلندمدت محو نمی‌شود.",
+      "کویجن، موسکوویتز، پدرسن و وروخت (Koijen et al., 2018) در Journal of Financial Economics بازده مورد انتظار هر دارایی را به «کری» و افزایش قیمت مورد انتظار تفکیک کردند و نشان دادند که کری در مقطع و در سری زمانی، بازده ارزها، اوراق، کالاها و سهام را پیش‌بینی می‌کند؛ اما راهبردهای کری در معرض ریسک رکود جهانی، نقدشوندگی و نوسان قرار دارند.",
+      "برونرمایر، ناگل و پدرسن (Brunnermeier et al., 2008) نشان دادند که حرکت نرخ ارز میان ارزهای پربهره و کم‌بهره چولگی منفی دارد؛ یعنی سودهای کوچک و پیوسته با سقوط‌های ناگهانی همراه است که در دوره‌های کاهش اشتهای ریسک و نقدینگی تأمین مالی رخ می‌دهد.",
+      "دو، تپر و وردلان (Du et al., 2018) در Journal of Finance نشان دادند که انحراف از برابری پوشش‌داده‌شده برای ارزهای اصلی بزرگ، پایدار و نظام‌مند است و در قراردادهایی که در پایان فصل روی ترازنامهٔ بانک‌ها می‌نشینند شدیدتر می‌شود. بورگیو و همکاران در گزارش فصلی BIS برآورد کردند که افزایش 1 درصدی اختلاف Libor-OIS همراه با 1 درصد تقاضای پوشش بیشتر، پایهٔ سه‌ماههٔ ین/دلار را حدود 45 واحد پایه گسترده‌تر کرده است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: خواندن منحنی آتی در پنج گام",
+     "t": [
+      "گام اول: برای هر سررسید، نرخ بهرهٔ دو ارز را از منبع یکسان بگیرید (نرخ بین‌بانکی یا OIS همان سررسید؛ در نبود آن، نرخ سیاستی به‌عنوان تقریب).",
+      "گام دوم: نرخ آتی نظری و امتیازهای آتی را با برابری پوشش‌داده‌شده حساب کنید و با امتیازهای بازار مقایسه کنید؛ تفاوت باقی‌مانده تخمینی از پایهٔ ارزی متقاطع است.",
+      "گام سوم: بازده رول سالانه را برای هر سررسید حساب کنید و ببینید منحنی خطی است یا شیب آن در سررسیدهای کوتاه و بلند فرق دارد؛ تفاوت شیب، انتظار بازار از مسیر سیاست پولی را نشان می‌دهد.",
+      "گام چهارم: بازده رول را بر نوسان ضمنی همان سررسید تقسیم کنید. این «نسبت کری به نوسان» نشان می‌دهد هر واحد ریسک چه مقدار بازده از پیش معلوم دارد.",
+      "گام پنجم: چولگی بازار اختیار معامله (Risk Reversal) را ببینید؛ اگر بازار برای حفاظت در برابر سقوط ارز پربهره هزینهٔ بیشتری می‌پردازد، ریسک سقوط کری در قیمت‌ها لحاظ شده است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: منحنی آتی یک‌ساله برای سه جفت‌ارز",
+     "t": [
+      "گام 1، نرخ دلار: میانهٔ دامنهٔ 4.00 تا 4.25 درصد برابر 4.125 درصد است. برای سادگی، نرخ‌های سیاستی را جای نرخ یک‌سالهٔ بازار پول می‌گذاریم: 2.75 درصد برای یورو، 1.50 درصد برای ین و 4 درصد برای پوند.",
+      "گام 2، یورو/دلار: نرخ آتی نظری یک‌ساله برابر 1.0833 و امتیازهای آتی حدود 143 پیپ مثبت است؛ یورو با صرف معامله می‌شود. بازده رول برای خریدار آتی یورو، با فرض ثابت ماندن نرخ نقد 1.069، منفی 1.32 درصد در سال است.",
+      "گام 3، دلار/ین: نرخ آتی یک‌ساله 157.61 است؛ یعنی 4.07 ین پایین‌تر از نرخ نقد 161.684. خریدار آتی دلار، اگر نرخ نقد ثابت بماند، بازده رول مثبت 2.58 درصد می‌گیرد. برای سررسید سه‌ماهه، نرخ آتی 160.63 و بازده رول سالانه‌شده 2.62 درصد است؛ منحنی تقریباً خطی است.",
+      "گام 4، پوند/دلار: چون نرخ دو ارز نزدیک است، نرخ آتی 1.2801 و امتیازهای آتی فقط حدود 15 پیپ است و بازده رول منفی 0.12 درصد می‌شود.",
+      "گام 5، نسبت کری به نوسان: نوسان ضمنی یک‌سالهٔ دلار/ین 7.93 و یورو/دلار 6.58 درصد است. نسبت برای دلار/ین 0.33 و برای یورو/دلار (قدر مطلق) 0.20 است. روی اصل فرضی 100,000 دلار در دلار/ین، بازده رول سالانه 2,580 دلار است، در حالی که یک انحراف معیار حرکت سالانه 7,930 دلار است.",
+      "گام 6، چولگی: ریسک ریورسال 25 دلتای یک‌ماههٔ دلار/ین منفی 1.59 است؛ یعنی اختیار فروش دلار در برابر ین گران‌تر از اختیار خرید است و بازار برای سقوط همین موقعیت کری هزینه می‌پردازد. اگر احتمال 80 درصدی افزایش 25 واحد پایه‌ای فدرال محقق شود، انتظار افزایش اختلاف نرخ حدود 20 واحد پایه است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "محاسبهٔ بالا با نرخ‌های سیاستی انجام شده است؛ امتیازهای واقعی بازار از نرخ‌های بین‌بانکی و OIS هر سررسید و از پایهٔ ارزی متقاطع اثر می‌گیرند و ممکن است چند ده واحد پایه با عدد نظری فاصله داشته باشند، به‌ویژه نزدیک پایان فصل.",
+      "بازده رول فقط در صورت ثابت ماندن نرخ نقد محقق می‌شود؛ شواهد نشان می‌دهد زیان کری به‌صورت ناگهانی و در دوره‌های تنش نقدینگی رخ می‌دهد و یک انحراف معیار حرکت سالانه چند برابر بازده رول است.",
+      "تغییر انتظار سیاست پولی کل منحنی را جابه‌جا می‌کند؛ ارزیابی را با هر تصمیم بانک مرکزی و هر دادهٔ تورمی به‌روز کنید و اندازهٔ موقعیت را بر پایهٔ نوسان، نه بر پایهٔ بازده رول، تعیین کنید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ بهرهٔ دو ارز را برای همان سررسید و از منبع یکسان گرفته‌ام.",
+    "نرخ آتی نظری را با امتیازهای واقعی بازار مقایسه کرده‌ام.",
+    "بازده رول را سالانه و برای چند سررسید محاسبه کرده‌ام.",
+    "نسبت کری به نوسان را با نوسان ضمنی همان سررسید سنجیده‌ام.",
+    "ریسک ریورسال و تقویم تصمیم‌های بانک مرکزی را بررسی کرده‌ام.",
+    "اندازهٔ موقعیت را بر پایهٔ نوسان تعیین کرده‌ام."
+   ],
+   "mistakes": [
+    "برداشت نرخ آتی به‌عنوان پیش‌بینی بازار از نرخ نقد آینده.",
+    "یکی گرفتن بازده رول با سود قطعی و نادیده گرفتن تغییر نرخ نقد.",
+    "استفاده از نرخ‌های سیاستی به جای نرخ‌های بازار برای قیمت‌گذاری دقیق.",
+    "نادیده گرفتن پایهٔ ارزی متقاطع در پایان فصل.",
+    "افزایش اندازهٔ موقعیت فقط به دلیل بزرگ‌تر شدن اختلاف نرخ."
+   ],
+   "terms": [
+    [
+     "Forward Points",
+     "اختلاف نرخ آتی و نرخ نقد که از اختلاف نرخ بهرهٔ دو ارز به دست می‌آید."
+    ],
+    [
+     "Roll Yield",
+     "بازدهی که از همگرایی نرخ آتی به نرخ نقد حاصل می‌شود، به شرط ثابت ماندن نرخ نقد."
+    ],
+    [
+     "Cross-Currency Basis",
+     "انحراف قیمت بازار از برابری نرخ بهرهٔ پوشش‌داده‌شده که از تقاضای پوشش و محدودیت آربیتراژ ناشی می‌شود."
+    ],
+    [
+     "Risk Reversal",
+     "تفاوت نوسان ضمنی اختیار خرید و فروش هم‌دلتا که جهت چولگی ریسک را نشان می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Daily summary: A rollercoaster ride following the Fed's decision; Wall Street back to square one",
+   "url": "https://www.xtb.com/en/market-analysis/daily-summary-a-rollercoaster-ride-following-the-fed-s-decision-wall-street-back-to-square-one-09-12-2026",
+   "publisher": "XTB",
+   "date": "2026-12-09",
+   "excerpt": "We received the widely expected 25 bps rate hike, which brought the Fed funds target range to 4.00-4.25%. The decision was unanimous (12-0). The median was shifted from 4.125% in September to 4.625% currently. EURUSD fell by 0.5%, whilst the S&P 500 lost approximately 1%. ... The S&P 500 gained 0.3% to close at around 7,270 points. ... the fall in 10-year Treasury yields to their lowest level in over a week",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "ECB raises rates (December 2026)",
+   "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-17",
+   "excerpt": "The European Central Bank lifted its key interest rate by 0.25% on Thursday, from 2.50% to 2.75%, ... The new 2.75% level is the deposit rate's highest since March 2025. ... Banks will pay 2.90% for weekly loans from the ECB and 3.15% for overnight loans, starting December 23.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bank of Japan lifts rates to 31-year high of 1.5% as inflation picks up",
+   "url": "https://stockanalysis.com/news/boj-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-18",
+   "excerpt": "raised its key interest rate from 1.25% to 1.50% on Friday, matching economists' expectations. ... The new rate applies from December 21. ... The Policy Board voted 7-2 in favor, with Toichiro Asada and Ayano Sato voting to keep the rate at 1.25%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+   "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+   "publisher": "Bank of England",
+   "date": "2026-12-17",
+   "excerpt": "ending on 16 December 2026 ... voted by a majority of 5-4 to maintain Bank Rate at 4%. ... a further increase as soon as February is possible. ... will be published on 4 February 2027. ... A large majority of respondents expected an increase at one of the December or February meetings. ... implied a peak of 4.5%, up from 4.25% in November.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "FX Daily Snapshot – 21 December 2026",
+   "url": "https://mufgresearch.com/fx/fx-daily-snapshot-21-december-2026",
+   "publisher": "MUFG Research",
+   "date": "2026-12-21",
+   "excerpt": "The market is 80% priced for a 25bp rate hike on 27th January ... and then at a little over 50% for another hike in March ... the 10-year yield trading close to the 5.00% level ... while the MoM core PCE is set to moderate from 0.3% to 0.2%, the annual rate is set to remain at 3.3%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "FX options: ATM volatilities and 25-delta risk reversals (22 Dec 2026, 0700 GMT)",
+   "url": "https://fxowebtools.saxobank.com/otc.html",
+   "publisher": "Saxo Bank FX Options web tools",
+   "date": "2026-12-22",
+   "excerpt": "22 Dec 2026, 0700 GMT … ATM Volatilities: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | 5.25 (-0.73) | 6.05 (-0.24) | 6.35 (-0.22) | 6.6 (-0.07) | 6.56 (-0.05) | 6.58 (-0.02) … USDJPY | 161.58 (-0.18%) | 4 (-0.75) | 5.89 (-0.36) | 7.06 (-0.25) | 7.48 (-0.14) | 7.72 (-0.13) | 7.93 (-0.07) … 25-Delta Risk Reversal: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | -0.68 (+0.06) | -0.87 (-0.02) | -0.91 (+0.01) | -0.95 (+0) | -0.89 (-0.01) | -0.87 (-0.02) … USDJPY | 161.58 (-0.18%) | -1.32 (+0.23) | -1.59 (+0.03) | -1.53 (+0.02) | -1.11 (+0.02) | -0.77 (+0.01) | -0.54 (-0.01)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Forward and spot exchange rates",
+   "url": "https://eml.berkeley.edu/~craine/EconH195/Fall_14/webpage/Fama_Forward%20Discount.pdf",
+   "publisher": "Elsevier",
+   "date": "1984-11-01",
+   "excerpt": "most of the variation in forward rates is variation in premiums … the premium and expected future spot rate components of forward rates are negatively correlated",
+   "authors": "Eugene F. Fama",
+   "venue": "Journal of Monetary Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Carry",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:127:y:2018:i:2:p:197-225",
+   "publisher": "Elsevier",
+   "date": "2018-02-01",
+   "excerpt": "A security's expected return is decomposed into its \"carry,\" an ex-ante and model-free characteristic, and its expected price appreciation. Carry predicts returns cross-sectionally and in time series for a host of different asset classes, including global equities, global bonds, commodities, US Treasuries, credit, and options. ... carry strategies are commonly exposed to global recession, liquidity, and volatility risks, though none fully explains carry's premium.",
+   "authors": "Ralph S.J. Koijen, Tobias J. Moskowitz, Lasse Heje Pedersen, Evert B. Vrugt",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Currency Crashes",
+   "url": "https://www.nber.org/papers/w14473",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2008-11-01",
+   "excerpt": "This paper documents that carry traders are subject to crash risk: i.e. exchange rate movements between high-interest-rate and low-interest-rate currencies are negatively skewed. We argue that this negative skewness is due to sudden unwinding of carry trades, which tend to occur in periods in which risk appetite and funding liquidity decrease. Funding liquidity measures predict exchange rate movements, and controlling for liquidity helps explain the uncovered interest-rate puzzle. Carry-trade losses reduce future crash risk, but increase the price of crash risk. We also document excess co-movement among currencies with similar interest rate.",
+   "authors": "Markus K. Brunnermeier, Stefan Nagel, Lasse H. Pedersen",
+   "venue": "NBER Macroeconomics Annual / NBER Working Paper 14473",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Deviations from Covered Interest Rate Parity",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v73y2018i3p915-957.html",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2018",
+   "excerpt": "imply large, persistent, and systematic arbitrage opportunities in one of the largest asset markets in the world. Contrary to the common view, these deviations for major currencies are not explained away by credit risk or transaction costs. They are particularly strong for forward contracts that appear on banks' balance sheets at the end of the quarter, pointing to a causal effect of banking regulation on asset prices. The CIP deviations also appear significantly correlated with other fixed income spreads and with nominal interest rates.",
+   "authors": "Wenxin Du, Alexander Tepper, Adrien Verdelhan",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Covered interest parity lost: understanding the cross-currency basis",
+   "url": "https://bis.org/publ/qtrpdf/r_qt1609e.htm",
+   "publisher": "Bank for International Settlements",
+   "date": "2016-09-18",
+   "excerpt": "Covered interest parity verges on a physical law in international finance. And yet it has been systematically violated since the Great Financial Crisis. We offer a framework to think about these violations, stressing the combination of hedging demand and tighter limits to arbitrage ... Balance sheet space is rented, not free ... a 1% rise in the Libor-OIS spread combined with 1% higher hedging demand was associated with a three-month yen/dollar basis about 45 basis points wider ... Japanese life insurers' hedge ratios on dollar bonds were about 60-70%.",
+   "authors": "Claudio Borio, Robert N. McCauley, Patrick McGuire, Vladyslav Sushko",
+   "venue": "BIS Quarterly Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1383,
+ "read_min": 7,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 36,
+ "queue_by": "omid",
+ "publish_at": "2027-03-12T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   },
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   }
+  ]
+ }
+}

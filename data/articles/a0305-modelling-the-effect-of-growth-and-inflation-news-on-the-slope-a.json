@@ -1,0 +1,1674 @@
+{
+ "slug": "a0305-modelling-the-effect-of-growth-and-inflation-news-on-the-slope-a",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:37:56+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     9,
+     7,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     12
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     13
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     4,
+     6,
+     5
+    ],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    8
+   ],
+   [],
+   [
+    12
+   ]
+  ],
+  "mistakes": [
+   [
+    12
+   ],
+   [
+    11
+   ],
+   [
+    10
+   ],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    12
+   ],
+   [
+    11
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "-13 - (-5)",
+      "result": "-8",
+      "given": {}
+     },
+     {
+      "expr": "(-13 + -5) ÷ 2",
+      "result": "-9",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.88 - 4.74",
+      "result": "0.14",
+      "given": {}
+     },
+     {
+      "expr": "4.98 - 4.81",
+      "result": "0.17",
+      "given": {}
+     },
+     {
+      "expr": "(0.17 - 0.14) × 100",
+      "result": "3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.98 - 4.88",
+      "result": "0.10",
+      "given": {}
+     },
+     {
+      "expr": "4.81 - 4.74",
+      "result": "0.07",
+      "given": {}
+     },
+     {
+      "expr": "(0.10 + 0.07) ÷ 2",
+      "result": "0.085",
+      "given": {}
+     },
+     {
+      "expr": "0.10 - 0.07",
+      "result": "0.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 × 4.81 - 4.30 - 4.98",
+      "result": "0.34",
+      "given": {}
+     },
+     {
+      "expr": "4.98 - 4.30",
+      "result": "0.68",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.9 - 2.8",
+      "result": "0.1",
+      "given": {}
+     },
+     {
+      "expr": "0.245 - 0.2",
+      "result": "0.045",
+      "given": {}
+     },
+     {
+      "expr": "4.64 - 4.14",
+      "result": "0.50",
+      "given": {}
+     },
+     {
+      "expr": "4.25 - 4.00",
+      "result": "0.25",
+      "given": {}
+     },
+     {
+      "expr": "0.50 ÷ 0.25",
+      "result": "2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 3",
+      "result": "30000",
+      "given": {
+       "hypothetical DV01 per leg (USD)": 10000
+      }
+     },
+     {
+      "expr": "10000 × 8",
+      "result": "80000",
+      "given": {
+       "hypothetical DV01 per leg (USD)": 10000
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی اثر اخبار رشد و تورم بر شیب و انحنای منحنی",
+   "dek": "آموزش کمی‌سازی واکنش منحنی بازده به غافلگیری‌های رشد و تورم: بیاموزید چگونه تغییر بازده سررسیدهای مختلف را به سه عامل سطح، شیب و انحنا تجزیه کنید و اثر هر خبر را با داده‌های هفته‌های اخیر خزانهٔ آمریکا بسنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افزایش نرخ، تورم چسبنده و منحنی‌ای که دوباره شیب گرفت",
+     "t": [
+      "فدرال رزرو در نشست دسامبر نرخ را 25 واحد پایه بالا برد و به بازهٔ 4.00 تا 4.25 درصد رساند؛ با این حال دلار پس از جهش اولیه، روز را حدود 0.14 درصد پایین‌تر بست. یک روز بعد گزارش شد که بازده 10 ساله در هفته 13 واحد پایه افت کرد و به 4.88 درصد رسید و بازده 2 ساله 5 واحد پایه کاهش یافت و 4.74 درصد شد؛ قراردادهای آتی میانگین نرخ 4.64 درصد را تا ژوئن 2027 در برابر 4.14 درصد کنونی قیمت‌گذاری می‌کردند.",
+      "دادهٔ تورم نوامبر که 10 دسامبر منتشر شد، شاخص کل را با افت 0.1 درصدی ماهانه و رشد سالانهٔ 3.7 درصد نشان داد؛ شاخص هسته 0.2 درصد در ماه و 2.9 درصد در سال رشد کرد. بازار برای تورم هستهٔ سالانه 2.8 درصد انتظار داشت و رقم دقیق ماهانهٔ هسته 0.245 درصد بود.",
+      "در سمت رشد، نرخ بیکاری با کوچک‌شدن نیروی کار از 4.1 به 4 درصد رسید و گزارش فورچون اقتصاد را در «انبساط بدون اشتغال» توصیف می‌کند. تا 18 دسامبر بازده 10 ساله به 4.98 و 2 ساله به 4.81 درصد رسید و بر پایهٔ دادهٔ سایت، بازده 10 ساله در 21 دسامبر 5.02 درصد بود. شاخص دلار هم در همان روز در 106.16 بسته شد."
+     ]
+    },
+    {
+     "h": "مفهوم: سطح، شیب و انحنا سه زبان متفاوت یک خبرند",
+     "t": [
+      "بلیس با مرور کار لیترمن و شاینکمن توضیح می‌دهد که سه عامل بیشتر حرکت نرخ‌های سررسیدهای مختلف را توضیح می‌دهند و عامل نخست به‌طور میانگین 89.5 درصد تغییرات را می‌سازد؛ عامل سوم را می‌توان عامل «کوهان» یا «انحنا» تفسیر کرد. فرض حرکت موازی همهٔ سررسیدها، که دیرش مکالی بر آن استوار است، در عمل برقرار نیست.",
+      "در عمل سه سنجهٔ ساده به کار می‌رود: سطح به‌صورت میانگین بازده‌ها، شیب به‌صورت بازده بلندمدت منهای کوتاه‌مدت (مثلاً 10 ساله منهای 2 ساله یا 3 ماهه)، و انحنا به‌صورت پروانه‌ای: دو برابر بازده میان‌مدت منهای مجموع بازده کوتاه و بلند. خبری که همهٔ سررسیدها را یکسان جابه‌جا کند فقط سطح را تغییر می‌دهد؛ خبری که سر کوتاه را بیشتر تکان دهد، شیب را تغییر می‌دهد.",
+      "کاتنر نشان داد پاسخ بازده اوراق به تغییرات پیش‌بینی‌شدهٔ نرخ بهره عملاً صفر و به بخش غیرمنتظره بزرگ و معنادار است؛ پس واحد اندازه‌گیری هر مدل خبری «غافلگیری» است، یعنی رقم واقعی منهای انتظار بازار، نه خود رقم منتشرشده."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سر بلند منحنی هم به اخبار واکنش می‌دهد",
+     "t": [
+      "گورکایناک، ساک و سوانسون دریافتند نرخ‌های آتی بلندمدت به جزء غیرمنتظرهٔ بسیاری از انتشارهای اقتصاد کلان واکنش معنادار نشان می‌دهند؛ این با فرض انتظارات بلندمدت دقیق و ثابت سازگار نیست و نشان می‌دهد دیدگاه فعالان دربارهٔ تورم بلندمدت به‌شدت لنگر نشده است. پیامد عملی: غافلگیری تورمی می‌تواند سر بلند را هم جابه‌جا کند و شیب را از هر دو طرف تغییر دهد.",
+      "آنگ، پیاتزی و وی نشان دادند برخلاف یافته‌های پیشین، نرخ کوتاه‌مدت قدرت پیش‌بینی بیشتری برای رشد تولید ناخالص داخلی دارد تا هر اسپرد زمانی، و این نتیجه را در پیش‌بینی خارج از نمونه تأیید کردند. بنابراین در مدل خبری، اثر اخبار رشد بر سر کوتاه منحنی باید جداگانه و با وزن بیشتر دیده شود.",
+      "شواهد هفتهٔ اخیر هم این تمایز را نشان می‌دهد: طبق یک برآورد بازار، انتشار خردهٔ فروشی 16 دسامبر معمولاً بازده 2 ساله و 10 ساله را هر کدام حدود 3 واحد پایه جابه‌جا می‌کند؛ یعنی یک خبر رشد با اثر عمدتاً سطحی و بدون اثر شیب."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: رگرسیون رویدادی روی سه عامل",
+     "t": [
+      "برای هر انتشار، غافلگیری را تعریف و برای مقایسه‌پذیری بر انحراف معیار تاریخی غافلگیری‌ها تقسیم کنید.",
+      "تغییر روزانهٔ سطح، شیب (10 ساله منهای 2 ساله) و انحنا (دو برابر 2 ساله منهای 3 ماهه و 10 ساله) را در روز انتشار محاسبه کنید.",
+      "سه رگرسیون جدا بزنید: تغییر هر عامل روی غافلگیری رشد و غافلگیری تورم؛ ضریب معنادار روی شیب یعنی خبر بیشتر سر کوتاه را حرکت می‌دهد.",
+      "روزهای تصمیم بانک مرکزی را جدا کنید، چون بخش پیش‌بینی‌شدهٔ تصمیم اثری ندارد و آلودگی نمونه می‌سازد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: تجزیهٔ دو هفتهٔ دسامبر به سطح، شیب و انحنا",
+     "t": [
+      "گام 1، هفتهٔ تصمیم فدرال رزرو: تغییر شیب برابر افت 10 ساله منهای افت 2 ساله است، یعنی 8- واحد پایه؛ منحنی با «تخت‌شدن صعودی» (Bull Flattening) واکنش داد. تغییر سطح میانگین دو سررسید 9- واحد پایه بود.",
+      "گام 2، شیب در دو تاریخ: در 11 دسامبر شیب 10 ساله منهای 2 ساله 0.14 واحد درصد بود و در 18 دسامبر 0.17 واحد درصد؛ یعنی 3 واحد پایه شیب‌دارشدن در هفتهٔ دوم.",
+      "گام 3، سطح هفتهٔ دوم: بازده 10 ساله 0.10 و 2 ساله 0.07 واحد درصد بالا رفت و میانگین آن‌ها 0.085 است؛ پس بیشتر حرکت هفتهٔ دوم سطحی بود و فقط 0.03 به شیب رسید.",
+      "گام 4، انحنا در 18 دسامبر: با بازده 3 ماهه 4.30، 2 ساله 4.81 و 10 ساله 4.98 درصد، پروانه برابر 0.34 واحد درصد است و شیب 10 ساله منهای 3 ماهه 0.68. یادآوری: نرخ اسناد 3 ماهه بر مبنای تنزیل گزارش شده و برای مقایسهٔ دقیق باید به بازده معادل تبدیل شود.",
+      "گام 5، غافلگیری تورم: تورم هستهٔ سالانه 0.1 واحد درصد بالاتر از انتظار بود و رقم ماهانهٔ دقیق هسته 0.045 بالاتر از رقم گرد انتظار. قیمت‌گذاری آتی هم 0.50 واحد درصد افزایش تا ژوئن 2027 را نشان می‌داد، یعنی معادل 2 افزایش 25 واحد پایه‌ای.",
+      "گام 6، ارزش یک موقعیت شیب فرضی: اگر حساسیت هر واحد پایه (DV01) فرضی هر پای موقعیت 10000 دلار باشد، 3 واحد پایه شیب‌دارشدن هفتهٔ دوم 30000 دلار و 8 واحد پایه تخت‌شدن هفتهٔ اول 80000 دلار اثر داشت."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "یک هفته داده برای برآورد ضریب کافی نیست؛ مثال بالا فقط سازوکار تجزیه را نشان می‌دهد. همچنین مدل‌های آماری دقیق‌تر ساختار منحنی را با بیش از سه مؤلفه توضیح می‌دهند، پس سه عامل یک تقریب است.",
+      "اختلاف مبنای نرخ‌ها (تنزیل در برابر بازده سررسید ثابت) و تفاوت ساعت بسته‌شدن منابع می‌تواند چند واحد پایه خطا بسازد؛ در محاسبهٔ انحنا که از تفاضل سه نرخ ساخته می‌شود، این خطا بزرگ‌تر می‌شود.",
+      "در روزهایی که چند خبر هم‌زمان منتشر می‌شوند، تفکیک اثر رشد از اثر تورم با رگرسیون ساده دشوار است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "برای هر خبر، غافلگیری را نسبت به انتظار بازار محاسبه کرده‌ام، نه خود رقم.",
+    "تغییر سطح، شیب و انحنا را جداگانه ثبت کرده‌ام.",
+    "مبنای همهٔ نرخ‌ها را یکسان کرده‌ام.",
+    "روزهای تصمیم بانک مرکزی را از نمونهٔ اخبار اقتصادی جدا کرده‌ام.",
+    "حساسیت موقعیت را به هر عامل (نه فقط دیرش) سنجیده‌ام."
+   ],
+   "mistakes": [
+    "فرض حرکت موازی منحنی و پوشش فقط با دیرش.",
+    "واکنش به رقم منتشرشده به جای غافلگیری.",
+    "نسبت‌دادن هر تغییر شیب به اخبار رشد، در حالی که غافلگیری تورمی سر بلند را هم جابه‌جا می‌کند.",
+    "نتیجه‌گیری از اسپرد زمانی بدون توجه به نرخ کوتاه‌مدت برای پیش‌بینی رشد."
+   ],
+   "terms": [
+    [
+     "Slope Factor",
+     "عاملی از منحنی که بازده بلندمدت و کوتاه‌مدت را در جهت مخالف جابه‌جا می‌کند و معمولاً با اسپرد 10 ساله منهای 2 ساله سنجیده می‌شود."
+    ],
+    [
+     "Curvature (Butterfly)",
+     "عامل کوهان منحنی که با دو برابر بازده میان‌مدت منهای مجموع بازده کوتاه و بلند اندازه‌گیری می‌شود."
+    ],
+    [
+     "Economic Surprise",
+     "تفاوت رقم منتشرشده با انتظار بازار؛ تنها بخشی از خبر که قیمت‌ها را حرکت می‌دهد."
+    ],
+    [
+     "Bull Flattening",
+     "کاهش بازده‌ها همراه با افت بیشتر سر بلند نسبت به سر کوتاه منحنی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Consumer Price Index — November 2026",
+   "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-10",
+   "excerpt": "Thursday, December 10, 2026 … The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a seasonally adjusted basis in November … Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment. … The index for all items less food and energy rose 0.2 percent in November … The all items less food and energy index rose 2.9 percent over the year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "US November core CPI +0.2% vs +0.2% expected",
+   "url": "https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/",
+   "publisher": "investingLive",
+   "date": "2026-12-10",
+   "excerpt": "Core CPI m/m vs +0.2% expected (prior +0.3%) … Core unrounded +0.245% vs +0.297% prior … Core CPI y/y 2.9% vs 2.8% expected (prior 2.6%) … Headline CPI -0.1% m/m vs -0.1% expected (prior +0.4%) … Unrounded -0.083% … Headline CPI 3.7% y/y vs 3.7% expected (prior 3.7%)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Hawkish Hike, Weaker Dollar: Inside the Fed Day Reversal",
+   "url": "https://www.babypips.com/news/headline-hawkish-hike-weaker-dollar-inside-fed-day-reversal-2026-12-10",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "raised interest rates by 25 basis points to a 4.00% to 4.25% range during their December 2026 meeting ... voted unanimously in favor of the hike ... initially spiked on the hike announcement but wound up erasing these gains and more ... ultimately closing about 0.14% lower. ... fell 5.5 basis points to about 4.96%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Yields Snapshot: December 18, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026",
+   "publisher": "Advisor Perspectives",
+   "date": "2026-12-18",
+   "excerpt": "The yield on the 10-year note finished December 18, 2026 at 4.98% while the 2-year note ended at 4.81%. ... The last time the spread was negative was on September 5, 2024. ... finally settled in positive territory at the end of that year where it has been ever since.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "3-Month Treasury Bill Secondary Market Rate, Discount Basis (DTB3)",
+   "url": "https://fred.stlouisfed.org/series/DTB3",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-18",
+   "excerpt": "3-Month Treasury Bill Secondary Market Rate, Discount Basis (DTB3) ... Percent, Not Seasonally Adjusted ... 2026-12-18: 4.30 ... 2026-12-17: 4.29 ... 2026-12-16: 4.28",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "The US economy is in a jobless expansion as net immigration turns negative",
+   "url": "https://fortune.com/2026/12/19/us-economy-jobs-trend-pace-negative-payrolls-gdp-growth-net-immigration-loss-labor-force-unemployment-rate/",
+   "publisher": "Fortune",
+   "date": "2026-12-19",
+   "excerpt": "the number of people leaving the country topped the number coming in by 28,344. … U.S. net immigration will be negative—200,000 per year over the next two years … push the breakeven pace of employment gains over the next three years to -12,000. … near the breakeven pace, which they put at 20,000 a month … the unemployment rate edged down to 4% from 4.1% in October as the labor force contracted. … The declines in the labor force underline that the economy is mired in a jobless expansion.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Sensitivity of Long-Term Interest Rates to Economic News: Evidence and Implications for Macroeconomic Models",
+   "url": "https://ideas.repec.org/a/aea/aecrev/v95y2005i1p425-436.html",
+   "publisher": "American Economic Association",
+   "date": "2005-03-01",
+   "excerpt": "long-term forward rates ... move significantly in response to the unexpected components of many macroeconomic data releases ... the long-run expectations of economic agents are precise and time-invariant ... private agents' views of long-run inflation are not strongly anchored",
+   "authors": "Refet S. Gürkaynak; Brian Sack; Eric Swanson",
+   "venue": "American Economic Review 95(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy surprises and interest rates: Evidence from the Fed funds futures market",
+   "url": "https://ideas.repec.org/a/eee/moneco/v47y2001i3p523-544.html",
+   "publisher": "Elsevier",
+   "date": "2001-06-01",
+   "excerpt": "using data from the futures market for federal funds to separate changes in the target funds rate into anticipated and unanticipated components. Bond rates' response to anticipated changes is essentially zero, while their response to unanticipated movements is large and highly significant. Surprise policy actions have little effect on near-term expectations of future actions, which helps explain the failure of the expectations hypothesis on the short end of the yield curve.",
+   "authors": "Kenneth N. Kuttner",
+   "venue": "Journal of Monetary Economics 47(3)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Movements in the Term Structure of Interest Rates",
+   "url": "https://www.atlantafed.org/-/media/documents/research/publications/economic-review/1997/04/bliss.pdf",
+   "publisher": "Federal Reserve Bank of Atlanta",
+   "date": "1997",
+   "excerpt": "They [Litterman and Scheinkman] determined that three factors explain the majority of movements in interest rates for various maturities. ... the first one accounted for an average of 89.5 percent of the observed variation in yield changes ... hedging based on three factors will improve hedge performance relative to Macaulay duration. ... Macaulay duration is predicated on the assumption that interest rates for all maturities move up and down in parallel. Clearly, they do not do so. ... Factor 3 may be interpreted as a \"hump\" or \"curvature\" factor.",
+   "authors": "Robert R. Bliss",
+   "venue": "Federal Reserve Bank of Atlanta Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "What does the yield curve tell us about GDP growth?",
+   "url": "https://ideas.repec.org/a/eee/econom/v131y2006i1-2p359-403.html",
+   "publisher": "Elsevier",
+   "date": "2006",
+   "excerpt": "Previous studies find that the term spread forecasts GDP but these regressions are unconstrained and do not model regressor endogeneity. ... Contrary to previous findings, we predict that the short rate has more predictive power than any term spread. ... We confirm this finding by forecasting GDP out-of-sample.",
+   "authors": "Andrew Ang; Monika Piazzesi; Min Wei",
+   "venue": "Journal of Econometrics 131(1-2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1180,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 305,
+ "queue_by": "omid",
+ "publish_at": "2027-03-14T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,2161 @@
+{
+ "slug": "a0497-measuring-concentration-risk-and-its-effect-on-crypto-portfolio",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:38:29+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH",
+  "SOL"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  },
+  {
+   "id": "SOL",
+   "name": "Solana",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 60.41,
+   "chg_1d": 4.1,
+   "chg_1w": 10.06,
+   "chg_1m": -14.59,
+   "chg_1y": -52.03,
+   "source": "Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     8,
+     13
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     1
+    ],
+    [
+     9
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3,
+     14
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     7
+    ],
+    [
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    14
+   ],
+   [
+    1
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    14
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.60 × 0.60 + 0.25 × 0.25 + 0.15 × 0.15",
+      "result": "0.445",
+      "given": {
+       "BTC weight (hypothetical)": 0.6,
+       "ETH weight (hypothetical)": 0.25,
+       "SOL weight (hypothetical)": 0.15
+      }
+     },
+     {
+      "expr": "1 ÷ 0.445",
+      "result": "2.247",
+      "given": {}
+     },
+     {
+      "expr": "3 × (1 ÷ 3) × (1 ÷ 3)",
+      "result": "0.3333",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.60 × -21.6",
+      "result": "-12.96",
+      "given": {
+       "BTC weight (hypothetical)": 0.6,
+       "ETH weight (hypothetical)": 0.25,
+       "SOL weight (hypothetical)": 0.15
+      }
+     },
+     {
+      "expr": "0.60 × -21.6 + 0.25 × -10.3 + 0.15 × -14.59",
+      "result": "-17.7235",
+      "given": {}
+     },
+     {
+      "expr": "12.96 ÷ 17.7235 × 100",
+      "result": "73.12",
+      "given": {}
+     },
+     {
+      "expr": "0.60 × 100",
+      "result": "60",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.60 × -45.8 + 0.25 × -48.6 + 0.15 × -52.03",
+      "result": "-47.43",
+      "given": {
+       "BTC weight (hypothetical)": 0.6,
+       "ETH weight (hypothetical)": 0.25,
+       "SOL weight (hypothetical)": 0.15
+      }
+     },
+     {
+      "expr": "(-45.8 + -48.6 + -52.03) ÷ 3",
+      "result": "-48.81",
+      "given": {}
+     },
+     {
+      "expr": "(1 ÷ (1 - 47.43 ÷ 100) - 1) × 100",
+      "result": "90.22",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 ÷ 2",
+      "result": "5000",
+      "given": {
+       "portfolio USD (hypothetical)": 10000
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری ریسک تمرکز و تأثیر آن بر افت سرمایه پرتفوی کریپتو",
+   "dek": "آموزش کمی‌سازی ریسک تمرکز وزنی، عاملی و نگهداری در پرتفوی رمزارز با شاخص هرفیندال، سهم زیان هر دارایی و حد پایین حداکثر افت، روی دادهٔ یک‌سالهٔ بیت‌کوین، اتریوم و سولانا.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سالی با افت نزدیک به نیمی از ارزش و سرقتی متمرکز",
+     "t": [
+      "در دادهٔ 22 دسامبر، بیت‌کوین روی 48033.77 دلار با تغییر یک‌سالهٔ -45.8 درصد، اتریوم روی 1546.79 دلار با -48.6 درصد و سولانا روی 60.41 دلار با -52.03 درصد بسته شده‌اند. هر سه دارایی در یک هفتهٔ اخیر نیز با هم بالا رفته‌اند: 8.41، 11.99 و 10.06 درصد. هم‌جهتی تقریباً کامل این ارقام نشان می‌دهد که داشتن چند رمزارز به‌خودی‌خود تنوع‌بخشی نیست.",
+      "تمرکز فقط در وزن دارایی‌ها نیست. طبق داده‌های Chainalysis، سرقت رمزارز در 2026 به رکورد 10 میلیارد دلار رسید و هک 6.4 میلیارد دلاری Binance در اکتبر حدود 65 درصد کل زیان سرقت امسال را تشکیل داد. هم‌زمان USDT و USDC با هم 85.6 درصد عرضهٔ 282.86 میلیارد دلاری استیبل‌کوین‌ها را در اختیار دارند؛ یعنی بخش «نقد» پرتفوی هم معمولاً به دو ناشر وابسته است."
+     ]
+    },
+    {
+     "h": "مفهوم: سه لایهٔ ریسک تمرکز و شاخص هرفیندال",
+     "t": [
+      "ریسک تمرکز در پرتفوی کریپتو سه لایه دارد: تمرکز وزنی (سهم بزرگ یک دارایی)، تمرکز عاملی (وابستگی همهٔ دارایی‌ها به یک عامل مشترک بازار) و تمرکز نگهداری (یک صرافی، یک کیف پول یا یک ناشر استیبل‌کوین). لایهٔ دوم پنهان‌ترین است: Liu، Tsyvinski و Wu نشان دادند سه عامل بازار، اندازه و مومنتوم، بازده مورد انتظار مقطعی رمزارزها را توضیح می‌دهند؛ پس بیشتر دارایی‌ها در واقع یک شرط بر عامل بازار رمزارز هستند.",
+      "تمرکز وزنی با شاخص هرفیندال-هیرشمن (HHI) سنجیده می‌شود: مجموع مربع وزن‌ها. معکوس آن «تعداد مؤثر دارایی‌ها» است. اثر تمرکز بر سرمایه با افت سرمایه (Drawdown) سنجیده می‌شود، یعنی فاصلهٔ ارزش فعلی از بالاترین ارزش تاریخی؛ و حداکثر افت (MDD) بیشینهٔ این فاصله در کل تاریخچه است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: عامل مشترک، تنوع ساده و سنجهٔ افت",
+     "t": [
+      "Liu و Tsyvinski (2021، Review of Financial Studies) نشان دادند ریسک و بازده رمزارزها با سهام، ارز و فلزات گران‌بها متفاوت است، اثر مومنتوم سری زمانی قوی دارند و شاخص‌های توجه سرمایه‌گذاران بازده آینده را پیش‌بینی می‌کند. Corbet و همکاران (2018، Economics Letters) نیز رمزارزها را نسبت به دارایی‌های مالی دیگر نسبتاً منزوی یافتند؛ بنابراین تنوع واقعی بیشتر از بیرون کلاس رمزارز می‌آید تا از درون آن.",
+      "DeMiguel، Garlappi و Uppal (2009) از 14 مدل بهینه‌سازی روی هفت مجموعه‌داده هیچ‌کدام را به‌طور پایدار بهتر از قاعدهٔ وزن برابر (1/N) نیافتند؛ چون خطای برآورد سود بهینه‌سازی را از بین می‌برد. به برآورد آن‌ها، برای 25 دارایی حدود 3000 ماه داده لازم است تا مدل میانگین-واریانس از 1/N جلو بزند؛ در بازاری با عمر کوتاه کریپتو، وزن‌دهی بهینه‌نما می‌تواند تمرکز پنهان بسازد.",
+      "Chekhlov، Uryasev و Zabarankin (2005) خانوادهٔ سنجهٔ «افت شرطی» (CDD) را معرفی کردند که حداکثر افت و میانگین افت حالت‌های حدی آن هستند، و Magdon-Ismail و Atiya (2004) حداکثر افت را به بازده میانگین و نسبت شارپ مرتبط کردند. پیام هر دو: برای پرتفوی متمرکز، واریانس کافی نیست و مسیر افت باید جداگانه کنترل شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجش تمرکز در سه لایه",
+     "t": [
+      "HHI وزنی و تعداد مؤثر دارایی‌ها را محاسبه کنید؛ هر دارایی‌ای که وزنش از نصف پرتفوی بیشتر است، عملاً پرتفوی را تعریف می‌کند.",
+      "سهم هر دارایی از زیان یک دورهٔ بد را حساب کنید؛ اگر سهم زیان از سهم وزن بیشتر است، تمرکز ریسک بیش از تمرکز وزن است.",
+      "تمرکز عاملی را جدی بگیرید: افزودن رمزارز دیگر به همان عامل بازار، افت را کم نمی‌کند.",
+      "تمرکز نگهداری را جدا بسنجید: سهم دارایی در هر صرافی و هر ناشر استیبل‌کوین، و گزارش ذخایر صرافی را دوره‌ای بخوانید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: پرتفوی 60/25/15 بیت‌کوین، اتریوم و سولانا",
+     "t": [
+      "گام 1، HHI: با وزن‌های فرضی 0.60، 0.25 و 0.15، شاخص برابر 0.445 و تعداد مؤثر دارایی 2.247 است؛ در وزن برابر، HHI برابر 0.3333 و تعداد مؤثر 3 می‌شود.",
+      "گام 2، زیان یک‌ماهه و سهم هر دارایی: با تغییرهای ماهانهٔ -21.6، -10.3 و -14.59 درصد، بازده پرتفوی -17.72 درصد است. سهم بیت‌کوین از این زیان 12.96 واحد، یعنی 73.12 درصد کل زیان است؛ در حالی که وزن آن 60 درصد بود. تمرکز ریسک از تمرکز وزن بیشتر است.",
+      "گام 3، افت یک‌ساله: بازده یک‌سالهٔ پرتفوی -47.43 درصد است و در وزن برابر -48.81 درصد؛ یعنی تنوع درون کلاس رمزارز تقریباً هیچ محافظتی نداده است. چون افت فعلی از هر سطح گذشته حد پایین حداکثر افت است، MDD این پرتفوی در سال اخیر دست‌کم 47.43 درصد بوده و جبران آن 90.22 درصد رشد لازم دارد.",
+      "گام 4، تمرکز نگهداری: اگر کل این پرتفوی فرضی 10,000 دلاری در یک صرافی باشد، رخدادی از جنس هکی که 65 درصد زیان سرقت سال را ساخت، می‌تواند کل 10,000 دلار را هم‌زمان در معرض قرار دهد؛ تقسیم بین دو محل نگهداری مستقل، این مبلغ را به 5000 دلار در هر محل محدود می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "تغییر یک‌ساله حداکثر افت را کمتر از واقع نشان می‌دهد؛ برای سنجش دقیق، MDD را از سری روزانه محاسبه کنید.",
+      "سهم بازار بیت‌کوین در 2026 بین 57.3 و 60.6 درصد نوسان داشته است؛ پرتفوی «هم‌وزن با بازار» عملاً پرتفوی متمرکز بر بیت‌کوین است.",
+      "گزارش اثبات ذخایر صرافی فقط تصویری از یک تاریخ است و ریسک عملیاتی و هک را حذف نمی‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "HHI و تعداد مؤثر دارایی‌های پرتفوی را محاسبه کرده‌ام.",
+    "سهم هر دارایی از زیان بدترین ماه اخیر را با وزن آن مقایسه کرده‌ام.",
+    "حداکثر افت را از سری روزانه، نه فقط بازده دوره‌ای، سنجیده‌ام.",
+    "سهم دارایی در هر صرافی و هر استیبل‌کوین را جداگانه ثبت کرده‌ام."
+   ],
+   "mistakes": [
+    "تنوع‌بخشی با افزودن رمزارزهای بیشتر که همه به یک عامل بازار وابسته‌اند.",
+    "بهینه‌سازی وزن‌ها با دادهٔ کوتاه و اعتماد به خروجی آن.",
+    "نگهداری کل پرتفوی در یک صرافی به اعتبار گزارش ذخایر."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "مجموع مربع وزن‌ها؛ معکوس آن تعداد مؤثر دارایی‌های پرتفوی است."
+    ],
+    [
+     "Maximum Drawdown",
+     "بیشینهٔ افت از بالاترین ارزش تاریخی تا کف بعدی در تاریخچهٔ یک سری."
+    ],
+    [
+     "Conditional Drawdown",
+     "خانوادهٔ سنجه‌های افت که حداکثر افت و میانگین افت حالت‌های حدی آن هستند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Solana — Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Solana (USDT), source Binance SOLUSDT daily candles: daily close 60.41 on 2026-12-22; change over 1 day: 4.1%; change over 1 week: 10.06%; change over 1 month: -14.59%; change over 1 year: -52.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "crypto theft hits record 10b 2026 ai security threats chainalysis (Cointelegraph, on Chainalysis data)",
+   "url": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-17",
+   "excerpt": "Crypto theft more than doubled to a record $10 billion in 2026. ... recorded more than 350 attacks targeting crypto services through early December ... nearly $8 billion across just 41 attacks ... accounting for 86% of losses from hacks targeting crypto services ... The $6.4 billion Binance hack in October ... accounted for roughly 65% of this year's total theft losses ... rose to 22.3% in 2026 ... from 5.7% in 2023 ... THORChain alone handling 80%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Binance reports 100.15% Bitcoin reserve ratio, maintains full asset backing in December",
+   "url": "https://en.coin-turk.com/binance-reports-100-15yuzde-bitcoin-reserve-ratio-maintains-full-asset-backing-in-december/",
+   "publisher": "CoinTurk News",
+   "date": "2026-12-12",
+   "excerpt": "On December 1, Binance recorded a Bitcoin reserve ratio of 100.15%, up slightly from 100.05% observed on November 12. This ratio measures the amount of Bitcoin held by the exchange compared to the total customer balances. ... Customer Bitcoin balances declined by roughly 13,010 BTC, or 1.89%, between the two reporting dates. ... The data reveals that Binance-controlled wallets store approximately 668,693 BTC, with an additional 7,246 BTC held through third-party custodians. The difference translates to a reserve surplus of about 1,037 BTC, valued at around $48.6 million based on a Bitcoin price of $46,900. ... Ethereum reserves are at 100.58%, while BNB and USDC reserves stand at 100.23% and 100.16%, respectively. ... Tether's USDT posts a higher reserve ratio of 102.80%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Stablecoin supply snapshot 2026-12-14",
+   "url": "https://stablecoininsider.org/stablecoin-supply-snapshot-2026-12-14/",
+   "publisher": "Stablecoin Insider (DefiLlama data)",
+   "date": "2026-12-14",
+   "excerpt": "Total stablecoin supply rose $2.49B (+0.89%) in the week to 14 December 2026, to $282.86B ... Total supply: $282.86B on 14 December 2026, versus $280.37B seven days earlier ... led by USDT at $172.30B and USDC at $69.72B, which together make up 85.6% of the total.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin market share rises to 59%",
+   "url": "https://cryptobriefing.com/bitcoin-market-share-rises-59-percent/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11-24",
+   "excerpt": "Dominance was approximately 59% on November 24, after peaking at around 60.61% on November 12. ... Bitcoin's share has moved between 57.3% and 60.6% throughout 2026. ... Non-stablecoin altcoins fell around 40% over the past year. ... Bitcoin declined approximately 30% over the same stretch.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Risks and Returns of Cryptocurrency",
+   "url": "https://doi.org/10.1093/rfs/hhaa113",
+   "publisher": "Oxford University Press",
+   "date": "2021-06-01",
+   "excerpt": "there is a strong time-series momentum effect ... proxies for investor attention strongly forecast future cryptocurrency returns ... Cryptocurrency returns are exposed to cryptocurrency network factors but not cryptocurrency production factors.",
+   "authors": "Yukun Liu, Aleh Tsyvinski",
+   "venue": "The Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Common Risk Factors in Cryptocurrency",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:2:p:1133-1177",
+   "publisher": "Wiley / American Finance Association (EconPapers record)",
+   "date": "2022-04-01",
+   "excerpt": "We find that three factors—cryptocurrency market, size, and momentum—capture the cross‐sectional expected cryptocurrency returns. ... Ten cryptocurrency characteristics form successful long‐short strategies that generate sizable ... all of these strategies are accounted for by the cryptocurrency three‐factor model.",
+   "authors": "Yukun Liu, Aleh Tsyvinski, Xi Wu",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Optimal Versus Naive Diversification: How Inefficient is the 1-N Portfolio Strategy?",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:5:p:1915-1953",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2009-05-01",
+   "excerpt": "Of the 14 models we evaluate across seven empirical datasets, none is consistently better than the 1-N rule in terms of Sharpe ratio, certainty-equivalent return, or turnover, which indicates that, out of sample, the gain from optimal diversification is more than offset by estimation error. ... the estimation window needed for the sample-based mean-variance strategy and its extensions to outperform the 1-N benchmark is around 3000 months for a portfolio with 25 assets and about 6000 months for a portfolio with 50 assets.",
+   "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+   "venue": "The Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Drawdown measure in portfolio optimization",
+   "url": "https://ideas.repec.org/a/wsi/ijtafx/v08y2005i01ns0219024905002767.html",
+   "publisher": "World Scientific",
+   "date": "2005-02-01",
+   "excerpt": "A new one-parameter family of risk measures called Conditional Drawdown (CDD) has been proposed. … The CDD measure includes the Maximal Drawdown and Average Drawdown as its limiting cases. … A real-life asset-allocation problem has been solved using the proposed measures.",
+   "authors": "Alexei Chekhlov, Stanislav Uryasev, Michael Zabarankin",
+   "venue": "International Journal of Theoretical and Applied Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Maximum Drawdown",
+   "url": "https://papers.ssrn.com/abstract=874069",
+   "publisher": "Risk Magazine (via SSRN)",
+   "date": "2004-10-01",
+   "excerpt": "The maximum loss from a market peak to a market nadir, commonly called the maximum drawdown (MDD), measures how sustained one's losses can be. Malik Magron-Ismail and Amir Atiya present analytical results relating the MDD to the mean return and Sharpe ratio. The MDD factors into many risk- adjusted measures of performance, such as the Calmar ratio. Magdon-Ismail and Atiya propose new scaling laws for these ratios, which facilitates the comparison of funds with track records of different length.",
+   "authors": "Malik Magdon-Ismail, Amir F. Atiya",
+   "venue": "Risk",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Exploring the dynamic relationships between cryptocurrencies and other financial assets",
+   "url": "https://ideas.repec.org/a/eee/ecolet/v165y2018icp28-34.html",
+   "publisher": "Elsevier (RePEc listing)",
+   "date": "2018-04-01",
+   "excerpt": "analyse, in the time and frequency domains, the relationships between three popular cryptocurrencies and a variety of other financial assets. We find evidence of the relative isolation of these assets from the financial and economic assets. Our results show that cryptocurrencies may offer diversification benefits for investors with short investment horizons. Time variation in the linkages reflects external economic and financial shocks.",
+   "authors": "Shaen Corbet, Andrew Meegan, Charles Larkin, Brian Lucey, Larisa Yarovaya",
+   "venue": "Economics Letters",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Drawdown (economics)",
+   "url": "https://en.wikipedia.org/wiki/Drawdown_(economics)",
+   "publisher": "Wikipedia",
+   "excerpt": "The drawdown is the measure of the decline from a historical peak in some variable … The maximum drawdown (MDD) up to time … is the maximum of the drawdown over the history of the variable.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 943,
+ "read_min": 4,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 497,
+ "queue_by": "omid",
+ "publish_at": "2027-03-14T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   },
+   {
+    "id": "SOL",
+    "name": "Solana",
+    "unit": "USDT",
+    "source": "Binance SOLUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/SOL_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      85.38
+     ],
+     [
+      "2026-08-20",
+      87.66
+     ],
+     [
+      "2026-08-21",
+      93.72
+     ],
+     [
+      "2026-08-22",
+      93.82
+     ],
+     [
+      "2026-08-23",
+      95.43
+     ],
+     [
+      "2026-08-24",
+      98.97
+     ],
+     [
+      "2026-08-25",
+      96.6
+     ],
+     [
+      "2026-08-26",
+      102.07
+     ],
+     [
+      "2026-08-27",
+      109.14
+     ],
+     [
+      "2026-08-28",
+      104.15
+     ],
+     [
+      "2026-08-29",
+      105.61
+     ],
+     [
+      "2026-08-30",
+      101.75
+     ],
+     [
+      "2026-08-31",
+      103.06
+     ],
+     [
+      "2026-09-01",
+      100.0
+     ],
+     [
+      "2026-09-02",
+      100.43
+     ],
+     [
+      "2026-09-03",
+      103.94
+     ],
+     [
+      "2026-09-04",
+      101.93
+     ],
+     [
+      "2026-09-05",
+      103.18
+     ],
+     [
+      "2026-09-06",
+      106.55
+     ],
+     [
+      "2026-09-07",
+      103.8
+     ],
+     [
+      "2026-09-08",
+      103.37
+     ],
+     [
+      "2026-09-09",
+      101.57
+     ],
+     [
+      "2026-09-10",
+      98.67
+     ],
+     [
+      "2026-09-11",
+      102.46
+     ],
+     [
+      "2026-09-12",
+      101.76
+     ],
+     [
+      "2026-09-13",
+      99.3
+     ],
+     [
+      "2026-09-14",
+      102.53
+     ],
+     [
+      "2026-09-15",
+      96.88
+     ],
+     [
+      "2026-09-16",
+      98.66
+     ],
+     [
+      "2026-09-17",
+      101.64
+     ],
+     [
+      "2026-09-18",
+      112.72
+     ],
+     [
+      "2026-09-19",
+      111.06
+     ],
+     [
+      "2026-09-20",
+      111.17
+     ],
+     [
+      "2026-09-21",
+      118.9
+     ],
+     [
+      "2026-09-22",
+      118.57
+     ],
+     [
+      "2026-09-23",
+      114.99
+     ],
+     [
+      "2026-09-24",
+      117.04
+     ],
+     [
+      "2026-09-25",
+      122.15
+     ],
+     [
+      "2026-09-26",
+      121.41
+     ],
+     [
+      "2026-09-27",
+      121.99
+     ],
+     [
+      "2026-09-28",
+      118.89
+     ],
+     [
+      "2026-09-29",
+      119.15
+     ],
+     [
+      "2026-09-30",
+      118.12
+     ],
+     [
+      "2026-10-01",
+      118.41
+     ],
+     [
+      "2026-10-02",
+      118.65
+     ],
+     [
+      "2026-10-03",
+      119.62
+     ],
+     [
+      "2026-10-04",
+      121.6
+     ],
+     [
+      "2026-10-05",
+      120.78
+     ],
+     [
+      "2026-10-06",
+      120.71
+     ],
+     [
+      "2026-10-07",
+      116.3
+     ],
+     [
+      "2026-10-08",
+      109.62
+     ],
+     [
+      "2026-10-09",
+      109.13
+     ],
+     [
+      "2026-10-10",
+      110.09
+     ],
+     [
+      "2026-10-11",
+      111.35
+     ],
+     [
+      "2026-10-12",
+      105.76
+     ],
+     [
+      "2026-10-13",
+      106.83
+     ],
+     [
+      "2026-10-14",
+      104.29
+     ],
+     [
+      "2026-10-15",
+      105.44
+     ],
+     [
+      "2026-10-16",
+      104.45
+     ],
+     [
+      "2026-10-17",
+      103.47
+     ],
+     [
+      "2026-10-18",
+      104.11
+     ],
+     [
+      "2026-10-19",
+      105.08
+     ],
+     [
+      "2026-10-20",
+      106.54
+     ],
+     [
+      "2026-10-21",
+      106.97
+     ],
+     [
+      "2026-10-22",
+      103.65
+     ],
+     [
+      "2026-10-23",
+      102.85
+     ],
+     [
+      "2026-10-24",
+      102.38
+     ],
+     [
+      "2026-10-25",
+      101.4
+     ],
+     [
+      "2026-10-26",
+      100.95
+     ],
+     [
+      "2026-10-27",
+      101.35
+     ],
+     [
+      "2026-10-28",
+      102.44
+     ],
+     [
+      "2026-10-29",
+      95.64
+     ],
+     [
+      "2026-10-30",
+      96.38
+     ],
+     [
+      "2026-10-31",
+      95.54
+     ],
+     [
+      "2026-11-01",
+      94.53
+     ],
+     [
+      "2026-11-02",
+      91.98
+     ],
+     [
+      "2026-11-03",
+      92.83
+     ],
+     [
+      "2026-11-04",
+      95.61
+     ],
+     [
+      "2026-11-05",
+      89.33
+     ],
+     [
+      "2026-11-06",
+      90.13
+     ],
+     [
+      "2026-11-07",
+      89.81
+     ],
+     [
+      "2026-11-08",
+      86.54
+     ],
+     [
+      "2026-11-09",
+      86.74
+     ],
+     [
+      "2026-11-10",
+      83.35
+     ],
+     [
+      "2026-11-11",
+      83.28
+     ],
+     [
+      "2026-11-12",
+      81.72
+     ],
+     [
+      "2026-11-13",
+      78.19
+     ],
+     [
+      "2026-11-14",
+      70.28
+     ],
+     [
+      "2026-11-15",
+      72.77
+     ],
+     [
+      "2026-11-16",
+      71.58
+     ],
+     [
+      "2026-11-17",
+      75.19
+     ],
+     [
+      "2026-11-18",
+      73.64
+     ],
+     [
+      "2026-11-19",
+      73.15
+     ],
+     [
+      "2026-11-20",
+      68.88
+     ],
+     [
+      "2026-11-21",
+      70.31
+     ],
+     [
+      "2026-11-22",
+      70.73
+     ],
+     [
+      "2026-11-23",
+      72.03
+     ],
+     [
+      "2026-11-24",
+      69.69
+     ],
+     [
+      "2026-11-25",
+      70.47
+     ],
+     [
+      "2026-11-26",
+      71.03
+     ],
+     [
+      "2026-11-27",
+      71.66
+     ],
+     [
+      "2026-11-28",
+      70.53
+     ],
+     [
+      "2026-11-29",
+      71.39
+     ],
+     [
+      "2026-11-30",
+      72.57
+     ],
+     [
+      "2026-12-01",
+      72.49
+     ],
+     [
+      "2026-12-02",
+      70.55
+     ],
+     [
+      "2026-12-03",
+      68.76
+     ],
+     [
+      "2026-12-04",
+      57.61
+     ],
+     [
+      "2026-12-05",
+      56.63
+     ],
+     [
+      "2026-12-06",
+      61.2
+     ],
+     [
+      "2026-12-07",
+      59.15
+     ],
+     [
+      "2026-12-08",
+      59.7
+     ],
+     [
+      "2026-12-09",
+      62.36
+     ],
+     [
+      "2026-12-10",
+      57.99
+     ],
+     [
+      "2026-12-11",
+      57.33
+     ],
+     [
+      "2026-12-12",
+      57.11
+     ],
+     [
+      "2026-12-13",
+      57.47
+     ],
+     [
+      "2026-12-14",
+      55.88
+     ],
+     [
+      "2026-12-15",
+      54.89
+     ],
+     [
+      "2026-12-16",
+      54.21
+     ],
+     [
+      "2026-12-17",
+      56.11
+     ],
+     [
+      "2026-12-18",
+      57.73
+     ],
+     [
+      "2026-12-19",
+      60.3
+     ],
+     [
+      "2026-12-20",
+      59.5
+     ],
+     [
+      "2026-12-21",
+      58.03
+     ],
+     [
+      "2026-12-22",
+      60.41
+     ]
+    ]
+   }
+  ]
+ }
+}

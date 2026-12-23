@@ -1,0 +1,1656 @@
+{
+ "slug": "a0232-mean-reversion-strategies-in-the-wti-brent-spread",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:37:43+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "BRENT",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     1
+    ],
+    [
+     7,
+     6
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     9
+    ],
+    [
+     12
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [],
+    [
+     11
+    ],
+    []
+   ],
+   [
+    [
+     5,
+     3,
+     2,
+     6
+    ],
+    [
+     1,
+     4
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     5
+    ],
+    [
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    8
+   ],
+   [],
+   [],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    5
+   ],
+   [],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [],
+   [],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "90.46 - 82.96",
+      "result": "7.50",
+      "given": {}
+     },
+     {
+      "expr": "82.61 - 77.73",
+      "result": "4.88",
+      "given": {}
+     },
+     {
+      "expr": "85.61 - 78.06",
+      "result": "7.55",
+      "given": {}
+     },
+     {
+      "expr": "90.02 - 81.25",
+      "result": "8.77",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 + 3.63 ÷ 100",
+      "result": "1.0363",
+      "given": {}
+     },
+     {
+      "expr": "93.9 ÷ 1.0363",
+      "result": "90.61",
+      "given": {}
+     },
+     {
+      "expr": "90.61 - 81.09",
+      "result": "9.52",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(7.50 + 4.88 + 7.55 + 8.77 + 9.52) ÷ 5",
+      "result": "7.644",
+      "given": {}
+     },
+     {
+      "expr": "(7.50 - 7.644) × (7.50 - 7.644) + (4.88 - 7.644) × (4.88 - 7.644) + (7.55 - 7.644) × (7.55 - 7.644) + (8.77 - 7.644) × (8.77 - 7.644) + (9.52 - 7.644) × (9.52 - 7.644)",
+      "result": "12.4565",
+      "given": {}
+     },
+     {
+      "expr": "12.4565 ÷ 4",
+      "result": "3.1141",
+      "given": {}
+     },
+     {
+      "expr": "1.7647 × 1.7647",
+      "result": "3.1142",
+      "given": {
+       "trial square root": 1.7647
+      }
+     },
+     {
+      "expr": "3.1141 ÷ 1.7647",
+      "result": "1.7647",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(9.52 - 7.644) ÷ 1.7647",
+      "result": "1.063",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.9 × 0.9 × 0.9 × 0.9 × 0.9 × 0.9",
+      "result": "0.531",
+      "given": {
+       "hypothetical daily autocorrelation": 0.9
+      }
+     },
+     {
+      "expr": "0.531 × 0.9",
+      "result": "0.478",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "9.52 - 7.644",
+      "result": "1.876",
+      "given": {}
+     },
+     {
+      "expr": "(9.52 - 7.644) × 1000",
+      "result": "1876",
+      "given": {
+       "barrels per hypothetical contract": 1000
+      }
+     },
+     {
+      "expr": "7.644 + 2.5 × 1.7647",
+      "result": "12.06",
+      "given": {
+       "hypothetical stop z-score": 2.5
+      }
+     },
+     {
+      "expr": "(12.06 - 9.52) × 1000",
+      "result": "2540",
+      "given": {}
+     },
+     {
+      "expr": "1876 ÷ 2540",
+      "result": "0.74",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های بازگشت به میانگین در اسپرد WTI-برنت",
+   "dek": "راهنمای نظری و عملی ساختن اسپرد برنت-WTI، آزمون هم‌انباشتگی، محاسبهٔ Z-Score و نیمه‌عمر بازگشت و اندازه‌گیری سود و زیان در حد توقف، با قیمت‌های واقعی هفته‌ای که حمله به نفتکش‌ها اسپرد را گسترده کرد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: حملهٔ نفتکش‌ها و اسپردی که در یک هفته دو برابر شد",
+     "t": [
+      "برنت در هفتهٔ منتهی به 18 دسامبر پس از حمله به نفتکش‌ها 6.2 درصد بالا رفت و روی 90.02 دلار بسته شد، در حالی که WTI تحویل ژانویه در همان روز 0.32 درصد افت کرد و به 81.25 دلار رسید. برنت در 15 دسامبر کف چهارماههٔ 82.61 دلار را دیده بود. در آخرین ثبت سایت، برنت روی 93.9 دلار است؛ 12.9 درصد بالاتر از یک هفته قبل و 55.28 درصد بالاتر از یک سال پیش.",
+      "این واگرایی منطقی است: ریسک عرضهٔ خلیج فارس مستقیماً روی محمولهٔ دریایی، یعنی برنت، می‌نشیند. آژانس بین‌المللی انرژی جریان تنگهٔ هرمز را 11.8 میلیون بشکه در روز و صادرات نفت خلیج فارس را 17.8 میلیون بشکه در روز گزارش کرده است. در سوی دیگر، ذخایر نفت خام آمریکا در هفتهٔ منتهی به 11 دسامبر 2.1 میلیون بشکه کم شد و به 422.5 میلیون بشکه رسید.",
+      "پرسش این مقاله این است که آیا اسپرد برنت منهای WTI پس از چنین جهشی به میانگین برمی‌گردد، و چطور می‌توان این بازگشت را بدون خطای آماری اندازه گرفت."
+     ]
+    },
+    {
+     "h": "مفهوم: هم‌انباشتگی، Z-Score و نیمه‌عمر بازگشت",
+     "t": [
+      "قیمت برنت و WTI هر کدام به‌تنهایی ناایستا (Non-stationary) هستند، اما اگر ترکیب خطی آن‌ها ایستا باشد، دو سری هم‌انباشته (Cointegrated) اند و انحراف از رابطهٔ تعادلی به سمت آن تصحیح می‌شود. این همان چارچوب انگل و گرنجر است که پایهٔ نظری هر استراتژی بازگشت به میانگین روی اسپرد است.",
+      "در عمل، اسپرد را با Z-Score استاندارد می‌کنند: اسپرد امروز منهای میانگین پنجره، تقسیم بر انحراف معیار همان پنجره. سرعت بازگشت با ضریب خودهمبستگی روزانهٔ اسپرد (φ) سنجیده می‌شود؛ نیمه‌عمر تعداد روزهایی است که φ به توان آن به نصف برسد.",
+      "اسپرد برنت-WTI ستون‌های بنیادی دارد: هزینهٔ حمل از ساحل خلیج مکزیک به اروپا، کیفیت نفت، و موجودی مخازن. پس میانگین آن ثابت نیست و با تغییر رژیم عرضه جابه‌جا می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سود آربیتراژ نسبی واقعی است، اما رو به کاهش و پرریسک",
+     "t": [
+      "گیرما و پالسون (1999، Journal of Futures Markets) نشان دادند قیمت آتی نفت خام، بنزین و نفت گرما هم‌انباشته‌اند، اسپردها ایستا هستند و فرصت‌های آربیتراژ ریسکی در سه اسپرد رایج نفتی از نظر تاریخی سودآور و معنادار بوده است؛ هرچند خود آنان هشدار دادند معلوم نیست این فرصت‌ها پابرجا بمانند.",
+      "گاتف، گوتزمن و روونهورست (2006، Review of Financial Studies) با داده‌های روزانهٔ 1962 تا 2002 نشان دادند یک قاعدهٔ سادهٔ معاملهٔ جفتی، بازده مازاد سالانهٔ تا 11 درصد برای سبدهای خودتأمین داشته و منشأ سود، قیمت‌گذاری نادرست موقت جانشین‌های نزدیک است.",
+      "آولاندا و لی (2010، Quantitative Finance) برای آربیتراژ آماری در سهام آمریکا نسبت شارپ 1.44 پس از هزینهٔ معامله گزارش کردند، اما این عدد در 2003 تا 2007 به 0.9 کاهش یافت؛ یعنی لبهٔ آماری با شلوغ‌شدن استراتژی فرسوده می‌شود.",
+      "شلایفر و ویشنی (1997، Journal of Finance) توضیح دادند آربیتراژ در عمل سرمایه می‌خواهد و ریسکی است، و دقیقاً وقتی قیمت‌ها از ارزش بنیادی بسیار دور می‌شوند ممکن است بی‌اثر شود؛ این همان ریسک ماندن در موقعیت هنگام گسترش بیشتر اسپرد است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج گام از داده تا قاعدهٔ ورود و خروج",
+     "t": [
+      "گام اول، هم‌ترازی: اسپرد را فقط بین قراردادهای هم‌سررسید یا قیمت‌های نقدی هم‌تاریخ بسازید؛ مخلوط‌کردن ماه اول یک بازار با ماه دوم بازار دیگر، اختلاف ساختار منحنی را وارد اسپرد می‌کند.",
+      "گام دوم، آزمون هم‌انباشتگی: با روش دومرحله‌ای انگل-گرنجر روی پنجرهٔ دست‌کم چندماهه بررسی کنید که باقی‌ماندهٔ رابطه ایستاست.",
+      "گام سوم، Z-Score و نیمه‌عمر: آستانهٔ ورود (مثلاً قدرمطلق Z بالاتر از 2) و خروج (بازگشت به صفر) را مشخص کنید و با نیمه‌عمر بسنجید که بازگشت در افق نگهداری شما محتمل است.",
+      "گام چهارم، حد شکست رابطه: یک Z-Score توقف (مثلاً 3) و یک فیلتر بنیادی (اختلال عرضه، تغییر هزینهٔ حمل) تعیین کنید، چون شکست ساختاری میانگین را جابه‌جا می‌کند.",
+      "گام پنجم، اندازه: زیان در حد توقف را با بودجهٔ ریسک حساب تطبیق دهید، نه سود بالقوه را."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: پنج مشاهدهٔ اسپرد از 30 نوامبر تا 21 دسامبر",
+     "t": [
+      "گام 1، مشاهده‌ها: 30 نوامبر، برنت فوریه 90.46 و WTI برابر 82.96 دلار، یعنی اسپرد 7.50. 15 دسامبر، برنت 82.61 و WTI نقدی 77.73، یعنی 4.88. 16 دسامبر، برنت 85.61 و WTI برابر 78.06، یعنی 7.55. 18 دسامبر، برنت 90.02 و WTI ژانویه 81.25، یعنی 8.77.",
+      "برای 21 دسامبر، برنت را از دادهٔ سایت برمی‌گردانیم: 93.9 تقسیم بر 1.0363 یعنی حدود 90.61 دلار. WTI فوریه 81.09 دلار بود، پس اسپرد 9.52 دلار است.",
+      "گام 2، میانگین و انحراف معیار: میانگین پنج مشاهده (7.50 + 4.88 + 7.55 + 8.77 + 9.52) ÷ 5 یعنی 7.644 دلار است. مجموع مجذور انحراف‌ها 12.4565 و واریانس نمونه‌ای (تقسیم بر 4) برابر 3.1141 است؛ انحراف معیار حدود 1.7647 دلار است (کنترل: 1.7647 × 1.7647 = 3.1142).",
+      "گام 3، Z-Score امروز: (9.52 − 7.644) ÷ 1.7647 یعنی حدود 1.063. این عدد زیر آستانهٔ رایج 2 است؛ یعنی با همین پنجرهٔ کوتاه، اسپرد فعلی هنوز انحراف آماری «حدی» محسوب نمی‌شود.",
+      "گام 4، نیمه‌عمر با فرض φ برابر 0.9 (فرضی): 0.9 به توان 6 برابر 0.531 و به توان 7 برابر 0.478 است؛ پس نیمه‌عمر بین 6 و 7 روز معاملاتی است.",
+      "گام 5، سود و زیان روی یک جفت قرارداد فرضی 1,000 بشکه‌ای: بازگشت از 9.52 به میانگین یعنی 1.876 دلار در هر بشکه یا حدود 1,876 دلار. اگر توقف در Z برابر 2.5 (فرضی) باشد، سطح توقف 7.644 + 2.5 × 1.7647 یعنی حدود 12.06 دلار است و زیان (12.06 − 9.52) × 1,000 یعنی 2,540 دلار؛ نسبت سود به زیان حدود 0.74."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پنج مشاهده برای برآورد میانگین و انحراف معیار به‌شدت ناکافی است و عدد مثال فقط روش را نشان می‌دهد؛ در دادهٔ واقعی پنجرهٔ دست‌کم چندماهه و آزمون رسمی هم‌انباشتگی لازم است.",
+      "مشاهده‌های بالا از قراردادهای با سررسید متفاوت و قیمت نقدی ساخته شده‌اند؛ برای نمونه، برنت ژانویه در 30 نوامبر 94.94 دلار و 4.48 دلار بالاتر از قرارداد فوریه بود. این اختلاف ساختار منحنی می‌تواند به‌تنهایی اسپرد را چند دلار جابه‌جا کند.",
+      "در زمان اختلال عرضه، میانگین تاریخی ممکن است دیگر مرجع معتبری نباشد و اسپرد پیش از بازگشت گسترده‌تر شود؛ همان محدودیت آربیتراژی که شلایفر و ویشنی توصیف کرده‌اند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "دو پای اسپرد هم‌تاریخ و هم‌سررسیدند.",
+    "هم‌انباشتگی را روی پنجرهٔ کافی آزموده‌اید، نه فقط با نگاه به نمودار.",
+    "آستانهٔ ورود، خروج و توقف را پیش از ورود بر حسب Z-Score نوشته‌اید.",
+    "نیمه‌عمر را با افق نگهداری خود مقایسه کرده‌اید.",
+    "رویدادهای بنیادی (اختلال عرضه، ذخایر، هزینهٔ حمل) را به‌عنوان فیلتر شکست رابطه پایش می‌کنید."
+   ],
+   "mistakes": [
+    "مقایسهٔ برنت ماه دوم با WTI ماه اول و نسبت‌دادن اختلاف ساختار منحنی به انحراف اسپرد.",
+    "برآورد میانگین و انحراف معیار از پنجره‌ای بسیار کوتاه.",
+    "افزایش حجم موقعیت هنگام گسترش بیشتر اسپرد بدون حد توقف از پیش تعیین‌شده.",
+    "فرض پایداری سودهای تاریخی معاملهٔ جفتی بدون توجه به فرسایش لبهٔ آماری."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "حالتی که دو سری ناایستا ترکیب خطی ایستا دارند و انحراف از رابطهٔ تعادلی تصحیح می‌شود."
+    ],
+    [
+     "Z-Score",
+     "فاصلهٔ اسپرد امروز از میانگین پنجره، بر حسب تعداد انحراف معیار."
+    ],
+    [
+     "Half-life",
+     "تعداد دوره‌هایی که طول می‌کشد نیمی از انحراف اسپرد از میانگین از بین برود."
+    ],
+    [
+     "Limits of Arbitrage",
+     "محدودیت‌های سرمایه و ریسک که مانع می‌شود آربیتراژگران قیمت‌گذاری نادرست را فوراً اصلاح کنند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Brent rises 6.2% in week to Dec 18 after tanker attacks",
+   "url": "https://nationthailand.com/news/world/40074805",
+   "publisher": "Nation Thailand",
+   "date": "2026-12-18",
+   "excerpt": "Brent crude gained 6.2% over the week ending December 18 to settle at US$90.02 a barrel. ... Brent had touched a four-month low of US$82.61 a barrel on December 15. ... West Texas Intermediate for January delivery fell 26 US cents, or 0.32%, to US$81.25 a barrel. ... Iran struck at least eight tankers—six carrying crude—in a single 24-hour period.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Brent rises 0.6% on Dec 21 as Iran steps up tanker attacks",
+   "url": "https://nationthailand.com/news/world/40074861",
+   "publisher": "Nation Thailand",
+   "date": "2026-12-21",
+   "excerpt": "US West Texas Intermediate (WTI) for January delivery gained 0.4% to US$81.58 a barrel. The more actively traded February WTI contract climbed 0.5% to US$81.09 a barrel. ... a 6.2% gain in the week to December 18, when the international benchmark closed at US$90.02 a barrel. ... Brent crude is up 49% since the start of the year ... the IEA forecast global oil production of 106.9 million barrels a day in 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "January Brent expiry puts oil's surplus risk on deferred contracts",
+   "url": "https://www.cruxinvestor.com/posts/january-brent-expiry-puts-oils-surplus-risk-on-deferred-contracts",
+   "publisher": "Crux Investor",
+   "date": "2026-11-30",
+   "excerpt": "January Brent fell 0.52% to $94.94 per barrel, while the more actively traded February contract stood at $90.46 and WTI at $82.96. ... $4.48 above February at $90.46 ... Europe Brent spot fell from $128.12 on October 26 to $91.20 on November 23. ... global inventories rising by an average of 3.5 million barrels per day (bpd) in the first half of 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "US crude stocks fall, gasoline and distillate inventories rise, EIA says",
+   "url": "https://boereport.com/2026/12/16/us-crude-stocks-fall-gasoline-and-distillate-inventories-rise-eia-says-5/amp/",
+   "publisher": "BOE Report (Reuters)",
+   "date": "2026-12-16",
+   "excerpt": "Crude inventories fell by 2.1 million barrels to 422.5 million barrels in the week ended December 11 … compared with analysts' expectations in a Reuters poll for an 860,000-barrel rise … Global Brent futures were up $2.44 a barrel to $85.61 … US West Texas Intermediate futures were at $78.06 a barrel, up $1.98",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Oil Market Report - December 2026",
+   "url": "https://iea.org/reports/oil-market-report-december-2026",
+   "publisher": "International Energy Agency (IEA)",
+   "date": "2026-12-11",
+   "excerpt": "Global oil demand is set to contract by 2.7 mb/d both in 4Q26 and for 2026 as a whole. ... World oil supply fell by 2.3 mb/d m-o-m in November to 103.1 mb/d ... Gulf oil exports to world markets decreased by nearly 1 mb/d to 17.8 mb/d ... Flows through the Strait of Hormuz were broadly steady at 11.8 mb/d ... Global observed stocks fell by 38 mb, or -1.3 mb/d, in November ... [OPEC+ table, November 2026] Total OPEC+ crude supply 36.27 mb/d; sustainable capacity 43.95 mb/d; effective spare capacity 0.55 mb/d.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Co-integration and Error Correction: Representation, Estimation, and Testing",
+   "url": "https://econpapers.repec.org/article/ecmemetrp/v_3a55_3ay_3a1987_3ai_3a2_3ap_3a251-76.htm",
+   "publisher": "Econometric Society",
+   "date": "1987-03-01",
+   "excerpt": "The relationship between cointegration and error correction models, first suggested by Granger, is here extended ... A vector of time series is said to be cointegrated with cointegrating vector a if each element is stationary only after differencing while linear combinations a'xt are themselves stationary. A representation theorem connects the moving average, autoregressive, and error correction representations ... A simple but asymptotically efficient two-step estimator is proposed and applied. Tests for cointegration are suggested and examined by Monte Carlo simulation.",
+   "authors": "Robert F. Engle, C. W. J. Granger",
+   "venue": "Econometrica 55(2), 251-276",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Pairs Trading: Performance of a Relative-Value Arbitrage Rule",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:19:y:2006:i:3:p:797-827",
+   "publisher": "Oxford University Press",
+   "date": "2006-10-01",
+   "excerpt": "We test a Wall Street investment strategy, \"pairs trading,\" with daily data over 1962--2002. Stocks are matched into pairs with minimum distance between normalized historical prices. A simple trading rule yields average annualized excess returns of up to 11% for self-financing portfolios of pairs. The profits typically exceed conservative transaction-cost estimates. ... Robustness of the excess returns indicates that pairs trading profits from temporary mispricing of close substitutes.",
+   "authors": "Evan Gatev, William N. Goetzmann, K. Geert Rouwenhorst",
+   "venue": "Review of Financial Studies 19(3), 797-827",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Risk arbitrage opportunities in petroleum futures spreads",
+   "url": "https://ideas.repec.org/a/wly/jfutmk/v19y1999i8p931-955.html",
+   "publisher": "John Wiley & Sons",
+   "date": "1999-12-01",
+   "excerpt": "[Abstract, as summarized on the page: crude oil, unleaded gasoline and heating oil futures prices are cointegrated and the spreads between crude oil and its end products are stationary; risk arbitrage opportunities in three commonly traded petroleum futures spreads were profitable historically and statistically significant; moving averages are valid test variables for measuring spreads.] \"one cannot be certain that these opportunities still exist.\"",
+   "authors": "Paul Berhanu Girma, Albert S. Paulson",
+   "venue": "Journal of Futures Markets 19(8), 931-955",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Limits of Arbitrage",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v52y1997i1p35-55.html",
+   "publisher": "Wiley / American Finance Association",
+   "excerpt": "Textbook arbitrage in financial markets requires no capital and entails no risk. In reality, almost all arbitrage requires capital, and is typically risky. Moreover, professional arbitrage is conducted by a relatively small number of highly specialized investors using other people's capital. Such professional arbitrage has a number of interesting implications for security pricing, including the possibility that arbitrage becomes ineffective in extreme circumstances, when prices diverge far from fundamental values.",
+   "authors": "Andrei Shleifer, Robert W. Vishny",
+   "venue": "Journal of Finance 52(1), 35-55",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Statistical arbitrage in the US equities market",
+   "url": "https://ideas.repec.org/a/taf/quantf/v10y2010i7p761-782.html",
+   "publisher": "Taylor & Francis",
+   "date": "2010-08-01",
+   "excerpt": "In both cases, the idiosyncratic returns are modelled as mean-reverting processes ... After accounting for transaction costs, PCA-based strategies have an average annual Sharpe ratio of 1.44 ... with stronger performances prior to 2003. During 2003-2007, the average Sharpe ratio of PCA-based strategies was only 0.9.",
+   "authors": "Marco Avellaneda, Jeong-Hyun Lee",
+   "venue": "Quantitative Finance 10(7), 761-782",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1170,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 232,
+ "queue_by": "omid",
+ "publish_at": "2027-03-07T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}

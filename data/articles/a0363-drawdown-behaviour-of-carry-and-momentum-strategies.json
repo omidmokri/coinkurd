@@ -1,0 +1,1641 @@
+{
+ "slug": "a0363-drawdown-behaviour-of-carry-and-momentum-strategies",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:38:06+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4,
+     1
+    ],
+    [
+     5
+    ],
+    [
+     2,
+     7
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     8,
+     10
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     13,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     10
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     7,
+     12
+    ]
+   ],
+   [
+    [
+     11,
+     5
+    ],
+    [
+     3
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "warn"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    13
+   ],
+   [
+    6
+   ],
+   [
+    11
+   ],
+   [
+    10
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(4.00 + 4.25) ÷ 2",
+      "result": "4.125",
+      "given": {}
+     },
+     {
+      "expr": "4.125 - 1.5",
+      "result": "2.625",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.625 ÷ 7.93",
+      "result": "0.331",
+      "given": {}
+     },
+     {
+      "expr": "7.93 ÷ 2.625",
+      "result": "3.02",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 2.625 ÷ 100",
+      "result": "2625",
+      "given": {
+       "hypothetical notional (USD)": 100000
+      }
+     },
+     {
+      "expr": "100000 × 5 ÷ 100",
+      "result": "5000",
+      "given": {
+       "hypothetical notional (USD)": 100000
+      }
+     },
+     {
+      "expr": "5000 ÷ 2625",
+      "result": "1.90",
+      "given": {}
+     },
+     {
+      "expr": "1.90 × 12",
+      "result": "23",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(100 - 3.1) × (100 - 2.1) ÷ 100 - 100",
+      "result": "-5.13",
+      "given": {}
+     },
+     {
+      "expr": "8 ÷ 5.13",
+      "result": "1.56",
+      "given": {
+       "hypothetical annual return (%)": 8
+      }
+     },
+     {
+      "expr": "(100 - 5.13) × (100 - 3.1) ÷ 100 - 100",
+      "result": "-8.07",
+      "given": {}
+     },
+     {
+      "expr": "8 ÷ 8.07",
+      "result": "0.99",
+      "given": {
+       "hypothetical annual return (%)": 8
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار Drawdown در استراتژی‌های carry و مومنتوم",
+   "dek": "درک کنید که افت سرمایه در کری ترید و مومنتوم از کجا می‌آید و چگونه با تفاوت نرخ فدرال رزرو و بانک ژاپن، نوسان ضمنی USD/JPY و افت عوامل کمّی در 2026، عمق، طول و زمان بازیابی افت را کمی کنید.",
+   "sections": [
+    {
+     "h": "دو بانک مرکزی انقباضی و یک کری ترید شکننده",
+     "t": [
+      "فدرال رزرو در 9 دسامبر 2026 دامنهٔ نرخ بهره را به 4.00 تا 4.25 درصد رساند و USD/JPY در لحظهٔ اعلام از 161.25 به 161.58 رفت. نه روز بعد بانک ژاپن نرخ مرجع را 25 واحد پایه بالا برد و به 1.5 درصد رساند. در دادهٔ سایت، USD/JPY در 22 دسامبر در 161.684 بسته شد، با تغییر هفتگی -0.22 درصد و سالانه 3.41 درصد.",
+      "در بازارهای نوظهور، دادهٔ جریان BNY نشان می‌دهد ارزهای این بازارها در بدترین وضعیت نگهداری از نیمهٔ اول 2020 هستند؛ عامل اصلی فشار بر سبد کری یورومحور شامل BRL، COP و ZAR، بالاتر بودن نوسان تحقق‌یافته از نوسان ضمنی بوده و این ارزها در شش هفتهٔ اخیر بیش از آنچه بازار آپشن قیمت‌گذاری کرده بود حرکت کرده‌اند.",
+      "در سهام، S&P 500 در هفتهٔ منتهی به 21 دسامبر 5.22 درصد بالا رفت و در 7349.16 واحد ایستاد؛ بازگشت‌های تند پس از افت دقیقاً همان وضعیتی است که در آن استراتژی‌های مومنتوم آسیب‌پذیرند. در ژوئیهٔ 2026 نیز مدیران سیستماتیک بلند‌ـکوتاه در دو هفتهٔ پیاپی 3.1 و 2.1 درصد زیان دادند که ضعیف‌ترین دوره از دسامبر 2023 بود."
+     ]
+    },
+    {
+     "h": "افت سرمایه، عمق، طول و زمان بازیابی",
+     "t": [
+      "افت سرمایه (Drawdown) فاصلهٔ ارزش فعلی سبد از بالاترین سقف قبلی است و حداکثر افت سرمایه (MDD) بزرگ‌ترین زیان از یک قله تا کف بعدی است؛ این سنجه نشان می‌دهد زیان‌ها چقدر پایدار می‌توانند باشند. مگدون‌اسماعیل و عطیه رابطهٔ تحلیلی MDD با میانگین بازده و نسبت شارپ را نشان دادند و قوانین مقیاس‌بندی برای مقایسهٔ سوابق با طول‌های متفاوت پیشنهاد کردند.",
+      "نسبت کالمار (Calmar) میانگین بازده سالانهٔ 36 ماه اخیر را بر حداکثر افت سرمایهٔ همان دوره تقسیم می‌کند. افزون بر عمق، دو بُعد دیگر هم اهمیت دارد: طول افت (از قله تا کف) و زمان بازیابی (از کف تا سقف جدید). کری و مومنتوم در این سه بُعد رفتار متفاوتی دارند.",
+      "کری (Carry) بازده مورد انتظار با فرض ثابت ماندن قیمت است و کوین، موسکوویتز، پدرسن و ورو نشان داده‌اند در سهام، اوراق، کالاها، اعتبار و آپشن‌ها بازده را پیش‌بینی می‌کند، اما در معرض ریسک رکود جهانی، نقدشوندگی و نوسان است. مومنتوم بر تداوم روند گذشته شرط می‌بندد. افت کری معمولاً ناگهانی و ناشی از بازگشایی پوزیشن‌هاست و افت مومنتوم در بازگشت تند بازار پس از سقوط رخ می‌دهد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی دربارهٔ سقوط کری و مومنتوم",
+     "t": [
+      "برونرمایر، ناگل و پدرسن نشان دادند حرکت نرخ ارز میان ارزهای پربهره و کم‌بهره چولگی منفی دارد، چون کری تریدها در دوره‌های کاهش اشتهای ریسک و نقدشوندگی تأمین مالی به‌طور ناگهانی بسته می‌شوند. زیان‌های کری ریسک سقوط آینده را کم می‌کند اما قیمت این ریسک را بالا می‌برد.",
+      "منخوف و همکاران دریافتند بازده ارزهای پربهره با نوآوری‌های نوسان جهانی ارز رابطهٔ منفی دارد و این عامل بیش از 90 درصد بازده مازاد مقطعی پنج سبد کری را توضیح می‌دهد؛ کری در زمان‌های نوسان غیرمنتظرهٔ بالا و آشفتگی بازار بازده ضعیفی دارد.",
+      "دنیل و موسکوویتز نشان دادند مومنتوم با وجود بازده میانگین مثبت در طبقات مختلف دارایی، رشته‌هایی نادر و پایدار از بازده منفی دارد؛ این سقوط‌ها تا حدی پیش‌بینی‌پذیرند و در وضعیت هراس، پس از افت بازار و با نوسان بالا، هم‌زمان با بازگشت بازار رخ می‌دهند. نسخهٔ پویای مبتنی بر پیش‌بینی میانگین و واریانس مومنتوم، آلفا و نسبت شارپ نسخهٔ ایستا را تقریباً دو برابر می‌کند."
+     ]
+    },
+    {
+     "h": "چارچوب پایش افت در دو استراتژی",
+     "t": [
+      "برای کری، نسبت کری به نوسان را بسازید: تفاوت نرخ بهره تقسیم بر نوسان ضمنی یک‌ساله. هرچه این نسبت کوچک‌تر باشد، یک حرکت معمولی نرخ ارز بیشتر از کل کری سالانه را می‌بلعد.",
+      "چولگی ضمنی را از ریسک ریورسال 25 دلتا بخوانید. ریسک ریورسال منفی USD/JPY یعنی بازار برای پوشش تقویت ین (سقوط کری) هزینهٔ بیشتری می‌پردازد؛ همان چولگی منفی که برونرمایر و همکاران توصیف کرده‌اند.",
+      "برای مومنتوم، نوسان تحقق‌یافتهٔ استراتژی و وضعیت بازار پس از افت را پایش کنید و اندازهٔ پوزیشن را با معکوس واریانس پیش‌بینی‌شده تنظیم کنید.",
+      "ترکیب کری و مومنتوم تنوع کامل نمی‌دهد: هر دو در آشفتگی همراه با نوسان بالا آسیب می‌بینند، هرچند در زمان‌بندی متفاوت."
+     ]
+    },
+    {
+     "h": "کری USD/JPY و افت مومنتوم با اعداد واقعی",
+     "t": [
+      "گام 1، کری سالانه: میانهٔ دامنهٔ فدرال رزرو (4.00 + 4.25) / 2 برابر 4.125 درصد است؛ با نرخ 1.5 درصدی بانک ژاپن، تفاوت نرخ حدود 2.625 درصد در سال است. این ساده‌سازی است، چون نرخ واقعی تأمین مالی به سررسید و طرف معامله بستگی دارد.",
+      "گام 2، کری به نوسان: نوسان ضمنی یک‌سالهٔ USD/JPY در 22 دسامبر 7.93 درصد است؛ نسبت 2.625 به 7.93 حدود 0.331 است. یعنی یک حرکت یک انحراف معیاری سالانه بیش از 3 برابر کری را از بین می‌برد. ریسک ریورسال یک‌ماهه -1.59 است و نشان می‌دهد پوشش سقوط کری گران‌تر از پوشش ادامهٔ آن است.",
+      "گام 3، افت در دلار: برای پوزیشن فرضی 100000 دلاری، کری یک سال حدود 2625 دلار است. افت فرضی 5 درصدی USD/JPY زیانی 5000 دلاری می‌سازد، یعنی 1.90 سال کری؛ اگر بازده ماهانه ثابت فرض شود، بازیابی این افت حدود 23 ماه طول می‌کشد.",
+      "گام 4، مومنتوم: دو زیان پیاپی 3.1 و 2.1 درصدی در ژوئیه به‌صورت مرکب افتی 5.13 درصدی می‌سازد. اگر استراتژی‌ای با بازده سالانهٔ فرضی 8 درصد بزرگ‌ترین افتش همین باشد، نسبت کالمار آن حدود 1.56 است؛ کافی است افت دوم 3.1 درصدی تکرار شود تا عمق به حدود 8.1 درصد برسد و کالمار زیر 1 بیاید."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "MDD تاریخی یک نمونه است، نه سقف: با سابقهٔ طولانی‌تر، حداکثر افت مشاهده‌شده به‌طور طبیعی بزرگ‌تر می‌شود و مقایسهٔ دو استراتژی با سوابق متفاوت بدون مقیاس‌بندی گمراه‌کننده است. در کری، نوسان تحقق‌یافتهٔ بالاتر از ضمنی، همان‌طور که BNY دربارهٔ سبد نوظهور گزارش کرده، نشانهٔ آن است که حد ضرر مبتنی بر آپشن کم‌برآورد شده است.",
+      "در روزهای تصمیم بانک مرکزی، شکاف قیمتی می‌تواند حد ضرر را با لغزش اجرا کند و افت سرمایهٔ واقعی را از افت مدل بیشتر کند؛ اهرم این اثر را چند برابر می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نسبت کری به نوسان ضمنی را پیش از ورود محاسبه کنید.",
+    "ریسک ریورسال 25 دلتا را برای سنجش چولگی ضمنی پایش کنید.",
+    "عمق، طول و زمان بازیابی افت را جداگانه ثبت کنید.",
+    "اندازهٔ پوزیشن مومنتوم را با نوسان پیش‌بینی‌شده تنظیم کنید.",
+    "تقویم بانک‌های مرکزی دو سوی جفت‌ارز را کنار پوزیشن کری داشته باشید."
+   ],
+   "mistakes": [
+    "قضاوت دربارهٔ کری فقط بر پایهٔ تفاوت نرخ بدون نگاه به نوسان.",
+    "فرض تنوع کامل میان کری و مومنتوم در بحران.",
+    "مقایسهٔ MDD سوابقی با طول متفاوت بدون مقیاس‌بندی.",
+    "نادیده گرفتن بازگشت تند بازار به‌عنوان ریسک اصلی مومنتوم."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "بزرگ‌ترین زیان از یک قله تا کف بعدی در ارزش سبد."
+    ],
+    [
+     "Calmar Ratio",
+     "میانگین بازده سالانه تقسیم بر حداکثر افت سرمایه در همان دوره."
+    ],
+    [
+     "Crash Risk",
+     "چولگی منفی بازده کری ناشی از بسته شدن ناگهانی پوزیشن‌ها هنگام کاهش نقدشوندگی."
+    ],
+    [
+     "Momentum Crash",
+     "رشتهٔ نادر و پایدار زیان مومنتوم که هم‌زمان با بازگشت بازار پس از افت رخ می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve rate decision: A 25 basis point rate hike and hawkish forecasts",
+   "url": "https://investinglive.com/central-banks/federal-reserve-rate-decision",
+   "publisher": "investingLive",
+   "date": "2026-12-09",
+   "excerpt": "The Fed hikes rates to 4.00-4.25%, as expected. ... Unanimous decision. ... USD/JPY traded at 161.25 before the announcement and quickly to 161.58 afterwards.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Japan 10-Year Yield Falls as BOJ Hikes Rates (news stream)",
+   "url": "https://tradingeconomics.com/japan/government-bond-yield/news/584771",
+   "publisher": "Trading Economics",
+   "date": "2026-12-18",
+   "excerpt": "December 15, 2026: Japan's 10-year government bond yield hovered around 2.55% on Wednesday. December 17, 2026: Japan's 10-year government bond yield climbed above 2.60% on Thursday. December 18, 2026: Japan's 10-year government bond yield climbed toward 2.70% on Friday ... the Bank of Japan raised its benchmark rate by 25 basis points to 1.5%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "EM FX: Low carry positioning and Dollar pressure - BNY",
+   "url": "https://www.mitrade.com/insights/news/live-news/article-6-2305883-20261209",
+   "publisher": "Mitrade (BNY iFlow commentary)",
+   "date": "2026-12-09",
+   "excerpt": "our data show that EM currencies are now at their worst-held position since H1 2020. ... The main drag on our EUR-funded basket of BRL, COP and ZAR remains high realized volatility relative to implied. ... Over the last six weeks, these carry names continued to move more than options markets have priced ... The input of the dollar into EM FX financial conditions remains very high ... We believe Fed pricing will have to stabilize before the market returns to carry.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "FX options: ATM volatilities and 25-delta risk reversals (22 Dec 2026, 0700 GMT)",
+   "url": "https://fxowebtools.saxobank.com/otc.html",
+   "publisher": "Saxo Bank FX Options web tools",
+   "date": "2026-12-22",
+   "excerpt": "22 Dec 2026, 0700 GMT … ATM Volatilities: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | 5.25 (-0.73) | 6.05 (-0.24) | 6.35 (-0.22) | 6.6 (-0.07) | 6.56 (-0.05) | 6.58 (-0.02) … USDJPY | 161.58 (-0.18%) | 4 (-0.75) | 5.89 (-0.36) | 7.06 (-0.25) | 7.48 (-0.14) | 7.72 (-0.13) | 7.93 (-0.07) … 25-Delta Risk Reversal: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | -0.68 (+0.06) | -0.87 (-0.02) | -0.91 (+0.01) | -0.95 (+0) | -0.89 (-0.01) | -0.87 (-0.02) … USDJPY | 161.58 (-0.18%) | -1.32 (+0.23) | -1.59 (+0.03) | -1.53 (+0.02) | -1.11 (+0.02) | -0.77 (+0.01) | -0.54 (-0.01)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Quant funds suffer steepest momentum drawdown since 2023 amid factor rotation",
+   "url": "https://hedgeweek.com/news/quant-funds-suffer-steepest-momentum-drawdown-since-2023-amid-factor-rotation",
+   "publisher": "Hedgeweek",
+   "date": "2026-07-07",
+   "excerpt": "Goldman Sachs' prime brokerage data showed systematic long-short managers fell 2.1% last week through Thursday, following a 3.1% decline over the previous five trading days—the weakest stretch since December 2023. ... Momentum had been one of the market's strongest-performing factors, with the S&P momentum index climbing for nearly three years to its highest level since the data series began in 2002. ... UBS Systematic Advisory noted that positioning remains elevated relative to the past two years",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Currency Crashes",
+   "url": "https://www.nber.org/papers/w14473",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2008-11-01",
+   "excerpt": "This paper documents that carry traders are subject to crash risk: i.e. exchange rate movements between high-interest-rate and low-interest-rate currencies are negatively skewed. We argue that this negative skewness is due to sudden unwinding of carry trades, which tend to occur in periods in which risk appetite and funding liquidity decrease. Funding liquidity measures predict exchange rate movements, and controlling for liquidity helps explain the uncovered interest-rate puzzle. Carry-trade losses reduce future crash risk, but increase the price of crash risk. We also document excess co-movement among currencies with similar interest rate.",
+   "authors": "Markus K. Brunnermeier, Stefan Nagel, Lasse H. Pedersen",
+   "venue": "NBER Macroeconomics Annual 2008",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Global Foreign Exchange Volatility",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:67:y:2012:i:2:p:681-718",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2012-04-01",
+   "excerpt": "high interest rate currencies are negatively related to innovations in global FX volatility ... captures more than 90% of the cross-sectional excess returns in five carry trade portfolios ... deliver low returns in times of unexpected high volatility ... carry trades perform especially poorly during times of market turmoil ... more than 5% p.a. ... matters for expected FX returns, but to a lesser degree than volatility risk",
+   "authors": "Lukas Menkhoff, Lucio Sarno, Maik Schmeling, Andreas Schrimpf",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum crashes",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:122:y:2016:i:2:p:221-247",
+   "publisher": "Elsevier",
+   "date": "2016-11-01",
+   "excerpt": "Despite their strong positive average returns across numerous asset classes, momentum strategies can experience infrequent and persistent strings of negative returns. These momentum crashes are partly forecastable. They occur in panic states, following market declines and when market volatility is high, and are contemporaneous with market rebounds. ... An implementable dynamic momentum strategy based on forecasts of momentum's mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy",
+   "authors": "Kent Daniel, Tobias J. Moskowitz",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Maximum Drawdown",
+   "url": "https://papers.ssrn.com/abstract=874069",
+   "publisher": "Risk Magazine (via SSRN)",
+   "date": "2004-10-01",
+   "excerpt": "The maximum loss from a market peak to a market nadir, commonly called the maximum drawdown (MDD), measures how sustained one's losses can be. Malik Magron-Ismail and Amir Atiya present analytical results relating the MDD to the mean return and Sharpe ratio. The MDD factors into many risk- adjusted measures of performance, such as the Calmar ratio. Magdon-Ismail and Atiya propose new scaling laws for these ratios, which facilitates the comparison of funds with track records of different length.",
+   "authors": "Malik Magdon-Ismail, Amir F. Atiya",
+   "venue": "Risk Magazine",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Calmar ratio",
+   "url": "https://en.wikipedia.org/wiki/Calmar_ratio",
+   "publisher": "Wikipedia",
+   "excerpt": "a performance measurement used to evaluate Commodity Trading Advisors and hedge funds ... average annual rate of return for the last 36 months divided by the maximum drawdown for the last 36 months ... It was created by Terry W. Young and first published in 1991 in the trade journal Futures.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Carry",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:127:y:2018:i:2:p:197-225",
+   "publisher": "Elsevier",
+   "date": "2018-02-01",
+   "excerpt": "A security's expected return is decomposed into its \"carry,\" an ex-ante and model-free characteristic, and its expected price appreciation. Carry predicts returns cross-sectionally and in time series for a host of different asset classes, including global equities, global bonds, commodities, US Treasuries, credit, and options. ... carry strategies are commonly exposed to global recession, liquidity, and volatility risks, though none fully explains carry's premium.",
+   "authors": "Ralph S. J. Koijen, Tobias J. Moskowitz, Lasse Heje Pedersen, Evert B. Vrugt",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1111,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 363,
+ "queue_by": "omid",
+ "publish_at": "2027-03-11T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}
