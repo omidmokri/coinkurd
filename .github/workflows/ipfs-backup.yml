@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
+    inputs:
+      keycheck:
+        description: "Only check that the Filebase and Pinata keys work (uploads nothing)"
+        type: boolean
+        default: false
   push:
     branches: ["claude/project-thread-4g6rz6"]   # test runs only: build and check, publish nothing
     paths: ["scripts/ipfs_*", ".github/workflows/ipfs-backup.yml"]
@@ -23,7 +28,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  keycheck:
+    if: inputs.keycheck == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/ipfs_publish.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check the keys (prints only whether each one works, never the keys)
+        env:
+          FILEBASE_KEY: ${{ secrets.FILEBASE_KEY }}
+          FILEBASE_SECRET: ${{ secrets.FILEBASE_SECRET }}
+          PINATA_JWT: ${{ secrets.PINATA_JWT }}
+        run: |
+          pip install --quiet boto3
+          python -I scripts/ipfs_publish.py --check
+
   backup:
+    if: inputs.keycheck != true
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:

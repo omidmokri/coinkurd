@@ -143,7 +143,46 @@ def pinata(car, cid, stamp):
     return {"name": name}
 
 
+def check():
+    """Say whether each key works, touching nothing (no upload, no delete). Keys are never printed."""
+    ok = True
+    key, secret = os.environ.get("FILEBASE_KEY", ""), os.environ.get("FILEBASE_SECRET", "")
+    print("FILEBASE_KEY:", "set (%d chars)" % len(key) if key else "MISSING")
+    print("FILEBASE_SECRET:", "set (%d chars)" % len(secret) if secret else "MISSING")
+    print("PINATA_JWT:", "set (%d chars)" % len(os.environ.get("PINATA_JWT", "")) if os.environ.get("PINATA_JWT") else "MISSING")
+    for name, v in (("FILEBASE_KEY", key), ("FILEBASE_SECRET", secret), ("PINATA_JWT", os.environ.get("PINATA_JWT", ""))):
+        if v and v != v.strip():
+            print("::warning::%s has a space or a line break at its start or end" % name)
+    if key and secret:
+        import boto3
+        try:
+            s3 = boto3.client("s3", endpoint_url="https://s3.filebase.com", region_name="us-east-1",
+                              aws_access_key_id=key.strip(), aws_secret_access_key=secret.strip())
+            b = [x["Name"] for x in s3.list_buckets().get("Buckets", [])]
+            print("Filebase S3: OK, buckets:", len(b))
+        except Exception as e:
+            ok = False
+            print("::error::Filebase S3 refused the key pair:", type(e).__name__, str(e)[:200])
+        tok = base64.b64encode(("%s:%s" % (key.strip(), secret.strip())).encode()).decode()
+        st, _, b = http("GET", "https://api.filebase.io/v1/names", {"Authorization": "Bearer " + tok})
+        print("Filebase names API: HTTP", st)
+        if st >= 300:
+            ok = False
+    else:
+        ok = False
+    jwt = os.environ.get("PINATA_JWT", "").strip()
+    if jwt:
+        st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?limit=1", {"Authorization": "Bearer " + jwt})
+        print("Pinata: HTTP", st)
+        if st >= 300:
+            ok = False
+    if not ok:
+        sys.exit(1)
+
+
 def main():
+    if sys.argv[1:] == ["--check"]:
+        return check()
     car, cid = sys.argv[1], sys.argv[2]
     if not (os.environ.get("FILEBASE_KEY") or os.environ.get("PINATA_JWT")):
         print("::warning::No pinning keys yet (FILEBASE_KEY + FILEBASE_SECRET, PINATA_JWT): the copy was built "
