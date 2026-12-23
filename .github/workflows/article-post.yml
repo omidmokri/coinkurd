@@ -6,9 +6,16 @@ name: Article post
 # title, lead, author · reading time · sources, the article's entekhab.net link, four hashtags and the social links
 # (scripts/article_post.py). It is sent only once its page is live on the site, and only once (state
 # article_post.json on refbot-state). No card → no post that run (owner's rule).
+#
+# GitHub starts this repository's schedules only a few times a day, so the hourly schedule alone could miss a slot.
+# The page of a new article appears with a site build, so the run also follows every finished build: a step with
+# nothing installed looks whether an article is due and ends the run at once when none is.
 on:
   schedule:
     - cron: "41 * * * *"       # every hour: the article of the last slot (00:30, 04:30 … UTC) once its page is live
+  workflow_run:
+    workflows: ["Site pages (light rebuild)"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry:
@@ -28,18 +35,43 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: |
-          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
-          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; no card can be made, so nothing is posted"
       - name: Load state branch
         run: |
           git config --global user.name  "Omid Dabbaghchi Mokri"
           git config --global user.email "omidmokri@users.noreply.github.com"
           git fetch origin refbot-state:refbot-state
           git worktree add state refbot-state
+      - name: Is an article due?
+        id: due
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          start = dt.datetime(2026, 12, 23, 20, 0, tzinfo=dt.timezone.utc)
+          try:
+              done = set(json.load(open("state/article_post.json")).get("done") or [])
+          except Exception:
+              done = set()
+          n = 0
+          for x in (json.load(open("data/articles/index.json")).get("items") or []):
+              if not x.get("queue_n") or not x.get("publish_at") or x.get("slug") in done:
+                  continue
+              t = dt.datetime.fromisoformat(str(x["publish_at"]).replace("Z", "+00:00"))
+              n += start <= t <= now
+          print(f"{n} article(s) due")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={'1' if n or os.environ.get('EV') == 'workflow_dispatch' else '0'}\n")
+          PY
+        env:
+          EV: ${{ github.event_name }}
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.go == '1'
+        with: { python-version: "3.12" }
+      - if: steps.due.outputs.go == '1'
+        run: |
+          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
+          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; no card can be made, so nothing is posted"
       - name: Make and post
+        if: steps.due.outputs.go == '1'
         env:
           PYTHONUNBUFFERED: "1"
           DRY: ${{ inputs.dry }}

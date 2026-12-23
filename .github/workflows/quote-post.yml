@@ -10,6 +10,12 @@ on:
   schedule:
     - cron: "17 6 * * *"       # 09:47 Tehran
     - cron: "17 9 * * *"       # 12:47 Tehran: a second chance; it does nothing when the day's quote is out
+  # GitHub starts this repository's schedules only a few times a day, so a day could pass with no quote: the run also
+  # follows every finished site build, and a step with nothing installed ends it at once unless it is between 06:17 and
+  # 17:30 UTC (09:47 to 21:00 Tehran) and today's quote is not out yet
+  workflow_run:
+    workflows: ["Site pages (light rebuild)"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry:
@@ -29,18 +35,37 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: |
-          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
-          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; no card can be made, so nothing is posted"
       - name: Load state branch
         run: |
           git config --global user.name  "Omid Dabbaghchi Mokri"
           git config --global user.email "omidmokri@users.noreply.github.com"
           git fetch origin refbot-state:refbot-state
           git worktree add state refbot-state
+      - name: Is today's quote due?
+        id: due
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          try:
+              day = json.load(open("state/quote_post.json")).get("day")
+          except Exception:
+              day = None
+          ok = os.environ.get("EV") == "workflow_dispatch" or (day != now.strftime("%Y-%m-%d") and (6, 17) <= (now.hour, now.minute) < (17, 30))
+          print("due" if ok else "not due")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={'1' if ok else '0'}\n")
+          PY
+        env:
+          EV: ${{ github.event_name }}
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.go == '1'
+        with: { python-version: "3.12" }
+      - if: steps.due.outputs.go == '1'
+        run: |
+          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
+          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; no card can be made, so nothing is posted"
       - name: Make and post
+        if: steps.due.outputs.go == '1'
         env:
           PYTHONUNBUFFERED: "1"
           DRY: ${{ inputs.dry }}
