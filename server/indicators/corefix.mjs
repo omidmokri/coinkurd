@@ -15,7 +15,7 @@
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
 //      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
 //      draws them on the price chart, so they are now read with the others
-export const CORE_VER = '2026-12-20i';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-23a';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
@@ -174,7 +174,8 @@ export const CORE_FIXES = [
    + "  QQQ: 'E_QQQ', SPY: 'E_SPY', BITB: 'E_BITB', IBIT: 'E_IBIT', GBTC: 'E_GBTC', FBTC: 'E_FBTC', ARKB: 'E_ARKB', HODL: 'E_HODL', ETHA: 'E_ETHA', MSTR: 'E_MSTR', COIN: 'E_COIN',\n"
    + "  BTC_MVRV: 'E_MVRV', BTC_MARKETCAP: 'CH_MKTCP', BTC_HASHRATE: 'CH_HRATE', BTC_DIFFICULTY: 'CH_DIFF', BTC_TXCOUNT: 'CH_NTRAN', BTC_SUPPLY: 'CH_TOTBC',\n"
    + "  BTC_MARKETCAPREAL: 'E_RCAP', BTC_REALIZEDCAP: 'E_RCAP', BTCW: 'E_BTCW', BTCO: 'E_BTCO', BRRR: 'E_BRRR', EZBC: 'E_EZBC', DEFI: 'E_DEFI', BITO: 'E_BITO',\n"
-   + "  ETHE: 'E_ETHE', FETH: 'E_FETH', ETHW: 'E_ETHW', CETH: 'E_CETH', EZET: 'E_EZET', QETH: 'E_QETH', ETHV: 'E_ETHV' };\n"
+   + "  ETHE: 'E_ETHE', FETH: 'E_FETH', ETHW: 'E_ETHW', CETH: 'E_CETH', EZET: 'E_EZET', QETH: 'E_QETH', ETHV: 'E_ETHV',\n"
+   + "  XAUUSD: 'FX_XAUUSD', GOLD: 'FX_XAUUSD', XAGUSD: 'FX_XAGUSD', SILVER: 'FX_XAGUSD' };\n"
    + "export function toSite(t) {\n  let s = String(t || '').toUpperCase().trim().replace(/^[A-Z0-9_]+:/, '');\n"
    + "  if (EXT_TV[s]) return EXT_TV[s];\n"
    + "  { const pp = /^([A-Z0-9]{1,12}?)USDT\\.P$/.exec(s); if (pp) return pp[1] + '_PERP'; }\n"
@@ -198,7 +199,9 @@ export const CORE_FIXES = [
   // in request.security or syminfo.tickerid, reads the same perpetual again; it was taken for BTC before (Omid, Dec 20;
   // Omid Dabbaghchi Mokri)
   ["export const pineTicker = s => (/^[A-Z0-9]{1,12}$/.test(s) ? s + 'USDT' : s);",
-   "export const pineTicker = s => (/^[A-Z0-9]{1,12}$/.test(s) ? s + 'USDT' : /^[A-Z0-9]{1,12}_PERP$/.test(s) ? s.slice(0, -5) + 'USDT.P' : s);"],
+   "export const pineTicker = s => (/^[A-Z0-9]{1,12}$/.test(s) ? s + 'USDT' : /^[A-Z0-9]{1,12}_PERP$/.test(s) ? s.slice(0, -5) + 'USDT.P' : /^FX_X(AU|AG)USD$/.test(s) ? s.slice(3) : s);"],
+  // spot gold and silver (FX_XAUUSD, FX_XAGUSD) go by TradingView's names, XAUUSD and XAGUSD, and OANDA:XAUUSD in a script
+  // reads the same real spot ounce (owner 2026-12-23; Omid Dabbaghchi Mokri)
   // v4 built-in variables that became namespaced in v5 (tickerid, period, isintraday …), when the script has no own name for them
   ["  for (const n of V4_TA_VAR) if (!own.has(n))",
    "  for (const [n, to] of Object.entries({ tickerid: 'syminfo.tickerid', period: 'timeframe.period', interval: 'timeframe.multiplier', isintraday: 'timeframe.isintraday', isdaily: 'timeframe.isdaily', isweekly: 'timeframe.isweekly', ismonthly: 'timeframe.ismonthly', isdwm: 'timeframe.isdwm' }))\n"
