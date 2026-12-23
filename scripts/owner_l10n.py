@@ -48,6 +48,9 @@ ADIR = os.path.join(ROOT, "data", "articles")
 QDIR = os.path.join(ROOT, "data", "quotes")
 FAKE = os.environ.get("FAKE", "") == "1"
 AUTHOR = {"fa": "امید دباغچی مکری", "ckb": "ئومێد دەباغچی مکری", "en": "Omid Dabbaghchi Mokri"}
+ART_EXTRA = {"en": "", "ckb": """
+- Write standard Unicode Sorani as published in Iraqi Kurdistan today: the letters ە ێ ۆ ڵ ڕ ڤ ی ک, never ه followed
+  by a zero-width non-joiner for ە, never Arabic ي or ك. Use Sorani words and grammar, not Persian ones."""}
 ART_LANGS = {"en": "English", "ckb": "Central Kurdish (Sorani), in the Arabic-based Sorani alphabet as written in Iraqi Kurdistan"}
 QBATCH = 50
 _lock = threading.Lock()
@@ -128,28 +131,52 @@ class Pool:
         return None
 
 
-def as_list(r, n):
-    """the model's answer → a list of n strings, or None"""
+def unwrap(r):
+    """the model's JSON → a dict keyed as asked (a list is read in order as "1", "2", …), or None"""
     if isinstance(r, str):
         try:
             r = json.loads(re.sub(r"^```(?:json)?|```$", "", r.strip()).strip())
         except Exception:
             return None
+    for _ in range(2):                                   # {"translations": {...}} and the like
+        if isinstance(r, dict) and len(r) == 1 and isinstance(next(iter(r.values())), (dict, list)):
+            r = next(iter(r.values()))
+    if isinstance(r, list):
+        r = {str(i + 1): x for i, x in enumerate(r)}
+    return r if isinstance(r, dict) else None
+
+
+def shape(r):
+    """what came back, in a few words, for the log (no text from it)"""
+    if r is None:
+        return "nothing"
     if isinstance(r, dict):
-        for k in ("items", "strings", "translations", "t"):
-            if isinstance(r.get(k), list):
-                r = r[k]
-                break
-    if not isinstance(r, list) or len(r) != n:
-        return None
-    out = []
-    for x in r:
-        if isinstance(x, dict):
-            x = x.get("t") or x.get("text") or ""
-        if not isinstance(x, str):
-            return None
-        out.append(x.strip())
-    return out
+        return f"an object of {len(r)}"
+    if isinstance(r, list):
+        return f"a list of {len(r)}"
+    return type(r).__name__
+
+
+def ask_map(pool, key, make_prompt, items, max_tokens):
+    """{key: source} → {key: answer} for every key, asking once more for any the first answer left out; None if
+    still incomplete. make_prompt(dict) gives the prompt."""
+    got = {}
+    for attempt in range(2):
+        want = {k: v for k, v in items.items() if k not in got}
+        r = pool.ask(key, make_prompt(want), max_tokens)
+        m = unwrap(r)
+        if m is None:
+            print(f"    answer was {shape(r)}")
+            continue
+        for k in want:
+            v = m.get(k)
+            if isinstance(v, (str, dict)) and v:
+                got[k] = v
+        if len(got) == len(items):
+            return got
+        if attempt == 0:
+            print(f"    {len(items) - len(got)} of {len(items)} left out; asking for them again")
+    return got if len(got) == len(items) else None
 
 
 # ---------------------------------------------------------------------------------------------------- articles
@@ -211,14 +238,16 @@ def put_quotes(tr, lg, qtext):
     return [re.sub(r"\{Q(\d+)\}", sub, s) for s in tr]
 
 
-ART_PROMPT = """Translate this JSON array of Persian strings from an educational article on financial markets into {lang}.
-Return ONLY a JSON array with exactly {n} strings, one translation for each input string, in the same order.
+ART_PROMPT = """Translate the Persian strings of this JSON object, from an educational article on financial markets, into {lang}.
+Return ONLY a JSON object with exactly the same {n} keys ("1", "2", …), each holding the translation of that key's
+string. Never merge, split or skip a string.
 
 Rules:
 - Formal, precise, technical financial writing, educational and neutral, the way a professional market-research
   publication in {lang} writes. Translate fully and faithfully: add nothing, drop nothing, keep every sentence.
 - Keep every number exactly as written, with its sign, decimals and unit (%, $, bp, USD). Keep tickers, index
-  names, company names, paper authors and English technical terms in brackets as they are.
+  names, company names, paper authors and English technical terms in Latin letters exactly as the Persian has them.
+  Do not add brackets, parentheses or English glosses that the Persian does not have.{extra}
 - Keep markers like {{Q12}} exactly as they are: they stand for quotations inserted later.
 - The author's name is "{author}" in {lang}; write it exactly so wherever the Persian has «امید دباغچی مکری».
 - Keep numbered steps like "1)" and the sentence "this is educational, not financial advice" (translate it).
@@ -226,6 +255,12 @@ Rules:
 
 Strings:
 {data}"""
+
+
+def sorani(x):
+    """the older way of typing Sorani (ه + zero-width non-joiner for ە, Arabic ي ك) → today's standard letters"""
+    x = re.sub("\u0647\u200c", "\u06d5", x)
+    return x.replace("\u0643", "\u06a9").replace("\u064a", "\u06cc").replace("\u0649", "\u06cc")
 
 
 def check_article(src, tr, lg):
@@ -243,6 +278,10 @@ def check_article(src, tr, lg):
             return f"arabic letters #{i}"
         if lg == "ckb" and len(b) > 40 and not ARAB.search(b):
             return f"not Sorani #{i}"
+        if b.count("[") > a.count("[") + 1 or b.count("(") > a.count("(") + 2:
+            return f"added brackets #{i}"
+        if lg == "ckb" and ("\u0647\u200c" in b or re.search("[\u0643\u064a]", b)):
+            return f"old Sorani letters #{i}"
         if len(b) > 4 * len(a) + 80:
             return f"too long #{i}"
         if "امید دباغچی مکری" in a and lg in AUTHOR and AUTHOR[lg] not in b:
@@ -273,9 +312,13 @@ def translate_article(pool, key, path, lg, qfiles):
     if FAKE:
         tr = list(held_src)
     else:
-        prompt = ART_PROMPT.format(lang=ART_LANGS[lg], lang_short=lg, n=len(held_src), author=AUTHOR[lg],
-                                   data=json.dumps(held_src, ensure_ascii=False))
-        tr = as_list(pool.ask(key, prompt, 32768), len(held_src))
+        items = {str(i + 1): x for i, x in enumerate(held_src)}
+        mk = lambda d: ART_PROMPT.format(lang=ART_LANGS[lg], lang_short=lg, n=len(d), author=AUTHOR[lg], extra=ART_EXTRA[lg],
+                                         data=json.dumps(d, ensure_ascii=False))
+        got = ask_map(pool, key, mk, items, 32768)
+        tr = [str(got[str(i + 1)]).strip() if isinstance(got[str(i + 1)], str) else "" for i in range(len(held_src))] if got else None
+        if tr and lg == "ckb":
+            tr = [sorani(x) for x in tr]
     why = check_article(held_src, tr, lg) if not FAKE else None
     if why:
         return why
@@ -295,8 +338,9 @@ def quote_langs():
 
 
 Q_PROMPT = """Translate these quotations about financial markets by the author Omid Dabbaghchi Mokri from English into {lang} ({native}).
-Each item has "n" (keep it), "t" (the quotation) and "c" (its category). Return ONLY a JSON array of {n} objects
-{{"n": …, "t": …, "c": …}} in the same order.
+The JSON object is keyed by the quotation's number; each value has "t" (the quotation) and "c" (its category).
+Return ONLY a JSON object with exactly the same {n} keys, each holding {{"t": the translated quotation, "c": the
+translated category}}.
 
 Rules: translate the meaning and the style: short, sharp, aphoristic, as a well-known writer of {lang} would put it;
 keep any number, ticker or name exactly; write in {lang}'s own alphabet; no Persian, no English left untranslated
@@ -321,19 +365,18 @@ def quote_todo():
 def translate_quotes(pool, key, code, ns, enq):
     native = next((x[1] for x in pro_langs.LANGS if x[0] == code), code)
     name = next((x[2] for x in pro_langs.LANGS if x[0] == code), code)
-    items = [{"n": n, "t": enq[n]["t"], "c": enq[n].get("c") or ""} for n in ns]
+    items = {str(n): {"t": enq[n]["t"], "c": enq[n].get("c") or ""} for n in ns}
     if FAKE:
-        r = items
+        m = items
     else:
-        r = pool.ask(key, Q_PROMPT.format(lang=name, native=native, n=len(items),
-                                          data=json.dumps(items, ensure_ascii=False)), 16384)
-        if isinstance(r, dict):
-            r = r.get("items") or r.get("quotes")
-    if not isinstance(r, list):
-        return "no answer"
+        mk = lambda d: Q_PROMPT.format(lang=name, native=native, n=len(d), data=json.dumps(d, ensure_ascii=False))
+        m = ask_map(pool, key, mk, items, 16384)
+    if not m:
+        return "no complete answer"
+    r = [dict(v, n=int(k)) for k, v in m.items() if isinstance(v, dict)]
     got = {}
     for x in r:
-        if not isinstance(x, dict) or x.get("n") not in ns:
+        if x.get("n") not in ns:
             continue
         en = enq[x["n"]]
         t, c = str(x.get("t") or "").strip().strip("«»“”\""), str(x.get("c") or "").strip()
