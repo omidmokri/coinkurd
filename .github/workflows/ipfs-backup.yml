@@ -48,6 +48,19 @@ jobs:
         run: |
           pip install --quiet boto3
           python -I scripts/ipfs_publish.py --check
+      - name: Open entekhab.net by its own name over IPFS (DNSLink)
+        continue-on-error: true
+        run: |
+          ok=0
+          for u in https://entekhab-net.ipns.dweb.link/ https://ipfs.io/ipns/entekhab.net/ https://ipfs.filebase.io/ipns/entekhab.net/ https://entekhab-net.ipns.dweb.link/market/; do
+            for i in 1 2 3 4; do
+              code=$(curl -sL -o /tmp/g -w '%{http_code}' --max-time 60 "$u")
+              if [ "$code" = 200 ] && grep -q 'entekhab' /tmp/g; then echo "OK   $u ($(stat -c %s /tmp/g) bytes) $(grep -o '<title>[^<]*' /tmp/g | head -1)"; ok=1; break; fi
+              sleep 15
+            done
+            [ "$code" = 200 ] || echo "no   $u (HTTP $code)"
+          done
+          [ $ok = 1 ]
 
   backup:
     if: inputs.keycheck != true
