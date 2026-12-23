@@ -1,0 +1,73 @@
+# Author: Omid Dabbaghchi Mokri.
+name: Article post
+
+# Each new article of Omid Dabbaghchi Mokri (one every 4 hours on entekhab.net, data/articles publish_at) goes to
+# @Coin_Kurd as ONE message: the article card (the channel's «paper» design) with the whole text as its caption:
+# title, lead, author · reading time · sources, the article's entekhab.net link, four hashtags and the social links
+# (scripts/article_post.py). It is sent only once its page is live on the site, and only once (state
+# article_post.json on refbot-state). No card → no post that run (owner's rule).
+on:
+  schedule:
+    - cron: "41 * * * *"       # every hour: the article of the last slot (00:30, 04:30 … UTC) once its page is live
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = only build the card and the caption (saved as an artifact); nothing is sent"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: article-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
+          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; no card can be made, so nothing is posted"
+      - name: Load state branch
+        run: |
+          git config --global user.name  "Omid Dabbaghchi Mokri"
+          git config --global user.email "omidmokri@users.noreply.github.com"
+          git fetch origin refbot-state:refbot-state
+          git worktree add state refbot-state
+      - name: Make and post
+        env:
+          PYTHONUNBUFFERED: "1"
+          DRY: ${{ inputs.dry }}
+          REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
+          CHANNEL: "@Coin_Kurd"
+          AP_STATE: state/article_post.json
+          AP_OUT: /tmp/article_card.jpg
+          STATE_PATH: /tmp/unused/referrals.json   # refbot's own state is never read or written here
+          PUBLIC_PATH: /tmp/unused/leaderboard.json
+        run: python scripts/article_post.py
+      - name: Card of a dry run
+        if: always() && inputs.dry == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: article-card
+          path: /tmp/article_card.jpg
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Save state
+        if: always()
+        run: |
+          cd state
+          [ -f article_post.json ] || exit 0
+          git add article_post.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "article post state $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:refbot-state && exit 0
+            git pull -q --rebase -X theirs origin refbot-state
+            sleep 10
+          done
