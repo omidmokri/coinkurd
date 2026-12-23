@@ -857,6 +857,8 @@
     this.makeMain();
     this.chart.subscribeCrosshairMove(function (p) { self.onCross(p); });
     this.chart.timeScale().subscribeVisibleLogicalRangeChange(function (r) { self.onRange(r); });
+    /* when the person last moved the chart themselves (drag, wheel, touch): see onRange (Omid Dabbaghchi Mokri, 2026-12-23) */
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { self.box.addEventListener(ev, function () { self._userAt = Date.now(); }, { passive: true }); });
     this.chart.subscribeClick(function (p) { self.onClick(p); });
     this.load();
     if (window.ResizeObserver) { this.ro = new ResizeObserver(function () { self.sizeClass(); }); this.ro.observe(this.el); }
@@ -1884,6 +1886,19 @@
     if (r) { this.hlUpd(); this.lockUpd(); }
     this.rtUpd();
     if (!r || this.replay) return;
+    /* the chart moved by itself past its last candle, so that none shows: an indicator drawn ahead of the last candle
+       (Eagle's cloud) arrived while the view sat at the newest candle, and the chart library kept the view at the end
+       of that drawing, which on a phone's narrow chart leaves no candle at all. It goes back to the newest candle, at
+       the same zoom; a person who scrolled there themselves keeps their view (Omid Dabbaghchi Mokri, 2026-12-23) */
+    var nA = this.disp.length, selfA = this;
+    if (nA && r.from > nA - 1 && Date.now() - (this._userAt || 0) > 1500 && !this._reanc) {
+      this._reanc = 1;
+      requestAnimationFrame(function () {
+        selfA._reanc = 0; var n2 = selfA.disp.length, ts2 = selfA.chart.timeScale(), r2 = ts2.getVisibleLogicalRange();
+        if (!n2 || !r2 || r2.from <= n2 - 1) return;
+        var w2 = Math.max(20, r2.to - r2.from); try { ts2.setVisibleLogicalRange({ from: n2 + 5 - w2, to: n2 + 5 }); } catch (e) { }
+      });
+    }
     if (r.from < 40 && this.feed && !this.feed.full && !this.feed.busy) this.feed.more();
     if (st.sync.time && !syncing && st.active === this.i) syncTime(this);
     this.ovl.update();
