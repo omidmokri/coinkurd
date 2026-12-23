@@ -111,6 +111,10 @@ class Pool:
     def live(self):
         return any((ai._kid(k), m) not in self.dead for k in self.keys for m in self.models)
 
+    def key_live(self, key):
+        """this key still has a model with quota left today"""
+        return not self.keys or any((ai._kid(key), m) not in self.dead for m in self.models)
+
     def ask(self, key, prompt, max_tokens):
         for m in self.models:
             if (ai._kid(key), m) in self.dead:
@@ -451,7 +455,7 @@ def main(argv=None):
     stats = {"ok": 0, "fail": 0}
 
     def worker(key):
-        while time.time() < stop and (FAKE or pool.live()):
+        while time.time() < stop and (FAKE or pool.key_live(key)):   # a key out of quota stops, not drains the queue
             with _lock:
                 job = next(it, None)
             if job is None:
@@ -462,6 +466,9 @@ def main(argv=None):
             else:
                 why = translate_quotes(pool, key, job[1], job[2], enq)
                 label = f"quotes {job[1]} {job[2][0]}-{job[2][-1]}"
+            if not FAKE and not pool.key_live(key):
+                print(f"  {label}: left for the next run (this key's quota ran out)")
+                return
             with _lock:
                 stats["fail" if why and why != "done" else "ok"] += 1
             print(f"  {label}: {why or 'ok'}")
