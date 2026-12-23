@@ -11,7 +11,8 @@ from Dukascopy Bank's free historical data feed (datafeed.dukascopy.com, bid pri
                                         "f": {PAIR: {"m": last whole month read, "d": last whole day read}}}
   data/fxo/<PAIR>/<tf>/<chunk>.json    [[t, o, h, l, c, v], ...]  oldest first, t in seconds (UTC), v: the volume
                                        Dukascopy traded on the bid side in the candle, in millions of the first currency
-                                       chunk: "YYYY-MM" for 1h, "YYYY" for 1d
+                                       chunk: "YYYY-MM" for 1h, "YYYY" for 1d, the week's Monday "YYYY-MM-DD"
+                                       for 15m (gold and silver only, since 2025)
 
 1h is read from Dukascopy's monthly hour candles since January 2019, the days of the running month from its daily
 minute candles, and today from its hourly tick files, so the newest candle is at most about an hour old. 1d is built
@@ -36,7 +37,15 @@ OUT = os.path.join(ROOT, "data", "fxo")
 REF = os.path.join(ROOT, "data", "fx")
 PAIRS = ["EURUSD", "USDJPY", "GBPUSD", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURJPY", "EURGBP", "GBPJPY",
          "EURCHF", "AUDJPY", "CADJPY", "CHFJPY", "EURAUD", "EURCAD", "AUDNZD", "GBPAUD", "GBPCAD",
-         "USDTRY", "USDMXN", "USDZAR", "USDSEK", "USDNOK", "USDPLN"]
+         "USDTRY", "USDMXN", "USDZAR", "USDSEK", "USDNOK", "USDPLN",
+         # spot gold and silver in dollars (owner 2026-12-23: «دادهای طلا ... دقیق نیست و آپدیت نیست»): last, so the
+         # currencies' hourly update never waits on their first fill
+         "XAUUSD", "XAGUSD"]
+# Dukascopy quotes the metals in thousandths of a dollar (the reference rates have no ounce to check them against)
+POINT = {"XAUUSD": 1e3, "XAGUSD": 1e3}
+# the pairs that also keep 15-minute candles, from START15 on (stored by the week: data/fxo/<PAIR>/15m/<Monday>.json)
+M15 = ("XAUUSD", "XAGUSD")
+START15 = datetime.date(2025, 1, 1)
 FEED = "https://datafeed.dukascopy.com/datafeed/"
 START = (2019, 1)
 BUDGET = int(os.environ.get("FXO_BUDGET", "1200"))      # requests per run; the first fill takes about 3,300
@@ -106,6 +115,36 @@ def ticks_hour(raw, t0):
     return [(t0, o, h, l, c, v)] if o is not None else []
 
 
+def ticks_q(raw, t0):
+    """one hour of ticks → its four 15-minute bid candles (a quarter with no tick has none)"""
+    by = {}
+    for i in range(0, len(raw) - len(raw) % 20, 20):
+        ms, _ask, bid, _av, bv = struct.unpack(">3i2f", raw[i:i + 20])
+        if bid <= 0 or ms < 0 or ms >= 3600000:
+            continue
+        k = t0 + ms // 900000 * 900
+        b = by.get(k)
+        if b is None:
+            by[k] = [k, bid, bid, bid, bid, max(bv, 0.0)]
+        else:
+            b[2], b[3], b[4] = max(b[2], bid), min(b[3], bid), bid
+            b[5] += max(bv, 0.0)
+    return [tuple(by[k]) for k in sorted(by)]
+
+
+def to_q(mins):
+    by = {}
+    for t, o, h, l, c, v in mins:
+        k = t - t % 900
+        b = by.get(k)
+        if b is None:
+            by[k] = [k, o, h, l, c, v]
+        else:
+            b[2], b[3], b[4] = max(b[2], h), min(b[3], l), c
+            b[5] += v
+    return [tuple(by[k]) for k in sorted(by)]
+
+
 def to_hours(mins):
     by = {}
     for t, o, h, l, c, v in mins:
@@ -135,6 +174,8 @@ def ref_rate(pair):
 def scale(pair, sample):
     """Dukascopy's prices are integers in points: 1e-3 for yen pairs, 1e-5 for the rest; checked against the
     reference rate, so a pair quoted with other decimals is still read right"""
+    if pair in POINT:
+        return POINT[pair]
     d = 1e3 if pair.endswith("JPY") else 1e5
     r = ref_rate(pair)
     if r and sample:
@@ -146,6 +187,8 @@ def scale(pair, sample):
 
 def chunk(tf, t):
     d = datetime.datetime.fromtimestamp(t, UTC)
+    if tf == "15m":
+        return (d.date() - datetime.timedelta(days=d.weekday())).isoformat()
     return f"{d.year:04d}-{d.month:02d}" if tf == "1h" else f"{d.year:04d}"
 
 
@@ -218,8 +261,35 @@ def build_daily(pair):
     save(pair, "1d", [b[:5] + [num(b[5])] for b in (by[k] for k in sorted(by))])
 
 
-def store(pair, rows, d):
-    save(pair, "1h", [[t, num(o / d), num(h / d), num(l / d), num(c / d), num(v)] for t, o, h, l, c, v in rows])
+def store(pair, rows, d, tf="1h"):
+    save(pair, tf, [[t, num(o / d), num(h / d), num(l / d), num(c / d), num(v)] for t, o, h, l, c, v in rows])
+
+
+def fill15(pair, f):
+    """the 15-minute candles of whole past days, from Dukascopy's daily minute candles, one day after another from
+    START15 to the last whole day the 1-hour store has read (the hours after it come from the tick files, below)"""
+    d = f.get("pt")
+    if pair not in M15 or not d or not f.get("d"):
+        return False
+    last = datetime.date.fromisoformat(f["d"])
+    q = f.get("q")
+    day = datetime.date.fromisoformat(q) + datetime.timedelta(days=1) if q else START15
+    changed = False
+    while day <= last:
+        if day.weekday() != 5:                           # Saturday: the market is shut
+            try:
+                raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
+            except Failed:
+                return changed                           # asked again on the next run
+            if raw:
+                t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+                rows = to_q(candles(raw, t0, 0))
+                if rows:
+                    store(pair, rows, d, "15m")
+                    changed = True
+        f["q"] = day.isoformat()
+        day += datetime.timedelta(days=1)
+    return changed
 
 
 def read_day(pair, day, f):
@@ -329,6 +399,9 @@ def run_pair(pair, F):
         return changed                                   # whole days are still being read in: ticks only for the last days
     if sp and sp[1] >= t_from:
         have = {r[0] for r in rows_all(pair, "1h") if r[0] >= t_from}
+        if pair in M15:                                  # an hour counts as read when its quarters are stored too
+            q15 = {r[0] - r[0] % 3600 for r in rows_all(pair, "15m") if r[0] >= t_from}
+            have &= q15
     t_end = int(now.timestamp()) // 3600 * 3600
     t = max(t_from, int(f.get("tk") or 0) - 7200)         # an hour asked before and still empty had no trading
     while t < t_end:
@@ -346,6 +419,8 @@ def run_pair(pair, F):
                 if rows:
                     store(pair, rows, d)
                     changed = True
+                if rows and pair in M15:
+                    store(pair, ticks_q(raw, t), d, "15m")
         t += 3600
     f["tk"] = t_end
     return changed
@@ -365,7 +440,8 @@ def main():
         for pair in PAIRS:
             if run_pair(pair, F):
                 build_daily(pair)
-            for tf in ("1h", "1d"):
+            fill15(pair, F.setdefault(pair, {}))
+            for tf in ("15m", "1h", "1d"):
                 sp = span(pair, tf)
                 if sp:
                     Sx.setdefault(pair, {})[tf] = sp
@@ -374,7 +450,7 @@ def main():
         # the pair that was cut short keeps what it stored; its daily candles follow on the next run
         print(f"[fxo] request budget reached after {done} pairs; the next run carries on", file=sys.stderr)
         for pair in PAIRS:
-            for tf in ("1h", "1d"):
+            for tf in ("15m", "1h", "1d"):
                 sp = span(pair, tf)
                 if sp:
                     Sx.setdefault(pair, {})[tf] = sp
